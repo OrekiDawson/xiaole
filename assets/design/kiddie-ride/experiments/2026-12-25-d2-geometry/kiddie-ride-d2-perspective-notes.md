@@ -1,3 +1,7 @@
+  File "<stdin>", line 4
+    assert all(ord(c)>=32 or c in ('
+                                   ^
+SyntaxError: unterminated string literal (detected at line 4)
 # D2 摇摇车车底透视校样
 
 本组图用于局部精修和逐项复核。采用 [R2 结构基准](../../kiddie-ride-d2-structure-r2.png) 的 A/O/P/Q 点位、传动解和护罩开口，以及 [rev2 补绘对照](../2026-12-25-d2-r2-seedream/kiddie-ride-d2-mechanism-correction-guide-rev2.png) 的前后极位口径。坐标沿用 R2 源码，X 从车头指向车尾，Y 向横向，Z 向上。A、O、P、Q 的销轴均沿 Y，连杆中心运动位于 X–Z 平面。
