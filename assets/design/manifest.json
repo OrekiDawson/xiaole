@@ -209,6 +209,22 @@
       "note": "手机Codex复核0eaaf5c的1215×1295编辑样张：接口返回与乘坐动作/外壳PASS，前铰、后驱和防护罩FAIL，角色仍未达定稿要求，身高比例与DSH Go实机NOT RUN；未另发API请求。主分支合并 2465b14，独立分支提交 626c9f6。"
     },
     {
+      "id": "EXP-D2GEOM-REF-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-geometry/kiddie-ride-d2-perspective-reference.png",
+      "bytes": 9010,
+      "sha256": "e193713b008adabbfcbafd99e8a667e05047ba48cbb6712e38cf32dbb93b95e8",
+      "status": "D2 车底三维透视参考（近似候选02机位，850×370；几何参考，非成品、非放行）",
+      "note": "手机Codex依R2/rev2的同一三维几何导出；X前后、Y横向、Z高度，A/O/P/Q轴均沿Y，连杆在X–Z平面。仅用于车底空间关系与局部精修参考；相机19°/12°为示意，未与原画像素套准；不是定稿、角色/结构新基准或发行素材。审阅记录、整周计算与两份Python源文件见同目录 notes/checks JSON，审阅校样为 EXP-D2GEOM-REVIEW-01。主分支合并 38336ae，手机提交 f75b9e4。"
+    },
+    {
+      "id": "EXP-D2GEOM-REVIEW-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-geometry/kiddie-ride-d2-perspective-review.png",
+      "bytes": 72291,
+      "sha256": "75bb1611bd96eaef4affb7e35d659f6dcea198613b0ef8e130cc25f0e61fe064",
+      "status": "D2 车底透视与整周运动几何审阅校样（六视图；通过几何参考审阅，非成品）",
+      "note": "1016×870；同一相机/尺度的代表姿态、尾低/尾高两极限及正视/纵向剖示/俯视。听雨实际打开两图并放大，独立复算 3600 姿态：车尾俯仰 -2.9966°~+2.9962°，Q销中心相对固定罩上沿 -0.35/+0.11（示意单位），P–Q=1.14、O–P=0.23、A–Q=4.4，指定净距均为正。几何参考审阅通过：A 一根横轴、两处固定支承与绿色套筒，O/P 盘轴与偏心销，Q 双叉耳随车身在罩顶净开口内运动，紫色内裙随车身与蓝色固定罩搭接，轴均沿Y、同一透视；简化模型不代表任意部件全碰撞或制造/安全验收，D2 静态美术仍未通过。主分支合并 38336ae。"
+    },
+    {
       "id": "EXP-GPTIMG-01",
       "path": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
       "bytes": 2070205,

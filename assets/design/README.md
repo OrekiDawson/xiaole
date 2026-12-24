@@ -55,6 +55,10 @@
 
 2026-12-25 用户要求转入 D2 车底三维几何专项修正（先建统一三维关系与透视参考，再由 GPT Image 做局部美术表达），本轮审阅门槛见 [kiddie-ride-d2-geometry-review-gates.md](kiddie-ride/kiddie-ride-d2-geometry-review-gates.md)。
 
+### D2 车底三维透视参考与整周运动校样（几何参考审阅通过，非成品）
+
+手机Codex在独立分支 `art/phone-kiddie-ride-perspective`（提交 `f75b9e4`，含 `aee6175`）交付 [透视参考图](kiddie-ride/experiments/2026-12-25-d2-geometry/kiddie-ride-d2-perspective-reference.png)（850×370，9,010 B，SHA-256 `e193713b008adabbfcbafd99e8a667e05047ba48cbb6712e38cf32dbb93b95e8`）与 [六视图审阅校样](kiddie-ride/experiments/2026-12-25-d2-geometry/kiddie-ride-d2-perspective-review.png)（1016×870，72,291 B，SHA-256 `75bb1611bd96eaef4affb7e35d659f6dcea198613b0ef8e130cc25f0e61fe064`），同目录另存 `kiddie-ride-d2-perspective-notes.md`、`kiddie-ride-d2-perspective-checks.json` 与两份 Python 源文件；听雨已合入 master `38336ae`，manifest 登记 `EXP-D2GEOM-REF-01`、`EXP-D2GEOM-REVIEW-01`。**听雨实际打开两图并放大核对后，几何参考审阅通过**：同一套三维几何中，X 前后、Y 横向、Z 高度，A/O/P/Q 轴均沿 Y、连杆在 X–Z 平面；正视可见一根横轴贯穿两处固定轴承座、绿色套筒连接活动车架；纵向剖示 O 盘轴与偏心销 P 分开；绿色 Q 双叉耳由活动车架下伸并抱住连杆上销，在蓝色固定罩顶部净开口内随车身上下运动，紫色活动内裙随车身与固定罩搭接；两极限使用同一相机与尺度。听雨独立复算 3,600 姿态，结果与 `kiddie-ride-d2-perspective-checks.json` 一致：车尾俯仰约 ±3.0°，Q 销中心相对固定罩上沿 -0.35/+0.11（示意单位），P–Q=1.14、O–P=0.23、A–Q=4.4，指定净距均为正。**这是简化几何的指定检查项，不是实体或任意部件全碰撞测试，也不是制造/安全验收；相机 19°/12° 为示意，未与原画像素套准；参考图不是新候选、成品或静态美术放行，D2 静态机械验收仍未通过。** 整合时修正了手机分支 notes 开头误带的 traceback 与四处 U+0010 控制字符，其余交付文件保持原字节。
+
 ## 说明
 
 - 已确认的固定基准按确认范围生效（当前 `HEAD-ARK55-01` 锁定整个头部形象，但不代表其他未确认设计通过）；后续动作、道具与绑定须记录所基于的基准版本。新的确认须有用户明确范围。
