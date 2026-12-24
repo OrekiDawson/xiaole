@@ -32,6 +32,8 @@
 
 ## 验收门槛（通过前一律标未验收）
 
+听雨已准备离线结构检查脚本 `tools/live2d_pack_check.py`（按 DSH Go v2.3.3 `companion_pack.dart` / Live2D 指南核对 ZIP 安全属性、`character/` 扩展名白名单、`character.json`、model3 引用、`.moc3` 头与版本枚举、贴图解码、exp3/motion3 JSON 等；只做静态检查，不等于 Core 或 App 实测）。当前没有候选 Live2D ZIP 可运行此检查。
+
 1. 交付真实 `.model3.json` + `.moc3` + 引用贴图/动作/表情，ZIP 只含 `character/` 资源（不含 PSD/工程/脚本/自有 runtime）；结构、引用与哈希校验通过。
 2. DSH Go 伙伴小屋实际导入成功，角色菜单出现「小鲸童 Deepy Boy」；记录 App 版本与提示。
 3. 舞台正常显示全身、不裁切、无破图；实际观察到待机呼吸/眨眼/转头/口型等由模型参数或动作驱动的变化。
