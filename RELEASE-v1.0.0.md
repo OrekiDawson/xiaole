@@ -1,19 +1,17 @@
-# 小鲸童 v1.0.0｜来蜂巢报到
+小鲸童的第一只像素小分身出发了。
 
-> **说明**：本 Release 是小鲸童的**附属像素桌宠**，不是能在伙伴小屋替换鲸鱼娘的 Live2D 主交付。Live2D 小男孩伙伴仍在制作，尚未产出可导入的 `.moc3` 伙伴包；进度见 [LIVE2D-STATUS.md](https://github.com/OrekiDawson/deepy-boy/blob/v1.0.0/LIVE2D-STATUS.md)。
+他会安静地眨眨眼，也会歪着头想办法；忙起来时认真敲键盘，遇到好消息就举起手庆祝。小鲸鱼徽章偶尔会冒出泡泡，像把一小片海边的想象装进了屏幕里。🎵
 
-小鲸童第一次来蜂巢报到。戴着鲸鱼徽章的小小指挥员，会敲键盘、搭积木，闲下来还会打个盹。
+## 安装方式
 
-[**下载桌宠 ZIP**](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong.zip) · [看动图](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong_demo.gif) · [看 22 段动画总览](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong_overview.png)
+下载 `xiaojingtong.zip` 后，在 DSH Go 中打开“设置 → 宠物”，选择宠物选择器里的“导入”，再选中 ZIP 文件。
 
-### 这一版有什么
+如果应用提示“包里没找到 Live2D 模型”，说明当前位置是伙伴小屋。请回到“设置 → 宠物”后重新导入。
 
-22 段像素动画，覆盖待机、思考、工作和协作等 11 个官方状态。戳左边、戳右边、挠痒或拖动，小鲸童会用四种不同的动作回应。
+## 这一版包含什么
 
-### 怎么导入
+像素桌宠包包含 22 段动画，覆盖待机、思考、打字、庆祝和休息等日常片段。
 
-在 DSH Go 里打开 **设置 → 宠物 → 选择器最后一格「导入」**，直接选择 `xiaojingtong.zip`，不用解压。导入后，在选择器中选 **小鲸童 Deepy Boy**。
+该版本已经完成离线格式检查和动画回放检查。客户端内的导入、显示与状态切换仍等待单独确认。
 
-> **若看到「包里没找到 Live2D 模型」**，请退出伙伴小屋，回到宠物设置，再选同一个 ZIP。小鲸童是**像素桌宠**；这版只提供像素桌宠包，不包含伙伴小屋 Live2D 包，**请勿从「伙伴小屋 → 导入素材包」导入**。
-
-> **验收范围**：官方格式校验和 226 帧离线回放比对已通过；手机端 ZIP 哈希与附件一致，误从伙伴小屋导入时被正确拒绝；**正确入口的客户端导入、显示和状态切换尚未实测**。[查看验收记录](https://github.com/OrekiDawson/deepy-boy/blob/v1.0.0/VERIFICATION.md)
+这是像素桌宠版本，不包含 Live2D 伙伴模型。想看看 Live2D 版本，可以前往 `v1.1.0-rc.1` 预发布候选包。

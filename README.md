@@ -1,31 +1,75 @@
-# 小鲸童 · Deepy Boy
+# 小鲸童 🐳
 
-> **主交付目标（2026-12-25 更正）**：可在 DSH Go「伙伴小屋」加载、替换舞台上鲸鱼娘的原创 Live2D 小男孩伙伴。**已完成 Live2D 候选包，并通过 Android 单页验收；已发布预发布候选版 [v1.1.0-rc.1](https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.1.0-rc.1)。尚未完成 DSH Go 伙伴小屋导入验收，因此该预发布版不是正式验收通过的稳定版。** 详见 [LIVE2D-STATUS.md](LIVE2D-STATUS.md)。
+<p align="center">
+  <a href="assets/live2d/source/character-art/deepy-boy.png">
+    <img src="assets/live2d/source/character-art/deepy-boy.png" alt="穿蓝白连帽衫、胸前带鲸鱼图案的小鲸童" width="520">
+  </a>
+</p>
+
+> 你好呀，我是小鲸童。🐳
 >
-> 本仓库现可下载的 `xiaojingtong.zip` 是**附属像素桌宠**，只能从「设置 → 宠物」导入，不能进入伙伴小屋，不代表 Live2D 主目标完成。
+> 我喜欢蓝色的海、会发光的星星、会唱歌的小耳机，还有每一件刚刚开始的事。忙碌时，我会把平板抱在手里认真陪伴；空下来时，也会挥挥手、伸个懒腰，等下一段小小的冒险。
 
-DSH Go 原创像素桌宠（附属成果）。蓝白连帽衫、胸前一枚鲸鱼徽章，是蜂巢里的小小指挥员。
+小鲸童是一位好奇、开朗的小男孩伙伴。蓝白连帽衫上的鲸鱼图案像一枚通往海边的徽章，深蓝短裤、白袜和运动鞋则让他随时准备出发。这里收录了以他为主角的 Live2D 伙伴候选包，以及一套可以独立使用的像素桌宠。
 
-[**下载桌宠 ZIP**](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong.zip) · [查看发行版](https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.0.0) · [22 段动画总览](assets/pixel/xiaojingtong-pet/preview/xiaojingtong_overview.png)
+## 一起到伙伴小屋去 ✨
 
-![小鲸童的待机、工作和互动动画预览](assets/pixel/xiaojingtong-pet/preview/xiaojingtong_demo.gif)
+Live2D 是小鲸童的主要作品形态。眨眼、呼吸和口型会让他在画面里轻轻动起来；开心、害羞、困惑三种表情，为不同心情留出小小的变化。挥手、抱着平板专注工作、舒展身体三段动作，则像一组藏在玩具箱里的日常片段。
 
-平时眨眨眼，忙起来就抱出笔记本；有 Agent 一起干活时，他会举起平板当指挥员。闲久了会打盹，戳一戳、挠挠痒或把他拖起来，他都有不同反应。
+<p align="center">
+  <a href="evidence/live2d-avd-2026-12-25/f01-final-idle.png"><img src="evidence/live2d-avd-2026-12-25/f01-final-idle.png" alt="小鲸童在单页舞台上待机" width="48%"></a>
+  <a href="evidence/live2d-avd-2026-12-25/final-native-motion-wave_hello.png"><img src="evidence/live2d-avd-2026-12-25/final-native-motion-wave_hello.png" alt="小鲸童挥手动作" width="48%"></a>
+</p>
+<p align="center">
+  <a href="evidence/live2d-avd-2026-12-25/final-native-motion-work_focus.png"><img src="evidence/live2d-avd-2026-12-25/final-native-motion-work_focus.png" alt="小鲸童抱着平板专注工作" width="48%"></a>
+  <a href="evidence/live2d-avd-2026-12-25/final-native-motion-stretch.png"><img src="evidence/live2d-avd-2026-12-25/final-native-motion-stretch.png" alt="小鲸童伸展动作" width="48%"></a>
+</p>
 
-## 怎么安装
+目前提供的是 `v1.1.0-rc.1` 预发布候选包。它已经完成离线结构检查，并在 Android x86_64 单页环境中确认能够显示、眨眼、呼吸、说话、切换表情和试播动作。
 
-1. 下载 `xiaojingtong.zip`，不用解压。
-2. 打开 DSH Go，进入 **设置 → 宠物 → 选择器最后一格「导入」**，选中 ZIP。
-3. 在宠物选择器里选 **小鲸童 Deepy Boy**。它是新增选项，想换回鲸鱼娘时重新选择即可。
+正式 DSH Go 伙伴小屋的导入和触摸体验仍在最后确认中。因此，这个版本适合先看看小鲸童的样子与动作，但还不能称作已经正式替代默认伙伴的稳定版本。
 
-> **看到「包里没找到 Live2D 模型」？** 请退出伙伴小屋，回到宠物设置，再选同一个 ZIP。小鲸童是**像素桌宠**，不是伙伴小屋的 Live2D 伙伴包；伙伴小屋只收 `.model3.json` + `.moc3` 资源包，请从「宠物」这一边导入。
+[前往下载 Live2D 候选包](https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.1.0-rc.1)
 
-> **兼容与验收**：像素包按 DSH Go v2.3.3 的格式制作，通过本机 2.3.0 自带的官方校验器（与 v2.3.3 规则一致）；22 段动画共 226 帧通过离线回放比对。手机端已核对 ZIP 哈希与附件一致，误从伙伴小屋导入时被正确拒绝；**正确入口的客户端导入、显示与状态切换仍待实测**，详见[验收记录](VERIFICATION.md)。
+## 把小鲸童请进来 🎒
 
-## 素材与许可
+下载 `xiaojingtong-live2d-1.1.0-rc.1.zip` 后，在 DSH Go 中依次打开：
 
-- [像素桌宠素材](assets/pixel/xiaojingtong-pet/)：成品 ZIP、`pack.json`、PNG 图集、绘制脚本、预览与复现说明。
-- [角色设定](CHARACTER.md) · [动画状态表](STATE-MAP.md) · [素材与校验值](ASSET-MANIFEST.md) · [验收记录](VERIFICATION.md) · [Live2D 验收口径](LIVE2D-ACCEPTANCE.md) · [Live2D 状态](LIVE2D-STATUS.md) · [AVD 单页验收报告](AVD-ACCEPTANCE-2026-12-25.md) · [Live2D 预发布说明](RELEASE-LIVE2D-v1.1.0-rc.1.md) · [v1.0.0 像素版发行说明](RELEASE-v1.0.0.md)
-- [7 张 SVG 姿态源稿](assets/full/)仅供设计参考，**不能导入伙伴小屋**。本版不包含 Live2D 伙伴包。
+`更多 → 伙伴 → 添加伙伴 → 导入素材包`
 
-像素桌宠素材与脚本采用 CC BY 4.0（署名：听雨）；SVG 设计源稿采用 CC0 1.0。详见[许可](LICENSE)。角色设计与姿态源稿：流萤；官方规范核对：疏影；独立视觉复核：扶摇；像素桌宠与发布：听雨。
+选择下载的 ZIP 文件即可。若伙伴小屋提示无法导入，请保留提示内容，并查看 [Live2D 状态说明](LIVE2D-STATUS.md) 中的已知限制和后续兼容性信息。
+
+DSH Go 原有的宠物和鲸鱼娘会继续保留在各自的选择列表中。导入后可以依照客户端现有方式切换；Live2D 版本在正式伙伴小屋中的切换流程仍待实际确认。
+
+## 口袋里的像素小伙伴 🎵
+
+像素桌宠是小鲸童的附属版本：小小的身影会在屏幕上眨眼、思考、打字、举手庆祝，偶尔还会被音乐和小小的鲸鱼泡泡吸引。轻点、连点三次和拖动，都有对应的小反应。
+
+<p align="center">
+  <a href="assets/pixel/xiaojingtong-pet/preview/xiaojingtong_overview.png">
+    <img src="assets/pixel/xiaojingtong-pet/preview/xiaojingtong_overview.png" alt="小鲸童像素桌宠动作总览" width="520" style="image-rendering: pixelated;">
+  </a>
+</p>
+<p align="center">
+  <img src="assets/pixel/xiaojingtong-pet/preview/xiaojingtong_demo.gif" width="240" height="270" alt="小鲸童像素桌宠动态预览" style="image-rendering: pixelated;">
+</p>
+
+[下载像素桌宠 v1.0.0](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong.zip)
+
+像素桌宠请从 DSH Go 的“设置 → 宠物”导入。打开宠物选择器后，选择“导入”，再选中 `xiaojingtong.zip`。
+
+如果应用提示“包里没找到 Live2D 模型”，说明当前位置是伙伴小屋。请回到“设置 → 宠物”后再导入像素桌宠包。
+
+## 出发前的小提醒 🌟
+
+- Live2D 候选包当前面向试用，正式伙伴小屋导入、触摸交互、动作试播和切回默认伙伴仍待确认。
+- 像素桌宠已经完成离线格式与动画回放检查；客户端内的导入和状态切换尚未单独确认。
+- 不同版本的 DSH Go 可能会影响导入体验。遇到问题时，请保留应用提示并参考 [验收与兼容性记录](LIVE2D-STATUS.md)。
+
+## 素材与许可 📚
+
+角色设定、像素素材和 Live2D 美术源稿分别收录在 `assets/` 目录中。许可范围以仓库根目录的 [LICENSE](LICENSE) 及各素材目录内的许可证文件为准。
+
+仓库中如含第三方代码、字体、工具或其原始声明，应继续遵守各自的许可与署名要求；这些内容不因本仓库的素材许可而改变。
+
+想了解更多技术记录，可查看 [Live2D 状态说明](LIVE2D-STATUS.md)、[单页验收记录](AVD-ACCEPTANCE-2026-12-25.md) 和 [像素桌宠说明](VERIFICATION.md)。

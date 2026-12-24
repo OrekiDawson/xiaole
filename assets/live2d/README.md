@@ -8,9 +8,9 @@
 assets/live2d/
 ├─ README.md（本说明）
 ├─ source/
-│  ├─ character-art/          原创立绘源稿、分层 PNG、合成 PNG、RGB8 PSD、层序/关节与重建脚本（流萤）
+│  ├─ character-art/          原创立绘源稿、分层 PNG、合成 PNG、RGB8 PSD、层序/关节与重建脚本
 │  ├─ mochi-project/deepy-boy.mochi/  Mochi Maker 0.1.1 源工程（不含 .mochi-cache）
-│  └─ rig/                    rig-01…04 绑定命令、绑定交付记录、验证初绑脚本（扶摇）
+│  └─ rig/                    rig-01…04 绑定命令、绑定交付记录、验证初绑脚本
 ├─ packages/
 │  └─ xiaojingtong-live2d-1.1.0-rc.1/character/  解包后的运行资源（与 ZIP 一致）
 └─ dist/
