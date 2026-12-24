@@ -2,6 +2,8 @@
 
 日期：2026-12-25（Asia/Hong_Kong）｜主机：Oreki-Desktop｜执行：听雨（唯一 AVD/ADB 操作人）｜验收器实现：扶摇。
 
+> 后续（2026-12-25）：Windows 正式 DSH Go 2.3.0+12230019 已由电脑Codex另做实跑——ZIP 导入、伙伴名单手动往返切换与恢复鲸鱼娘 PASS；舞台显示 FAIL（导入前鲸鱼娘与导入后小鲸童均报 Null check 加载错误），表情/动作 NOT RUN。见 [Windows 验收记录](../../evidence/live2d-windows-2026-12-25/README.md)。本报告仍只记录当时的 Android 单页测试环境，正式客户端最新口径以该记录与 `LIVE2D-STATUS.md` 为准。
+
 ## 结论
 
 - **PASS（仅 Android x86_64 单页面验收器）**：最终验收版 APK 在真实运行的 WHPX 加速 AVD（Android 14 / API 34 / x86_64）中安装、启动、导入最终候选 ZIP、真实 WebView + 官方 stage/runtime 加载并显示小鲸童；5 个舞台 mood、11 个内置 emotion、11 个内置 action 的命令、3 个模型自带表情、3 个模型自带动作、自动呼吸/眨眼采样、自动说话/手动口型均按下列范围实际测试。

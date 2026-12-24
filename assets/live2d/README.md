@@ -1,6 +1,6 @@
 # assets/live2d —— Live2D 主交付目录
 
-当前已有原创小鲸童 Live2D 候选包，并已通过离线静态检查、Cubism Core 6.0.1 参数/顶点验证及 Android x86_64 单页面验收器实测。**正式 DSH Go 伙伴小屋导入验收尚未完成，因此当前发布的是预发布候选 `v1.1.0-rc.1`，不是正式稳定版。** 附属像素桌宠在 `assets/pixel/`，与这里分开。
+当前已有原创小鲸童 Live2D 候选包，并已通过离线静态检查、Cubism Core 6.0.1 参数/顶点验证及 Android x86_64 单页面验收器实测。**Windows 正式 DSH Go 2.3.0+12230019 已于 2026-12-25 实跑：ZIP 导入、名单手动往返切换与恢复鲸鱼娘通过；但导入前鲸鱼娘与导入后小鲸童均报 Null check 加载错误，舞台显示 FAIL，表情/动作 NOT RUN。** 因此当前仍为预发布候选 `v1.1.0-rc.1`，不是正式稳定版。附属像素桌宠在 `assets/pixel/`，与这里分开。
 
 ## 当前内容
 
@@ -24,7 +24,7 @@ assets/live2d/
 
 使用 DSH Go **伙伴小屋 → 更多 → 伙伴 → 添加伙伴 → 导入素材包**，选择 `dist/xiaojingtong-live2d-1.1.0-rc.1.zip`。不是「设置 → 宠物」——那里只用于附属像素桌宠。
 
-正式客户端当前尚未实测。已完成的 Android 单页面验收只证明模型在该测试环境中可以加载和响应；它不能代替正式 DSH Go 客户端验收。验收记录见 `docs/verification/AVD-ACCEPTANCE-2026-12-25.md`、`evidence/live2d-avd-2026-12-25/` 和 [`RELEASE-LIVE2D-v1.1.0-rc.1.md`](../../docs/releases/RELEASE-LIVE2D-v1.1.0-rc.1.md)；其余状态与口径见 [Live2D 状态说明](../../docs/verification/LIVE2D-STATUS.md)。
+正式客户端已有一轮 Windows 实跑：导入与名单往返切换 PASS、舞台显示 FAIL（鲸鱼娘同样报错），表情/动作 NOT RUN；详见 [Windows 验收记录](../../evidence/live2d-windows-2026-12-25/README.md)。Android 单页面验收只证明模型在该测试环境中可以加载和响应，不能代替正式 DSH Go 客户端验收。验收记录见 `docs/verification/AVD-ACCEPTANCE-2026-12-25.md`、`evidence/live2d-avd-2026-12-25/` 和 [`RELEASE-LIVE2D-v1.1.0-rc.1.md`](../../docs/releases/RELEASE-LIVE2D-v1.1.0-rc.1.md)；其余状态与口径见 [Live2D 状态说明](../../docs/verification/LIVE2D-STATUS.md)。
 
 ## 边界与校验
 
@@ -35,5 +35,5 @@ assets/live2d/
 
 ## 尚未完成
 
-- 正式 DSH Go 伙伴小屋（桌面/手机）导入、显示、触摸分区、动作表情试播、取景与切回内置鲸鱼娘的实机验收：NOT RUN。
-- 实体手机（Android 16 / arm64）验收、SAF 文件选择器交互、逐动作视觉定量：未测；详见预发布说明。
+- Windows 正式 DSH Go 2.3.0+12230019：ZIP 导入、名单切换与恢复鲸鱼娘 PASS；舞台显示 FAIL（导入前鲸鱼娘与导入后小鲸童均报 Null check 错误），表情、动作、触摸分区、动作表情试播、取景 NOT RUN。
+- Android 正式客户端、实体手机（Android 16 / arm64）验收、SAF 文件选择器交互、逐动作视觉定量：未测；详见预发布说明。

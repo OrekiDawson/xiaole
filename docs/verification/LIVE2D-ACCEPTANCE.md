@@ -1,6 +1,6 @@
 # 小鲸童 Live2D · 验收口径与操作清单
 
-依据：DSH Go v2.3.3 官方 `docs/live2d/README.md`、`stage.js` 源码（v2.3.0 的 stage.js/float.js 与 v2.3.3 逐字节相同）及疏影的技术研究 `research/live2d-stage-validation.md`、`research/live2d-interaction-matrix.md`（m9k8v 侧文件；本文为其中与验收相关要点的摘要，最终以原文/源码为准）。**状态：Android x86_64 单页面验收器已由听雨在 WHPX 加速 AVD 上实测 PASS（仅测试环境），报告见 [`AVD-ACCEPTANCE-2026-12-25.md`](AVD-ACCEPTANCE-2026-12-25.md)；DSH Go 正式客户端（桌面/手机）导入及正式触摸/切回鲸娘等仍 NOT RUN，详见 §5。**
+依据：DSH Go v2.3.3 官方 `docs/live2d/README.md`、`stage.js` 源码（v2.3.0 的 stage.js/float.js 与 v2.3.3 逐字节相同）及疏影的技术研究 `research/live2d-stage-validation.md`、`research/live2d-interaction-matrix.md`（m9k8v 侧文件；本文为其中与验收相关要点的摘要，最终以原文/源码为准）。**状态：Android x86_64 单页面验收器已由听雨在 WHPX 加速 AVD 上实测 PASS（仅测试环境），报告见 [`AVD-ACCEPTANCE-2026-12-25.md`](AVD-ACCEPTANCE-2026-12-25.md)；Windows 正式 DSH Go 2.3.0+12230019 已于 2026-12-25 实跑：ZIP 导入、名单手动往返切换与恢复鲸鱼娘 PASS，舞台显示 FAIL（导入前鲸鱼娘与导入后小鲸童均报 Null check 错误），表情/动作 NOT RUN；Android 正式客户端仍 NOT RUN。详见 §5 与 [Windows 验收记录](../../evidence/live2d-windows-2026-12-25/README.md)。**
 
 ## 1. 包与共存
 
@@ -31,7 +31,7 @@
 
 源码观察：在已有健康角色时，从「添加伙伴」导入坏包，**错误可能不显示在 stage 页**；验收必须同时核对当前角色及角色列表是否被替换/保留，不能只看成功弹窗或错误弹窗。出现失败时保留 App 实际文案/detail 与界面截图，记为 FAIL 或 BLOCKED；不要自行清理用户现有素材。
 
-手机/桌面 App 自身界面由持有 GUI 的验收人观察；听雨不读取/操作受限的 DSH Go 自身界面（此前经用户同意的桌面自动化也因窗口无法前台、无授权而被阻塞）。Android 单页面验收器已实测（见 §5）；正式 DSH Go 客户端操作级验收共约 10 步（疏影文档 §6）仍待有 GUI 的验收人执行。
+手机/桌面 App 自身界面由持有 GUI 的验收人观察；听雨不直接操作 DSH Go 自身界面（此前经用户同意的桌面自动化也因窗口无法前台、无授权而被阻塞）。2026-12-25 电脑 Codex 已在 Oreki-Desktop 的 Windows 正式 DSH Go 2.3.0+12230019 上实跑，并将截图交听雨核对归档；Android 正式客户端与其余交互项仍待有 GUI 的验收人执行。Android 单页面验收器已实测（见 §5）。
 
 ## 5. 验收层级（必须分开写）
 
@@ -41,7 +41,7 @@
 | 最终候选实际 Core 加载 + 参数变形/动作 | **PASS（扶摇自测 + 听雨 AVD 复现加载/渲染）** | Core 6.0.1；AVD ready 报 50 网格/20 参数/3 表情/3 动作；疏影双网格 smoke 仍只是工具链验证，不是交付 |
 | Android x86_64 单页面验收器（扶摇实现最终验收版；听雨在 WHPX AVD 加 ADB 实测） | **PASS（仅单页；2026-12-25）** | 最终 APK SHA `c38c2118…e9e1`；候选 `ca317cea…c8cc`；已完成安装/导入/渲染/5 mood/11 emotion/11 action 命令/3+3 native/自动呼吸眨眼与口型采样，并在测试后关 AVD。证据 `AVD-ACCEPTANCE-2026-12-25.md`、`evidence/live2d-avd-2026-12-25/`；runtime/APK 仅本地。单页通过 ≠ 正式客户端通过 |
 | DSH Go 正式客户端导入（Android） | NOT RUN | 需有 GUI 的验收人按本节步骤实际观察并记录版本/提示/显示/互动/切回鲸娘 |
-| DSH Go 桌面客户端导入（2.3.0） | NOT RUN | 桌面窗口当前无法前置；扶摇只读检查记录 `workbench/DSH-GO-DESKTOP-VALIDATION.md` |
-| 发布到独立 Live2D Release | NOT RUN | 直到真实模型产生、验证并验收；不覆盖附属像素 Release |
+| DSH Go 桌面客户端（2.3.0+12230019，Windows 11 10.0.26300） | **FAIL（导入/切换 PASS；舞台 FAIL）** | 2026-12-25 实跑：「她 → 伙伴 → 添加伙伴 → 导入素材包」导入 `v1.1.0-rc.1` ZIP 成功并自动选中「小鲸童 Deepy Boy」；手动切回鲸鱼娘、再切小鲸童、最终恢复鲸鱼娘通过，候选留在列表。舞台显示 FAIL：导入前鲸鱼娘、导入后小鲸童均报「角色加载失败（Null check operator used on a null value），试试重新导入素材包。」，重试仍失败；表情、动作、触摸、取景 NOT RUN。证据：[Windows 验收 README](../../evidence/live2d-windows-2026-12-25/README.md) 与同目录 8 张截图。 |
+| 发布到独立 Live2D Release | **已发布预发布 `v1.1.0-rc.1`（非稳定版）** | 候选包与源工程已发布为 Pre-release；Windows 舞台 FAIL 未解决前不升正式稳定版，不覆盖附属像素 Release |
 
 **任何一层通过都不能替代另一层；未实测不写 PASS。**

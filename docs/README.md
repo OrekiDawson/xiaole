@@ -20,6 +20,7 @@
 - [Live2D 主交付状态](verification/LIVE2D-STATUS.md)
 - [Live2D 验收口径与操作清单](verification/LIVE2D-ACCEPTANCE.md)
 - [Android x86_64 单页验收报告](verification/AVD-ACCEPTANCE-2026-12-25.md)
+- [Windows 正式 DSH Go 实机验收记录（2026-12-25）](../evidence/live2d-windows-2026-12-25/README.md)
 - [像素桌宠验收记录](verification/VERIFICATION.md)
 - [像素桌宠验收清单](verification/CHECKLIST.md)
 - [v1.0.0 素材清单与历史哈希](verification/ASSET-MANIFEST.md)
