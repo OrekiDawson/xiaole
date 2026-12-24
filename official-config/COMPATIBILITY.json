@@ -1,0 +1,27 @@
+{
+  "package": "deepy-boy-companion",
+  "status": "awaiting-produced-assets",
+  "validatedAgainst": {
+    "application": "DSH Go",
+    "version": "2.3.0"
+  },
+  "officialCapabilitiesConfirmed": [
+    "pixel pet schema-1 ZIP import from Settings > Pets > Import",
+    "pet pack validation by bundled pet_pack_check.py",
+    "Live2D companion ZIP import in the companion house",
+    "creative workshop discovery and ZIP submission"
+  ],
+  "pixelPet": {
+    "schema": 1,
+    "archive": "assets/pixel/deepy-boy-pet.zip",
+    "requiredRootFiles": ["pack.json", "PNG sprite sheets referenced by pack.json"],
+    "validation": "pet_pack_check.py <unpacked-pet-directory> --compat-reactions"
+  },
+  "live2dCompanion": {
+    "status": "not-produced",
+    "requiredPaths": ["character/character.json", "character model3.json and moc3", "character textures", "runtime/"],
+    "note": "Original SVG design drafts are not importable Live2D assets and are intentionally not represented as an archive."
+  },
+  "reason": "The pixel archive is produced by the material task and must pass structural validation before import. A compiled Live2D package is not available.",
+  "nextAction": "Add the pixel archive file name, checksum, parse result and import result to VERIFICATION.md after delivery."
+}
