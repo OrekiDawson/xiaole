@@ -225,6 +225,14 @@
       "note": "1016×870；同一相机/尺度的代表姿态、尾低/尾高两极限及正视/纵向剖示/俯视。听雨实际打开两图并放大，独立复算 3600 姿态：车尾俯仰 -2.9966°~+2.9962°，Q销中心相对固定罩上沿 -0.35/+0.11（示意单位），P–Q=1.14、O–P=0.23、A–Q=4.4，指定净距均为正。几何参考审阅通过：A 一根横轴、两处固定支承与绿色套筒，O/P 盘轴与偏心销，Q 双叉耳随车身在罩顶净开口内运动，紫色内裙随车身与蓝色固定罩搭接，轴均沿Y、同一透视；简化模型不代表任意部件全碰撞或制造/安全验收，D2 静态美术仍未通过。主分支合并 38336ae。"
     },
     {
+      "id": "EXP-D2GEOM-JOINT-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-geometry/kiddie-ride-d2-joint-detail.png",
+      "bytes": 94727,
+      "sha256": "686af729e5019d725b822b64621669578db95283ab2fc1fe2e18ae4fe527bbbf",
+      "status": "D2 车底局部放大剖示（Q 双叉耳与远侧驱动舱；补充几何参考，非成品）",
+      "note": "1100×650；左图 Q 局部正视清楚画出两只耳板、贯穿三件的 Q 横销和夹在中间的连杆上端；右图远侧壁剖示低位接口，罩壁绕开固定减速箱，箱体接底座，罩顶另保留净开口。听雨实际打开放大核对：解决六视图中 Q 较难读成单块、驱动舱接口未剖示的补充，与 EXP-D2GEOM-REF/REVIEW-01 同套三维几何一致；仍为示意比例，不是任意部件全碰撞、制造/安全验收或成品。主分支合并 c496187（分支 art/phone-kiddie-ride-joint-detail 的 4badfcb）。"
+    },
+    {
       "id": "EXP-GPTIMG-01",
       "path": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
       "bytes": 2070205,
