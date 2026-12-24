@@ -69,6 +69,8 @@
 
 实测离线预检：候选02底图 SHA-256 一致，结构参考哈希与 `offline-preflight.json` 一致；全幅 1952×2080 RGBA，二值允许区外 RGBA 四通道与候选02逐像素一致；脸与车底特写分别是全幅 (765,55)–(1185,465) 与 (470,1175)–(1850,1668) 的裁切。三参考为候选02、HEAD-ARK55-01、`d2-edit-geometry-reference.png`；记录参数 `gpt-image-2`、`quality=high`、`size=auto`、`n=1`、`output_format=png`，`request_sent=false`。**正式 KimiArena 精修尚未执行，精修图静态机械验收 NOT RUN；补绘不是新候选、定稿或放行，仍须按几何门槛审阅真实回图。**
 
+**提示词与判读口径修订（2026-12-25，`f55d289`）**：只改 `prompt.txt`、本目录 README 与 `offline-preflight.json` 的请求 prompt；三张参考图、掩模、定位补绘与校样原字节未变。Q 处要求精修图放大后依次读出近侧耳板、夹在两耳之间的杆端与销身、远侧耳板及远耳外侧短销端；两耳同属活动车架叉座，叉座与净开口和侧窗框留出边界。远侧驱动舱要求固定支座贴合底座、O 轴穿过罩壁固定轴承座（座圈遮住罩壁收口线），减速箱位于罩壁和座圈之后、舱顶低于活动内裙。听雨核对 `prompt.txt` 正文完整包含于 JSON `request.prompt`（外层仅参考说明头），三张参考哈希、`request_sent=false`、`status=OFFLINE_PREFLIGHT`、`quality=high`、`size=auto`、`n=1`、`output_format=png` 均与上一版一致，已合并 master `f8d7a89`。这些是待用编辑提示与精修回图的判读口径，不代表当前参考或定位校样已经证明那些细节；正式精修与静态机械验收仍 NOT RUN。
+
 ## 说明
 
 - 已确认的固定基准按确认范围生效（当前 `HEAD-ARK55-01` 锁定整个头部形象，但不代表其他未确认设计通过）；后续动作、道具与绑定须记录所基于的基准版本。新的确认须有用户明确范围。
