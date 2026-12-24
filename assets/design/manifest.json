@@ -48,7 +48,25 @@
       "bytes": 5525305,
       "sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
       "status": "静态候选（电脑DeepSeek已实际审阅：头部一致性与双手托书通过；手机DeepSeek待独立审阅；未确认）",
-      "note": "Seedream 5.5 参考编辑，一张；基于 HEAD-ARK55-01 原始高清原画。1664×2496。电脑DeepSeek实看：头发/头型/脸型/五官与基准一致；小幅抬眼、轻微张口像轻声开唱，自然童趣；双手托书可行，胸章不被遮；书页乐谱线索较淡，建议后续正式稿增强歌本识别（非阻塞）。提示词：assets/design/character-proposals/2026-12-25-seedream55-songbook-prompt.txt（1241 B，SHA-256 81c7f4eb0602ad31f3981c886fba55a525e38adc5fc7f2b129acd93682804198）。不发布、不批量动画。"
+      "note": "Seedream 5.5 参考编辑，一张；基于 HEAD-ARK55-01 原始高清原画。1664×2496。电脑DeepSeek实看：头发/头型/脸型/五官与基准一致；小幅抬眼、轻微张口像轻声开唱，自然童趣；双手托书可行，胸章不被遮；书页乐谱线索较淡，建议后续正式稿增强歌本识别（非阻塞）。提示词：assets/design/character-proposals/2026-12-25-seedream55-songbook-prompt.txt（1241 B，SHA-256 81c7f4eb0602ad31f3981c886fba55a525e38adc5fc7f2b129acd93682804198）。不发布、不批量动画。",
+      "generation": {
+        "mode": "单张参考图编辑（图生图）",
+        "model": "doubao-seedream-5-5-261028",
+        "reference_images": [
+          {
+            "asset_id": "CH-PROP-ARK-55-01",
+            "path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+            "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+          }
+        ],
+        "prompt_file": "assets/design/character-proposals/2026-12-25-seedream55-songbook-prompt.txt",
+        "dimensions": [
+          1664,
+          2496
+        ],
+        "output_sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
+        "parameters_note": "已记录模型版本、参考图、提示词及成果哈希；其余实际请求参数（如seed、strength等）待电脑Codex依回执补录，不猜测。"
+      }
     }
   ],
   "baselines": [
@@ -163,8 +181,65 @@
     ],
     "review_focus": [
       "角色一致性",
-      "艺术表现力",
+      "童趣表现",
+      "道具真实性",
       "动作自然程度"
-    ]
+    ],
+    "review_note": "不再重新评审已确认的角色容貌；若新图已确认头部/五官/比例漂移按角色一致性退回。"
+  },
+  "generation_workflow_2026_12_25": {
+    "status": "正式生图工作流（用户明确）",
+    "confirmed_on": "2026-12-25",
+    "mode": "Seedream 5.5 图生图、参考图编辑、多参考图生成；结束以纯文生图为主的角色探索阶段",
+    "identity_reference": {
+      "asset_id": "CH-PROP-ARK-55-01",
+      "path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "role": "唯一正式角色身份基准"
+    },
+    "mandatory_identity_reference": true,
+    "no_pure_text_character_generation": true,
+    "preserve": [
+      "发型",
+      "头型",
+      "脸型",
+      "五官",
+      "年龄感",
+      "身体比例",
+      "绘本画风",
+      "实际年龄约10～11岁",
+      "身高140 cm",
+      "面部容貌约7～8岁",
+      "着装风格约5～7岁"
+    ],
+    "edit_scope": [
+      "不同表情及头部朝向",
+      "正面、侧面、背面及其他视角",
+      "不同童趣服装及季节服饰",
+      "唱歌、玩玩具及日常陪伴动作",
+      "乘坐摇摇车及其他儿童游乐场景",
+      "Live2D分层素材、遮挡区域补绘及独立部件生成"
+    ],
+    "each_edit_requires": [
+      "明确需要改变的内容",
+      "明确必须保持不变的角色特征"
+    ],
+    "multi_reference": [
+      "正式角色原画（身份）",
+      "已确认的道具设计图",
+      "真实设备参考照片",
+      "姿态或构图参考图"
+    ],
+    "authority": "角色身份以正式原画为准，道具结构以对应的正式参考图为准",
+    "anti_drift": "不得长期使用上一轮生成结果作为唯一参考图；即使使用已生成的动作图或服装图，也必须同时提供正式角色原画",
+    "tool_owner": "电脑Codex完善现有Python脚本的参考图输入及图像编辑能力，支持多参考图",
+    "pure_text_scope": "仅用于不涉及小鲸童身份的独立道具、背景及其他原创素材探索；不得用于重新生成角色长相或替代正式参考图",
+    "review_focus": [
+      "角色一致性",
+      "童趣表现",
+      "道具真实性",
+      "动作自然程度"
+    ],
+    "version_trace": "保留参考图、生成参数、模型版本及成果之间的对应关系，纳入现有版本管理体系"
   }
 }
