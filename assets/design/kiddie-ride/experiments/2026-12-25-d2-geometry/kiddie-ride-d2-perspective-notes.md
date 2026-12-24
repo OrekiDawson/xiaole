@@ -1,7 +1,3 @@
-  File "<stdin>", line 4
-    assert all(ord(c)>=32 or c in ('
-                                   ^
-SyntaxError: unterminated string literal (detected at line 4)
 # D2 摇摇车车底透视校样
 
 本组图用于局部精修和逐项复核。采用 [R2 结构基准](../../kiddie-ride-d2-structure-r2.png) 的 A/O/P/Q 点位、传动解和护罩开口，以及 [rev2 补绘对照](../2026-12-25-d2-r2-seedream/kiddie-ride-d2-mechanism-correction-guide-rev2.png) 的前后极位口径。坐标沿用 R2 源码，X 从车头指向车尾，Y 向横向，Z 向上。A、O、P、Q 的销轴均沿 Y，连杆中心运动位于 X–Z 平面。
@@ -14,4 +10,4 @@ SyntaxError: unterminated string literal (detected at line 4)
 
 局部编辑目标采用候选 02 高清原图，角色身份继续参考 HEAD-ARK55-01。透视参考用于车底空间关系，原图用于鲸鱼车壳轮廓、配色、角色、服装和玩具。保留编辑区域外的像素时，需将精修得到的局部与原图合成并核对接缝。
 
-同目录两份 Python 源文件配合使用。装有 Pillow 时，运行 python kiddie-ride-d2-perspective.py --font <支持简体中文的字体路径>；字体合集可用 --font-index 指定简体中文字形。两张 PNG 及计算记录会在脚本所在目录生成。
+同目录两份 Python 源文件配合使用。装有 Pillow 时，运行 `python kiddie-ride-d2-perspective.py --font <支持简体中文的字体路径>`。字体合集可用 `--font-index` 指定简体中文字形。两张 PNG 及计算记录会在脚本所在目录生成。
