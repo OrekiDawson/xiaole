@@ -230,7 +230,18 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
    ZIP entries: 23 | zip bytes: 85105 | sha256: eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591
    ```
 
-3. **视觉检查**：22 段动画逐帧渲染成预览图并人工查看；`preview/xiaojingtong_overview.png` 为 22 段各选一帧的总览海报（中文标注），`preview/xiaojingtong_demo.gif` 为循环演示动图；`preview/anim_*.png` 为每段动画的逐帧接触表。
+3. **补充静态核对**（`tools/static_check.py`，按官方 v2.3.3 文档硬限制逐项检查，输出存 `dist/static_check.txt`）：
+
+   ```text
+   PASS zip: 85105 bytes (<=64MiB), 23 entries (<=256), stored+deflated, no dirs/encryption/symlink/traversal/duplicate names
+   PASS pack.json: 22662 bytes (<=256KiB), UTF-8 without BOM, no duplicate keys, depth 5 (<=60)
+   PASS geometry: all integers; 22 sheets <=64; compressed total 99260 bytes <=48MiB; each <=8MiB, side <=4096, decoded <=16MiB, no APNG chunks
+   PASS references: official 11 states all present + roam listed like built-in packs; tiers/reactions/idlePool/bonus/roam/hitBoxes references all exist; reactions are plain strings; all timings integers
+   ```
+
+   说明：`states` 里除官方 11 态外还列了 `roam: ["roam"]`——与官方内置 `whale-girl`、`deepy-whale` 的 pack.json 完全同一写法；`roam` 的绑定以 `roam` 配置项为准，不是新增状态名。官方规则允许未知状态名（不会被选中），官方内置包也如此写；`pet_pack_check.py` 通过。
+
+4. **视觉检查**：22 段动画逐帧渲染成预览图并人工查看；`preview/xiaojingtong_overview.png` 为 22 段各选一帧的总览海报（中文标注），`preview/xiaojingtong_demo.gif` 为循环演示动图；`preview/anim_*.png` 为每段动画的逐帧接触表。
 
 ### 未做（需由整合/验收方或用户在有界面的 DSH Go 中完成）
 
@@ -251,6 +262,7 @@ xiaojingtong-pet/
 │  ├─ xiaojingtong/               解包后的包（pack.json + 22 张图集 PNG）
 │  ├─ build_report.json           构建度量报告（锚点/命中框/每段帧数与 catch）
 │  ├─ verify_report.txt           回放校验输出与 ZIP SHA-256
+│  ├─ static_check.txt            补充静态核对（zip 安全/JSON/整数几何/引用）输出
 │  └─ SHA256SUMS.txt              所有交付文件的 SHA-256 清单
 ├─ preview/
 │  ├─ xiaojingtong_overview.png   22 段总览海报（中文）
@@ -264,6 +276,7 @@ xiaojingtong-pet/
    ├─ anims.py                    ★ 22 段动画的逐帧编剧（姿势、位移、表情、特技）
    ├─ build_pet.py                组装 pack.json + 去重图集 + ZIP + 度量
    ├─ verify_pack.py              从 ZIP 回放逐像素校验
+   ├─ static_check.py             官方 v2.3.3 硬限制的补充静态核对
    ├─ poster.py                   总览海报 + 演示 GIF
    ├─ shot.py / preview.py        预览工具
    └─ review_report.py / dump_meta.py  度量导出小工具
@@ -275,6 +288,7 @@ xiaojingtong-pet/
 python tools\build_pet.py
 python "C:\Users\Oreki\AppData\Local\Programs\DSH Go\data\flutter_assets\assets\skills\pet-theme\pet_pack_check.py" dist\xiaojingtong --compat-reactions
 python tools\verify_pack.py
+python tools\static_check.py
 python tools\poster.py
 ```
 

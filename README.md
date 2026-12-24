@@ -159,9 +159,10 @@ deepy-boy/
 | 检查 | 方法 | 结果 |
 |---|---|---|
 | 官方格式门禁 | DSH Go 自带 `pet-theme/pet_pack_check.py dist\xiaojingtong --compat-reactions` | ✅ `PASS: the pack passes the import checks (old-app reactions)` |
+| 补充静态核对 | `tools/static_check.py`（官方 v2.3.3 硬限制：zip 安全、UTF-8 无 BOM、JSON 深度/重复键、NFC/casefold、整数几何、官方状态名与全部引用、APNG/体积） | ✅ PASS（`dist/static_check.txt`）：23 条目、无目录/加密/符号链接/穿越；`pack.json` 22662 字节、depth 5；22 图集合计 99260 字节；引用全部存在 |
 | ZIP 回放一致性 | `tools/verify_pack.py`：只读 ZIP 切格贴回画布，与引擎输出逐像素比对 | ✅ `REPLAY PASS: 22 animations, 226 frames ... pixel-identical`；23 条目，85,105 字节，SHA-256 `eb470b46…f3a591` |
 | 视觉一致性 | 22 段逐帧渲染 + 海报/GIF 人工检查；全角色共用绘制引擎与色板 | ✅ 外观、蓝白连帽衫、鲸鱼圆章、短裤、白袜、运动鞋与比例在各动画保持一致（详见 `assets/pixel/.../README.md`） |
-| 设计源稿结构 | 7 SVG 自房间完整 base64 还原（3978 字节 tgz → 7 SVG + `ASSET-NOTES.md`），dsh 审阅并标注不可导入 | ✅ 仅作设计源稿；**不是可导入伙伴** |
+| 设计源稿结构 | 7 SVG 自房间完整 base64 还原（3978 字节 tgz → 7 SVG + `ASSET-NOTES.md`），还原 tgz 的 SHA-256 与 dsh 持有的原件一致（`83739dc4…ff1975`）；dsh 审阅并标注不可导入 | ✅ 仅作设计源稿；**不是可导入伙伴** |
 | **DSH Go App 内实际导入、角色显示、动画与状态切换** | 需在 DSH Go 桌面客户端手动点导入并观察 | ⚠️ **尚未实测**：听雨的桌面自动化访问审批超时；本仓库不声称已完成 App 内验收。待完成项与自测步骤见 `VERIFICATION.md` 与 `CHECKLIST.md` |
 
 > 诚实声明：截至目前，我们可以证明的是「成品 ZIP 符合官方 schema 1 与校验器全部导入前门禁、图集回放逐像素无损、预览由真实帧生成」。**尚未证明**「已在 App 内点击导入并看到角色显示/切换」——这一步需要 App 交互或人工验收，不得写成已完成。

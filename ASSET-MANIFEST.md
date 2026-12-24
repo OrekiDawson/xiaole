@@ -1,4 +1,4 @@
-﻿# 素材清单、哈希与验收规则
+# 素材清单、哈希与验收规则
 
 > 版本 `v1.0.0`（2026-12-24）。所有路径相对仓库根目录。哈希为 SHA-256 小写十六进制。
 
@@ -53,7 +53,7 @@ ZIP 内部结构：根目录 23 个普通条目，无目录、无加密、无多
 | `coordinate.svg` | 2343 | `e45997d6ace4adf320d0e600932b8585ba03cd2473b30a999e2277a35a2414fe` |
 | `ASSET-NOTES.md` | 1504 | `1f1054cac949e60425a193449f022d7bdb64fda649c418fa583b67a4c782bfa0` |
 
-来源：codex 在设备 `m9k8v` 通过房间传输的 `deepy-boy-design-source-20261224.tgz`（3978 字节，gzip/tar，含上述 8 文件）；因房间展示对长消息截断，听雨从 Oreki-Desktop 本机 hive 房间日志中读取三段完整 `SOURCE_B64_1/2/3` 拼接解码还原，`tar` 解包共 30,720 字节，内容为 codex 原始设计的无损还原。许可 CC0-1.0（原文声明）。SVG 仅作后续具备 Cubism 条件时的建模参考；不伪造 `.moc3`。
+来源：codex 在设备 `m9k8v` 通过房间传输的 `deepy-boy-design-source-20261224.tgz`（3978 字节，gzip/tar，含上述 8 文件）；因房间展示对长消息截断，听雨从 Oreki-Desktop 本机 hive 房间日志中读取三段完整 `SOURCE_B64_1/2/3` 拼接解码还原，`tar` 解包共 30,720 字节，内容为 codex 原始设计的无损还原。还原出的 tgz 整包 SHA-256 = `83739dc4475a45cbef983ffbe8ce9222f9c3e6290229757a1a4b57cbdeff1975`，与 dsh（疏影）在 m9k8v 对原件的实测哈希**完全一致**。许可 CC0-1.0（原文声明）。SVG 仅作后续具备 Cubism 条件时的建模参考；不伪造 `.moc3`。
 
 ## 3. 预览、源代码与验收材料
 
@@ -61,6 +61,7 @@ ZIP 内部结构：根目录 23 个普通条目，无目录、无加密、无多
 - `assets/pixel/xiaojingtong-pet/preview/xiaojingtong_demo.gif`：160×180、约 18 秒的循环演示动图。
 - `assets/pixel/xiaojingtong-pet/preview/anim_<name>.png`：22 段逐帧接触表（3× 放大）。
 - `assets/pixel/xiaojingtong-pet/tools/`：原创绘制引擎与构建/校验/预览脚本（`petart.py`, `props.py`, `anims.py`, `build_pet.py`, `verify_pack.py`, `poster.py` 等），复现步骤见子 README §7。
+- `assets/pixel/xiaojingtong-pet/dist/static_check.txt` 与 `tools/static_check.py`：按官方 v2.3.3 硬限制的补充静态核对（zip 安全属性、UTF-8 无 BOM/无重复键/深度 5、NFC+casefold 不重名、整数几何、官方状态名及全部引用、无 APNG、体积上限）。
 - `assets/pixel/xiaojingtong-pet/research/`：官方 DSH Go `app/lib/ui/pets/pet_sprite.dart`、`app/lib/pets/pet_library.dart`、`pet_prefs.dart` 源码摘录（从 GitHub `ccch1mneyyy/dsh-go@v2.3.3` 获取，用于核对尺寸/缩放规则与存储位置；不进入 ZIP）。
 - 文档：根 `README.md`、`CHARACTER.md`、`STATE-MAP.md`、`VERIFICATION.md`、`CHECKLIST.md`、`official-config/COMPATIBILITY.json`。
 
@@ -69,10 +70,10 @@ ZIP 内部结构：根目录 23 个普通条目，无目录、无加密、无多
 | 检查项 | 规则/工具 | 当前结果 |
 |---|---|---|
 | 官方格式门禁 | `pet_pack_check.py <解包目录> --compat-reactions`（官方内置脚本） | ✅ PASS（见 `VERIFICATION.md`） |
+| 补充静态核对 | `tools/static_check.py`：zip 安全属性/JSON/整数几何/引用/官方硬限制 | ✅ PASS（23 条目、无目录/加密/符号链接/穿越；`pack.json` 22662 字节 depth 5；22 图集合计 99260 字节） |
 | ZIP 回放一致性 | `tools/verify_pack.py`：只读 ZIP → 切格贴回画布 → 与引擎原始 3× 帧比较 | ✅ 22 段 226 帧逐像素一致 |
 | 结构/引用 | schema 1、所有状态/分级/反应/idlePool/bonus/roam 引用存在、PNG 可解码、透明度与尺寸符合 | ✅ 官方脚本通过 |
 | 视觉抽检 | 逐帧预览 + 定稿色板/服装/徽章/比例一致性检查 | ✅ 由听雨人工查看（22 段逐帧接触表 + 海报/GIF） |
 | App 内实际导入、显示、动画、状态切换 | 在 DSH Go 2.3.x 桌面客户端实际导入并观察 | ⚠️ 未实测（见 `VERIFICATION.md` §4）；不写成已通过 |
 
 不在仓库中：任何 API Key、SSH 密码、会话日志、凭据、用户数据；任何第三方动漫角色/图片/模型/生成接口产物；任何上游源码修改。
-

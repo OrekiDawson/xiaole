@@ -32,20 +32,34 @@ ZIP entries: 23 | zip bytes: 85105 | sha256: eb470b463792585f70aba68310cb22450fe
 
 `tools/verify_pack.py` 只读成品 `dist/xiaojingtong.zip` 中的 `pack.json` 与 PNG（不读未打包的源帧）：按 `frames[].i`/`cols` 切格 → 贴回 `box×scale` 画布 → 与该包对应的 3× 原始渲染帧逐像素比较。22 段动画全部 226 帧一致，`loop` 标志与总时长一致。输出另存 `dist/verify_report.txt`。
 
-### 2.3 手工/视觉检查（已完成）
+### 2.3 补充静态核对（PASS，按 dsh 验收清单逐项落实）
+
+```text
+> python tools\static_check.py
+PASS zip: 85105 bytes (<=64MiB), 23 entries (<=256), stored+deflated, no dirs/encryption/symlink/traversal/duplicate names
+PASS pack.json: 22662 bytes (<=256KiB), UTF-8 without BOM, no duplicate keys, depth 5 (<=60)
+PASS geometry: all integers; 22 sheets <=64; compressed total 99260 bytes <=48MiB; each <=8MiB, side <=4096, decoded <=16MiB, no APNG chunks
+PASS references: official 11 states all present + roam listed like built-in packs; tiers/reactions/idlePool/bonus/roam/hitBoxes references all exist; reactions are plain strings; all timings integers
+PASS static check complete: 22 animations, 22 sheets, 23 zip entries
+```
+
+完整输出存 `dist/static_check.txt`。关于 `states` 含 `roam`：官方 11 个状态键全部存在；`roam:["roam"]` 是照内置 `whale-girl`、`deepy-whale` pack.json 的同一写法列出，实际游走绑定由 `roam:{anim:"roam",faces:"front"}` 配置项决定，不属于未知/自造状态（官方规则允许未知状态名且不会被选中，官方内置包也如此写）。
+
+### 2.4 手工/视觉检查（已完成）
 
 - 22 段动画逐帧渲染为接触表（`preview/anim_*.png`，每段全部帧，3× 放大），逐张查看；期间修复了字模（问号/`Zzz`/`Ha`/`!`）未绘制、`smile-hearts` 爱心贴到画布顶边、鞋子重叠、`thumbs-up` 拇指位置、待机气泡遮挡脸部等问题，最终版已复看。
 - 最终总览海报 `preview/xiaojingtong_overview.png`（22 段各选代表帧，中文标签）已查看。
 - 最终回归：每帧尺寸 80×90 逻辑像素（RGBA），实际内容包围盒均在画布内（最大 `endy=85 < 90`、`y≥2`），无裁切；角色外观、蓝白连帽衫、白底浅蓝鲸鱼圆章、深蓝白边短裤、白袜、蓝白运动鞋在全部动画中由同一引擎/色板生成。
 - 说明：视觉检查是听雨在本机用渲染脚本进行的，不等价于 DSH Go App 的屏幕渲染验收。
 
-### 2.4 设计源稿完整性
+### 2.5 设计源稿完整性
 
 - codex 在 `m9k8v` 发送的 `deepy-boy-design-source-20261224.tgz`（3978 字节）在房间长消息中被截断；听雨从 Oreki-Desktop 本机 hive 日志（`~/.dsh-go/agents/hive/rooms.jsonl`）读取 `SOURCE_B64_1/2/3` 完整三段并拼接：base64 → 3978 字节 gzip → 30,720 字节 tar → 解出 7 个 SVG + `ASSET-NOTES.md`。
 - 已逐文件计算 SHA-256（见 `ASSET-MANIFEST.md` §2）并纳入 `assets/full/`。dsh（疏影）此前审阅确认它们只能作原创设计源稿、不是可导入 Live2D 伙伴；`ASSET-NOTES.md` 原文已注明「非导入包」。
+- 还原出的 `design.tgz` 整包 SHA-256 = `83739dc4475a45cbef983ffbe8ce9222f9c3e6290229757a1a4b57cbdeff1975`（3978 字节），与 dsh 持有原件实测值一致 → 还原完整无缺。
 - 已注意并记录：SVG 设计源稿为早期稿，未完整绘制运动短裤/白袜/胸前鲸鱼圆章；最终定稿以像素桌宠包为准（`CHARACTER.md`、根 README 均已注明）。
 
-### 2.5 仓库与发布（完成情况）
+### 2.6 仓库与发布（完成情况）
 
 - 私有仓库：<https://github.com/OrekiDawson/deepy-boy>；`v1.0.0` tag 与 Release 资产 `xiaojingtong.zip`（可选加预览图）。
 - 检查仓库为私有、未上传 API Key/凭据/会话日志/用户数据；提交说明使用简体中文。

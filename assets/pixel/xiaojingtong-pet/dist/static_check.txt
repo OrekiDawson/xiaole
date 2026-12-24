@@ -1,0 +1,5 @@
+PASS zip: 85105 bytes (<=64MiB), 23 entries (<=256), stored+deflated, no dirs/encryption/symlink/traversal/duplicate names
+PASS pack.json: 22662 bytes (<=256KiB), UTF-8 without BOM, no duplicate keys, depth 5 (<=60)
+PASS geometry: all integers; 22 sheets <=64; compressed total 99260 bytes <=48MiB; each <=8MiB, side <=4096, decoded <=16MiB, no APNG chunks
+PASS references: official 11 states all present + roam listed like built-in packs; tiers/reactions/idlePool/bonus/roam/hitBoxes references all exist; reactions are plain strings; all timings integers
+PASS static check complete: 22 animations, 22 sheets, 23 zip entries
