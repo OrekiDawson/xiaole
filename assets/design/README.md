@@ -61,6 +61,14 @@
 
 **补充剖示（2026-12-25，提交 `4badfcb`）**：手机Codex追加 [Q 双叉耳与远侧驱动舱放大剖示](kiddie-ride/experiments/2026-12-25-d2-geometry/kiddie-ride-d2-joint-detail.png)（1100×650，94,727 B，SHA-256 `686af729e5019d725b822b64621669578db95283ab2fc1fe2e18ae4fe527bbbf`）及同目录 `kiddie-ride-d2-joint-detail.py`（4,280 B，SHA-256 `6a4b7e40a165aff7fafddab518ce4cbef86d46e3f05f251471d482b3d6566941`），听雨实看后并入 master `c496187`，manifest 登记 `EXP-D2GEOM-JOINT-01`。左图正视清楚分开左右两只耳板、贯穿耳板与连杆上端的 Q 横销、夹在两耳之间的杆端；右图为远侧壁纵剖：低位接口给固定减速箱让位，罩壁绕开箱体，箱体与底座相连，罩顶另有净开口。它与主审阅校样同一套三维关系，回应“Q 易读成单块”和“远侧驱动舱接口未剖示”的补充意见；仍为示意比例，不是实体全碰撞、制造/安全验收或成品。
 
+### D2 车底定位补绘与离线预检（离线校样，非候选、非成品）
+
+电脑Codex在独立分支 `art/desktop-kiddie-ride-d2-paintover` 提交 `2ccb33d`，新增 `kiddie-ride/experiments/2026-12-25-d2-local-edit/` 13 个文件：定位补绘 SVG、`compose.py`、结构参考合成图、三张掩模、`offline-preflight.json`、`prompt.txt` 与 `paintover-review/` 四张校样；听雨实看后并入 master `69c8845`，manifest 登记 `EXP-D2LOCAL-REF-01`、`EXP-D2LOCAL-PAINTOVER-01`、`EXP-D2LOCAL-CHASSIS-01`、`EXP-D2LOCAL-FACE-01`、`EXP-D2LOCAL-90DP-01`、`EXP-D2LOCAL-MASK-01`。
+
+听雨实际打开[全幅](kiddie-ride/experiments/2026-12-25-d2-local-edit/paintover-review/d2-full.png)、[车底特写](kiddie-ride/experiments/2026-12-25-d2-local-edit/paintover-review/d2-chassis.png)、[脸部](kiddie-ride/experiments/2026-12-25-d2-local-edit/paintover-review/d2-face.png)与 [90dp](kiddie-ride/experiments/2026-12-25-d2-local-edit/paintover-review/d2-90dp-1x.png) 并放大：补绘在原单圆座前部加入远侧支承、横轴与绿色套筒下伸的定位，后部画出 O 盘轴、盘缘内侧的偏心 P、绿色双叉耳夹持 Q 销及连到两端的橙色连杆、随车身的紫色内裙与固定外罩的相对位置，可作后续线上精修的定位参考。**仍只是离线定位校样**：底座上沿与左侧有可见波状接缝、色差和残留；内裙/罩体是平涂块面，笔触与候选02不一致；前部是否确实由一根横轴贯穿两个固定支承仍读不清；远侧驱动舱向左伸出的带筋圆筒与灰色箱体没有明确封闭固定舱接口；内裙与外罩间隙不能确认。
+
+实测离线预检：候选02底图 SHA-256 一致，结构参考哈希与 `offline-preflight.json` 一致；全幅 1952×2080 RGBA，二值允许区外 RGBA 四通道与候选02逐像素一致；脸与车底特写分别是全幅 (765,55)–(1185,465) 与 (470,1175)–(1850,1668) 的裁切。三参考为候选02、HEAD-ARK55-01、`d2-edit-geometry-reference.png`；记录参数 `gpt-image-2`、`quality=high`、`size=auto`、`n=1`、`output_format=png`，`request_sent=false`。**正式 KimiArena 精修尚未执行，精修图静态机械验收 NOT RUN；补绘不是新候选、定稿或放行，仍须按几何门槛审阅真实回图。**
+
 ## 说明
 
 - 已确认的固定基准按确认范围生效（当前 `HEAD-ARK55-01` 锁定整个头部形象，但不代表其他未确认设计通过）；后续动作、道具与绑定须记录所基于的基准版本。新的确认须有用户明确范围。

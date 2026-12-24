@@ -233,6 +233,54 @@
       "note": "1100×650；左图 Q 局部正视清楚画出两只耳板、贯穿三件的 Q 横销和夹在中间的连杆上端；右图远侧壁剖示低位接口，罩壁绕开固定减速箱，箱体接底座，罩顶另保留净开口。听雨实际打开放大核对：解决六视图中 Q 较难读成单块、驱动舱接口未剖示的补充，与 EXP-D2GEOM-REF/REVIEW-01 同套三维几何一致；仍为示意比例，不是任意部件全碰撞、制造/安全验收或成品。主分支合并 c496187（分支 art/phone-kiddie-ride-joint-detail 的 4badfcb）。"
     },
     {
+      "id": "EXP-D2LOCAL-REF-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-local-edit/d2-edit-geometry-reference.png",
+      "bytes": 106887,
+      "sha256": "de7e9e19c52bbd9c1e9365494d87487abaf98782ac636d9a1f538c2f7dfd1062",
+      "status": "D2 局部精修三参考用结构参考图（透视+Q/驱动舱剖示；离线预检用，非成品）",
+      "note": "1100×1036；上半为透视参考、下半为 Q 双叉耳与远侧驱动舱放大剖示，拼作单张 prop 参考。听雨实看与独立源一致。offline-preflight.json 记录候选02（edit）、HEAD-ARK55-01（identity）、本图（prop）的顺序与哈希，请求 model=gpt-image-2、quality=high、size=auto、n=1、output_format=png，request_sent=false。主分支合并 69c8845，分支提交 2ccb33d。"
+    },
+    {
+      "id": "EXP-D2LOCAL-PAINTOVER-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-local-edit/paintover-review/d2-full.png",
+      "bytes": 5087097,
+      "sha256": "286fef4c138b9f19ddbf737ab295783d2455483ae30e7084cfbf96b2eaf15c5f",
+      "status": "D2 车底定位补绘校样全幅（离线，非候选/非成品；正式精修与静态机械验收 NOT RUN）",
+      "note": "1952×2080 RGBA，全不透明；以候选02为底图贴入定位补绘后本地合成。听雨实际打开全幅、车底特写、脸部与90dp并放大：前部新增远侧支承/横轴与绿色套筒的定位意图，后部可见 O 盘轴、偏心 P、Q 双耳夹销及连杆、紫色内裙与固定罩相对位置；但底座上沿和左侧仍有波状接缝、色差和残留，内裙/罩体为平涂块面，笔触与候选02原图不统一；前部双支承是否贯通、远侧驱动舱封闭接口、内外罩间隙均仍不能确认。允许区外与候选02逐像素一致，角色/服装/玩具/车身未改。线上正式精修和静态机械验收未执行。主分支合并 69c8845。"
+    },
+    {
+      "id": "EXP-D2LOCAL-CHASSIS-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-local-edit/paintover-review/d2-chassis.png",
+      "bytes": 655647,
+      "sha256": "ff226f1a257143354acc0e9a9e0d9292c552df6af272673c03260b640c9a39b5",
+      "status": "D2 车底定位补绘车底特写校样（离线定位用，未通过静态机械验收）",
+      "note": "1380×493，全幅 (470,1175)–(1850,1668) 的裁切。听雨放大实看：Q 双耳板与横销已画出可辨夹持，O 盘心与盘缘偏心 P 分开、杆两端分别至 P/Q；前部仍呈旧圆墩式主座配小远座，横轴是否真正贯通两固定座读不清；远侧驱动舱向左伸出的带筋圆筒/灰色箱体无明确封闭舱壁接口，紫色内裙与罩顶间隙未证；底座上沿/左侧有波状接缝和色差、笔触不齐。仅定位参考，不是验收候选。"
+    },
+    {
+      "id": "EXP-D2LOCAL-FACE-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-local-edit/paintover-review/d2-face.png",
+      "bytes": 262018,
+      "sha256": "24bdb3e393b5fbb3fa2bb3ec34a052e82340858128ec37820663a6624b176594",
+      "status": "D2 定位补绘脸部校样（位于允许修改区外，与候选02逐像素一致）",
+      "note": "420×410，取自全幅 (765,55)–(1185,465)。因脸部在合成允许区外，未受本次车底补绘影响；该脸仍是候选02的既有头部，并非 HEAD-ARK55-01 的绘本笔触，不能据此宣称头部/画风通过。"
+    },
+    {
+      "id": "EXP-D2LOCAL-90DP-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-local-edit/paintover-review/d2-90dp-1x.png",
+      "bytes": 16389,
+      "sha256": "cb996d22c6e7b5798f7851bd7483753a1bc1200e431fe8e8dc40a3b0601996fb",
+      "status": "D2 定位补绘 90dp 等效静态缩放校样（非客户端实机）",
+      "note": "90×90 RGBA。用于观察缩小后的轮廓/配色可辨性，不能代替 DSH Go 实机验收；细小机械关系在此尺寸不可辨。"
+    },
+    {
+      "id": "EXP-D2LOCAL-MASK-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-local-edit/masks/d2-mask-preview.png",
+      "bytes": 1034196,
+      "sha256": "fa9d83e0b4356ba84299b6bce0577a6d0947809b59de4f507adf4831cd3899be",
+      "status": "D2 局部精修允许修改范围的掩模预览（粉色叠加于候选02，不是补绘结果）",
+      "note": "1380×493 预览，对应 1952×2080 的二值 d2-edit-envelope.png 与合成权重 d2-compositing-mask.png。听雨实看覆盖前座、后Q叉耳/连杆/盘/电机罩框与底座上沿，避开脸/鞋袜/车灯/投币面板/右下标识。正式接口是否支持掩模及实际回图尺寸尚未验证。"
+    },
+    {
       "id": "EXP-GPTIMG-01",
       "path": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
       "bytes": 2070205,
