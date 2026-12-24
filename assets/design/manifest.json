@@ -403,18 +403,19 @@
     "confirmed_on": "2026-12-25",
     "collaboration": "Seedream 5.5 与 GPT Image 协同制作",
     "seedream_roles": [
-      "候选方案探索",
-      "图生图",
-      "服装设计",
-      "童趣动作及道具创作"
+      "美术探索",
+      "批量图生图",
+      "服装",
+      "玩具及童趣动作创作"
     ],
     "gpt_image_roles": [
-      "正式美术资产的最终精修",
-      "角色一致性修正",
-      "细节修复",
+      "最终精修",
+      "局部修复",
+      "角色一致性调整",
+      "正式美术资产定稿",
       "画风统一"
     ],
-    "gpt_access": "优先使用现有GPT供应商提供的图像生成接口，由Codex自主研究接入方式；不擅自切换主模型、提高推理强度、充值或购买额外服务",
+    "gpt_access": "统一使用 KimiArena Provider 提供的 GPT Image 接口；由 Codex 自主研究实际支持的 GPT Image 模型、图像编辑接口及调用方式；优先复用现有 API Base URL、API Key 及授权配置；不新增供应商、不购买额外服务、不修改现有对话模型配置、不擅自切换主模型或提高推理强度；不支持/权限不足/地区限制须明确报告不绕过",
     "final_polish_references": [
       "已确认的小鲸童原画（HEAD-ARK55-01 / CH-PROP-ARK-55-01）",
       "对应的道具设计图",
@@ -450,6 +451,10 @@
       "docs/ART-STYLE.md 第八节",
       "docs/CHARACTER.md 第十五节",
       "docs/PROJECT-TIMELINE.md"
-    ]
+    ],
+    "gpt_provider": "KimiArena Provider（当前已经配置）",
+    "validation_plan": "Codex扩展Python工具支持KimiArena GPT Image图生图及编辑；先以一次实际图像编辑验证接口可用性，成功后再投入正式制作，避免重复消耗额度",
+    "parallel_work": "不因 GPT Image 接入研究暂停其他制作任务，四位 Agent 合理并行",
+    "all_character_generation_requires_confirmed_reference": true
   }
 }
