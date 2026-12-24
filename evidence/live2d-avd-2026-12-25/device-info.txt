@@ -1,0 +1,6 @@
+﻿captured=2026-12-25T01:04:31.1930702+08:00
+14
+34
+x86_64
+Physical size: 720x1280
+Physical density: 320

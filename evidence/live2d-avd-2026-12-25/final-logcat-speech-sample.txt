@@ -1,0 +1,13 @@
+--------- beginning of main
+12-25 01:07:00.528  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"mouth","value":null}
+12-25 01:07:00.533  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"mood","mood":"speaking"}
+12-25 01:07:00.536  3156  3240 I DeepyLive2DHarness: post mood {"type":"mood","mood":"speaking"}
+12-25 01:07:00.538  3156  3240 I DeepyLive2DHarness: 舞台 mood → speaking
+12-25 01:07:00.540  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"say","chars":24}
+12-25 01:07:00.617  3156  3240 I DeepyLive2DHarness: diag mood=speaking | emotion=calm | fps=17.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:00.890  3156  3240 I DeepyLive2DHarness: diag mood=speaking | emotion=calm | fps=17.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:00.942  3156  3240 I DeepyLive2DHarness: diag mood=speaking | emotion=calm | fps=17.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:00.947  3156  3240 I DeepyLive2DHarness: diag mood=speaking | emotion=calm | fps=17.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:02.122  3156  3240 I DeepyLive2DHarness: diag mood=speaking | emotion=calm | fps=18.5 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:03.627  3156  3240 I DeepyLive2DHarness: 采样 自动说话 frames=59 ParamMouthOpenY=0.000–0.848
+12-25 01:07:03.634  3156  3240 I DeepyLive2DHarness: diag mood=speaking | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5

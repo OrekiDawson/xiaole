@@ -1,0 +1,73 @@
+--------- beginning of main
+12-25 01:05:45.642  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"mood","mood":"listening"}
+12-25 01:05:45.647  3156  3240 I DeepyLive2DHarness: post mood {"type":"mood","mood":"listening"}
+12-25 01:05:45.649  3156  3240 I DeepyLive2DHarness: 舞台 mood → listening
+12-25 01:05:45.695  3156  3240 I DeepyLive2DHarness: diag mood=listening | emotion=calm | fps=16.9 | drawables=50 | canvas=[612,966] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.85
+12-25 01:05:46.062  3156  3240 I DeepyLive2DHarness: diag mood=listening | emotion=calm | fps=16.9 | drawables=50 | canvas=[612,966] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.85
+12-25 01:05:47.115  3156  3240 I DeepyLive2DHarness: diag mood=listening | emotion=calm | fps=18.4 | drawables=50 | canvas=[612,966] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.85
+12-25 01:05:47.664  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"mood","mood":"thinking"}
+12-25 01:05:47.679  3156  3240 I DeepyLive2DHarness: post mood {"type":"mood","mood":"thinking"}
+12-25 01:05:47.682  3156  3240 I DeepyLive2DHarness: 舞台 mood → thinking
+12-25 01:05:48.043  3156  3240 I DeepyLive2DHarness: diag mood=thinking | emotion=calm | fps=18.5 | drawables=50 | canvas=[612,966] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.85
+12-25 01:05:48.684  3156  3240 I DeepyLive2DHarness: diag mood=thinking | emotion=calm | fps=18.5 | drawables=50 | canvas=[612,966] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.85
+12-25 01:05:49.465  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"mood","mood":"speaking"}
+12-25 01:05:49.471  3156  3240 I DeepyLive2DHarness: post mood {"type":"mood","mood":"speaking"}
+12-25 01:05:49.472  3156  3240 I DeepyLive2DHarness: 舞台 mood → speaking
+12-25 01:05:49.858  3156  3240 I DeepyLive2DHarness: diag mood=speaking | emotion=calm | fps=17.0 | drawables=50 | canvas=[612,966] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.85
+12-25 01:05:50.129  3156  3240 I DeepyLive2DHarness: diag mood=speaking | emotion=calm | fps=17.0 | drawables=50 | canvas=[612,966] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.85
+12-25 01:05:50.856  3156  3240 I DeepyLive2DHarness: post quality {"type":"quality","value":0.7}
+12-25 01:05:50.861  3156  3240 I DeepyLive2DHarness: quality=0.7
+12-25 01:05:51.226  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"mood","mood":"sleeping"}
+12-25 01:05:51.232  3156  3240 I DeepyLive2DHarness: post mood {"type":"mood","mood":"sleeping"}
+12-25 01:05:51.234  3156  3240 I DeepyLive2DHarness: 舞台 mood → sleeping
+12-25 01:05:51.594  3156  3240 I DeepyLive2DHarness: diag mood=sleeping | emotion=calm | fps=18.7 | drawables=50 | canvas=[504,795] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.7
+12-25 01:05:51.650  3156  3240 I DeepyLive2DHarness: diag mood=sleeping | emotion=calm | fps=18.7 | drawables=50 | canvas=[504,795] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.7
+12-25 01:05:53.058  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"mood","mood":"idle"}
+12-25 01:05:53.064  3156  3240 I DeepyLive2DHarness: post mood {"type":"mood","mood":"idle"}
+12-25 01:05:53.066  3156  3240 I DeepyLive2DHarness: 舞台 mood → idle
+12-25 01:05:53.075  3156  3240 I DeepyLive2DHarness: post wake {"type":"wake"}
+12-25 01:05:53.107  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=15.7 | drawables=50 | canvas=[504,795] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.7
+12-25 01:05:53.431  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=15.7 | drawables=50 | canvas=[504,795] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.7
+12-25 01:05:53.897  3156  3240 I DeepyLive2DHarness: post quality {"type":"quality","value":0.55}
+12-25 01:05:53.901  3156  3240 I DeepyLive2DHarness: quality=0.55
+12-25 01:05:54.652  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=15.2 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 01:05:54.880  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"emotion","name":"calm","hold":5200}
+12-25 01:05:55.252  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.4 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 01:05:56.108  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.1 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 01:05:56.169  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"emotion","name":"happy","hold":5200}
+12-25 01:05:56.538  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=happy | fps=17.1 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 01:05:57.048  3156  3240 I DeepyLive2DHarness: post quality {"type":"quality","value":0.5}
+12-25 01:05:57.050  3156  3240 I DeepyLive2DHarness: quality=0.5
+12-25 01:05:57.479  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"emotion","name":"shy","hold":5200}
+12-25 01:05:57.686  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=shy | fps=18.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:05:57.853  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=shy | fps=18.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:05:58.863  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"emotion","name":"surprised","hold":5200}
+12-25 01:05:59.107  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=surprised | fps=16.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:05:59.281  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=surprised | fps=16.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:00.255  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"emotion","name":"confused","hold":5200}
+12-25 01:06:00.634  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=confused | fps=16.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:00.639  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=confused | fps=16.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:01.559  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"emotion","name":"worried","hold":5200}
+12-25 01:06:01.932  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=worried | fps=16.9 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:02.172  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=worried | fps=16.9 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:03.634  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=worried | fps=15.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:05.123  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=worried | fps=17.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:06.601  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=worried | fps=15.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:08.103  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=16.5 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:09.611  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=16.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:11.103  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:12.346  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"emotion","name":"sad","hold":5200}
+12-25 01:06:12.633  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=sad | fps=16.5 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:12.732  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=sad | fps=16.5 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:13.874  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"emotion","name":"sleepy","hold":5200}
+12-25 01:06:14.154  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=sleepy | fps=19.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:14.265  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=sleepy | fps=19.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:15.142  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"emotion","name":"angry","hold":5200}
+12-25 01:06:15.643  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=angry | fps=17.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:15.648  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=angry | fps=17.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:16.395  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"emotion","name":"smug","hold":5200}
+12-25 01:06:16.786  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=smug | fps=17.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:17.130  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=smug | fps=17.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:17.739  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"emotion","name":"dizzy","hold":5200}
+12-25 01:06:18.135  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=dizzy | fps=17.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:18.616  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=dizzy | fps=17.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5

@@ -1,0 +1,60 @@
+{
+  "zip_sha256": "ca317cea0da0881fee0721a4e404d7301c52326e69365bb68f4e57a4fd34c8cc",
+  "entries": [
+    {
+      "path": "character/character.json",
+      "size": 1011,
+      "sha256": "9a13f3146e3b005e2594f1cd76f1a9469534ef29a6f35da4fe3279ac41163bc4"
+    },
+    {
+      "path": "character/deepy-boy.4096/texture_00.png",
+      "size": 686407,
+      "sha256": "4cd74cd3780fbcc7f602b177c618be0df5b16ca2aa93dcd04a9a46ea42ec8979"
+    },
+    {
+      "path": "character/deepy-boy.cdi3.json",
+      "size": 2016,
+      "sha256": "9970ac37b21530687d74f6ddef95e88a9f7ebed3679d21a07ae35aaf4e663859"
+    },
+    {
+      "path": "character/deepy-boy.moc3",
+      "size": 133440,
+      "sha256": "f9b023842f516443843824d608ae5e951d7a10d6f825ed7a4e0fab84db39ac73"
+    },
+    {
+      "path": "character/deepy-boy.model3.json",
+      "size": 1084,
+      "sha256": "5617604dbaeb143788685edbc7a219dbc73b34c072d978251276bf04e1efbea5"
+    },
+    {
+      "path": "character/expressions/bashful.exp3.json",
+      "size": 369,
+      "sha256": "2535c48a158ba117822fc13942be4ef00023b4bddda539c95858ca0866f8c97d"
+    },
+    {
+      "path": "character/expressions/cheerful.exp3.json",
+      "size": 457,
+      "sha256": "bbe304f0d65ecc432274feb0fc3f909af7dde368fdfb5d0af3844fe1c85bc14c"
+    },
+    {
+      "path": "character/expressions/puzzled.exp3.json",
+      "size": 461,
+      "sha256": "fc708fe42557844cdd716f7e65fb7e50e14d46a0f23165d245194fc293603ebe"
+    },
+    {
+      "path": "character/motions/stretch.motion3.json",
+      "size": 1009,
+      "sha256": "5ecbf18750ebf61cb836b0e7eeab105c5cc095a1f77bd7fe8f2c68206faa5a09"
+    },
+    {
+      "path": "character/motions/wave_hello.motion3.json",
+      "size": 658,
+      "sha256": "a66ece5c4bb9e4900a733a1784b70c3e4351b2b90acfefb9705fa58663d14e5d"
+    },
+    {
+      "path": "character/motions/work_focus.motion3.json",
+      "size": 1309,
+      "sha256": "1a11b0e2e14ab55a2fdac4c2b621bbf71f0ddcf0ccff5e028a69c3e046c69f5b"
+    }
+  ]
+}

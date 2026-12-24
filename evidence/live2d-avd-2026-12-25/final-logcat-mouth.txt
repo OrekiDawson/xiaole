@@ -1,0 +1,17 @@
+--------- beginning of main
+12-25 01:07:13.095  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"mouth","value":0}
+12-25 01:07:13.450  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:14.104  3156  3240 I DeepyLive2DHarness: 采样 手动口型 0 frames=10 ParamMouthOpenY=0.000–0.000
+12-25 01:07:14.111  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:14.740  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"mouth","value":0.5}
+12-25 01:07:15.098  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:15.640  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:15.750  3156  3240 I DeepyLive2DHarness: 采样 手动口型 0.5 frames=10 ParamMouthOpenY=0.500–0.500
+12-25 01:07:16.323  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"mouth","value":1}
+12-25 01:07:16.683  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:17.119  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:17.334  3156  3240 I DeepyLive2DHarness: 采样 手动口型 1 frames=10 ParamMouthOpenY=1.000–1.000
+12-25 01:07:17.854  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"mouth","value":null}
+12-25 01:07:18.219  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:18.603  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:07:18.877  3156  3240 I DeepyLive2DHarness: 采样 手动口型 null frames=10 ParamMouthOpenY=0.000–0.000

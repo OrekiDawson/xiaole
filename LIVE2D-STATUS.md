@@ -34,7 +34,7 @@
 
 听雨已准备离线结构检查脚本 `tools/live2d_pack_check.py`（按 DSH Go v2.3.3 `companion_pack.dart` / Live2D 指南核对 ZIP 安全属性、`character/` 扩展名白名单、`character.json`、model3 引用、`.moc3` 头与版本枚举、贴图解码、exp3/motion3 JSON 等；只做静态检查，不等于 Core 或 App 实测）。当前没有候选 Live2D ZIP 可运行此检查。
 
-Android 单页面验收器（用户 2026-12-25 调整方案）：听雨完成初版原型与 x86_64 APK（186,856 字节，SHA-256 `504877425bc8f0918a7406917515cbdd9c12a547766191b353c1266781ed605d`），**现由扶摇按分工接手实现/继续，听雨只做环境、ADB 自动化与协调发布，不再并行改同一项目**。原型完整本地 handoff 在 `C:\Users\Oreki\dsh-go-work\workspace\deepy-boy-live2d-workbench\avd-harness-handoff\`；ADB/Android SDK/JDK 在 `workspace\android-tools\` 与 `workspace\avd`；DSH Go 的 `stage.js`/`scene.js`/官方 Cubism runtime 仅在本地引用，**不把第三方 runtime 本体提交或随仓库分发**，仓库当前不含验收器 APK 或 runtime 文件。本机无硬件虚拟化（固件 Virtualization 未启用、非管理员），强制 TCG 软件模拟未能引导 Android，**AVD 实际运行/交互/截图/日志未完成（BLOCKED / NOT RUN）**。AVD 单页通过也只代表测试环境，不等同 DSH Go 正式客户端验收。
+Android 单页面验收器（用户 2026-12-25 调整方案）：扶摇实现最终验收版 1.0.1（190,952 字节，SHA-256 `c38c2118321180b71ab8a6452b4d94b5df88a4103f73842aaf2ce8defe99e9e1`）；听雨在启用 WHPX 的 Oreki-Desktop 现有 API34 x86_64 AVD 上完成最终单页验收，结果 **PASS（仅单页）**：候选 ZIP `ca317cea…c8cc` 真实加载 50 网格/20 参数/3 表情/3 动作，实测 5 mood、11 emotion、11 内置 action 命令、原生 3 表情/3 动作、自动呼吸/眨眼与说话/手动口型采样。详见 [`AVD-ACCEPTANCE-2026-12-25.md`](AVD-ACCEPTANCE-2026-12-25.md) 与 `evidence/live2d-avd-2026-12-25/`。APK/内嵌第三方 runtime 仅本地（不入库、不分发），本地 handoff `workbench\avd-harness-handoff\`；WHPX 已启用并实测 `accel: 0 WHPX usable`，测试后 AVD 已关闭。**DSH Go 正式客户端（桌面/手机）导入验收仍 NOT RUN；AVD 单页 PASS 不等同正式客户端通过；Live2D 独立 Release 尚未发布。**
 
 1. 交付真实 `.model3.json` + `.moc3` + 引用贴图/动作/表情，ZIP 只含 `character/` 资源（不含 PSD/工程/脚本/自有 runtime）；结构、引用与哈希校验通过。
 2. DSH Go 伙伴小屋实际导入成功，角色菜单出现「小鲸童 Deepy Boy」；记录 App 版本与提示。

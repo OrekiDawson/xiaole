@@ -1,0 +1,13 @@
+--------- beginning of main
+12-25 01:06:43.549  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"mood","mood":"idle"}
+12-25 01:06:43.553  3156  3240 I DeepyLive2DHarness: 采样 10 秒：舞台自动呼吸与眨眼，请勿切换状态。
+12-25 01:06:43.915  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:44.130  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:45.604  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=19.0 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:47.134  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:48.625  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:50.125  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:51.628  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:53.100  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:53.622  3156  3240 I DeepyLive2DHarness: 采样 自动呼吸/眨眼 frames=189 ParamBreath=0.000–1.000 ParamEyeLOpen=0.316–1.000 ParamEyeROpen=0.316–1.000
+12-25 01:06:54.601  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5

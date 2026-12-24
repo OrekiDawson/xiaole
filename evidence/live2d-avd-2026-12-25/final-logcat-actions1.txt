@@ -1,0 +1,10 @@
+--------- beginning of main
+12-25 01:06:23.102  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"action","name":"nod"}
+12-25 01:06:23.143  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:23.464  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:24.174  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"action","name":"nodSmall"}
+12-25 01:06:24.553  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:24.604  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:25.258  3156  3240 I DeepyLive2DHarness: 命令 → {"type":"action","name":"shake"}
+12-25 01:06:25.638  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=19.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 01:06:26.189  3156  3240 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5

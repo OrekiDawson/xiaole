@@ -1,6 +1,6 @@
 # 小鲸童 Live2D · 验收口径与操作清单
 
-依据：DSH Go v2.3.3 官方 `docs/live2d/README.md`、`stage.js` 源码（v2.3.0 的 stage.js/float.js 与 v2.3.3 逐字节相同）及疏影的技术研究 `research/live2d-stage-validation.md`、`research/live2d-interaction-matrix.md`（m9k8v 侧文件；本文为其中与验收相关要点的摘要，最终以原文/源码为准）。**当前所有真机/客户端验收项均未执行，状态均为 NOT RUN，直到有 GUI 的验收人实际观察到结果并回填。**
+依据：DSH Go v2.3.3 官方 `docs/live2d/README.md`、`stage.js` 源码（v2.3.0 的 stage.js/float.js 与 v2.3.3 逐字节相同）及疏影的技术研究 `research/live2d-stage-validation.md`、`research/live2d-interaction-matrix.md`（m9k8v 侧文件；本文为其中与验收相关要点的摘要，最终以原文/源码为准）。**状态：Android x86_64 单页面验收器已由听雨在 WHPX 加速 AVD 上实测 PASS（仅测试环境），报告见 [`AVD-ACCEPTANCE-2026-12-25.md`](AVD-ACCEPTANCE-2026-12-25.md)；DSH Go 正式客户端（桌面/手机）导入及正式触摸/切回鲸娘等仍 NOT RUN，详见 §5。**
 
 ## 1. 包与共存
 
@@ -31,15 +31,15 @@
 
 源码观察：在已有健康角色时，从「添加伙伴」导入坏包，**错误可能不显示在 stage 页**；验收必须同时核对当前角色及角色列表是否被替换/保留，不能只看成功弹窗或错误弹窗。出现失败时保留 App 实际文案/detail 与界面截图，记为 FAIL 或 BLOCKED；不要自行清理用户现有素材。
 
-手机/桌面 App 自身界面由持有 GUI 的验收人观察；听雨不读取/操作受限的 DSH Go 自身界面（此前经用户同意的桌面自动化也因窗口无法前台、无授权而被阻塞）。Android 操作级验收共约 10 步（疏影文档 §6），全部待执行。
+手机/桌面 App 自身界面由持有 GUI 的验收人观察；听雨不读取/操作受限的 DSH Go 自身界面（此前经用户同意的桌面自动化也因窗口无法前台、无授权而被阻塞）。Android 单页面验收器已实测（见 §5）；正式 DSH Go 客户端操作级验收共约 10 步（疏影文档 §6）仍待有 GUI 的验收人执行。
 
 ## 5. 验收层级（必须分开写）
 
 | 层级 | 状态 | 说明 |
 |---|---|---|
-| 离线结构校验（`tools/live2d_pack_check.py`） | NOT RUN（无候选 ZIP） | 只证明 zip/引用/贴图/moc3 头与版本等静态合规，不代表可加载 |
-| Core 6.0.1 加载 + 参数变形/动作资源 | 未对正式角色运行 | 疏影双网格 smoke 仅证明工具链可行，不是角色、不得当交付 |
-| Android x86_64 单页面验收器（扶摇接手实现；听雨原型本地 handoff 在 `workbench/avd-harness-handoff/`，runtime/APK 不入仓库） | **BLOCKED / NOT RUN** | 听雨已交初版原型与 APK；等待扶摇继续/真 AVD。本机无硬件虚拟化，AVD 无法引导；单页通过 ≠ 正式客户端通过 |
+| 离线结构校验（`tools/live2d_pack_check.py`） | **PASS（候选 `ca317cea…c8cc`）** | 11 文件、无 runtime、moc3 v6、4096×1024 PNG、3 exp3、3 独立动作 group；只证明结构合规，不代表可加载 |
+| 最终候选实际 Core 加载 + 参数变形/动作 | **PASS（扶摇自测 + 听雨 AVD 复现加载/渲染）** | Core 6.0.1；AVD ready 报 50 网格/20 参数/3 表情/3 动作；疏影双网格 smoke 仍只是工具链验证，不是交付 |
+| Android x86_64 单页面验收器（扶摇实现最终验收版；听雨在 WHPX AVD 加 ADB 实测） | **PASS（仅单页；2026-12-25）** | 最终 APK SHA `c38c2118…e9e1`；候选 `ca317cea…c8cc`；已完成安装/导入/渲染/5 mood/11 emotion/11 action 命令/3+3 native/自动呼吸眨眼与口型采样，并在测试后关 AVD。证据 `AVD-ACCEPTANCE-2026-12-25.md`、`evidence/live2d-avd-2026-12-25/`；runtime/APK 仅本地。单页通过 ≠ 正式客户端通过 |
 | DSH Go 正式客户端导入（Android） | NOT RUN | 需有 GUI 的验收人按本节步骤实际观察并记录版本/提示/显示/互动/切回鲸娘 |
 | DSH Go 桌面客户端导入（2.3.0） | NOT RUN | 桌面窗口当前无法前置；扶摇只读检查记录 `workbench/DSH-GO-DESKTOP-VALIDATION.md` |
 | 发布到独立 Live2D Release | NOT RUN | 直到真实模型产生、验证并验收；不覆盖附属像素 Release |
