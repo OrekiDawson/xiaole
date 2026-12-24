@@ -30,3 +30,8 @@ $arkScript = 'tools/seedream/ark_image.py'
 - 脚本：`tools/seedream/ark_image.py`（与电脑Codex完成的桌面工作版同字节，归档时 SHA-256 `0444830d0c45b6fe8580f6c5de7ab3cc52a7c1d90a6178fb8dc01229c332eedf`）。
 - 离线测试：`tests/seedream/test_ark_image.py`。
 - 六项离线测试已通过；正式 `HEAD-ARK55-01` 高清原 PNG、D2 压缩校样、R2 结构图三图离线预检通过；`arkruntime` 0.30.0 的参数签名核对通过。**多参考真实出图仍为 NOT RUN**，本轮没有调用或产生费用。
+## KimiArena GPT Image 精修
+
+原有方舟命令不变。精修使用 --provider kimiarena，固定走已通过单张验证的 gpt-image-2 与现有渠道的 /images/edits。加 edit= 指定编辑对象；有小鲸童时自动校验并加入正式原画，还须加 prop= 道具设计图。提示词分别写「改动」与「保留」，不重新设计角色。
+
+默认只离线检查。仅在确认本进程由现有 KimiArena 渠道启动时，才同时加 --execute 和 --use-active-kimiarena-channel。脚本复用进程已有渠道凭据，不读取凭据库、不改对话配置、不跳转、不自动重试、不换供应商。若提交后失败，留存本地 .attempt 防同名重发；先核对本次请求是否出图或计量，再决定下一步。

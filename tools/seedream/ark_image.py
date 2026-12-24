@@ -11,8 +11,11 @@ from pathlib import Path
 import re
 import struct
 import sys
+from urllib.parse import urlsplit
 
 MODEL = "doubao-seedream-5-5-261028"
+KIMIARENA_MODEL = "gpt-image-2"
+KIMIARENA_CHANNELS = Path(".dsh-go/agents/backends/codex/channels.json")
 HOST = "ark.cn-beijing.volces.com"
 BASE = f"https://{HOST}/api/v3"
 BASELINE_ID = "HEAD-ARK55-01"
@@ -88,7 +91,7 @@ def parse_reference(spec):
     return role, Path(raw_path)
 
 
-def prepare(scope, prompt, refs, repo_root):
+def prepare(scope, prompt, refs, repo_root, provider="ark", quality="low"):
     has_character = scope == "character"
     if not prompt:
         raise SafeError("提示词不能为空。")
@@ -100,11 +103,18 @@ def prepare(scope, prompt, refs, repo_root):
         raise SafeError("角色提示词请分别写明‘改动：…’和‘保留：…’。")
 
     refs = list(refs)
+    kimi = provider == "kimiarena"
+    if kimi and not any(role == "edit" for role, _ in refs):
+        raise SafeError("KimiArena 精修必须指定一张 edit= 编辑目标。")
+    if kimi and has_character and not any(role == "prop" for role, _ in refs):
+        raise SafeError("角色精修必须同时提交 prop= 道具设计参考。")
     if has_character:
         baseline = repo_root / BASELINE_PATH
         if not baseline.is_file():
             raise SafeError("缺少正式高清原画 HEAD-ARK55-01；不回退为纯文生图。")
         refs.insert(0, ("identity", baseline))
+    if kimi:
+        refs.sort(key=lambda item: item[0] != "edit")
     data_urls, records = [], []
     seen = set()
     for role, path in refs:
@@ -129,13 +139,17 @@ def prepare(scope, prompt, refs, repo_root):
         label = "唯一正式角色身份与绘本画风基准" if role == "identity" else ROLE_LABELS[role]
         guide.append(f"图 {i}：{label}。")
     if has_character:
-        guide.append("小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。"
+        identity_index = next(i for i, item in enumerate(records, 1) if item["role"] == "identity")
+        guide.append(f"小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 {identity_index} 为准；其他图不得改变角色身份。"
                      "角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，"
                      "服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。")
     else:
         guide.append("只制作独立道具、背景或其他原创素材；画面中不出现小鲸童，不设计小鲸童容貌。")
     payload = dict(model=MODEL, prompt="\n".join(guide) + "\n\n" + prompt, size="2K",
                    response_format="b64_json", output_format="png")
+    if kimi:
+        payload.update(model=KIMIARENA_MODEL, size="auto", quality=quality, n=1)
+        del payload["response_format"]
     if data_urls:
         payload["image"] = data_urls[0] if len(data_urls) == 1 else data_urls
     return payload, records
@@ -164,6 +178,46 @@ def generate(payload, key):
     return base64.b64decode(result.data[0].b64_json, validate=True)
 
 
+def kimiarena_endpoint(config):
+    try:
+        rows = json.loads(config.read_text("utf-8-sig"))["channels"]
+        matches = [item for item in rows if item["id"] == "kimiarena"]
+        if len(matches) != 1:
+            raise ValueError
+        base = urlsplit(matches[0]["baseUrl"])
+        if (base.scheme != "https" or base.netloc != "kimiarena.com" or base.query or base.fragment
+                or not re.fullmatch(r"/v[0-9]+/?", base.path)):
+            raise ValueError
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        raise SafeError("找不到唯一的现有 KimiArena 渠道，或渠道地址校验失败；不会发送凭据。") from None
+    return base.geturl().rstrip("/") + "/images/edits"
+
+
+def kimiarena_edit(payload, references, endpoint, key, transport=None):
+    import httpx
+
+    images = payload["image"]
+    if isinstance(images, str):
+        images = [images]
+    parts = []
+    for data_url, ref in zip(images, references, strict=True):
+        prefix, encoded = data_url.split(",", 1)
+        mime = prefix.removeprefix("data:").removesuffix(";base64")
+        parts.append(("image[]", (ref["filename"], base64.b64decode(encoded, validate=True), mime)))
+    fields = {k: str(v) for k, v in payload.items() if k != "image"}
+    with httpx.Client(transport=transport, trust_env=False, follow_redirects=False, timeout=175) as client:
+        response = client.post(endpoint, headers={"Authorization": "Bearer " + key}, data=fields, files=parts)
+        if not response.is_success:
+            raise SafeError(f"KimiArena 编辑返回 HTTP {response.status_code}。未保存图片，不重试。")
+        try:
+            data = response.json()["data"]
+            if len(data) != 1 or not data[0]["b64_json"]:
+                raise ValueError
+            return base64.b64decode(data[0]["b64_json"], validate=True)
+        except (ValueError, TypeError, KeyError, IndexError):
+            raise SafeError("KimiArena 未返回恰好一张内嵌图片；不重试。") from None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prompt", type=Path, required=True, help="UTF-8 提示词文件")
@@ -173,6 +227,10 @@ def main():
     parser.add_argument("--reference", type=parse_reference, action="append", default=[],
                         metavar="用途=路径", help="经授权的本地图，可重复：edit、prop、device、pose")
     parser.add_argument("--execute", action="store_true", help="在现有授权额度内提交一次真实请求")
+    parser.add_argument("--provider", choices=("ark", "kimiarena"), default="ark")
+    parser.add_argument("--quality", choices=("low", "medium", "high"), default="low", help="仅 KimiArena 编辑使用")
+    parser.add_argument("--use-active-kimiarena-channel", action="store_true",
+                        help="确认本进程由 KimiArena 渠道启动，并复用该进程注入的渠道凭据")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", args.name):
         raise SafeError("输出名只允许字母、数字、短横线和下划线。")
@@ -180,12 +238,13 @@ def main():
     output = output_dir(repo_root)
     out = output / f"{args.name}.png"
     receipt = out.with_suffix(".json")
-    if out.exists() or receipt.exists():
+    attempt = out.with_suffix(".attempt")
+    if out.exists() or receipt.exists() or attempt.exists():
         raise SafeError("同名图片或记录已存在；不会覆盖或重复生成。")
     prompt = args.prompt.read_text("utf-8-sig").strip()
-    payload, references = prepare(args.scope, prompt, args.reference, repo_root)
+    payload, references = prepare(args.scope, prompt, args.reference, repo_root, args.provider, args.quality)
     if not args.execute:
-        print(f"离线检查通过：{MODEL}；模式 {args.scope}；参考图 {len(references)} 张。未提交。")
+        print(f"离线检查通过：{payload['model']}；模式 {args.scope}；参考图 {len(references)} 张。未提交。")
         return
     output.mkdir(parents=True, exist_ok=True)
     lock = output / ".生成占用"
@@ -194,10 +253,22 @@ def main():
     except FileExistsError:
         raise SafeError("已有生成任务或上次中断尚未确认，不会重复提交。") from None
     try:
-        if out.exists() or receipt.exists():
+        if out.exists() or receipt.exists() or attempt.exists():
             raise SafeError("同名文件已存在；不会重复生成。")
-        sdk_version = version("arkruntime")
-        data = generate(payload, configured_key())
+        if args.provider == "kimiarena":
+            if not args.use_active_kimiarena_channel:
+                raise SafeError("仅在现有 KimiArena 渠道启动的进程中运行，并明确加 --use-active-kimiarena-channel。")
+            endpoint = kimiarena_endpoint(Path.home() / KIMIARENA_CHANNELS)
+            key = os.environ.get("DSH_TUI_CODEX_CHANNEL_TOKEN", "")
+            if not re.fullmatch(r"[!-~]{8,512}", key):
+                raise SafeError("当前进程缺少有效渠道凭据；不会尝试其他凭据。")
+            sdk = {"name": "httpx", "version": version("httpx")}
+            with attempt.open("x", encoding="utf-8") as marker:
+                marker.write("KimiArena 编辑已准备发送；请先核对回执再决定是否重试。\n")
+            data = kimiarena_edit(payload, references, endpoint, key)
+        else:
+            sdk = {"name": "arkruntime", "version": version("arkruntime")}
+            data = generate(payload, configured_key())
         w, h = png_dimensions(data)
         tmp = lock / "image.png"
         tmp_receipt = lock / "record.json"
@@ -205,15 +276,19 @@ def main():
             with tmp.open("xb") as stream:
                 stream.write(data)
             record = {"schema": 1, "created_at_utc": datetime.now(timezone.utc).isoformat(),
-                      "scope": args.scope, "sdk": {"name": "arkruntime", "version": sdk_version},
+                      "scope": args.scope, "sdk": sdk,
                       "request": {k: v for k, v in payload.items() if k != "image"},
                       "references": references,
                       "output": {"filename": out.name, "bytes": len(data), "width": w, "height": h,
                                  "sha256": hashlib.sha256(data).hexdigest()}}
+            if args.provider == "kimiarena":
+                record.update(provider="KimiArena", endpoint="/images/edits")
             tmp_receipt.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             # 先落记录；若写图片失败，保留记录阻止同名重发。
             os.link(tmp_receipt, receipt)
             os.link(tmp, out)
+            if args.provider == "kimiarena":
+                attempt.unlink()
         finally:
             tmp.unlink(missing_ok=True)
             tmp_receipt.unlink(missing_ok=True)
