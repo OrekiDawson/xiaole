@@ -47,7 +47,7 @@
 
 ### KimiArena GPT Image 接口验收样张（接口通过，机械未通过）
 
-以 D2 过程稿 02 为编辑目标，同时带正式角色原画与 R2 结构图，使用现有 KimiArena Provider 的 `gpt-image-2` 能力发出唯一一次 `POST /images/edits`（`n=1`、`quality=low`、`size=auto`），返回 HTTP 200 与 1215×1295 PNG。原 PNG、同名 JSON（提示词、参数、有序参考、输出哈希）与说明已从独立分支合并到 [kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/](kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/README.md)，manifest 登记为 `EXP-GPTIMG-01`。电脑Codex与听雨均已实看：连杆与两端销轴移入观察窗，但前横轴远侧支承、护罩运动间隙与 140 cm 乘坐尺度仍未通过复核，原“AI 生成”标识保留。**仅接口验收通过；样张不是定稿、角色新基准、结构放行或发行素材，未再发真实请求。**
+以 D2 过程稿 02 为编辑目标，同时带正式角色原画与 R2 结构图，使用现有 KimiArena Provider 的 `gpt-image-2` 能力发出唯一一次 `POST /images/edits`（`n=1`、`quality=low`、`size=auto`），返回 HTTP 200 与 1215×1295 PNG。原 PNG、同名 JSON（提示词、参数、有序参考、输出哈希）与说明已从独立分支合并到 [kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/](kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/README.md)，manifest 登记为 `EXP-GPTIMG-01`。电脑Codex与听雨均已实看；听雨放大复核结论：橙色连杆在画面投影上落入观察窗轮廓内，但 Q 上端销落在贴着银色窗框、带多枚螺钉的绿色长条板上，候选 02 的窗外绿色活动叉耳与窗内紫色活动内裙均消失，Q 端未通过；前横轴远侧支承、内外护罩活动间隙无法确认，P 偏心距未证，140 cm 乘坐尺度未复核；与 HEAD-ARK55-01 对照，候选 02 较粗描线、平涂的绘本画风偏差延续。输出 1215×1295、`quality=low`，只作接口验收样张，原“AI 生成”标识保留，同名 JSON 作为真实请求记录保持原样。**仅接口验收通过；样张不是定稿、角色新基准、结构放行或发行素材，未再发真实请求。**
 
 ## 说明
 
