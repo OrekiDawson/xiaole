@@ -53,6 +53,8 @@
 
 手机Codex依据候选 02 与 R2 制作的 [D2 底盘补绘对照 rev2](kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-mechanism-correction-guide-rev2.png)（1120×1380，460,498 B，SHA-256 `91c35b88c91372fdef911711cd99acc8fb9164cffa760cf0e39be4f2a278ad4b`）及 [手机复核记录](kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-kimiarena-mobile-review.md) 已并入 master（`2465b14`，分支 `art/phone-kiddie-ride-correction-guide` 的 `626c9f6`），manifest 登记为 `EXP-D2R2-GUIDE-02`、`EXP-D2R2-REVIEW-MOBILE-01`。听雨已实际打开 rev2 并对照 R2：偏心盘和 P 销在固定罩内，绿色 Q 双叉耳随车身运动、在罩顶净开口范围内上下，Q 销可低于或高于固定罩上沿；初版 `kiddie-ride-d2-mechanism-correction-guide.png` 因“连杆和销在罩体覆盖范围内”的误读风险由 rev2 取代，仅作历史保留（`EXP-D2R2-GUIDE-01`）。**补绘对照只是返修参考，不是新候选、不放行候选 02、不替换 R2，D2 静态机械验收仍未通过。**
 
+2026-12-25 用户要求转入 D2 车底三维几何专项修正（先建统一三维关系与透视参考，再由 GPT Image 做局部美术表达），本轮审阅门槛见 [kiddie-ride-d2-geometry-review-gates.md](kiddie-ride/kiddie-ride-d2-geometry-review-gates.md)。
+
 ## 说明
 
 - 已确认的固定基准按确认范围生效（当前 `HEAD-ARK55-01` 锁定整个头部形象，但不代表其他未确认设计通过）；后续动作、道具与绑定须记录所基于的基准版本。新的确认须有用户明确范围。
