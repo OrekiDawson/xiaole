@@ -28,8 +28,10 @@
 | --- | --- | --- |
 | CH-PROP-ARK-55-01 | `baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png` | 原始高清原画，重点绘本风方向；Seedream 5.5 Python SDK 真实生成，1664×2496，5,639,781 B，已纳入正式版本控制。电脑DeepSeek已实际查看原图，手机DeepSeek已实际查看全身/脸部压缩 WebP 校样并初评（未看全分辨率原PNG）。其**整个头部形象**已于 2026-12-25 由用户正式确定为头部美术基准 `HEAD-ARK55-01`；其他设计仍在推进，不含摇摇车。 |
 | CH-PROP-ARK-55-02 | `character-proposals/2026-12-25-seedream55-songbook-candidate-01.png` | 歌本静态候选 01：基于 `HEAD-ARK55-01` 原始高清原画的一张 Seedream 5.5 参考编辑（1664×2496，5,525,305 B）。电脑DeepSeek已实际查看高清 PNG；手机DeepSeek已实际打开全身与细节压缩 WebP 校样（非高清原PNG）。双方认可头部容貌一致、歌唱神态自然、双手托书可行、胸章可读；双方指出缩小后歌谱识别偏弱，记为下一版道具细节改进、不阻塞本张候选，不改头部或原画，无需重出。仍未定稿、不发布。对应提示词 `character-proposals/2026-12-25-seedream55-songbook-prompt.txt`。 |
-| CH-PROP-C2-REVIEW-01 | `reviews/2026-12-25-c2-d-review-board.webp` | C2 海蓝绘本方向的审阅拼版副本；C2 保留为绘本方向候选，不是正式基准。右栏旧 D 已被替代。高分辨率原稿待在手机端归属确认后归档。 |
-| CH-PROP-D2-REVIEW-01 | `reviews/2026-12-25-d2-cel-review.webp` | D2 旧稿审阅副本，**已被替代**：旧摇摇车机械结构未通过，退出用户初选；角色美术、蓝白配色、鲸鱼小火车轮廓、玩具保留作重修参考。 |
+| CH-PROP-C2-REVIEW-01 | `reviews/2026-12-25-c2-d-review-board.webp` | C2 海蓝绘本方向的审阅拼版副本；C2 保留为绘本方向候选，不是正式身份基准。右栏旧 D 已被替代。对应高清原始图已归档为 `CH-PROP-C2-ORIGINAL-01`。 |
+| CH-PROP-C2-ORIGINAL-01 | `kiddie-ride/kiddie-ride-c2-original.png` | C2 海蓝绘本方向**高清原始候选**：1230×1278，2,547,474 B，SHA-256 `4451097eea14162fbed6d4355da37741b8feaeacd0f229e43f77b9c382c68f6d`；从手机原字节合并。C2 保留为绘本方向候选，但新版含小鲸童的生图身份仍须使用 `HEAD-ARK55-01`；本例生成元数据未留存。 |
+| CH-PROP-D2-REVIEW-01 | `reviews/2026-12-25-d2-cel-review.webp` | D2 旧稿审阅副本，**已被替代**：旧摇摇车机械结构未通过，退出用户初选；角色美术、蓝白配色、鲸鱼小火车轮廓、玩具保留作参考。对应高清原始图已归档为 `CH-PROP-D2-ORIGINAL-01`。 |
+| CH-PROP-D2-ORIGINAL-01 | `kiddie-ride/kiddie-ride-d2-original.png` | D2 旧稿**高清原始图**：1215×1295，1,798,452 B，SHA-256 `1af34c1a0b7fd9797b19ba7a879dd01a306020796038704aa7396eb97186d13e`；从手机原字节合并。仅保留车壳、配色、构图外观参考；旧机械未通过，不得作为摇摇车结构基准或新版角色身份基准。 |
 | RIDE-D2-R2-01 | `kiddie-ride/kiddie-ride-d2-structure-r2.svg` | D2 摇摇车示意结构基准（R2），两位DeepSeek实际看图后认可；**不是制造图、实物或安全验收**。真实固定机位运行帧仍待补。 |
 | RIDE-D2-R2-REVIEW-PNG | `kiddie-ride/kiddie-ride-d2-structure-r2.png` | R2 SVG 的渲染审阅预览，不是结构源；以 SVG 为准。 |
 
@@ -41,6 +43,6 @@
 
 - 已确认的固定基准按确认范围生效（当前 `HEAD-ARK55-01` 锁定整个头部形象，但不代表其他未确认设计通过）；后续动作、道具与绑定须记录所基于的基准版本。新的确认须有用户明确范围。
 - 已被替代或历史方案只作参考，不再作为当前制作基准；不删除已有有效成果。
-- C2/D2 的原始高分辨率文件、生图提示词、模型/参数记录、Python 脚本及配置模板（脱敏）、后续分层与动画源工程，待对应负责人整理后按同一登记方式入库；不得提交 API Key、Token 等敏感信息。
+- C2/D2 的原始高清 PNG 已从手机成员独立分支合并归档，来源与哈希见 [来源说明](kiddie-ride/kiddie-ride-c2-d2-source-notes.md)；其原始提示词、模型 ID 与精确参数未随文件留存，待原负责人补充、不虚构。脱敏 Python 脚本及后续分层源工程已按目录归档；不得提交 API Key、Token 等敏感信息。
 - 当前单个最大资产约 5.6 MB，使用普通 Git 即可；未来大型二进制再按实际大小选择 Git LFS 或 Release，不购买额外存储额度。
 - 由电脑DeepSeek协调正式分支合并与版本发布；版本发布须说明对应美术基准、动作/摇摇车实现情况、兼容性、已验证与未完成内容。

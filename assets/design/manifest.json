@@ -16,7 +16,7 @@
       "bytes": 22780,
       "sha256": "2a8df118a9884dd669f4852cdfb0473b6762354a6e03d3616d182b540a8b596a",
       "status": "审阅副本（C2 绘本方向候选；非正式基准）",
-      "note": "C2 校样的低分辨率审阅拼版，含 C2 与已退出的旧 D 右栏；高分辨率原稿仍需从手机端归档。C2 保留为绘本方向候选。"
+      "note": "C2 校样的低分辨率审阅拼版，含 C2 与已退出的旧 D 右栏；高分辨率原图已归档为 CH-PROP-C2-ORIGINAL-01（原始高清 PNG）。C2 保留为绘本方向候选。"
     },
     {
       "id": "CH-PROP-D2-REVIEW-01",
@@ -24,7 +24,7 @@
       "bytes": 18868,
       "sha256": "13e9d1c20c5339b6e388ddea6314cda0eaf2fb57ba7f25247839abcec273101d",
       "status": "已被替代（D2 旧稿；角色美术/配色保留作重修参考）",
-      "note": "D2 旧版鲸鱼小火车审阅副本；摇摇车机械结构未通过，已退出用户初选；男孩、服装、轮廓、玩具与配色保留，不能作为正式基准。"
+      "note": "D2 旧版鲸鱼小火车审阅副本；高分辨率原图已归档为 CH-PROP-D2-ORIGINAL-01。摇摇车机械结构未通过，已退出用户初选；男孩、服装、轮廓、玩具与配色保留作参考，不能作为正式基准。"
     },
     {
       "id": "RIDE-D2-R2-01",
@@ -147,6 +147,22 @@
       "sha256": "ecd148e80e197186fd0a8d5044553ba8df120edf95a57def7805c8204c053ac9",
       "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
       "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/D-whale-train-cel-v1.txt（2301 B，SHA-256 52b1332bbeb0a59976dc3387526dee14666ef06961131f5a26dbd050f4290776）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+    },
+    {
+      "id": "CH-PROP-C2-ORIGINAL-01",
+      "path": "assets/design/kiddie-ride/kiddie-ride-c2-original.png",
+      "bytes": 2547474,
+      "sha256": "4451097eea14162fbed6d4355da37741b8feaeacd0f229e43f77b9c382c68f6d",
+      "status": "C2 海蓝绘本方向原始高清候选（保留，未作为当前正式身份基准）",
+      "note": "从手机工作区原字节归档的 C2 高清原图，对应审阅拼版 CH-PROP-C2-REVIEW-01；不是新版角色身份参考（新版统一使用 HEAD-ARK55-01），仅为保留的绘本方向候选。生成元数据未留存，不补造。"
+    },
+    {
+      "id": "CH-PROP-D2-ORIGINAL-01",
+      "path": "assets/design/kiddie-ride/kiddie-ride-d2-original.png",
+      "bytes": 1798452,
+      "sha256": "1af34c1a0b7fd9797b19ba7a879dd01a306020796038704aa7396eb97186d13e",
+      "status": "D2 旧稿原始高清（历史/局部返修对照；旧机械未通过，非结构或身份基准）",
+      "note": "D2 薄荷鲸鱼小火车旧稿高清原图，仅保留角色车壳/配色/构图外观对照；旧机械未通过，不用于结构参考；对应审阅副本 CH-PROP-D2-REVIEW-01。生成元数据未留存，不补造。"
     }
   ],
   "baselines": [
