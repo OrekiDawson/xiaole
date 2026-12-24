@@ -27,11 +27,11 @@
 | 资产 ID | 路径 | 状态 |
 | --- | --- | --- |
 | CH-PROP-ARK-55-01 | `baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png` | 原始高清原画，重点绘本风方向；Seedream 5.5 Python SDK 真实生成，1664×2496，5,639,781 B，已纳入正式版本控制。电脑DeepSeek已实际查看原图，手机DeepSeek已实际查看全身/脸部压缩 WebP 校样并初评（未看全分辨率原PNG）。其**整个头部形象**已于 2026-12-25 由用户正式确定为头部美术基准 `HEAD-ARK55-01`；其他设计仍在推进，不含摇摇车。 |
-| CH-PROP-ARK-55-02 | `character-proposals/2026-12-25-seedream55-songbook-candidate-01.png` | 歌本静态候选 01：基于 `HEAD-ARK55-01` 原始高清原画的一张 Seedream 5.5 参考编辑（1664×2496，5,525,305 B）。电脑DeepSeek已实际对照查看：头部容貌一致、双手托书可行、小口轻唱自然；手机DeepSeek待独立审阅。未确认，不发布。对应提示词 `character-proposals/2026-12-25-seedream55-songbook-prompt.txt`。 |
+| CH-PROP-ARK-55-02 | `character-proposals/2026-12-25-seedream55-songbook-candidate-01.png` | 歌本静态候选 01：基于 `HEAD-ARK55-01` 原始高清原画的一张 Seedream 5.5 参考编辑（1664×2496，5,525,305 B）。电脑DeepSeek已实际查看高清 PNG；手机DeepSeek已实际打开全身与细节压缩 WebP 校样（非高清原PNG）。双方认可头部容貌一致、歌唱神态自然、双手托书可行、胸章可读；双方指出缩小后歌谱识别偏弱，记为下一版道具细节改进、不阻塞本张候选，不改头部或原画，无需重出。仍未定稿、不发布。对应提示词 `character-proposals/2026-12-25-seedream55-songbook-prompt.txt`。 |
 | CH-PROP-C2-REVIEW-01 | `reviews/2026-12-25-c2-d-review-board.webp` | C2 海蓝绘本方向的审阅拼版副本；C2 保留为绘本方向候选，不是正式基准。右栏旧 D 已被替代。高分辨率原稿待在手机端归属确认后归档。 |
 | CH-PROP-D2-REVIEW-01 | `reviews/2026-12-25-d2-cel-review.webp` | D2 旧稿审阅副本，**已被替代**：旧摇摇车机械结构未通过，退出用户初选；角色美术、蓝白配色、鲸鱼小火车轮廓、玩具保留作重修参考。 |
-| RIDE-D2-R2-01 | `rocking-ride/2026-12-25-d2-structure-r2.svg` | D2 摇摇车示意结构基准（R2），两位DeepSeek实际看图后认可；**不是制造图、实物或安全验收**。真实固定机位运行帧仍待补。 |
-| RIDE-D2-R2-REVIEW-PNG | `rocking-ride/2026-12-25-d2-structure-r2.png` | R2 SVG 的渲染审阅预览，不是结构源；以 SVG 为准。 |
+| RIDE-D2-R2-01 | `kiddie-ride/kiddie-ride-d2-structure-r2.svg` | D2 摇摇车示意结构基准（R2），两位DeepSeek实际看图后认可；**不是制造图、实物或安全验收**。真实固定机位运行帧仍待补。 |
+| RIDE-D2-R2-REVIEW-PNG | `kiddie-ride/kiddie-ride-d2-structure-r2.png` | R2 SVG 的渲染审阅预览，不是结构源；以 SVG 为准。 |
 
 ## 说明
 

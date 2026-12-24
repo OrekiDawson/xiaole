@@ -28,7 +28,7 @@
     },
     {
       "id": "RIDE-D2-R2-01",
-      "path": "assets/design/rocking-ride/2026-12-25-d2-structure-r2.svg",
+      "path": "assets/design/kiddie-ride/kiddie-ride-d2-structure-r2.svg",
       "bytes": 47459,
       "sha256": "e664f9ef2843410a010f96b59b3a02cf2572467cdf6ec3ed5a492e14d7c7bffe",
       "status": "示意结构基准（通过两位DeepSeek示意审阅；非制造图、非实物/安全验收）",
@@ -36,7 +36,7 @@
     },
     {
       "id": "RIDE-D2-R2-REVIEW-PNG",
-      "path": "assets/design/rocking-ride/2026-12-25-d2-structure-r2.png",
+      "path": "assets/design/kiddie-ride/kiddie-ride-d2-structure-r2.png",
       "bytes": 239532,
       "sha256": "ad20d79c52233a2789c808e511b59cc50ae055c237b71a86e59252d7f23cd6a4",
       "status": "R2 的渲染审阅预览（派生文件，非结构源）",
@@ -47,8 +47,8 @@
       "path": "assets/design/character-proposals/2026-12-25-seedream55-songbook-candidate-01.png",
       "bytes": 5525305,
       "sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
-      "status": "静态候选（电脑DeepSeek已实际审阅：头部一致性与双手托书通过；手机DeepSeek待独立审阅；未确认）",
-      "note": "Seedream 5.5 参考编辑，一张；基于 HEAD-ARK55-01 原始高清原画。1664×2496。电脑DeepSeek实看：头发/头型/脸型/五官与基准一致；小幅抬眼、轻微张口像轻声开唱，自然童趣；双手托书可行，胸章不被遮；书页乐谱线索较淡，建议后续正式稿增强歌本识别（非阻塞）。提示词：assets/design/character-proposals/2026-12-25-seedream55-songbook-prompt.txt（1241 B，SHA-256 81c7f4eb0602ad31f3981c886fba55a525e38adc5fc7f2b129acd93682804198）。不发布、不批量动画。",
+      "status": "静态候选（双端实际看图认可：电脑DeepSeek看高清PNG；手机DeepSeek看压缩WebP校样；未定稿、不发布；不批量动画）",
+      "note": "Seedream 5.5 单张参考编辑，基于 HEAD-ARK55-01 原始高清原画；1664×2496。电脑DeepSeek实看高清PNG；手机DeepSeek实际打开全身和细节压缩WebP校样（非高清原PNG）。双方认可头部一致性、歌唱神态、双手托书与胸章可读；均指出缩小后歌谱识别偏弱，记为下一版道具细节改进、不阻塞本张静态候选，不改头部或原画。无需重出。提示词：assets/design/character-proposals/2026-12-25-seedream55-songbook-prompt.txt（1241 B，SHA-256 81c7f4eb0602ad31f3981c886fba55a525e38adc5fc7f2b129acd93682804198）。",
       "generation": {
         "mode": "单张参考图编辑（图生图）",
         "model": "doubao-seedream-5-5-261028",
@@ -241,5 +241,26 @@
       "动作自然程度"
     ],
     "version_trace": "保留参考图、生成参数、模型版本及成果之间的对应关系，纳入现有版本管理体系"
+  },
+  "naming_standard_2026_12_25": {
+    "standard": "Kiddie Ride",
+    "singular": "Kiddie Ride",
+    "plural": "Kiddie Rides",
+    "file_or_directory": "kiddie-ride or kiddie-rides",
+    "program_variable": [
+      "kiddieRide",
+      "kiddie_ride"
+    ],
+    "class": "KiddieRide",
+    "forbidden_terms": [
+      "rocking horse",
+      "rocking chair",
+      "rocking car",
+      "swing car",
+      "bumper car",
+      "carousel"
+    ],
+    "chinese_name": "摇摇车",
+    "record": "docs/NAMING.md；本次已把 assets/design/rocking-ride 更名为 assets/design/kiddie-ride，结构文件改为 kiddie-ride-d2-structure-r2.svg/.png，保留结构 ID RIDE-D2-R2-01 与历史提交/Release。"
   }
 }

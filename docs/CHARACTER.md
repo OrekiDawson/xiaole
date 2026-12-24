@@ -256,6 +256,16 @@
 - **动态协调**：两位 DeepSeek 持续关注任务时间线、成员负载及依赖，及时发现闲置成员和可并行任务；协调保持轻量化，不长期脱离实际制作。禁止为提高表面忙碌程度而制造重复任务、无意义讨论、重复审计或空提交。
 - **实际记录**：看板更新认领、进度、完成、阻塞与后续安排，时间线记录重要决定和成果对应提交；用户最终确认角色前，不批量制作动画、不正式分层、不打包发布。
 
+## 十二、摇摇车英文术语与文件命名规范（2026-12-25 用户明确）
+
+本项目统一使用 **Kiddie Ride** 作为投币式儿童摇摇车的英文名称；完整命名规范见 [仓库命名规范](NAMING.md)。
+
+- 标准写法：单数 `Kiddie Ride`；复数 `Kiddie Rides`；文件及目录 `kiddie-ride` 或 `kiddie-rides`；程序变量 `kiddieRide` 或 `kiddie_ride`；类型及类名 `KiddieRide`。
+- 示例：`kiddie-ride-concept.png`、`kiddie-ride-side-view.png`、`kiddie-ride-mechanism.png`、`kiddie-ride-motor.png`、`kiddie-ride-coin-insert.motion3.json`、`kiddie-ride-rocking-loop.motion3.json`、`kiddie-ride-start.motion3.json`、`kiddie-ride-stop.motion3.json`。
+- 不得以 `rocking horse`、`rocking chair`、`rocking car`、`swing car`、`bumper car`、`carousel` 等术语代替本项目摇摇车；这些词对应其他玩具、家具或游乐设施。
+- 所有新增摇摇车相关文件、目录、动画、素材、程序标识及英文文档统一遵守；整理已有错误命名时同步修复路径引用及动画配置，避免破坏兼容性。GitHub 提交说明、README 及发布说明仍使用简体中文，中文统一称“摇摇车”。
+- 本次已落实：`assets/design/rocking-ride/` 更名为 `assets/design/kiddie-ride/`，结构文件更名为 `kiddie-ride-d2-structure-r2.svg` 与 `kiddie-ride-d2-structure-r2.png`，引用与 manifest 已同步；历史提交与已有 Release 附件不重写。手机端遗留的摇摇车旧命名由手机Codex在移交时同步修复；不另行开展大规模重构。
+
 ## 附录：旧版像素桌宠（v1.0.0）的已发布视觉记录
 
 以下仅用于保留历史版本的识别特征，**不再作为新版角色的年龄、比例或统一美术准则**。原版完整说明与素材见 `assets/pixel/xiaojingtong-pet/`。
