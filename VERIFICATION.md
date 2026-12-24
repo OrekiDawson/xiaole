@@ -10,6 +10,7 @@
 - 官方自检工具：本机安装目录 `data\flutter_assets\assets\skills\pet-theme\pet_pack_check.py`（与内置 `make_pet_pack.py`、`pet_theme_convert.py` 同一 skill）。
 - GitHub CLI：`gh 2.108.0`，已登录账号 `OrekiDawson`（keyring，具备 `repo` scope）。私有仓库 `https://github.com/OrekiDawson/deepy-boy`，`isPrivate: true`，默认分支 `master`。
 - Python 3.12.10 + Pillow 13.0.0 + numpy 2.5.5；全部绘制/校验均离线完成。
+- 版本等价性佐证（dsh 核对，2026-12-24）：官方 `v2.3.0` 与 `v2.3.3` 的 `app/tool/pet-pack.rules.json` 均为 revision 3 且内容一致（SHA-256 前缀 `e14e27013d7a`）；`app/assets/skills/pet-theme/pet_pack_check.py` 也完全一致（SHA-256 前缀 `4e0f20532dc2`）。因此本机 2.3.0 自带脚本 PASS 与对照 v2.3.3 规则不矛盾；但这仍**不等同于 2.3.0/2.3.3 App 运行时实测**。
 
 ## 2. 已执行并通过的检查
 

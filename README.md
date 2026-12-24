@@ -114,7 +114,7 @@
 4. 原有 Deepy 小鲸鱼 / 鲸娘 / 小粉鱼仍在，随时切回；长按导入的宠物可删除重来；同 `id` 再导入会覆盖更新。
 5. 建议自测：待机眨眼与小剧场；发消息看 `thinking → working → attention`；开子代理看 `juggling` 的 `conducting/music` 分级；空闲 60s 看 `sleeping`、点一下看 `waking`；点左/右、连点 3 次、拖动看 4 个反应；三档大小与深浅主题。
 
-**兼容版本**：格式对照 DSH Go `v2.3.3` 官方文档与规则集 revision 3；本机安装版 2.3.0（`dsh_go.exe`）自带 `pet_pack_check.py` 校验通过（含 `--compat-reactions`）。其他 2.3.x 版本请以实际导入结果为准。
+**兼容版本**：格式对照 DSH Go `v2.3.3` 官方文档与规则集 revision 3；本机安装版 2.3.0（`dsh_go.exe`）自带 `pet_pack_check.py` 校验通过（含 `--compat-reactions`）。dsh 已核对官方 v2.3.0 与 v2.3.3 的 `pet-pack.rules.json`（均 revision 3，SHA-256 前缀 `e14e27013d7a`）及 `pet_pack_check.py`（SHA-256 前缀 `4e0f20532dc2`）完全一致，故脚本校验结果对两版规则等效；但这**不等于**任一版本的 App 运行时已实测，其他 2.3.x 版本请以实际导入结果为准。
 
 ---
 

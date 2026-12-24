@@ -10,6 +10,12 @@
     "installedVersion": "2.3.0",
     "formatDocsVersion": "2.3.3",
     "petRulesRevision": 3,
+    "rulesEquivalentAcross": {
+      "v2.3.0": "revision 3, sha256 prefix e14e27013d7a",
+      "v2.3.3": "revision 3, sha256 prefix e14e27013d7a",
+      "checkerScriptBothSha256Prefix": "4e0f20532dc2",
+      "verifiedBy": "dsh (疏影) rule-file comparison; implies script gate parity, NOT app runtime verification"
+    },
     "officialDoc": "https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/docs/pets/README.md"
   },
   "officialCapabilitiesConfirmed": [
