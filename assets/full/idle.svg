@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" role="img" aria-labelledby="title desc">
+  <title id="title">小鲸童待机</title><desc id="desc">蓝白连帽衫的小男孩轻轻摇晃并眨眼。</desc>
+  <g id="boy" transform-origin="180 268"><animateTransform attributeName="transform" type="rotate" values="-2 180 268;2 180 268;-2 180 268" dur="2.8s" repeatCount="indefinite"/>
+    <ellipse cx="180" cy="455" rx="105" ry="13" fill="#dce9ee"/>
+    <path d="M102 424v-100c0-38 25-65 78-65s78 27 78 65v100" fill="#75b9dc" stroke="#274a64" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M121 285c14-17 32-26 59-26s45 9 59 26l-26 31h-66z" fill="#f7fbfb" stroke="#274a64" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M147 312c12 12 54 12 66 0" fill="none" stroke="#9bd2e8" stroke-width="5"/>
+    <path d="M134 424v18h-31c-7 0-12-5-12-11v-7zM226 424v18h31c7 0 12-5 12-11v-7z" fill="#f8fbfa" stroke="#274a64" stroke-width="5"/>
+    <rect x="132" y="402" width="96" height="45" rx="10" fill="#21394d"/>
+    <path d="M151 417c8-11 25-11 33 0 8-11 25-11 33 0-5 10-14 15-33 15s-28-5-33-15z" fill="#8bd5df"/><circle cx="184" cy="417" r="3" fill="#f7fbfb"/>
+    <path d="M139 447h82l11 8h-104z" fill="#447a9a"/>
+    <rect x="126" y="447" width="42" height="12" rx="6" fill="#f8fbfa" stroke="#274a64" stroke-width="4"/><rect x="192" y="447" width="42" height="12" rx="6" fill="#f8fbfa" stroke="#274a64" stroke-width="4"/>
+    <circle cx="180" cy="183" r="84" fill="#ffd8bd" stroke="#274a64" stroke-width="5"/>
+    <path d="M101 171c1-59 41-91 83-91 51 0 82 37 78 93-10-18-26-30-48-34-30 20-64 29-113 32z" fill="#314c65" stroke="#274a64" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M117 142c21-12 40-24 54-44M152 129c20-12 35-27 45-45M194 130c16-9 29-23 38-38" fill="none" stroke="#46657c" stroke-width="9" stroke-linecap="round"/>
+    <g><ellipse cx="148" cy="189" rx="10" ry="14" fill="#274a64"><animate attributeName="ry" values="14;14;1;14;14" keyTimes="0;.44;.48;.52;1" dur="3.6s" repeatCount="indefinite"/></ellipse><ellipse cx="212" cy="189" rx="10" ry="14" fill="#274a64"><animate attributeName="ry" values="14;14;1;14;14" keyTimes="0;.44;.48;.52;1" dur="3.6s" repeatCount="indefinite"/></ellipse></g>
+    <circle cx="145" cy="186" r="3" fill="#fff"/><circle cx="209" cy="186" r="3" fill="#fff"/><path d="M165 222q15 12 30 0" fill="none" stroke="#bf6e6c" stroke-width="4" stroke-linecap="round"/><ellipse cx="124" cy="211" rx="13" ry="7" fill="#f6aaa4" opacity=".55"/><ellipse cx="236" cy="211" rx="13" ry="7" fill="#f6aaa4" opacity=".55"/>
+  </g>
+</svg>

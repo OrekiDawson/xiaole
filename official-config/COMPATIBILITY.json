@@ -1,27 +1,79 @@
 {
-  "package": "deepy-boy-companion",
-  "status": "awaiting-produced-assets",
+  "package": "deepy-boy",
+  "version": "1.0.0",
+  "status": "pixel-pet-validated-app-import-not-run",
+  "repository": "https://github.com/OrekiDawson/deepy-boy",
+  "repositoryVisibility": "private",
+  "release": "https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.0.0",
   "validatedAgainst": {
     "application": "DSH Go",
-    "version": "2.3.0"
+    "installedVersion": "2.3.0",
+    "formatDocsVersion": "2.3.3",
+    "petRulesRevision": 3,
+    "officialDoc": "https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/docs/pets/README.md"
   },
   "officialCapabilitiesConfirmed": [
-    "pixel pet schema-1 ZIP import from Settings > Pets > Import",
-    "pet pack validation by bundled pet_pack_check.py",
-    "Live2D companion ZIP import in the companion house",
-    "creative workshop discovery and ZIP submission"
+    "pixel pet schema-1 ZIP import via Settings > Pets > selector last tile Import",
+    "author self-check via bundled assets/skills/pet-theme/pet_pack_check.py",
+    "official docs: App import is the final validation; pet_pack_check is a pre-import author gate",
+    "Live2D companion ZIP import in companion house requires compiled .model3.json + .moc3 and runtime",
+    "DSH TUI companion.skin (deepy/whaleGirl/whale only) is a separate project and NOT an import format for DSH Go"
   ],
   "pixelPet": {
     "schema": 1,
-    "archive": "assets/pixel/deepy-boy-pet.zip",
-    "requiredRootFiles": ["pack.json", "PNG sprite sheets referenced by pack.json"],
-    "validation": "pet_pack_check.py <unpacked-pet-directory> --compat-reactions"
+    "id": "xiaojingtong",
+    "name": "小鲸童 Deepy Boy",
+    "author": "听雨（dsh-2）",
+    "license": "CC-BY-4.0",
+    "archive": "assets/pixel/xiaojingtong-pet/dist/xiaojingtong.zip",
+    "archiveBytes": 85105,
+    "archiveSha256": "eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591",
+    "packJson": "assets/pixel/xiaojingtong-pet/dist/xiaojingtong/pack.json",
+    "packJsonSha256": "b39f9a8e68392271ca0d3fa710b1929861e59ff1a43a636c98f7d27d554fda8d",
+    "unpackedAssets": "assets/pixel/xiaojingtong-pet/dist/xiaojingtong/",
+    "requiredRootFiles": ["pack.json", "22 PNG sprite sheets referenced by pack.json"],
+    "zipRootEntries": 23,
+    "animations": 22,
+    "displayFrames": 226,
+    "uniqueCells": 214,
+    "totalMs": 27960,
+    "scale": 3,
+    "canvas": {"w": 80, "h": 90},
+    "anchor": {"x": 40.5, "baseline": 80},
+    "contentBox": {"x": 19, "y": 8, "w": 42, "h": 72},
+    "pixelArt": false,
+    "pixelArtNote": "Intentional: high-resolution 3x pixel art with contentBox.h=72; official petScale uses bodyHeight/contentBox.height when pixelArt=false to render at standard 30dp. pixelArt=true would pick integer device pixels per art pixel and render too large (~72dp) at low DPR.",
+    "states": ["idle", "thinking", "working", "juggling", "error", "attention", "notification", "sweeping", "carrying", "sleeping", "waking", "roam"],
+    "reactions": {"tapLeft": "poke-left", "tapRight": "poke-right", "tickle": "tickle", "drag": "drag"},
+    "validation": "pet_pack_check.py <unpacked-pet-directory> --compat-reactions",
+    "validationOutput": "PASS: the pack passes the import checks (old-app reactions)",
+    "validationLog": "assets/pixel/xiaojingtong-pet/dist/official_check.txt",
+    "replayValidation": "REPLAY PASS: 22 animations, 226 frames reconstructed from ZIP are pixel-identical to the drawing engine output",
+    "replayLog": "assets/pixel/xiaojingtong-pet/dist/verify_report.txt",
+    "hashes": "assets/pixel/xiaojingtong-pet/dist/SHA256SUMS.txt",
+    "licenseFile": "assets/pixel/xiaojingtong-pet/LICENSE"
   },
   "live2dCompanion": {
     "status": "not-produced",
-    "requiredPaths": ["character/character.json", "character model3.json and moc3", "character textures", "runtime/"],
-    "note": "Original SVG design drafts are not importable Live2D assets and are intentionally not represented as an archive."
+    "requiredPaths": ["character/character.json", "character/*.model3.json", "character/*.moc3", "character textures", "runtime/"],
+    "designSourceDrafts": "assets/full/ (7 original SVG + ASSET-NOTES.md; CC0-1.0; NOT importable; early drafts, final look is the pixel pet)",
+    "note": "No compiled Live2D model could be produced without Cubism tooling; no .moc3 was fabricated or renamed."
   },
-  "reason": "The pixel archive is produced by the material task and must pass structural validation before import. A compiled Live2D package is not available.",
-  "nextAction": "Add the pixel archive file name, checksum, parse result and import result to VERIFICATION.md after delivery."
+  "appImportVerification": {
+    "status": "not-run",
+    "reason": "Desktop automation access to DSH Go timed out waiting for approval (APP_ACCESS_TIMED_OUT); the agent did not bypass it.",
+    "performed": ["bundled official pet_pack_check.py --compat-reactions (PASS)", "independent ZIP replay pixel comparison (PASS)", "visual review of rendered preview sheets (by agent)", "design-draft reconstruction and review (not importable)"],
+    "notPerformed": ["clicking Import in the DSH Go desktop UI", "observing character rendering, animations and real state transitions in the App", "Live2D companion house import"],
+    "nextActions": "A human or authorized integration agent should import assets/pixel/xiaojingtong-pet/dist/xiaojingtong.zip via Settings > Pets > Import in DSH Go 2.3.x, verify display/animations/state switching, and record results in VERIFICATION.md. See CHECKLIST.md section 2.",
+    "doNotClaim": "Do not describe the pack as 'App-import verified' until the above manual step is actually done."
+  },
+  "boundaries": [
+    "No DSH Go upstream source modification",
+    "No change to built-in pets (whale girl, Deepy whale, pink fish) or Agent/model configuration",
+    "No third-party anime character/image/model assets",
+    "No paid or free image-generation API used; pixel art is procedurally drawn with Pillow",
+    "No API keys, SSH passwords, private session content or credentials included in the repository or release assets"
+  ],
+  "generatedAt": "2026-12-24",
+  "generatedBy": "听雨（dsh-2，Oreki-Desktop 8aglo），整合与发布角色"
 }

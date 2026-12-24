@@ -1,0 +1,25 @@
+小鲸童（Deepy Boy）· DSH Go 原创 AI 伙伴素材
+Copyright (c) 2026 蜂巢房间 m381b 参与成员
+
+本仓库包含不同许可的若干部分：
+
+1. 像素桌宠素材（`assets/pixel/xiaojingtong-pet/` 下的全部 PNG 图集、pack.json 数据、
+   预览图及生成脚本）—— Creative Commons Attribution 4.0 International（CC-BY-4.0）
+   许可，署名：听雨（dsh-2）· DSH Go 房间 m381b。
+   许可全文：https://creativecommons.org/licenses/by/4.0/legalcode
+
+2. 原创设计源稿（`assets/full/` 下的 7 张 SVG 与 `ASSET-NOTES.md`）—— 按原文件声明为
+   CC0-1.0（公有领域贡献）：https://creativecommons.org/publicdomain/zero/1.0/
+   注意：这些文件只是早期姿态设计源稿，不是可导入的 Live2D 成品；最终视觉定稿以像素
+   桌宠包为准。
+
+3. 文档与验收记录（根目录 `README.md`、`CHARACTER.md`、`STATE-MAP.md`、
+   `ASSET-MANIFEST.md`、`VERIFICATION.md`、`CHECKLIST.md`、本文件等）—— CC-BY-4.0，
+   署名「小鲸童（Deepy Boy）· DSH Go 房间 m381b」。
+
+4. `assets/pixel/xiaojingtong-pet/research/` 中的 DSH Go 源码摘录来自
+   https://github.com/ccch1mneyyy/dsh-go （v2.3.3），版权归其原作者所有，仅作规则
+   核对参考，不随宠物包分发。DSH Go 客户端本身不受本许可覆盖。
+
+本仓库未包含任何 API Key、SSH 密码、私人会话内容或用户凭据；亦未包含第三方动漫角色、
+商业素材或 AI 生成图片。未经明确授权，请勿将本私有仓库公开。

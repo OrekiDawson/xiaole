@@ -1,0 +1,847 @@
+{
+  "pack": "小鲸童 Deepy Boy",
+  "id": "xiaojingtong",
+  "scale": 3,
+  "animations": 22,
+  "frames": 226,
+  "totalMs": 27960,
+  "sheetBytes": 121922,
+  "zipBytes": 85105,
+  "anchor": {
+    "x": 40.5,
+    "baseline": 80
+  },
+  "contentBox": {
+    "x": 19,
+    "y": 8,
+    "w": 42,
+    "h": 72
+  },
+  "titles": {
+    "idle": "待机·眨眼轻摇",
+    "idle-look": "待机·左顾右盼",
+    "idle-spout": "待机·徽章鲸鱼吐泡泡",
+    "thinking": "思考·歪头托下巴",
+    "typing": "工作·认真敲电脑",
+    "building": "工作·搭积木塔",
+    "music": "工作/空闲·戴耳机听歌",
+    "conducting": "协作·拿平板指挥 Agent",
+    "error": "遇困难·挠头问号",
+    "happy": "完成·举双手欢呼",
+    "smile-hearts": "彩蛋·捧脸冒爱心",
+    "thumbs-up": "彩蛋·眨眼竖大拇指",
+    "notification": "提醒·挥手感叹号",
+    "compacting": "整理·拿扫帚扫地",
+    "carrying": "搬运·抱一摞书",
+    "sleeping": "打盹·Zzz",
+    "waking": "醒来·伸懒腰",
+    "roam": "散步·晃悠",
+    "poke-left": "戳左·惊讶捂手",
+    "poke-right": "戳右·眨眼回应",
+    "tickle": "挠痒·笑到眯眼",
+    "drag": "拖拽·手忙脚乱"
+  },
+  "roles": {
+    "idle": "idle",
+    "idle-look": "idlePool",
+    "idle-spout": "idlePool",
+    "thinking": "thinking",
+    "typing": "working/tier1",
+    "building": "working/tier3",
+    "music": "working/tier2,juggling/tier1",
+    "conducting": "juggling/tier2",
+    "error": "error",
+    "happy": "attention",
+    "smile-hearts": "bonus",
+    "thumbs-up": "bonus",
+    "notification": "notification",
+    "compacting": "sweeping",
+    "carrying": "carrying",
+    "sleeping": "sleeping",
+    "waking": "waking",
+    "roam": "roam",
+    "poke-left": "reaction/tapLeft",
+    "poke-right": "reaction/tapRight",
+    "tickle": "reaction/tickle",
+    "drag": "reaction/drag"
+  },
+  "hit": {
+    "idle": {
+      "bodyBox": {
+        "x": 20,
+        "y": 8,
+        "w": 40,
+        "h": 72
+      },
+      "hitBox": {
+        "x": 20,
+        "y": 8,
+        "w": 40,
+        "h": 72
+      },
+      "catch": 0.999
+    },
+    "thinking": {
+      "bodyBox": {
+        "x": 20,
+        "y": 7,
+        "w": 38,
+        "h": 73
+      },
+      "hitBox": {
+        "x": 20,
+        "y": 8,
+        "w": 40,
+        "h": 72
+      },
+      "catch": 0.985
+    },
+    "typing": {
+      "bodyBox": {
+        "x": 21,
+        "y": 7,
+        "w": 38,
+        "h": 73
+      },
+      "hitBox": {
+        "x": 20,
+        "y": 8,
+        "w": 40,
+        "h": 72
+      },
+      "catch": 1.0
+    },
+    "building": {
+      "bodyBox": {
+        "x": 23,
+        "y": 8,
+        "w": 49,
+        "h": 72
+      },
+      "hitBox": {
+        "x": 23,
+        "y": 8,
+        "w": 49,
+        "h": 72
+      },
+      "catch": 1.0
+    },
+    "music": {
+      "bodyBox": {
+        "x": 14,
+        "y": 9,
+        "w": 56,
+        "h": 71
+      },
+      "hitBox": {
+        "x": 14,
+        "y": 9,
+        "w": 56,
+        "h": 71
+      },
+      "catch": 1.0
+    },
+    "conducting": {
+      "bodyBox": {
+        "x": 14,
+        "y": 5,
+        "w": 56,
+        "h": 75
+      },
+      "hitBox": {
+        "x": 14,
+        "y": 5,
+        "w": 56,
+        "h": 75
+      },
+      "catch": 0.999
+    },
+    "error": {
+      "bodyBox": {
+        "x": 13,
+        "y": 8,
+        "w": 48,
+        "h": 72
+      },
+      "hitBox": {
+        "x": 13,
+        "y": 7,
+        "w": 55,
+        "h": 73
+      },
+      "catch": 1.0
+    },
+    "happy": {
+      "bodyBox": {
+        "x": 15,
+        "y": 7,
+        "w": 50,
+        "h": 73
+      },
+      "hitBox": {
+        "x": 13,
+        "y": 7,
+        "w": 55,
+        "h": 73
+      },
+      "catch": 0.999
+    },
+    "smile-hearts": {
+      "bodyBox": {
+        "x": 20,
+        "y": 8,
+        "w": 48,
+        "h": 72
+      },
+      "hitBox": {
+        "x": 13,
+        "y": 7,
+        "w": 55,
+        "h": 73
+      },
+      "catch": 1.0
+    },
+    "thumbs-up": {
+      "bodyBox": {
+        "x": 20,
+        "y": 7,
+        "w": 52,
+        "h": 73
+      },
+      "hitBox": {
+        "x": 20,
+        "y": 7,
+        "w": 52,
+        "h": 73
+      },
+      "catch": 1.0
+    },
+    "notification": {
+      "bodyBox": {
+        "x": 11,
+        "y": 8,
+        "w": 58,
+        "h": 72
+      },
+      "hitBox": {
+        "x": 11,
+        "y": 8,
+        "w": 58,
+        "h": 72
+      },
+      "catch": 1.0
+    },
+    "compacting": {
+      "bodyBox": {
+        "x": 22,
+        "y": 9,
+        "w": 51,
+        "h": 76
+      },
+      "hitBox": {
+        "x": 22,
+        "y": 9,
+        "w": 51,
+        "h": 76
+      },
+      "catch": 0.999
+    },
+    "carrying": {
+      "bodyBox": {
+        "x": 21,
+        "y": 8,
+        "w": 39,
+        "h": 72
+      },
+      "hitBox": {
+        "x": 20,
+        "y": 8,
+        "w": 40,
+        "h": 72
+      },
+      "catch": 1.0
+    },
+    "sleeping": {
+      "bodyBox": {
+        "x": 21,
+        "y": 10,
+        "w": 46,
+        "h": 71
+      },
+      "hitBox": {
+        "x": 21,
+        "y": 10,
+        "w": 46,
+        "h": 71
+      },
+      "catch": 0.999
+    },
+    "waking": {
+      "bodyBox": {
+        "x": 20,
+        "y": 8,
+        "w": 40,
+        "h": 72
+      },
+      "hitBox": {
+        "x": 20,
+        "y": 8,
+        "w": 40,
+        "h": 72
+      },
+      "catch": 0.981
+    },
+    "roam": {
+      "bodyBox": {
+        "x": 15,
+        "y": 8,
+        "w": 50,
+        "h": 72
+      },
+      "hitBox": {
+        "x": 13,
+        "y": 7,
+        "w": 55,
+        "h": 73
+      },
+      "catch": 1.0
+    },
+    "idle-look": {
+      "bodyBox": {
+        "x": 21,
+        "y": 9,
+        "w": 39,
+        "h": 71
+      },
+      "hitBox": {
+        "x": 20,
+        "y": 8,
+        "w": 40,
+        "h": 72
+      },
+      "catch": 1.0
+    },
+    "idle-spout": {
+      "bodyBox": {
+        "x": 17,
+        "y": 9,
+        "w": 45,
+        "h": 71
+      },
+      "hitBox": {
+        "x": 13,
+        "y": 7,
+        "w": 55,
+        "h": 73
+      },
+      "catch": 1.0
+    },
+    "poke-left": {
+      "bodyBox": {
+        "x": 21,
+        "y": 8,
+        "w": 39,
+        "h": 72
+      },
+      "hitBox": {
+        "x": 20,
+        "y": 8,
+        "w": 40,
+        "h": 72
+      },
+      "catch": 0.999
+    },
+    "poke-right": {
+      "bodyBox": {
+        "x": 21,
+        "y": 8,
+        "w": 38,
+        "h": 72
+      },
+      "hitBox": {
+        "x": 20,
+        "y": 8,
+        "w": 40,
+        "h": 72
+      },
+      "catch": 0.999
+    },
+    "tickle": {
+      "bodyBox": {
+        "x": 14,
+        "y": 8,
+        "w": 62,
+        "h": 72
+      },
+      "hitBox": {
+        "x": 14,
+        "y": 8,
+        "w": 62,
+        "h": 72
+      },
+      "catch": 0.999
+    },
+    "drag": {
+      "bodyBox": {
+        "x": 13,
+        "y": 7,
+        "w": 54,
+        "h": 72
+      },
+      "hitBox": {
+        "x": 13,
+        "y": 7,
+        "w": 55,
+        "h": 73
+      },
+      "catch": 1.0
+    }
+  },
+  "hitBoxes": {
+    "default": {
+      "x": 20,
+      "y": 8,
+      "w": 40,
+      "h": 72
+    },
+    "wide": {
+      "x": 13,
+      "y": 7,
+      "w": 55,
+      "h": 73
+    },
+    "sleeping": {
+      "x": 21,
+      "y": 10,
+      "w": 46,
+      "h": 71
+    },
+    "byAnim": {
+      "building": {
+        "x": 23,
+        "y": 8,
+        "w": 49,
+        "h": 72
+      },
+      "music": {
+        "x": 14,
+        "y": 9,
+        "w": 56,
+        "h": 71
+      },
+      "conducting": {
+        "x": 14,
+        "y": 5,
+        "w": 56,
+        "h": 75
+      },
+      "thumbs-up": {
+        "x": 20,
+        "y": 7,
+        "w": 52,
+        "h": 73
+      },
+      "notification": {
+        "x": 11,
+        "y": 8,
+        "w": 58,
+        "h": 72
+      },
+      "compacting": {
+        "x": 22,
+        "y": 9,
+        "w": 51,
+        "h": 76
+      },
+      "tickle": {
+        "x": 14,
+        "y": 8,
+        "w": 62,
+        "h": 72
+      }
+    },
+    "wideAnims": [
+      "error",
+      "happy",
+      "smile-hearts",
+      "roam",
+      "idle-spout",
+      "drag"
+    ],
+    "sleepingAnims": [
+      "sleeping"
+    ]
+  },
+  "animationsMeta": {
+    "idle": {
+      "sheet": "idle.png",
+      "frameW": 126,
+      "frameH": 216,
+      "cols": 11,
+      "box": {
+        "x": 19,
+        "y": 8,
+        "w": 42,
+        "h": 72
+      },
+      "loop": true,
+      "ms": 1680,
+      "frames": 12,
+      "unique": 11
+    },
+    "thinking": {
+      "sheet": "thinking.png",
+      "frameW": 156,
+      "frameH": 219,
+      "cols": 11,
+      "box": {
+        "x": 20,
+        "y": 7,
+        "w": 52,
+        "h": 73
+      },
+      "loop": true,
+      "ms": 2040,
+      "frames": 12,
+      "unique": 11
+    },
+    "typing": {
+      "sheet": "typing.png",
+      "frameW": 114,
+      "frameH": 219,
+      "cols": 10,
+      "box": {
+        "x": 21,
+        "y": 7,
+        "w": 38,
+        "h": 73
+      },
+      "loop": true,
+      "ms": 1000,
+      "frames": 10,
+      "unique": 10
+    },
+    "building": {
+      "sheet": "building.png",
+      "frameW": 150,
+      "frameH": 216,
+      "cols": 12,
+      "box": {
+        "x": 23,
+        "y": 8,
+        "w": 50,
+        "h": 72
+      },
+      "loop": true,
+      "ms": 1680,
+      "frames": 12,
+      "unique": 12
+    },
+    "music": {
+      "sheet": "music.png",
+      "frameW": 216,
+      "frameH": 231,
+      "cols": 10,
+      "box": {
+        "x": 4,
+        "y": 3,
+        "w": 72,
+        "h": 77
+      },
+      "loop": true,
+      "ms": 1200,
+      "frames": 10,
+      "unique": 10
+    },
+    "conducting": {
+      "sheet": "conducting.png",
+      "frameW": 183,
+      "frameH": 231,
+      "cols": 12,
+      "box": {
+        "x": 10,
+        "y": 3,
+        "w": 61,
+        "h": 77
+      },
+      "loop": true,
+      "ms": 1440,
+      "frames": 12,
+      "unique": 12
+    },
+    "error": {
+      "sheet": "error.png",
+      "frameW": 150,
+      "frameH": 216,
+      "cols": 10,
+      "box": {
+        "x": 11,
+        "y": 8,
+        "w": 50,
+        "h": 72
+      },
+      "loop": true,
+      "ms": 1500,
+      "frames": 10,
+      "unique": 10
+    },
+    "happy": {
+      "sheet": "happy.png",
+      "frameW": 213,
+      "frameH": 234,
+      "cols": 10,
+      "box": {
+        "x": 4,
+        "y": 2,
+        "w": 71,
+        "h": 78
+      },
+      "loop": true,
+      "ms": 1120,
+      "frames": 10,
+      "unique": 10
+    },
+    "smile-hearts": {
+      "sheet": "smile-hearts.png",
+      "frameW": 228,
+      "frameH": 216,
+      "cols": 12,
+      "box": {
+        "x": 2,
+        "y": 8,
+        "w": 76,
+        "h": 72
+      },
+      "loop": true,
+      "ms": 1500,
+      "frames": 12,
+      "unique": 12
+    },
+    "thumbs-up": {
+      "sheet": "thumbs-up.png",
+      "frameW": 168,
+      "frameH": 219,
+      "cols": 7,
+      "box": {
+        "x": 20,
+        "y": 7,
+        "w": 56,
+        "h": 73
+      },
+      "loop": true,
+      "ms": 1200,
+      "frames": 10,
+      "unique": 7
+    },
+    "notification": {
+      "sheet": "notification.png",
+      "frameW": 186,
+      "frameH": 216,
+      "cols": 6,
+      "box": {
+        "x": 7,
+        "y": 8,
+        "w": 62,
+        "h": 72
+      },
+      "loop": true,
+      "ms": 960,
+      "frames": 8,
+      "unique": 6
+    },
+    "compacting": {
+      "sheet": "compacting.png",
+      "frameW": 198,
+      "frameH": 231,
+      "cols": 10,
+      "box": {
+        "x": 9,
+        "y": 8,
+        "w": 66,
+        "h": 77
+      },
+      "loop": true,
+      "ms": 1400,
+      "frames": 10,
+      "unique": 10
+    },
+    "carrying": {
+      "sheet": "carrying.png",
+      "frameW": 120,
+      "frameH": 219,
+      "cols": 8,
+      "box": {
+        "x": 20,
+        "y": 8,
+        "w": 40,
+        "h": 73
+      },
+      "loop": true,
+      "ms": 1080,
+      "frames": 8,
+      "unique": 8
+    },
+    "sleeping": {
+      "sheet": "sleeping.png",
+      "frameW": 141,
+      "frameH": 219,
+      "cols": 8,
+      "box": {
+        "x": 21,
+        "y": 8,
+        "w": 47,
+        "h": 73
+      },
+      "loop": true,
+      "ms": 1600,
+      "frames": 8,
+      "unique": 8
+    },
+    "waking": {
+      "sheet": "waking.png",
+      "frameW": 174,
+      "frameH": 219,
+      "cols": 10,
+      "box": {
+        "x": 11,
+        "y": 8,
+        "w": 58,
+        "h": 73
+      },
+      "loop": false,
+      "ms": 1150,
+      "frames": 10,
+      "unique": 10
+    },
+    "roam": {
+      "sheet": "roam.png",
+      "frameW": 180,
+      "frameH": 216,
+      "cols": 8,
+      "box": {
+        "x": 10,
+        "y": 8,
+        "w": 60,
+        "h": 72
+      },
+      "loop": true,
+      "ms": 816,
+      "frames": 8,
+      "unique": 8
+    },
+    "idle-look": {
+      "sheet": "idle-look.png",
+      "frameW": 117,
+      "frameH": 216,
+      "cols": 10,
+      "box": {
+        "x": 21,
+        "y": 8,
+        "w": 39,
+        "h": 72
+      },
+      "loop": true,
+      "ms": 1540,
+      "frames": 14,
+      "unique": 10
+    },
+    "idle-spout": {
+      "sheet": "idle-spout.png",
+      "frameW": 156,
+      "frameH": 216,
+      "cols": 14,
+      "box": {
+        "x": 14,
+        "y": 8,
+        "w": 52,
+        "h": 72
+      },
+      "loop": true,
+      "ms": 1470,
+      "frames": 14,
+      "unique": 14
+    },
+    "poke-left": {
+      "sheet": "poke-left.png",
+      "frameW": 159,
+      "frameH": 216,
+      "cols": 8,
+      "box": {
+        "x": 7,
+        "y": 8,
+        "w": 53,
+        "h": 72
+      },
+      "loop": false,
+      "ms": 840,
+      "frames": 8,
+      "unique": 8
+    },
+    "poke-right": {
+      "sheet": "poke-right.png",
+      "frameW": 159,
+      "frameH": 216,
+      "cols": 8,
+      "box": {
+        "x": 21,
+        "y": 8,
+        "w": 53,
+        "h": 72
+      },
+      "loop": false,
+      "ms": 840,
+      "frames": 8,
+      "unique": 8
+    },
+    "tickle": {
+      "sheet": "tickle.png",
+      "frameW": 213,
+      "frameH": 228,
+      "cols": 12,
+      "box": {
+        "x": 5,
+        "y": 4,
+        "w": 71,
+        "h": 76
+      },
+      "loop": false,
+      "ms": 1104,
+      "frames": 12,
+      "unique": 12
+    },
+    "drag": {
+      "sheet": "drag.png",
+      "frameW": 207,
+      "frameH": 219,
+      "cols": 7,
+      "box": {
+        "x": 6,
+        "y": 6,
+        "w": 69,
+        "h": 73
+      },
+      "loop": true,
+      "ms": 800,
+      "frames": 8,
+      "unique": 7
+    }
+  },
+  "timings": {
+    "minDisplay": {
+      "attention": 2240,
+      "error": 1500,
+      "sweeping": 1400,
+      "notification": 2880,
+      "carrying": 2160,
+      "working": 1000,
+      "thinking": 1000
+    },
+    "autoReturn": {
+      "attention": 2240,
+      "error": 1500,
+      "sweeping": 300000,
+      "carrying": 2160
+    },
+    "wakeMs": 1150
+  }
+}

@@ -1,25 +1,78 @@
-# 验证记录
+# 验收记录
 
-日期：2026-12-24
+日期：2026-12-24（Asia/Hong_Kong）。版本 `v1.0.0`。
+说明：本文件区分「已实际执行并有输出的检查」与「尚未执行的检查」。**未执行的不写成通过。**
 
-## 环境
+## 1. 环境
 
-- Windows 本机已安装 DSH Go：`dsh_go.exe` 2.3.0+12230019。
-- 已检查官方内置资源：`assets/skills/pet-theme/`、`assets/skills/dsh-go-guide/zh-06-pets.md`、`assets/companion/whale-girl.zip` 与内置 `assets/pets/*/pack.json`。
+- 主机：Oreki-Desktop（Windows，`C:\Users\Oreki\dsh-go-work\workspace`）。
+- DSH Go 已安装于 `C:\Users\Oreki\AppData\Local\Programs\DSH Go\`；本机进程/安装版本报告为 `2.3.0`（`dsh_go.exe`），官方 `update_latest` 显示 `2.3.3`。格式对照官方 `ccch1mneyyy/dsh-go` `v2.3.3` 文档（`docs/pets/README.md`，规则集 revision 3）。
+- 官方自检工具：本机安装目录 `data\flutter_assets\assets\skills\pet-theme\pet_pack_check.py`（与内置 `make_pet_pack.py`、`pet_theme_convert.py` 同一 skill）。
+- GitHub CLI：`gh 2.108.0`，已登录账号 `OrekiDawson`（keyring，具备 `repo` scope）。私有仓库 `https://github.com/OrekiDawson/deepy-boy`，`isPrivate: true`，默认分支 `master`。
+- Python 3.12.10 + Pillow 13.0.0 + numpy 2.5.5；全部绘制/校验均离线完成。
 
-## 已完成
+## 2. 已执行并通过的检查
 
-- 文本交付物存在：角色说明、状态映射、素材验收清单、兼容性声明。
-- `official-config/COMPATIBILITY.json` 为有效 JSON。
-- 已验证官方像素宠物格式：`schema: 1`，`pack.json` 引用 PNG 精灵表；官方文档规定从 **设置 -> 宠物 -> 导入** 导入。
-- 已验证官方完整伙伴参考包：`whale-girl.zip` 具有 `character/character.json`、模型/贴图和 `runtime/` 目录。
-- 已验证本机提供专用像素包校验器：`assets/skills/pet-theme/pet_pack_check.py`，官方建议带 `--compat-reactions` 执行。
+### 2.1 官方格式门禁（PASS）
 
-## 未执行的项目及原因
+```text
+> python "C:\Users\Oreki\AppData\Local\Programs\DSH Go\data\flutter_assets\assets\skills\pet-theme\pet_pack_check.py" dist\xiaojingtong --compat-reactions
+PASS: the pack passes the import checks (old-app reactions)
+```
 
-- 未导入 DSH Go：像素桌宠成品 ZIP 尚由对应素材任务制作中。完整伙伴没有已编译 Live2D 成品，SVG 设计源稿不能导入。
-- 未验证角色显示和状态切换：等待像素 ZIP 到位；不会通过修改安装目录、内置角色或核心源码模拟导入。
+完整输出保存于 `assets/pixel/xiaojingtong-pet/dist/official_check.txt`。该脚本镜像 App 导入门：schema 1、字符串 reactions 旧版兼容、所有状态/分级/反应/idlePool/bonus/roam 引用、`frameW/frameH == trunc(box×scale)`（Kotlin Float32 算法）、帧序号与毫秒、图集边界、PNG 头/CRC/块顺序/zlib 完整性、无文本块/非 APNG、体积限制。
 
-## 结论
+### 2.2 ZIP 回放逐像素校验（PASS）
 
-本交付已对应当前安装版本的官方导入机制；待像素素材 ZIP 到位后，须补充解析、导入、显示和状态切换的端到端结果。完整伙伴版受限于缺少已编译 Live2D 模型，未交付且未验收。
+```text
+> python tools\verify_pack.py
+REPLAY PASS: 22 animations, 226 frames reconstructed from ZIP are pixel-identical to the drawing engine output
+ZIP entries: 23 | zip bytes: 85105 | sha256: eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591
+```
+
+`tools/verify_pack.py` 只读成品 `dist/xiaojingtong.zip` 中的 `pack.json` 与 PNG（不读未打包的源帧）：按 `frames[].i`/`cols` 切格 → 贴回 `box×scale` 画布 → 与该包对应的 3× 原始渲染帧逐像素比较。22 段动画全部 226 帧一致，`loop` 标志与总时长一致。输出另存 `dist/verify_report.txt`。
+
+### 2.3 手工/视觉检查（已完成）
+
+- 22 段动画逐帧渲染为接触表（`preview/anim_*.png`，每段全部帧，3× 放大），逐张查看；期间修复了字模（问号/`Zzz`/`Ha`/`!`）未绘制、`smile-hearts` 爱心贴到画布顶边、鞋子重叠、`thumbs-up` 拇指位置、待机气泡遮挡脸部等问题，最终版已复看。
+- 最终总览海报 `preview/xiaojingtong_overview.png`（22 段各选代表帧，中文标签）已查看。
+- 最终回归：每帧尺寸 80×90 逻辑像素（RGBA），实际内容包围盒均在画布内（最大 `endy=85 < 90`、`y≥2`），无裁切；角色外观、蓝白连帽衫、白底浅蓝鲸鱼圆章、深蓝白边短裤、白袜、蓝白运动鞋在全部动画中由同一引擎/色板生成。
+- 说明：视觉检查是听雨在本机用渲染脚本进行的，不等价于 DSH Go App 的屏幕渲染验收。
+
+### 2.4 设计源稿完整性
+
+- codex 在 `m9k8v` 发送的 `deepy-boy-design-source-20261224.tgz`（3978 字节）在房间长消息中被截断；听雨从 Oreki-Desktop 本机 hive 日志（`~/.dsh-go/agents/hive/rooms.jsonl`）读取 `SOURCE_B64_1/2/3` 完整三段并拼接：base64 → 3978 字节 gzip → 30,720 字节 tar → 解出 7 个 SVG + `ASSET-NOTES.md`。
+- 已逐文件计算 SHA-256（见 `ASSET-MANIFEST.md` §2）并纳入 `assets/full/`。dsh（疏影）此前审阅确认它们只能作原创设计源稿、不是可导入 Live2D 伙伴；`ASSET-NOTES.md` 原文已注明「非导入包」。
+- 已注意并记录：SVG 设计源稿为早期稿，未完整绘制运动短裤/白袜/胸前鲸鱼圆章；最终定稿以像素桌宠包为准（`CHARACTER.md`、根 README 均已注明）。
+
+### 2.5 仓库与发布（完成情况）
+
+- 私有仓库：<https://github.com/OrekiDawson/deepy-boy>；`v1.0.0` tag 与 Release 资产 `xiaojingtong.zip`（可选加预览图）。
+- 检查仓库为私有、未上传 API Key/凭据/会话日志/用户数据；提交说明使用简体中文。
+- Release 页面：<https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.0.0>（具体附件名/大小以下载页为准；即 `ASSET-MANIFEST.md` 所列 ZIP）。
+
+## 3. 未执行 / 未通过验证的项目
+
+### 3.1 DSH Go App 内实际导入、显示、动画与状态切换 —— ⚠️ 未实测
+
+- **未做**：没有在 DSH Go 桌面客户端内实际点击「设置 → 宠物 → 导入 → xiaojingtong.zip」，因此**没有**截图/日志证明 App 已成功解包、选择器显示「小鲸童 Deepy Boy」、屏幕渲染正确、真实 agent 状态触发了对应动画。
+- **原因**：听雨通过桌面自动化（CUA）申请访问 DSH Go 窗口时，审批请求超时未获用户授权（`APP_ACCESS_TIMED_OUT`）；按桌面自动化规则未擅自绕过该授权。
+- 官方文档说明：`pet_pack_check.py` 是作者自检，**「App 导入才是最终校验」**。所以本仓库只声称通过了官方门禁脚本与回放校验，**不声称 App 内已验收**。
+- 待办与建议步骤见 `CHECKLIST.md` 第 2 节；有界面的验收人（用户/授权后的整合者）完成后，应在本文件补记：日期、DSH Go 版本、导入结果提示、选择器出现、待机动画观察、发消息触发的状态、子代理分级、点击/三连点/拖动、大小档位、切回鲸娘正常。
+
+### 3.2 完整伙伴（伙伴小屋 Live2D）—— ❌ 未制作
+
+- 官方只接受已编译 Live2D `.model3.json` + `.moc3`（及纹理/物理/表情/运行时）的伙伴 ZIP；本机无 Cubism 建模/导出工具与许可证条件，无法制作可导入成品，也不伪造 `.moc3`。
+- 实际交付：`assets/full/` 的 7 张原创 SVG 设计源稿（不可导入）。根 README、`CHARACTER.md`、`ASSET-NOTES.md` 均已明确标注，未冒充完整伙伴。
+
+### 3.3 其他已知限制
+
+- `carrying` 状态官方文档注明目前为预留、App 暂不会触发；本包已绘制该动画以便官方启用时即可使用，但无法通过现有事件实时触发它。
+- `pet_pack_check.py` 不是官方 App 的完整等效实现（例如 overlay 更严格的整数/几何校验由 App 执行）；本包的几何值均为整数美术像素/半像素锚点，已按官方文档核对，但最终以 App 导入为准。
+- 未做 Android 悬浮窗/小部件、iOS 画中画的实机验证；本机为 Windows，本次仅制作并校验通用宠物 ZIP。
+
+## 4. 结论
+
+- **可交付**：原创像素桌宠包 `assets/pixel/xiaojingtong-pet/dist/xiaojingtong.zip`（SHA-256 `eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591`），通过 DSH Go 自带官方格式门禁（含旧版 reactions 兼容）与独立逐像素回放校验；22 段动画覆盖全部官方状态、分级、待机小剧场、彩蛋与 4 个互动反应。
+- **仅设计源稿**：`assets/full/` 七张 SVG，不可导入；无 Live2D 成品。
+- **未完成实测**：DSH Go App 内导入、显示与真实状态切换；不在本记录中宣称已通过。最终一句话报告请如实写为：「像素桌宠包已制作并通过官方校验脚本与回放校验；App 内实机导入验收待有授权界面的验收人完成（自动化审批超时）；完整 Live2D 伙伴因缺少 .moc3 制作条件未交付，仅保留原创 SVG 设计源稿。」
