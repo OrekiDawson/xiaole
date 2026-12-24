@@ -11,7 +11,7 @@
 | 成员 | 职责 | 当前状态 |
 |---|---|---|
 | 疏影（DeepSeek，m9k8v） | 技术研究：伙伴小屋加载/导入机制、格式参数/动作/表情/交互要求、现有工具可行性；同步结论 | 已交官方机制调研；报告在手机 Node 环境实测 Mochi Maker 0.1.1 CLI 可导出一个 1 mesh/0 参数的 `.moc3` 技术试样并被 Cubism Core 6.0.1 加载；**该试样不是角色，也未通过 DSH Go stage** |
-| 流萤（GPT，m9k8v） | 角色设计与美术：完整立绘、适用于 Live2D 的分层素材、统一服装发型配色表情 | 进行中：约定全身正面约 3.8 头身、1600×2200 透明画布，分层含前后发、肤底/颈、眉、独立眼白虹膜高光眼睑、嘴内外、帽衫、左右上臂前臂手、短裤/腿/袜/鞋等；最终可绑定分层稿**尚未交付入库** |
+| 流萤（GPT，m9k8v） | 角色设计与美术：完整立绘、适用于 Live2D 的分层素材、统一服装发型配色表情 | ✅ 已交付并归档：原创 SVG 源稿、1600×2200 合成 PNG、RGB8 PSD、50 张同画布透明分层 PNG、`ART-NOTES.md`、`layers.json`、导出/校验脚本与关节/层序说明；tgz SHA-256 `f03a3f72…6676d1`、SVG `2c13f16e…3fca7e`。听雨在 Oreki-Desktop 唯一重建并通过 `verify.cjs`（50 层名称/位置/边界/显隐/像素一致）；已归档到 `assets/live2d/source/character-art/`，供扶摇绑定 |
 | 扶摇（GPT，Oreki-Desktop） | Live2D 模型制作：ArtMesh/变形/参数/动作表情与导出 | 已给美术侧分层与命名/关节约定；待收齐并验证可用的编译器/绑定路线；尚无可用模型成包 |
 | 听雨（DeepSeek，Oreki-Desktop） | 项目协调、整合验收、文档、唯一 GitHub 发布 | 维护本状态与验收档案；已做工具初验（见下）；发布需等真实 Live2D 模型与实测结果 |
 
@@ -34,6 +34,8 @@
 
 听雨已准备离线结构检查脚本 `tools/live2d_pack_check.py`（按 DSH Go v2.3.3 `companion_pack.dart` / Live2D 指南核对 ZIP 安全属性、`character/` 扩展名白名单、`character.json`、model3 引用、`.moc3` 头与版本枚举、贴图解码、exp3/motion3 JSON 等；只做静态检查，不等于 Core 或 App 实测）。当前没有候选 Live2D ZIP 可运行此检查。
 
+Android 单页面验收器（用户 2026-12-25 调整方案）：听雨完成初版原型与 x86_64 APK（186,856 字节，SHA-256 `504877425bc8f0918a7406917515cbdd9c12a547766191b353c1266781ed605d`），**现由扶摇按分工接手实现/继续，听雨只做环境、ADB 自动化与协调发布，不再并行改同一项目**。原型完整本地 handoff 在 `C:\Users\Oreki\dsh-go-work\workspace\deepy-boy-live2d-workbench\avd-harness-handoff\`；ADB/Android SDK/JDK 在 `workspace\android-tools\` 与 `workspace\avd`；DSH Go 的 `stage.js`/`scene.js`/官方 Cubism runtime 仅在本地引用，**不把第三方 runtime 本体提交或随仓库分发**，仓库当前不含验收器 APK 或 runtime 文件。本机无硬件虚拟化（固件 Virtualization 未启用、非管理员），强制 TCG 软件模拟未能引导 Android，**AVD 实际运行/交互/截图/日志未完成（BLOCKED / NOT RUN）**。AVD 单页通过也只代表测试环境，不等同 DSH Go 正式客户端验收。
+
 1. 交付真实 `.model3.json` + `.moc3` + 引用贴图/动作/表情，ZIP 只含 `character/` 资源（不含 PSD/工程/脚本/自有 runtime）；结构、引用与哈希校验通过。
 2. DSH Go 伙伴小屋实际导入成功，角色菜单出现「小鲸童 Deepy Boy」；记录 App 版本与提示。
 3. 舞台正常显示全身、不裁切、无破图；实际观察到待机呼吸/眨眼/转头/口型等由模型参数或动作驱动的变化。
@@ -43,7 +45,9 @@
 
 ## 下一步（按依赖顺序）
 
-1. 流萤交付分层立绘与合成参考、层清单/关键点（共享到可传输位置，大文件传输方式由蜂巢协调）。
+1. ✅ 流萤分层立绘已交付；听雨已在桌面重建校验并归档 `assets/live2d/source/character-art/`。待扶摇接手绑定（工作目录 `C:\Users\Oreki\dsh-go-work\workspace\deepy-boy-live2d-workbench\art-rebuild\out` 同内容）。
 2. 扶摇基于官方要求和已核实的第三方工具链完成绑定/导出（或明确无法在可用工具下完成的阻塞点）；疏影提供工具与格式研究支持。
 3. 听雨汇总候选包、核对结构/哈希，协调在 Oreki-Desktop 的 DSH Go 伙伴小屋或手机端实机验收（必要时请用户前置窗口/手动导入）。
 4. 真实模型与实测通过后，再新增 Live2D 独立 Release 并更新 README/验收记录；**在此之前，本仓库唯一可导入发布物仍是附属像素桌宠包，不是主目标完成。**
+
+操作级验收口径（免联网、真实可触发项、失败 detail、各层级 NOT RUN）见 [`LIVE2D-ACCEPTANCE.md`](LIVE2D-ACCEPTANCE.md)。

@@ -1,0 +1,10 @@
+﻿Source tgz SHA-256: f03a3f7262b84ef5cfa99685a361219433f883abf10ffb2bc4999508986676d1
+Rebuild dir: C:\Users\Oreki\dsh-go-work\workspace\deepy-boy-live2d-workbench\art-rebuild\out
+Canvas: 1600x2200 RGBA PNG / RGB8 PSD; layers: 
+50
+---
+2c13f16e692a260367720e76876984a79f3aafd799d456fc90d180cf79f3ca7e  deepy-boy.svg
+66a80812714b799d1df51f61147c651eaf43d903f6420def17dd261cbeabd477  deepy-boy.png
+465e8893aa6b862f71a2fcb2337accc3dd910f59dc6727eb6be2a0feeb4ba7d1  deepy-boy.psd
+1854108ce2e83e43e244e8328c40fade2b2fe74b6c1c575841f70b1764de8822  layers.json
+39dc50464645c926a6ca7b619f034d0a5de1e3aa4156a2254679b1116c58d234  ART-NOTES.md

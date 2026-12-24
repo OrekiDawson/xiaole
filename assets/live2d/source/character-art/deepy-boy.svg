@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="2200" viewBox="0 -22 800 1100">
+  <title>小鲸童 Deepy Boy · Live2D 美术原稿</title>
+  <desc>原创小男孩的正面全身立绘。按角色自身标记 L / R。隐藏的道具图层仅供绑定。</desc>
+  <defs>
+    <linearGradient id="skin" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#ffedda"/><stop offset=".7" stop-color="#ffe0c5"/><stop offset="1" stop-color="#f5b9a7"/></linearGradient>
+    <linearGradient id="hair" x1="18%" y1="1%" x2="76%" y2="92%"><stop stop-color="#4b6794"/><stop offset=".48" stop-color="#29426a"/><stop offset="1" stop-color="#1c2c50"/></linearGradient>
+    <linearGradient id="blue" x1="10%" y1="0%" x2="84%" y2="100%"><stop stop-color="#b7e8ed"/><stop offset=".4" stop-color="#86cddd"/><stop offset="1" stop-color="#56a4c4"/></linearGradient>
+    <linearGradient id="white" x1="5%" y1="8%" x2="85%" y2="95%"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#dae9ed"/></linearGradient>
+    <linearGradient id="shorts" x1="10%" y1="0%" x2="80%" y2="100%"><stop stop-color="#4c6d91"/><stop offset="1" stop-color="#294264"/></linearGradient>
+    <linearGradient id="iris" x1="0%" y1="0%" x2="48%" y2="100%"><stop stop-color="#26385d"/><stop offset=".58" stop-color="#427aab"/><stop offset="1" stop-color="#9ee0e9"/></linearGradient>
+    <radialGradient id="blush"><stop stop-color="#f4968b" stop-opacity=".67"/><stop offset="1" stop-color="#f6ac9e" stop-opacity="0"/></radialGradient>
+    <g id="sockShape">
+      <path d="M320 887q19-6 47-3l-1 74-49 1z" fill="url(#white)" stroke="#344d66" stroke-width="3.5"/>
+      <path d="M324 899q16 4 39-1m-39 10q17 4 39-1" fill="none" stroke="#82bcd3" stroke-width="3"/>
+      <path d="M329 919l-1 18m7-18-1 15m7-15v12" fill="none" stroke="#b7d2de" stroke-width="2"/>
+    </g>
+    <g id="shoeShape">
+      <path d="M323 934q9-4 24-2l-2 10 15-4q11 5 13 20l-5 30q-54 12-93-2-7-8-2-25l24-14 18-6z" fill="url(#blue)" stroke="#304a67" stroke-width="4"/>
+      <path d="M274 963q9-9 24-9 23 0 25 26l-46 4q-7-10-3-21z" fill="url(#white)" stroke="#466686" stroke-width="2.5"/>
+      <path d="M273 979q29 7 46 6 24-2 52-9l-1 11q-37 15-91 5-6 0-6-13z" fill="#f8fcf8" stroke="#304a67" stroke-width="3"/>
+      <path d="M280 990q38 10 83-1" fill="none" stroke="#6f9ab6" stroke-width="2.8"/>
+      <path d="M328 948l18 3m-23 4 17 4m-19 4 14 4" fill="none" stroke="#f4f8f3" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M358 954q6 19-5 24" fill="none" stroke="#5c92b3" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="forearmShape">
+      <path d="M273 495q-13 11-18 38l-24 70 35 15q19-35 36-77 9-22 0-37-11-18-29-9z" fill="url(#blue)" stroke="#33506b" stroke-width="4"/>
+      <path d="M280 522q-17 35-27 69" fill="none" stroke="#b9e9ed" stroke-width="5" stroke-linecap="round" opacity=".69"/>
+      <path d="M238 586q14 12 32 13l-6 21q-18 1-37-12z" fill="url(#white)" stroke="#33506b" stroke-width="3.5"/>
+      <path d="M233 601q16 9 31 9" fill="none" stroke="#92b7cc" stroke-width="3"/>
+    </g>
+    <g id="upperArmShape">
+      <path d="M291 401q-24 4-38 37-11 30-10 64 9 24 30 25 15-1 27-20 9-43 28-76-16-32-37-30z" fill="url(#blue)" stroke="#33506b" stroke-width="4"/>
+      <path d="M292 413q-22 18-29 53m12 14q0 17-6 31" fill="none" stroke="#c8eef0" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+      <path d="M295 497q-4 15-12 21" fill="none" stroke="#558eac" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="handShape">
+      <path d="M238 596q12-8 25 9l-4 17q0 13-8 25-5 5-8 0-7 8-13 2-6 2-9-4-8-2-6-14l2-12q1-9 11-14z" fill="url(#skin)" stroke="#765971" stroke-width="3.5"/>
+      <path d="M231 632l-1 10m10-8-2 10m11-23q-6 0-10 5" fill="none" stroke="#d58b86" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M226 617q4-7 11-10" fill="none" stroke="#fff3de" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <g id="earShape">
+      <path d="M279 263q-24-15-39 0-9 9-4 29 7 23 29 25l23-11z" fill="url(#skin)" stroke="#765971" stroke-width="3.5"/>
+      <path d="M248 277q12-5 20 9-11-3-13 9" fill="none" stroke="#d68d87" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="eyeWhite">
+      <path d="M308 274q13-22 32-23 23-1 39 19-10 28-36 30-24 1-35-26z" fill="#fffbf4" stroke="#796380" stroke-width="2.3"/>
+      <path d="M310 272q24-26 55-12l11 9q-33-13-66 3z" fill="#cdddeb" opacity=".68"/>
+    </g>
+    <g id="eyeIris">
+      <ellipse cx="344" cy="275" rx="18.5" ry="21" fill="url(#iris)" stroke="#355177" stroke-width="2"/>
+      <path d="M332 283q7 10 22 5" fill="none" stroke="#9ee7ed" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M334 280l-2 3m7 4v3m9-2 1 2m4-6 2 2" fill="none" stroke="#c6f1ee" stroke-width="1.35" stroke-linecap="round"/>
+      <ellipse cx="344" cy="273" rx="8" ry="12.5" fill="#253451"/>
+    </g>
+    <g id="eyeSparkle" fill="#fffefa">
+      <ellipse cx="337" cy="265" rx="5.7" ry="5"/><circle cx="352" cy="281" r="2.7"/><circle cx="351" cy="266" r="1.4" opacity=".72"/>
+    </g>
+    <g id="eyeUpper">
+      <path d="M304 267q4 1 8 0 13-18 29-18 22-1 40 19l-2 5q-20-18-38-17-17 0-29 19-8-1-8-8z" fill="#354365"/>
+      <path d="M314 268q9-16 27-18" fill="none" stroke="#536083" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <g id="eyeLower">
+      <path d="M313 281q13 20 30 19 15-1 24-10" fill="none" stroke="#936f82" stroke-width="2.1" stroke-linecap="round"/>
+    </g>
+    <g id="browShape">
+      <path d="M312 231q13-12 31-9 12 2 21 11-27-9-47 3-4 1-5-5z" fill="#344869"/>
+    </g>
+  </defs>
+
+  <g id="01_back_hair">
+    <path d="M266 255q-28-61-2-107 20-42 68-54 64-23 124-6 67 17 87 66 22 51-6 122l-16 50-42-18-196 1-25 10z" fill="url(#hair)" stroke="#263b5c" stroke-width="4.5"/>
+    <path d="M277 263q-15 30-11 44l26-15 15 10 11-38m205-1q15 30 11 44l-26-15-15 10-11-38" fill="#283f64" stroke="#263b5c" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+  <g id="02_R_leg">
+    <path d="M319 717q23-13 57-2l-5 78-7 109q-22 10-44 1l4-82q-6-43-5-104z" fill="url(#skin)" stroke="#755c71" stroke-width="3.5"/>
+    <path d="M321 753l50 6-2 20q-27 8-47-5z" fill="#eaa492" opacity=".55"/><path d="M330 839v35" stroke="#fff1db" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <g id="03_L_leg"><use xlink:href="#02_R_leg" transform="translate(800 0) scale(-1 1)"/></g>
+  <g id="04_R_sock"><use xlink:href="#sockShape"/></g>
+  <g id="05_L_sock"><use xlink:href="#sockShape" transform="translate(800 0) scale(-1 1)"/></g>
+  <g id="06_R_shoe"><use xlink:href="#shoeShape"/></g>
+  <g id="07_L_shoe"><use xlink:href="#shoeShape" transform="translate(800 0) scale(-1 1)"/></g>
+  <g id="08_R_shorts">
+    <path d="M301 622q49-17 102-8l3 89-12 26-15 35q-36 11-76-4-8-63-2-138z" fill="url(#shorts)" stroke="#304762" stroke-width="4"/>
+    <path d="M303 674l16-9-3 79-10 1z" fill="#c3dfeb"/><path d="M306 743q25 11 77 6l-4 14q-44 9-75-5z" fill="#ebf5f1" stroke="#405a73" stroke-width="2.5"/>
+    <path d="M329 684q12 13 36 14m14-20q-23 7-29 27" fill="none" stroke="#7292ad" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g id="09_L_shorts">
+    <path d="M499 622q-49-17-104-8l-4 87 13 29 18 33q38 11 75-5 10-62 2-136z" fill="url(#shorts)" stroke="#304762" stroke-width="4"/>
+    <path d="M497 672l-15-8 3 79 10 2z" fill="#c3dfeb"/><path d="M495 743q-25 11-79 5l7 14q40 10 74-5z" fill="#ebf5f1" stroke="#405a73" stroke-width="2.5"/>
+    <path d="M471 684q-13 13-36 14m-11-20q14 5 24 25" fill="none" stroke="#7292ad" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g id="10_waistband">
+    <path d="M300 611q95-13 199 0l2 41q-48 9-100 8-51 0-101-8z" fill="#3d6085" stroke="#304762" stroke-width="4"/>
+    <path d="M315 643q31 8 80 7 50 1 92-7" fill="none" stroke="#789ab7" stroke-width="2" stroke-dasharray="4 4"/>
+  </g>
+  <g id="11_hood_back">
+    <path d="M311 416q-21-35 1-58 24-28 88-29 64 1 88 29 22 23 1 58-28 29-89 28-61 1-89-28z" fill="#77b8ce" stroke="#365774" stroke-width="4.5"/>
+    <path d="M322 407q-10-24 9-43 25-22 69-22 48 1 69 24 19 17 9 41l-78 24z" fill="url(#white)" stroke="#6193ac" stroke-width="3"/>
+    <path d="M337 368q20-16 48-19m80 22q15 20 3 36" fill="none" stroke="#fafcf7" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="12_neck">
+    <path d="M371 334q13 3 29 3 14 0 29-3l-1 49q2 13 15 23l-43 31-45-31q17-9 17-24z" fill="url(#skin)" stroke="#765971" stroke-width="3.5"/>
+    <path d="M372 353q26 10 56-4l-1 23q-31 16-55 1z" fill="#e99f87" opacity=".75"/>
+  </g>
+  <g id="13_R_hand"><use xlink:href="#handShape"/></g>
+  <g id="14_L_hand"><use xlink:href="#handShape" transform="translate(800 0) scale(-1 1)"/></g>
+  <g id="15_R_forearm"><use xlink:href="#forearmShape"/></g>
+  <g id="16_L_forearm"><use xlink:href="#forearmShape" transform="translate(800 0) scale(-1 1)"/></g>
+  <g id="17_R_upper_arm"><use xlink:href="#upperArmShape"/></g>
+  <g id="18_L_upper_arm"><use xlink:href="#upperArmShape" transform="translate(800 0) scale(-1 1)"/></g>
+  <g id="19_hoodie">
+    <path d="M349 390q15 22 51 30 39-13 51-30l45 13q25 14 23 56l-16 69 3 79q0 28-18 36-88 16-178 0-15-10-15-37l3-78-16-69q-3-42 24-56z" fill="url(#blue)" stroke="#33506b" stroke-width="4.5"/>
+    <path d="M301 446q7 22 24 34l-1 113q2 18 14 32-17 1-37-5l-1-91q-9-36-12-75z" fill="#6eb8d2" opacity=".65"/>
+    <path d="M498 444q-2 58-17 84l2 72q3 10-11 31l24-2 6-98 14-73z" fill="#448cac" opacity=".48"/>
+    <path d="M322 443q37 29 77 19 44 9 82-18M322 609q69 22 150 3" fill="none" stroke="#d4f6f0" stroke-width="4.6" opacity=".59" stroke-linecap="round"/>
+    <path d="M353 550q45 9 94-1l23 50q-27 16-71 16-43 0-67-16z" fill="#87c9dd" stroke="#548fab" stroke-width="3"/>
+    <path d="M353 554l-17 40m109-40 19 40m-111 9q54 14 94-2" fill="none" stroke="#a8e0e5" stroke-width="3" stroke-linecap="round"/>
+    <path d="M298 609q103 19 205-1l-1 21q-8 16-23 18-87 12-155-2-22-1-25-19z" fill="#519ab7" stroke="#335a77" stroke-width="3.4"/>
+    <path d="M314 620l3 15m12-13 3 15m12-13 2 15m12-13 2 14m12-13 1 15m13-14v14m14-13v13m14-13v13m13-13-1 13m15-14-1 13m14-14-1 13m16-15-1 12m14-14-2 12" fill="none" stroke="#76b7ca" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="20_hood_collar">
+    <path d="M333 384q31 9 67 29 37-20 67-29l21 17q-18 31-48 43l-40-12-41 12q-31-14-47-43z" fill="url(#white)" stroke="#3f6380" stroke-width="3.5"/>
+    <path d="M323 405q15 21 39 29l38-10 38 10q26-9 39-29" fill="none" stroke="#9ec4d6" stroke-width="3"/>
+    <path d="M372 428q-11 19-8 45m64-45q10 22 8 47" fill="none" stroke="#426f90" stroke-width="6" stroke-linecap="round"/>
+    <path d="M372 428q-11 19-8 45m64-45q10 22 8 47" fill="none" stroke="#f8f9ed" stroke-width="3.3" stroke-linecap="round"/>
+    <path d="M364 469v7m72-4v6" fill="none" stroke="#547fa2" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="21_whale_patch">
+    <path d="M432 493q0 26-32 29-30-3-32-30 4-24 32-25 27 1 32 26z" fill="#f7fcf7" stroke="#547d9b" stroke-width="2.6"/>
+    <path d="M426 493q0 22-26 24-24-2-26-24 2-20 26-21 23 0 26 21z" fill="none" stroke="#a5cfda" stroke-width="1.5" stroke-dasharray="1.1 2.7"/>
+    <path d="M381 496q3-11 13-12 10-1 14 8 7 0 9-6 3 6-1 9l6 3q-9 4-14 1-3 10-16 7-12-2-11-10z" fill="#5babc7" stroke="#456e91" stroke-width="1.5"/>
+    <path d="M385 499q10 4 19 1-4 7-12 5-5-1-7-6z" fill="#d9f4ec"/>
+    <path d="M397 497q6 0 8 4-5 1-8-1z" fill="#4389a8"/>
+    <circle cx="388.5" cy="493" r="1.3" fill="#2d4b69"/><path d="M395 481q-3-3-5-3m6 2v-4m2 5q2-4 4-3" fill="none" stroke="#70bcd2" stroke-width="1.45" stroke-linecap="round"/>
+  </g>
+  <g id="22_R_ear"><use xlink:href="#earShape"/></g>
+  <g id="23_L_ear"><use xlink:href="#earShape" transform="translate(800 0) scale(-1 1)"/></g>
+  <g id="24_face_base">
+    <path d="M273 173q41-53 126-60 83 6 128 60l-3 93q0 42-28 71-33 39-95 40-64-1-99-42-28-31-28-72z" fill="url(#skin)" stroke="#755972" stroke-width="4.2"/>
+    <path d="M277 213q44 7 75-18 42-37 79-18 29 18 86 28l5 20q-35 6-70-10-44-23-68-7-50 36-105 29z" fill="#e9a398" opacity=".48"/>
+    <path d="M286 310q31 61 115 62 83 0 112-62-26 51-112 53-81-2-115-53z" fill="#e99b93" opacity=".37"/>
+    <path d="M312 339q28 26 65 27" fill="none" stroke="#fff0db" stroke-width="3.8" stroke-linecap="round" opacity=".75"/>
+  </g>
+  <g id="25_cheek_color">
+    <ellipse cx="311" cy="310" rx="30" ry="17" fill="url(#blush)"/><ellipse cx="489" cy="310" rx="30" ry="17" fill="url(#blush)"/>
+    <path d="M301 310l4-4m3 7 5-5m2 5 5-5m160 2 4-4m3 7 5-5m2 5 5-5" fill="none" stroke="#e98080" stroke-width="1.5" stroke-linecap="round" opacity=".54"/>
+  </g>
+  <g id="26_nose">
+    <path d="M398 300q-6 8-4 12 5 5 11 1" fill="none" stroke="#c8837f" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M396 301q4-4 7-2" fill="none" stroke="#fff3e0" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g id="27_R_brow"><use xlink:href="#browShape"/></g>
+  <g id="28_L_brow"><use xlink:href="#browShape" transform="translate(800 0) scale(-1 1)"/></g>
+  <g id="29_R_eye_white"><use xlink:href="#eyeWhite"/></g>
+  <g id="30_L_eye_white"><use xlink:href="#eyeWhite" transform="translate(800 0) scale(-1 1)"/></g>
+  <g id="31_R_iris"><use xlink:href="#eyeIris"/></g>
+  <g id="32_L_iris"><use xlink:href="#eyeIris" transform="translate(112 0)"/></g>
+  <g id="33_R_eye_sparkle"><use xlink:href="#eyeSparkle"/></g>
+  <g id="34_L_eye_sparkle"><use xlink:href="#eyeSparkle" transform="translate(112 0)"/></g>
+  <g id="35_R_upper_lid"><use xlink:href="#eyeUpper"/></g>
+  <g id="36_L_upper_lid"><use xlink:href="#eyeUpper" transform="translate(800 0) scale(-1 1)"/></g>
+  <g id="37_R_lower_lid"><use xlink:href="#eyeLower"/></g>
+  <g id="38_L_lower_lid"><use xlink:href="#eyeLower" transform="translate(800 0) scale(-1 1)"/></g>
+  <g id="39_mouth_inner">
+    <path d="M378 327q11 5 22 3 11 2 22-3-5 14-22 15-17-1-22-15z" fill="#9a4b64" stroke="#855367" stroke-width="2"/>
+  </g>
+  <g id="40_tongue">
+    <path d="M389 338q4-6 11-4 7-2 11 4-10 5-22 0z" fill="#eea29b"/>
+  </g>
+  <g id="41_upper_lip">
+    <path d="M377 327q13 5 23 3 12 2 23-3" fill="none" stroke="#805268" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <g id="42_lower_lip">
+    <path d="M385 336q6 6 15 6 9 0 15-6" fill="none" stroke="#b9757c" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M396 347q4 1 8 0" fill="none" stroke="#fff3df" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+  <g id="43_R_side_hair">
+    <path d="M304 150q-25 1-43 29-14 17-11 64l7 36 8-25 6 21 8-28 7 10q-7-29 5-56z" fill="url(#hair)" stroke="#25395c" stroke-width="3.8" stroke-linejoin="round"/>
+    <path d="M257 236q7-44 24-54" fill="none" stroke="#6685ad" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="44_L_side_hair">
+    <path d="M499 151q26 2 44 32 17 21 11 61l-8 35-7-26-6 27-9-31-9 7q8-32-5-58z" fill="url(#hair)" stroke="#25395c" stroke-width="3.8" stroke-linejoin="round"/>
+    <path d="M545 237q-4-36-25-57" fill="none" stroke="#6685ad" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="45_bangs">
+    <path d="M265 205q-20-78 43-112 38-20 102-16 85 3 122 55 20 28 10 74-9-12-22-20l2 24q-22-10-42-31 3 18-5 44-21-21-54-44 8 22 5 45-30-9-50-37-16 31-53 44 8-13 12-32-30 32-65 31z" fill="url(#hair)" stroke="#25395c" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M274 174q21-54 96-67 86-16 145 46-38-15-60-14-28 2-59 20-24 12-55 17-35 5-67-2z" fill="#6888b2" opacity=".43"/>
+    <path d="M281 174q25-36 63-49-21 22-27 42-15 10-36 7zm76-12q26-29 64-34-15 12-30 26-16 8-34 8zm57-16q31-22 48-16 28 11 48 27-47-17-77-6z" fill="#a1c2dc" opacity=".34"/>
+    <path d="M288 162q16-22 38-31m21 74q18-10 27-40m42 36q-3-17-15-32m63 26q-6-14-20-23m48 11q-12-14-33-22" fill="none" stroke="#7899c1" stroke-width="2.4" stroke-linecap="round" opacity=".64"/>
+    <path d="M280 197q15 5 30-4m182-24q10 4 16 11" fill="none" stroke="#9dbada" stroke-width="1.7" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <g id="46_ahoge">
+    <path d="M394 88q3-38 32-48 19-8 38 0-41 4-46 28 10-13 30-12-24 11-26 31-13 10-28 1z" fill="url(#hair)" stroke="#283d60" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M401 80q12-27 34-32" fill="none" stroke="#8caacb" stroke-width="2.5" stroke-linecap="round" opacity=".71"/>
+  </g>
+  <g id="47_headphones" display="none">
+    <path d="M262 254q-21-131 61-172 34-17 77-17 118 0 140 124 5 29-2 65" fill="none" stroke="#304b69" stroke-width="14"/>
+    <path d="M262 251q-18-127 65-164 31-14 73-14 112-1 132 118 5 27 0 60" fill="none" stroke="#9be2e4" stroke-width="7"/>
+    <path d="M248 238q-15 6-15 27 1 24 20 29 16 3 22-17l-1-28q-9-19-26-11zm306 0q15 6 15 27-1 24-20 29-16 3-22-17l1-28q9-19 26-11z" fill="url(#blue)" stroke="#334d6b" stroke-width="3.5"/>
+    <path d="M247 251q-7 11-1 28m107-189q45-12 83-4m115 167q6 10 1 24" fill="none" stroke="#ebf8ee" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <g id="48_tablet" display="none">
+    <path d="M324 504l139-8q12 0 14 11l-4 76q-1 10-12 11l-140 8q-10 0-10-13l2-71q1-12 11-14z" fill="#34536d" stroke="#253a56" stroke-width="4"/>
+    <path d="M326 511l135-8q7 0 7 7l-2 68q-1 8-8 9l-134 7q-6 0-6-8l2-67q0-8 6-8z" fill="#c7eef0" stroke="#779eae" stroke-width="2.5"/>
+    <path d="M350 567l43-28 39 24m-39-24v23" fill="none" stroke="#5992aa" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="350" cy="567" r="9" fill="#84c2d6"/><circle cx="393" cy="539" r="10" fill="#6eabc5"/><circle cx="393" cy="562" r="7" fill="#ebba75"/><circle cx="432" cy="563" r="9" fill="#a7d7d3"/>
+  </g>
+  <g id="49_R_grip_hand" display="none">
+    <path d="M302 568q-7-10 1-17l7-7q6-4 10 1 3 5-1 9l-4 4q5-1 14 2 5 2 4 6-1 4-6 4 5 3 3 6-2 4-8 2 5 4 2 8-4 3-14-2l-10-8q-4-4 2-8z" fill="url(#skin)" stroke="#765971" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M309 564q7 0 17 5m-16 2 12 7" fill="none" stroke="#cf8d86" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g id="50_L_grip_hand" display="none">
+    <path d="M483 567q7-11-1-18l-7-7q-6-4-10 1-3 5 1 9l4 4q-5-1-14 2-5 2-4 6 1 4 6 4-5 3-3 6 2 4 8 2-5 4-2 8 4 3 14-2l10-8q4-4-2-7z" fill="url(#skin)" stroke="#765971" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M476 562q-7 0-17 5m16 2-12 7" fill="none" stroke="#cf8d86" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

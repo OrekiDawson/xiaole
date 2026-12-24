@@ -1,0 +1,561 @@
+{
+  "canvas": {
+    "width": 1600,
+    "height": 2200,
+    "coordinates": "px; origin top-left"
+  },
+  "laterality": "L/R are from the character's perspective",
+  "stacking": "bottom-to-top; upper edges left/top inclusive, lower edges right/bottom exclusive",
+  "layers": [
+    {
+      "name": "01_back_hair",
+      "file": "layers/01_back_hair.png",
+      "bounds": [
+        498,
+        201,
+        1110,
+        702
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "02_R_leg",
+      "file": "layers/02_R_leg.png",
+      "bounds": [
+        634,
+        1460,
+        756,
+        1862
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "03_L_leg",
+      "file": "layers/03_L_leg.png",
+      "bounds": [
+        844,
+        1460,
+        966,
+        1862
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "04_R_sock",
+      "file": "layers/04_R_sock.png",
+      "bounds": [
+        630,
+        1806,
+        738,
+        1966
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "05_L_sock",
+      "file": "layers/05_L_sock.png",
+      "bounds": [
+        862,
+        1806,
+        970,
+        1966
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "06_R_shoe",
+      "file": "layers/06_R_shoe.png",
+      "bounds": [
+        537,
+        1902,
+        750,
+        2039
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "07_L_shoe",
+      "file": "layers/07_L_shoe.png",
+      "bounds": [
+        850,
+        1902,
+        1063,
+        2039
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "08_R_shorts",
+      "file": "layers/08_R_shorts.png",
+      "bounds": [
+        593,
+        1261,
+        816,
+        1586
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "09_L_shorts",
+      "file": "layers/09_L_shorts.png",
+      "bounds": [
+        778,
+        1261,
+        1009,
+        1583
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "10_waistband",
+      "file": "layers/10_waistband.png",
+      "bounds": [
+        596,
+        1249,
+        1007,
+        1369
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "11_hood_back",
+      "file": "layers/11_hood_back.png",
+      "bounds": [
+        597,
+        697,
+        1003,
+        937
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "12_neck",
+      "file": "layers/12_neck.png",
+      "bounds": [
+        703,
+        707,
+        892,
+        923
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "13_R_hand",
+      "file": "layers/13_R_hand.png",
+      "bounds": [
+        425,
+        1227,
+        530,
+        1351
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "14_L_hand",
+      "file": "layers/14_L_hand.png",
+      "bounds": [
+        1070,
+        1227,
+        1175,
+        1351
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "15_R_forearm",
+      "file": "layers/15_R_forearm.png",
+      "bounds": [
+        449,
+        1023,
+        617,
+        1288
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "16_L_forearm",
+      "file": "layers/16_L_forearm.png",
+      "bounds": [
+        983,
+        1023,
+        1151,
+        1288
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "17_R_upper_arm",
+      "file": "layers/17_R_upper_arm.png",
+      "bounds": [
+        481,
+        841,
+        661,
+        1102
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "18_L_upper_arm",
+      "file": "layers/18_L_upper_arm.png",
+      "bounds": [
+        939,
+        841,
+        1118,
+        1102
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "19_hoodie",
+      "file": "layers/19_hoodie.png",
+      "bounds": [
+        559,
+        818,
+        1043,
+        1353
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "20_hood_collar",
+      "file": "layers/20_hood_collar.png",
+      "bounds": [
+        619,
+        808,
+        981,
+        1004
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "21_whale_patch",
+      "file": "layers/21_whale_patch.png",
+      "bounds": [
+        733,
+        975,
+        867,
+        1091
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "22_R_ear",
+      "file": "layers/22_R_ear.png",
+      "bounds": [
+        465,
+        551,
+        580,
+        682
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "23_L_ear",
+      "file": "layers/23_L_ear.png",
+      "bounds": [
+        1020,
+        551,
+        1135,
+        682
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "24_face_base",
+      "file": "layers/24_face_base.png",
+      "bounds": [
+        541,
+        265,
+        1059,
+        803
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "25_cheek_color",
+      "file": "layers/25_cheek_color.png",
+      "bounds": [
+        562,
+        630,
+        1038,
+        698
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "26_nose",
+      "file": "layers/26_nose.png",
+      "bounds": [
+        784,
+        638,
+        813,
+        677
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "27_R_brow",
+      "file": "layers/27_R_brow.png",
+      "bounds": [
+        624,
+        486,
+        728,
+        517
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "28_L_brow",
+      "file": "layers/28_L_brow.png",
+      "bounds": [
+        872,
+        486,
+        976,
+        517
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "29_R_eye_white",
+      "file": "layers/29_R_eye_white.png",
+      "bounds": [
+        613,
+        543,
+        761,
+        647
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "30_L_eye_white",
+      "file": "layers/30_L_eye_white.png",
+      "bounds": [
+        839,
+        543,
+        987,
+        647
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "31_R_iris",
+      "file": "layers/31_R_iris.png",
+      "bounds": [
+        649,
+        550,
+        727,
+        638
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "32_L_iris",
+      "file": "layers/32_L_iris.png",
+      "bounds": [
+        873,
+        550,
+        951,
+        638
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "33_R_eye_sparkle",
+      "file": "layers/33_R_eye_sparkle.png",
+      "bounds": [
+        662,
+        564,
+        710,
+        612
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "34_L_eye_sparkle",
+      "file": "layers/34_L_eye_sparkle.png",
+      "bounds": [
+        886,
+        564,
+        934,
+        612
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "35_R_upper_lid",
+      "file": "layers/35_R_upper_lid.png",
+      "bounds": [
+        608,
+        542,
+        762,
+        594
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "36_L_upper_lid",
+      "file": "layers/36_L_upper_lid.png",
+      "bounds": [
+        838,
+        542,
+        992,
+        594
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "37_R_lower_lid",
+      "file": "layers/37_R_lower_lid.png",
+      "bounds": [
+        624,
+        604,
+        736,
+        647
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "38_L_lower_lid",
+      "file": "layers/38_L_lower_lid.png",
+      "bounds": [
+        864,
+        604,
+        976,
+        647
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "39_mouth_inner",
+      "file": "layers/39_mouth_inner.png",
+      "bounds": [
+        752,
+        694,
+        848,
+        730
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "40_tongue",
+      "file": "layers/40_tongue.png",
+      "bounds": [
+        778,
+        711,
+        822,
+        725
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "41_upper_lip",
+      "file": "layers/41_upper_lip.png",
+      "bounds": [
+        751,
+        695,
+        849,
+        708
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "42_lower_lip",
+      "file": "layers/42_lower_lip.png",
+      "bounds": [
+        767,
+        713,
+        833,
+        742
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "43_R_side_hair",
+      "file": "layers/43_R_side_hair.png",
+      "bounds": [
+        495,
+        340,
+        612,
+        606
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "44_L_side_hair",
+      "file": "layers/44_L_side_hair.png",
+      "bounds": [
+        994,
+        342,
+        1115,
+        608
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "45_bangs",
+      "file": "layers/45_bangs.png",
+      "bounds": [
+        515,
+        192,
+        1096,
+        511
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "46_ahoge",
+      "file": "layers/46_ahoge.png",
+      "bounds": [
+        784,
+        112,
+        932,
+        233
+      ],
+      "visibleByDefault": true
+    },
+    {
+      "name": "47_headphones",
+      "file": "layers/47_headphones.png",
+      "bounds": [
+        462,
+        160,
+        1142,
+        637
+      ],
+      "visibleByDefault": false
+    },
+    {
+      "name": "48_tablet",
+      "file": "layers/48_tablet.png",
+      "bounds": [
+        618,
+        1032,
+        958,
+        1252
+      ],
+      "visibleByDefault": false
+    },
+    {
+      "name": "49_R_grip_hand",
+      "file": "layers/49_R_grip_hand.png",
+      "bounds": [
+        594,
+        1125,
+        670,
+        1221
+      ],
+      "visibleByDefault": false
+    },
+    {
+      "name": "50_L_grip_hand",
+      "file": "layers/50_L_grip_hand.png",
+      "bounds": [
+        900,
+        1121,
+        976,
+        1217
+      ],
+      "visibleByDefault": false
+    }
+  ]
+}
