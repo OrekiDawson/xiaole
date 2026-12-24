@@ -15,7 +15,7 @@
 |---|---|
 | 可直接导入的包 | [`dist/xiaojingtong.zip`](dist/xiaojingtong.zip)（85,105 字节） |
 | ZIP SHA-256 | `eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591` |
-| 解包后的素材目录 | [`dist/xiaojingtong/`](dist/xiaojingtong/)（`pack.json` + 22 张 PNG 图集） |
+| 解包后的素材目录 | [`dist/xiaojingtong/`](dist/xiaojingtong)（`pack.json` + 22 张 PNG 图集） |
 | `pack.json` SHA-256 | `b39f9a8e68392271ca0d3fa710b1929861e59ff1a43a636c98f7d27d554fda8d` |
 | 包内 ID / 显示名 | `xiaojingtong` / **小鲸童 Deepy Boy** |
 | 动画规模 | **22 段动画、226 个显示帧（按官方同帧合并规则后，图集里实际存放 214 个唯一格）**，总时长 27,960 ms |
@@ -35,7 +35,7 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 | 状态宠物 / 像素桌宠 | 设置 → 宠物 → 选择器最后一格「导入」 | schema 1 的 `pack.json` + 平铺 PNG 图集 ZIP | ✅ **本包就是它** |
 | 完整伙伴（伙伴小屋 Live2D） | 伙伴小屋 → 导入素材包 | `.model3.json` + `.moc3` + 纹理/运行时的 Live2D ZIP | ❌ 本机没有 Cubism 建模/导出工具，不能伪造，本包**不能**导入伙伴小屋 |
 
-同理，`assets/full/` 里的 7 张 SVG 是**原创设定设计源稿**，不是可导入的 Live2D 伙伴；本机的实际可安装项以这个 `xiaojingtong.zip` 为准。
+同理，`archive/full-state-vectors/` 里的 7 张 SVG 是**原创设定设计源稿**，不是可导入的 Live2D 伙伴；本机的实际可安装项以这个 `xiaojingtong.zip` 为准。
 另：DSH TUI 的 `companion.skin` 只是 TUI 内部皮肤（deepy / whaleGirl / whale 三选一），与 DSH Go 宠物包不是一套机制。
 
 本任务**没有**修改 DSH Go 源码、没有改动任何默认宠物、没有改动任何 Agent 配置或模型设置。原有的 Deepy 小鲸鱼、鲸娘、小粉鱼都原样保留；导入新 ID 的宠物包只是新增一个可选项，随时可以切回鲸娘。
@@ -223,14 +223,14 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 
    校验覆盖：schema 1 解析、动画/状态/tiers/reactions/idlePool/bonus/roam 引用完整、`frameW/frameH == trunc(box*scale)`（按 Kotlin Float32 算法）、帧序号与时长、图集边界、PNG 头/CRC/块顺序/zlib 完整性（含无文本块、非 APNG）、体积限制。
 
-2. **独立回放校验**：`tools/verify_pack.py` 只读 `dist/xiaojingtong.zip` 里的 `pack.json` 和 PNG，逐帧按 `frames[].i`/`cols` 切格、贴回 `box×scale` 的画布，与绘制引擎原始渲染的 3× 帧逐像素比对：
+2. **独立回放校验**：`tests/pixel/verify_pack.py` 只读 `dist/xiaojingtong.zip` 里的 `pack.json` 和 PNG，逐帧按 `frames[].i`/`cols` 切格、贴回 `box×scale` 的画布，与绘制引擎原始渲染的 3× 帧逐像素比对：
 
    ```text
    REPLAY PASS: 22 animations, 226 frames reconstructed from ZIP are pixel-identical to the drawing engine output
    ZIP entries: 23 | zip bytes: 85105 | sha256: eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591
    ```
 
-3. **补充静态核对**（`tools/static_check.py`，按官方 v2.3.3 文档硬限制逐项检查，输出存 `dist/static_check.txt`）：
+3. **补充静态核对**（`tests/pixel/static_check.py`，按官方 v2.3.3 文档硬限制逐项检查，输出存 `dist/static_check.txt`）：
 
    ```text
    PASS zip: 85105 bytes (<=64MiB), 23 entries (<=256), stored+deflated, no dirs/encryption/symlink/traversal/duplicate names
@@ -247,54 +247,56 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 
 - **听雨没有在 DSH Go 客户端内实际点击导入**：本机桌面自动化对 DSH Go 的访问审批超时未获授权，因此不声称已在 App 内看到角色显示、动画运行或真实状态切换。请勿把上面的门禁通过写成「App 内实测通过」。
 - 建议扶摇/验收方在 DSH Go 2.3.x 实测并记录：导入成功提示、选择器出现「小鲸童 Deepy Boy」、待机眨眼与待机小剧场、切回鲸娘仍可用、发消息触发 `thinking/working/attention`、子代理触发 `juggling` 分级、长按菜单与点击/三连点/拖动反应、三档大小。
-- 伙伴小屋 Live2D 版未完成（无 `.moc3` 制作条件），`assets/full/` 的 SVG 只作为设计源稿。
+- 伙伴小屋 Live2D 版未完成（无 `.moc3` 制作条件），`archive/full-state-vectors/` 的 SVG 只作为设计源稿。
 
 ---
 
 ## 7. 目录结构与源文件
 
+本目录只保留像素桌宠的**美术资产与可安装成品**；绘制源码、校验脚本和参考资料已归入仓库统一位置：
+
 ```text
-xiaojingtong-pet/
+assets/pixel/xiaojingtong-pet/
 ├─ README.md                      本文件
-├─ LICENSE                        CC-BY-4.0 声明（原创素材）
-├─ dist/
+├─ LICENSE                        旧版像素素材许可（随包原件保留）
+├─ dist/                          可直接导入的宠物包与历史构建报告
 │  ├─ xiaojingtong.zip            ★ 可直接导入 DSH Go 的宠物包（85,105 字节）
 │  ├─ xiaojingtong/               解包后的包（pack.json + 22 张图集 PNG）
-│  ├─ build_report.json           构建度量报告（锚点/命中框/每段帧数与 catch）
-│  ├─ verify_report.txt           回放校验输出与 ZIP SHA-256
-│  ├─ static_check.txt            补充静态核对（zip 安全/JSON/整数几何/引用）输出
-│  └─ SHA256SUMS.txt              所有交付文件的 SHA-256 清单
-├─ preview/
-│  ├─ xiaojingtong_overview.png   22 段总览海报（中文）
-│  ├─ xiaojingtong_demo.gif       18 秒动态预览
-│  ├─ anim_<name>.png             每段动画逐帧接触表（3× 放大）
-│  └─ single_*.png / grid_*.png   开发期单帧与拼图
-├─ research/                      官方机制调研摘录（pet_sprite.dart / pet_library.dart / pet_prefs.dart）
-└─ tools/
-   ├─ petart.py                   ★ 原创绘制引擎：色板、头/脸/衣/腿/手臂/表情、图元
-   ├─ props.py                    原创道具：笔记本、平板、积木、扫帚、书堆、耳机
-   ├─ anims.py                    ★ 22 段动画的逐帧编剧（姿势、位移、表情、特技）
-   ├─ build_pet.py                组装 pack.json + 去重图集 + ZIP + 度量
-   ├─ verify_pack.py              从 ZIP 回放逐像素校验
-   ├─ static_check.py             官方 v2.3.3 硬限制的补充静态核对
-   ├─ poster.py                   总览海报 + 演示 GIF
-   ├─ shot.py / preview.py        预览工具
-   └─ review_report.py / dump_meta.py  度量导出小工具
+│  ├─ build_report.json           构建度量报告
+│  ├─ verify_report.txt           回放校验输出
+│  ├─ static_check.txt            补充静态核对输出
+│  └─ SHA256SUMS.txt              v1.0.0 发布时的历史哈希清单（保留不改）
+└─ preview/                       总览海报、动态预览与逐帧接触表
+
+tools/pixel/                      ★ 原创绘制引擎与构建/预览工具
+├─ petart.py、props.py、anims.py  角色图形、道具与 22 段动画
+├─ build_pet.py                   pack.json + 去重图集 + ZIP
+└─ poster.py、preview*.py、shot.py、smoke.py  预览与快速检查
+
+tests/pixel/
+├─ verify_pack.py                 ZIP 回放逐像素校验
+├─ static_check.py                官方 v2.3.3 硬限制的补充静态核对
+└─ review_report.py、dump_meta.py  度量导出小工具
+
+docs/reference/dsh-go-pet/        官方机制调研摘录（仅参考，不进入 ZIP）
+archive/full-state-vectors/       早期七状态矢量设计源稿（不是可导入伙伴）
 ```
+
+`dist/SHA256SUMS.txt` 保留为 `v1.0.0` 发布时的历史哈希快照；其中脚本路径与哈希对应当时的 `tools/` 布局。本次只迁移目录并适配路径，ZIP 与图集原字节未改。
 
 复现（Windows，Python 3.12，Pillow 13、numpy 2.5，全部离线、无网络调用、无付费接口）：
 
 ```powershell
-python tools\build_pet.py
+python tools\pixel\build_pet.py
 python "C:\Users\Oreki\AppData\Local\Programs\DSH Go\data\flutter_assets\assets\skills\pet-theme\pet_pack_check.py" dist\xiaojingtong --compat-reactions
-python tools\verify_pack.py
-python tools\static_check.py
-python tools\poster.py
+python tests\pixel\verify_pack.py
+python tests\pixel\static_check.py
+python tools\pixel\poster.py
 ```
 
 ### 原创与授权
 
-- 全部角色像素图形（含小鲸鱼徽记、道具、表情符号、小机器人光点）均由 `tools/` 下代码在本机用几何图元（圆、圆角矩形、多边形、粗线段）从零绘制；**没有使用任何第三方动漫角色、图片素材、图标包、字体贴图、Live2D 模型或 AI 图像生成接口**，无额外费用。预览海报的说明文字使用了系统自带的微软雅黑字体，字体本身不进入 ZIP 包内。
+- 全部角色像素图形（含小鲸鱼徽记、道具、表情符号、小机器人光点）均由 `tools/pixel/` 下代码在本机用几何图元（圆、圆角矩形、多边形、粗线段）从零绘制；**没有使用任何第三方动漫角色、图片素材、图标包、字体贴图、Live2D 模型或 AI 图像生成接口**，无额外费用。预览海报的说明文字使用了系统自带的微软雅黑字体，字体本身不进入 ZIP 包内。
 - 许可：**CC-BY-4.0**，署名「听雨（dsh-2）· 房间 m381b」。可自由分享、改编与再发布，请保留署名与许可说明；未经明确授权不将最终仓库公开。
 - 本素材包仅包含原创角色素材与官方自定义宠物格式配置，不含任何 API Key、私密会话、用户数据或凭据；未修改 DSH Go 上游源码与任何 Agent 配置。
 
@@ -302,4 +304,4 @@ python tools\poster.py
 
 ## 8. 给整合方（扶摇 / codex-2）的一句话交接
 
-可安装物是 [`dist/xiaojingtong.zip`](dist/xiaojingtong.zip)，SHA-256 `eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591`；源目录 [`dist/xiaojingtong/`](dist/xiaojingtong/)；已在 DSH Go 自带 `pet_pack_check.py --compat-reactions` 得到 `PASS`，并用独立回放验证 22 段 226 帧与源渲染逐像素一致。真实 App 内导入/状态切换请在验收记录里单列，不可写成已实测；`assets/full/` 的 SVG 只能标为设计源稿，不是可导入伙伴。建议私有仓库中把本目录放在例如 `pixel-pet/`，README 可并入主 `README.md`，Release 附件上传 `xiaojingtong.zip`。
+可安装物是 [`dist/xiaojingtong.zip`](dist/xiaojingtong.zip)，SHA-256 `eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591`；源目录 [`dist/xiaojingtong/`](dist/xiaojingtong)；已在 DSH Go 自带 `pet_pack_check.py --compat-reactions` 得到 `PASS`，并用独立回放验证 22 段 226 帧与源渲染逐像素一致。真实 App 内导入/状态切换请在验收记录里单列，不可写成已实测；`archive/full-state-vectors/` 的 SVG 只能标为设计源稿，不是可导入伙伴。建议私有仓库中把本目录放在例如 `pixel-pet/`，README 可并入主 `README.md`，Release 附件上传 `xiaojingtong.zip`。

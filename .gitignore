@@ -1,5 +1,23 @@
+# Python 缓存与本地环境
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# 编辑器与系统临时文件
 .DS_Store
 Thumbs.db
+*.tmp
+*.bak
+*.orig
 
+# 可重新生成的本地中间产物（正式发行包与历史验收证据仍保留）
+node_modules/
+*.mochi-cache/
+/tmp/
+/tests/live2d/avd-harness/build/
+/tests/live2d/avd-harness/dist/

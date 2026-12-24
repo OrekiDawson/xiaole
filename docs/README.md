@@ -1,0 +1,38 @@
+# 小鲸童文档导览
+
+这里放小鲸童的设定、决定、验收与发布说明。想先看看这个孩子和他的小车，请回到仓库首页 [README](../README.md)。
+
+## 项目约定
+
+- [角色设定与设计任务书](CHARACTER.md)：小鲸童是谁、摇摇车怎样才算真实、哪里不能越过用户确认的边界。
+- [项目时间线](PROJECT-TIMELINE.md)：重要决定、路线变化、成果与当前阻塞。
+
+## 发布说明
+
+- [Live2D 预发布候选 v1.1.0-rc.1](releases/RELEASE-LIVE2D-v1.1.0-rc.1.md)
+- [像素桌宠 v1.0.0](releases/RELEASE-v1.0.0.md)
+
+## 验收与状态
+
+- [Live2D 主交付状态](verification/LIVE2D-STATUS.md)
+- [Live2D 验收口径与操作清单](verification/LIVE2D-ACCEPTANCE.md)
+- [Android x86_64 单页验收报告](verification/AVD-ACCEPTANCE-2026-12-25.md)
+- [像素桌宠验收记录](verification/VERIFICATION.md)
+- [像素桌宠验收清单](verification/CHECKLIST.md)
+- [v1.0.0 素材清单与历史哈希](verification/ASSET-MANIFEST.md)
+
+## 参考资料
+
+- [官方兼容性记录](reference/COMPATIBILITY.json)
+- [DSH Go 宠物源码摘录](reference/dsh-go-pet/)（仅作规则核对，不随宠物包分发）
+
+## 仓库里的其他房间
+
+- `assets/`：美术候选与原画、Live2D 候选包、像素桌宠成品和预览。当前美术资产见 [美术资产登记](../assets/design/README.md)。
+- `source/`：可编辑的 Live2D 源工程（原画分层、Mochi Maker 工程、绑定记录）。
+- `tools/`：从零绘制的像素桌宠制作工具。
+- `tests/`：Live2D 离线结构检查、Android 单页验收器与像素桌宠校验脚本。
+- `evidence/`：实际测试留下的截图与日志。
+- `archive/`：保留了历史价值、但不再作为当前制作基准的设计稿。
+
+旧版素材哈希与历史校验输出属于当时的发布记录，原样保留；迁移后的工具调用路径以各目录说明和脚本为准。

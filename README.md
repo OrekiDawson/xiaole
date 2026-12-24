@@ -1,8 +1,8 @@
 # 小鲸童 🐳
 
 <p align="center">
-  <a href="assets/live2d/source/character-art/deepy-boy.png">
-    <img src="assets/live2d/source/character-art/deepy-boy.png" alt="穿蓝白连帽衫、胸前带鲸鱼图案的小鲸童" width="520">
+  <a href="source/live2d/character-art/deepy-boy.png">
+    <img src="source/live2d/character-art/deepy-boy.png" alt="穿蓝白连帽衫、胸前带鲸鱼图案的小鲸童" width="520">
   </a>
 </p>
 
@@ -37,7 +37,7 @@ Live2D 是小鲸童的主要作品形态。眨眼、呼吸和口型会让他在�
 
 `更多 → 伙伴 → 添加伙伴 → 导入素材包`
 
-选择下载的 ZIP 文件即可。若伙伴小屋提示无法导入，请保留提示内容，并查看 [Live2D 状态说明](LIVE2D-STATUS.md) 中的已知限制和后续兼容性信息。
+选择下载的 ZIP 文件即可。若伙伴小屋提示无法导入，请保留提示内容，并查看 [Live2D 状态说明](docs/verification/LIVE2D-STATUS.md) 中的已知限制和后续兼容性信息。
 
 DSH Go 原有的宠物和鲸鱼娘会继续保留在各自的选择列表中。导入后可以依照客户端现有方式切换；Live2D 版本在正式伙伴小屋中的切换流程仍待实际确认。
 
@@ -60,16 +60,22 @@ DSH Go 原有的宠物和鲸鱼娘会继续保留在各自的选择列表中。�
 
 如果应用提示“包里没找到 Live2D 模型”，说明当前位置是伙伴小屋。请回到“设置 → 宠物”后再导入像素桌宠包。
 
+## 画室里还夹着几张新草稿 🎨
+
+画室的墙上多了几张还没定稿的新画：小鲸童穿着蓝白运动服，抱着一本带音符的歌本，在暖白的纸面上微微笑；旁边是一张摇摇车的结构小样，把前铰轴、偏心轮、连杆和活动车身的位置仔细标了出来。
+
+这些都还是候选和参考，没有被偷偷当作定稿。翻开[美术资产登记](assets/design/README.md)能看到它们，[角色设定与设计任务书](docs/CHARACTER.md)里记着下一步想做的事。
+
 ## 出发前的小提醒 🌟
 
 - Live2D 候选包当前面向试用，正式伙伴小屋导入、触摸交互、动作试播和切回默认伙伴仍待确认。
 - 像素桌宠已经完成离线格式与动画回放检查；客户端内的导入和状态切换尚未单独确认。
-- 不同版本的 DSH Go 可能会影响导入体验。遇到问题时，请保留应用提示并参考 [验收与兼容性记录](LIVE2D-STATUS.md)。
+- 不同版本的 DSH Go 可能会影响导入体验。遇到问题时，请保留应用提示并参考 [验收与兼容性记录](docs/verification/LIVE2D-STATUS.md)。
 
 ## 素材与许可 📚
 
-角色设定、像素素材和 Live2D 美术源稿分别收录在 `assets/` 目录中。许可范围以仓库根目录的 [LICENSE](LICENSE) 及各素材目录内的许可证文件为准。
+角色设定在 `docs/`，美术资产与可安装成品在 `assets/`，可编辑源工程在 `source/`。许可范围以仓库根目录的 [LICENSE](LICENSE) 及各素材目录内的许可证文件为准。
 
 仓库中如含第三方代码、字体、工具或其原始声明，应继续遵守各自的许可与署名要求；这些内容不因本仓库的素材许可而改变。
 
-想了解更多技术记录，可查看 [Live2D 状态说明](LIVE2D-STATUS.md)、[单页验收记录](AVD-ACCEPTANCE-2026-12-25.md) 和 [像素桌宠说明](VERIFICATION.md)。
+想了解更多技术记录，可查看[文档导览](docs/README.md)、[Live2D 状态说明](docs/verification/LIVE2D-STATUS.md)、[单页验收记录](docs/verification/AVD-ACCEPTANCE-2026-12-25.md) 和[像素桌宠说明](docs/verification/VERIFICATION.md)。

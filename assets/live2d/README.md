@@ -7,15 +7,13 @@
 ```text
 assets/live2d/
 ├─ README.md（本说明）
-├─ source/
-│  ├─ character-art/          原创立绘源稿、分层 PNG、合成 PNG、RGB8 PSD、层序/关节与重建脚本
-│  ├─ mochi-project/deepy-boy.mochi/  Mochi Maker 0.1.1 源工程（不含 .mochi-cache）
-│  └─ rig/                    rig-01…04 绑定命令、绑定交付记录、验证初绑脚本
 ├─ packages/
 │  └─ xiaojingtong-live2d-1.1.0-rc.1/character/  解包后的运行资源（与 ZIP 一致）
 └─ dist/
    └─ xiaojingtong-live2d-1.1.0-rc.1.zip  可导入的伙伴候选包
 ```
+
+本目录只放 Live2D 的美术成品、运行资源与发布包。可编辑源工程统一在仓库的 `source/live2d/`：`character-art/` 保存原画、分层、PSD 与导出脚本，`mochi-project/` 保存 Mochi Maker 源工程，`rig/` 保存绑定命令与记录。离线结构检查在 `tests/live2d/pack_check.py`，Android 单页验收器在 `tests/live2d/avd-harness/`。
 
 - 候选包（与工作目录 `deepy-boy-live2d-candidate.zip` 字节相同）：716,360 字节，SHA-256 `ca317cea0da0881fee0721a4e404d7301c52326e69365bb68f4e57a4fd34c8cc`。
 - 包内共 11 个文件：`character.json`、`deepy-boy.model3.json`、`deepy-boy.moc3`（MOC3 v6）、`deepy-boy.cdi3.json`、`deepy-boy.4096/texture_00.png`（4096×1024）、3 个 `expressions/*.exp3.json`、3 个 `motions/*.motion3.json`。**没有 `runtime/`、PSD、工程或脚本。**
@@ -26,13 +24,13 @@ assets/live2d/
 
 使用 DSH Go **伙伴小屋 → 更多 → 伙伴 → 添加伙伴 → 导入素材包**，选择 `dist/xiaojingtong-live2d-1.1.0-rc.1.zip`。不是「设置 → 宠物」——那里只用于附属像素桌宠。
 
-正式客户端当前尚未实测。已完成的 Android 单页面验收只证明模型在该测试环境中可以加载和响应；它不能代替正式 DSH Go 客户端验收。验收记录见根 `AVD-ACCEPTANCE-2026-12-25.md`、`evidence/live2d-avd-2026-12-25/` 和 [`RELEASE-LIVE2D-v1.1.0-rc.1.md`](../../RELEASE-LIVE2D-v1.1.0-rc.1.md)。
+正式客户端当前尚未实测。已完成的 Android 单页面验收只证明模型在该测试环境中可以加载和响应；它不能代替正式 DSH Go 客户端验收。验收记录见 `docs/verification/AVD-ACCEPTANCE-2026-12-25.md`、`evidence/live2d-avd-2026-12-25/` 和 [`RELEASE-LIVE2D-v1.1.0-rc.1.md`](../../docs/releases/RELEASE-LIVE2D-v1.1.0-rc.1.md)；其余状态与口径见 [Live2D 状态说明](../../docs/verification/LIVE2D-STATUS.md)。
 
 ## 边界与校验
 
 - ZIP 只含 `character/` 运行资源；DSH Go 固定内置 Cubism Web Framework 5-r.5 + Core 6.0.1，自带 `runtime/` 哈希不一致会被拒收，因此不随包提供运行库。
 - 不复制或修改内置鲸娘模型；不使用第三方样例或静态图片冒充小鲸童。`work_focus` 是独立模型动作，不代表宿主工作状态会自动触发；`ParamWaveArm`/`ParamWorkTablet` 是作者参数。
-- 发布前运行：`python tools/live2d_pack_check.py assets/live2d/dist/xiaojingtong-live2d-1.1.0-rc.1.zip`（离线结构/引用/贴图/moc3 头版本检查；不等于 Core 或客户端验收）。
+- 发布前运行：`python tests/live2d/pack_check.py assets/live2d/dist/xiaojingtong-live2d-1.1.0-rc.1.zip`（离线结构/引用/贴图/moc3 头版本检查；不等于 Core 或客户端验收）。
 - 许可：包内 `character.json` 标注项目授权内私有测试，不授权公开再分发；美术与源工程为项目原创成果。Mochi Maker 及其他上游工具有各自许可证，未复制进包内。
 
 ## 尚未完成

@@ -2,7 +2,7 @@
 
 - 候选：`C:\Users\Oreki\dsh-go-work\workspace\deepy-boy-live2d-workbench\models\deepy-boy-live2d-candidate.zip`（替代 preview；preview 不再作为验收目标）
 - 大小：716,360 bytes；SHA-256 `ca317cea0da0881fee0721a4e404d7301c52326e69365bb68f4e57a4fd34c8cc`（与扶摇 2026-12-25 00:48 报值一致）
-- 执行：`python tools\live2d_pack_check.py <zip>` → exit 0，`PASS: offline static structure checks passed (App/runtime acceptance still required)`。
+- 执行：`python tests\live2d\pack_check.py <zip>` → exit 0，`PASS: offline static structure checks passed (App/runtime acceptance still required)`。
 - 结论：**PASS（仅离线静态结构检查）**；不证明 Core/GPU/stage 实际加载，不证明 DSH Go 正式客户端或 AVD 验收，不发布。
 
 ## 静态内容
