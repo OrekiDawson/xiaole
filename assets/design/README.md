@@ -45,6 +45,10 @@
 
 两张 1952×2080 的 Seedream 5.5 三参考图原始 PNG（含同名 JSON、提示词及说明）已从独立分支合并归档到 [kiddie-ride/experiments/2026-12-25-d2-r2-seedream/](kiddie-ride/experiments/2026-12-25-d2-r2-seedream/README.md)，manifest 登记为 `EXP-D2R2-01`、`EXP-D2R2-02`。**两张均未通过静态机械验收，不是定稿、身份基准、结构基准或发行素材；有“AI 生成”标识，仅内部对照。** 01 前横轴与服装较接近，但漏鞋袜、后连接含混；02 鞋袜与活动叉耳较清楚，但前支承仍单侧、连杆跨出观察窗且罩体开槽/内裙间隙无法确认。手机端 GitHub 授权已完成，可读取正式仓库。
 
+### KimiArena GPT Image 接口验收样张（接口通过，机械未通过）
+
+以 D2 过程稿 02 为编辑目标，同时带正式角色原画与 R2 结构图，使用现有 KimiArena Provider 的 `gpt-image-2` 能力发出唯一一次 `POST /images/edits`（`n=1`、`quality=low`、`size=auto`），返回 HTTP 200 与 1215×1295 PNG。原 PNG、同名 JSON（提示词、参数、有序参考、输出哈希）与说明已从独立分支合并到 [kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/](kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/README.md)，manifest 登记为 `EXP-GPTIMG-01`。电脑Codex与听雨均已实看：连杆与两端销轴移入观察窗，但前横轴远侧支承、护罩运动间隙与 140 cm 乘坐尺度仍未通过复核，原“AI 生成”标识保留。**仅接口验收通过；样张不是定稿、角色新基准、结构放行或发行素材，未再发真实请求。**
+
 ## 说明
 
 - 已确认的固定基准按确认范围生效（当前 `HEAD-ARK55-01` 锁定整个头部形象，但不代表其他未确认设计通过）；后续动作、道具与绑定须记录所基于的基准版本。新的确认须有用户明确范围。

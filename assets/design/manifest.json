@@ -183,6 +183,15 @@
       "note": "Seedream 5.5 三参考图生成（同01）。电脑DeepSeek实看：鞋袜/双脚踏板/握轮与活动叉耳更清楚，但前部仍单侧支承、橙色连杆跨出观察窗/罩体开槽不清、内外裙罩重叠间隙无法确认，比例未按140cm复核；有“AI生成”标识。手机DeepSeek看过四张压缩校样。非通过、不发布。原始JSON/提示词/README见同目录。",
       "generation_record": "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-02.json",
       "prompt_file": "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-02-prompt.txt"
+    },
+    {
+      "id": "EXP-GPTIMG-01",
+      "path": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
+      "bytes": 2070205,
+      "sha256": "c541bf6637ef0109857a319b5bb5c53b7f80910e08061576e087ef4521c785e2",
+      "status": "KimiArena GPT Image 接口验收样张（单次多参考编辑成功；机械未通过、非定稿、含原AI生成标识、不发布）",
+      "note": "以 D2 过程稿02为编辑目标，同时带 HEAD-ARK55-01 正式原画与 R2 结构图；KimiArena gpt-image-2 单次 POST /images/edits，n=1、quality=low、size=auto，HTTP 200，1215×1295 PNG。电脑Codex与听雨均已实看：连杆与两端销轴移入观察窗，但前横轴远侧支承、护罩运动间隙、140cm乘坐尺度未通过复核；不是机械放行、角色新基准、定稿或发行素材。原始JSON含实际提示和参数，不再次发真实请求。",
+      "generation_record": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.json"
     }
   ],
   "baselines": [
@@ -455,6 +464,43 @@
     "gpt_provider": "KimiArena Provider（当前已经配置）",
     "validation_plan": "Codex扩展Python工具支持KimiArena GPT Image图生图及编辑；先以一次实际图像编辑验证接口可用性，成功后再投入正式制作，避免重复消耗额度",
     "parallel_work": "不因 GPT Image 接入研究暂停其他制作任务，四位 Agent 合理并行",
-    "all_character_generation_requires_confirmed_reference": true
+    "all_character_generation_requires_confirmed_reference": true,
+    "interface_verification": {
+      "provider": "KimiArena",
+      "model": "gpt-image-2",
+      "models_list_http": 200,
+      "models_list_shows_target": true,
+      "endpoint": "POST /images/edits",
+      "real_request_count": 1,
+      "http_status": 200,
+      "request_parameters": {
+        "model": "gpt-image-2",
+        "n": 1,
+        "quality": "low",
+        "size": "auto"
+      },
+      "reference_roles": [
+        "edit: D2候选02",
+        "identity: HEAD-ARK55-01",
+        "prop: RIDE-D2-R2-01"
+      ],
+      "output": {
+        "path": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
+        "bytes": 2070205,
+        "dimensions": [
+          1215,
+          1295
+        ],
+        "sha256": "c541bf6637ef0109857a319b5bb5c53b7f80910e08061576e087ef4521c785e2"
+      },
+      "result": "接口验收通过；机械未通过（前横轴远侧支承、护罩运动间隙、140cm乘坐尺度未复核），样张非定稿/非角色新基准/非发行素材，保留原AI生成标识",
+      "further_real_requests": "未再发；不重复消耗额度"
+    },
+    "offline_checks": {
+      "seedream_tests": 6,
+      "kimiarena_tests": 4,
+      "three_reference_preflight": "passed",
+      "script_sha256": "759d8560d0923deb3f1a4ede5e7e0b3eae405679838444caac3e6d9c2987410d"
+    }
   }
 }

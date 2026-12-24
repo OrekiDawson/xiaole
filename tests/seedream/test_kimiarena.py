@@ -1,10 +1,13 @@
 """离线验证 KimiArena 请求；不使用真实凭据或网络。"""
 
 import base64
+from pathlib import Path
+import sys
 import unittest
 
 import httpx
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "seedream"))
 import ark_image as image
 
 
