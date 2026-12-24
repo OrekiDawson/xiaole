@@ -4,11 +4,11 @@
   "assets": [
     {
       "id": "CH-PROP-ARK-55-01",
-      "path": "assets/design/character-proposals/2026-12-25-seedream55-xiaojingtong-proof.png",
+      "path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
       "bytes": 5639781,
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
-      "status": "重点绘本候选；发型与头型已由用户确认为固定美术基准（部分确认），其他设计未整体确认",
-      "note": "方舟 Seedream 5.5 Python SDK 真实生成；1664×2496。电脑DeepSeek已实际查看原图；手机DeepSeek已实际查看由原图压缩的全身/脸部WebP校样并初评，未看全分辨率原PNG。用户确认的发型/头型固定基准见 baselines 的 HAIR-HEAD-ARK55-01；其他设计未整体确认；不含摇摇车。"
+      "status": "原始高清原画；整个头部形象（发型、头型、脸型及五官）已由用户正式确定为头部美术基准 HEAD-ARK55-01；其他未确认设计继续推进",
+      "note": "方舟 Seedream 5.5 Python SDK 真实生成；1664×2496；原字节5,639,781 B，SHA-256 1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb。电脑DeepSeek已实际查看原图；手机DeepSeek已实际查看压缩全身/脸部WebP校样并初评，未看全分辨率原PNG。用户已确认整个头部形象为固定基准 HEAD-ARK55-01；其他设计未整体确认；不含摇摇车。"
     },
     {
       "id": "CH-PROP-C2-REVIEW-01",
@@ -50,7 +50,7 @@
       "confirmed_by": "用户",
       "confirmed_on": "2026-12-25",
       "scope": "发型与头型",
-      "status": "部分确认，固定美术基准；不代表整体角色形象已确认",
+      "status": "历史部分确认记录：已被后续完整头部基准 HEAD-ARK55-01 扩展替代；不再作为独立范围",
       "rules": [
         "保留蓬松自然的黑色短发及头顶翘起的小呆毛",
         "保留圆润、富有童稚感的头型及现有头部比例",
@@ -59,7 +59,43 @@
       ],
       "applies_to": [
         "后续表情、姿态、摇摇车场景、Live2D 分层及像素桌宠制作"
-      ]
+      ],
+      "superseded_by": "HEAD-ARK55-01"
+    },
+    {
+      "id": "HEAD-ARK55-01",
+      "asset_id": "CH-PROP-ARK-55-01",
+      "confirmed_by": "用户",
+      "confirmed_on": "2026-12-25",
+      "scope": "整个头部形象：发型、头型、脸型及五官",
+      "status": "正式头部美术基准（用户确认）；其他未确认设计内容继续推进",
+      "supersedes": [
+        "HAIR-HEAD-ARK55-01"
+      ],
+      "rules": [
+        "保留蓬松自然的黑色短发及头顶翘起的小呆毛",
+        "保留圆润的头型、脸颊及现有头部比例",
+        "保留眼睛、眉毛、鼻子、嘴巴及耳朵的现有造型、比例和相对位置",
+        "保留自然的微笑、淡淡的红润脸颊及整体童稚感",
+        "保留约10～11岁中国小男孩的自然气质及绘本式艺术表现",
+        "不再针对已确认的头部形象进行重新设计，也不得以提高年龄感、减少卡通化或追求写实比例为由擅自修改"
+      ],
+      "allowed_natural_changes": [
+        "根据动作需要自然改变表情、视线、头部朝向及头发摆动；不得改变角色的基本容貌"
+      ],
+      "applies_to": [
+        "后续生图优先采用原画参考图编辑，保持不同表情、姿态、服装及游乐场景的人物一致",
+        "Live2D分层、模型绑定及像素桌宠制作"
+      ],
+      "original_asset": {
+        "path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+        "bytes": 5639781,
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+        "dimensions": [
+          1664,
+          2496
+        ]
+      }
     }
   ]
 }
