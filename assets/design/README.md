@@ -33,6 +33,10 @@
 | RIDE-D2-R2-01 | `kiddie-ride/kiddie-ride-d2-structure-r2.svg` | D2 摇摇车示意结构基准（R2），两位DeepSeek实际看图后认可；**不是制造图、实物或安全验收**。真实固定机位运行帧仍待补。 |
 | RIDE-D2-R2-REVIEW-PNG | `kiddie-ride/kiddie-ride-d2-structure-r2.png` | R2 SVG 的渲染审阅预览，不是结构源；以 SVG 为准。 |
 
+## 历史探索归档
+
+早期本地 z-image 的七张有参考价值的候选原图及对应提示词已按原字节归档到 [explorations/local-zimage-2026-12-25/](explorations/local-zimage-2026-12-25/README.md)，在 manifest 中以 `EXP-LZ-*` 登记。它们仅作历史追溯，不是当前角色身份参考、也不是 Seedream 5.5 图生图输出；不再用于后续生图。
+
 ## 说明
 
 - 已确认的固定基准按确认范围生效（当前 `HEAD-ARK55-01` 锁定整个头部形象，但不代表其他未确认设计通过）；后续动作、道具与绑定须记录所基于的基准版本。新的确认须有用户明确范围。

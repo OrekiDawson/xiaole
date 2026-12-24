@@ -91,6 +91,62 @@
         ],
         "server_defaults": "未知；不填虚构数值"
       }
+    },
+    {
+      "id": "EXP-LZ-A-01",
+      "path": "assets/design/explorations/local-zimage-2026-12-25/A-storybook.png",
+      "bytes": 1114976,
+      "sha256": "fc5536d445fa96f73fc70240a5e39c9ac34718eaf1cd8625922b037ceb9cc399",
+      "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/A-storybook.txt（1418 B，SHA-256 933fa153ba2573cb76a2d7ce4f86dccd32a7496c6f423b32be4137c8b98ce415）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+    },
+    {
+      "id": "EXP-LZ-B-01",
+      "path": "assets/design/explorations/local-zimage-2026-12-25/B-animation.png",
+      "bytes": 948406,
+      "sha256": "2228a6191760bb9af2658e1ccf9a58fbb4079595899e94ae750447a68e116c9a",
+      "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/B-animation.txt（1285 B，SHA-256 a0b15b3f8254ec6b1bdec8d9fefaa7fca428bc8f7c5ec0f5dccf195584723233）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+    },
+    {
+      "id": "EXP-LZ-R-01",
+      "path": "assets/design/explorations/local-zimage-2026-12-25/R-whale-ride.png",
+      "bytes": 1076125,
+      "sha256": "c1f5a72f7ae211e586c5c3009f90ebb0a2ffb98c92137db85bf1fe4fc7251724",
+      "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/R-whale-ride.txt（1452 B，SHA-256 6db6a3409703f8a4dd51887d1d6d7f750023abd01fb321e74592be61d83472f4）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+    },
+    {
+      "id": "EXP-LZ-A2-01",
+      "path": "assets/design/explorations/local-zimage-2026-12-25/A2-storybook.png",
+      "bytes": 1207708,
+      "sha256": "0e824712bc8360c1c946d2f782d8d2d455c4ba46d0479135a97983919485c9c0",
+      "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/A2-storybook.txt（1363 B，SHA-256 d45e0fdf6f5a6dd08194dcabd9fcefff418b99db5ae2c2335b2620fe3a9ba4d0）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+    },
+    {
+      "id": "EXP-LZ-B2-01",
+      "path": "assets/design/explorations/local-zimage-2026-12-25/B2-headphones.png",
+      "bytes": 981652,
+      "sha256": "f32ac602b1ec9cfb6b0dc3317bdd6c12ace2a8026dc9cf945135f1a62361ece7",
+      "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/B2-headphones.txt（1200 B，SHA-256 fe3674246f58b77b65e0749e6c17efc273fef78957d7a6d2e78a9dddc1bcb439）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+    },
+    {
+      "id": "EXP-LZ-C-01",
+      "path": "assets/design/explorations/local-zimage-2026-12-25/C-schoolyard.png",
+      "bytes": 1327180,
+      "sha256": "814a205d76280f0e363b658ca0e716bbc6d59ecf6dc63dfafa3570b885e49250",
+      "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/C-schoolyard.txt（1487 B，SHA-256 8aa9ce2c56f37212f94b6d7ada629be87a364412a98724733315aa6835d54b62）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+    },
+    {
+      "id": "EXP-LZ-D-01",
+      "path": "assets/design/explorations/local-zimage-2026-12-25/D-whale-train-cel-v1.png",
+      "bytes": 971068,
+      "sha256": "ecd148e80e197186fd0a8d5044553ba8df120edf95a57def7805c8204c053ac9",
+      "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/D-whale-train-cel-v1.txt（2301 B，SHA-256 52b1332bbeb0a59976dc3387526dee14666ef06961131f5a26dbd050f4290776）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
     }
   ],
   "baselines": [
