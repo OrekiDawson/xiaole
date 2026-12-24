@@ -19,7 +19,9 @@
 | `carrying` | 预留：上传/导入文件；**当前不会被触发** | `carrying` | 8 / 1080ms | 抱一摞彩色书小步走（为完整覆盖而绘制） |
 | `sleeping` | 空闲且 60s 没触摸 | `sleeping` | 8 / 1600ms | 闭眼打盹、轻晃，`z → Z → Z` 越飘越大 |
 | `waking` | 睡着时被触摸或来事件（一次性） | `waking` | 10 / 1150ms，`loop:false` | 伸懒腰打哈欠、睁眼醒来，小星星亮起 |
-| `roam` | App 内空闲随机游走 | `roam` | 8 / 816ms，`roam.faces:"front"` | 原地小步蹦跳蹦跶，脚边扬尘团；不镜像（避免胸章鲸鱼/刘海翻转） |
+| `roam`（游走配置项/别名，**不计入 11 态**） | App 内空闲随机游走 | `roam` | 8 / 816ms，`roam.faces:"front"` | 原地小步蹦跳蹦跶，脚边扬尘团；不镜像（避免胸章鲸鱼/刘海翻转） |
+
+> 状态机口径：官方 `PetStateName` 只有 11 个——`idle, thinking, working, juggling, error, attention, notification, sweeping, carrying, sleeping, waking`。`roam` 是空闲游走别名/配置项，不参与系统状态机，只因官方内置 `deepy-whale` 与 `whale-girl` 的 `pack.json` 也在 `states` 中列了它，本包沿用同一写法；实际绑定由 `roam:{anim:"roam",faces:"front"}` 决定。
 
 官方优先级（高覆盖低）：`error 8 > notification 7 > sweeping 6 > attention 5 > carrying = juggling 4 > working 3 > thinking 2 > idle = waking 1 > sleeping 0`。一次性态至少显示 `minDisplay`，到 `autoReturn` 回到当前持续态；`notification` 永远持续到处理完，不写进 `autoReturn`。本包不伪造任何状态切换；由 App 根据真实事件调度这些动画。
 

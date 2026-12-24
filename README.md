@@ -87,6 +87,7 @@
 | 互动 `drag` | `drag`（8 帧 / 800ms，拖动中循环） | 被拎起双手乱挥、双脚悬空、冒汗滴与速度线 |
 
 - `reactions` 全部为**纯字符串**（`tapLeft/pokeRight/tickle/drag` → 动画名），兼容旧版 App；`waking/poke-left/poke-right/tickle` 的 `loop:false`，其余循环。
+- **`roam` 说明**：官方 `PetStateName` 仍为 11 个，`roam` 是空闲游走的别名/配置项，**不计入 11 态系统状态机**。本包 `states.roam` 沿用官方内置 `deepy-whale`/`whale-girl` 的同一写法；实际游走动画由 `roam:{anim:"roam",faces:"front"}` 配置项绑定。
 - `timings`：attention 2240ms（2 遍 `happy`）；error 1500ms；sweeping 1400ms + autoReturn 300000ms；notification 2880ms（3 遍，且不写 autoReturn，按官方规则持续到处理完）；carrying 2160ms（2 遍）；working/thinking minDisplay 1000ms；`wakeMs` 1150ms。
 - `idlePool.everyMs`：mean 120000 / min 45000 / max 300000 ms；两项各 weight 1，`ms` 分别为 3080 / 2940（各 2 遍动画时长）。
 - `roam.faces="front"`；`sleep.afterMs=60000`。

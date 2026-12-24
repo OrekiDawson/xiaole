@@ -27,7 +27,7 @@ ZIP 内部结构：根目录 23 个普通条目，无目录、无加密、无多
 | `canvas` | `{"w":80,"h":90}` |
 | `anchor` / `contentBox` | `{"x":40.5,"baseline":80}` / `{"x":19,"y":8,"w":42,"h":72}` |
 | `animations` | 22 段 / 226 显示帧 / 214 唯一格 / 总时长 27,960 ms |
-| `states` | 12 个键：`idle, thinking, working, juggling, error, attention, notification, sweeping, carrying, sleeping, waking, roam` |
+| `states` | 官方 11 个 `PetStateName` 状态键：`idle, thinking, working, juggling, error, attention, notification, sweeping, carrying, sleeping, waking`；另含游走别名 `roam`（跟官方内置包同写法，不计入 11 态，实际由 `roam` 配置项绑定） |
 | `tiers` | `working`: building(min3) → music(min2) → typing(min1)；`juggling`: conducting(min2) → music(min1) |
 | `reactions` | 纯字符串：`tapLeft→poke-left, tapRight→poke-right, tickle→tickle, drag→drag` |
 | `idlePool` | `idle-look` 3080ms weight1；`idle-spout` 2940ms weight1；`everyMs {120000,45000,300000}` |

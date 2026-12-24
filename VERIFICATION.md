@@ -43,7 +43,7 @@ PASS references: official 11 states all present + roam listed like built-in pack
 PASS static check complete: 22 animations, 22 sheets, 23 zip entries
 ```
 
-完整输出存 `dist/static_check.txt`。关于 `states` 含 `roam`：官方 11 个状态键全部存在；`roam:["roam"]` 是照内置 `whale-girl`、`deepy-whale` pack.json 的同一写法列出，实际游走绑定由 `roam:{anim:"roam",faces:"front"}` 配置项决定，不属于未知/自造状态（官方规则允许未知状态名且不会被选中，官方内置包也如此写）。
+完整输出存 `dist/static_check.txt`。关于 `states` 含 `roam`：官方 11 个 `PetStateName` 状态键全部存在；`roam:["roam"]` 是照内置 `deepy-whale`、`whale-girl` pack.json 的同一写法列出，**属空闲游走别名/配置项，不计入 11 态系统状态机**（dsh 已核实并在其调研笔记更正这一点）；实际游走绑定由 `roam:{anim:"roam",faces:"front"}` 配置项决定，不属于未知/自造状态。
 
 ### 2.4 手工/视觉检查（已完成）
 
