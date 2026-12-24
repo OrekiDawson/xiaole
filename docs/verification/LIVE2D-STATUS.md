@@ -49,7 +49,7 @@ Android 单页面验收器（用户 2026-12-25 调整方案）：扶摇实现最
 | 鲸鱼娘 Live2D 舞台显示 | FAIL | 导入候选前已报同一错误，恢复选中后继续报错。 |
 | Live2D 表情、动作、触摸分区、取景 | NOT RUN | 舞台未显示可操作的 Live2D 模型。 |
 
-客户端报错原文：**角色加载失败（Null check operator used on a null value），试试重新导入素材包。** 同一错误在安装候选前已见于原有鲸鱼娘，安装后两位角色均可复现；v2.3.0 的 Windows 舞台通过 WebViewController 初始化，实机插件注册表与安装目录未见 WebView 插件，线索指向 Windows 舞台初始化，但尚无异常堆栈确认。**结论：Windows 正式客户端验收未通过；导入和名单切换通过不能替代舞台、表情与动作通过；`v1.1.0-rc.1` 保持预发布。**
+客户端报错原文：**角色加载失败（Null check operator used on a null value），试试重新导入素材包。** 同一错误在安装候选前已见于原有鲸鱼娘，安装后两位角色均可复现；v2.3.0 的 Windows 舞台通过 WebViewController 初始化，实机插件注册表与安装目录未见 WebView 插件，线索指向 Windows 舞台初始化，但尚无异常堆栈确认；听雨的只读定位见 [Windows 舞台空值错误定位](WINDOWS-STAGE-NULLCHECK-2026-12-25.md)（安装资源、依赖/Windows 插件注册表与错误文案高度指向 Windows 构建未提供 `webview_flutter` 平台实现，仍缺运行时堆栈，未写成最终定论）。**结论：Windows 正式客户端验收未通过；导入和名单切换通过不能替代舞台、表情与动作通过；`v1.1.0-rc.1` 保持预发布。**
 
 1. 交付真实 `.model3.json` + `.moc3` + 引用贴图/动作/表情，ZIP 只含 `character/` 资源（不含 PSD/工程/脚本/自有 runtime）；结构、引用与哈希校验通过。
 2. DSH Go 伙伴小屋实际导入成功，角色菜单出现「小鲸童 Deepy Boy」；记录 App 版本与提示。
