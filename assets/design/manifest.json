@@ -163,6 +163,26 @@
       "sha256": "1af34c1a0b7fd9797b19ba7a879dd01a306020796038704aa7396eb97186d13e",
       "status": "D2 旧稿原始高清（历史/局部返修对照；旧机械未通过，非结构或身份基准）",
       "note": "D2 薄荷鲸鱼小火车旧稿高清原图，仅保留角色车壳/配色/构图外观对照；旧机械未通过，不用于结构参考；对应审阅副本 CH-PROP-D2-REVIEW-01。生成元数据未留存，不补造。"
+    },
+    {
+      "id": "EXP-D2R2-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-01.png",
+      "bytes": 5469555,
+      "sha256": "e8c47d748374dc61fcf216b9653c94148424c06ef1fbf7fbf2dbbc0e6e3b1f26",
+      "status": "未通过机械审核的 D2 R2 图生图返修过程稿 01（仅内部对照；不是定稿、身份/结构/发行素材）",
+      "note": "Seedream 5.5 三参考图生成（HEAD-ARK55-01 身份、D2旧原图构图、R2结构图），arkruntime 0.30.0。电脑DeepSeek实看：前部可见横轴、服装/头部较贴近，但鞋袜缺失、后上端连接与固定罩关系含糊；有“AI生成”标识。非通过。原始JSON/提示词/README见同目录。",
+      "generation_record": "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-01.json",
+      "prompt_file": "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-01-prompt.txt"
+    },
+    {
+      "id": "EXP-D2R2-02",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-02.png",
+      "bytes": 5652303,
+      "sha256": "214306a1b22e77836a86283464c8e83a0c4ac2e504ff6ce8dbe0b42f3126d5d0",
+      "status": "未通过机械审核的 D2 R2 图生图返修过程稿 02（仅内部对照；不是定稿、身份/结构/发行素材）",
+      "note": "Seedream 5.5 三参考图生成（同01）。电脑DeepSeek实看：鞋袜/双脚踏板/握轮与活动叉耳更清楚，但前部仍单侧支承、橙色连杆跨出观察窗/罩体开槽不清、内外裙罩重叠间隙无法确认，比例未按140cm复核；有“AI生成”标识。手机DeepSeek看过四张压缩校样。非通过、不发布。原始JSON/提示词/README见同目录。",
+      "generation_record": "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-02.json",
+      "prompt_file": "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-02-prompt.txt"
     }
   ],
   "baselines": [
