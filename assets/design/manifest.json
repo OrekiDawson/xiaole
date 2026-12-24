@@ -65,7 +65,31 @@
           2496
         ],
         "output_sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
-        "parameters_note": "已记录模型版本、参考图、提示词及成果哈希；其余实际请求参数（如seed、strength等）待电脑Codex依回执补录，不猜测。"
+        "parameters_note": "由电脑Codex核对实际调用及当时脚本可证实的显式参数；不含已移除的 Claude 渠道回退。",
+        "request_parameters": {
+          "model": "doubao-seedream-5-5-261028",
+          "size": "2K",
+          "response_format": "b64_json",
+          "output_format": "png",
+          "image": "一张 HEAD-ARK55-01 正式原 PNG 的 data URL（Base64 不保存）"
+        },
+        "client_settings": {
+          "sdk": "arkruntime",
+          "max_retries": 0,
+          "note": "客户端设置，不是模型请求参数"
+        },
+        "not_sent": [
+          "seed",
+          "strength",
+          "sequential_image_generation",
+          "stream",
+          "组图"
+        ],
+        "actual_output_dimensions": [
+          1664,
+          2496
+        ],
+        "server_defaults": "未知；不填虚构数值"
       }
     }
   ],
@@ -262,5 +286,24 @@
     ],
     "chinese_name": "摇摇车",
     "record": "docs/NAMING.md；本次已把 assets/design/rocking-ride 更名为 assets/design/kiddie-ride，结构文件改为 kiddie-ride-d2-structure-r2.svg/.png，保留结构 ID RIDE-D2-R2-01 与历史提交/Release。"
+  },
+  "seedream_tooling_2026_12_25": {
+    "status": "tzuzml 完成；已归档到正式仓库",
+    "script": "tools/seedream/ark_image.py",
+    "docs": "tools/seedream/README.md",
+    "tests": "tests/seedream/test_ark_image.py",
+    "script_sha256": "0444830d0c45b6fe8580f6c5de7ab3cc52a7c1d90a6178fb8dc01229c332eedf",
+    "offline_tests": "6 项 PASS（unittest，归档后实跑）",
+    "three_reference_offline_preflight": "正式 HEAD-ARK55-01 原 PNG + D2 压缩校样 + R2 结构图通过（电脑Codex预检；未发真实请求）",
+    "sdk": "arkruntime 0.30.0 参数签名核对通过（电脑Codex）",
+    "multi_reference_real_generation": "NOT RUN；本轮没有调用或产生费用",
+    "guardrails": [
+      "角色模式自动加入 HEAD-ARK55-01 原 PNG 并校验 SHA-256；缺失或不符即停，不回退纯文生图",
+      "角色提示词必须写明改动与保留",
+      "支持最多四张参考图（含身份原画），有序记录参考图角色与哈希",
+      "不覆盖同名输出，不自动重发",
+      "记录模型、SDK版本、实际提示词、有序参考与产物哈希；不保存凭据、图像Base64或绝对参考路径"
+    ],
+    "next": "t4ckyg 已恢复认领，仍等 D2 高清原图私有交接；真实多图出图需按授权和统一调度另做。"
   }
 }

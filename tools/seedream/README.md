@@ -1,0 +1,32 @@
+# 小鲸童 Seedream 图生图
+
+仅在 Oreki-Desktop 用火山方舟 Python SDK 调用 Seedream 5.5（`doubao-seedream-5-5-261028`）。不调用 DSH Go 对话接口或退役的 Claude 渠道，不改现有原画。使用本机已有的独立 Python 环境（安装 `arkruntime` 和 `httpx`）。真正提交时只读取 Windows 用户环境或当前进程中的 `ARK_API_KEY`，缺失则停止。不要将凭据放进提示词、文件名或项目文件。
+
+## 角色编辑
+
+- 每次有小鲸童出现都使用 `--scope character`。脚本会从正式仓库取 `HEAD-ARK55-01` 高清 PNG、核对 SHA-256，并把原画放在输入图 1。缺原画或校验不符时停止；上一轮出图不能替代身份基准。
+- 提示词文件须分别写明 `改动：…` 和 `保留：…`。保留正式头部、体态和绘本气质；实际约 10～11 岁、赤足 140 cm、面部视觉约 7～8 岁、服装审美约 5～7 岁且符合 140 cm 体型。年龄设定是对原画的说明，不要求模型重新设计外观。
+- 可重复使用 `--reference 用途=路径`：`edit` 是局部编辑目标（最多一张），`prop` 是道具结构图，`device` 是已获授权的设备图，`pose` 是姿态与构图图。工具最多接收四张图，角色模式的四张包括原画。角色身份用图 1，道具结构用对应的道具图；只有已授权的参考图可送至方舟。
+- 无角色的独立道具、背景、原创素材用 `--scope assets`。只有这个模式允许不提供参考图。它不能用于小鲸童的脸、头发、角色分层或剪影；这里由提交者如实选择，脚本不做语义识别。
+
+## 离线检查与提交
+
+以下命令以正式仓库根目录（Oreki-Desktop 的 `deepy-boy-companion`）为起点；Python 虚拟环境仍复用桌面现有位置。先创建本轮提示词文件；此前交付的提示词和图片保留原字节。
+
+~~~powershell
+$arkPython = '..\xiaojingtong-natural-pet\local-image-lab\.ark-runtime-venv\Scripts\python.exe'
+$arkScript = 'tools/seedream/ark_image.py'
+& $arkPython -X utf8 -B $arkScript --scope character --prompt '<本轮提示词.txt>' --name '<新的候选名称>' --reference 'prop=<已经批准的道具结构图.png>'
+~~~
+
+离线检查不读取凭据、不访问网络、不写图片。桌面负责人确认现有额度、输入和排队状态后，对同一命令加 `--execute` 才会提交一次请求。已有同名 PNG 或 JSON 时停止；网络超时或提交结果不明时先核对方舟用量和产物，不用换名直接重发。
+
+正式仓库的 `tools/seedream/ark_image.py` 直接运行会输出到仓库忽略的 `tmp/seedream/`；桌面工作副本仍输出到 `xiaojingtong-natural-pet/concepts/ark/`。每张 PNG 配一份同名 JSON，记录模型与 SDK 版本、发送的提示词、实际尺寸配置、有序参考图角色与 SHA-256、输出尺寸和校验值；不保存凭据、图像 Base64、绝对参考路径或完整服务响应。审阅后由发布负责人将有价值且经授权留存的 PNG、JSON 和必要参考图归入正式资产登记，不将临时输出整目录提交。
+
+成图只证明参考编辑请求成功。角色一致性、童趣、道具真实性及动作自然度仍需实际看图；整图不是 Live2D 分层，相关交付和发布按现有任务书另行验收。
+
+## 正式仓库归档
+
+- 脚本：`tools/seedream/ark_image.py`（与电脑Codex完成的桌面工作版同字节，归档时 SHA-256 `0444830d0c45b6fe8580f6c5de7ab3cc52a7c1d90a6178fb8dc01229c332eedf`）。
+- 离线测试：`tests/seedream/test_ark_image.py`。
+- 六项离线测试已通过；正式 `HEAD-ARK55-01` 高清原 PNG、D2 压缩校样、R2 结构图三图离线预检通过；`arkruntime` 0.30.0 的参数签名核对通过。**多参考真实出图仍为 NOT RUN**，本轮没有调用或产生费用。

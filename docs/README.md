@@ -32,7 +32,7 @@
 
 - `assets/`：美术候选与原画、Live2D 候选包、像素桌宠成品和预览。当前美术资产见 [美术资产登记](../assets/design/README.md)。
 - `source/`：可编辑的 Live2D 源工程（原画分层、Mochi Maker 工程、绑定记录）。
-- `tools/`：从零绘制的像素桌宠制作工具。
+- `tools/`：从零绘制的像素桌宠制作工具；`tools/seedream/` 为正式 Seedream 5.5 图生图脚本及使用说明，`tests/seedream/` 为离线测试。
 - `tests/`：Live2D 离线结构检查、Android 单页验收器与像素桌宠校验脚本。
 - `evidence/`：实际测试留下的截图与日志。
 - `archive/`：保留了历史价值、但不再作为当前制作基准的设计稿。

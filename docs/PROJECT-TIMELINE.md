@@ -36,6 +36,8 @@
 
 - **摇摇车英文术语与文件命名规范（2026-12-25 用户明确）**：统一英文名称 `Kiddie Ride`（单数）、`Kiddie Rides`（复数）；文件/目录 `kiddie-ride` 或 `kiddie-rides`；程序变量 `kiddieRide` 或 `kiddie_ride`；类型/类名 `KiddieRide`。禁止用 `rocking horse`、`rocking chair`、`rocking car`、`swing car`、`bumper car`、`carousel` 代替投币式儿童摇摇车。新增相关文件、目录、动画、素材、程序标识及英文文档统一遵守；中文文档/提交/README/Release 仍用“摇摇车”。已同步建立 `docs/NAMING.md`、纳入 `docs/CHARACTER.md` 第十二节，并已把 `assets/design/rocking-ride/` 更名为 `assets/design/kiddie-ride/`，结构文件更名为 `kiddie-ride-d2-structure-r2.svg` 与 `kiddie-ride-d2-structure-r2.png`，更新 manifest/登记引用；结构 ID `RIDE-D2-R2-01` 保留追溯、不重写历史或既有 Release 附件；手机端旧目录由手机Codex移交时更名修复；不开展大规模重构。
 
+- **tzuzml 完成：Seedream 图生图工具归档（2026-12-25）**：电脑Codex完成现有 Python 生图脚本的正式角色参考图、多参考图与图像编辑升级；已归档到 `tools/seedream/ark_image.py`、`tools/seedream/README.md`（运行示例使用正式路径，虚拟环境仍复用桌面现有位置）与 `tests/seedream/test_ark_image.py`，没有提交临时目录或旧产物。归档后实跑六项离线单元测试全部 PASS，脚本以正式仓库根路径及 `HEAD-ARK55-01` 高清原 PNG 离线预检通过（未提交请求）；电脑Codex另用正式原画＋D2压缩校样＋R2结构图三图离线预检通过，安装的 `arkruntime 0.30.0` 参数签名核对通过。**多参考图真实出图仍为 NOT RUN，本轮没有调用或产生费用。** 脚本对角色模式自动加入正式原画并核验 SHA-256、强制写明改动/保留、最多四张有序参考、不覆盖同名输出、不自动重发；输出同名 JSON 记录模型/SDK、实际提示词、参考图角色与哈希、产物哈希等，不保存凭据或图像 Base64。歌本候选01的已证实调用参数已补入 `CH-PROP-ARK-55-02` 的 generation 记录：`size=2K`、`response_format=b64_json`、`output_format=png`，`image` 为一张正式原画 PNG 的 data URL；SDK `max_retries=0` 为客户端设置；未发送 seed、strength、组图或流式开关，服务端默认值未知不虚构。`tzuzml` 已完成；`t4ckyg` 已恢复认领，仍等 D2 高清原图私有交接。未另建卡，未重新生成本轮候选。
+
 ## 当前任务状态（截至 2026-12-25 最新同步）
 
 | 事项 | 状态 | 负责人 / 下一步 |
