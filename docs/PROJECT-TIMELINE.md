@@ -9,6 +9,8 @@
 
 ## 2026-12-25 主要决定与路线变化
 
+- **进入无人值守制作模式（2026-12-25，用户明确）**：用户离线休息，四 Agent 按任务书与最新基准自主协调推进；继续用 Seedream 5.5 / GPT Image 2，不换模型/供应商、不新增付费或多余生图；局部阻塞切换其他可执行任务；有效成果及时提交推送；需用户最终确认的美术成果统一归档待返回审阅；未通过正式客户端验收的不写成正式完成。**当前阻塞**：D2 唯一正式 KimiArena 精修请求尚未提交，电脑Codex报告当前会话没有已确认可用的 KimiArena 渠道，等待用户更新/确认后执行；f55d289 提示词、候选02、HEAD-ARK55-01、复合结构参考、二值遮罩与离线预检已就绪（master `ed4e482`），不重复验证接口、不另发请求、不换渠道。**手机 DeepSeek 对 2ccb33d 的独立复算**：1952×2080 全幅中 3,651,395 个允许区外像素 RGBA 全一致；定位校样可读前双支承、Q 双耳夹杆、O/P 分离；远侧驱动舱与固定罩壁接合、内外罩搭接与间隙仍待正式回图核对；上缘紫色硬边与底座色块接缝也留待精修。听雨继续主分支/时间线维护，正式回图后立即实看归档。
+
 - **D2 离线精修提示词双叉耳/驱动舱穿壁口径修订（2026-12-25，f55d289）**：电脑Codex在原分支 `art/desktop-kiddie-ride-d2-paintover` 追加 `f55d289`，只更新 `prompt.txt`、`README.md` 与 `offline-preflight.json` 的请求 prompt；三张参考图、掩模与定位补绘文件未变。听雨核对 `prompt.txt` 正文完整包含在 JSON `request.prompt` 内（外层仅参考说明头），`request_sent=false`、`status=OFFLINE_PREFLIGHT`、`quality=high`、`size=auto`、`n=1`、`output_format=png` 不变，三参考哈希仍与文件一致，已以 `--no-ff` 合并入 master `f8d7a89e740e8e12a0a9eb1a4d4526ed7ee741e5`。修订后的检查口径：Q 放大后按近到远读出近侧耳板、夹在两耳之间的杆端与销身、远侧耳板，远耳外侧露出短销端；两耳同属活动车架叉座，叉座与净开口/侧窗框留边界。远侧驱动舱要有贴合底座的固定支座，O 轴穿过罩壁固定轴承座且座圈遮住罩壁收口线，减速箱位于罩壁与座圈之后、舱顶低于活动内裙。**这些是待用提示与回图判读口径，不等于参考/定位校样已经证明；仍无新回图，正式 KimiArena 精修与精修图静态机械验收 NOT RUN。**
 
 - **t4nx7g Live2D 绑定/moc3 原型卡关闭复核（2026-12-25，听雨）**：该卡要求的最小绑定原型已由 `ttu3b7` 的最终绑定与候选 `v1.1.0-rc.1` 满足并超过，不重复导出。听雨独立复跑 `tests/live2d/pack_check.py`：最终 ZIP `ca317cea0da0881fee0721a4e404d7301c52326e69365bb68f4e57a4fd34c8cc`（716,360 B）**PASS**，11 个 character 文件、MOC3 v6（133,440 B）、4096×1024 贴图、`character.json`、3 表情 / 3 动作，Mochi Maker 0.1.1 源工程在位（`writer=@mochi-maker/core 0.1.1`）。独立用官方 **Cubism Core 6.0.1** 加载最终 moc3：50 ArtMesh、20 参数；逐个改变参数后 **20/20 参数均产生非零顶点位移**（`ParamAngleX/Y/Z`、`ParamBodyAngleX/Y/Z`、`ParamEyeLOpen/ROpen`、`ParamEyeBallX/Y`、`ParamMouthOpenY/MouthForm`、`ParamEyeSmile`、`ParamBrowLY/RY/LAngle/RAngle`、`ParamBreath`、`ParamWaveArm`、`ParamWorkTablet`）；既有 AVD 日志亦记录 Core 6.0.1 与 50 drawables。**`t4nx7g` 以最终候选覆盖关闭**，不改 ZIP/Release；Windows DSH Go 舞台显示 FAIL 仍归独立未决项，`v1.1.0-rc.1` 保持预发布。详见 [绑定交付记录](../source/live2d/rig/绑定交付记录.md)。
@@ -77,6 +79,8 @@
 | `tvctdb` 方舟 Python 生图修复与单图验收 | 已完成 | 电脑Codex回填；已取得真实生成的 `seedream55-xiaojingtong-proof.png`。不再依赖 DSH Go 原生生图成员。 |
 | `thnkom` D2 摇摇车结构基准 | 已完成（结构示意基准） | 手机Codex已关闭任务卡：R2 通过两位 DeepSeek 实际看图复核，解除静态美术准备依赖。真实设备固定机位完整摇摆周期运行帧仍未取得，作为遗留证据继续追踪，不用照片或模拟代替。 |
 | `t4ckyg` D2 摇摇车美术修正 | 进行中（电脑Codex） | 三维参考、六视图、Q/驱动舱剖示已审阅归档；离线定位补绘与三参考预检（`2ccb33d`/master `69c8845`）已归档，但仍是定位校样，底座接缝、笔触差异、前双支承读图、远侧舱接口与罩裙间隙待确认。正式 KimiArena 精修与精修图静态机械验收尚未执行，不标完成；下一步以候选02 + HEAD-ARK55-01 + `d2-edit-geometry-reference.png` 做局部编辑，两位 DeepSeek 实图审阅。 |
+| `tnkew9` GPT Image 精修（D2 正式） | 阻塞/等待用户确认（codex 接卡） | 手机 Codex 已接卡，电脑 Codex 当前会话没有已确认可用的 KimiArena 渠道，唯一正式 `gpt-image-2` 请求尚未提交、无新回图或生成记录。候选02、HEAD-ARK55-01、复合结构参考、遮罩、f55d289 提示词与 `quality=high` 预检已就绪（master `ed4e482`）；不重复接口验证、不换渠道、不另发。用户更新/确认后执行唯一调用，听雨负责实看归档。 |
+| `tn9h3k` GPT Image 精修接入 | 已完成（接口验收，dsh） | 现有 KimiArena `gpt-image-2` `/images/edits` 单次请求 HTTP 200，1215×1295 技术样张 `EXP-GPTIMG-01`、工具、离线测试与记录已归档；仅接口验收通过，机械/美术未通过，不属于 D2 正式精修实图。 |
 | `te5m6b` D2车底透视校样 | 已完成（几何参考审阅通过） | 手机Codex交付透视参考与六视图审阅校样、checks JSON、notes 与源文件；听雨实际打开并独立复算通过，已合并 master `38336ae`，manifest 登记 `EXP-D2GEOM-REF-01`、`EXP-D2GEOM-REVIEW-01`。仅几何参考，非成品、非任意部件全碰撞测试或安全验收；供电脑Codex下一轮 KimiArena 精修。 |
 | `t17iqa` 独立结构与美术审阅 | 已完成（当前已交付轮次） | 听雨已实际查看 R2 三视图/极位并复核修订、实际查看歌本静态候选01高清PNG并与 HEAD-ARK55-01 对照；手机DeepSeek也分别实际看图。R2 为示意结构基准，非制造/实物/安全验收；歌本候选已双端实看认可但未定稿、不发布。D2 高清原图与局部返修稿到位后另轮实看，不提前写入通过。 |
 | `traqi0` D2原图交接 | 已派手机Codex | 将 D2 高分辨率原PNG原字节经房间附件或已授权通道交桌面并核对哈希，解锁 `t4ckyg`；不重生成、不改原图。 |
