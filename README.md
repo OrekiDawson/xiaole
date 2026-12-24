@@ -1,6 +1,6 @@
 # 小鲸童 · Deepy Boy
 
-> **主交付目标（2026-12-25 更正）**：可在 DSH Go「伙伴小屋」加载、替换舞台上鲸鱼娘的原创 Live2D 小男孩伙伴。**目前尚未产出可导入的 Live2D 伙伴包**，详见 [LIVE2D-STATUS.md](LIVE2D-STATUS.md)。
+> **主交付目标（2026-12-25 更正）**：可在 DSH Go「伙伴小屋」加载、替换舞台上鲸鱼娘的原创 Live2D 小男孩伙伴。**已完成 Live2D 候选包，并通过 Android 单页验收；尚未完成 DSH Go 伙伴小屋导入验收，也未发布 Live2D 版本。** 详见 [LIVE2D-STATUS.md](LIVE2D-STATUS.md)。
 >
 > 本仓库现可下载的 `xiaojingtong.zip` 是**附属像素桌宠**，只能从「设置 → 宠物」导入，不能进入伙伴小屋，不代表 Live2D 主目标完成。
 
