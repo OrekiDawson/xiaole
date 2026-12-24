@@ -1,0 +1,2524 @@
+[
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamAngleX",
+      "min": -30,
+      "max": 30,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamAngleY",
+      "min": -30,
+      "max": 30,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamBodyAngleX",
+      "min": -10,
+      "max": 10,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamBodyAngleY",
+      "min": -10,
+      "max": 10,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamBodyAngleZ",
+      "min": -10,
+      "max": 10,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamBreath",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamEyeBallX",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamEyeBallY",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamEyeSmile",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamMouthOpenY",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamMouthForm",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamBrowLY",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamBrowRY",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamBrowLAngle",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamBrowRAngle",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    }
+  },
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamWaveArm",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  },
+  {
+    "name": "meta.setStandardGroups",
+    "args": {
+      "eyeBlink": [
+        "@param:ParamEyeLOpen",
+        "@param:ParamEyeROpen"
+      ],
+      "lipSync": [
+        "@param:ParamMouthOpenY"
+      ]
+    }
+  },
+  {
+    "name": "deformer.createRotation",
+    "args": {
+      "exportId": "Rotation_Body",
+      "origin": {
+        "x": 800,
+        "y": 1372
+      }
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_08_R_shorts",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_09_L_shorts",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_10_waistband",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_11_hood_back",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_12_neck",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_13_R_hand",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_14_L_hand",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_15_R_forearm",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_16_L_forearm",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_17_R_upper_arm",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_18_L_upper_arm",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_19_hoodie",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_20_hood_collar",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_21_whale_patch",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_48_tablet",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_49_R_grip_hand",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_50_L_grip_hand",
+      "deformer": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "deformer.reparent",
+    "args": {
+      "target": "@rot:Rotation_Head",
+      "parent": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "parameter": "@param:ParamBodyAngleX",
+      "keys": [
+        -10,
+        0,
+        10
+      ]
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "parameter": "@param:ParamBodyAngleY",
+      "keys": [
+        -10,
+        0,
+        10
+      ]
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "parameter": "@param:ParamBodyAngleZ",
+      "keys": [
+        -10,
+        0,
+        10
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": -10,
+        "@param:ParamBodyAngleY": -10,
+        "@param:ParamBodyAngleZ": -10
+      },
+      "values": {
+        "originX": 789.5,
+        "originY": 1377,
+        "angle": -4.9
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": -10,
+        "@param:ParamBodyAngleY": -10,
+        "@param:ParamBodyAngleZ": 0
+      },
+      "values": {
+        "originX": 789.5,
+        "originY": 1377,
+        "angle": -1.7000000000000002
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": -10,
+        "@param:ParamBodyAngleY": -10,
+        "@param:ParamBodyAngleZ": 10
+      },
+      "values": {
+        "originX": 789.5,
+        "originY": 1377,
+        "angle": 1.5
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": -10,
+        "@param:ParamBodyAngleY": 0,
+        "@param:ParamBodyAngleZ": -10
+      },
+      "values": {
+        "originX": 789.5,
+        "originY": 1372,
+        "angle": -4.9
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": -10,
+        "@param:ParamBodyAngleY": 0,
+        "@param:ParamBodyAngleZ": 0
+      },
+      "values": {
+        "originX": 789.5,
+        "originY": 1372,
+        "angle": -1.7000000000000002
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": -10,
+        "@param:ParamBodyAngleY": 0,
+        "@param:ParamBodyAngleZ": 10
+      },
+      "values": {
+        "originX": 789.5,
+        "originY": 1372,
+        "angle": 1.5
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": -10,
+        "@param:ParamBodyAngleY": 10,
+        "@param:ParamBodyAngleZ": -10
+      },
+      "values": {
+        "originX": 789.5,
+        "originY": 1367,
+        "angle": -4.9
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": -10,
+        "@param:ParamBodyAngleY": 10,
+        "@param:ParamBodyAngleZ": 0
+      },
+      "values": {
+        "originX": 789.5,
+        "originY": 1367,
+        "angle": -1.7000000000000002
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": -10,
+        "@param:ParamBodyAngleY": 10,
+        "@param:ParamBodyAngleZ": 10
+      },
+      "values": {
+        "originX": 789.5,
+        "originY": 1367,
+        "angle": 1.5
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 0,
+        "@param:ParamBodyAngleY": -10,
+        "@param:ParamBodyAngleZ": -10
+      },
+      "values": {
+        "originX": 800,
+        "originY": 1377,
+        "angle": -3.2
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 0,
+        "@param:ParamBodyAngleY": -10,
+        "@param:ParamBodyAngleZ": 0
+      },
+      "values": {
+        "originX": 800,
+        "originY": 1377,
+        "angle": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 0,
+        "@param:ParamBodyAngleY": -10,
+        "@param:ParamBodyAngleZ": 10
+      },
+      "values": {
+        "originX": 800,
+        "originY": 1377,
+        "angle": 3.2
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 0,
+        "@param:ParamBodyAngleY": 0,
+        "@param:ParamBodyAngleZ": -10
+      },
+      "values": {
+        "originX": 800,
+        "originY": 1372,
+        "angle": -3.2
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 0,
+        "@param:ParamBodyAngleY": 0,
+        "@param:ParamBodyAngleZ": 0
+      },
+      "values": {
+        "originX": 800,
+        "originY": 1372,
+        "angle": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 0,
+        "@param:ParamBodyAngleY": 0,
+        "@param:ParamBodyAngleZ": 10
+      },
+      "values": {
+        "originX": 800,
+        "originY": 1372,
+        "angle": 3.2
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 0,
+        "@param:ParamBodyAngleY": 10,
+        "@param:ParamBodyAngleZ": -10
+      },
+      "values": {
+        "originX": 800,
+        "originY": 1367,
+        "angle": -3.2
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 0,
+        "@param:ParamBodyAngleY": 10,
+        "@param:ParamBodyAngleZ": 0
+      },
+      "values": {
+        "originX": 800,
+        "originY": 1367,
+        "angle": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 0,
+        "@param:ParamBodyAngleY": 10,
+        "@param:ParamBodyAngleZ": 10
+      },
+      "values": {
+        "originX": 800,
+        "originY": 1367,
+        "angle": 3.2
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 10,
+        "@param:ParamBodyAngleY": -10,
+        "@param:ParamBodyAngleZ": -10
+      },
+      "values": {
+        "originX": 810.5,
+        "originY": 1377,
+        "angle": -1.5
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 10,
+        "@param:ParamBodyAngleY": -10,
+        "@param:ParamBodyAngleZ": 0
+      },
+      "values": {
+        "originX": 810.5,
+        "originY": 1377,
+        "angle": 1.7000000000000002
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 10,
+        "@param:ParamBodyAngleY": -10,
+        "@param:ParamBodyAngleZ": 10
+      },
+      "values": {
+        "originX": 810.5,
+        "originY": 1377,
+        "angle": 4.9
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 10,
+        "@param:ParamBodyAngleY": 0,
+        "@param:ParamBodyAngleZ": -10
+      },
+      "values": {
+        "originX": 810.5,
+        "originY": 1372,
+        "angle": -1.5
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 10,
+        "@param:ParamBodyAngleY": 0,
+        "@param:ParamBodyAngleZ": 0
+      },
+      "values": {
+        "originX": 810.5,
+        "originY": 1372,
+        "angle": 1.7000000000000002
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 10,
+        "@param:ParamBodyAngleY": 0,
+        "@param:ParamBodyAngleZ": 10
+      },
+      "values": {
+        "originX": 810.5,
+        "originY": 1372,
+        "angle": 4.9
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 10,
+        "@param:ParamBodyAngleY": 10,
+        "@param:ParamBodyAngleZ": -10
+      },
+      "values": {
+        "originX": 810.5,
+        "originY": 1367,
+        "angle": -1.5
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 10,
+        "@param:ParamBodyAngleY": 10,
+        "@param:ParamBodyAngleZ": 0
+      },
+      "values": {
+        "originX": 810.5,
+        "originY": 1367,
+        "angle": 1.7000000000000002
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Body",
+      "cell": {
+        "@param:ParamBodyAngleX": 10,
+        "@param:ParamBodyAngleY": 10,
+        "@param:ParamBodyAngleZ": 10
+      },
+      "values": {
+        "originX": 810.5,
+        "originY": 1367,
+        "angle": 4.9
+      }
+    }
+  },
+  {
+    "name": "deformer.createRotation",
+    "args": {
+      "exportId": "Rotation_HeadTurn",
+      "origin": {
+        "x": 0,
+        "y": -266
+      },
+      "parent": "@rot:Rotation_Head"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_24_face_base",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_25_cheek_color",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_26_nose",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_27_R_brow",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_28_L_brow",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_29_R_eye_white",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_30_L_eye_white",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_31_R_iris",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_32_L_iris",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_33_R_eye_sparkle",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_34_L_eye_sparkle",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_35_R_upper_lid",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_36_L_upper_lid",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_37_R_lower_lid",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_38_L_lower_lid",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_39_mouth_inner",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_40_tongue",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_41_upper_lip",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_42_lower_lip",
+      "deformer": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_HeadTurn",
+      "parameter": "@param:ParamAngleX",
+      "keys": [
+        -30,
+        0,
+        30
+      ]
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_HeadTurn",
+      "parameter": "@param:ParamAngleY",
+      "keys": [
+        -30,
+        0,
+        30
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_HeadTurn",
+      "cell": {
+        "@param:ParamAngleX": -30,
+        "@param:ParamAngleY": -30
+      },
+      "values": {
+        "originX": -25.5,
+        "originY": -251.9,
+        "angle": -1.3499999999999999,
+        "scale": 0.975
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_HeadTurn",
+      "cell": {
+        "@param:ParamAngleX": -30,
+        "@param:ParamAngleY": 0
+      },
+      "values": {
+        "originX": -25.5,
+        "originY": -266,
+        "angle": -1.3499999999999999,
+        "scale": 0.975
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_HeadTurn",
+      "cell": {
+        "@param:ParamAngleX": -30,
+        "@param:ParamAngleY": 30
+      },
+      "values": {
+        "originX": -25.5,
+        "originY": -280.1,
+        "angle": -1.3499999999999999,
+        "scale": 0.975
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_HeadTurn",
+      "cell": {
+        "@param:ParamAngleX": 0,
+        "@param:ParamAngleY": -30
+      },
+      "values": {
+        "originX": 0,
+        "originY": -251.9,
+        "angle": 0,
+        "scale": 1
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_HeadTurn",
+      "cell": {
+        "@param:ParamAngleX": 0,
+        "@param:ParamAngleY": 0
+      },
+      "values": {
+        "originX": 0,
+        "originY": -266,
+        "angle": 0,
+        "scale": 1
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_HeadTurn",
+      "cell": {
+        "@param:ParamAngleX": 0,
+        "@param:ParamAngleY": 30
+      },
+      "values": {
+        "originX": 0,
+        "originY": -280.1,
+        "angle": 0,
+        "scale": 1
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_HeadTurn",
+      "cell": {
+        "@param:ParamAngleX": 30,
+        "@param:ParamAngleY": -30
+      },
+      "values": {
+        "originX": 25.5,
+        "originY": -251.9,
+        "angle": 1.3499999999999999,
+        "scale": 0.975
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_HeadTurn",
+      "cell": {
+        "@param:ParamAngleX": 30,
+        "@param:ParamAngleY": 0
+      },
+      "values": {
+        "originX": 25.5,
+        "originY": -266,
+        "angle": 1.3499999999999999,
+        "scale": 0.975
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_HeadTurn",
+      "cell": {
+        "@param:ParamAngleX": 30,
+        "@param:ParamAngleY": 30
+      },
+      "values": {
+        "originX": 25.5,
+        "originY": -280.1,
+        "angle": 1.3499999999999999,
+        "scale": 0.975
+      }
+    }
+  },
+  {
+    "name": "deformer.createRotation",
+    "args": {
+      "exportId": "Rotation_Breath",
+      "origin": {
+        "x": 0,
+        "y": -332
+      },
+      "parent": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_11_hood_back",
+      "deformer": "@rot:Rotation_Breath"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_19_hoodie",
+      "deformer": "@rot:Rotation_Breath"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_20_hood_collar",
+      "deformer": "@rot:Rotation_Breath"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_21_whale_patch",
+      "deformer": "@rot:Rotation_Breath"
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_Breath",
+      "parameter": "@param:ParamBreath",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_Breath",
+      "cell": {
+        "@param:ParamBreath": 1
+      },
+      "values": {
+        "originX": 0,
+        "originY": -335,
+        "scale": 1.014
+      }
+    }
+  },
+  {
+    "name": "deformer.createRotation",
+    "args": {
+      "exportId": "Rotation_GazeR",
+      "origin": {
+        "x": -112,
+        "y": 75
+      },
+      "parent": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_31_R_iris",
+      "deformer": "@rot:Rotation_GazeR"
+    }
+  },
+  {
+    "name": "mesh.setClip",
+    "args": {
+      "target": "@mesh:ArtMesh_31_R_iris",
+      "masks": [
+        "@mesh:ArtMesh_29_R_eye_white"
+      ]
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_33_R_eye_sparkle",
+      "deformer": "@rot:Rotation_GazeR"
+    }
+  },
+  {
+    "name": "mesh.setClip",
+    "args": {
+      "target": "@mesh:ArtMesh_33_R_eye_sparkle",
+      "masks": [
+        "@mesh:ArtMesh_29_R_eye_white"
+      ]
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_GazeR",
+      "parameter": "@param:ParamEyeBallX",
+      "keys": [
+        -1,
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_GazeR",
+      "parameter": "@param:ParamEyeBallY",
+      "keys": [
+        -1,
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeR",
+      "cell": {
+        "@param:ParamEyeBallX": -1,
+        "@param:ParamEyeBallY": -1
+      },
+      "values": {
+        "originX": -125,
+        "originY": 84
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeR",
+      "cell": {
+        "@param:ParamEyeBallX": -1,
+        "@param:ParamEyeBallY": 0
+      },
+      "values": {
+        "originX": -125,
+        "originY": 75
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeR",
+      "cell": {
+        "@param:ParamEyeBallX": -1,
+        "@param:ParamEyeBallY": 1
+      },
+      "values": {
+        "originX": -125,
+        "originY": 66
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeR",
+      "cell": {
+        "@param:ParamEyeBallX": 0,
+        "@param:ParamEyeBallY": -1
+      },
+      "values": {
+        "originX": -112,
+        "originY": 84
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeR",
+      "cell": {
+        "@param:ParamEyeBallX": 0,
+        "@param:ParamEyeBallY": 0
+      },
+      "values": {
+        "originX": -112,
+        "originY": 75
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeR",
+      "cell": {
+        "@param:ParamEyeBallX": 0,
+        "@param:ParamEyeBallY": 1
+      },
+      "values": {
+        "originX": -112,
+        "originY": 66
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeR",
+      "cell": {
+        "@param:ParamEyeBallX": 1,
+        "@param:ParamEyeBallY": -1
+      },
+      "values": {
+        "originX": -99,
+        "originY": 84
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeR",
+      "cell": {
+        "@param:ParamEyeBallX": 1,
+        "@param:ParamEyeBallY": 0
+      },
+      "values": {
+        "originX": -99,
+        "originY": 75
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeR",
+      "cell": {
+        "@param:ParamEyeBallX": 1,
+        "@param:ParamEyeBallY": 1
+      },
+      "values": {
+        "originX": -99,
+        "originY": 66
+      }
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@mesh:ArtMesh_37_R_lower_lid",
+      "parameter": "@param:ParamEyeSmile",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "mesh.moveVertices",
+    "args": {
+      "target": "@mesh:ArtMesh_37_R_lower_lid",
+      "cell": {
+        "@param:ParamEyeROpen": 1,
+        "@param:ParamEyeSmile": 1
+      },
+      "offset": [
+        0,
+        -9
+      ]
+    }
+  },
+  {
+    "name": "deformer.createRotation",
+    "args": {
+      "exportId": "Rotation_BrowR",
+      "origin": {
+        "x": -112,
+        "y": -24
+      },
+      "parent": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_27_R_brow",
+      "deformer": "@rot:Rotation_BrowR"
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_BrowR",
+      "parameter": "@param:ParamBrowRY",
+      "keys": [
+        -1,
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_BrowR",
+      "parameter": "@param:ParamBrowRAngle",
+      "keys": [
+        -1,
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowR",
+      "cell": {
+        "@param:ParamBrowRY": -1,
+        "@param:ParamBrowRAngle": -1
+      },
+      "values": {
+        "originX": -112,
+        "originY": -12,
+        "angle": -10
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowR",
+      "cell": {
+        "@param:ParamBrowRY": -1,
+        "@param:ParamBrowRAngle": 0
+      },
+      "values": {
+        "originX": -112,
+        "originY": -12,
+        "angle": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowR",
+      "cell": {
+        "@param:ParamBrowRY": -1,
+        "@param:ParamBrowRAngle": 1
+      },
+      "values": {
+        "originX": -112,
+        "originY": -12,
+        "angle": 10
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowR",
+      "cell": {
+        "@param:ParamBrowRY": 0,
+        "@param:ParamBrowRAngle": -1
+      },
+      "values": {
+        "originX": -112,
+        "originY": -24,
+        "angle": -10
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowR",
+      "cell": {
+        "@param:ParamBrowRY": 0,
+        "@param:ParamBrowRAngle": 0
+      },
+      "values": {
+        "originX": -112,
+        "originY": -24,
+        "angle": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowR",
+      "cell": {
+        "@param:ParamBrowRY": 0,
+        "@param:ParamBrowRAngle": 1
+      },
+      "values": {
+        "originX": -112,
+        "originY": -24,
+        "angle": 10
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowR",
+      "cell": {
+        "@param:ParamBrowRY": 1,
+        "@param:ParamBrowRAngle": -1
+      },
+      "values": {
+        "originX": -112,
+        "originY": -36,
+        "angle": -10
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowR",
+      "cell": {
+        "@param:ParamBrowRY": 1,
+        "@param:ParamBrowRAngle": 0
+      },
+      "values": {
+        "originX": -112,
+        "originY": -36,
+        "angle": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowR",
+      "cell": {
+        "@param:ParamBrowRY": 1,
+        "@param:ParamBrowRAngle": 1
+      },
+      "values": {
+        "originX": -112,
+        "originY": -36,
+        "angle": 10
+      }
+    }
+  },
+  {
+    "name": "deformer.createRotation",
+    "args": {
+      "exportId": "Rotation_GazeL",
+      "origin": {
+        "x": 112,
+        "y": 75
+      },
+      "parent": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_32_L_iris",
+      "deformer": "@rot:Rotation_GazeL"
+    }
+  },
+  {
+    "name": "mesh.setClip",
+    "args": {
+      "target": "@mesh:ArtMesh_32_L_iris",
+      "masks": [
+        "@mesh:ArtMesh_30_L_eye_white"
+      ]
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_34_L_eye_sparkle",
+      "deformer": "@rot:Rotation_GazeL"
+    }
+  },
+  {
+    "name": "mesh.setClip",
+    "args": {
+      "target": "@mesh:ArtMesh_34_L_eye_sparkle",
+      "masks": [
+        "@mesh:ArtMesh_30_L_eye_white"
+      ]
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_GazeL",
+      "parameter": "@param:ParamEyeBallX",
+      "keys": [
+        -1,
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_GazeL",
+      "parameter": "@param:ParamEyeBallY",
+      "keys": [
+        -1,
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeL",
+      "cell": {
+        "@param:ParamEyeBallX": -1,
+        "@param:ParamEyeBallY": -1
+      },
+      "values": {
+        "originX": 99,
+        "originY": 84
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeL",
+      "cell": {
+        "@param:ParamEyeBallX": -1,
+        "@param:ParamEyeBallY": 0
+      },
+      "values": {
+        "originX": 99,
+        "originY": 75
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeL",
+      "cell": {
+        "@param:ParamEyeBallX": -1,
+        "@param:ParamEyeBallY": 1
+      },
+      "values": {
+        "originX": 99,
+        "originY": 66
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeL",
+      "cell": {
+        "@param:ParamEyeBallX": 0,
+        "@param:ParamEyeBallY": -1
+      },
+      "values": {
+        "originX": 112,
+        "originY": 84
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeL",
+      "cell": {
+        "@param:ParamEyeBallX": 0,
+        "@param:ParamEyeBallY": 0
+      },
+      "values": {
+        "originX": 112,
+        "originY": 75
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeL",
+      "cell": {
+        "@param:ParamEyeBallX": 0,
+        "@param:ParamEyeBallY": 1
+      },
+      "values": {
+        "originX": 112,
+        "originY": 66
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeL",
+      "cell": {
+        "@param:ParamEyeBallX": 1,
+        "@param:ParamEyeBallY": -1
+      },
+      "values": {
+        "originX": 125,
+        "originY": 84
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeL",
+      "cell": {
+        "@param:ParamEyeBallX": 1,
+        "@param:ParamEyeBallY": 0
+      },
+      "values": {
+        "originX": 125,
+        "originY": 75
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_GazeL",
+      "cell": {
+        "@param:ParamEyeBallX": 1,
+        "@param:ParamEyeBallY": 1
+      },
+      "values": {
+        "originX": 125,
+        "originY": 66
+      }
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@mesh:ArtMesh_38_L_lower_lid",
+      "parameter": "@param:ParamEyeSmile",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "mesh.moveVertices",
+    "args": {
+      "target": "@mesh:ArtMesh_38_L_lower_lid",
+      "cell": {
+        "@param:ParamEyeLOpen": 1,
+        "@param:ParamEyeSmile": 1
+      },
+      "offset": [
+        0,
+        -9
+      ]
+    }
+  },
+  {
+    "name": "deformer.createRotation",
+    "args": {
+      "exportId": "Rotation_BrowL",
+      "origin": {
+        "x": 112,
+        "y": -24
+      },
+      "parent": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_28_L_brow",
+      "deformer": "@rot:Rotation_BrowL"
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_BrowL",
+      "parameter": "@param:ParamBrowLY",
+      "keys": [
+        -1,
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_BrowL",
+      "parameter": "@param:ParamBrowLAngle",
+      "keys": [
+        -1,
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowL",
+      "cell": {
+        "@param:ParamBrowLY": -1,
+        "@param:ParamBrowLAngle": -1
+      },
+      "values": {
+        "originX": 112,
+        "originY": -12,
+        "angle": 10
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowL",
+      "cell": {
+        "@param:ParamBrowLY": -1,
+        "@param:ParamBrowLAngle": 0
+      },
+      "values": {
+        "originX": 112,
+        "originY": -12,
+        "angle": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowL",
+      "cell": {
+        "@param:ParamBrowLY": -1,
+        "@param:ParamBrowLAngle": 1
+      },
+      "values": {
+        "originX": 112,
+        "originY": -12,
+        "angle": -10
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowL",
+      "cell": {
+        "@param:ParamBrowLY": 0,
+        "@param:ParamBrowLAngle": -1
+      },
+      "values": {
+        "originX": 112,
+        "originY": -24,
+        "angle": 10
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowL",
+      "cell": {
+        "@param:ParamBrowLY": 0,
+        "@param:ParamBrowLAngle": 0
+      },
+      "values": {
+        "originX": 112,
+        "originY": -24,
+        "angle": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowL",
+      "cell": {
+        "@param:ParamBrowLY": 0,
+        "@param:ParamBrowLAngle": 1
+      },
+      "values": {
+        "originX": 112,
+        "originY": -24,
+        "angle": -10
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowL",
+      "cell": {
+        "@param:ParamBrowLY": 1,
+        "@param:ParamBrowLAngle": -1
+      },
+      "values": {
+        "originX": 112,
+        "originY": -36,
+        "angle": 10
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowL",
+      "cell": {
+        "@param:ParamBrowLY": 1,
+        "@param:ParamBrowLAngle": 0
+      },
+      "values": {
+        "originX": 112,
+        "originY": -36,
+        "angle": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_BrowL",
+      "cell": {
+        "@param:ParamBrowLY": 1,
+        "@param:ParamBrowLAngle": 1
+      },
+      "values": {
+        "originX": 112,
+        "originY": -36,
+        "angle": -10
+      }
+    }
+  },
+  {
+    "name": "deformer.createRotation",
+    "args": {
+      "exportId": "Rotation_MouthForm",
+      "origin": {
+        "x": 0,
+        "y": 184
+      },
+      "parent": "@rot:Rotation_HeadTurn"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_39_mouth_inner",
+      "deformer": "@rot:Rotation_MouthForm"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_40_tongue",
+      "deformer": "@rot:Rotation_MouthForm"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_41_upper_lip",
+      "deformer": "@rot:Rotation_MouthForm"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_42_lower_lip",
+      "deformer": "@rot:Rotation_MouthForm"
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_MouthForm",
+      "parameter": "@param:ParamMouthForm",
+      "keys": [
+        -1,
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_MouthForm",
+      "cell": {
+        "@param:ParamMouthForm": -1
+      },
+      "values": {
+        "originX": 0,
+        "originY": 188,
+        "angle": -2,
+        "scale": 0.84
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_MouthForm",
+      "cell": {
+        "@param:ParamMouthForm": 1
+      },
+      "values": {
+        "originX": 0,
+        "originY": 180,
+        "angle": 2,
+        "scale": 1.16
+      }
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@mesh:ArtMesh_39_mouth_inner",
+      "parameter": "@param:ParamMouthOpenY",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@mesh:ArtMesh_40_tongue",
+      "parameter": "@param:ParamMouthOpenY",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@mesh:ArtMesh_41_upper_lip",
+      "parameter": "@param:ParamMouthOpenY",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@mesh:ArtMesh_42_lower_lip",
+      "parameter": "@param:ParamMouthOpenY",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@mesh:ArtMesh_39_mouth_inner",
+      "cell": {
+        "@param:ParamMouthOpenY": 0
+      },
+      "values": {
+        "opacity": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@mesh:ArtMesh_40_tongue",
+      "cell": {
+        "@param:ParamMouthOpenY": 0
+      },
+      "values": {
+        "opacity": 0
+      }
+    }
+  },
+  {
+    "name": "mesh.moveVertices",
+    "args": {
+      "target": "@mesh:ArtMesh_41_upper_lip",
+      "cell": {
+        "@param:ParamMouthOpenY": 0
+      },
+      "offset": [
+        0,
+        7
+      ]
+    }
+  },
+  {
+    "name": "mesh.moveVertices",
+    "args": {
+      "target": "@mesh:ArtMesh_42_lower_lip",
+      "cell": {
+        "@param:ParamMouthOpenY": 0
+      },
+      "offset": [
+        0,
+        -13
+      ]
+    }
+  },
+  {
+    "name": "mesh.moveVertices",
+    "args": {
+      "target": "@mesh:ArtMesh_42_lower_lip",
+      "cell": {
+        "@param:ParamMouthOpenY": 1
+      },
+      "offset": [
+        0,
+        7
+      ]
+    }
+  },
+  {
+    "name": "mesh.moveVertices",
+    "args": {
+      "target": "@mesh:ArtMesh_40_tongue",
+      "cell": {
+        "@param:ParamMouthOpenY": 1
+      },
+      "offset": [
+        0,
+        4
+      ]
+    }
+  },
+  {
+    "name": "mesh.setClip",
+    "args": {
+      "target": "@mesh:ArtMesh_40_tongue",
+      "masks": [
+        "@mesh:ArtMesh_39_mouth_inner"
+      ]
+    }
+  },
+  {
+    "name": "deformer.createRotation",
+    "args": {
+      "exportId": "Rotation_UpperWave",
+      "origin": {
+        "x": 194,
+        "y": -493
+      },
+      "parent": "@rot:Rotation_Body"
+    }
+  },
+  {
+    "name": "deformer.createRotation",
+    "args": {
+      "exportId": "Rotation_ForearmWave",
+      "origin": {
+        "x": 57,
+        "y": 199
+      },
+      "parent": "@rot:Rotation_UpperWave"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_18_L_upper_arm",
+      "deformer": "@rot:Rotation_UpperWave"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_16_L_forearm",
+      "deformer": "@rot:Rotation_ForearmWave"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_14_L_hand",
+      "deformer": "@rot:Rotation_ForearmWave"
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_UpperWave",
+      "parameter": "@param:ParamWaveArm",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_UpperWave",
+      "cell": {
+        "@param:ParamWaveArm": 1
+      },
+      "values": {
+        "angle": -46
+      }
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_ForearmWave",
+      "parameter": "@param:ParamWaveArm",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_ForearmWave",
+      "cell": {
+        "@param:ParamWaveArm": 1
+      },
+      "values": {
+        "angle": -24
+      }
+    }
+  },
+  {
+    "name": "expression.create",
+    "args": {
+      "name": "cheerful",
+      "fadeIn": 0.22,
+      "fadeOut": 0.28,
+      "entries": [
+        {
+          "parameter": "@param:ParamMouthForm",
+          "value": 0.86,
+          "blend": "Overwrite"
+        },
+        {
+          "parameter": "@param:ParamEyeSmile",
+          "value": 0.8,
+          "blend": "Overwrite"
+        },
+        {
+          "parameter": "@param:ParamBrowLY",
+          "value": 0.34,
+          "blend": "Overwrite"
+        },
+        {
+          "parameter": "@param:ParamBrowRY",
+          "value": 0.34,
+          "blend": "Overwrite"
+        }
+      ]
+    }
+  },
+  {
+    "name": "expression.create",
+    "args": {
+      "name": "bashful",
+      "fadeIn": 0.22,
+      "fadeOut": 0.28,
+      "entries": [
+        {
+          "parameter": "@param:ParamMouthForm",
+          "value": 0.5,
+          "blend": "Overwrite"
+        },
+        {
+          "parameter": "@param:ParamEyeSmile",
+          "value": 0.45,
+          "blend": "Overwrite"
+        },
+        {
+          "parameter": "@param:ParamBrowLY",
+          "value": 0.17,
+          "blend": "Overwrite"
+        }
+      ]
+    }
+  },
+  {
+    "name": "expression.create",
+    "args": {
+      "name": "puzzled",
+      "fadeIn": 0.22,
+      "fadeOut": 0.28,
+      "entries": [
+        {
+          "parameter": "@param:ParamMouthForm",
+          "value": -0.55,
+          "blend": "Overwrite"
+        },
+        {
+          "parameter": "@param:ParamBrowLY",
+          "value": 0.72,
+          "blend": "Overwrite"
+        },
+        {
+          "parameter": "@param:ParamBrowRY",
+          "value": -0.35,
+          "blend": "Overwrite"
+        },
+        {
+          "parameter": "@param:ParamBrowRAngle",
+          "value": 0.6,
+          "blend": "Overwrite"
+        }
+      ]
+    }
+  },
+  {
+    "name": "motion.create",
+    "args": {
+      "name": "wave_hello",
+      "group": "Gesture",
+      "duration": 2.1,
+      "fps": 30,
+      "loop": false,
+      "fadeIn": 0.2,
+      "fadeOut": 0.24
+    }
+  },
+  {
+    "name": "motion.setCurve",
+    "args": {
+      "target": "@motion~\"wave_hello\"",
+      "curve": {
+        "target": "parameter",
+        "object": "@param:ParamWaveArm",
+        "segments": [
+          0,
+          0,
+          0,
+          0.45,
+          1,
+          0,
+          0.76,
+          0.66,
+          0,
+          1,
+          1,
+          0,
+          1.22,
+          0.72,
+          0,
+          1.47,
+          0.95,
+          0,
+          2.1,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "motion.create",
+    "args": {
+      "name": "work_focus",
+      "group": "Gesture",
+      "duration": 2.5,
+      "fps": 30,
+      "loop": false,
+      "fadeIn": 0.2,
+      "fadeOut": 0.24
+    }
+  },
+  {
+    "name": "motion.setCurve",
+    "args": {
+      "target": "@motion~\"work_focus\"",
+      "curve": {
+        "target": "parameter",
+        "object": "@param:ParamAngleY",
+        "segments": [
+          0,
+          0,
+          0,
+          0.55,
+          -17,
+          0,
+          1.32,
+          -17,
+          0,
+          1.7,
+          7,
+          0,
+          1.94,
+          -6,
+          0,
+          2.5,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "motion.setCurve",
+    "args": {
+      "target": "@motion~\"work_focus\"",
+      "curve": {
+        "target": "parameter",
+        "object": "@param:ParamAngleZ",
+        "segments": [
+          0,
+          0,
+          0,
+          0.55,
+          -12,
+          0,
+          1.32,
+          -9,
+          0,
+          2.5,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "motion.setCurve",
+    "args": {
+      "target": "@motion~\"work_focus\"",
+      "curve": {
+        "target": "parameter",
+        "object": "@param:ParamBrowLY",
+        "segments": [
+          0,
+          0,
+          0,
+          0.55,
+          0.45,
+          0,
+          1.32,
+          0.45,
+          0,
+          2.5,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "motion.create",
+    "args": {
+      "name": "stretch",
+      "group": "Gesture",
+      "duration": 2.1,
+      "fps": 30,
+      "loop": false,
+      "fadeIn": 0.2,
+      "fadeOut": 0.24
+    }
+  },
+  {
+    "name": "motion.setCurve",
+    "args": {
+      "target": "@motion~\"stretch\"",
+      "curve": {
+        "target": "parameter",
+        "object": "@param:ParamAngleY",
+        "segments": [
+          0,
+          0,
+          0,
+          0.55,
+          13,
+          0,
+          1.18,
+          13,
+          0,
+          2.1,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "motion.setCurve",
+    "args": {
+      "target": "@motion~\"stretch\"",
+      "curve": {
+        "target": "parameter",
+        "object": "@param:ParamMouthOpenY",
+        "segments": [
+          0,
+          0,
+          0,
+          0.55,
+          0.8,
+          0,
+          1.18,
+          0.8,
+          0,
+          2.1,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "name": "motion.setCurve",
+    "args": {
+      "target": "@motion~\"stretch\"",
+      "curve": {
+        "target": "parameter",
+        "object": "@param:ParamBodyAngleZ",
+        "segments": [
+          0,
+          0,
+          0,
+          0.55,
+          -6,
+          0,
+          1.18,
+          7,
+          0,
+          2.1,
+          0
+        ]
+      }
+    }
+  }
+]

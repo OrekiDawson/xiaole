@@ -1,0 +1,91 @@
+[
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@mesh:ArtMesh_47_headphones",
+      "values": {
+        "opacity": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@mesh:ArtMesh_48_tablet",
+      "values": {
+        "opacity": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@mesh:ArtMesh_49_R_grip_hand",
+      "values": {
+        "opacity": 0
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@mesh:ArtMesh_50_L_grip_hand",
+      "values": {
+        "opacity": 0
+      }
+    }
+  },
+  {
+    "name": "mesh.moveVertices",
+    "args": {
+      "target": "@mesh:ArtMesh_37_R_lower_lid",
+      "cell": {
+        "@param:ParamEyeROpen": 0,
+        "@param:ParamEyeSmile": 1
+      },
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "name": "mesh.moveVertices",
+    "args": {
+      "target": "@mesh:ArtMesh_38_L_lower_lid",
+      "cell": {
+        "@param:ParamEyeLOpen": 0,
+        "@param:ParamEyeSmile": 1
+      },
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "name": "mesh.moveVertices",
+    "args": {
+      "target": "@mesh:ArtMesh_41_upper_lip",
+      "cell": {
+        "@param:ParamMouthOpenY": 1
+      },
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@mesh:ArtMesh_39_mouth_inner",
+      "cell": {
+        "@param:ParamMouthOpenY": 1
+      },
+      "values": {
+        "opacity": 1
+      }
+    }
+  }
+]

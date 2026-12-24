@@ -1,0 +1,333 @@
+[
+  {
+    "name": "param.create",
+    "args": {
+      "exportId": "ParamWorkTablet",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  },
+  {
+    "name": "deformer.createRotation",
+    "args": {
+      "exportId": "Rotation_UpperWorkR",
+      "parent": "@rot:Rotation_Body",
+      "origin": {
+        "x": -194,
+        "y": -493
+      }
+    }
+  },
+  {
+    "name": "deformer.createRotation",
+    "args": {
+      "exportId": "Rotation_ForearmWorkR",
+      "parent": "@rot:Rotation_UpperWorkR",
+      "origin": {
+        "x": -57,
+        "y": 199
+      }
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_17_R_upper_arm",
+      "deformer": "@rot:Rotation_UpperWorkR"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_15_R_forearm",
+      "deformer": "@rot:Rotation_ForearmWorkR"
+    }
+  },
+  {
+    "name": "mesh.reparent",
+    "args": {
+      "target": "@mesh:ArtMesh_13_R_hand",
+      "deformer": "@rot:Rotation_ForearmWorkR"
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_UpperWorkR",
+      "parameter": "@param:ParamWorkTablet",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_UpperWorkR",
+      "cell": {
+        "@param:ParamWorkTablet": 1
+      },
+      "values": {
+        "angle": 18.4
+      }
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_ForearmWorkR",
+      "parameter": "@param:ParamWorkTablet",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_ForearmWorkR",
+      "cell": {
+        "@param:ParamWorkTablet": 1
+      },
+      "values": {
+        "angle": -76.33
+      }
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_UpperWave",
+      "parameter": "@param:ParamWorkTablet",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_UpperWave",
+      "cell": {
+        "@param:ParamWorkTablet": 1,
+        "@param:ParamWaveArm": 0
+      },
+      "values": {
+        "angle": -15.68
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_UpperWave",
+      "cell": {
+        "@param:ParamWorkTablet": 1,
+        "@param:ParamWaveArm": 1
+      },
+      "values": {
+        "angle": -22.58
+      }
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@rot:Rotation_ForearmWave",
+      "parameter": "@param:ParamWorkTablet",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_ForearmWave",
+      "cell": {
+        "@param:ParamWorkTablet": 1,
+        "@param:ParamWaveArm": 0
+      },
+      "values": {
+        "angle": 78.1
+      }
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@rot:Rotation_ForearmWave",
+      "cell": {
+        "@param:ParamWorkTablet": 1,
+        "@param:ParamWaveArm": 1
+      },
+      "values": {
+        "angle": 74.5
+      }
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@mesh:ArtMesh_13_R_hand",
+      "parameter": "@param:ParamWorkTablet",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@mesh:ArtMesh_13_R_hand",
+      "cell": {
+        "@param:ParamWorkTablet": 1
+      },
+      "values": {
+        "opacity": 0
+      }
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@mesh:ArtMesh_14_L_hand",
+      "parameter": "@param:ParamWorkTablet",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@mesh:ArtMesh_14_L_hand",
+      "cell": {
+        "@param:ParamWorkTablet": 1
+      },
+      "values": {
+        "opacity": 0
+      }
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@mesh:ArtMesh_48_tablet",
+      "parameter": "@param:ParamWorkTablet",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@mesh:ArtMesh_48_tablet",
+      "cell": {
+        "@param:ParamWorkTablet": 1
+      },
+      "values": {
+        "opacity": 1
+      }
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@mesh:ArtMesh_49_R_grip_hand",
+      "parameter": "@param:ParamWorkTablet",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@mesh:ArtMesh_49_R_grip_hand",
+      "cell": {
+        "@param:ParamWorkTablet": 1
+      },
+      "values": {
+        "opacity": 1
+      }
+    }
+  },
+  {
+    "name": "rig.addBinding",
+    "args": {
+      "target": "@mesh:ArtMesh_50_L_grip_hand",
+      "parameter": "@param:ParamWorkTablet",
+      "keys": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "keyform.set",
+    "args": {
+      "target": "@mesh:ArtMesh_50_L_grip_hand",
+      "cell": {
+        "@param:ParamWorkTablet": 1
+      },
+      "values": {
+        "opacity": 1
+      }
+    }
+  },
+  {
+    "name": "motion.update",
+    "args": {
+      "target": "@motion~\"wave_hello\"",
+      "group": "wave_hello"
+    }
+  },
+  {
+    "name": "motion.update",
+    "args": {
+      "target": "@motion~\"work_focus\"",
+      "group": "work_focus"
+    }
+  },
+  {
+    "name": "motion.update",
+    "args": {
+      "target": "@motion~\"stretch\"",
+      "group": "stretch"
+    }
+  },
+  {
+    "name": "motion.setCurve",
+    "args": {
+      "target": "@motion~\"work_focus\"",
+      "curve": {
+        "target": "parameter",
+        "object": "@param:ParamWorkTablet",
+        "segments": [
+          0,
+          0,
+          0,
+          0.55,
+          1,
+          0,
+          1.91,
+          1,
+          0,
+          2.5,
+          0
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "deepy-boy.moc3",
+    "Textures": [
+      "deepy-boy.4096/texture_00.png"
+    ],
+    "DisplayInfo": "deepy-boy.cdi3.json",
+    "Expressions": [
+      {
+        "Name": "cheerful",
+        "File": "expressions/cheerful.exp3.json"
+      },
+      {
+        "Name": "bashful",
+        "File": "expressions/bashful.exp3.json"
+      },
+      {
+        "Name": "puzzled",
+        "File": "expressions/puzzled.exp3.json"
+      }
+    ],
+    "Motions": {
+      "wave_hello": [
+        {
+          "File": "motions/wave_hello.motion3.json"
+        }
+      ],
+      "work_focus": [
+        {
+          "File": "motions/work_focus.motion3.json"
+        }
+      ],
+      "stretch": [
+        {
+          "File": "motions/stretch.motion3.json"
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    }
+  ]
+}

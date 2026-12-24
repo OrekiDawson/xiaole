@@ -1,0 +1,24 @@
+{
+  "kind": "expression",
+  "uid": "expr_0133",
+  "name": "bashful",
+  "fadeIn": 0.22,
+  "fadeOut": 0.28,
+  "entries": [
+    {
+      "parameter": "param_0116",
+      "value": 0.5,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0114",
+      "value": 0.45,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0117",
+      "value": 0.17,
+      "blend": "Overwrite"
+    }
+  ]
+}

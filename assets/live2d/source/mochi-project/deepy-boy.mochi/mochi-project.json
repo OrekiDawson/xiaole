@@ -1,0 +1,51 @@
+{
+  "format": "mochi-maker-project",
+  "version": 15,
+  "writer": "@mochi-maker/core 0.1.1",
+  "seq": 141,
+  "project": {
+    "kind": "project",
+    "uid": "project",
+    "canvas": {
+      "width": 1600,
+      "height": 2200,
+      "pixelsPerUnit": 1600,
+      "originX": 800,
+      "originY": 1100
+    },
+    "parameterOrder": ["param_0102", "param_0103", "param_0104", "param_0106", "param_0107", "param_0108", "param_0109", "param_0110", "param_0111", "param_0112", "param_0113", "param_0114", "param_0115", "param_0116", "param_0117", "param_0118", "param_0119", "param_0120", "param_0121", "param_0138"],
+    "parameterGroupOrder": [],
+    "root": ["part_0001"],
+    "deformerOrder": ["rot_0122", "rot_0105", "rot_0123", "rot_0124", "rot_0125", "rot_0126", "rot_0127", "rot_0128", "rot_0129", "rot_0130", "rot_0131", "rot_0139", "rot_0140"],
+    "layerOrder": ["layer_0002", "layer_0004", "layer_0006", "layer_0008", "layer_0010", "layer_0012", "layer_0014", "layer_0016", "layer_0018", "layer_0020", "layer_0022", "layer_0024", "layer_0026", "layer_0028", "layer_0030", "layer_0032", "layer_0034", "layer_0036", "layer_0038", "layer_0040", "layer_0042", "layer_0044", "layer_0046", "layer_0048", "layer_0050", "layer_0052", "layer_0054", "layer_0056", "layer_0058", "layer_0060", "layer_0062", "layer_0064", "layer_0066", "layer_0068", "layer_0070", "layer_0072", "layer_0074", "layer_0076", "layer_0078", "layer_0080", "layer_0082", "layer_0084", "layer_0086", "layer_0088", "layer_0090", "layer_0092", "layer_0094", "layer_0096", "layer_0098", "layer_0100"],
+    "glueOrder": [],
+    "expressionOrder": ["expr_0132", "expr_0133", "expr_0134"],
+    "motionOrder": ["motion_0135", "motion_0136", "motion_0137"],
+    "soundOrder": [],
+    "physicsOrder": [],
+    "motionSyncOrder": [],
+    "physicsFps": 0,
+    "deformPaths": [],
+    "animationTemplates": [],
+    "hitAreas": [],
+    "standardGroups": {
+      "eyeBlink": ["param_0103", "param_0104"],
+      "lipSync": ["param_0115"]
+    },
+    "combinedParameters": [],
+    "userData": [],
+    "pose": {
+      "fadeIn": null,
+      "groups": []
+    },
+    "importedFrom": null,
+    "stacks": [],
+    "exportSettings": {
+      "mocVersion": 5,
+      "minimumVersion": 5,
+      "atlasSize": 4096,
+      "fileStem": "model",
+      "includeGuideImages": false
+    }
+  }
+}

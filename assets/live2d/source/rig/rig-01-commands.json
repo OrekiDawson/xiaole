@@ -1,0 +1,507 @@
+[
+    {
+      "name": "param.create",
+      "args": {
+        "exportId": "ParamAngleZ",
+        "min": -30,
+        "max": 30,
+        "default": 0
+      }
+    },
+    {
+      "name": "param.create",
+      "args": {
+        "exportId": "ParamEyeLOpen",
+        "min": 0,
+        "max": 1,
+        "default": 1
+      }
+    },
+    {
+      "name": "param.create",
+      "args": {
+        "exportId": "ParamEyeROpen",
+        "min": 0,
+        "max": 1,
+        "default": 1
+      }
+    },
+    {
+      "name": "meta.setStandardGroups",
+      "args": {
+        "eyeBlink": [
+          "@param:ParamEyeLOpen",
+          "@param:ParamEyeROpen"
+        ]
+      }
+    },
+    {
+      "name": "deformer.createRotation",
+      "args": {
+        "exportId": "Rotation_Head",
+        "origin": {
+          "x": 800,
+          "y": 785
+        }
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_01_back_hair",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_22_R_ear",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_23_L_ear",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_24_face_base",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_25_cheek_color",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_26_nose",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_27_R_brow",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_28_L_brow",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_29_R_eye_white",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_30_L_eye_white",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_31_R_iris",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_32_L_iris",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_33_R_eye_sparkle",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_34_L_eye_sparkle",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_35_R_upper_lid",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_36_L_upper_lid",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_37_R_lower_lid",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_38_L_lower_lid",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_39_mouth_inner",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_40_tongue",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_41_upper_lip",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_42_lower_lip",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_43_R_side_hair",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_44_L_side_hair",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_45_bangs",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_46_ahoge",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "mesh.reparent",
+      "args": {
+        "target": "@mesh:ArtMesh_47_headphones",
+        "deformer": "@rot:Rotation_Head"
+      }
+    },
+    {
+      "name": "rig.addBinding",
+      "args": {
+        "target": "@rot:Rotation_Head",
+        "parameter": "@param:ParamAngleZ",
+        "keys": [
+          -30,
+          0,
+          30
+        ]
+      }
+    },
+    {
+      "name": "keyform.set",
+      "args": {
+        "target": "@rot:Rotation_Head",
+        "cell": {
+          "@param:ParamAngleZ": -30
+        },
+        "values": {
+          "angle": -10
+        }
+      }
+    },
+    {
+      "name": "keyform.set",
+      "args": {
+        "target": "@rot:Rotation_Head",
+        "cell": {
+          "@param:ParamAngleZ": 30
+        },
+        "values": {
+          "angle": 10
+        }
+      }
+    },
+    {
+      "name": "rig.addBinding",
+      "args": {
+        "target": "@mesh:ArtMesh_29_R_eye_white",
+        "parameter": "@param:ParamEyeROpen",
+        "keys": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rig.addBinding",
+      "args": {
+        "target": "@mesh:ArtMesh_31_R_iris",
+        "parameter": "@param:ParamEyeROpen",
+        "keys": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rig.addBinding",
+      "args": {
+        "target": "@mesh:ArtMesh_33_R_eye_sparkle",
+        "parameter": "@param:ParamEyeROpen",
+        "keys": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rig.addBinding",
+      "args": {
+        "target": "@mesh:ArtMesh_35_R_upper_lid",
+        "parameter": "@param:ParamEyeROpen",
+        "keys": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rig.addBinding",
+      "args": {
+        "target": "@mesh:ArtMesh_37_R_lower_lid",
+        "parameter": "@param:ParamEyeROpen",
+        "keys": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "keyform.set",
+      "args": {
+        "target": "@mesh:ArtMesh_29_R_eye_white",
+        "cell": {
+          "@param:ParamEyeROpen": 0
+        },
+        "values": {
+          "opacity": 0
+        }
+      }
+    },
+    {
+      "name": "keyform.set",
+      "args": {
+        "target": "@mesh:ArtMesh_31_R_iris",
+        "cell": {
+          "@param:ParamEyeROpen": 0
+        },
+        "values": {
+          "opacity": 0
+        }
+      }
+    },
+    {
+      "name": "keyform.set",
+      "args": {
+        "target": "@mesh:ArtMesh_33_R_eye_sparkle",
+        "cell": {
+          "@param:ParamEyeROpen": 0
+        },
+        "values": {
+          "opacity": 0
+        }
+      }
+    },
+    {
+      "name": "mesh.moveVertices",
+      "args": {
+        "target": "@mesh:ArtMesh_35_R_upper_lid",
+        "cell": {
+          "@param:ParamEyeROpen": 0
+        },
+        "offset": [
+          0,
+          43
+        ]
+      }
+    },
+    {
+      "name": "mesh.moveVertices",
+      "args": {
+        "target": "@mesh:ArtMesh_37_R_lower_lid",
+        "cell": {
+          "@param:ParamEyeROpen": 0
+        },
+        "offset": [
+          0,
+          -27
+        ]
+      }
+    },
+    {
+      "name": "rig.addBinding",
+      "args": {
+        "target": "@mesh:ArtMesh_30_L_eye_white",
+        "parameter": "@param:ParamEyeLOpen",
+        "keys": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rig.addBinding",
+      "args": {
+        "target": "@mesh:ArtMesh_32_L_iris",
+        "parameter": "@param:ParamEyeLOpen",
+        "keys": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rig.addBinding",
+      "args": {
+        "target": "@mesh:ArtMesh_34_L_eye_sparkle",
+        "parameter": "@param:ParamEyeLOpen",
+        "keys": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rig.addBinding",
+      "args": {
+        "target": "@mesh:ArtMesh_36_L_upper_lid",
+        "parameter": "@param:ParamEyeLOpen",
+        "keys": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "rig.addBinding",
+      "args": {
+        "target": "@mesh:ArtMesh_38_L_lower_lid",
+        "parameter": "@param:ParamEyeLOpen",
+        "keys": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "keyform.set",
+      "args": {
+        "target": "@mesh:ArtMesh_30_L_eye_white",
+        "cell": {
+          "@param:ParamEyeLOpen": 0
+        },
+        "values": {
+          "opacity": 0
+        }
+      }
+    },
+    {
+      "name": "keyform.set",
+      "args": {
+        "target": "@mesh:ArtMesh_32_L_iris",
+        "cell": {
+          "@param:ParamEyeLOpen": 0
+        },
+        "values": {
+          "opacity": 0
+        }
+      }
+    },
+    {
+      "name": "keyform.set",
+      "args": {
+        "target": "@mesh:ArtMesh_34_L_eye_sparkle",
+        "cell": {
+          "@param:ParamEyeLOpen": 0
+        },
+        "values": {
+          "opacity": 0
+        }
+      }
+    },
+    {
+      "name": "mesh.moveVertices",
+      "args": {
+        "target": "@mesh:ArtMesh_36_L_upper_lid",
+        "cell": {
+          "@param:ParamEyeLOpen": 0
+        },
+        "offset": [
+          0,
+          43
+        ]
+      }
+    },
+    {
+      "name": "mesh.moveVertices",
+      "args": {
+        "target": "@mesh:ArtMesh_38_L_lower_lid",
+        "cell": {
+          "@param:ParamEyeLOpen": 0
+        },
+        "offset": [
+          0,
+          -27
+        ]
+      }
+    }
+]

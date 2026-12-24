@@ -1,26 +1,41 @@
-# assets/live2d —— Live2D 主交付目录（当前为空，待真实模型）
+# assets/live2d —— Live2D 主交付目录
 
-目标：在 DSH Go **伙伴小屋**可加载的小鲸童 Live2D 小男孩伙伴。此目录只收纳经核验的真实 Live2D 主交付相关文件；**当前没有任何已验收的 Live2D 模型或 ZIP**。附属像素桌宠在 `assets/pixel/`，与这里分开。
+当前已有原创小鲸童 Live2D 候选包，并已通过离线静态检查、Cubism Core 6.0.1 参数/顶点验证及 Android x86_64 单页面验收器实测。**正式 DSH Go 伙伴小屋导入验收尚未完成，因此当前发布的是预发布候选 `v1.1.0-rc.1`，不是正式稳定版。** 附属像素桌宠在 `assets/pixel/`，与这里分开。
 
-建议归档结构（收到真实产物后由听雨统一入库）：
+## 当前内容
 
 ```text
 assets/live2d/
-├─ README.md                     本说明
+├─ README.md（本说明）
 ├─ source/
-│  ├─ character-art/             原创立绘、分层透明 PNG、PSD/原始矢量、层序/关节清单（流萤）
-│  └─ rig/                       .cmo3/.can3、IR/工程/生成脚本、动作/表情定义（扶摇/疏影工具链）
+│  ├─ character-art/          原创立绘源稿、分层 PNG、合成 PNG、RGB8 PSD、层序/关节与重建脚本（流萤）
+│  ├─ mochi-project/deepy-boy.mochi/  Mochi Maker 0.1.1 源工程（不含 .mochi-cache）
+│  └─ rig/                    rig-01…04 绑定命令、绑定交付记录、验证初绑脚本（扶摇）
 ├─ packages/
-│  └─ xiaojingtong-live2d-<ver>/ character/ 仅运行资源：model3.json + moc3 + 贴图 + 可选 exp3/motion3/physics3 + character.json
-├─ dist/
-│  └─ xiaojingtong-live2d-<ver>.zip  仅上述 character/ 内容，独立名称，不复用像素 xiaojingtong.zip
-└─ reports/                      结构校验、Core 检查、实机验收记录（听雨汇总）
+│  └─ xiaojingtong-live2d-1.1.0-rc.1/character/  解包后的运行资源（与 ZIP 一致）
+└─ dist/
+   └─ xiaojingtong-live2d-1.1.0-rc.1.zip  可导入的伙伴候选包
 ```
 
-原则：
+- 候选包（与工作目录 `deepy-boy-live2d-candidate.zip` 字节相同）：716,360 字节，SHA-256 `ca317cea0da0881fee0721a4e404d7301c52326e69365bb68f4e57a4fd34c8cc`。
+- 包内共 11 个文件：`character.json`、`deepy-boy.model3.json`、`deepy-boy.moc3`（MOC3 v6）、`deepy-boy.cdi3.json`、`deepy-boy.4096/texture_00.png`（4096×1024）、3 个 `expressions/*.exp3.json`、3 个 `motions/*.motion3.json`。**没有 `runtime/`、PSD、工程或脚本。**
+- 模型规模：50 个 ArtMesh、20 个参数（18 个伙伴小屋标准参数，加 `ParamWaveArm` 与 `ParamWorkTablet`）、3 个表情（`cheerful`、`bashful`、`puzzled`）、3 个独立动作（`wave_hello`、`work_focus`、`stretch`）。
+- 源工程使用 Mochi Maker 0.1.1（上游提交 `3974fe221d6fcbd8036bf67a31a929ef62e05431`），以 `rig-01-commands.json` 至 `rig-04-commands.json` 依次构建；原始美术未改。工具本体不放入本目录，仅记录来源与使用提交。
 
-- ZIP 只含 `character/` 运行资源；**不放 runtime/**（DSH Go 固定内置 Cubism Web Framework 5-r.5 + Core 6.0.1，自定义 runtime 摘要不同会被整包拒收）、不放 PSD/工程/脚本/生成的 index.json。
-- 不复制、不改皮内置鲸娘 `.moc3`；不使用第三方样例模型充当小鲸童；不伪造 moc3、不用普通 PNG/GIF 序列冒充 Live2D。
-- 发布前先跑静态检查：`python tools/live2d_pack_check.py assets/live2d/dist/<包>.zip`（只做离线结构/引用/贴图/moc3 头版本核对，**不等于** Core 或客户端验收）。
-- 通过后仍需：固定 Core 6.0.1 加载 + 真实参数/顶点/遮罩/动作表情检查 + DSH Go 伙伴小屋实机导入、显示、交互及切回鲸娘；结果写入 `VERIFICATION.md`，未实测前保持「未验收」。
-- 许可：原创美术素材默认沿用项目约定 CC-BY-4.0（作者流萤/听雨等按实际稿），所用第三方开源工具按其许可证单独记录，不打包进角色 ZIP。
+## 导入方式
+
+使用 DSH Go **伙伴小屋 → 更多 → 伙伴 → 添加伙伴 → 导入素材包**，选择 `dist/xiaojingtong-live2d-1.1.0-rc.1.zip`。不是「设置 → 宠物」——那里只用于附属像素桌宠。
+
+正式客户端当前尚未实测。已完成的 Android 单页面验收只证明模型在该测试环境中可以加载和响应；它不能代替正式 DSH Go 客户端验收。验收记录见根 `AVD-ACCEPTANCE-2026-12-25.md`、`evidence/live2d-avd-2026-12-25/` 和 [`RELEASE-LIVE2D-v1.1.0-rc.1.md`](../../RELEASE-LIVE2D-v1.1.0-rc.1.md)。
+
+## 边界与校验
+
+- ZIP 只含 `character/` 运行资源；DSH Go 固定内置 Cubism Web Framework 5-r.5 + Core 6.0.1，自带 `runtime/` 哈希不一致会被拒收，因此不随包提供运行库。
+- 不复制或修改内置鲸娘模型；不使用第三方样例或静态图片冒充小鲸童。`work_focus` 是独立模型动作，不代表宿主工作状态会自动触发；`ParamWaveArm`/`ParamWorkTablet` 是作者参数。
+- 发布前运行：`python tools/live2d_pack_check.py assets/live2d/dist/xiaojingtong-live2d-1.1.0-rc.1.zip`（离线结构/引用/贴图/moc3 头版本检查；不等于 Core 或客户端验收）。
+- 许可：包内 `character.json` 标注项目授权内私有测试，不授权公开再分发；美术与源工程为项目原创成果。Mochi Maker 及其他上游工具有各自许可证，未复制进包内。
+
+## 尚未完成
+
+- 正式 DSH Go 伙伴小屋（桌面/手机）导入、显示、触摸分区、动作表情试播、取景与切回内置鲸鱼娘的实机验收：NOT RUN。
+- 实体手机（Android 16 / arm64）验收、SAF 文件选择器交互、逐动作视觉定量：未测；详见预发布说明。

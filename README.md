@@ -1,6 +1,6 @@
 # 小鲸童 · Deepy Boy
 
-> **主交付目标（2026-12-25 更正）**：可在 DSH Go「伙伴小屋」加载、替换舞台上鲸鱼娘的原创 Live2D 小男孩伙伴。**已完成 Live2D 候选包，并通过 Android 单页验收；尚未完成 DSH Go 伙伴小屋导入验收，也未发布 Live2D 版本。** 详见 [LIVE2D-STATUS.md](LIVE2D-STATUS.md)。
+> **主交付目标（2026-12-25 更正）**：可在 DSH Go「伙伴小屋」加载、替换舞台上鲸鱼娘的原创 Live2D 小男孩伙伴。**已完成 Live2D 候选包，并通过 Android 单页验收；已发布预发布候选版 [v1.1.0-rc.1](https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.1.0-rc.1)。尚未完成 DSH Go 伙伴小屋导入验收，因此该预发布版不是正式验收通过的稳定版。** 详见 [LIVE2D-STATUS.md](LIVE2D-STATUS.md)。
 >
 > 本仓库现可下载的 `xiaojingtong.zip` 是**附属像素桌宠**，只能从「设置 → 宠物」导入，不能进入伙伴小屋，不代表 Live2D 主目标完成。
 
@@ -25,7 +25,7 @@ DSH Go 原创像素桌宠（附属成果）。蓝白连帽衫、胸前一枚鲸�
 ## 素材与许可
 
 - [像素桌宠素材](assets/pixel/xiaojingtong-pet/)：成品 ZIP、`pack.json`、PNG 图集、绘制脚本、预览与复现说明。
-- [角色设定](CHARACTER.md) · [动画状态表](STATE-MAP.md) · [素材与校验值](ASSET-MANIFEST.md) · [验收记录](VERIFICATION.md) · [Live2D 验收口径](LIVE2D-ACCEPTANCE.md) · [Live2D 状态](LIVE2D-STATUS.md) · [AVD 单页验收报告](AVD-ACCEPTANCE-2026-12-25.md) · [v1.0.0 发行说明](RELEASE-v1.0.0.md)
+- [角色设定](CHARACTER.md) · [动画状态表](STATE-MAP.md) · [素材与校验值](ASSET-MANIFEST.md) · [验收记录](VERIFICATION.md) · [Live2D 验收口径](LIVE2D-ACCEPTANCE.md) · [Live2D 状态](LIVE2D-STATUS.md) · [AVD 单页验收报告](AVD-ACCEPTANCE-2026-12-25.md) · [Live2D 预发布说明](RELEASE-LIVE2D-v1.1.0-rc.1.md) · [v1.0.0 像素版发行说明](RELEASE-v1.0.0.md)
 - [7 张 SVG 姿态源稿](assets/full/)仅供设计参考，**不能导入伙伴小屋**。本版不包含 Live2D 伙伴包。
 
 像素桌宠素材与脚本采用 CC BY 4.0（署名：听雨）；SVG 设计源稿采用 CC0 1.0。详见[许可](LICENSE)。角色设计与姿态源稿：流萤；官方规范核对：疏影；独立视觉复核：扶摇；像素桌宠与发布：听雨。
