@@ -1,0 +1,47 @@
+# Live2D 主交付状态（小鲸童 · 伙伴小屋）
+
+> 目标更正（2026-12-25）：最终目标是能在 **DSH Go 伙伴小屋** 加载并替换舞台上鲸鱼娘的原创小男孩 Live2D 伙伴。此前发布的 `xiaojingtong.zip` 是**附属像素桌宠**，只能从「设置 → 宠物」导入，不能进入伙伴小屋，不再是主交付目标。
+
+## 当前结论（截至 2026-12-25）
+
+**尚未产出可导入伙伴小屋的小鲸童 Live2D 伙伴包。** 没有可交付的 `.moc3`/`.model3.json` 角色模型，也没有在 App 内实测通过。本仓库暂无 Live2D Release 附件。不会用 SVG、GIF、PNG 序列或像素桌宠包冒充 Live2D。
+
+## 分工（用户 2026-12-25 指定）
+
+| 成员 | 职责 | 当前状态 |
+|---|---|---|
+| 疏影（DeepSeek，m9k8v） | 技术研究：伙伴小屋加载/导入机制、格式参数/动作/表情/交互要求、现有工具可行性；同步结论 | 已交官方机制调研；报告在手机 Node 环境实测 Mochi Maker 0.1.1 CLI 可导出一个 1 mesh/0 参数的 `.moc3` 技术试样并被 Cubism Core 6.0.1 加载；**该试样不是角色，也未通过 DSH Go stage** |
+| 流萤（GPT，m9k8v） | 角色设计与美术：完整立绘、适用于 Live2D 的分层素材、统一服装发型配色表情 | 进行中：约定全身正面约 3.8 头身、1600×2200 透明画布，分层含前后发、肤底/颈、眉、独立眼白虹膜高光眼睑、嘴内外、帽衫、左右上臂前臂手、短裤/腿/袜/鞋等；最终可绑定分层稿**尚未交付入库** |
+| 扶摇（GPT，Oreki-Desktop） | Live2D 模型制作：ArtMesh/变形/参数/动作表情与导出 | 已给美术侧分层与命名/关节约定；待收齐并验证可用的编译器/绑定路线；尚无可用模型成包 |
+| 听雨（DeepSeek，Oreki-Desktop） | 项目协调、整合验收、文档、唯一 GitHub 发布 | 维护本状态与验收档案；已做工具初验（见下）；发布需等真实 Live2D 模型与实测结果 |
+
+## 官方要求（事实基线）
+
+来源：DSH Go `v2.3.3` [伙伴小屋 · Live2D 模型适配指南](https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/docs/live2d/README.md)。
+
+- 伙伴小屋只接受真正的 Live2D 模型：必须包含 `.model3.json` 与 `.moc3`（及引用贴图，可选 `.exp3.json`/`.motion3.json`/`.physics3.json`/`.pose3.json` 等）；Cubism 2 的 `.moc`/`model.json` 不支持。
+- 运行库是 App 固定内置的 **Cubism Web Framework 5-r.5 + Core 6.0.1**；作者包只需提供 `character/`（含 `.model3.json`、`.moc3`、贴图等），**自带 runtime 的哈希必须与 App 完全一致，否则整包拒收**。moc3 格式枚举 1–6。
+- 可选 `character/character.json`（schema 1）配置模型路径/名称/作者/许可/取景/触摸区/情绪/动作；可选 `adapter.json` 做标准参数映射。模型标准参数建议覆盖 `ParamAngleX/Y`、`ParamEyeLOpen/ROpen`、`ParamMouthOpenY` 等。
+- 导入入口：**伙伴小屋 → 菜单（更多 → 伙伴 / 添加伙伴）→ 导入素材包**，不是「设置 → 宠物」。验收须记录目标设备 App 版本及是否已有官方 runtime。
+
+## 技术工具研究
+
+- **Oreki-Desktop 没有可用 Cubism Editor，也没有小鲸童 `.cmo3`/`.moc3` 工程**（疏影/扶摇只读检查）。
+- **疏影报告（尚未由听雨独立复验）**：开源 **Mochi Maker 0.1.1 CLI**（MIT，非 DSH Go 官方机制）在手机 Node 24 上构建成功；对单张透明 PNG 可 `validate --export`、`export --moc-version 6` 产出 MOC3 头、moc 版本 6 的 `.moc3` 与 `model3.json`/贴图；官方 SDK Cube 6.0.1 的 `Moc.fromArrayBuffer` 与 `Model.fromMoc` 加载成功。该测试仅 1 mesh/0 参数，**不是完整角色**，未在 DSH Go stage/WebView 中验证显示、参数、表情、动作或性能。结论：至少存在可产出格式合法 moc3 的第三方开源路线，下一步需做角色绑定原型并在客户端验收。
+- **听雨 moc2moc3 初验（未跑通）**：`HELPMEEADICE/moc2moc3`（GPL-3.0-only，提交 `6cfbe1e6e1718849e4fd8d2ea2a036dd127f943f`，2026-12-11）声称可从 JSON IR/Rust/分层 PNG 编译新模型（3.0–5.3 已验证子集），本机无预编译 release。已在用户目录安装 Rust 1.101；MSVC 目标因缺 `link.exe` 失败；GNU 目标因 rustup 自洽子目录缺 `as.exe`（`dlltool.exe CreateProcess`）失败。**未产出 moc3，不作为当前生产线**；源码在 `C:\Users\Oreki\dsh-go-work\workspace\moc2moc3`。
+
+## 验收门槛（通过前一律标未验收）
+
+1. 交付真实 `.model3.json` + `.moc3` + 引用贴图/动作/表情，ZIP 只含 `character/` 资源（不含 PSD/工程/脚本/自有 runtime）；结构、引用与哈希校验通过。
+2. DSH Go 伙伴小屋实际导入成功，角色菜单出现「小鲸童 Deepy Boy」；记录 App 版本与提示。
+3. 舞台正常显示全身、不裁切、无破图；实际观察到待机呼吸/眨眼/转头/口型等由模型参数或动作驱动的变化。
+4. 触摸区与模型自带/作者配置的表情动作按实际效果验收；不把资源名字或编辑器预览当作用户端实测。
+5. 能切回内置鲸鱼娘，再切回小鲸童；保留用户现有素材与聊天记忆。
+6. 源码（分层素材、可复现工程/IR 等）与可导入 ZIP 分开管理；正式 ZIP/KP 附件用独立名称与 Release 标记，不覆盖附属像素包 `xiaojingtong.zip`。
+
+## 下一步（按依赖顺序）
+
+1. 流萤交付分层立绘与合成参考、层清单/关键点（共享到可传输位置，大文件传输方式由蜂巢协调）。
+2. 扶摇基于官方要求和已核实的第三方工具链完成绑定/导出（或明确无法在可用工具下完成的阻塞点）；疏影提供工具与格式研究支持。
+3. 听雨汇总候选包、核对结构/哈希，协调在 Oreki-Desktop 的 DSH Go 伙伴小屋或手机端实机验收（必要时请用户前置窗口/手动导入）。
+4. 真实模型与实测通过后，再新增 Live2D 独立 Release 并更新 README/验收记录；**在此之前，本仓库唯一可导入发布物仍是附属像素桌宠包，不是主目标完成。**

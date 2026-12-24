@@ -3,6 +3,8 @@
 日期：2026-12-24（Asia/Hong_Kong）。版本 `v1.0.0`。
 说明：本文件区分「已实际执行并有输出的检查」与「尚未执行的检查」。**未执行的不写成通过。**
 
+> **目标更正（2026-12-25）**：最终主交付改为能在伙伴小屋替换鲸鱼娘的原创 **Live2D** 小男孩伙伴；下面通过校验的 `xiaojingtong.zip` 是**附属像素桌宠**，不是 Live2D 主交付。Live2D 模型制作、绑定与客户端验收**尚未完成**，没有可交付的 `.moc3`/`.model3.json` 角色包；工具研究与阻塞状态见 [LIVE2D-STATUS.md](LIVE2D-STATUS.md)。在真实 Live2D 模型通过验收前，继续标「未验收」。
+
 ## 1. 环境
 
 - 主机：Oreki-Desktop（Windows，`C:\Users\Oreki\dsh-go-work\workspace`）。

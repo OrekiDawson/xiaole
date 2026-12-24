@@ -1,6 +1,10 @@
 # 小鲸童 · Deepy Boy
 
-DSH Go 原创像素桌宠。蓝白连帽衫、胸前一枚鲸鱼徽章，是蜂巢里的小小指挥员。
+> **主交付目标（2026-12-25 更正）**：可在 DSH Go「伙伴小屋」加载、替换舞台上鲸鱼娘的原创 Live2D 小男孩伙伴。**目前尚未产出可导入的 Live2D 伙伴包**，详见 [LIVE2D-STATUS.md](LIVE2D-STATUS.md)。
+>
+> 本仓库现可下载的 `xiaojingtong.zip` 是**附属像素桌宠**，只能从「设置 → 宠物」导入，不能进入伙伴小屋，不代表 Live2D 主目标完成。
+
+DSH Go 原创像素桌宠（附属成果）。蓝白连帽衫、胸前一枚鲸鱼徽章，是蜂巢里的小小指挥员。
 
 [**下载桌宠 ZIP**](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong.zip) · [查看发行版](https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.0.0) · [22 段动画总览](assets/pixel/xiaojingtong-pet/preview/xiaojingtong_overview.png)
 

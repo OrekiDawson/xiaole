@@ -1,5 +1,7 @@
 # 小鲸童 v1.0.0｜来蜂巢报到
 
+> **说明**：本 Release 是小鲸童的**附属像素桌宠**，不是能在伙伴小屋替换鲸鱼娘的 Live2D 主交付。Live2D 小男孩伙伴仍在制作，尚未产出可导入的 `.moc3` 伙伴包；进度见 [LIVE2D-STATUS.md](https://github.com/OrekiDawson/deepy-boy/blob/v1.0.0/LIVE2D-STATUS.md)。
+
 小鲸童第一次来蜂巢报到。戴着鲸鱼徽章的小小指挥员，会敲键盘、搭积木，闲下来还会打个盹。
 
 [**下载桌宠 ZIP**](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong.zip) · [看动图](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong_demo.gif) · [看 22 段动画总览](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong_overview.png)
