@@ -185,6 +185,30 @@
       "prompt_file": "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-02-prompt.txt"
     },
     {
+      "id": "EXP-D2R2-GUIDE-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-mechanism-correction-guide.png",
+      "bytes": 403738,
+      "sha256": "9759d50a793a50cf61ce2f4cbba12d24264c3f7e70b45b1de39014637d079649",
+      "status": "D2 底盘补绘对照初版（已被 rev2 取代，仅历史；非候选、非验收、不替换 R2）",
+      "note": "手机Codex由候选02机械区裁切与R2合成，1120×1110 PNG。初版“连杆和销在罩体覆盖范围内”易把Q端误读为也在罩内；不得用于补绘或提示词，采用 EXP-D2R2-GUIDE-02。主分支合并 2465b14，独立分支 art/phone-kiddie-ride-correction-guide 的 ffa64a1。"
+    },
+    {
+      "id": "EXP-D2R2-GUIDE-02",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-mechanism-correction-guide-rev2.png",
+      "bytes": 460498,
+      "sha256": "91c35b88c91372fdef911711cd99acc8fb9164cffa760cf0e39be4f2a278ad4b",
+      "status": "D2 底盘局部补绘对照修订版（当前采用；非候选、非验收、不替换 R2）",
+      "note": "手机Codex修订，1120×1380 PNG；听雨实际打开并与R2纵剖、俯视及两个极位放大对照：偏心盘和P销在固定罩内；Q销由随车身运动的绿色双叉耳抱持，在固定罩顶净开口范围内上下运动，相对固定罩上沿可低可高；内裙与外罩保持搭接并留运动间隙，窗框与Q留缝。图下并排裁入R2的两个极位。仅作后续D2返修对照，D2静态机械仍未通过；主分支合并 2465b14，独立分支提交 626c9f6。"
+    },
+    {
+      "id": "EXP-D2R2-REVIEW-MOBILE-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-kimiarena-mobile-review.md",
+      "bytes": 2409,
+      "sha256": "f34601ee4969df0c6d518de1d5d6158c660317e98ec5b394cf99c58d80db973e",
+      "status": "手机侧 KimiArena 单次编辑复核记录（静态机械未通过；与桌面结论一致）",
+      "note": "手机Codex复核0eaaf5c的1215×1295编辑样张：接口返回与乘坐动作/外壳PASS，前铰、后驱和防护罩FAIL，角色仍未达定稿要求，身高比例与DSH Go实机NOT RUN；未另发API请求。主分支合并 2465b14，独立分支提交 626c9f6。"
+    },
+    {
       "id": "EXP-GPTIMG-01",
       "path": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
       "bytes": 2070205,
