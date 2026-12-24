@@ -7,8 +7,8 @@
       "path": "assets/design/character-proposals/2026-12-25-seedream55-xiaojingtong-proof.png",
       "bytes": 5639781,
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
-      "status": "候选原画（重点绘本方向，尚未经用户确认为正式基准）",
-      "note": "方舟 Seedream 5.5 Python SDK 真实生成；1664×2496；电脑DeepSeek已实际查看；手机DeepSeek尚未收到、未审。交接验收稿，不替代C2/D2，不含摇摇车。"
+      "status": "重点绘本候选；发型与头型已由用户确认为固定美术基准（部分确认），其他设计未整体确认",
+      "note": "方舟 Seedream 5.5 Python SDK 真实生成；1664×2496。电脑DeepSeek已实际查看原图；手机DeepSeek已实际查看由原图压缩的全身/脸部WebP校样并初评，未看全分辨率原PNG。用户确认的发型/头型固定基准见 baselines 的 HAIR-HEAD-ARK55-01；其他设计未整体确认；不含摇摇车。"
     },
     {
       "id": "CH-PROP-C2-REVIEW-01",
@@ -41,6 +41,25 @@
       "sha256": "ad20d79c52233a2789c808e511b59cc50ae055c237b71a86e59252d7f23cd6a4",
       "status": "R2 的渲染审阅预览（派生文件，非结构源）",
       "note": "由 R2 SVG 渲染的 1800×1650 像素预览，便于手机/网页阅读；结构以 SVG 源为准。"
+    }
+  ],
+  "baselines": [
+    {
+      "id": "HAIR-HEAD-ARK55-01",
+      "asset_id": "CH-PROP-ARK-55-01",
+      "confirmed_by": "用户",
+      "confirmed_on": "2026-12-25",
+      "scope": "发型与头型",
+      "status": "部分确认，固定美术基准；不代表整体角色形象已确认",
+      "rules": [
+        "保留蓬松自然的黑色短发及头顶翘起的小呆毛",
+        "保留圆润、富有童稚感的头型及现有头部比例",
+        "保留当前可爱、活泼、自然的儿童气质",
+        "不再以减少卡通化或提高年龄感为由，擅自拉长头型、缩小头部或改变发型"
+      ],
+      "applies_to": [
+        "后续表情、姿态、摇摇车场景、Live2D 分层及像素桌宠制作"
+      ]
     }
   ]
 }
