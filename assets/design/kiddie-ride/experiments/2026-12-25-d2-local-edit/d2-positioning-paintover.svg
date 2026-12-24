@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="493" viewBox="0 0 1380 493">
+  <defs>
+    <linearGradient id="sky" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#bbdcdc"/><stop offset="1" stop-color="#b8dedb"/>
+    </linearGradient>
+    <linearGradient id="base" x2=".1" y2="1">
+      <stop stop-color="#26666a"/><stop offset=".62" stop-color="#377a7a"/><stop offset="1" stop-color="#559e95"/>
+    </linearGradient>
+    <linearGradient id="post" x2="1" y2=".6">
+      <stop stop-color="#538e91"/><stop offset="1" stop-color="#275a62"/>
+    </linearGradient>
+    <linearGradient id="steel" x2=".14" y2="1">
+      <stop stop-color="#e0e4dd"/><stop offset=".38" stop-color="#a4b7b7"/><stop offset="1" stop-color="#56727a"/>
+    </linearGradient>
+    <linearGradient id="amber" x2=".75" y2="1">
+      <stop stop-color="#ffe08a"/><stop offset="1" stop-color="#cb8538"/>
+    </linearGradient>
+    <linearGradient id="green" x2="1" y2=".85">
+      <stop stop-color="#88ac6c"/><stop offset="1" stop-color="#406c49"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#bfede7" stop-opacity=".23"/><stop offset=".58" stop-color="#b8e7e4" stop-opacity=".035"/><stop offset="1" stop-color="#a7d7d9" stop-opacity=".23"/>
+    </linearGradient>
+    <clipPath id="near-window"><path d="M754 239 Q751 225 770 222 L1151 183 Q1176 180 1187 200 L1263 390 Q1270 411 1243 416 L685 450 Q657 450 667 430Z"/></clipPath>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1380V493H0Z"/>
+  <path fill="#184e57" d="M0 358 Q495 301 898 272 L1230 254 L1324 413 Q1310 462 1102 493 H0Z"/>
+  <path fill="url(#base)" d="M0 361 Q489 309 909 282 L1229 264 L1310 417 Q1310 461 1102 493 H0Z"/>
+  <path fill="#498b86" opacity=".56" d="M0 419 Q343 437 622 463 L1118 446 L1274 424 L1310 417 Q1310 461 1102 493 H0Z"/>
+  <g stroke="#244c56" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 远侧固定轴承座和活动套筒。 -->
+    <path fill="#1f5158" opacity=".38" stroke="none" d="M159 355q73 -37 140 -17l38 28q-64 35 -166 20Z"/>
+    <path fill="#4c8387" d="M177 336l85 -6 27 16-8 18-94 7-13 -11Z"/>
+    <path fill="url(#post)" d="M206 344v-82l24 -19 25 4 14 25v77l-24 8Z"/>
+    <path fill="#65979a" d="M206 264q1 -20 24 -21l24 5-16 13-7 22-24 3Z"/>
+    <path fill="url(#steel)" d="M214 264l15 -13 106 52-12 22-106 -50Z"/>
+    <path stroke="#e0e6dc" stroke-width="3" opacity=".8" fill="none" d="M229 257l99 51"/>
+    <path fill="url(#green)" d="M254 172l28 -2-4 80-6 26q-6 14-22 13l-10-10 6-25Z"/>
+    <path fill="url(#green)" d="M299 162l39 -3-12 112-7 32q-9 13-27 10l-7-11 8-30Z"/>
+    <path stroke="#a5c990" opacity=".75" stroke-width="3" fill="none" d="M308 174l-10 94-5 19"/>
+    <!-- 近侧固定轴承座，与远侧承托同一根轴。 -->
+    <path fill="#194e56" opacity=".5" stroke="none" d="M261 397q66 -34 140 -20l38 22q-7 30-155 35Z"/>
+    <path fill="#437c7e" d="M255 390q31-19 91-21l64 13 22 17q-9 19-89 24-62 3-87-12Z"/>
+    <path fill="url(#post)" d="M280 393l10 -64q6 -37 31 -41 32 -6 44 29l16 76q-39 20-101 0Z"/>
+    <path fill="#5e9496" stroke="none" d="M290 386l11-57q7-27 26-30-15 21-15 37l-6 56Z"/>
+    <ellipse cx="328" cy="313" rx="20" ry="24" transform="rotate(-16 328 313)" fill="url(#steel)"/>
+    <ellipse cx="328" cy="313" rx="10" ry="13" transform="rotate(-16 328 313)" fill="#647c7e" stroke-width="3"/>
+    <path fill="none" stroke="#d3d9d1" stroke-width="2.5" d="M316 300q5-6 13-5M265 399q22 10 49 9"/>
+    <ellipse cx="281" cy="405" rx="7" ry="3.5" fill="#acbdb6" stroke-width="2"/><ellipse cx="407" cy="398" rx="7" ry="3.5" fill="#acbdb6" stroke-width="2"/>
+  </g>
+  <!-- 固定罩背壁留出轴孔。驱动箱从后壁外侧起，内部只露出固定横向输出轴。 -->
+  <g stroke="#264954" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#204e55" stroke="none" opacity=".48" d="M577 435l98 -96 599 35 35 54q-60 32-193 35l-440 19Z"/>
+    <path fill="#405e68" d="M638 377l39-205q7-29 40-36l336-37q23-2 34 18l111 256Z"/>
+    <path fill="#496e77" d="M682 176q6-28 35-32l336-37q18-3 24 17l88 197-464 48Z"/>
+    <path fill="#263f48" d="M663 348l436-41 137 104-560 41Z"/>
+    <!-- 罩侧舱和底部安装脚。 -->
+    <path fill="#34545e" d="M698 327l-43-20v-28l49 22 81-6-4 31Z"/>
+    <path fill="#6d8d95" d="M641 213l81-12 73 26-1 82-84 16-69-42Z"/>
+    <path fill="#3b5660" d="M641 213l69 29v83l-69-42Z"/>
+    <path fill="#91a8ac" d="M641 213l81-12 73 26-85 15Z"/>
+    <path fill="#536d77" d="M710 242l85-15-1 82-84 16Z"/>
+    <path fill="#566f76" d="M663 234l-45-25q-13-8-18 13-4 18 6 29l51 29q14-1 16-20 1-13-10-26Z"/>
+    <path fill="none" stroke="#9bb0ad" stroke-width="2.8" d="M610 222l50 28m-53-20 51 29m-51-20 48 28"/>
+    <ellipse cx="606" cy="230" rx="9" ry="22" transform="rotate(11 606 230)" fill="#748e91" stroke-width="3"/>
+    <path stroke="#a1b1b1" fill="none" stroke-width="2.5" d="M719 247l63-12m-64 80 68-13"/>
+    <path fill="#5e7780" d="M780 260l40-7 31 14 0 68-42 8-31-19Z"/>
+    <ellipse cx="830" cy="307" rx="17" ry="25" transform="rotate(-23 830 307)" fill="#253f48"/>
+    <ellipse cx="830" cy="307" rx="10" ry="17" transform="rotate(-23 830 307)" fill="#7f9698" stroke-width="3"/>
+    <path fill="url(#steel)" d="M827 298l70 39-9 25-70-41q-5-13 9-23Z"/>
+    <path fill="none" stroke="#cdd6ce" stroke-width="3" d="M829 303l58 33"/>
+    <!-- 开顶固定罩的远侧边分开画，露出活动内裙及 Q。 -->
+    <path fill="none" stroke="#a1c3bf" stroke-width="5" d="M680 172Q690 152 715 147L811 137M1041 113l13-1q16-2 27 17"/>
+    <path fill="#80698d" fill-opacity=".75" stroke="#574762" d="M741 87l76-47 200-36 91 70-8 59-17 81-277 22-72-47Z"/>
+    <path fill="#b089ae" fill-opacity=".58" stroke="#684f74" d="M806 119l302-45-8 59-17 81-277 22Z"/>
+    <path fill="none" stroke="#dbc2cf" stroke-opacity=".8" stroke-width="3" d="M816 223l258-25 13-47"/>
+    <!-- 偏心盘。这一帧的 P 在 O 的右上方。 -->
+    <ellipse cx="887" cy="359" rx="52" ry="52" transform="rotate(-17 887 359)" fill="#ac723f"/>
+    <ellipse cx="896" cy="365" rx="51" ry="52" transform="rotate(-17 896 365)" fill="url(#amber)" stroke="#66503b"/>
+    <path fill="none" stroke="#fff0ad" stroke-width="4" opacity=".7" d="M857 344q10-23 37-27"/>
+    <ellipse cx="896" cy="365" rx="10" ry="12" transform="rotate(-17 896 365)" fill="#9da9a0" stroke="#44575d" stroke-width="3"/>
+    <!-- Q 的远耳先画，销穿过杆端再进入近耳。两端在同一横向轴上。 -->
+    <path fill="#486c4d" stroke="#2c533e" d="M876 25l52-9 22 13-17 87-49 2-13-18Z"/>
+    <path fill="#507655" stroke="#2c533e" d="M878 103l20-8 14 11-5 56q-3 14-16 14l-10-8Z"/>
+    <path fill="#7ca66d" stroke="#2c533e" d="M876 105l53-7 27 16-24 16-49-9Z"/>
+    <path fill="url(#steel)" d="M896 159l35 20-6 14-36-21q-1-7 7-13Z"/>
+    <path fill="#bb7036" stroke="#694c40" d="M914 174q8-6 16 2l15 155q1 12-11 14-9 1-11-9l-14-149q-1-9 5-13Z"/>
+    <path fill="none" stroke="#edab59" stroke-width="4" d="M922 195l14 127"/>
+    <ellipse cx="934" cy="331" rx="10" ry="12" transform="rotate(-16 934 331)" fill="url(#steel)" stroke="#524b43" stroke-width="3"/>
+    <path fill="url(#green)" stroke="#2c533e" d="M932 126l22-12-1 60q-3 19-16 23l-12-5 3-52Z"/>
+    <ellipse cx="938" cy="183" rx="7" ry="9" transform="rotate(-18 938 183)" fill="url(#steel)" stroke="#3a5b51" stroke-width="2.5"/>
+    <path fill="none" stroke="#b3c58a" stroke-width="2.5" d="M945 127l-4 39"/>
+    <!-- 近侧封闭观察窗在机构前方。上边框避开 Q 销。 -->
+    <path fill="#7ca5a6" fill-opacity=".12" d="M738 231 Q741 214 764 210 L1152 171 Q1186 168 1199 200 L1275 391 Q1286 420 1254 428 L686 464 Q644 465 654 431Z"/>
+    <path fill="url(#glass)" stroke="#aac6c2" stroke-width="7" d="M754 239 Q751 225 770 222 L1151 183 Q1176 180 1187 200 L1263 390 Q1270 411 1243 416 L685 450 Q657 450 667 430Z"/>
+    <g clip-path="url(#near-window)" stroke="none" fill="#e0f2e5">
+      <path opacity=".15" d="M791 180l25 6-117 289-30 2Z"/>
+      <path opacity=".13" d="M1100 163l46 3-141 294-51 3Z"/>
+      <path opacity=".11" d="M1183 187l12 5-126 257-14 2Z"/>
+    </g>
+    <g fill="#a2b9b7" stroke-width="2.5">
+      <circle cx="765" cy="225" r="5"/><circle cx="1167" cy="188" r="5"/><circle cx="1259" cy="404" r="5"/><circle cx="672" cy="438" r="5"/>
+    </g>
+  </g>
+</svg>
