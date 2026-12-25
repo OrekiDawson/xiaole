@@ -1,0 +1,32 @@
+{
+  "asset_id": "BASE-BODYPROP-ARK55-01",
+  "source_asset_id": "CH-PROP-ARK-55-01",
+  "source_path": "seedream55-xiaojingtong-proof.png",
+  "source_sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+  "reference_path": "body-proportion-reference.png",
+  "reference_sha256": "2954e0b8a2046b8069256ec483f5bcc3dfb72a246b3acfdd8934636e1c4aeac9",
+  "reference_bytes": 5070286,
+  "reference_size": [
+    1664,
+    2796
+  ],
+  "derived_note": "annotated measurement guide derived from official full-body original; not new artwork; source file unmodified",
+  "convention": {
+    "projection": "2D projection of official full-body art; includes shoes; excludes small ahoge",
+    "hair_main_crown_y_px": 220,
+    "chin_bottom_y_px": 645,
+    "near_shoe_sole_contact_y_px": 2390,
+    "head_unit_px": 425,
+    "projected_total_height_px": 2170,
+    "head_to_body_ratio": 5.1059,
+    "head_to_body_ratio_text": "约5.1头身（5.11）",
+    "landmark_uncertainty_px": "±5 px (visual landmark read on 1664×2496 original)"
+  },
+  "fixed_character_settings": {
+    "barefoot_height_cm": 140,
+    "actual_age": "10–11岁",
+    "face_visual_age": "7–8岁",
+    "clothing_taste_age": "5–7岁"
+  },
+  "status": "正式身体比例基准的测量标注参考（2026-12-25 用户明确）；原始正式全身原画是唯一比例基准，不由 Agent 重新决定比例"
+}
