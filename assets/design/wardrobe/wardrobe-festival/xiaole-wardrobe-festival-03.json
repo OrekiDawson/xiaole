@@ -1,0 +1,28 @@
+{
+  "method": "local-raster-composite",
+  "base": {
+    "file": "xiaole-wardrobe-festival-02.png",
+    "sha256": "ecaf8d759f523dac93969f304c9ad2515bfa0fc82d2b9502ba33e6cf852cb14e"
+  },
+  "overlay": {
+    "file": "xiaole-wardrobe-festival-03-shoe-edge.png",
+    "sha256": "363c1057aa7e0276d293908c3d8aede140de1adb762bdae4720e86269be79397",
+    "offset_xy": [
+      476,
+      1484
+    ]
+  },
+  "output": {
+    "file": "xiaole-wardrobe-festival-03.png",
+    "sha256": "a2e54a674f14ba00d3885c286d32f69bd010278c93413bf9cfde1b7ee7403432",
+    "width": 2368,
+    "height": 1776
+  },
+  "actual_change_box_xyxy": [
+    478,
+    1487,
+    584,
+    1596
+  ],
+  "status": "静态候选"
+}

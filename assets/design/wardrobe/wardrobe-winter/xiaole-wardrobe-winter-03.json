@@ -1,0 +1,28 @@
+{
+  "method": "local-raster-composite",
+  "base": {
+    "file": "xiaole-wardrobe-winter-02.png",
+    "sha256": "156ade9d3a1cc1fea7949fff5758ac77ebf1b39b8ca0a3663a3159a5f7d80cad"
+  },
+  "overlay": {
+    "file": "xiaole-wardrobe-winter-03-shoe-edge.png",
+    "sha256": "cd6920289ae1f5b76e57e6d8e11f7fcfbe9961c9ffe3c73f8f2946428fcbc35d",
+    "offset_xy": [
+      103,
+      1986
+    ]
+  },
+  "output": {
+    "file": "xiaole-wardrobe-winter-03.png",
+    "sha256": "4f70d703a348ef7f5d95ecb27ff662e82420de7221ff767c7c63c144962c02a1",
+    "width": 1664,
+    "height": 2496
+  },
+  "actual_change_box_xyxy": [
+    105,
+    1988,
+    582,
+    2236
+  ],
+  "status": "静态候选"
+}
