@@ -1,0 +1,9 @@
+Physical size: 720x1280
+Physical density: 320
+14
+34
+x86_64
+Android SDK built for x86_64
+versionCode=3 minSdk=26 targetSdk=34
+versionName=1.0.2-avd-harness
+installed_base_apk_sha256=99CCA440CC45037FDC1958FE9B4B094C49FA4FDDA72C824D2414969E92F8E6FC

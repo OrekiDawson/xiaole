@@ -1,0 +1,122 @@
+[
+ {
+  "motion": "cozy_idle",
+  "t_s": 15.2,
+  "pss_kb": 101557,
+  "diag": "12-25 15:58:56.484  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.4 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "cozy_idle",
+  "t_s": 30.2,
+  "pss_kb": 101561,
+  "diag": "12-25 15:59:11.516  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.1 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "cozy_idle",
+  "t_s": 45.2,
+  "pss_kb": 101573,
+  "diag": "12-25 15:59:26.518  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=16.9 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "cozy_idle",
+  "t_s": 60.2,
+  "pss_kb": 101493,
+  "diag": "12-25 15:59:41.485  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.1 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "cozy_idle",
+  "t_s": 75.2,
+  "pss_kb": 101493,
+  "diag": "12-25 15:59:56.484  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "cozy_idle",
+  "t_s": 90.2,
+  "pss_kb": 101505,
+  "diag": "12-25 16:00:11.483  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.1 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "cozy_idle",
+  "t_s": 105.2,
+  "pss_kb": 101577,
+  "diag": "12-25 16:00:26.518  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "cozy_idle",
+  "t_s": 120.2,
+  "pss_kb": 101587,
+  "diag": "12-25 16:00:41.502  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.4 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "cozy_idle",
+  "t_s": 135.2,
+  "pss_kb": 101527,
+  "diag": "12-25 16:00:56.504  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=19.0 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "cozy_idle",
+  "t_s": 150.2,
+  "pss_kb": 102401,
+  "diag": "12-25 16:01:11.497  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=19.7 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "hum_soft",
+  "t_s": 15.2,
+  "pss_kb": 102497,
+  "diag": "12-25 16:01:28.015  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=19.0 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "hum_soft",
+  "t_s": 30.2,
+  "pss_kb": 102490,
+  "diag": "12-25 16:01:42.998  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.1 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "hum_soft",
+  "t_s": 45.2,
+  "pss_kb": 102482,
+  "diag": "12-25 16:01:57.978  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "hum_soft",
+  "t_s": 60.2,
+  "pss_kb": 102450,
+  "diag": "12-25 16:02:13.001  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "hum_soft",
+  "t_s": 75.2,
+  "pss_kb": 102458,
+  "diag": "12-25 16:02:28.012  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=19.0 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "hum_soft",
+  "t_s": 90.2,
+  "pss_kb": 102482,
+  "diag": "12-25 16:02:42.985  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "hum_soft",
+  "t_s": 105.2,
+  "pss_kb": 102486,
+  "diag": "12-25 16:02:57.984  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "hum_soft",
+  "t_s": 120.2,
+  "pss_kb": 102586,
+  "diag": "12-25 16:03:12.988  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "hum_soft",
+  "t_s": 135.2,
+  "pss_kb": 102474,
+  "diag": "12-25 16:03:28.007  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ },
+ {
+  "motion": "hum_soft",
+  "t_s": 150.2,
+  "pss_kb": 102462,
+  "diag": "12-25 16:03:43.003  3092  3180 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={\"sets\":3,\"textures\":1,\"precise\":false} | zonesFrom=character | quality=0.5"
+ }
+]

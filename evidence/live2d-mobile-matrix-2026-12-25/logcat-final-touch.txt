@@ -1,0 +1,51 @@
+--------- beginning of main
+12-25 16:06:39.792  6056  6142 I DeepyLive2DHarness: harness UI ready
+12-25 16:06:41.277  6056  6056 I DeepyLive2DHarness: page finished https://appassets.androidplatform.net/app/index.html?hour=12
+12-25 16:06:41.977  6056  6056 I DeepyLive2DHarness: console LOG: Live2D Cubism SDK Core Version 6.0.1 @https://appassets.androidplatform.net/pack/runtime/live2dcubismcore.min.js:9
+12-25 16:06:44.300  6056  6142 I DeepyLive2DHarness: post ready {"type":"ready","ms":4574,"name":"小鲸童 Deepy Boy","expressions":["cheerful","bashful","puzzled","soft_smile","drowsy","singing_joy"],"motions":["work_focus","wave_hello","stretch","cozy_idle","curious_glance","sleepy_nod","hum_soft"],"probe":{"moc":"deepy-boy.moc3","mocVersion":6,"parameterCount":20,"drawables":50,"masks":{"sets":3,"textures":1,"precise":false},"textures":[[4096,1024]],"params":[{"id":"ParamAngleZ","name":"ParamAngleZ","group":null,"min":-30,"max":30,"def":0},{"id":"ParamEyeLOpen","name":"ParamEyeLOpen","group":null,"min":0,"max":1,"def":1},{"id":"ParamEyeROpen","name":"ParamEyeROpen","group":null,"min":0,"max":1,"def":1},{"id":"ParamAngleX","name":"ParamAngleX","group":null,"min":-30,"max":30,"def":0},{"id":"ParamAngleY","name":"ParamAngleY","group":null,"min":-30,"max":30,"def":0},{"id":"ParamBodyAngleX","name":"ParamBodyAngleX","group":null,"min":-10,"max":10,"def":0},{"id":"ParamBodyAngleY","name":"ParamBodyAngleY","group":null,"min":-10,"max":10,"def":0},{"id":"ParamBodyAngleZ","name":"ParamBodyAngleZ","group":null,"min":-10,"max":10,"def":0},{"id":"ParamBreath","name":"ParamBreath","group":null,"min":0,"max":1,"def":0},{"id":"ParamEyeBallX","name":"ParamEyeBal
+12-25 16:06:44.302  6056  6142 I DeepyLive2DHarness: 模型已加载：小鲸童 Deepy Boy ｜ 自带表情 6 ｜ 自带动作 7 ｜ 耗时 4574ms
+12-25 16:06:45.832  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=10.8 | drawables=50 | canvas=[720,1136] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=1
+12-25 16:06:47.360  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=20.3 | drawables=50 | canvas=[720,1136] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=1
+12-25 16:06:48.819  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=21.3 | drawables=50 | canvas=[720,1136] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=1
+12-25 16:06:50.318  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=20.3 | drawables=50 | canvas=[720,1136] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=1
+12-25 16:06:51.825  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=21.3 | drawables=50 | canvas=[720,1136] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=1
+12-25 16:06:53.302  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=21.3 | drawables=50 | canvas=[720,1136] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=1
+12-25 16:06:54.824  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=21.3 | drawables=50 | canvas=[720,1136] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=1
+12-25 16:06:56.061  6056  6142 I DeepyLive2DHarness: post touch {"type":"touch","zone":"head","kind":"pat"}
+12-25 16:06:56.306  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=shy | fps=13.7 | drawables=50 | canvas=[720,1136] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=1
+12-25 16:06:57.815  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.7 | drawables=50 | canvas=[720,1136] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=1
+12-25 16:06:58.151  6056  6142 I DeepyLive2DHarness: post quality {"type":"quality","value":0.85}
+12-25 16:06:58.155  6056  6142 I DeepyLive2DHarness: quality=0.85
+12-25 16:06:58.822  6056  6142 I DeepyLive2DHarness: post touch {"type":"touch","zone":"face","kind":"tap"}
+12-25 16:06:59.014  6056  6142 I DeepyLive2DHarness: post touch {"type":"touch","zone":"face","kind":"tap"}
+12-25 16:06:59.245  6056  6142 I DeepyLive2DHarness: post touch {"type":"touch","zone":"face","kind":"tease"}
+12-25 16:06:59.335  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=dizzy | fps=20.3 | drawables=50 | canvas=[612,966] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.85
+12-25 16:07:00.777  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=dizzy | fps=19.4 | drawables=50 | canvas=[612,966] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.85
+12-25 16:07:01.229  6056  6142 I DeepyLive2DHarness: post quality {"type":"quality","value":0.7}
+12-25 16:07:01.233  6056  6142 I DeepyLive2DHarness: quality=0.7
+12-25 16:07:02.284  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=20.7 | drawables=50 | canvas=[504,795] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.7
+12-25 16:07:03.803  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=20.7 | drawables=50 | canvas=[504,795] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.7
+12-25 16:07:04.192  6056  6142 I DeepyLive2DHarness: post touch {"type":"touch","zone":"face","kind":"hug"}
+12-25 16:07:05.315  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=shy | fps=21.0 | drawables=50 | canvas=[504,795] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.7
+12-25 16:07:06.399  6056  6142 I DeepyLive2DHarness: post quality {"type":"quality","value":0.55}
+12-25 16:07:06.402  6056  6142 I DeepyLive2DHarness: quality=0.55
+12-25 16:07:06.783  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=19.0 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:08.307  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=21.6 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:09.843  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=21.0 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:11.309  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=20.0 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:12.791  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=21.6 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:14.281  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=19.7 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:15.799  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=21.6 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:17.297  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=20.7 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:18.809  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=20.7 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:20.322  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.8 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:21.865  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=20.0 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:23.309  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=19.7 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:24.813  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=20.7 | drawables=50 | canvas=[396,625] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5499999999999999
+12-25 16:07:24.951  6056  6142 I DeepyLive2DHarness: post quality {"type":"quality","value":0.5}
+12-25 16:07:24.954  6056  6142 I DeepyLive2DHarness: quality=0.5
+12-25 16:07:26.307  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=20.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 16:07:27.775  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=20.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 16:07:29.319  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=21.3 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 16:07:30.805  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=19.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 16:07:32.285  6056  6142 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=21.6 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
