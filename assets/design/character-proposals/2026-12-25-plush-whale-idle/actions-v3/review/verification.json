@@ -1,0 +1,310 @@
+{
+  "schema": "plush-whale-actions-verification/v3",
+  "extension_of": "actions-v2",
+  "source_art": {
+    "file": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png",
+    "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+    "size_wh": [
+      1664,
+      2496
+    ]
+  },
+  "layer_interface": {
+    "manifest": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json",
+    "manifest_sha256": "51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9",
+    "layer_count": 19,
+    "source_commit": "5f9a0c4711bf71e6cb98d3bcf13d07620c4d07ca",
+    "blink_manifest": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/blink-v1/manifest.json",
+    "blink_manifest_sha256": "66641d177fa0e7e97e0f90f0403c29e0ab8e0a7b58841bea820f3b95a183c3ec",
+    "blink_commit": "dc9f4a34aa57e396c0772d5e6a57c51b09004481"
+  },
+  "actions": {
+    "look_up": {
+      "duration_s": 2.4,
+      "loop": false,
+      "preview": true,
+      "preview_file": "review/look-up.gif",
+      "deferred_tracks": [],
+      "track_count": 19
+    },
+    "curious_tilt": {
+      "duration_s": 2.6,
+      "loop": false,
+      "preview": true,
+      "preview_file": "review/curious-tilt.gif",
+      "deferred_tracks": [],
+      "track_count": 20
+    },
+    "nuzzle_whale": {
+      "duration_s": 3.0,
+      "loop": false,
+      "preview": true,
+      "preview_file": "review/nuzzle-whale.gif",
+      "deferred_tracks": [],
+      "track_count": 19
+    },
+    "gentle_sway": {
+      "duration_s": 4.0,
+      "loop": true,
+      "preview": true,
+      "preview_file": "review/gentle-sway.gif",
+      "deferred_tracks": [],
+      "track_count": 16
+    }
+  },
+  "gifs": {
+    "look-up.gif": {
+      "frames": 25,
+      "total_ms": 2500,
+      "frame_ms": [
+        100
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    },
+    "curious-tilt.gif": {
+      "frames": 25,
+      "total_ms": 2700,
+      "frame_ms": [
+        100,
+        300
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    },
+    "nuzzle-whale.gif": {
+      "frames": 28,
+      "total_ms": 3100,
+      "frame_ms": [
+        100,
+        400
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    },
+    "gentle-sway.gif": {
+      "frames": 40,
+      "total_ms": 4000,
+      "frame_ms": [
+        100
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    }
+  },
+  "eye_states": {
+    "look_up": {
+      "open": 48,
+      "closed": 2
+    },
+    "curious_tilt": {
+      "open": 52,
+      "closed": 2
+    },
+    "nuzzle_whale": {
+      "open": 30,
+      "half": 10,
+      "closed": 22
+    },
+    "gentle_sway": {
+      "open": 78,
+      "closed": 2
+    }
+  },
+  "preview_scale_check": "全幅 pivot (800,800) -> 预览 (250,250)，全幅位移 16px -> 预览 5px；映射结果 (255.000000, 250.000000)",
+  "checks": [
+    {
+      "name": "原画存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png，SHA-256 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
+    },
+    {
+      "name": "原画尺寸与动作计划一致",
+      "status": "PASS",
+      "detail": "实际 [1664, 2496]，计划 [1664, 2496]"
+    },
+    {
+      "name": "分层清单存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json，SHA-256 51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9"
+    },
+    {
+      "name": "分层清单来源与动作计划一致",
+      "status": "PASS",
+      "detail": "清单 source.sha256 = 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
+    },
+    {
+      "name": "分层清单声明 back_to_front 顺序",
+      "status": "PASS",
+      "detail": "layer_order = back_to_front"
+    },
+    {
+      "name": "分层清单中的 19 张 RGBA 层文件与清单哈希一致",
+      "status": "PASS",
+      "detail": "层数 19；异常 无"
+    },
+    {
+      "name": "眨眼补层清单存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/blink-v1/manifest.json，SHA-256 66641d177fa0e7e97e0f90f0403c29e0ab8e0a7b58841bea820f3b95a183c3ec"
+    },
+    {
+      "name": "眨眼补层引用同一原画与首版分层",
+      "status": "PASS",
+      "detail": "source_sha256=827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f，v1_manifest_sha256=51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9"
+    },
+    {
+      "name": "眨眼补层左右眼 open/skin/half/closed 八份文件哈希一致",
+      "status": "PASS",
+      "detail": "已核对 8 份；异常 无"
+    },
+    {
+      "name": "九个锚点都在全幅原画坐标范围内",
+      "status": "PASS",
+      "detail": "锚点 9 个；越界 无"
+    },
+    {
+      "name": "区域父级、pivot 与分层引用合法",
+      "status": "PASS",
+      "detail": "异常 无"
+    },
+    {
+      "name": "区域父级链无环且叶区域都能追到 upper_body",
+      "status": "PASS",
+      "detail": "upper_body 的直接子级 ['jacket', 'sleeve-screen-left', 'sleeve-screen-right', 'whale', 'head', 'hair']"
+    },
+    {
+      "name": "沿用二版父级：左右手挂在左右袖下面（袖动带手）",
+      "status": "PASS",
+      "detail": "hand-screen-left -> sleeve-screen-left；hand-screen-right -> sleeve-screen-right"
+    },
+    {
+      "name": "动作 id 唯一",
+      "status": "PASS",
+      "detail": "动作 ['look_up', 'curious_tilt', 'nuzzle_whale', 'gentle_sway']"
+    },
+    {
+      "name": "四个动作的时长、帧率与循环声明完整",
+      "status": "PASS",
+      "detail": "look_up 2.4s 单次；curious_tilt 2.6s 单次；nuzzle_whale 3.0s 单次；gentle_sway 4.0s 循环"
+    },
+    {
+      "name": "所有轨道 target、首尾时间、首尾值、参数范围与循环闭合合法",
+      "status": "PASS",
+      "detail": "轨道异常 无"
+    },
+    {
+      "name": "循环与单次动作的所有轨道首尾姿态都回到起点",
+      "status": "PASS",
+      "detail": "全部 4 个动作按轨道回环；单次动作可自然停止"
+    },
+    {
+      "name": "预演保守限制：预览旋转不超过 8°、位移不超过 24 px、缩放落在 0.95–1.05",
+      "status": "PASS",
+      "detail": "最大旋转 5.2°，最大位移 22.0 px，缩放范围 0.9930–1.0060"
+    },
+    {
+      "name": "四个动作均有可预演或可绑定的身体/表情轨道",
+      "status": "PASS",
+      "detail": "最少轨道数 16"
+    },
+    {
+      "name": "预演动作与预期一致",
+      "status": "PASS",
+      "detail": "实际 ['look_up', 'curious_tilt', 'nuzzle_whale', 'gentle_sway']"
+    },
+    {
+      "name": "安静陪伴扩展四个动作全部可预演，且没有延后轨道",
+      "status": "PASS",
+      "detail": "预演延后轨道 False；动作 ['look_up', 'curious_tilt', 'nuzzle_whale', 'gentle_sway']"
+    },
+    {
+      "name": "扩展预演接入 blink-v1：四个动作都有闭眼帧，并出现半闭过渡",
+      "status": "PASS",
+      "detail": "look_up: 睁眼 48 / 半闭 0 / 闭眼 2；curious_tilt: 睁眼 52 / 半闭 0 / 闭眼 2；nuzzle_whale: 睁眼 30 / 半闭 10 / 闭眼 22；gentle_sway: 睁眼 78 / 半闭 0 / 闭眼 2"
+    },
+    {
+      "name": "四个动作的四个关键姿势时间都落在实际预演帧上",
+      "status": "PASS",
+      "detail": "look_up: [0.0, 0.8, 1.6, 2.4]；curious_tilt: [0.0, 0.8, 1.2, 2.6]；nuzzle_whale: [0.0, 1.0, 1.6, 3.0]；gentle_sway: [0.0, 1.0, 2.0, 3.0]"
+    },
+    {
+      "name": "预演规格为 520×780、10 fps、由 1664×2496 原画按 0.3125 缩放",
+      "status": "PASS",
+      "detail": "size=[520, 780]，fps=10，scale=0.3125"
+    },
+    {
+      "name": "预览坐标缩放自检：全幅 pivot/位移按 0.3125 映射（首版缺陷回归）",
+      "status": "PASS",
+      "detail": "全幅 pivot (800,800) -> 预览 (250,250)，全幅位移 16px -> 预览 5px；映射结果 (255.000000, 250.000000)"
+    },
+    {
+      "name": "预演 GIF 规格与总时长：look-up.gif",
+      "status": "PASS",
+      "detail": "520×780，总时长 2500 ms（应为 2500 ms），帧时长 [100]，loop=0"
+    },
+    {
+      "name": "预演 GIF 规格与总时长：curious-tilt.gif",
+      "status": "PASS",
+      "detail": "520×780，总时长 2700 ms（应为 2700 ms），帧时长 [100, 300]，loop=0"
+    },
+    {
+      "name": "预演 GIF 规格与总时长：nuzzle-whale.gif",
+      "status": "PASS",
+      "detail": "520×780，总时长 3100 ms（应为 3100 ms），帧时长 [100, 400]，loop=0"
+    },
+    {
+      "name": "预演 GIF 规格与总时长：gentle-sway.gif",
+      "status": "PASS",
+      "detail": "520×780，总时长 4000 ms（应为 4000 ms），帧时长 [100]，loop=0"
+    },
+    {
+      "name": "预演 GIF 文件集合与计划一致",
+      "status": "PASS",
+      "detail": "实际 ['curious-tilt.gif', 'gentle-sway.gif', 'look-up.gif', 'nuzzle-whale.gif']"
+    },
+    {
+      "name": "循环动作首尾帧逐像素一致（轻轻摇摆）",
+      "status": "PASS",
+      "detail": "gentle_sway: t=0 与 t=4.0s 逐像素一致"
+    },
+    {
+      "name": "关键姿势图为 1044×1820 RGB PNG",
+      "status": "PASS",
+      "detail": "1044×1820 RGB"
+    },
+    {
+      "name": "锚点图为 1400×1120 RGB PNG",
+      "status": "PASS",
+      "detail": "1400×1120 RGB"
+    },
+    {
+      "name": "README 存在并写清扩展、眨眼、四个新动作与限制",
+      "status": "PASS",
+      "detail": "README 存在"
+    }
+  ],
+  "summary": {
+    "pass": 34,
+    "fail": 0
+  },
+  "limitations": [
+    "本包是 actions-v2 的安静陪伴扩展，只含 4 条新增动作；原有 6 条动作与挥手延后说明仍在 actions-v2，不重复。",
+    "预演是单张原画加分层软遮罩的 2.5D 网格研究，不是 Live2D 绑定、moc3 或客户端成品。",
+    "预演已接入 blink-v1 的左右眼 open/half/closed 替换层；嘴型、视线、笑眼与眉部仍只以参数轨道交付，需在正式绑定中实现。",
+    "本扩展不含挥手；大角度抬臂与更大的手臂动作仍需遮挡补绘与右袖分节，见 actions-v2。",
+    "预演没有实体扬声器、DSH Go 客户端或伙伴小屋内的播放验收。"
+  ]
+}
