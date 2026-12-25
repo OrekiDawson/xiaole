@@ -68,6 +68,12 @@
 - **审阅备注**：比例参考与相位图是侧面平涂示意，人物腿部/护具线条较粗、下肢连接读图不够自然，**不能作为最终美术或关节/护具结构依据**；几何尺寸与运动参数可作后续原画、运动校样与分层的约束。正式美术仍须按 HEAD-ARK55-01 与水粉规范由 GPT 完成。
 - **当前状态与关系**：只有 DeepSeek 比例/相位示意与规范初稿，**不是最终原画、关键帧、分层、运动校样或循环动画**。手机 Codex `ty9ukt`（绘本原画与关键姿势）与笔记本 Codex `tll1t9`（接触运动校样）尚未交付，审阅卡 `tgmqnn` 待前置完成；Live2D 竖屏原地循环与像素简化未验证。旧资产全部保留、未被本基准替代；正式资产交付并验收后再逐项登记并写明版本关系。
 
+### 摇木马、旋转木马、遥控车与变形玩具基准（2026-12-25，dsh-hpri0 制作，听雨审阅合入）
+
+- 分支 `docs/horse-and-toy-baseline` `20a0382`（含已并入的 `docs/activity-library` `8c0806b` 与合并 `f897344`）经听雨核对后以 `--no-ff` 合入 master `eba96ef`（基于 `088b639`）。规范初稿：[ROCKING-HORSE-CAROUSEL.md](../../docs/ROCKING-HORSE-CAROUSEL.md)（`rocking-horse`／`carousel`）、[RC-CAR-TRANSFORMING-TOY.md](../../docs/RC-CAR-TRANSFORMING-TOY.md)（`rc-car`／`transforming-toy`）；活动库同步写入 [CHARACTER.md](../../docs/CHARACTER.md) 第九节、[PHASE-TWO-BOARD.md](../../docs/PHASE-TWO-BOARD.md) 与 [PROJECT-TIMELINE.md](../../docs/PROJECT-TIMELINE.md)，并保留文档原有内容。
+- manifest 登记 4 项：`BASE-ROCKHORSE-CAROUSEL-REF-01` 摇木马与旋转木马结构参考、`BASE-ROCKHORSE-CAROUSEL-PARAMS-01` 参数、`BASE-RCCAR-TRANSFORMING-TOY-REF-01` 遥控车与变形玩具结构参考、`BASE-RCCAR-TRANSFORMING-TOY-PARAMS-01` 参数。听雨实际打开两张参考图（1280×810 与 1280×780），核对结构区分、尺寸标注与三形态示意；两个生成脚本 `py_compile` 通过（Pillow；字体不可用时回退默认字体，未覆盖提交输出），两个 JSON 可解析。
+- **当前状态与关系**：这里只有 DeepSeek 结构/比例示意与规范初稿，**不是最终原画、关键姿势、分层、结构校样或动画**。GPT 制作卡 `tbs8n5`（摇木马/旋转木马）、`tpc76o`（遥控车）、`tojuxk`（变形玩具）尚未交付，审阅卡 `tqlpcl` 待前置；Live2D 竖屏与像素简化未验证。数字娱乐详细基准由 dsh 在 `tco46d` 制作 `docs/DIGITAL-PLAY.md`，尚未交付，活动库仅先记该对接；旧资产全部保留、未被本基准替代，正式资产交付并验收后再逐项登记并写明版本关系。
+
 ## 历史探索归档
 
 早期本地 z-image 的七张有参考价值的候选原图及对应提示词已按原字节归档到 [explorations/local-zimage-2026-12-25/](explorations/local-zimage-2026-12-25/README.md)，在 manifest 中以 `EXP-LZ-*` 登记。它们仅作历史追溯，不是当前角色身份参考、也不是 Seedream 5.5 图生图输出；不再用于后续生图。

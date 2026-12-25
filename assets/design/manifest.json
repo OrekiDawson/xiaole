@@ -802,6 +802,38 @@
       "sha256": "098cbe6540b9a18e699ea9b940d93f280f5aa29c6be0356b8612c112a6f68421",
       "status": "滑板车完整位移与原地循环运动参数 JSON（参考数据）",
       "note": "3096 B；完整位移4.2s、原地循环3.0s（地面位移452.4cm、前轮12圈/后轮18圈、平均约1.508m/s）、尺寸/装备/重心/表情参数。车轮弧长=地面位移、蹬地脚接触期固定、支撑脚固定踏板；数据为示意，非制造或安全认证；生成脚本 make_kick_scooter_reference.py 仅依赖 Pillow，可复算，未入manifest资产列表。"
+    },
+    {
+      "id": "BASE-ROCKHORSE-CAROUSEL-REF-01",
+      "path": "assets/design/baselines/rocking-horse-carousel/rocking-horse-carousel-reference.png",
+      "bytes": 117670,
+      "sha256": "bb9f4a09c1d25904d93706ec1a4891eaf5a84c7adb62728ea9c23e1922e970f5",
+      "status": "摇木马与旋转木马结构/比例基准参考图（DeepSeek示意，非定稿美术）",
+      "note": "1280×810 PNG。左：传统摇木马 rocking-horse（暖木圆润小马、彩鞍、弧形摇板；座高约58/扶手88/总高105/体长120/摇板弧长约130、半径约120cm；人力重心摇摆，摆角±8～12°、周期1.8～2.2s）；右：旋转木马 carousel（圆台Ø330、台面高40、立杆180、总高280、约3～5rpm、木马上下±12）。听雨实际打开核对结构区分与尺寸标注；仅是比例/结构示意，不是最终原画、分层、循环动画或制造图。"
+    },
+    {
+      "id": "BASE-ROCKHORSE-CAROUSEL-PARAMS-01",
+      "path": "assets/design/baselines/rocking-horse-carousel/params.json",
+      "bytes": 1038,
+      "sha256": "a574c17dc1e8f54bec4bdb21e4e68d9b1b5f1ad09aa5119a3043e23a950e1802",
+      "status": "摇木马与旋转木马尺寸、运动与结构区分参数 JSON（参考数据）",
+      "note": "1038 B；记录 rocking-horse（人力摇摆、摆角/周期/尺寸、无电机投币）与 carousel（平台旋转、立杆与木马上下、转速/尺寸）以及和投币摇摇车的结构区分。听雨核对 JSON 可解析；生成脚本 make_reference.py（Pillow）可复算，未入 manifest 资产列表。数值为创作示意，非制造或安全认证。"
+    },
+    {
+      "id": "BASE-RCCAR-TRANSFORMING-TOY-REF-01",
+      "path": "assets/design/baselines/rc-car-transforming-toy/rc-car-transforming-toy-reference.png",
+      "bytes": 134468,
+      "sha256": "430afd953578c38afa0c90e12e208c5d643685dea3ac80aa47599f4e0e185782",
+      "status": "遥控车与变形玩具结构/比例基准参考图（DeepSeek示意，非定稿美术）",
+      "note": "1280×780 PNG。左：原创遥控车 rc-car（约32×18×16cm、轮Ø9、遥控器14×9×4，孩子坐地垫/蹲地/站立操控）；右：原创变形玩具 transforming-toy 的车/火车/鲸鱼机器人三形态与同批部件折叠示意（长约20、机器人高约20～22）。听雨实际打开核对；仅为结构/比例示意，不是最终原画、分层、动画或品牌设计。"
+    },
+    {
+      "id": "BASE-RCCAR-TRANSFORMING-TOY-PARAMS-01",
+      "path": "assets/design/baselines/rc-car-transforming-toy/params.json",
+      "bytes": 1164,
+      "sha256": "61c32e925057eb39b1c5589e65be87eda8b3681efb49bfd976ab76c390639f48",
+      "status": "遥控车与变形玩具尺寸、动作与变形约束参数 JSON（参考数据）",
+      "note": "1164 B；记录 rc-car 尺寸/轮径/遥控器、5～7s 小情节与轮转/转向约束，以及 transforming-toy 三形态、部件守恒、转轴/折叠/卡扣与变形顺序示意。听雨核对 JSON 可解析；生成脚本 make_reference.py（Pillow）可复算，未入 manifest 资产列表。数值为创作示意，非制造、玩具安全认证或品牌合作。"
     }
   ],
   "baselines": [
