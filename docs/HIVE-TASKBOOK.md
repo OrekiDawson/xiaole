@@ -26,6 +26,8 @@
 
 用户确认 [夏季校服侧背 03](../assets/design/wardrobe/wardrobe-school/xiaole-school-summer-back-try-on-03.png) 最符合预期的身高观感。正面、侧面、背面及不同服装以这张图对照肩胯、腿段与站姿，保持舒展，避免头大、腿短及身体低龄化。侧背的转头、透视和两脚前后会影响二维读数，正式头身比继续以原画实测为准。
 
+用户同时认可 [放大镜观察树叶 optics](../assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png) 的身高观感、身体比例及童稚程度，与侧背 03 共同作为新版统一身体比例的视觉参考：侧背主要校对站姿、整体身高、躯干与四肢；optics 主要校对坐姿、肩宽、躯干、大腿与小腿、桌椅尺度及人与家具关系。坐姿、透视、衣物与鞋子会影响二维读数，不直接以单张场景原画像素比作为最终头身比；数值以正式测量为准。optics 纳入现有素材迁移，另存新版局部移除经典运动服胸前鲸鱼徽章，尽量保留现有比例、面容、姿势、构图与水粉画风；旧原画/分层保留历史。
+
 [标准全身正站候选](../assets/design/character-proposals/2026-12-25-standard-body/README.md)用于比较肩、躯干和腿部比例，待用户确认后再锁定。确认前统一沿用正式全身原画及其量读。三套优先服装的试穿图保留为修订候选。
 
 ## 六、独立品牌与服装
