@@ -1,81 +1,93 @@
-# 小鲸童 🐳
+# 小鲸童
 
 <p align="center">
-  <a href="source/live2d/character-art/deepy-boy.png">
-    <img src="source/live2d/character-art/deepy-boy.png" alt="穿蓝白连帽衫、胸前带鲸鱼图案的小鲸童" width="520">
+  <a href="assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png">
+    <img src="assets/design/gallery/plush-whale.webp" width="540" alt="小鲸童坐在木凳上，把蓝绿色毛绒鲸鱼抱在膝上">
   </a>
 </p>
 
-> 你好呀，我是小鲸童。🐳
->
-> 我喜欢蓝色的海、会发光的星星、会唱歌的小耳机，还有每一件刚刚开始的事。忙碌时，我会把平板抱在手里认真陪伴；空下来时，也会挥挥手、伸个懒腰，等下一段小小的冒险。
+“我叫小鲸童。这只小鲸鱼是我的。你看，它身上那点蓝，跟我衣服上的鲸鱼徽章差不多。”
 
-小鲸童是一位好奇、开朗的小男孩伙伴。蓝白连帽衫上的鲸鱼图案像一枚通往海边的徽章，深蓝短裤、白袜和运动鞋则让他随时准备出发。这里收录了以他为主角的 Live2D 伙伴候选包，以及一套可以独立使用的像素桌宠。
+小鲸童是个十到十一岁的中国男孩，站直有一米四。蓝白运动服胸前缀着一枚鲸鱼徽章，深蓝短裤底下露出两截条纹袜，运动鞋是蓝白相间的。他喜欢儿歌，也喜欢研究玩具能怎么动。手里有一本书、桌上有一截轨道，一个下午就够他忙上好一阵。
 
-## 一起到伙伴小屋去 ✨
+小鲸童是为 DSH Go 伙伴小屋创作的原创角色。柔和的水粉和纸上的细纹，给他留出了一点自己的天地。每幅画都可以点开看高清原图。
 
-Live2D 是小鲸童的主要作品形态。眨眼、呼吸和口型会让他在画面里轻轻动起来；开心、害羞、困惑三种表情，为不同心情留出小小的变化。挥手、抱着平板专注工作、舒展身体三段动作，则像一组藏在玩具箱里的日常片段。
+## 唱到喜欢的那一句
 
-<p align="center">
-  <a href="evidence/live2d-avd-2026-12-25/f01-final-idle.png"><img src="evidence/live2d-avd-2026-12-25/f01-final-idle.png" alt="小鲸童在单页舞台上待机" width="48%"></a>
-  <a href="evidence/live2d-avd-2026-12-25/final-native-motion-wave_hello.png"><img src="evidence/live2d-avd-2026-12-25/final-native-motion-wave_hello.png" alt="小鲸童挥手动作" width="48%"></a>
-</p>
-<p align="center">
-  <a href="evidence/live2d-avd-2026-12-25/final-native-motion-work_focus.png"><img src="evidence/live2d-avd-2026-12-25/final-native-motion-work_focus.png" alt="小鲸童抱着平板专注工作" width="48%"></a>
-  <a href="evidence/live2d-avd-2026-12-25/final-native-motion-stretch.png"><img src="evidence/live2d-avd-2026-12-25/final-native-motion-stretch.png" alt="小鲸童伸展动作" width="48%"></a>
-</p>
-
-目前提供的是 `v1.1.0-rc.1` 预发布候选包。它已经完成离线结构检查，并在 Android x86_64 单页环境中确认能够显示、眨眼、呼吸、说话、切换表情和试播动作。
-
-在 Windows 桌面正式 DSH Go 2.3.0+12230019 上，ZIP 导入与伙伴列表的往返切换已实测通过；但导入前后鲸鱼娘和小鲸童都报「角色加载失败（Null check operator used on a null value），试试重新导入素材包。」，舞台无法显示，表情和动作尚不能试用。因此，这个版本还不能称作已经正式替代默认伙伴的稳定版本；详见 [Live2D 状态说明](docs/verification/LIVE2D-STATUS.md)。
-
-[前往下载 Live2D 候选包](https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.1.0-rc.1)
-
-## 把小鲸童请进来 🎒
-
-下载 `xiaojingtong-live2d-1.1.0-rc.1.zip` 后，在 DSH Go 中依次打开：
-
-`更多 → 伙伴 → 添加伙伴 → 导入素材包`
-
-选择下载的 ZIP 文件即可。若伙伴小屋提示无法导入，请保留提示内容，并查看 [Live2D 状态说明](docs/verification/LIVE2D-STATUS.md) 中的已知限制和后续兼容性信息。
-
-DSH Go 原有的宠物和鲸鱼娘会继续保留在各自的选择列表中。Windows 正式客户端上已实测：导入后小鲸童会自动选中，可手动切回鲸鱼娘、再切到小鲸童，最终恢复鲸鱼娘，候选仍留在列表；但同一版本的鲸鱼娘与小鲸童在舞台上都出现了上述加载报错，舞台显示尚未通过。
-
-## 口袋里的像素小伙伴 🎵
-
-像素桌宠是小鲸童的附属版本：小小的身影会在屏幕上眨眼、思考、打字、举手庆祝，偶尔还会被音乐和小小的鲸鱼泡泡吸引。轻点、连点三次和拖动，都有对应的小反应。
+他捧着歌本，边看边唱。眼睛有时跟着书页往下走，有时抬起来看你。唱到熟悉的地方，他就不怎么低头了。
 
 <p align="center">
-  <a href="assets/pixel/xiaojingtong-pet/preview/xiaojingtong_overview.png">
-    <img src="assets/pixel/xiaojingtong-pet/preview/xiaojingtong_overview.png" alt="小鲸童像素桌宠动作总览" width="520" style="image-rendering: pixelated;">
+  <a href="https://github.com/OrekiDawson/deepy-boy/blob/b9ecb8c23719860e514dcf1d84fdb8f5278824b8/assets/design/character-proposals/2026-12-25-songbook-page-refine/xiaojingtong-songbook-page-refine-01-full.png">
+    <img src="assets/design/gallery/songbook.webp" width="510" alt="穿蓝白运动服的小鲸童站着捧歌本唱歌">
   </a>
 </p>
+
+## 桌上有一截铁路
+
+小火车到了桌沿附近，他用食指在车顶轻轻一推，再把它拉回来。他最喜欢看轮子压着木轨走。要是掉下一块积木，他会先弯下腰看看落在哪里，再伸手去捡。
+
 <p align="center">
-  <img src="assets/pixel/xiaojingtong-pet/preview/xiaojingtong_demo.gif" width="240" height="270" alt="小鲸童像素桌宠动态预览" style="image-rendering: pixelated;">
+  <a href="https://github.com/OrekiDawson/deepy-boy/blob/83e0b7fb1369fb9399cea091ca6ac23389070d2d/assets/design/character-proposals/2026-12-25-toy-train/xiaojingtong-toy-train-01.png">
+    <img src="assets/design/gallery/toy-train.webp" width="820" alt="小鲸童坐在矮木凳上，伸手推动桌上木轨里的小火车">
+  </a>
 </p>
 
-[下载像素桌宠 v1.0.0](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong.zip)
+<p align="center">
+  <a href="https://github.com/OrekiDawson/deepy-boy/blob/cff3355b1ff06f165aef853411aaf4eac45a5635/assets/design/character-proposals/2026-12-25-curious-explore/xiaojingtong-curious-explore-01.png">
+    <img src="assets/design/gallery/curious.webp" width="480" alt="小鲸童倾身低头，好奇地指着地上一小块积木">
+  </a>
+</p>
 
-像素桌宠请从 DSH Go 的“设置 → 宠物”导入。打开宠物选择器后，选择“导入”，再选中 `xiaojingtong.zip`。
+## 合一下手，再蹦一下
 
-如果应用提示“包里没找到 Live2D 模型”，说明当前位置是伙伴小屋。请回到“设置 → 宠物”后再导入像素桌宠包。
+听到熟悉的儿歌，他会合一下手，鞋尖往旁边轻轻一点。高兴得坐不住的时候，他就蹦起来。画里那一瞬，两只鞋都离开了地面，影子还留在原处。
 
-## 画室里还夹着几张新草稿 🎨
+<p align="center">
+  <a href="https://github.com/OrekiDawson/deepy-boy/blob/05474b91c361540f4a47b80fe5a6aed24342d75c/assets/design/character-proposals/2026-12-25-clap-step/xiaojingtong-clap-step-01.png">
+    <img src="assets/design/gallery/clap-step.webp" width="490" alt="小鲸童双手相向，右脚鞋尖点地，准备拍手踏步">
+  </a>
+</p>
 
-画室的墙上多了几张还没定稿的新画：小鲸童穿着蓝白运动服，抱着一本带音符的歌本，在暖白的纸面上微微笑；旁边是一张摇摇车的结构小样，把前铰轴、偏心轮、连杆和活动车身的位置仔细标了出来。
+<p align="center">
+  <a href="https://github.com/OrekiDawson/deepy-boy/blob/9e18b6e2ffad98fffbbef62d6765008e3013b6e0/assets/design/character-proposals/2026-12-25-happy-hop/xiaojingtong-happy-hop-01.png">
+    <img src="assets/design/gallery/happy-hop.webp" width="490" alt="小鲸童弯着膝盖开心蹦起，双鞋下方留着柔和的影子">
+  </a>
+</p>
 
-这些都还是候选和参考，没有被偷偷当作定稿。翻开[美术资产登记](assets/design/README.md)能看到它们，[角色设定与设计任务书](docs/CHARACTER.md)里记着下一步想做的事。
+## 鲸鱼车，慢慢摇
 
-## 出发前的小提醒 🌟
+小鲸童一眼就认出了这辆摇摇车。它有鲸鱼的笑脸，也有火车头的小灯。他坐进去，脚踩在踏板上，双手握住方向盘，等小车轻轻摇起来。
 
-- Live2D 候选包当前面向试用。Windows 正式 DSH Go 2.3.0+12230019：导入与伙伴名单切换通过，舞台显示失败（内置鲸鱼娘也报同一错误），触摸交互、动作试播和表情尚未实测；Android 正式客户端仍待确认。
-- 像素桌宠已经完成离线格式与动画回放检查；客户端内的导入和状态切换尚未单独确认。
-- 不同版本的 DSH Go 可能会影响导入体验。遇到问题时，请保留应用提示并参考 [验收与兼容性记录](docs/verification/LIVE2D-STATUS.md)。
+<p align="center">
+  <a href="https://github.com/OrekiDawson/deepy-boy/blob/d9668bb77c35a6d29c65ef0491b50bc8f79e948a/assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-paint/gouache-finish/kiddie-ride-d2-gouache-full.png">
+    <img src="assets/design/gallery/kiddie-ride.webp" width="620" alt="小鲸童握着方向盘，坐在青绿色鲸鱼火车造型的摇摇车里">
+  </a>
+</p>
 
-## 素材与许可 📚
+## 绘本里有几页正在动起来
 
-角色设定在 `docs/`，美术资产与可安装成品在 `assets/`，可编辑源工程在 `source/`。许可范围以仓库根目录的 [LICENSE](LICENSE) 及各素材目录内的许可证文件为准。
+玩累了，他也会把毛绒鲸鱼抱回膝上，摸摸短短的鳍，坐着打个盹。抱鲸鱼的画已经拆出了眼睑、袖口和手等图层，[安静陪伴的无声预演](https://github.com/OrekiDawson/deepy-boy/blob/c7c71342c869cc2f479ff60c1667e6da9601ecb9/assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v4/review/library-showreel.gif)里，可以看到他眨眼、抚摸玩偶和困倦点头。读谱、拍手、蹦跳和木火车也有各自的画面或动作小样，摇摇车还在准备完整表演。
 
-仓库中如含第三方代码、字体、工具或其原始声明，应继续遵守各自的许可与署名要求；这些内容不因本仓库的素材许可而改变。
+这些是新版绘本角色的分层和动作预演。把这身水粉质感连同玩具场景一起带进 Live2D 伙伴，是接下来还在做的事。
 
-想了解更多技术记录，可查看[文档导览](docs/README.md)、[Live2D 状态说明](docs/verification/LIVE2D-STATUS.md)、[单页验收记录](docs/verification/AVD-ACCEPTANCE-2026-12-25.md) 和[像素桌宠说明](docs/verification/VERIFICATION.md)。
+## 把小鲸童请进 DSH Go
+
+小鲸童有两种模样。铺开画页，他是伙伴小屋里的绘本小男孩。把画缩成小小的像素，他就能陪在屏幕一角。
+
+### 绘本里的小鲸童
+
+**[下载 v1.1.0-rc.1 预发布试用包](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.1.0-rc.1/xiaojingtong-live2d-1.1.0-rc.1.zip)**
+
+在 DSH Go 打开「更多 → 伙伴 → 添加伙伴 → 导入素材包」，选择下载好的 ZIP。这是已发布的早期 Live2D 模型。上面的新版水粉场景仍在制作，暂未装入试用包。
+
+[v1.2.0-rc.1 工作候选包](assets/live2d/dist/xiaojingtong-live2d-1.2.0-rc.1.zip)在早期模型上增加了待机、张望、困倦和无声哼唱等动作，已在独立测试环境试播，尚未发布为 Release。Windows 正式客户端已验证早期包的导入与切换，舞台显示仍有兼容性问题。Android 正式客户端尚待验收。[版本状态与兼容性](docs/verification/LIVE2D-STATUS.md)
+
+### 口袋里的小鲸童
+
+新版像素桌宠会从同一套绘本原画出发。蓝白运动服、胸前的小鲸鱼和翘起的那绺头发，缩到屏幕角落也认得出来。等绘本里的动作做稳了，再把唱歌、拍手、玩玩具和坐摇摇车的模样，一点一点画进像素里。新版仍在筹备。
+
+**[下载第一代像素桌宠 v1.0.0](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong.zip)**
+
+现在能下载的是小鲸童的第一代像素模样。他会打字、眨眼，开心时举起手。在 DSH Go 打开「设置 → 宠物」，在宠物选择器里点「导入」，选择 `xiaojingtong.zip`。[第一代像素版说明](docs/releases/RELEASE-v1.0.0.md)
+
+[角色设定](docs/CHARACTER.md) · [作品与素材索引](assets/design/README.md) · [项目文档](docs/README.md) · [许可](LICENSE)
