@@ -1,0 +1,85 @@
+{
+  "source_id": "CH-PROP-ARK-55-03",
+  "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+  "layers_manifest_sha256": "51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9",
+  "parent_action_commit": "5131f0cd33d803c2af038116e79d948422fbdb25",
+  "action": "pet_whale",
+  "underlay": {
+    "file": "hand-screen-right-underlay.png",
+    "mode": "RGBA",
+    "size_wh": [
+      1664,
+      2496
+    ],
+    "origin_xy": [
+      0,
+      0
+    ],
+    "bbox_xyxy": [
+      869,
+      1259,
+      1096,
+      1435
+    ],
+    "sha256": "1a7ecf172c9b7e560d87b9f61bb614340848f7c7e6b34207bfcb948c21407b2b"
+  },
+  "motion_hand": {
+    "file": "hand-screen-right-motion.png",
+    "mode": "RGBA",
+    "size_wh": [
+      1664,
+      2496
+    ],
+    "origin_xy": [
+      0,
+      0
+    ],
+    "bbox_xyxy": [
+      872,
+      1261,
+      1096,
+      1433
+    ],
+    "sha256": "5aa57ca0108ebcb5170ac50e18bc7a1e403f60fc29ef89daaf1846adae45f496"
+  },
+  "original_hand_id": "hand-screen-right",
+  "original_hand_sha256": "584c2c1c06b623f66ce321d229abd094d2bf512f11fec11fc2a425cb97322b3d",
+  "insert_immediately_below": "hand-screen-right",
+  "at_rest": "使用原右手层，隐藏动作补底。",
+  "during_petting": "显示补底，以动作右手替换原右手；补底与身体保持相对静止。",
+  "fixed_cuff_x_px": 1085,
+  "wrist_pivot_xy": [
+    1020,
+    1300
+  ],
+  "guide_crop_xyxy": [
+    840,
+    1220,
+    1180,
+    1470
+  ],
+  "preview": {
+    "file": "petting-underlay-preview.png",
+    "sha256": "eb92d3ff4300be6b7cf10243fa6e5cbc6e6993e3f16866d70c67e18061598334",
+    "order": [
+      "neutral",
+      "hand_hidden",
+      "raised_extreme",
+      "lowered_extreme"
+    ],
+    "rotation_clockwise_degrees_and_translation_y_px": [
+      [
+        0,
+        0
+      ],
+      [
+        -2,
+        -2
+      ],
+      [
+        4.5,
+        5
+      ]
+    ]
+  }
+}
