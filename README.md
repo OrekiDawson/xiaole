@@ -12,7 +12,7 @@
 
 小乐是一个原创儿童绘本角色。插画用柔和的水粉笔触和暖色纸面画出他的衣柜、学校和游乐园。点开插画可以看高清候选原画，猫咪旁边还有一段可以展开的动作预演。现阶段先把家里、学校和游乐园里的故事画成静态绘本。像素桌宠可以独立推进，DSH Go 的水粉站立伙伴暂缓制作。
 
-[角色设定](docs/CHARACTER.md) · [项目文档](docs/README.md)
+[角色设定](docs/角色设定.md) · [项目文档](docs/README.md)
 
 ## 系好红领巾去上学
 
@@ -64,7 +64,7 @@
 
 侧面的小面板上有投币口和按钮，空座舱里能看清蓝色坐垫和脚台。
 
-这是经典汽车摇摇车的骑乘候选。摇摆机构与动作仍待验证。[查看同款空车与制作记录](assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/README.md) · [儿童乐园设计](docs/PLAYGROUND.md)
+这是经典汽车摇摇车的骑乘候选。摇摆机构与动作仍待验证。[查看同款空车与制作记录](assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/README.md) · [儿童乐园设计](docs/儿童乐园.md)
 
 ## 雨天和生日穿什么
 
@@ -122,7 +122,7 @@
   </a>
 </p>
 
-[童趣活动与玩具](docs/PLAY-ACTIVITIES.md) · [童年生活](docs/童年生活.md)
+[童趣活动与玩具](docs/玩具与游戏.md) · [童年生活](docs/童年生活.md)
 
 童年的故事也可以从两只猫出发。[《小桔宝带着小狸花去游乐园！》](https://www.bilibili.com/video/BV1y7Hd69EDQ)为猫咪出游的构图、光线和故事节奏提供了创意参考。
 

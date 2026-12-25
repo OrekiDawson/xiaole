@@ -2,7 +2,7 @@
 
 归档房间为 `m381b`，基线为私库 `master` 的 `af4999c`，并对照已推送的制作分支。原房间保留完整任务记录和历史交付。下表按原卡编号索引，可在蜂巢中打开 `room/m381b/<任务编号>` 查看原卡。任务结案只说明该卡交付已归档。例如 Windows 实机卡已结案，舞台实测仍为 FAIL。
 
-原地迁移的任务见[第二阶段制作看板](../PHASE-TWO-BOARD.md)。两张看板重建卡不计入第一阶段，`tx79mu` 为唯一执行卡，`t57mc4` 已关闭并移交。
+原地迁移的任务见[第二阶段制作看板](../二期制作看板.md)。两张看板重建卡不计入第一阶段，`tx79mu` 为唯一执行卡，`t57mc4` 已关闭并移交。
 
 | 原卡编号 | 任务 | 归档状态 | 负责人或交付人 |
 | --- | --- | --- | --- |
@@ -45,4 +45,4 @@
 | `t49w51` | 拍手踏步关键姿势 | 第一阶段记录保留 | 手机 Codex |
 | `t2ki2t` | 开心蹦跳关键姿势 | 第一阶段记录保留 | 手机 Codex |
 
-历史素材索引见[美术资产登记](../../assets/design/README.md)、[项目时间线](../PROJECT-TIMELINE.md)、[Live2D 状态](../verification/LIVE2D-STATUS.md)及[验收证据](../../evidence/live2d-windows-2026-12-25/README.md)。
+历史素材索引见[美术资产登记](../../assets/design/README.md)、[项目时间线](../制作时间线.md)、[Live2D 状态](../verification/LIVE2D-STATUS.md)及[验收证据](../../evidence/live2d-windows-2026-12-25/README.md)。

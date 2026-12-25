@@ -1,6 +1,6 @@
 # 口风琴 melodica
 
-规范 [MELODICA.md](../../../../docs/MELODICA.md) · 角色设定 [CHARACTER.md](../../../../docs/CHARACTER.md)
+规范 [口风琴.md](../../../../docs/口风琴.md) · 角色设定 [角色设定.md](../../../../docs/角色设定.md)
 
 | 资产 | 文件 | 状态 |
 | --- | --- | --- |

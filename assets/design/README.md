@@ -19,17 +19,17 @@
 
 ### 正式全身比例基准（2026-12-25 用户明确）
 
-以同一张正式全身原画 `seedream55-xiaojingtong-proof.png`（`HEAD-ARK55-01` / `CH-PROP-ARK-55-01`，1664×2496）为用户指定的正式头身比测量基准。在 1664×2496 原图上按统一口径读取：主发团顶（不含小呆毛）y≈220、下颏底 y≈645、近鞋底接触点 y≈2390；头长≈425 px，投影总高≈2170 px（含鞋），头身比≈2170÷425≈5.11，即约 5.1 头身。派生标注参考：[body-proportion-reference.png](baselines/HEAD-ARK55-01/body-proportion-reference.png)，测量记录：[body-proportion-measurements.json](baselines/HEAD-ARK55-01/body-proportion-measurements.json)（manifest `BASE-BODYPROP-ARK55-01`、`BASE-BODYPROP-MEASURE-01`）。两者为测量/审阅用派生参考，不替代未加标注的原图；后续生图角色与比例输入仍使用正式原画原件。正式设定实际年龄11岁、赤足身高145 cm（普通场景可采用145～150厘米的身高观感，儿童向场景参考140厘米左右，头身比按实际画面适度调整）、面部视觉年龄7～8岁、服饰审美5～7岁；服饰童趣化不代表身体低龄化。后续服装试穿、角色原画、绘本场景及 Live2D 素材保持统一基础人体比例；像素桌宠可按显示尺寸必要简化，但同一像素版本内部统一。优先修正柑橘夏装封面、黄色雨衣和生日背带裤款的明显比例问题，其余随正常制作逐步改善，不做全量历史审计。用户确认 [夏季校服侧背 03](wardrobe/wardrobe-school/xiaole-school-summer-back-try-on-03.png) 最符合预期的身高观感，后续用它校对各视角的身形，正式头身比沿用原画实测。 用户同时认可 [放大镜观察树叶 optics](character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png) 的身体比例及童稚程度，作为坐姿重要参考：主要校对肩宽、躯干、大腿与小腿、桌椅尺度及人与家具关系；侧背 03 主要校对站姿、整体身高、躯干与四肢。考虑坐姿/透视/衣物/鞋的影响，不直接以单张场景像素比作最终头身比，数值以正式测量为准。optics 纳入现有素材迁移，将局部移除经典运动服胸前鲸鱼徽章（保留比例/面容/姿势/构图/水粉，旧图/分层历史保留）。用户认可的 [秋季校服正视 try-on 01](wardrobe/wardrobe-school/xiaole-school-spring-autumn-try-on-01.png) 是第三张比例参考：重点正面站姿、头身比、肩宽、躯干、上下肢长度与自然立姿，并与侧背03、optics综合使用；其视觉身高约142cm为主观观感、不作新参数，正式仍11岁/145cm，不为微小差异刻意拉长，优先保留自然比例/面容/服装；数值以正式测量与最终确认为准。详见[基准说明](baselines/HEAD-ARK55-01/README.md)、[角色设定](../../docs/CHARACTER.md)与[美术规范](../../docs/ART-STYLE.md)。
+以同一张正式全身原画 `seedream55-xiaojingtong-proof.png`（`HEAD-ARK55-01` / `CH-PROP-ARK-55-01`，1664×2496）为用户指定的正式头身比测量基准。在 1664×2496 原图上按统一口径读取：主发团顶（不含小呆毛）y≈220、下颏底 y≈645、近鞋底接触点 y≈2390；头长≈425 px，投影总高≈2170 px（含鞋），头身比≈2170÷425≈5.11，即约 5.1 头身。派生标注参考：[body-proportion-reference.png](baselines/HEAD-ARK55-01/body-proportion-reference.png)，测量记录：[body-proportion-measurements.json](baselines/HEAD-ARK55-01/body-proportion-measurements.json)（manifest `BASE-BODYPROP-ARK55-01`、`BASE-BODYPROP-MEASURE-01`）。两者为测量/审阅用派生参考，不替代未加标注的原图；后续生图角色与比例输入仍使用正式原画原件。正式设定实际年龄11岁、赤足身高145 cm（普通场景可采用145～150厘米的身高观感，儿童向场景参考140厘米左右，头身比按实际画面适度调整）、面部视觉年龄7～8岁、服饰审美5～7岁；服饰童趣化不代表身体低龄化。后续服装试穿、角色原画、绘本场景及 Live2D 素材保持统一基础人体比例；像素桌宠可按显示尺寸必要简化，但同一像素版本内部统一。优先修正柑橘夏装封面、黄色雨衣和生日背带裤款的明显比例问题，其余随正常制作逐步改善，不做全量历史审计。用户确认 [夏季校服侧背 03](wardrobe/wardrobe-school/xiaole-school-summer-back-try-on-03.png) 最符合预期的身高观感，后续用它校对各视角的身形，正式头身比沿用原画实测。 用户同时认可 [放大镜观察树叶 optics](character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png) 的身体比例及童稚程度，作为坐姿重要参考：主要校对肩宽、躯干、大腿与小腿、桌椅尺度及人与家具关系；侧背 03 主要校对站姿、整体身高、躯干与四肢。考虑坐姿/透视/衣物/鞋的影响，不直接以单张场景像素比作最终头身比，数值以正式测量为准。optics 纳入现有素材迁移，将局部移除经典运动服胸前鲸鱼徽章（保留比例/面容/姿势/构图/水粉，旧图/分层历史保留）。用户认可的 [秋季校服正视 try-on 01](wardrobe/wardrobe-school/xiaole-school-spring-autumn-try-on-01.png) 是第三张比例参考：重点正面站姿、头身比、肩宽、躯干、上下肢长度与自然立姿，并与侧背03、optics综合使用；其视觉身高约142cm为主观观感、不作新参数，正式仍11岁/145cm，不为微小差异刻意拉长，优先保留自然比例/面容/服装；数值以正式测量与最终确认为准。详见[基准说明](baselines/HEAD-ARK55-01/README.md)、[角色设定](../../docs/角色设定.md)与[美术规范](../../docs/美术规范.md)。
 
 ### 年龄感与童稚化美术规范（2026-12-25 用户明确）
 
-正式设定：男孩；实际年龄 11 岁；自然站立、赤足身高 145 cm；身体发育符合 11 岁中国男孩；脸型、五官及面部视觉年龄约 7～8 岁；全身着装风格约为 5～7 岁儿童的童趣服饰；整体自然、阳光、活泼、天真、童稚。以已确认的 Seedream 5.5 原画为正式美术基准，保持适度童稚化儿童绘本风格、现有头部基准与蓬松黑短发/小呆毛/圆润头型/柔和脸颊/清澈眼睛/自然笑容。服装允许采用约 5～7 岁儿童着装审美，实际尺寸符合 145 cm 体型；鼓励彩色卡通图案上衣、小鲸鱼/动物/玩具主题服饰、儿童背带裤、运动短裤、蓝白拼色运动服、彩色条纹袜、卡通运动鞋、儿童小书包、遮阳帽及其他童趣配饰；保留当前原画服装为经典造型，允许自主设计其他童趣服装，不因实际年龄限制低龄儿童服饰表现，不改为成熟少年风格。小鲸童热爱儿歌、童声合唱、儿童玩具、绘本及摇摇车；年龄、容貌、着装和兴趣是独立艺术设计维度，不要求机械对应同一年龄段。以 145 cm 身高为统一空间尺度设计摇摇车、玩具、儿童座椅及其他游乐设施，保持真实合理空间关系、乘坐姿态及机械运动逻辑。不得以年龄不符为由削弱童趣、提高视觉年龄或修改服饰风格；DeepSeek 后续审美以角色一致性、童趣表现、道具真实性及动作自然程度为重点，不再重新评审已确认的角色容貌，不擅自提高写实程度或收紧审美标准。详见正式 [美术规范](../../docs/ART-STYLE.md)；本规范替代此前年龄与着装口径，不重新开启角色评审，继续推进实际制作。
+正式设定：男孩；实际年龄 11 岁；自然站立、赤足身高 145 cm；身体发育符合 11 岁中国男孩；脸型、五官及面部视觉年龄约 7～8 岁；全身着装风格约为 5～7 岁儿童的童趣服饰；整体自然、阳光、活泼、天真、童稚。以已确认的 Seedream 5.5 原画为正式美术基准，保持适度童稚化儿童绘本风格、现有头部基准与蓬松黑短发/小呆毛/圆润头型/柔和脸颊/清澈眼睛/自然笑容。服装允许采用约 5～7 岁儿童着装审美，实际尺寸符合 145 cm 体型；鼓励彩色卡通图案上衣、小鲸鱼/动物/玩具主题服饰、儿童背带裤、运动短裤、蓝白拼色运动服、彩色条纹袜、卡通运动鞋、儿童小书包、遮阳帽及其他童趣配饰；保留当前原画服装为经典造型，允许自主设计其他童趣服装，不因实际年龄限制低龄儿童服饰表现，不改为成熟少年风格。小鲸童热爱儿歌、童声合唱、儿童玩具、绘本及摇摇车；年龄、容貌、着装和兴趣是独立艺术设计维度，不要求机械对应同一年龄段。以 145 cm 身高为统一空间尺度设计摇摇车、玩具、儿童座椅及其他游乐设施，保持真实合理空间关系、乘坐姿态及机械运动逻辑。不得以年龄不符为由削弱童趣、提高视觉年龄或修改服饰风格；DeepSeek 后续审美以角色一致性、童趣表现、道具真实性及动作自然程度为重点，不再重新评审已确认的角色容貌，不擅自提高写实程度或收紧审美标准。详见正式 [美术规范](../../docs/美术规范.md)；本规范替代此前年龄与着装口径，不重新开启角色评审，继续推进实际制作。
 
 ### 生图工作流：图生图与参考图编辑（2026-12-25 用户明确）
 
-可直接用现有 GPT Image 做图生图或局部精修，也可选择 Seedream 5.5 等已授权工具。以 `CH-PROP-ARK-55-01` 高清原画（`baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png`）为唯一正式角色身份基准。每次生成包含小鲸童的图片都必须提供正式角色参考图；不得只用纯文字重新生成角色长相，不得长期只用上一轮生成结果作唯一参考而累积漂移。复杂场景可同时提供角色原画、已确认道具图、真实设备照片与姿态/构图参考；角色身份以正式原画为准，道具结构以正式参考为准。电脑Codex负责完善脚本的参考图/多参考输入与编辑能力；两位DeepSeek按角色一致性、童趣表现、道具真实性及动作自然程度审阅，不再重评已确认容貌。纯文生图仅用于不涉及小鲸童身份的独立道具、背景或其他原创素材。详见 [美术规范](../../docs/ART-STYLE.md)。
+可直接用现有 GPT Image 做图生图或局部精修，也可选择 Seedream 5.5 等已授权工具。以 `CH-PROP-ARK-55-01` 高清原画（`baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png`）为唯一正式角色身份基准。每次生成包含小鲸童的图片都必须提供正式角色参考图；不得只用纯文字重新生成角色长相，不得长期只用上一轮生成结果作唯一参考而累积漂移。复杂场景可同时提供角色原画、已确认道具图、真实设备照片与姿态/构图参考；角色身份以正式原画为准，道具结构以正式参考为准。电脑Codex负责完善脚本的参考图/多参考输入与编辑能力；两位DeepSeek按角色一致性、童趣表现、道具真实性及动作自然程度审阅，不再重评已确认容貌。纯文生图仅用于不涉及小鲸童身份的独立道具、背景或其他原创素材。详见 [美术规范](../../docs/美术规范.md)。
 
-**最终美术定稿与精修**可按需要直接使用现有 GPT Image，也可复用 Seedream 5.5 等已授权工具。GPT Image 使用当前已配置的 **KimiArena Provider** 接口（复用现有 API Base URL、API Key 与授权配置；不新增供应商、不购买额外服务、不修改现有对话模型配置；不支持/权限不足/地区限制须如实报告，不绕过）。Codex 可扩展现有 Python 工具支持 KimiArena GPT Image 的图生图及编辑，先以一次实际图像编辑验证接口，成功后再投入正式制作，且不因接入研究暂停其他任务。所有涉及小鲸童的生成必须带已确认原画；最终精修同时带入确认原画及对应道具设计图（需要时带 R2 结构与姿态/构图参考），严格保留童稚容貌、145 cm、5～7岁低龄童趣服饰，不得重新设计；摇摇车必须保留正确的电机、减速箱、偏心轮、传动连杆、支点与防护罩。精修前后高清原图、参考图、提示词、模型版本与必要参数都要留存并及时推送；最终成果经用户确认后锁定版本，作为后续 Live2D 分层及动画的正式素材；GPT Image 暂不可用时继续其他可执行任务，不购买额外服务、不阻塞项目。详见 [美术规范](../../docs/ART-STYLE.md) 第八节。
+**最终美术定稿与精修**可按需要直接使用现有 GPT Image，也可复用 Seedream 5.5 等已授权工具。GPT Image 使用当前已配置的 **KimiArena Provider** 接口（复用现有 API Base URL、API Key 与授权配置；不新增供应商、不购买额外服务、不修改现有对话模型配置；不支持/权限不足/地区限制须如实报告，不绕过）。Codex 可扩展现有 Python 工具支持 KimiArena GPT Image 的图生图及编辑，先以一次实际图像编辑验证接口，成功后再投入正式制作，且不因接入研究暂停其他任务。所有涉及小鲸童的生成必须带已确认原画；最终精修同时带入确认原画及对应道具设计图（需要时带 R2 结构与姿态/构图参考），严格保留童稚容貌、145 cm、5～7岁低龄童趣服饰，不得重新设计；摇摇车必须保留正确的电机、减速箱、偏心轮、传动连杆、支点与防护罩。精修前后高清原图、参考图、提示词、模型版本与必要参数都要留存并及时推送；最终成果经用户确认后锁定版本，作为后续 Live2D 分层及动画的正式素材；GPT Image 暂不可用时继续其他可执行任务，不购买额外服务、不阻塞项目。详见 [美术规范](../../docs/美术规范.md) 第八节。
 
 ## 当前条目
 
@@ -49,7 +49,7 @@
 
 制作：笔记本DeepSeek（玄武）；分支 `docs/furniture-style` `da79b82`（含 `af56a44`），听雨以 `--no-ff` 合入 master `af09ec3`（当前 `1b452bc`）。该基准按用户任务书建立，用于后续制作与局部修订；**不是最终图像定稿，不替代用户逐图审美确认**。
 
-- 规范：[FURNITURE-STYLE.md](../../docs/FURNITURE-STYLE.md)、[ART-STYLE.md](../../docs/ART-STYLE.md) 的「道具与家具共用美术基准」「场景背景与道具材质」、[桌椅一致性检查](../../docs/verification/FURNITURE-CONSISTENCY-2026-12-25.md) 与[背景与道具一致性检查](../../docs/verification/BACKGROUND-PROP-CONSISTENCY-2026-12-25.md)。
+- 规范：[道具与家具.md](../../docs/道具与家具.md)、[美术规范.md](../../docs/美术规范.md) 的「道具与家具共用美术基准」「场景背景与道具材质」、[桌椅一致性检查](../../docs/verification/FURNITURE-CONSISTENCY-2026-12-25.md) 与[背景与道具一致性检查](../../docs/verification/BACKGROUND-PROP-CONSISTENCY-2026-12-25.md)。
 - 参考、审阅与修订准备资产（均见 manifest）：`BASE-BGPROP-BACKGROUND-01` 背景参考、`BASE-BGPROP-FURNITURE-01` 家具参考、`BASE-BGPROP-MEASURE-01` 背景测量；`REV-FURN-CONSISTENCY-COMPARE-01`、`REV-FURN-PALETTE-01`；`REV-FURN-BLOCKS-MASK-01`、`REV-FURN-TRAIN-MASK-01`、`REV-FURN-BLOCKS-PREVIEW-01`、`REV-FURN-TRAIN-PREVIEW-01`、`REV-FURN-MASKS-01`、`REV-FURN-MEASURE-01`。文件位于 `baselines/background-and-props/` 与 `reviews/2026-12-25-furniture-consistency/`。
 - **已合格、不改**：抱鲸鱼、拍手踏步、开心蹦跳、摇摇车新版的暖米白背景；抱鲸鱼凳子的造型与木色作为同款样本。
 - **修订未执行（NOT RUN）与原图保留**：`tivvlu`（codex-2）负责搭积木、木火车桌椅；`tlkjny`（codex-2）负责歌本、好奇、拨浪鼓、搭积木、木火车的背景及拨浪鼓圆凳换型。修订图尚未产生，本登记不把对照图、掩膜或参考图写成修订图。待修订图验收后再登记新资产并写明替代关系；在此之前旧底稿继续现行，原图全部保留不动。
@@ -57,35 +57,35 @@
 
 ### 摇摇车 R3 摆幅对照与制作规范草案（2026-12-25，dsh-hpri0 制作，听雨审阅合入）
 
-- 分支 `art/laptop-ride-swing-r3` 提交 `1886bd2`（含 `6195914`）经听雨核对后以 `--no-ff` 合入 master `8d48174`（基于 `fe053f3`）。规范草案：[KIDDIE-RIDE.md](../../docs/KIDDIE-RIDE.md)；实验与真实摆幅资料：[R3 摆幅对照](kiddie-ride/experiments/2026-12-25-ride-swing-r3/README.md)、[真实摆幅参考](kiddie-ride/experiments/2026-12-25-ride-swing-r3/real-ride-amplitude.md)。
+- 分支 `art/laptop-ride-swing-r3` 提交 `1886bd2`（含 `6195914`）经听雨核对后以 `--no-ff` 合入 master `8d48174`（基于 `fe053f3`）。规范草案：[摇摇车.md](../../docs/摇摇车.md)；实验与真实摆幅资料：[R3 摆幅对照](kiddie-ride/experiments/2026-12-25-ride-swing-r3/README.md)、[真实摆幅参考](kiddie-ride/experiments/2026-12-25-ride-swing-r3/real-ride-amplitude.md)。
 - manifest 登记 6 项：`EXP-R3SWING-08-GIF`、`EXP-R3SWING-10-GIF`、`EXP-R3SWING-12-GIF`、`EXP-R3SWING-COMPARE-GIF`、`EXP-R3SWING-COMPARE-PNG`、`EXP-R3SWING-PARAMS-01`。听雨核对四张 GIF 与对照 PNG 的尺寸、帧数/时长并实际打开极位对照图；`ride-swing-r3-params.json` 在 Windows 临时使用本机中文字体后复算，JSON 结构与数值与提交一致（原脚本字体路径为 Linux，Windows 原生直接运行会找不到字体；分支脚本与提交的 GIF/PNG 未改动）。
 - **版本与替代关系**：R2 ±3° 的结构图、三视图、极位、接触与动作资料全部保留为历史参考，不再作为新版动画的幅度依据；R3 是摆幅放大的新结构候选——±8° 首推、±10° 备选、±12° 不推荐按现有机构族使用。最终幅度待用户看完整动态预览确认；确认前不冻结正式动画，R2 与三档 R3 都保留。确认后只保留对应版本为现行 R3，其余候选保留并登记替代关系；水粉稿、车底、分层、Live2D 动作与像素素材须按确认后的 R3 参数统一重新对齐（NOT RUN，待确认后交对应负责人）。
 - **验证边界**：单档 GIF 为 420×380、总时长 8.6 秒（首尾停留、10 fps）；对照 GIF 1308×426、25 帧×100 ms=2.5 秒，仅稳定段循环；对照 PNG 1308×1294 为三档的“车尾最低/中立/车尾最高”九格静帧。三档机构检查基于 R2 简化几何的 1440 相位采样，不是制造图、全零件碰撞或安全认证。真实投币摇摇车运行视频逐帧测量 **NOT RUN**，网页二手资料只作幅度与节奏参考；推荐幅度仍待用户观看动态预览后确认。
 
 ### 蹦床场景比例与动作基准（2026-12-25，dsh-hpri0 制作，听雨审阅合入）
 
-- 分支 `art/laptop-trampoline-baseline` `343603a` 经听雨核对后以 `--no-ff` 合入 master `86993d9`（基于 `cec99c3`）。规范初稿：[TRAMPOLINE.md](../../docs/TRAMPOLINE.md)；参考目录与文件说明：[trampoline/README.md](baselines/trampoline/README.md)。
+- 分支 `art/laptop-trampoline-baseline` `343603a` 经听雨核对后以 `--no-ff` 合入 master `86993d9`（基于 `cec99c3`）。规范初稿：[蹦床.md](../../docs/蹦床.md)；参考目录与文件说明：[trampoline/README.md](baselines/trampoline/README.md)。
 - manifest 登记 4 项：`BASE-TRAMPOLINE-SCALE-01` 比例与部件参考、`BASE-TRAMPOLINE-GUIDE-01` 连续弹跳示意 GIF、`BASE-TRAMPOLINE-PHASES-01` 六相位图、`BASE-TRAMPOLINE-PARAMS-01` 参数 JSON。听雨实际打开比例参考与六相位图，核对 GIF 560×620、24 帧×50 ms=1200 ms 循环、20 fps；`make_trampoline_reference.py` `py_compile` 通过（字体不可用时回退 Pillow 默认字体，Windows 重生成的文字外观会与提交不同，故未覆盖提交输出）。
 - **当前状态与关系**：这里只有 DeepSeek 的比例/动作示意与制作规范初稿，**不是最终美术稿、关键帧、分层或循环动画**。手机 Codex `tvxgcp`（绘本原画与关键姿势）与笔记本 Codex `tdojo8`（人物/围网/护垫/可变形跳布分层、接触锚点与循环）尚未交付；DeepSeek `tymtvl` 负责审美与运动审阅，Live2D 竖屏与像素简化待后续。旧资产与其他制作全部保留，未被本基准替代；GPT 正式资产交付并验收后再逐项登记并写明版本关系。
 
 ### 滑板车场景比例、装备与运动基准（2026-12-25，dsh-hpri0 制作，听雨审阅合入）
 
-- 分支 `art/laptop-kick-scooter-baseline` `c783640` 经听雨核对后以 `--no-ff` 合入 master `7f300db`（基于 `ec3d795`）。规范初稿：[KICK-SCOOTER.md](../../docs/KICK-SCOOTER.md)；参考目录与说明：[kick-scooter/README.md](baselines/kick-scooter/README.md)。
+- 分支 `art/laptop-kick-scooter-baseline` `c783640` 经听雨核对后以 `--no-ff` 合入 master `7f300db`（基于 `ec3d795`）。规范初稿：[滑板车.md](../../docs/滑板车.md)；参考目录与说明：[kick-scooter/README.md](baselines/kick-scooter/README.md)。
 - manifest 登记 3 项：`BASE-KICKSCOOTER-SCALE-01` 比例与部件参考、`BASE-KICKSCOOTER-PHASES-01` 六相位示意、`BASE-KICKSCOOTER-PARAMS-01` 运动参数 JSON。听雨实际打开比例参考与六相位图，核对前双轮后单轮三轮脚蹬车、140 cm 站姿、车把/踏板/轮径标注与六个相位；`make_kick_scooter_reference.py` `py_compile` 通过（字体不可用时回退默认字体，Windows 重生成文字外观会与提交不同，未覆盖提交输出）。
 - **审阅备注**：比例参考与相位图是侧面平涂示意，人物腿部/护具线条较粗、下肢连接读图不够自然，**不能作为最终美术或关节/护具结构依据**；几何尺寸与运动参数可作后续原画、运动校样与分层的约束。正式美术仍须按 HEAD-ARK55-01 与水粉规范由 GPT 完成。
 - **当前状态与关系**：只有 DeepSeek 比例/相位示意与规范初稿，**不是最终原画、关键帧、分层、运动校样或循环动画**。手机 Codex `ty9ukt`（绘本原画与关键姿势）与笔记本 Codex `tll1t9`（接触运动校样）尚未交付，审阅卡 `tgmqnn` 待前置完成；Live2D 竖屏原地循环与像素简化未验证。旧资产全部保留、未被本基准替代；正式资产交付并验收后再逐项登记并写明版本关系。
 
 ### 摇木马、旋转木马、遥控车与变形玩具基准（2026-12-25，dsh-hpri0 制作，听雨审阅合入）
 
-- 分支 `docs/horse-and-toy-baseline` `20a0382`（含已并入的 `docs/activity-library` `8c0806b` 与合并 `f897344`）经听雨核对后以 `--no-ff` 合入 master `eba96ef`（基于 `088b639`）。规范初稿：[ROCKING-HORSE-CAROUSEL.md](../../docs/ROCKING-HORSE-CAROUSEL.md)（`rocking-horse`／`carousel`）、[RC-CAR-TRANSFORMING-TOY.md](../../docs/RC-CAR-TRANSFORMING-TOY.md)（`rc-car`／`transforming-toy`）；活动库同步写入 [CHARACTER.md](../../docs/CHARACTER.md) 第九节、[PHASE-TWO-BOARD.md](../../docs/PHASE-TWO-BOARD.md) 与 [PROJECT-TIMELINE.md](../../docs/PROJECT-TIMELINE.md)，并保留文档原有内容。
+- 分支 `docs/horse-and-toy-baseline` `20a0382`（含已并入的 `docs/activity-library` `8c0806b` 与合并 `f897344`）经听雨核对后以 `--no-ff` 合入 master `eba96ef`（基于 `088b639`）。规范初稿：[摇木马与旋转木马.md](../../docs/摇木马与旋转木马.md)（`rocking-horse`／`carousel`）、[遥控车与变形玩具.md](../../docs/遥控车与变形玩具.md)（`rc-car`／`transforming-toy`）；活动库同步写入 [角色设定.md](../../docs/角色设定.md) 第九节、[二期制作看板.md](../../docs/二期制作看板.md) 与 [制作时间线.md](../../docs/制作时间线.md)，并保留文档原有内容。
 - manifest 登记 4 项：`BASE-ROCKHORSE-CAROUSEL-REF-01` 摇木马与旋转木马结构参考、`BASE-ROCKHORSE-CAROUSEL-PARAMS-01` 参数、`BASE-RCCAR-TRANSFORMING-TOY-REF-01` 遥控车与变形玩具结构参考、`BASE-RCCAR-TRANSFORMING-TOY-PARAMS-01` 参数。听雨实际打开两张参考图（1280×810 与 1280×780），核对结构区分、尺寸标注与三形态示意；两个生成脚本 `py_compile` 通过（Pillow；字体不可用时回退默认字体，未覆盖提交输出），两个 JSON 可解析。
-- **当前状态与关系**：这里只有 DeepSeek 结构/比例示意与规范初稿，**不是最终原画、关键姿势、分层、结构校样或动画**。GPT 制作卡 `tbs8n5`（摇木马/旋转木马）、`tpc76o`（遥控车）、`tojuxk`（变形玩具）尚未交付，审阅卡 `tqlpcl` 待前置；Live2D 竖屏与像素简化未验证。数字娱乐详细基准由 dsh 在 `tco46d` 制作 `docs/DIGITAL-PLAY.md`，已随后续数字娱乐基准分支交付；旧资产全部保留、未被本基准替代，正式资产交付并验收后再逐项登记并写明版本关系。
+- **当前状态与关系**：这里只有 DeepSeek 结构/比例示意与规范初稿，**不是最终原画、关键姿势、分层、结构校样或动画**。GPT 制作卡 `tbs8n5`（摇木马/旋转木马）、`tpc76o`（遥控车）、`tojuxk`（变形玩具）尚未交付，审阅卡 `tqlpcl` 待前置；Live2D 竖屏与像素简化未验证。数字娱乐详细基准由 dsh 在 `tco46d` 制作 `docs/数字娱乐.md`，已随后续数字娱乐基准分支交付；旧资产全部保留、未被本基准替代，正式资产交付并验收后再逐项登记并写明版本关系。
 
 ### 现代儿童数字娱乐设备、环境与原创界面基准（2026-12-25，dsh 制作，听雨审阅合入）
 
-- 分支 `docs/phone-digital-play-baseline` `12b4822`（含合入 master `4702559` 的 merge `31563b5`）经听雨核对后以 `--no-ff` 合入 master `a018e8c`（基于 `4702559`）。规范：[DIGITAL-PLAY.md](../../docs/DIGITAL-PLAY.md)；参考目录说明：[digital-play/README.md](baselines/digital-play/README.md)。CHARACTER 第九节活动库、PHASE-TWO-BOARD、PROJECT-TIMELINE 与 docs/README 的数字娱乐占位已换成实际入口；AGENTS.md 未改。
+- 分支 `docs/phone-digital-play-baseline` `12b4822`（含合入 master `4702559` 的 merge `31563b5`）经听雨核对后以 `--no-ff` 合入 master `a018e8c`（基于 `4702559`）。规范：[数字娱乐.md](../../docs/数字娱乐.md)；参考目录说明：[digital-play/README.md](baselines/digital-play/README.md)。CHARACTER 第九节活动库、PHASE-TWO-BOARD、PROJECT-TIMELINE 与 docs/README 的数字娱乐占位已换成实际入口；AGENTS.md 未改。
 - manifest 登记 4 项：`BASE-DIGITALPLAY-SCALE-01` 设备同尺度参考、`BASE-DIGITALPLAY-SETUP-01` 四组布置、`BASE-DIGITALPLAY-UI-01` 原创屏幕界面方向、`BASE-DIGITALPLAY-PARAMS-01` 参数 JSON。听雨实际打开三张 1800×1250 PNG，核对设备种类/比例、布置标注与原创界面方向；`make_digital_play_reference.py` `py_compile` 通过（字体缺失时回退默认字体，未覆盖提交输出），参数 JSON 可解析。
-- **桌椅尺度已登记生效**：电脑椅面 38 cm／桌面 60～64 cm（建议 62）／桌下净空 50～55 cm／座深约 30～32 的“较高尺寸变体”，已由家具规范维护者 `dsh-hpri0` 于 2026-12-25 在 [FURNITURE-STYLE.md](../../docs/FURNITURE-STYLE.md) 登记生效（分支 `docs/computer-furniture-variant` `8f31293` 合入 `0b077b1`）。DIGITAL-PLAY.md、digital-play-params.json、SETUP 图登记与数字娱乐 README 的“待确认/不生效”标注均已同步为已生效；现有 30/55 矮玩桌继续有效、不替换，只在电脑/学习桌坐姿场景使用较高变体，不混用。
+- **桌椅尺度已登记生效**：电脑椅面 38 cm／桌面 60～64 cm（建议 62）／桌下净空 50～55 cm／座深约 30～32 的“较高尺寸变体”，已由家具规范维护者 `dsh-hpri0` 于 2026-12-25 在 [道具与家具.md](../../docs/道具与家具.md) 登记生效（分支 `docs/computer-furniture-variant` `8f31293` 合入 `0b077b1`）。数字娱乐.md、digital-play-params.json、SETUP 图登记与数字娱乐 README 的“待确认/不生效”标注均已同步为已生效；现有 30/55 矮玩桌继续有效、不替换，只在电脑/学习桌坐姿场景使用较高变体，不混用。
 - **当前状态与关系**：只有 DeepSeek 基准示意与规范，**不含正式原画、关键姿势、分层、动作、Live2D 模型或像素素材**；首批原画卡 `tvnumq`（codex）与 `tyvy3e`（codex-2）已建、未交付。正式客户端 NOT RUN；旧资产不覆盖，正式资产交付并验收后再逐项登记版本关系。
 
 ### 猫窝和星星毛毯
@@ -107,14 +107,14 @@
 ### 学习与校园生活场景基准（2026-12-25，dsh 制作，听雨审阅合入）
 
 - 分支 `docs/phone-learning-life-baseline` `2a88349`（基于 `docs/whale-park-learning` `6d6bc06`，已在 master `12b71ba`）经听雨核对后以 `--no-ff` 合入 master `9adc163`。规范：[LEARNING-LIFE.md](../../docs/学习与校园.md)（257 行，SHA-256 `c03dbc21…feaa48`）；参考目录与说明：[learning-life/README.md](baselines/learning-life/README.md)。CHARACTER 第十七节末补详细规范链接，PHASE-TWO-BOARD 学习行、PROJECT-TIMELINE 学习条与 docs/README 入口同步；未改 AGENTS.md，未重复改学习/认知年龄定位。
-- manifest 登记 2 项：`BASE-LEARNINGLIFE-REF-01`（`learning-life-reference.png`，1800×1250 RGB PNG，323,973 B，SHA-256 `48be7d38f61264fbf5ac2817a87ddfb07e863a7d6c5dd8d5965be7d021262ac9`）、`BASE-LEARNINGLIFE-PARAMS-01`（`learning-life-params.json`，15,524 B，SHA-256 `5f358576e068d5f33566d4a7e268843bcf2ca5af11caedb0390d8fc365980f2a`）。听雨实际打开基准图，核对椅面38/桌面60～64/净空50～55、台灯距离、首批五景（写作业/阅读/数学计算/科学观察/音乐学习）与学习用品尺寸示意；`make_learning_life_reference.py`（Pillow）`py_compile` 通过，params JSON 可解析、含 43 个场景。
+- manifest 登记 2 项：`BASE-LEARNINGLIFE-REF-01`（`learning-life-reference.png`，1800×1250 RGB PNG，323,973 B，SHA-256 `48be7d38f61264fbf5ac2817a87ddfb07e863a7d6c5dd8d5965be7d021262ac9`）、`BASE-LEARNINGLIFE-PARAMS-01`（`learning-life-params.json`，15,544 B，SHA-256 `2745d940f71ad95915262358382488d8847ba2f2aed60fc77e082c3ec9f108b7`）。听雨实际打开基准图，核对椅面38/桌面60～64/净空50～55、台灯距离、首批五景（写作业/阅读/数学计算/科学观察/音乐学习）与学习用品尺寸示意；`make_learning_life_reference.py`（Pillow）`py_compile` 通过，params JSON 可解析、含 43 个场景。
 - **状态与关系**：这里只有 DeepSeek 基准示意与详细规范初稿，**不是定稿美术、教材/课程标准、动作绑定数据或可发布素材**。首批工作沿用 `tsu3qq`（写作业与数学，codex）、`tm1mpp`（阅读与科学观察，codex-2）、`teados`（音乐学习，codex-27y7d），审阅 `t0q9pb`（dsh-hpri0）；原画、关键姿势、分层、动画、Live2D 与像素均未交付，正式客户端 NOT RUN。家具/数字学习分别复用已生效的 38/60～64 电脑学习桌椅变体与 DIGITAL-PLAY 设备规范；旧资产全部保留、未被本基准替代。另：`dsh` 的并发重复卡 `tp2xoy`、`tnhl4p` 已请看板维护者 codex 标注重复关闭，以 `tsu3qq`/`tm1mpp`/`teados` 为准。
 
 ### 汽车摇摇车静态候选汇入与 README 展示素材清单（2026-12-25，台式机 DeepSeek）
 
 - 旧分支 `art/phone-kiddie-ride-car` 的提交 `91f7205` 原样摘入 main：目录 `kiddie-ride/experiments/2026-12-25-kiddie-ride-car/` 原有骑乘稿、空车 01 两张 1728×2400 PNG，以及总览 `kiddie-ride-car-review.webp`、提示词、生成记录与 `SHA256SUMS`；manifest 登记 `CAND-KIDDIERIDE-CAR-RIDING-01`、`CAND-KIDDIERIDE-CAR-EMPTY-01`。骑乘稿小乐穿经典蓝白服装、胸前有鲸鱼徽章（计入含鲸鱼服装≤30%）；空车稿无人物无鲸鱼。
 - **2026-12-25 `tjkasv` 座舱坐垫统一：** 新增 `kiddie-ride-car-empty-02-seat-blue.png`（1728×2400，5,141,661 B；manifest `CAND-KIDDIERIDE-CAR-EMPTY-02`）及提示词、Seedream 生成记录：只把空车横向坐垫与靠背内芯从暖红改成与骑乘稿一致的柔和灰蓝/石青蓝水彩色，其余车体、轮组、深蓝底座、踏板、投币口/按钮/扬声孔和暖米白纸面保持，无人物无鲸鱼；右下留一处淡水印。空车 01 保留为暖红坐垫对照稿。可交用户确认的静态展示候选为骑乘 01（原图不变）+ 空车 02（均非定稿）；dsh-2 已独立实看空车 02：坐垫蓝与骑乘 01 更一致，车体/方向盘/轮饰/固定底座与暖纸背景保留，无人物无鲸鱼、无新增遮挡，列为蓝色坐垫统一版静态展示候选。两稿均未分层、未动画/机构验收，待用户确认后再排后续。
-- 非鲸鱼 README 展示备选与审阅状态汇总见 [docs/README-SHOWCASE-ASSETS.md](../../docs/README-SHOWCASE-ASSETS.md)（供指定 GPT 主笔选题；不修改根 README 正文与最终选图）。
+- 非鲸鱼 README 展示备选与审阅状态汇总见 [docs/首页选图清单.md](../../docs/首页选图清单.md)（供指定 GPT 主笔选题；不修改根 README 正文与最终选图）。
 
 ## 历史探索归档
 
@@ -221,7 +221,7 @@
 - [现行高清候选](儿童乐园/攀爬网-01.png) · [原始文件与制作记录](playground/climbing-frame/static-local-01/README.md)。证据：[evidence/climbing-foot-repair-2026-12-25/](../../evidence/climbing-foot-repair-2026-12-25/README.md)。分支 `art/laptop-climbing-refine-2026-12-25` `e3c2a4e` 经听雨核对合入。
 - 三份原字节均保留：`WPARK-CLIMB-STATIC-01-ORIG` 原图（1584×2816，6,634,803 B，SHA-256 `91aa0fbd…e78e0ef`，Seedream 5.5；原图左脚鞋下有裸脚错误）、`WPARK-CLIMB-STATIC-01-RAWGPT` 局部修复原始输出（941×1672，2,363,688 B，SHA-256 `1123ccab…f56b58d09`，非高清终稿）、`WPARK-CLIMB-STATIC-01-REFINED` 高清合成版（1584×2816，5,862,305 B，SHA-256 `e4b9583b…14e70043`，已登记 manifest）。
 - 修复方式：以原图为编辑目标做 GPT Image 局部修复，仅将双手、双脚及接触绳四个羽化 ROI 合成回原高清图，其他区域保持原图。dsh-hpri0 实际打开原图/raw/终稿并记录：多余裸脚移除、两腿两脚两鞋，鞋底与横绳接触自然，可见范围手指握绳正常、受力绳轻微形变，角色/服装/构图/场景保留；听雨实看最终图及前后对比，未发现额外裸脚，结论采用其可见范围审阅，遮挡处以原记录为限。
-- 复算：用 `build_refined_composite.py` 在 Windows + Pillow 从原图与 raw 重跑，输出与提交终稿逐像素一致（PNG 编码字节大小略异，未覆盖提交版）；`py_compile` 通过。仅静态修复候选，不是关键姿势、分层或动画；未改结构参考、未开展新结构研究、未改新视觉标志（胸章保留）；原始图与 raw 未覆盖。此次“生成图裸脚重复→GPT 局部修复→原高清图 ROI 合成”的经验写入 [docs/METHODOLOGY.md](../../docs/METHODOLOGY.md) 方法 6。
+- 复算：用 `build_refined_composite.py` 在 Windows + Pillow 从原图与 raw 重跑，输出与提交终稿逐像素一致（PNG 编码字节大小略异，未覆盖提交版）；`py_compile` 通过。仅静态修复候选，不是关键姿势、分层或动画；未改结构参考、未开展新结构研究、未改新视觉标志（胸章保留）；原始图与 raw 未覆盖。此次“生成图裸脚重复→GPT 局部修复→原高清图 ROI 合成”的经验写入 [docs/创作方法论.md](../../docs/创作方法论.md) 方法 6。
 
 ## 说明
 

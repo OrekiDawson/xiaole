@@ -949,7 +949,7 @@ def make_screen_ui_sheet() -> Path:
          size=18, fill=MUTED)
 
     text(d, (50, 1218),
-         "以上为原创界面概念草图；正式屏幕内容须按 docs/DIGITAL-PLAY.md 第五节重绘为暖色水粉绘本质感，不得加入真实品牌、真实游戏或真实歌曲。",
+         "以上为原创界面概念草图；正式屏幕内容须按 docs/数字娱乐.md 第五节重绘为暖色水粉绘本质感，不得加入真实品牌、真实游戏或真实歌曲。",
          size=18, fill=MUTED)
 
     out = OUT / "digital-play-screen-ui-sheet.png"

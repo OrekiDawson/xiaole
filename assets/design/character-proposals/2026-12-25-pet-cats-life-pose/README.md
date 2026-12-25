@@ -4,9 +4,9 @@
 
 ## 参考照片与生成方法
 
-- 新增照片已按原字节归档于 [宠物照片参考目录](../../../baselines/pet-cats/reference/README.md)：
-  - [布丁睡姿 `pudding-sleeping-20261225.jpg`](../../../baselines/pet-cats/reference/pudding-sleeping-20261225.jpg)（现实原型小桔宝）；
-  - [曲奇椅上休息 `cookie-chair-resting-20261225.jpg`](../../../baselines/pet-cats/reference/cookie-chair-resting-20261225.jpg)（现实原型小狸花）。
+- 新增照片已按原字节归档于 [宠物照片参考目录](../../baselines/pet-cats/reference/README.md)：
+  - [布丁睡姿 `pudding-sleeping-20261225.jpg`](../../baselines/pet-cats/reference/pudding-sleeping-20261225.jpg)（现实原型小桔宝）；
+  - [曲奇椅上休息 `cookie-chair-resting-20261225.jpg`](../../baselines/pet-cats/reference/cookie-chair-resting-20261225.jpg)（现实原型小狸花）。
 - 每次请求用两张参考图：新生活姿态照作睡姿/环境与当前个体依据，既有 `pudding-prototype-01.jpg` 或 `cookie-prototype-01.jpg` 作该猫毛色、脸型与体型的补充参考；以暖米白纸面、柔和手绘边缘与短绒毛质感的小乐绘本水粉风为目标。原始照片仅内部设计参考，不在 README 展示。
 - 工具：`tools/seedream/ark_image.py`，`--scope assets`（纯猫咪原画，不出现小鲸童），2K、PNG。提示词与同名生成记录（模型、参考图哈希、尺寸、输出哈希）逐张保存在本目录。共提交四次成功请求：布丁首稿一次、因未达到“前爪遮住眼睛”调整参考图顺序与提示词重试一次；曲奇首稿一次，后在独立审阅建议下以首稿为局部编辑目标补一次眼区“半眯”修正（`-02`；生成记录里的 `edit` 参考哈希对应本目录归档的 `xiaole-cookie-chair-resting-01.png`，临时路径 `tmp/seedream/` 不入库）。
 

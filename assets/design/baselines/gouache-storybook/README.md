@@ -16,4 +16,4 @@
 - 好奇观察积木  `b34c17d6f93fabd4904ab486dc57543d57b83915294ed75b97b561a85e5217da`
 - 玩木制小火车  `96b6279e0ab826dcee82966244265ebf218e49db78eb80a1ed7588ce15377425`
 
-继续制作时参阅[美术规范](../../../../docs/ART-STYLE.md)和[图生图提示词模板](../../../../tools/seedream/gouache-storybook-prompt.txt)。
+继续制作时参阅[美术规范](../../../../docs/美术规范.md)和[图生图提示词模板](../../../../tools/seedream/gouache-storybook-prompt.txt)。

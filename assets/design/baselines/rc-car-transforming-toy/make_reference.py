@@ -110,7 +110,7 @@ d.text((846, 395), "翻头板/烟囱", fill=C["sub"], font=font(13))
 d.text((1010, 395), "展开轮组/尾鳍", fill=C["sub"], font=font(13))
 d.text((655, 700), "顺序示意：小汽车 → 小火车 → 鲸鱼机器人（可逆）；中间态以转轴/折叠/卡扣连接。", fill=C["ink"], font=font(15))
 d.text((655, 726), "不得部件凭空出现/消失或用整体渐变；车长约 20、机器人高约 20～22。", fill=C["ink"], font=font(15))
-d.text((655, 752), "孩子坐木桌前或地垫上，双手操作；结构细节见 docs/RC-CAR-TRANSFORMING-TOY.md。", fill=C["ink"], font=font(15))
+d.text((655, 752), "孩子坐木桌前或地垫上，双手操作；结构细节见 docs/遥控车与变形玩具.md。", fill=C["ink"], font=font(15))
 img.save(ROOT / "rc-car-transforming-toy-reference.png")
 
 params = {

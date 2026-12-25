@@ -1,6 +1,6 @@
 # 遥控车与变形玩具结构参考
 
-2026-12-25 为“小鲸童玩遥控车与变形玩具”场景制作的 DeepSeek 结构/比例示意，**不是定稿美术**。正式原画、关键姿势、分层与动画由 GPT 成员按 [遥控车与变形玩具制作规范](../../../../docs/RC-CAR-TRANSFORMING-TOY.md) 制作，资产英文名分别为 `rc-car`、`transforming-toy`。
+2026-12-25 为“小鲸童玩遥控车与变形玩具”场景制作的 DeepSeek 结构/比例示意，**不是定稿美术**。正式原画、关键姿势、分层与动画由 GPT 成员按 [遥控车与变形玩具制作规范](../../../../docs/遥控车与变形玩具.md) 制作，资产英文名分别为 `rc-car`、`transforming-toy`。
 
 - [rc-car-transforming-toy-reference.png](rc-car-transforming-toy-reference.png)：左侧遥控车与遥控器；右侧小汽车、小火车、鲸鱼机器人三形态示意。
 - [params.json](params.json)：尺寸、遥控器、动作循环与变形部件/顺序约束。

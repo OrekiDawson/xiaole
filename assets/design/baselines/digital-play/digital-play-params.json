@@ -50,9 +50,9 @@
         55
       ],
       "style": "同一暖蜜色橡木套件：低对比宽木纹、圆润边缘、直方桌腿、微撇椅腿、H形横撑；不使用金属、塑料或滚轮办公椅",
-      "status": "已由家具规范维护者于 2026-12-25 在 docs/FURNITURE-STYLE.md 登记生效；桌面高60～64（建议62）、椅面高38、桌下净空50～55、座深约30～32；现有55/30矮玩桌继续有效、不替换。",
+      "status": "已由家具规范维护者于 2026-12-25 在 docs/道具与家具.md 登记生效；桌面高60～64（建议62）、椅面高38、桌下净空50～55、座深约30～32；现有55/30矮玩桌继续有效、不替换。",
       "registered_on": "2026-12-25",
-      "registered_in": "docs/FURNITURE-STYLE.md",
+      "registered_in": "docs/道具与家具.md",
       "desk_height_recommended_cm": 62,
       "seat_depth_cm": [
         30,
@@ -853,14 +853,14 @@
     ]
   },
   "references": [
-    "docs/CHARACTER.md",
-    "docs/ART-STYLE.md",
-    "docs/FURNITURE-STYLE.md",
-    "docs/TRAMPOLINE.md",
-    "docs/KIDDIE-RIDE.md",
-    "docs/PHASE-TWO-BOARD.md",
-    "docs/PROJECT-TIMELINE.md",
-    "docs/NAMING.md",
+    "docs/角色设定.md",
+    "docs/美术规范.md",
+    "docs/道具与家具.md",
+    "docs/蹦床.md",
+    "docs/摇摇车.md",
+    "docs/二期制作看板.md",
+    "docs/制作时间线.md",
+    "docs/仓库命名规范.md",
     "https://www.ykhospital.com.cn/Html/News/Articles/1155.html",
     "https://www.nintendo.com/sg/hardware/switch/modal/specs/body_oled.html",
     "https://learn.microsoft.com/nl-nl/archive/blogs/xboxjapanblog/wireless-controller-phantom-black",
@@ -871,6 +871,6 @@
     "外部尺寸只用于数量级参考，不代表品牌合作、推荐或认证",
     "设备尺寸、桌椅高度、视距和动作节奏为绘本示意值，最终以角色140 cm尺度、画面构图和确认后的设备参考为准",
     "本文件不替代原画、分层、动作、Live2D模型、正式客户端验收或用户逐图审美确认",
-    "电脑桌椅较高尺寸变体已于2026-12-25由家具规范维护者登记生效（docs/FURNITURE-STYLE.md）；现有55/30矮玩桌继续有效"
+    "电脑桌椅较高尺寸变体已于2026-12-25由家具规范维护者登记生效（docs/道具与家具.md）；现有55/30矮玩桌继续有效"
   ]
 }

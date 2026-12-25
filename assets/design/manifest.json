@@ -951,10 +951,10 @@
     {
       "id": "BASE-DIGITALPLAY-PARAMS-01",
       "path": "assets/design/baselines/digital-play/digital-play-params.json",
-      "bytes": 22127,
-      "sha256": "0106bfdfaf4631eccfbf26c0c5c479d562f39f09191c681682effddbdc70b8e0",
+      "bytes": 22141,
+      "sha256": "ecb039e5f2ab207ed9970b53b7b59ea76e2ab0971cb0b1198aece6015baca5b4",
       "status": "数字娱乐设备尺寸、场景、原创界面与动作节奏参数 JSON（参考数据；已同步电脑桌椅变体登记生效）",
-      "note": "约21KB、17个顶层键；含角色140cm、设备尺寸/视距、四类场景清单与优先级、原创界面概念、动作节奏、Live2D/像素建议与参考来源。2026-12-25已把电脑桌椅较高尺寸变体状态更新为家具规范登记生效（docs/FURNITURE-STYLE.md），保留55/30矮玩桌。听雨核对JSON可解析；生成脚本 make_digital_play_reference.py（Pillow，py_compile通过）可复算，字体缺失时回退默认字体，未覆盖提交输出。仅基准示意；正式客户端NOT RUN。"
+      "note": "约21KB、17个顶层键；含角色140cm、设备尺寸/视距、四类场景清单与优先级、原创界面概念、动作节奏、Live2D/像素建议与参考来源。2026-12-25已把电脑桌椅较高尺寸变体状态更新为家具规范登记生效（docs/道具与家具.md），保留55/30矮玩桌。听雨核对JSON可解析；生成脚本 make_digital_play_reference.py（Pillow，py_compile通过）可复算，字体缺失时回退默认字体，未覆盖提交输出。仅基准示意；正式客户端NOT RUN。"
     },
     {
       "id": "BASE-HEAD-DETAIL-01",
@@ -962,7 +962,7 @@
       "bytes": 45810,
       "sha256": "0dcf54ac6fbbaaf0a8f51a3c2741d8a48d4ec696dc66fbe8d85543f858de8ef5",
       "status": "HEAD-ARK55-01 正式全身原画的文档派生面部裁切（528×512 RGB WebP；非新基准、非新生成稿、非定稿）",
-      "note": "从正式原画 seedream55-xiaojingtong-proof.png 裁切，仅供 CHARACTER.md/ART-STYLE 图文示例；点图仍指向原图。听雨实际打开核对为正式头部小呆毛/短发/圆润脸颊/微笑的局部；不替代 HEAD-ARK55-01，也未作为新角色参考。源基准仍 CH-PROP-ARK-55-01 / HEAD-ARK55-01。"
+      "note": "从正式原画 seedream55-xiaojingtong-proof.png 裁切，仅供角色设定和美术规范的图文示例；点图仍指向原图。听雨实际打开核对为正式头部小呆毛/短发/圆润脸颊/微笑的局部；不替代 HEAD-ARK55-01，也未作为新角色参考。源基准仍 CH-PROP-ARK-55-01 / HEAD-ARK55-01。"
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-COOKIE-01",
@@ -999,10 +999,10 @@
     {
       "id": "BASE-LEARNINGLIFE-PARAMS-01",
       "path": "assets/design/baselines/learning-life/learning-life-params.json",
-      "bytes": 15524,
-      "sha256": "5f358576e068d5f33566d4a7e268843bcf2ca5af11caedb0390d8fc365980f2a",
+      "bytes": 15544,
+      "sha256": "2745d940f71ad95915262358382488d8847ba2f2aed60fc77e082c3ec9f108b7",
       "status": "学习与校园生活43个场景及尺度/动作/分工参数 JSON（参考数据）",
-      "note": "15,524 B；约11岁/140cm学习认知定位独立于外貌与娱乐兴趣、家具道具尺寸、43个场景、首批五景、动作节奏、Live2D/像素建议、命名与边界。听雨核对JSON可解析；生成脚本 make_learning_life_reference.py（Pillow，py_compile通过）可复算，未覆盖提交输出。仅基准示意，无正式原画/分层/Live2D/像素，正式客户端NOT RUN。"
+      "note": "15,544 B；约11岁/140cm学习认知定位独立于外貌与娱乐兴趣、家具道具尺寸、43个场景、首批五景、动作节奏、Live2D/像素建议、命名与边界。听雨核对JSON可解析；生成脚本 make_learning_life_reference.py（Pillow，py_compile通过）可复算，未覆盖提交输出。仅基准示意，无正式原画/分层/Live2D/像素，正式客户端NOT RUN。"
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-ORIG",
@@ -1148,7 +1148,7 @@
       "bytes": 6080497,
       "sha256": "29be217e661de9e926a8bb9d4ae8abd9d5a8c9671dea725f0a3da0beb75131b5",
       "status": "毛绒玩具首批独立静态原画候选（待用户确认）",
-      "note": "小熊：暖棕短绒、圆耳、软腹、经典泰迪；独立静态原画候选。2048×2048 水粉纸面，无人物/猫/文字/品牌；与垂耳兔同等普通收藏成员，已有毛绒鲸鱼保留普通成员。现行规范 docs/PLUSH-TOYS.md；毛绒短绒/缝线/填充软感成立，DeepSeek实看通过候选。合规AI标识保留；透明分层与场景动画待后续。"
+      "note": "小熊：暖棕短绒、圆耳、软腹、经典泰迪；独立静态原画候选。2048×2048 水粉纸面，无人物/猫/文字/品牌；与垂耳兔同等普通收藏成员，已有毛绒鲸鱼保留普通成员。现行规范 docs/毛绒玩具.md；毛绒短绒/缝线/填充软感成立，DeepSeek实看通过候选。合规AI标识保留；透明分层与场景动画待后续。"
     },
     {
       "id": "PLUSH-BUNNY-01",
@@ -1156,7 +1156,7 @@
       "bytes": 5553154,
       "sha256": "49714395becf32e0d0eb9f060edb2f32e5c7a8c9b084e478af79afd1bac5d709",
       "status": "毛绒玩具首批独立静态原画候选（待用户确认）",
-      "note": "垂耳兔：奶油白短绒、长垂耳、软四肢、原创柔软毛绒设计；独立静态原画候选。2048×2048 水粉纸面，无人物/猫/文字/品牌；与垂耳兔同等普通收藏成员，已有毛绒鲸鱼保留普通成员。现行规范 docs/PLUSH-TOYS.md；毛绒短绒/缝线/填充软感成立，DeepSeek实看通过候选。合规AI标识保留；透明分层与场景动画待后续。"
+      "note": "垂耳兔：奶油白短绒、长垂耳、软四肢、原创柔软毛绒设计；独立静态原画候选。2048×2048 水粉纸面，无人物/猫/文字/品牌；与垂耳兔同等普通收藏成员，已有毛绒鲸鱼保留普通成员。现行规范 docs/毛绒玩具.md；毛绒短绒/缝线/填充软感成立，DeepSeek实看通过候选。合规AI标识保留；透明分层与场景动画待后续。"
     },
     {
       "id": "CH-PROP-BODYSTANDARD-01",
@@ -1172,7 +1172,7 @@
       "bytes": 5677419,
       "sha256": "2b921cd2be7c837db7b062a56be5022af3b368c82e4c7e7e573d4254745d238f",
       "status": "历史横式木箱初稿：与用户2026-12-25附件（竖式八音琴）外观不符，不采用为现行外观/最终交互基准；原图、旧层/预演保留历史",
-      "note": "彩虹八音手敲琴 eight-note-glockenspiel：原木梯形底架/共鸣箱、八片不同长度彩虹金属音板由低到高（红橙黄绿青蓝靛紫）、双钉+毡垫振动空间、两根原木琴槌圆彩头；Seedream assets首轮2496×1664，DeepSeek实际实看通过首轮候选，无人物猫文字品牌；未分层/动画/音频验收。规范docs/MUSIC-TOYS.md。 2026-12-25用户提供竖式婴儿八音手敲琴实拍附件后，本横式稿仍保留历史，不继续作现行外观；新对齐候选见PROP-GLOCKENSPIEL-02。"
+      "note": "彩虹八音手敲琴 eight-note-glockenspiel：原木梯形底架/共鸣箱、八片不同长度彩虹金属音板由低到高（红橙黄绿青蓝靛紫）、双钉+毡垫振动空间、两根原木琴槌圆彩头；Seedream assets首轮2496×1664，DeepSeek实际实看通过首轮候选，无人物猫文字品牌；未分层/动画/音频验收。规范docs/音乐玩具.md。 2026-12-25用户提供竖式婴儿八音手敲琴实拍附件后，本横式稿仍保留历史，不继续作现行外观；新对齐候选见PROP-GLOCKENSPIEL-02。"
     },
     {
       "id": "PROP-GLOCKENSPIEL-EMPTY-BODY-01",
@@ -1188,7 +1188,7 @@
       "bytes": 6419087,
       "sha256": "e943b1b98d48410ec9dc02abb7f09f6565509c8bbd8b36bd1512884f9f722357",
       "status": "首轮静态稿不通过待局部精修：键床仅约12黑键/非标准2+3组序，非32/37键；琴盒内长不足；仅其余散件材质/造型通过，不作合格资产或指法依据",
-      "note": "melodica首轮：dsh-2独立逐键实看黑键约12、排列2-2-3-2-3、白键约19–20未精确；既非37键(22白+15黑)也非32键(19白+13黑)，此前疑似37键级已撤回；须选定32/37后GPT局部重排键床；琴盒内长明显小于琴体需放大/内衬槽；其余蓝色琴身/短嘴/盘曲导管长嘴/谱架简谱/笔记本铅笔橡皮/暖纸水粉成立无品牌。原稿保留历史，不作动画/指法依据。规范docs/MELODICA.md。"
+      "note": "melodica首轮：dsh-2独立逐键实看黑键约12、排列2-2-3-2-3、白键约19–20未精确；既非37键(22白+15黑)也非32键(19白+13黑)，此前疑似37键级已撤回；须选定32/37后GPT局部重排键床；琴盒内长明显小于琴体需放大/内衬槽；其余蓝色琴身/短嘴/盘曲导管长嘴/谱架简谱/笔记本铅笔橡皮/暖纸水粉成立无品牌。原稿保留历史，不作动画/指法依据。规范docs/口风琴.md。"
     },
     {
       "id": "PROP-HYBRID-GAME-CONSOLE-01",
@@ -1204,7 +1204,7 @@
       "bytes": 5661687,
       "sha256": "2c865889440314be77cb926fea57e7675c84b04c1dbdde32ab783244c5b559cc",
       "status": "现行全黑8英寸修长外观首轮候选（DeepSeek实看：主机主体成立；握把似鼠标/底座过小待局部精修；待用户确认）",
-      "note": "全黑修长混合主机修订首稿：机身+左右手柄+包/充电/底座/握把大体黑色；薄边大屏屏占主体、双柄窄，优于旧01；原创卡丁车屏幕无品牌；问题：下中握把像鼠标无滑轨、右下TV底座过小不像能容纳27cm主机、支架细节未现；不视为定稿。规范docs/HYBRID-GAME-CONSOLE.md；旧01历史不采用。"
+      "note": "全黑修长混合主机修订首稿：机身+左右手柄+包/充电/底座/握把大体黑色；薄边大屏屏占主体、双柄窄，优于旧01；原创卡丁车屏幕无品牌；问题：下中握把像鼠标无滑轨、右下TV底座过小不像能容纳27cm主机、支架细节未现；不视为定稿。规范docs/混合游戏主机.md；旧01历史不采用。"
     },
     {
       "id": "PROP-GLOCKENSPIEL-02",
@@ -1407,7 +1407,7 @@
       "carousel"
     ],
     "chinese_name": "摇摇车",
-    "record": "docs/NAMING.md；本次已把 assets/design/rocking-ride 更名为 assets/design/kiddie-ride，结构文件改为 kiddie-ride-d2-structure-r2.svg/.png，保留结构 ID RIDE-D2-R2-01 与历史提交/Release。"
+    "record": "docs/仓库命名规范.md；本次已把 assets/design/rocking-ride 更名为 assets/design/kiddie-ride，结构文件改为 kiddie-ride-d2-structure-r2.svg/.png，保留结构 ID RIDE-D2-R2-01 与历史提交/Release。"
   },
   "seedream_tooling_2026_12_25": {
     "status": "tzuzml 完成；已归档到正式仓库",
@@ -1478,9 +1478,9 @@
     "locking": "最终成果经用户确认后锁定版本，作为后续 Live2D 分层及动画制作的正式素材",
     "fallback": "若GPT Image接口暂不可用，继续推进其他可执行任务，不购买额外服务，不阻塞项目",
     "docs": [
-      "docs/ART-STYLE.md 第八节",
-      "docs/CHARACTER.md 第十五节",
-      "docs/PROJECT-TIMELINE.md"
+      "docs/美术规范.md 第八节",
+      "docs/角色设定.md 第十五节",
+      "docs/制作时间线.md"
     ],
     "gpt_provider": "KimiArena Provider（当前已经配置）",
     "validation_plan": "Codex扩展Python工具支持KimiArena GPT Image图生图及编辑；先以一次实际图像编辑验证接口可用性，成功后再投入正式制作，避免重复消耗额度",

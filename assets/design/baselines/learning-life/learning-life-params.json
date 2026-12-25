@@ -183,13 +183,13 @@
     "reuse": ["HEAD-ARK55-01", "DIGITAL-PLAY 设备资产", "FURNITURE-STYLE 电脑/学习桌变体与木材基准", "pudding/cookie 猫咪资产", "既有电子琴/歌本/合唱与音乐资产（避免重复）"]
   },
   "references": [
-    "docs/CHARACTER.md",
-    "docs/ART-STYLE.md",
-    "docs/FURNITURE-STYLE.md",
-    "docs/DIGITAL-PLAY.md",
-    "docs/NAMING.md",
-    "docs/PHASE-TWO-BOARD.md",
-    "docs/PROJECT-TIMELINE.md",
+    "docs/角色设定.md",
+    "docs/美术规范.md",
+    "docs/道具与家具.md",
+    "docs/数字娱乐.md",
+    "docs/仓库命名规范.md",
+    "docs/二期制作看板.md",
+    "docs/制作时间线.md",
     "用户 2026-12-25 小鲸童学习与校园生活场景要求"
   ],
   "limits": [

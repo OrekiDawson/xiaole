@@ -5,7 +5,7 @@ Pillow 生成：
   kick-scooter-motion-phases.png    蹬地—离地—收脚—滑行—减速—停车六相位
   kick-scooter-motion-params.json   尺寸、动作相位、车轮/地面/接触参数
 
-示意参考不是最终美术；原画、关键姿势、分层与动态由 GPT 成员按 docs/KICK-SCOOTER.md 制作。
+示意参考不是最终美术；原画、关键姿势、分层与动态由 GPT 成员按 docs/滑板车.md 制作。
 """
 
 import json

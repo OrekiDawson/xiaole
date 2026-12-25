@@ -10,7 +10,7 @@
 
 <p><a href="review/kiddie-ride-d2-motion-study.gif"><img src="review/kiddie-ride-d2-motion-study.gif" alt="R2 偏心盘和连杆从启动、稳定摇摆到减速停稳的历史无声预览" width="460"></a></p>
 
-**历史运动预演。** 观察曲柄、连杆和乘坐锚点如何随相位连续变化。新版分层画源候选见[摇摇车制作规范](../../../../../docs/KIDDIE-RIDE.md#八水粉骑乘稿与结构参考)。
+**历史运动预演。** 观察曲柄、连杆和乘坐锚点如何随相位连续变化。新版分层画源候选见[摇摇车制作规范](../../../../../docs/摇摇车.md#八水粉骑乘稿与结构参考)。
 
 [无声运动预览](review/kiddie-ride-d2-motion-study.gif) · [三个相位对照](review/kiddie-ride-d2-motion-study.png) · [逐帧坐标](review/kiddie-ride-d2-motion-study.json)
 
