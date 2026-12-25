@@ -1144,7 +1144,7 @@
     },
     {
       "id": "PLUSH-BEAR-01",
-      "path": "assets/design/plush-toys/plush-bear-01/plush-bear-01.png",
+      "path": "assets/design/毛绒玩具/小熊原画01.png",
       "bytes": 6080497,
       "sha256": "29be217e661de9e926a8bb9d4ae8abd9d5a8c9671dea725f0a3da0beb75131b5",
       "status": "毛绒玩具首批独立静态原画候选（待用户确认）",
@@ -1152,7 +1152,7 @@
     },
     {
       "id": "PLUSH-BUNNY-01",
-      "path": "assets/design/plush-toys/plush-bunny-01/plush-bunny-01.png",
+      "path": "assets/design/毛绒玩具/垂耳兔原画01.png",
       "bytes": 5553154,
       "sha256": "49714395becf32e0d0eb9f060edb2f32e5c7a8c9b084e478af79afd1bac5d709",
       "status": "毛绒玩具首批独立静态原画候选（待用户确认）",
