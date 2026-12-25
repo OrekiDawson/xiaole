@@ -26,6 +26,8 @@
 - `kiddie-ride-start.motion3.json`：启动动作
 - `kiddie-ride-stop.motion3.json`：停止动作
 
+- **车型变体（2026-12-25 用户明确）**：小汽车款使用 `kiddie-ride-car`，如 `kiddie-ride-car-concept.png`、`kiddie-ride-car-side-view.png`、`kiddie-ride-car-mechanism.png`、`kiddie-ride-car-rocking-loop.motion3.json`；通用前缀仍为 `kiddie-ride`，汽车款文件和资产不得覆盖或改名已有鲸鱼款 `kiddie-ride` 资产；未来车型（小飞机、小火车、小巴士等）在 `kiddie-ride` 前缀下另用清晰变体名。
+
 不得以下列词语代替投币式儿童摇摇车：`rocking horse`、`rocking chair`、`rocking car`、`swing car`、`bumper car`、`carousel`。它们分别对应其他玩具、家具或游乐设施，不是本项目摇摇车的标准名称。
 
 执行要求：
