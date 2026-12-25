@@ -96,7 +96,7 @@ python3 verify_ride_musicbox.py
 
 ## 分支与交接
 
-- 本地工作分支：`art/laptop-kiddie-ride-rhythm`
+- 工作分支：`art/laptop-kiddie-ride-rhythm`，已推送至 origin 同名分支
 - 基线：主仓库 `faeeff1`（登记 D2 无声运动校样与骑乘绑定锚点参考）
 - 本目录只包含本卡新增文件；尚未并入 `master`，未登记 manifest 与项目时间线，待听雨审阅后处理。
 - 生成与验证设备：Oreki-Laptop（Ubuntu，DSH Go 2.3.0），笔记本 DeepSeek「玄武」。
