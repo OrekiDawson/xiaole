@@ -1,46 +1,38 @@
-# 小乐文档导览
+# 翻开小乐的创作分册
 
-这里放小乐的设定、决定、验收与发布说明。想先看看这个孩子和他的小车，请回到仓库首页 [README](../README.md)。
-
-> **现行名称**：小乐（Xiaole）；原名小鲸童（Deepy Boy）仅用于历史版本、历史提交、归档素材与历史发布记录。GitHub 仓库现为 `OrekiDawson/xiaole`，默认分支为 `main`；旧仓库链接由 GitHub 重定向；历史发布与旧下载保留。历史记录中的 `master` 指迁移前的旧默认分支。品牌主题：童年、快乐、好奇心与陪伴。小乐儿童乐园（Xiaole Playground，原小鲸鱼儿童乐园）与“小乐的玩具屋”是现行生活空间名称；未来绘本系列可用“小乐的童年”。
+小乐有一摞衣服、两只猫，还有几件总想多玩一会儿的玩具。想先看画，可以回到[仓库首页](../README.md)。想接着做一幅画、一个道具或一段动作，从[总纲《任务书》](../任务书.md)找阶段目标，再翻到对应分册。分册中的现行创作要求、待制作内容、阶段目标和交付要求与总纲同样有效。
 
 [![绘本里的小乐坐在木凳上，怀里抱着毛绒鲸鱼](../assets/design/character-proposals/2026-12-25-plush-whale-idle/review/plush-whale-full.webp)](../assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaole-plush-whale-idle-01.png)
 
-抱鲸鱼是现行绘本画风的场景参考。点图可看高清原画。
+木凳、纸面与玩偶一起构成画风参考，点图看高清原画。
 
-## 项目约定
+## 先认一认小乐
 
-- [项目长期规则](../AGENTS.md)记录统一角色定位、README 主笔和日常更新流程。
-- [方法论与证据索引](METHODOLOGY.md)：渐进维护的方法、失败经验、适用条件和复用流程；链接现有 `evidence/`、详细规范与 `tools/`/测试，不复制证据。
-- [任务书](../任务书.md)记录阶段任务与制作要求。
-- [二期制作看板](PHASE-TWO-BOARD.md)记录制作依赖和交接约定。
+[角色分册](CHARACTER.md)收有小乐的正式原画、正侧背与坐姿参考，也写他怎样学习、玩耍和与两只猫相处。[美术分册](ART-STYLE.md)管水粉、光线、衣柜、分层与局部精调。桌沿、凳面和木头玩具使用[家具分册](FURNITURE-STYLE.md)的共用画法，可以对照[纸面与木色参考](../assets/design/baselines/background-and-props/README.md)。其他专门问题可从[角色分册的专业导航](CHARACTER.md#七专业规范导航)找入口。
 
-- [角色设定](CHARACTER.md)：小乐的身份、年龄/身高、正式外貌基准、服饰审美、性格、兴趣、认知水平、宠物关系与核心设计原则（只保留角色核心；具体制作见各专业规范）。
-- [专业规范导航](CHARACTER.md#七专业规范导航)：角色文档末的规范职责表，快速定位美术、场景、活动、宠物、学习、生活、制作与版本规范。
-- [美术规范](ART-STYLE.md)：正式画风、145 cm 尺度、经典蓝白与独立衣柜服装、固定头部基准、独立视觉标志、场景背景/道具材质与 Seedream 5.5 × GPT Image 定稿工作流。
-- [童趣活动、动作与互动规范](PLAY-ACTIVITIES.md)：玩具文化、长期活动库、动作示例、儿歌/音乐、陪伴互动与 AI 工作状态中的童趣表现。
-- [道具与家具美术基准](FURNITURE-STYLE.md)：桌椅与木制道具共用的木材色板、笔触、木纹、边缘、光影和儿童家具套件。
-- [背景与家具参考图](../assets/design/baselines/background-and-props/README.md)：暖米白纸面背景、家具造型和木材色板的实际参考图与测量方法。
-- [摇摇车制作规范](KIDDIE-RIDE.md)：结构组成、R2 到 R3 的摆动幅度候选、整周间隙检查、动态预览和小乐乘坐随动。
-- [蹦床场景制作规范](TRAMPOLINE.md)：圆形儿童蹦床的尺寸、部件、配色、连续弹跳动作、分层与 Live2D/像素简化要求。
-- [现代儿童数字娱乐活动规范](DIGITAL-PLAY.md)：手机、平板、电脑、游戏主机的真实尺度与握持、动作与情绪、原创屏幕内容、可复用设备素材及 Live2D/像素要求。
-- [小乐儿童乐园规范](PLAYGROUND.md)：乐园命名、首期海洋/鲸鱼主题与积木/风车等可扩展子主题，滑梯、秋千、跷跷板、攀爬、海洋球池、淘气堡、弹簧摇摇马及电动设施的结构、尺度与资产。
-- [学习与校园生活场景规范](LEARNING-LIFE.md)：约 11 岁小学生的作业、阅读、数学、科学观察、艺术与音乐学习、数字学习、校园与学习用品。
-- [常驻宠物猫规范](PET-CATS.md)：布丁、曲奇的原型、美术衔接、行为库、互动场景、用品与独立资产。
-- [童年生活体系规范](CHILDHOOD-LIFE.md)：日常自理、饮食、体育户外、出游、手工收藏、节日、情绪、社会交往、生活空间与未来生活。
-- [滑板车场景制作规范](KICK-SCOOTER.md)：前双轮后单轮三轮脚蹬滑板车的尺寸、装备、蹬地—滑行—停车动作、原地循环与完整位移、分层与像素简化要求。
-- [摇木马与旋转木马制作规范](ROCKING-HORSE-CAROUSEL.md)：传统木制摇木马与游乐场旋转木马的结构、比例、运动、与投币摇摇车的区分及分层/像素要求。
-- [遥控车与变形玩具制作规范](RC-CAR-TRANSFORMING-TOY.md)：原创遥控汽车与三形态变形玩具的结构、接触、动作、变形约束和分层/像素要求。
-- [仓库命名规范](NAMING.md)：摇摇车统一英文名 Kiddie Ride、文件与程序命名、禁用术语及本次已落实的更名。
-- [跨设备文件传输与协作](COLLABORATION-TRANSFER.md)：传输方式优先级、Base64 备用规范、原始资产保护及已验证的传输案例。
-- [制作、协作、资产与发布规范](PRODUCTION.md)：制作分工与审阅、生图工具、版本/资产管理、保留与发布、文档许可、任务看板/时间线维护及多 Agent 协作。
-- [项目时间线](PROJECT-TIMELINE.md)：重要决定、路线变化、成果与当前阻塞。
+## 从书桌走到玩具地毯
 
-## 发布说明
+[童年生活](CHILDHOOD-LIFE.md)写家里、学校、出游和过节，[学习与校园](LEARNING-LIFE.md)写翻书、作业、观察和集体活动。[布丁和曲奇](PET-CATS.md)有自己的动作、休息处和生活用品。
 
-- [Live2D 预发布候选 v1.2.0-rc.1](releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)
-- [Live2D 预发布候选 v1.1.0-rc.1](releases/RELEASE-LIVE2D-v1.1.0-rc.1.md)
-- [像素桌宠 v1.0.0](releases/RELEASE-v1.0.0.md)
+- [童趣活动](PLAY-ACTIVITIES.md)串起玩具、陪伴、儿歌和动作，配合[毛绒玩具](PLUSH-TOYS.md)、[遥控车与变形玩具](RC-CAR-TRANSFORMING-TOY.md)分册取用。
+- [音乐玩具](MUSIC-TOYS.md)收八音手敲琴的造型与敲击要求，[口风琴](MELODICA.md)接到小乐的校园排练与合奏。
+- [数字娱乐](DIGITAL-PLAY.md)画手机、平板、电脑与游戏场景，[混合游戏主机](HYBRID-GAME-CONSOLE.md)写同一台设备怎么在手上、桌上和电视旁使用。
+
+## 去乐园玩一会儿
+
+[小乐儿童乐园](PLAYGROUND.md)有滑梯、秋千、攀爬和球池，设备动起来时看各自的结构和落点。[摇摇车](KIDDIE-RIDE.md)分开记鲸鱼和经典汽车两款及机械预演，[蹦床](TRAMPOLINE.md)画落脚与回弹，[滑板车](KICK-SCOOTER.md)画蹬地、滑行和停车，[摇木马与旋转木马](ROCKING-HORSE-CAROUSEL.md)各有骑法。
+
+## 画稿怎样交接
+
+[协作手册](../AGENTS.md)写长期创作与协作原则，[制作分册](PRODUCTION.md)写审阅、原画与版本交接、许可与发布，以及[怎样按主题维护任务书](PRODUCTION.md#任务书与分册的维护)。[制作时间线](PROJECT-TIMELINE.md)记录重要决定、关键成果与未来里程碑，实时进度以蜂巢看板为准，[二期看板记录](PHASE-TWO-BOARD.md)留作依赖和交接参考。工具和可复用做法见[方法与证据索引](METHODOLOGY.md)、[仓库命名](NAMING.md)及[跨设备协作](COLLABORATION-TRANSFER.md)。
+
+## 历史发行记录
+
+当前名称是小乐（Xiaole），主题为童年、快乐、好奇心与陪伴。小乐儿童乐园（Xiaole Playground）和“小乐的玩具屋”是现行生活空间，“小乐的童年”可作未来绘本系列名。仓库为 `OrekiDawson/xiaole`，默认分支 `main`。小鲸童（Deepy Boy）、旧仓库链接和旧默认分支 `master` 可在历史记录中遇到。下列说明保留历史版本和验收路径，旧 GitHub Release 和 Tag 已撤下；新版正式验收并获准发布后恢复下载入口。
+
+- [Live2D 历史候选 v1.2.0-rc.1](releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)
+- [Live2D 历史候选 v1.1.0-rc.1](releases/RELEASE-LIVE2D-v1.1.0-rc.1.md)
+- [第一代像素桌宠 v1.0.0](releases/RELEASE-v1.0.0.md)
 
 ## 验收与状态
 
