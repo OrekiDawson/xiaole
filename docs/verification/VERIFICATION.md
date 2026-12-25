@@ -65,9 +65,9 @@ PASS static check complete: 22 animations, 22 sheets, 23 zip entries
 
 ### 2.6 仓库与发布（完成情况）
 
-- 私有仓库：<https://github.com/OrekiDawson/deepy-boy>；`v1.0.0` tag 与 Release 资产 `xiaojingtong.zip`（可选加预览图）。
+- 私有仓库：<https://github.com/OrekiDawson/deepy-boy>；`v1.0.0` 历史发行包 `xiaojingtong.zip` 保存在仓库。
 - 检查仓库为私有、未上传 API Key/凭据/会话日志/用户数据；提交说明使用简体中文。
-- Release 页面：<https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.0.0>（具体附件名/大小以下载页为准；即 `ASSET-MANIFEST.md` 所列 ZIP）。
+- 原 `v1.0.0` Release 与 Tag 已删除。历史包的名称与大小见 `ASSET-MANIFEST.md`。
 
 ## 3. 未执行 / 未通过验证的项目
 

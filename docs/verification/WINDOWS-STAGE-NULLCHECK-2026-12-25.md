@@ -21,7 +21,7 @@
 
 **高度支持、但缺运行时堆栈的根因**：DSH Go 2.3.0+12230019 的 Windows 构建没有为 `webview_flutter` 提供/注册 Windows 平台实现；`CompanionStage._start` 在 `WebViewController(...)` 构造时走到 `PlatformWebViewController` 的 `WebViewPlatform.instance!`，产生 `Null check operator used on a null value`。这能同时解释：导入与伙伴名单切换正常、两角色都在舞台初始化阶段失败、错误文字完全一致、WebView2 Runtime 已在机、模型包结构检查与 AVD 单页通过。
 
-**未直接证明的部分**：未能从 release 构建取得异常堆栈或源码行号，也没有在不改客户端/不重新构建的前提下做断点复现。因此不写成“运行时逐行已证”的最终根因；若上游要修复，应在 Windows 构建补齐 WebView2 平台实现（或提供非 WebView 的舞台后备）后再实机复验。当前无需改 DSH Go 配置或本项目的 Live2D 模型；`v1.1.0-rc.1` 继续保持预发布，Windows 舞台验收仍为 FAIL。
+**未直接证明的部分**：未能从 release 构建取得异常堆栈或源码行号，也没有在不改客户端/不重新构建的前提下做断点复现。因此不写成“运行时逐行已证”的最终根因；若上游要修复，应在 Windows 构建补齐 WebView2 平台实现（或提供非 WebView 的舞台后备）后再实机复验。当前无需改 DSH Go 配置或本项目的 Live2D 模型；`v1.1.0-rc.1` 留作历史候选，Windows 舞台验收仍为 FAIL。
 
 ## 复查来源
 

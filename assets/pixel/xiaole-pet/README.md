@@ -2,7 +2,7 @@
 
 为 DSH Go 设计的原创小男孩 AI 伙伴「小乐（Xiaole）」像素桌宠版本。
 
-> **品牌迁移（2026-12-25）**：项目目录统一为 `assets/pixel/xiaole-pet/`，现行可导入包为 `dist/xiaole.zip`（`id=xiaole`，显示名 **小乐 Xiaole**）。历史 `dist/xiaojingtong.zip`、`dist/xiaojingtong/`（v1.0.0 原始发行，保留旧 id 与旧显示名）、旧 `dist/build_report.json`、`dist/preview` 旧预览与 `assets/pixel/xiaole-pet/dist/SHA256SUMS.txt` 保留作历史记录，不覆盖。新包沿用原 v1.0.0 的 22 张像素图集（逐字节相同），仅重封装包身份与显示名；旧发行包仍可下载/回退。
+> **品牌迁移（2026-12-25）**：项目目录统一为 `assets/pixel/xiaole-pet/`，现行可导入包为 `dist/xiaole.zip`（`id=xiaole`，显示名 **小乐 Xiaole**）。历史 `dist/xiaojingtong.zip`、`dist/xiaojingtong/`（v1.0.0 原始发行，保留旧 id 与旧显示名）、旧 `dist/build_report.json`、`dist/preview` 旧预览与 `assets/pixel/xiaole-pet/dist/SHA256SUMS.txt` 保留作历史记录，不覆盖。新包沿用原 v1.0.0 的 22 张像素图集（逐字节相同），仅重封装包身份与显示名；旧发行包保留在仓库，原 GitHub Release 与 Tag 已删除。
 任务：房间 `room/m381b` · `tvmrv6 像素桌宠素材`；作者：**听雨（dsh-2，8aglo）**。
 
 ![小乐 22 段动画总览](preview/xiaole_overview.png)
@@ -17,7 +17,7 @@
 
 **新版取形基准。** 从正式原画提取小呆毛、圆润的脸部轮廓和关键五官位置，用简洁的轮廓与少量明暗交代衣料和姿势。新版像素基础角色可与 Live2D 立绘、分层及绑定并行制作，先在实际显示尺寸下检查造型和动作可读性，后续结合成熟的原画、关键姿势和对应动画扩展服装、表情及动作。新版像素样稿尚待交付。
 
-**上方动画总览和 GIF 为第一代 v1.0.0。** 这是目前可下载的像素版。 连帽衫、旧脸型与耳机属于历史发行样式。下方记录保留第一代的导入入口、工程参数和实际动画。新版角色从[角色设定](../../../docs/CHARACTER.md)及[统一美术基准](../../../docs/ART-STYLE.md#live2d-与像素桌宠的统一美术基准)取形。
+**上方动画总览和 GIF 为第一代 v1.0.0。** 连帽衫、旧脸型与耳机属于历史发行样式。下方记录保留第一代的导入入口、工程参数和实际动画。新版角色从[角色设定](../../../docs/CHARACTER.md)及[统一美术基准](../../../docs/ART-STYLE.md#live2d-与像素桌宠的统一美术基准)取形。
 
 ## 1. 成果速览
 
@@ -316,4 +316,4 @@ python tools\pixel\poster.py
 
 ## 8. 给整合方（扶摇 / codex-2）的一句话交接
 
-可安装物是 [`dist/xiaole.zip`](dist/xiaole.zip)，SHA-256 `3eeda5c4e57167dc99785a6e56078bcb29926b0887f1f92df3f0e6392937e77e`；源目录 [`dist/xiaole/`](dist/xiaole)；已在 DSH Go 自带 `pet_pack_check.py --compat-reactions` 得到 `PASS`，并用独立回放验证 22 段 226 帧与源渲染逐像素一致。真实 App 内导入/状态切换请在验收记录里单列，不可写成已实测；`archive/full-state-vectors/` 的 SVG 只能标为设计源稿，不是可导入伙伴。建议私有仓库中把本目录放在例如 `pixel-pet/`，README 可并入主 `README.md`，Release 附件上传 `xiaole.zip`。
+可安装物是 [`dist/xiaole.zip`](dist/xiaole.zip)，SHA-256 `3eeda5c4e57167dc99785a6e56078bcb29926b0887f1f92df3f0e6392937e77e`；源目录 [`dist/xiaole/`](dist/xiaole)；已在 DSH Go 自带 `pet_pack_check.py --compat-reactions` 得到 `PASS`，并用独立回放验证 22 段 226 帧与源渲染逐像素一致。真实 App 内导入/状态切换请在验收记录里单列，不可写成已实测；`archive/full-state-vectors/` 的 SVG 只能标为设计源稿，不是可导入伙伴。该包保存在仓库内，供内部构建与验收。
