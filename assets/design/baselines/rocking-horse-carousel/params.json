@@ -1,0 +1,41 @@
+{
+  "rocking-horse": {
+    "saddle_height_cm": 58,
+    "handle_height_cm": 88,
+    "overall_height_cm": 105,
+    "body_length_cm": 120,
+    "width_cm": 36,
+    "rocker_arc_length_cm": 130,
+    "rocker_radius_cm": 120,
+    "rock_angle_deg": [
+      -8,
+      12
+    ],
+    "cycle_s": [
+      1.8,
+      2.2
+    ],
+    "drive": "孩子重心前后转移",
+    "floor_contact": "摇板弧段与地面连续滚动"
+  },
+  "carousel": {
+    "platform_diameter_cm": 330,
+    "platform_height_cm": 40,
+    "total_height_cm": 280,
+    "pole_height_cm": 180,
+    "seat_above_platform_cm": 85,
+    "horses": 6,
+    "rise_cm": 12,
+    "rotation_rpm": [
+      3,
+      5
+    ],
+    "revolution_s": [
+      12,
+      20
+    ],
+    "bob_per_revolution": 1,
+    "drive": "电机经中心轴带动平台；顶棚曲柄/凸轮驱动木马和立杆上下"
+  },
+  "distinction": "摇木马无电机/投币/旋转；旋转木马平台绕中心轴旋转且木马上下；投币摇摇车为固定底座、单车身俯仰、曲柄连杆，不旋转平台。"
+}
