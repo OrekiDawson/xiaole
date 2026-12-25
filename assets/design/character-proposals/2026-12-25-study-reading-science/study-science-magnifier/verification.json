@@ -1,0 +1,47 @@
+{
+  "source": "study-science-magnifier-01.png",
+  "source_sha256": "1b96db6db9a7af49b3d4bee871b2afaea19703ee1046c6d79b20c7aae9b5ac2b",
+  "candidate": "study-science-magnifier-01-optics.png",
+  "candidate_sha256": "c0edfcf3e487146c25ba84ef0fec341995aaa3739b7176da08c665c1c3e3f54c",
+  "mask": "study-science-magnifier-01-optics-mask.png",
+  "canvas": [
+    1664,
+    2496
+  ],
+  "changed_pixels": 117149,
+  "changed_outside_mask": 0,
+  "recomposed_exactly": true,
+  "key_pose": "magnifier_observe",
+  "contact_crop": [
+    305,
+    790,
+    925,
+    1240
+  ],
+  "approximate_anchor_points": {
+    "handle_grip": [
+      425,
+      954
+    ],
+    "lens_center": [
+      568,
+      1002
+    ],
+    "sample_center": [
+      530,
+      1116
+    ],
+    "notebook_hold": [
+      750,
+      1100
+    ],
+    "gaze_origin": [
+      835,
+      620
+    ],
+    "gaze_target": [
+      570,
+      1002
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "source": "study-reading-01.png",
+  "source_sha256": "30c443c332944bf008d8441a1411016231fdf011f7695daeeccb987c3ecfecc0",
+  "candidate": "study-reading-01-clean-wall.png",
+  "candidate_sha256": "15fadeca98c49ea33aeb286090f3021c8e8364c9461ad6c4987a08d8e21300fb",
+  "mask": "study-reading-01-wall-mask.png",
+  "canvas": [
+    1664,
+    2496
+  ],
+  "changed_pixels": 597225,
+  "changed_outside_mask": 0,
+  "recomposed_exactly": true,
+  "key_pose": "page_turn",
+  "contact_crop": [
+    385,
+    1050,
+    1345,
+    1415
+  ],
+  "approximate_anchor_points": {
+    "page_grip": [
+      996,
+      1122
+    ],
+    "page_hold": [
+      580,
+      1254
+    ],
+    "book_spine": [
+      985,
+      1368
+    ],
+    "gaze_origin": [
+      684,
+      840
+    ],
+    "gaze_target": [
+      978,
+      1216
+    ]
+  }
+}
