@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T00:03:56.349071+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：局部编辑目标。\n图 3：道具结构参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n改动：以图 2（已按结构基准手工定位的 D2 全幅校样）为底稿，只把车底定位补绘（前双支承与横轴、绿色套筒、后偏心盘/连杆/双叉耳、固定罩与活动内裙）融合成与图 2 车身相同的柔和绘本笔触、描边、配色和质感。保留图 2 车底补绘的部件位置、遮挡顺序、连接与开口关系；不要重新设计机械结构，不要移动部件。去掉明显拼贴边界、硬边平涂和辅助线，让车底自然融回原插画。图 3 只用于核对结构，不替换图 2 的画框。图 1 只作角色身份核对。\n\n保留：图 2 的小鲸童发型、脸、蓝白衣服、短裤、袜鞋、握轮与双脚踩踏板姿势；完整保留鲸鱼小火车外轮廓、座椅、鲸鱼玩偶、摇铃、车灯、投币器、按钮、扬声器、支脚、背景和原有生成标识。角色的童稚观感、服装合身度和整体配色不变。只修改车底及必要的罩内区域，其他区域保持完整；不画工程文字、标注、尺寸、箭头、视图格或新装饰，不改变构图和画框。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "edit",
+      "filename": "d2-full.png",
+      "repo_path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-local-edit/paintover-review/d2-full.png",
+      "sha256": "286fef4c138b9f19ddbf737ab295783d2455483ae30e7084cfbf96b2eaf15c5f",
+      "bytes": 5087097
+    },
+    {
+      "role": "prop",
+      "filename": "d2-edit-geometry-reference.png",
+      "repo_path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-local-edit/d2-edit-geometry-reference.png",
+      "sha256": "de7e9e19c52bbd9c1e9365494d87487abaf98782ac636d9a1f538c2f7dfd1062",
+      "bytes": 106887
+    }
+  ],
+  "output": {
+    "filename": "kiddie-ride-d2-seedream-refine-02.png",
+    "bytes": 5514101,
+    "width": 1952,
+    "height": 2080,
+    "sha256": "7b8887fd61d66975056d1da05ad2a8708db68e7d60ac2e6732d420e19c5c9bdd"
+  }
+}
