@@ -848,8 +848,8 @@
       "path": "assets/design/baselines/digital-play/digital-play-setup-reference.png",
       "bytes": 226477,
       "sha256": "afc893529886e3b1197484d623f3786e4b081d65ae2a9953042bb6e3ac3270f2",
-      "status": "数字娱乐四组布置尺度示意（手机/平板支架/电脑桌椅/电视主机，侧视）",
-      "note": "1800×1250 PNG。手机地面软垫、平板55/30cm矮桌+支架、电脑椅面38/桌面60～64cm、电视主机软垫/矮凳；双脚落地、视距与握持标注。注意：电脑38/60～64cm被文档定义为现有30/55矮玩桌的“较高尺寸变体”，需家具规范维护者 dsh-hpri0 确认登记后生效；当前尚未确认，不能当作已采纳规范。听雨实看布局与尺寸标注。"
+      "status": "数字娱乐四组布置尺度示意（手机/平板支架/电脑桌椅/电视主机，侧视；电脑38/60～64较高变体已于2026-12-25登记生效）",
+      "note": "1800×1250 PNG。手机地面软垫、平板55/30cm矮桌+支架、电脑椅面38/桌面60～64（建议62）cm、电视主机软垫/矮凳；双脚落地、视距与握持标注。电脑桌椅较高尺寸变体已由家具规范维护者dsh-hpri0于2026-12-25在docs/FURNITURE-STYLE.md登记生效（分支docs/computer-furniture-variant 8f31293，合入0b077b1）；现有30/55矮玩桌继续有效不替换。听雨实看布局与尺寸标注。"
     },
     {
       "id": "BASE-DIGITALPLAY-UI-01",
@@ -862,10 +862,10 @@
     {
       "id": "BASE-DIGITALPLAY-PARAMS-01",
       "path": "assets/design/baselines/digital-play/digital-play-params.json",
-      "bytes": 21796,
-      "sha256": "81e32d77f25bd56fdf97ad47c46b87191edd0e88a95b6662a31fdd05a3a70576",
-      "status": "数字娱乐设备尺寸、场景、原创界面与动作节奏参数 JSON（参考数据）",
-      "note": "21796 B、17个顶层键；含角色140cm、设备尺寸/视距、四类场景清单与优先级、原创界面概念、动作节奏、Live2D/像素建议与参考来源。听雨核对JSON可解析；生成脚本 make_digital_play_reference.py（Pillow，py_compile通过）可复算，字体缺失时回退默认字体，未覆盖提交输出。仅基准示意；正式客户端NOT RUN。"
+      "bytes": 22127,
+      "sha256": "0106bfdfaf4631eccfbf26c0c5c479d562f39f09191c681682effddbdc70b8e0",
+      "status": "数字娱乐设备尺寸、场景、原创界面与动作节奏参数 JSON（参考数据；已同步电脑桌椅变体登记生效）",
+      "note": "约21KB、17个顶层键；含角色140cm、设备尺寸/视距、四类场景清单与优先级、原创界面概念、动作节奏、Live2D/像素建议与参考来源。2026-12-25已把电脑桌椅较高尺寸变体状态更新为家具规范登记生效（docs/FURNITURE-STYLE.md），保留55/30矮玩桌。听雨核对JSON可解析；生成脚本 make_digital_play_reference.py（Pillow，py_compile通过）可复算，字体缺失时回退默认字体，未覆盖提交输出。仅基准示意；正式客户端NOT RUN。"
     },
     {
       "id": "BASE-HEAD-DETAIL-01",

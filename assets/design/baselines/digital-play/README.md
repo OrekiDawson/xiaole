@@ -14,14 +14,14 @@
 
 ## 尺寸依据
 
-- 角色身高 140 cm，手长约 15～17 cm，掌宽约 7～8 cm；电脑桌椅建议座高约 38 cm、桌面约 60～64 cm，与公开的 1.40～1.60 m 儿童桌椅建议（椅面约 0.38 m、书桌约 0.67 m）接近，并与现有家具规范中的 30/55 矮玩桌并存。
+- 角色身高 140 cm，手长约 15～17 cm，掌宽约 7～8 cm；电脑桌椅座高约 38 cm、桌面约 60～64 cm（建议 62），与公开的 1.40～1.60 m 儿童桌椅建议（椅面约 0.38 m、书桌约 0.67 m）接近。该较高尺寸变体已于 2026-12-25 由家具规范维护者登记生效（见 [FURNITURE-STYLE.md](../../../../docs/FURNITURE-STYLE.md)）；现有家具规范中的 30/55 矮玩桌继续有效、不替换。
 - 设备尺寸取公开产品常见范围的中间值，仅用于插画比例。参考来源见参数 JSON 的 `references` 与规范第十节；不表示品牌合作、推荐或认证。
 - 图中角度、距离与动作节奏为绘本示意值，最终以角色尺度、构图、正式原画和用户审美确认为准。
 
 ## 与其他文档的关系
 
 - 规范正文：[docs/DIGITAL-PLAY.md](../../../../docs/DIGITAL-PLAY.md)。
-- 规范已接入 [角色设定](../../../../docs/CHARACTER.md) 第九节活动库、[二期看板](../../../../docs/PHASE-TWO-BOARD.md)、[项目时间线](../../../../docs/PROJECT-TIMELINE.md) 与[文档导览](../../../../docs/README.md)；本目录的资产登记与版本关系由发布负责人登记，建议资产 ID 为 `BASE-DIGITALPLAY-SCALE-01`、`BASE-DIGITALPLAY-SETUP-01`、`BASE-DIGITALPLAY-UI-01`、`BASE-DIGITALPLAY-PARAMS-01`。
+- 规范已接入 [角色设定](../../../../docs/CHARACTER.md) 第九节活动库、[二期看板](../../../../docs/PHASE-TWO-BOARD.md)、[项目时间线](../../../../docs/PROJECT-TIMELINE.md) 与[文档导览](../../../../docs/README.md)；本目录的资产登记与版本关系已由发布负责人登记，资产 ID 为 `BASE-DIGITALPLAY-SCALE-01`、`BASE-DIGITALPLAY-SETUP-01`、`BASE-DIGITALPLAY-UI-01`、`BASE-DIGITALPLAY-PARAMS-01`。
 - 当前不含正式原画、关键姿势、分层、动作、Live2D 模型或像素素材；这些待房间看板按实际产能排期。
 
 ## 复算
