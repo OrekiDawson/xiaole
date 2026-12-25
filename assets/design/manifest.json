@@ -281,6 +281,22 @@
       "note": "1380×493 预览，对应 1952×2080 的二值 d2-edit-envelope.png 与合成权重 d2-compositing-mask.png。听雨实看覆盖前座、后Q叉耳/连杆/盘/电机罩框与底座上沿，避开脸/鞋袜/车灯/投币面板/右下标识。正式接口是否支持掩模及实际回图尺寸尚未验证。"
     },
     {
+      "id": "EXP-D2SR-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-seedream-refine/kiddie-ride-d2-seedream-refine-01.png",
+      "bytes": 5590060,
+      "sha256": "80817dbd3af426bfb56d7d3ea0a0f8c665605ba262d1dbcf1bbcc44b6f537e15",
+      "status": "D2 Seedream 5.5 局部修正候选01（过程稿；保留性与机械均未通过，不推荐、非定稿）",
+      "note": "1952×2080 PNG，Seedream 5.5（doubao-seedream-5-5-261028）单次图生图：edit=候选02、identity=HEAD-ARK55-01、prop=d2-edit-geometry-reference.png；5,590,060 B，SHA-256 见上，同名 JSON/提示词与四校样同目录。听雨实际打开全幅、机械区、脸、尾鳍与右下角并放大：脸/服装/握轮大体保持、笔触较融，前A增加了两处支承与横轴但圆轴承端面与横轴不共轴；后部橙杆下端落黄盘轮毂/上缘附近、右下小圆孤立，窗外绿叉耳与窗内橙杆读不出连接，Q/罩顶净开口/远侧驱动舱接口未成立；鲸尾鳍由候选02薄荷绿变奶油白、右下出现第二枚更实“AI生成”重影，区外保留失败。分支 art/phone-kiddie-ride-d2-seedream-refine 提交 127680f，主分支合并 23c19c1。"
+    },
+    {
+      "id": "EXP-D2SR-02",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-seedream-refine/kiddie-ride-d2-seedream-refine-02.png",
+      "bytes": 5514101,
+      "sha256": "7b8887fd61d66975056d1da05ad2a8708db68e7d60ac2e6732d420e19c5c9bdd",
+      "status": "D2 Seedream 5.5 局部修正候选02（过程稿；只作定位对照，机械未通过、非定稿）",
+      "note": "1952×2080 PNG，Seedream 5.5 单次图生图：edit=d2-local-edit/paintover-review/d2-full.png（定位补绘）、identity=HEAD-ARK55-01、prop=d2-edit-geometry-reference.png；5,514,101 B，SHA-256 见上。听雨实际打开放大：保住鲸尾薄荷绿、单枚“AI生成”标识、角色脸/服装/玩具等；车底基本复现定位补绘的旧问题——前主座仍像旧圆墩、细杆与两座关系不清；远侧驱动舱仍无明确封闭接口、紫内裙硬边平涂、内外罩搭接/间隙未证、底座上沿与左侧接缝仍在，美术融合不足。可作定位对照，不通过、不作定稿。分支 art/phone-kiddie-ride-d2-seedream-refine 提交 127680f，主分支合并 23c19c1。"
+    },
+    {
       "id": "EXP-GPTIMG-01",
       "path": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
       "bytes": 2070205,
