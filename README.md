@@ -64,6 +64,8 @@
   </a>
 </p>
 
+这页是摇摇车的早期水粉构图。[新版骑乘画源与预演](docs/CHARACTER.md#水粉骑乘稿与结构参考)
+
 ## 绘本里有几页正在动起来
 
 玩累了，他也会把毛绒鲸鱼抱回膝上，摸摸短短的鳍，坐着打个盹。抱鲸鱼的画已经拆出了眼睑、袖口和手等图层，[安静陪伴的无声预演](https://github.com/OrekiDawson/deepy-boy/blob/c7c71342c869cc2f479ff60c1667e6da9601ecb9/assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v4/review/library-showreel.gif)里，可以看到他眨眼、抚摸玩偶和困倦点头。读谱、拍手、蹦跳和木火车也有各自的画面或动作小样，摇摇车还在准备完整表演。

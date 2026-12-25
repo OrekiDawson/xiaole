@@ -1,16 +1,16 @@
 # D2 骑乘同步运动校样
 
-> 版本状态：本页保留 R2 的 ±3° 机构与运动校样。新版已完成 ±8°、±10°、±12° 的整周期对照，详见 [R3 摆幅预演](../2026-12-25-ride-swing-r3/README.md)。
+> 版本状态：本页保留可复用的 R2 机构连接示意，以及 ±3° 的历史运动校样。新版已完成 ±8°、±10°、±12° 的整周期对照，详见 [R3 摆幅预演](../2026-12-25-ride-swing-r3/README.md)。
 
 ## 结构多视角与运动
 
 <p><a href="../2026-12-25-d2-geometry/kiddie-ride-d2-perspective-review.png"><img src="../2026-12-25-d2-geometry/kiddie-ride-d2-perspective-review.png" alt="R2 结构的透视、正投影与俯仰极位对照，含前铰、连杆和驱动舱" width="700"></a></p>
 
-**历史工程参考。** 在透视图确认车架前铰与固定底座，再用正视、俯视和极位核对连杆、内外罩与运动净距。点图查看完整标注。
+**R2 机构参考。** 在透视图确认车架前铰与固定底座，再用正视、俯视和极位核对连杆、内外罩与运动净距。点图查看完整标注。
 
 <p><a href="review/kiddie-ride-d2-motion-study.gif"><img src="review/kiddie-ride-d2-motion-study.gif" alt="R2 偏心盘和连杆从启动、稳定摇摆到减速停稳的历史无声预览" width="460"></a></p>
 
-**历史运动预演。** 观察曲柄、连杆和乘坐锚点如何随相位连续变化。现行骑乘画源见[角色设定](../../../../../docs/CHARACTER.md#水粉骑乘稿与结构参考)。
+**历史运动预演。** 观察曲柄、连杆和乘坐锚点如何随相位连续变化。新版分层画源候选见[角色设定](../../../../../docs/CHARACTER.md#水粉骑乘稿与结构参考)。
 
 [无声运动预览](review/kiddie-ride-d2-motion-study.gif) · [三个相位对照](review/kiddie-ride-d2-motion-study.png) · [逐帧坐标](review/kiddie-ride-d2-motion-study.json)
 
