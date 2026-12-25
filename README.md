@@ -58,7 +58,7 @@
   </a>
 </p>
 
-图里是水粉骑乘画稿，小车的摇摆还在调试。[摇摇车制作记录](docs/KIDDIE-RIDE.md) · [儿童乐园设计](docs/WHALE-PARK.md)
+图里是水粉骑乘画稿，小车的摇摆还在调试。[摇摇车制作记录](docs/KIDDIE-RIDE.md) · [儿童乐园设计](docs/PLAYGROUND.md)
 
 ## 放学以后
 

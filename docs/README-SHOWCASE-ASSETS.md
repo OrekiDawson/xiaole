@@ -33,7 +33,7 @@
 | --- | --- | --- | --- |
 | 阅读与自然观察 | `assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01-clean-wall.png` | 1664×2496，4,927,101 B | `STUDY-READING-01` 静态候选；**dsh-2 独立实看通过（2026-12-25，候选，待主笔确认是否使用）**：翻页与双手关系、书本/桌面、双脚鞋袜和暖色书房均成立，角色外貌一致，未见阻断问题。**蓝白运动服胸口有鲸鱼徽章且清晰可见**，计入含鲸鱼服装出镜，不能当无鲸鱼封面/主图，适合“学习生活”辅图。 |
 | 科学观察（放大镜看叶脉） | `assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png` | 1664×2496，5,230,771 B | `STUDY-SCIENCE-MAGNIFIER-01` 静态候选；**dsh-2 独立实看通过（2026-12-25，候选，待主笔确认是否使用）**：握镜姿势、镜片对叶面、另一手压观察本、双脚落地均自然，未见阻断问题。**胸口同样有鲸鱼徽章**，计入含鲸鱼服装出镜比例，适合作学习生活辅图。 |
-| 攀爬网 | `assets/design/whale-park/climbing-frame/static-local-01/repair/final/whale-park-climbing-refined-1584x2816.png` | 1584×2816，5,862,305 B | 局部修复高清合成候选（鞋脚重复问题修复稿），生活游乐活动辅图；**蓝白外套胸口有鲸鱼徽章**；虽路径有“whale-park”，画面主体为儿童攀爬网与人物，不含鲸鱼玩偶/鲸鱼摇摇车。 |
+| 攀爬网 | `assets/design/playground/climbing-frame/static-local-01/repair/final/whale-park-climbing-refined-1584x2816.png` | 1584×2816，5,862,305 B | 局部修复高清合成候选（鞋脚重复问题修复稿），生活游乐活动辅图；**蓝白外套胸口有鲸鱼徽章**；虽原文件名保留历史 `whale-park` 前缀，画面主体为儿童攀爬网与人物，不含鲸鱼玩偶/鲸鱼摇摇车。 |
 
 当前 main 的旧图库 `assets/design/gallery/` 中 `plush-whale.webp`（抱鲸鱼）、`kiddie-ride-gouache.webp`（鲸鱼火车摇摇车）以及蓝白经典服胸带鲸鱼徽章的 `songbook.webp`、`clap-step.webp`、`happy-hop.webp`、`toy-train.webp`、`curious.webp` 继续作为历史与可选展示保留；README 若以“非鲸鱼独立品牌”为主线，建议这些不再占封面与连续主位，只作普通怀旧玩具/经典服装的少量出现，并按含鲸鱼服装≤30% 控制服装出镜。鲸鱼玩偶/鲸鱼摇摇车是独立道具，不计入服装比例，但也不宜集中出现。
 
