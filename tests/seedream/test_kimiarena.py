@@ -15,7 +15,7 @@ class KimiArenaTest(unittest.TestCase):
     def setUp(self):
         self.root = image.project_root()
         self.prompt = "改动：修正护罩。\n保留：角色和车身。"
-        ride = self.root / "美术资源/kiddie-ride"
+        ride = self.root / "创作归档/儿童乐园/摇摇车"
         self.refs = [("edit", ride / "kiddie-ride-d2-original.png"),
                      ("prop", ride / "kiddie-ride-d2-structure-r2.png")]
         self.endpoint = "https://kimiarena.com/v1/images/edits"
@@ -44,7 +44,7 @@ class KimiArenaTest(unittest.TestCase):
             self.assertEqual(str(request.url), self.endpoint)
             body = request.read()
             self.assertEqual(body.count(b'name="image[]"'), 3)
-            self.assertLess(body.index(b'kiddie-ride-d2-original.png'), body.index(b'seedream55-xiaojingtong-proof.png'))
+            self.assertLess(body.index(b'kiddie-ride-d2-original.png'), body.index('小乐全身正式原画.png'.encode('utf-8')))
             self.assertIn(b'gpt-image-2', body)
             self.assertNotIn(b'response_format', body)
             return httpx.Response(200, json={"data": [{"b64_json": base64.b64encode(b"test").decode()}]})

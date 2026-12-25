@@ -133,11 +133,11 @@
     },
     {
       "id": "CH-PROP-ARK-55-02",
-      "path": "美术资源/学习与校园/小乐捧歌本-01.png",
+      "path": "美术资源/音乐与乐器/小乐捧歌本-01.png",
       "bytes": 5525305,
       "sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
       "status": "静态候选（双端实际看图认可：电脑DeepSeek看高清PNG；手机DeepSeek看压缩WebP校样；未定稿、不发布；不批量动画）",
-      "note": "Seedream 5.5 单张参考编辑，基于 HEAD-ARK55-01 原始高清原画；1664×2496。电脑DeepSeek实看高清PNG；手机DeepSeek实际打开全身和细节压缩WebP校样（非高清原PNG）。双方认可头部一致性、歌唱神态、双手托书与胸章可读；均指出缩小后歌谱识别偏弱，记为下一版道具细节改进、不阻塞本张静态候选，不改头部或原画。无需重出。提示词：创作归档/学习与校园/2026-12-25-seedream55-songbook-prompt.txt（1241 B，SHA-256 81c7f4eb0602ad31f3981c886fba55a525e38adc5fc7f2b129acd93682804198）。",
+      "note": "Seedream 5.5 单张参考编辑，基于 HEAD-ARK55-01 原始高清原画；1664×2496。电脑DeepSeek实看高清PNG；手机DeepSeek实际打开全身和细节压缩WebP校样（非高清原PNG）。双方认可头部一致性、歌唱神态、双手托书与胸章可读；均指出缩小后歌谱识别偏弱，记为下一版道具细节改进、不阻塞本张静态候选，不改头部或原画。无需重出。提示词：创作归档/音乐与乐器/双手托歌本提示词.txt（1241 B，SHA-256 81c7f4eb0602ad31f3981c886fba55a525e38adc5fc7f2b129acd93682804198）。",
       "generation": {
         "mode": "单张参考图编辑（图生图）",
         "model": "doubao-seedream-5-5-261028",
@@ -148,7 +148,7 @@
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
-        "prompt_file": "创作归档/学习与校园/双手托歌本提示词.txt",
+        "prompt_file": "创作归档/音乐与乐器/双手托歌本提示词.txt",
         "dimensions": [
           1664,
           2496

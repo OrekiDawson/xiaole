@@ -29,7 +29,7 @@ $arkScript = 'tools/seedream/ark_image.py'
 
 ## 正式仓库归档
 
-- 脚本：`tools/seedream/ark_image.py`（合并 KimiArena GPT Image 支持后的 SHA-256 `759d8560d0923deb3f1a4ede5e7e0b3eae405679838444caac3e6d9c2987410d`）。
+- 脚本：`tools/seedream/ark_image.py`（合并 KimiArena GPT Image 支持后的 SHA-256 `0c83cb9a1f073f70f262dcf749d0f48012f7d5445ffdb50eed74f8ee3a1ae60d`）。
 - 离线测试：`tests/seedream/test_ark_image.py`。
 - 六项 Seedream 离线测试已通过；正式 `HEAD-ARK55-01` 高清原 PNG、D2 压缩校样、R2 结构图三图离线预检通过；`arkruntime` 0.30.0 的参数签名核对通过。**Seedream 多参考真实出图仍为 NOT RUN**，没有调用或产生费用。
 
@@ -39,4 +39,4 @@ $arkScript = 'tools/seedream/ark_image.py'
 
 默认只离线检查。仅在确认本进程由现有 KimiArena 渠道启动时，才同时加 `--execute` 和 `--use-active-kimiarena-channel`。脚本复用进程已有渠道凭据，不读取凭据库、不改对话配置、不跳转、不自动重试、不换供应商。若提交后失败，留存本地 `.attempt` 防同名重发；先核对本次请求是否出图或计量，再决定下一步。
 
-离线测试在 `tests/seedream/test_kimiarena.py`（4 项 PASS）；电脑Codex另完成一次实际 `POST /images/edits` 验收（`gpt-image-2`、`n=1`、`quality=low`、`size=auto`，同时带 HEAD-ARK55-01、R2 与 D2-02），HTTP 200 返回 1215×1295 PNG，原始 PNG/JSON/说明归档于 [局部编辑接口样张](../../创作归档/儿童乐园/摇摇车/局部编辑接口样张.md)。该样张仅证明接口可用，机械未通过、不是定稿或发行素材；没有再次发真实请求。
+离线测试在 `tests/seedream/test_kimiarena.py`（4 项，需安装 httpx；修复路径与新版原画文件名断言后实跑 PASS）；电脑Codex另完成一次实际 `POST /images/edits` 验收（`gpt-image-2`、`n=1`、`quality=low`、`size=auto`，同时带 HEAD-ARK55-01、R2 与 D2-02），HTTP 200 返回 1215×1295 PNG，原始 PNG/JSON/说明归档于 [局部编辑接口样张](../../创作归档/儿童乐园/摇摇车/局部编辑接口样张.md)。该样张仅证明接口可用，机械未通过、不是定稿或发行素材；没有再次发真实请求。
