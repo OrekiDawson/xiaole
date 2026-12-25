@@ -10,7 +10,7 @@
 
 背部支架用能看清的铰链、卡位与软胶垫，展开约 45～60° 时能稳立。电视底座有比机身略宽的滑入槽、软垫与匹配的 HDMI、USB 等接口。握把以 U 形或桥接结构承托左右手柄，画出滑轨、凹槽和软胶握持区。小巧的电源适配器配 USB-C 编织线，线自然盘着；布面收纳包有提手、拉链和防震内胆，能装下整机。各部件独立保存，仍维持暖米白水彩纸与冷灰蓝软影。
 
-[看全黑套件候选](../assets/design/tech-toys/hybrid-game-console/static-02-black/hybrid-game-console-02-black.png) · [资产版本与生成记录](../assets/design/tech-toys/hybrid-game-console/README.md)
+[看全黑套件候选](../assets/design/玩具与游戏/混合游戏主机-黑色候选02.png) · [资产版本与生成记录](../assets/design/tech-toys/hybrid-game-console/README.md)
 
 后续局部修正底座槽的容纳关系和握把的双滑轨，补清支架、肩键与接口。按候选实际状态留存源图，由 DeepSeek 实看后再推进分件和动作。首轮用 Seedream，已有素材优先用 GPT Image 局部精调。
 
@@ -28,7 +28,7 @@
 
 ### 全黑修长修订首轮候选 02（DeepSeek实看，待用户确认）
 
-[hybrid-game-console-02-black.png](../assets/design/tech-toys/hybrid-game-console/static-02-black/hybrid-game-console-02-black.png)（2496×1664，Seedream assets首轮；manifest PROP-HYBRID-GAME-CONSOLE-02；提示/记录同目录）。DeepSeek实际实看：机身+左右手柄+箱包/充电器等大体黑色，薄边修长、屏占比例大、双柄较窄，无旧蓝绿暖橙；原创卡通赛车屏成立。**列首轮候选待用户确认/局部精修**：下方中间黑色握把更像鼠标、无滑轨U形开口；右下TV底座过小过窄不像能容纳约27cm主机；支架/肩键细节后续补足。仅对这两配件与接口局部精修（优先GPT Image），不因配件问题否定主体配色比例；原01彩稿仅历史。
+[混合游戏主机-黑色候选02.png](../assets/design/玩具与游戏/混合游戏主机-黑色候选02.png)（2496×1664，Seedream assets首轮；manifest PROP-HYBRID-GAME-CONSOLE-02；提示/记录同目录）。DeepSeek实际实看：机身+左右手柄+箱包/充电器等大体黑色，薄边修长、屏占比例大、双柄较窄，无旧蓝绿暖橙；原创卡通赛车屏成立。**列首轮候选待用户确认/局部精修**：下方中间黑色握把更像鼠标、无滑轨U形开口；右下TV底座过小过窄不像能容纳约27cm主机；支架/肩键细节后续补足。仅对这两配件与接口局部精修（优先GPT Image），不因配件问题否定主体配色比例；原01彩稿仅历史。
 
 </details>
 
