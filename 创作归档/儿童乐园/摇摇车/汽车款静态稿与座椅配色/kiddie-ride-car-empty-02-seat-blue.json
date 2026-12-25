@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T09:05:38.575856+00:00",
+  "scope": "assets",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：局部编辑目标。\n图 2：姿态与构图参考。\n只制作独立道具、背景或其他原创素材；画面中不出现小鲸童，不设计小鲸童容貌。\n\n这是对图1《小乐的小汽车摇摇车·静态候选 01》空车稿的局部颜色修正。图2是同一款车的骑乘稿，仅用于核对座舱坐垫的蓝色配色与布面质感；不要在图1中加入图2里的小乐、手脚、服装或任何人物，最终仍是无人的空车。\n\n改动：只把图1座舱内两处暖红/橘红色坐垫——横向坐垫和靠背中央的内芯——改成与图2骑乘稿同款的柔和灰蓝/石青蓝布面水彩色，保留原有的水彩明暗、布料褶皱、手绘边缘和纸面纹理。两处坐垫的蓝色要与图2一致，互相协调。转向盘原本的蓝色、靠背外圈蓝壳和米白滚边保持原样，不要因改座垫而改变车身外观。\n\n保留：珊瑚红圆车壳、暖黄保险杠、两盏暖黄圆灯与浅蓝小灯、深蓝车轮、深蓝底座与底部支脚、灰黑踏板、座舱红侧壁、车右后侧投币口/豆绿按钮/扬声孔、暖米白纸面背景、左下方接地影、整体构图、水彩笔触和右下角淡水印都保持图1原样；不要添加任何新部件、文字、品牌或人物，不重新设计整车，不改变车型或透视。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "edit",
+      "filename": "kiddie-ride-car-empty-01.png",
+      "repo_path": "assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-empty-01.png",
+      "sha256": "5e7cf162ab7d905be226fd70ffaae750a4cff6adc5c22fdfa0d7e8b07d2927df",
+      "bytes": 5303170
+    },
+    {
+      "role": "pose",
+      "filename": "kiddie-ride-car-riding-01.png",
+      "repo_path": "assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-riding-01.png",
+      "sha256": "dc044f1a3cbda6735718e9face0dac4d88299491cfdf794f07e058b4cb26fe6a",
+      "bytes": 5383521
+    }
+  ],
+  "output": {
+    "filename": "kiddie-ride-car-empty-02-seat-blue.png",
+    "bytes": 5141661,
+    "width": 1728,
+    "height": 2400,
+    "sha256": "21135b70663eb20e6b6b9f8f0eee6798a587552f77074a073174e6d15d96a971"
+  }
+}

@@ -1,0 +1,43 @@
+{
+    "schema":  1,
+    "status":  "technical_probe_not_final",
+    "provider":  "KimiArena",
+    "endpoint":  "/images/edits",
+    "created_at_utc":  "2026-12-24T22:14:36.6751868Z",
+    "http_status":  200,
+    "request":  {
+                    "model":  "gpt-image-2",
+                    "n":  "1",
+                    "size":  "auto",
+                    "quality":  "low",
+                    "output_format":  "png",
+                    "prompt":  "Edit image 1, the existing D2 mint-green whale kiddie ride illustration. Image 2 is the approved identity and proportions of Xiaojingtong; image 3 is the R2 mechanical layout reference, not a new composition. Change only the lower rear safety cover and its window: make the orange linkage and both pins visibly sit behind the clear fixed panel; show the inner skirt attached to the moving shell overlapping the fixed enclosure. Keep the existing rider, his shoes and clothing, gripping pose, shell, mechanical components, perspective, background, and any existing markings. Maintain the approved black hair tuft, round face and storybook style. No redesign. This is a single technical edit sample, not final artwork."
+                },
+    "references":  [
+                       {
+                           "path":  "assets/design/kiddie-ride/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-02.png",
+                           "sha256":  "214306a1b22e77836a86283464c8e83a0c4ac2e504ff6ce8dbe0b42f3126d5d0",
+                           "bytes":  5652303,
+                           "role":  "edit"
+                       },
+                       {
+                           "path":  "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+                           "sha256":  "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+                           "bytes":  5639781,
+                           "role":  "identity:HEAD-ARK55-01"
+                       },
+                       {
+                           "path":  "assets/design/kiddie-ride/kiddie-ride-d2-structure-r2.png",
+                           "sha256":  "ad20d79c52233a2789c808e511b59cc50ae055c237b71a86e59252d7f23cd6a4",
+                           "bytes":  239532,
+                           "role":  "prop:R2"
+                       }
+                   ],
+    "output":  {
+                   "filename":  "kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
+                   "bytes":  2070205,
+                   "width":  1215,
+                   "height":  1295,
+                   "sha256":  "c541bf6637ef0109857a319b5bb5c53b7f80910e08061576e087ef4521c785e2"
+               }
+}

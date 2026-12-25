@@ -281,27 +281,27 @@
     },
     {
       "id": "EXP-D2R2-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-01.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-r2-candidate-01.png",
       "bytes": 5469555,
       "sha256": "e8c47d748374dc61fcf216b9653c94148424c06ef1fbf7fbf2dbbc0e6e3b1f26",
       "status": "未通过机械审核的 D2 R2 图生图返修过程稿 01（仅内部对照；不是定稿、身份/结构/发行素材）",
       "note": "Seedream 5.5 三参考图生成（HEAD-ARK55-01 身份、D2旧原图构图、R2结构图），arkruntime 0.30.0。电脑DeepSeek实看：前部可见横轴、服装/头部较贴近，但鞋袜缺失、后上端连接与固定罩关系含糊；有“AI生成”标识。非通过。原始JSON/提示词/README见同目录。",
-      "generation_record": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-01.json",
-      "prompt_file": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-01-prompt.txt"
+      "generation_record": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-r2-candidate-01.json",
+      "prompt_file": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-r2-candidate-01-prompt.txt"
     },
     {
       "id": "EXP-D2R2-02",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-02.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-r2-candidate-02.png",
       "bytes": 5652303,
       "sha256": "214306a1b22e77836a86283464c8e83a0c4ac2e504ff6ce8dbe0b42f3126d5d0",
       "status": "未通过机械审核的 D2 R2 图生图返修过程稿 02（仅内部对照；不是定稿、身份/结构/发行素材）",
       "note": "Seedream 5.5 三参考图生成（同01）。电脑DeepSeek实看：鞋袜/双脚踏板/握轮与活动叉耳更清楚，但前部仍单侧支承、橙色连杆跨出观察窗/罩体开槽不清、内外裙罩重叠间隙无法确认，比例未按140cm复核；有“AI生成”标识。手机DeepSeek看过四张压缩校样。非通过、不发布。原始JSON/提示词/README见同目录。",
-      "generation_record": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-02.json",
-      "prompt_file": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-r2-candidate-02-prompt.txt"
+      "generation_record": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-r2-candidate-02.json",
+      "prompt_file": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-r2-candidate-02-prompt.txt"
     },
     {
       "id": "EXP-D2R2-GUIDE-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-mechanism-correction-guide.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-mechanism-correction-guide.png",
       "bytes": 403738,
       "sha256": "9759d50a793a50cf61ce2f4cbba12d24264c3f7e70b45b1de39014637d079649",
       "status": "D2 底盘补绘对照初版（已被 rev2 取代，仅历史；非候选、非验收、不替换 R2）",
@@ -309,7 +309,7 @@
     },
     {
       "id": "EXP-D2R2-GUIDE-02",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-mechanism-correction-guide-rev2.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-mechanism-correction-guide-rev2.png",
       "bytes": 460498,
       "sha256": "91c35b88c91372fdef911711cd99acc8fb9164cffa760cf0e39be4f2a278ad4b",
       "status": "D2 底盘局部补绘对照修订版（当前采用；非候选、非验收、不替换 R2）",
@@ -317,15 +317,15 @@
     },
     {
       "id": "EXP-D2R2-REVIEW-MOBILE-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-r2-seedream/kiddie-ride-d2-kimiarena-mobile-review.md",
-      "bytes": 2409,
-      "sha256": "f34601ee4969df0c6d518de1d5d6158c660317e98ec5b394cf99c58d80db973e",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-kimiarena-mobile-review.md",
+      "bytes": 2406,
+      "sha256": "9d5ab2c447206280e83fa1f24434816804efaf0e532b61e869c9995d3cdd84c9",
       "status": "手机侧 KimiArena 单次编辑复核记录（静态机械未通过；与桌面结论一致）",
       "note": "手机Codex复核0eaaf5c的1215×1295编辑样张：接口返回与乘坐动作/外壳PASS，前铰、后驱和防护罩FAIL，角色仍未达定稿要求，身高比例与DSH Go实机NOT RUN；未另发API请求。主分支合并 2465b14，独立分支提交 626c9f6。"
     },
     {
       "id": "EXP-D2GEOM-REF-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-geometry/kiddie-ride-d2-perspective-reference.png",
+      "path": "创作归档/儿童乐园/摇摇车/R2结构与关节校核/kiddie-ride-d2-perspective-reference.png",
       "bytes": 9010,
       "sha256": "e193713b008adabbfcbafd99e8a667e05047ba48cbb6712e38cf32dbb93b95e8",
       "status": "D2 车底三维透视参考（近似候选02机位，850×370；几何参考，非成品、非放行）",
@@ -333,7 +333,7 @@
     },
     {
       "id": "EXP-D2GEOM-REVIEW-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-geometry/kiddie-ride-d2-perspective-review.png",
+      "path": "创作归档/儿童乐园/摇摇车/R2结构与关节校核/kiddie-ride-d2-perspective-review.png",
       "bytes": 72291,
       "sha256": "75bb1611bd96eaef4affb7e35d659f6dcea198613b0ef8e130cc25f0e61fe064",
       "status": "D2 车底透视与整周运动几何审阅校样（六视图；通过几何参考审阅，非成品）",
@@ -341,7 +341,7 @@
     },
     {
       "id": "EXP-D2GEOM-JOINT-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-geometry/kiddie-ride-d2-joint-detail.png",
+      "path": "创作归档/儿童乐园/摇摇车/R2结构与关节校核/kiddie-ride-d2-joint-detail.png",
       "bytes": 94727,
       "sha256": "686af729e5019d725b822b64621669578db95283ab2fc1fe2e18ae4fe527bbbf",
       "status": "D2 车底局部放大剖示（Q 双叉耳与远侧驱动舱；补充几何参考，非成品）",
@@ -349,7 +349,7 @@
     },
     {
       "id": "EXP-D2LOCAL-REF-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-local-edit/d2-edit-geometry-reference.png",
+      "path": "创作归档/儿童乐园/摇摇车/底盘局部补绘与遮罩/d2-edit-geometry-reference.png",
       "bytes": 106887,
       "sha256": "de7e9e19c52bbd9c1e9365494d87487abaf98782ac636d9a1f538c2f7dfd1062",
       "status": "D2 局部精修三参考用结构参考图（透视+Q/驱动舱剖示；离线预检用，非成品）",
@@ -357,7 +357,7 @@
     },
     {
       "id": "EXP-D2LOCAL-PAINTOVER-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-local-edit/paintover-review/d2-full.png",
+      "path": "创作归档/儿童乐园/摇摇车/底盘局部补绘与遮罩/paintover-review/d2-full.png",
       "bytes": 5087097,
       "sha256": "286fef4c138b9f19ddbf737ab295783d2455483ae30e7084cfbf96b2eaf15c5f",
       "status": "D2 车底定位补绘校样全幅（离线，非候选/非成品；正式精修与静态机械验收 NOT RUN）",
@@ -365,7 +365,7 @@
     },
     {
       "id": "EXP-D2LOCAL-CHASSIS-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-local-edit/paintover-review/d2-chassis.png",
+      "path": "创作归档/儿童乐园/摇摇车/底盘局部补绘与遮罩/paintover-review/d2-chassis.png",
       "bytes": 655647,
       "sha256": "ff226f1a257143354acc0e9a9e0d9292c552df6af272673c03260b640c9a39b5",
       "status": "D2 车底定位补绘车底特写校样（离线定位用，未通过静态机械验收）",
@@ -373,7 +373,7 @@
     },
     {
       "id": "EXP-D2LOCAL-FACE-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-local-edit/paintover-review/d2-face.png",
+      "path": "创作归档/儿童乐园/摇摇车/底盘局部补绘与遮罩/paintover-review/d2-face.png",
       "bytes": 262018,
       "sha256": "24bdb3e393b5fbb3fa2bb3ec34a052e82340858128ec37820663a6624b176594",
       "status": "D2 定位补绘脸部校样（位于允许修改区外，与候选02逐像素一致）",
@@ -381,7 +381,7 @@
     },
     {
       "id": "EXP-D2LOCAL-90DP-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-local-edit/paintover-review/d2-90dp-1x.png",
+      "path": "创作归档/儿童乐园/摇摇车/底盘局部补绘与遮罩/paintover-review/d2-90dp-1x.png",
       "bytes": 16389,
       "sha256": "cb996d22c6e7b5798f7851bd7483753a1bc1200e431fe8e8dc40a3b0601996fb",
       "status": "D2 定位补绘 90dp 等效静态缩放校样（非客户端实机）",
@@ -389,7 +389,7 @@
     },
     {
       "id": "EXP-D2LOCAL-MASK-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-local-edit/masks/d2-mask-preview.png",
+      "path": "创作归档/儿童乐园/摇摇车/底盘局部补绘与遮罩/masks/d2-mask-preview.png",
       "bytes": 1034196,
       "sha256": "fa9d83e0b4356ba84299b6bce0577a6d0947809b59de4f507adf4831cd3899be",
       "status": "D2 局部精修允许修改范围的掩模预览（粉色叠加于候选02，不是补绘结果）",
@@ -397,7 +397,7 @@
     },
     {
       "id": "EXP-D2SR-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-seedream-refine/kiddie-ride-d2-seedream-refine-01.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款前铰补绘候选/kiddie-ride-d2-seedream-refine-01.png",
       "bytes": 5590060,
       "sha256": "80817dbd3af426bfb56d7d3ea0a0f8c665605ba262d1dbcf1bbcc44b6f537e15",
       "status": "D2 Seedream 5.5 局部修正候选01（过程稿；保留性与机械均未通过，不推荐、非定稿）",
@@ -405,7 +405,7 @@
     },
     {
       "id": "EXP-D2SR-02",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-seedream-refine/kiddie-ride-d2-seedream-refine-02.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款前铰补绘候选/kiddie-ride-d2-seedream-refine-02.png",
       "bytes": 5514101,
       "sha256": "7b8887fd61d66975056d1da05ad2a8708db68e7d60ac2e6732d420e19c5c9bdd",
       "status": "D2 Seedream 5.5 局部修正候选02（过程稿；只作定位对照，机械未通过、非定稿）",
@@ -413,7 +413,7 @@
     },
     {
       "id": "EXP-D2GPT-RAW-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-gpt-image/kiddie-ride-d2-gpt-image-local-01.png",
+      "path": "创作归档/儿童乐园/摇摇车/底盘补绘的回图与套准/kiddie-ride-d2-gpt-image-local-01.png",
       "bytes": 2130253,
       "sha256": "3341a88030f3c29f0b4a37ba9423748f3fb9280b473de1cb767d29a9d737d8b7",
       "status": "D2 正式 GPT Image 2 局部编辑原始回图（单次 high 请求已执行；中间候选，静态机械未通过、非定稿）",
@@ -421,7 +421,7 @@
     },
     {
       "id": "EXP-D2GPT-COMPOSITE-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-gpt-image/composite-review/d2-full.png",
+      "path": "创作归档/儿童乐园/摇摇车/底盘补绘的回图与套准/composite-review/d2-full.png",
       "bytes": 5432163,
       "sha256": "85471e0caca66b6549d309d70981091c499208f523c85f49c85606793fc5e43a",
       "status": "D2 正式 GPT 回图的套框局部合成校样（区外像素保持；仍是中间候选，静态机械与接缝未通过、非定稿）",
@@ -429,7 +429,7 @@
     },
     {
       "id": "EXP-D2GPT-CHASSIS-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-gpt-image/composite-review/d2-chassis.png",
+      "path": "创作归档/儿童乐园/摇摇车/底盘补绘的回图与套准/composite-review/d2-chassis.png",
       "bytes": 1005799,
       "sha256": "ee7a60ce964c3f40d9b7fd7ecb26f8207b4241c02d26d08045fbfbc59d3f527c",
       "status": "D2 正式 GPT 合成稿车底特写校样（非通过、非定稿）",
@@ -437,7 +437,7 @@
     },
     {
       "id": "EXP-D2GPT-FACE-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-gpt-image/composite-review/d2-face.png",
+      "path": "创作归档/儿童乐园/摇摇车/底盘补绘的回图与套准/composite-review/d2-face.png",
       "bytes": 262018,
       "sha256": "24bdb3e393b5fbb3fa2bb3ec34a052e82340858128ec37820663a6624b176594",
       "status": "D2 正式 GPT 合成稿脸部校样（位于允许区外，与候选02逐字节一致，不是新脸稿）",
@@ -445,7 +445,7 @@
     },
     {
       "id": "EXP-D2GPT-90DP-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-gpt-image/composite-review/d2-90dp-1x.png",
+      "path": "创作归档/儿童乐园/摇摇车/底盘补绘的回图与套准/composite-review/d2-90dp-1x.png",
       "bytes": 16744,
       "sha256": "dd74ee15a4b2acb31ad1149d0a07e4cfc2f42b213286478b2beb40943a76715b",
       "status": "D2 正式 GPT 合成稿 90dp 等效缩放校样（非客户端实机）",
@@ -453,7 +453,7 @@
     },
     {
       "id": "EXP-D2REAR-TARGET-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-rear-layout/review/kiddie-ride-d2-rear-target.png",
+      "path": "创作归档/儿童乐园/摇摇车/后罩编辑区域校样/review/kiddie-ride-d2-rear-target.png",
       "bytes": 1099280,
       "sha256": "9b098b43f77edfd0486c9501d447fc5137d16e6dd3a0c28b87a7e29685d4b043",
       "status": "D2 车尾局部续接的编辑裁片（准备稿；未回图、非候选、非通过稿）",
@@ -461,7 +461,7 @@
     },
     {
       "id": "EXP-D2REAR-MASK-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-rear-layout/review/kiddie-ride-d2-rear-mask.png",
+      "path": "创作归档/儿童乐园/摇摇车/后罩编辑区域校样/review/kiddie-ride-d2-rear-mask.png",
       "bytes": 4588,
       "sha256": "2b38093cfc99865942640933f2227916582190b8d9fefddfc90dab3d56c55203",
       "status": "D2 车尾局部续接的二值允许区遮罩（准备稿；只覆盖后窗/驱动舱/紫内裙/部分底座上沿）",
@@ -469,7 +469,7 @@
     },
     {
       "id": "EXP-D2REAR-PREVIEW-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-rear-layout/review/kiddie-ride-d2-rear-mask-preview.png",
+      "path": "创作归档/儿童乐园/摇摇车/后罩编辑区域校样/review/kiddie-ride-d2-rear-mask-preview.png",
       "bytes": 1068538,
       "sha256": "e6d8d6e09e7dd8aab7dd6a1a9cef4f612c8ae35bab8c221606c81154b3f72dd3",
       "status": "D2 车尾局部续接遮罩预览（粉色覆盖车尾允许区；准备稿，不是生成结果）",
@@ -477,7 +477,7 @@
     },
     {
       "id": "EXP-D2CR-ENVELOPE-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/inputs/kiddie-ride-d2-chassis-refine-envelope.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/inputs/kiddie-ride-d2-chassis-refine-envelope.png",
       "bytes": 6377,
       "sha256": "ec2c731185dfc5f3ba382c8d4e58596028232d3a0328c0751adb899201d5406b",
       "status": "D2 新范围（前A+后驱动舱）局部精修全幅允许区二值图（准备稿，未发新请求、非候选/通过稿）",
@@ -485,7 +485,7 @@
     },
     {
       "id": "EXP-D2CR-TARGET-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/inputs/kiddie-ride-d2-chassis-refine-target.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/inputs/kiddie-ride-d2-chassis-refine-target.png",
       "bytes": 1227802,
       "sha256": "4aa773b98a06e84f14d7477cf78940ac249e786abdbfa532c668a14b9fb85f24",
       "status": "D2 新范围局部编辑的 1432×580 裁片（准备稿；从前A+后驱动舱所在正式回图合成稿裁出，非新回图）",
@@ -493,7 +493,7 @@
     },
     {
       "id": "EXP-D2CR-MASK-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/inputs/kiddie-ride-d2-chassis-refine-mask.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/inputs/kiddie-ride-d2-chassis-refine-mask.png",
       "bytes": 6429,
       "sha256": "5c97632837b70c4250f3f596216fd5c21e702f5f04b05dff0d499a25eee8e800",
       "status": "D2 新范围局部编辑的软边合成alpha（1432×580，准备稿）",
@@ -501,7 +501,7 @@
     },
     {
       "id": "EXP-D2CR-PREVIEW-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/inputs/kiddie-ride-d2-chassis-refine-mask-preview.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/inputs/kiddie-ride-d2-chassis-refine-mask-preview.png",
       "bytes": 1161621,
       "sha256": "ae8277f77d7d46de1f9bafe4777a85ff283c5a43dca009df6f2b06700745832d",
       "status": "D2 新范围遮罩的1432×580粉色叠加预览（准备稿，非生成结果）",
@@ -509,7 +509,7 @@
     },
     {
       "id": "EXP-D2CR-FULL-PREVIEW-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/inputs/kiddie-ride-d2-chassis-refine-full-mask-preview.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/inputs/kiddie-ride-d2-chassis-refine-full-mask-preview.png",
       "bytes": 921638,
       "sha256": "f3a043e7d29a30e6c17899de2b4ba1739a346faa139b6ddef4625453c222f320",
       "status": "D2 新范围遮罩全幅缩略预览（751×800，审阅用，不是最终画幅）",
@@ -517,7 +517,7 @@
     },
     {
       "id": "EXP-D2CR-RAW-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/kiddie-ride-d2-chassis-refine-01.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/kiddie-ride-d2-chassis-refine-01.png",
       "bytes": 2580125,
       "sha256": "a4f824d7295aa45725cae633e139a6a933f458f6260edbb263ca60946c25b5fb",
       "status": "D2 第二次前后分区正式 GPT Image 2 原始回图（1971×798 裁片；中间候选，静态机械未通过、非定稿）",
@@ -525,7 +525,7 @@
     },
     {
       "id": "EXP-D2CR-ALIGNED-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/kiddie-ride-d2-chassis-refine-01-aligned.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/kiddie-ride-d2-chassis-refine-01-aligned.png",
       "bytes": 1464063,
       "sha256": "2933d038948ff754082af24bca1a59c5da2ba604c73e58089147539b03066cf6",
       "status": "D2 第二次回图的套框裁片（1432×580 RGBA；派生套准文件，不是原始回图）",
@@ -533,7 +533,7 @@
     },
     {
       "id": "EXP-D2CR-COMPOSITE-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/review/kiddie-ride-d2-chassis-refine-full.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/review/kiddie-ride-d2-chassis-refine-full.png",
       "bytes": 5578328,
       "sha256": "17d041b935f55282d499a5b8a977d4fd169ffe0e5ed15ca30b1892ce39f5f6fc",
       "status": "D2 第二次回图的局部合成校样全幅（1952×2080 RGBA，保护区保持；仍为中间候选，静态未通过、非定稿）",
@@ -541,7 +541,7 @@
     },
     {
       "id": "EXP-D2CR-CHASSIS-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/review/kiddie-ride-d2-chassis-refine-chassis.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/review/kiddie-ride-d2-chassis-refine-chassis.png",
       "bytes": 1360315,
       "sha256": "2078c516d6a1a0ab7f7779db02e0841b08e93bbe7bf2e75bf7e8ea8fc5c11636",
       "status": "D2 第二次回图合成稿的车底特写（1432×580；审阅校样，非通过稿）",
@@ -549,7 +549,7 @@
     },
     {
       "id": "EXP-D2CR-FACE-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/review/kiddie-ride-d2-chassis-refine-face.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/review/kiddie-ride-d2-chassis-refine-face.png",
       "bytes": 262018,
       "sha256": "24bdb3e393b5fbb3fa2bb3ec34a052e82340858128ec37820663a6624b176594",
       "status": "D2 第二次回图合成稿的脸部校样（位于保护区，与候选02原裁切逐字节一致）",
@@ -557,7 +557,7 @@
     },
     {
       "id": "EXP-D2CR-90DP-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/review/kiddie-ride-d2-chassis-refine-90dp-1x.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/review/kiddie-ride-d2-chassis-refine-90dp-1x.png",
       "bytes": 16733,
       "sha256": "c8db9c68f8f8bc1c741119daf48a58f9b3d9a11f29b415239998e8607038491c",
       "status": "D2 第二次回图合成稿的90dp等效缩放校样（非客户端实机）",
@@ -565,7 +565,7 @@
     },
     {
       "id": "EXP-D2CR-SEAM-ENVELOPE-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/seam-mask/kiddie-ride-d2-chassis-refine-envelope.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/seam-mask/kiddie-ride-d2-chassis-refine-envelope.png",
       "bytes": 6378,
       "sha256": "45f739fbbb5312ea211b6d6f1e80535984c6de38576c919045780f8765e2e405",
       "status": "D2 第二次回图合成用全幅允许区（含旧允许区内的前支承窄条接缝修补；派生遮罩）",
@@ -573,7 +573,7 @@
     },
     {
       "id": "EXP-D2CR-SEAM-MASK-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-chassis-refine/seam-mask/kiddie-ride-d2-chassis-refine-mask.png",
+      "path": "创作归档/儿童乐园/摇摇车/前支承与底盘接缝合成/seam-mask/kiddie-ride-d2-chassis-refine-mask.png",
       "bytes": 6406,
       "sha256": "2a8baf47ed6f2f62592f75a4c6957d420ba20f3c776e3d13e7484c6aca08248c",
       "status": "D2 第二次回图合成用软边alpha遮罩（1432×580，含前端窄条修补）",
@@ -581,7 +581,7 @@
     },
     {
       "id": "EXP-D2MOTION-GIF-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-motion-study/review/kiddie-ride-d2-motion-study.gif",
+      "path": "创作归档/儿童乐园/摇摇车/R2运动轨迹与骑乘锚点/review/kiddie-ride-d2-motion-study.gif",
       "bytes": 98552,
       "sha256": "b274ef999708ab97d1c2de2ea15398b10c0ce8f6debc61e0dc755d56e8f82132",
       "status": "D2 无声运动校样 GIF（简化R2几何的联动参考；非正式动画、未入Live2D、未验客户端）",
@@ -589,7 +589,7 @@
     },
     {
       "id": "EXP-D2MOTION-SHEET-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-motion-study/review/kiddie-ride-d2-motion-study.png",
+      "path": "创作归档/儿童乐园/摇摇车/R2运动轨迹与骑乘锚点/review/kiddie-ride-d2-motion-study.png",
       "bytes": 8854,
       "sha256": "52a9cc0fda4e65e08e7c16aa9a9f4adeec88d5dc0a4e5118ee191915218c50ec",
       "status": "D2 运动校样三相位对照图（参考，非成品）",
@@ -597,7 +597,7 @@
     },
     {
       "id": "EXP-D2MOTION-FRAMES-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-motion-study/review/kiddie-ride-d2-motion-study.json",
+      "path": "创作归档/儿童乐园/摇摇车/R2运动轨迹与骑乘锚点/review/kiddie-ride-d2-motion-study.json",
       "bytes": 62556,
       "sha256": "db7ea3242459deab575b04cab8368b087be7a149fd324d3fdd828c7ff432987d",
       "status": "D2 运动校样逐帧坐标与绑定锚点数据（参考；非模型绑定或客户端动作）",
@@ -605,16 +605,16 @@
     },
     {
       "id": "EXP-GPTIMG-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
+      "path": "创作归档/儿童乐园/摇摇车/局部编辑接口样张/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
       "bytes": 2070205,
       "sha256": "c541bf6637ef0109857a319b5bb5c53b7f80910e08061576e087ef4521c785e2",
       "status": "KimiArena GPT Image 接口验收样张（单次多参考编辑成功；机械未通过、非定稿、含原AI生成标识、不发布）",
       "note": "以 D2 过程稿02为编辑目标，同时带 HEAD-ARK55-01 正式原画与 R2 结构图；KimiArena gpt-image-2 单次 POST /images/edits，n=1、quality=low、size=auto，HTTP 200，1215×1295 PNG。电脑Codex与听雨均已实看；听雨放大复核：橙杆投影虽落入观察窗轮廓内，但 Q 上端销落在贴窗框的绿色螺钉条板上，02 的窗外绿色活动叉耳与窗内紫色活动内裙均消失，Q 端未通过；前横轴远侧支承、内外护罩活动间隙无法确认，P 偏心距未证，140cm 乘坐尺度未复核；与 HEAD-ARK55-01 对照仍延续 02 的描线平涂偏差。输出 1215×1295、quality=low，仅接口验收样张（像素量约 02 的 38.7%），不充高清底稿；原“AI生成”标识保留。不是机械放行、角色新基准、定稿或发行素材。原始JSON作为真实请求记录保持原样，不再次发真实请求。",
-      "generation_record": "创作归档/儿童乐园/摇摇车/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.json"
+      "generation_record": "创作归档/儿童乐园/摇摇车/局部编辑接口样张/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.json"
     },
     {
       "id": "EXP-D2MUSIC-LOOP-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-musicbox-rhythm/review/ride-musicbox-loop.wav",
+      "path": "创作归档/儿童乐园/摇摇车/八音盒节拍与运动对照/review/ride-musicbox-loop.wav",
       "bytes": 423404,
       "sha256": "723403eb28eae9a6c44d1a73c079844817b3453a1bffcb0d1b21947238ff10d8",
       "status": "D2 原创八音盒无采样循环（2.4秒、4拍、与稳定摇摆对齐；参考音频，非客户端成品）",
@@ -622,7 +622,7 @@
     },
     {
       "id": "EXP-D2MUSIC-MOTION-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-musicbox-rhythm/review/ride-musicbox-motion-7s2.wav",
+      "path": "创作归档/儿童乐园/摇摇车/八音盒节拍与运动对照/review/ride-musicbox-motion-7s2.wav",
       "bytes": 1270124,
       "sha256": "06c2561c4d6c1213a6568cd503657d58967abde62ded89a6059b55665cba64d8",
       "status": "八音盒节拍7.2秒时间轴对齐版（2.4秒循环等幅重复3次；参考音频）",
@@ -630,7 +630,7 @@
     },
     {
       "id": "EXP-D2MUSIC-BEATS-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-musicbox-rhythm/review/ride-musicbox-beats.json",
+      "path": "创作归档/儿童乐园/摇摇车/八音盒节拍与运动对照/review/ride-musicbox-beats.json",
       "bytes": 9731,
       "sha256": "f09023bdd0472cf4516f15c4a937c5c8efb9bf48302a86881ee318ae92860218",
       "status": "原创八音盒逐拍/八分音符/旋律/运动时间映射数据（参考）",
@@ -638,7 +638,7 @@
     },
     {
       "id": "EXP-D2MUSIC-VERIFY-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-musicbox-rhythm/review/ride-musicbox-verification.json",
+      "path": "创作归档/儿童乐园/摇摇车/八音盒节拍与运动对照/review/ride-musicbox-verification.json",
       "bytes": 7171,
       "sha256": "43934e10bf1ddb40abd3088346712283069f985bfe8b2565965cad4bb3276c46",
       "status": "原分支独立验证报告（笔记本端：PASS24/FAIL0/NOT RUN2；文件、信号与解码路径验证）",
@@ -646,7 +646,7 @@
     },
     {
       "id": "EXP-D2MUSIC-WAVEFORM-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-musicbox-rhythm/review/ride-musicbox-waveform-beats.png",
+      "path": "创作归档/儿童乐园/摇摇车/八音盒节拍与运动对照/review/ride-musicbox-waveform-beats.png",
       "bytes": 160988,
       "sha256": "e09ef6349f51f40bcf3b0efaecc1ea34449e4f93d4e0c718208ed16b5b7cc067",
       "status": "八音盒波形/节拍与源运动相位映射图（1600×1196 RGB数据图，非正式角色成品图）",
@@ -654,7 +654,7 @@
     },
     {
       "id": "EXP-D2RPAINT-RENDER-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-rear-paint/kiddie-ride-d2-rear-paint-render.png",
+      "path": "创作归档/儿童乐园/摇摇车/后罩投影补绘/kiddie-ride-d2-rear-paint-render.png",
       "bytes": 300516,
       "sha256": "f5905e65584f6499e0a2a8d2801196e7d002387c159005fb5f22a6298111e07a",
       "status": "D2 后罩按 R2 投影重绘的本地矢量上色裁片（合成输入，非成图）",
@@ -662,7 +662,7 @@
     },
     {
       "id": "EXP-D2RPAINT-FULL-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-rear-paint/review/kiddie-ride-d2-rear-paint-full.png",
+      "path": "创作归档/儿童乐园/摇摇车/后罩投影补绘/review/kiddie-ride-d2-rear-paint-full.png",
       "bytes": 5440125,
       "sha256": "63dd189f7b8fc14238998e44960164e1e7a318c9b5812c91b2e689d824daa9a7",
       "status": "D2 后罩按 R2 投影重绘的全身合成候选（保留前铰；结构读图候选，非最终静态通过/非定稿）",
@@ -670,7 +670,7 @@
     },
     {
       "id": "EXP-D2RPAINT-CHASSIS-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-rear-paint/review/kiddie-ride-d2-rear-paint-chassis.png",
+      "path": "创作归档/儿童乐园/摇摇车/后罩投影补绘/review/kiddie-ride-d2-rear-paint-chassis.png",
       "bytes": 1231317,
       "sha256": "24168740524c36e29f6b7baae0aa2a1d041f05af8acbdb11eda2fdc86e85f623",
       "status": "D2 后罩结构重绘的车底特写校样（1432×580，非成品图）",
@@ -678,7 +678,7 @@
     },
     {
       "id": "EXP-D2RPAINT-FACE-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-rear-paint/review/kiddie-ride-d2-rear-paint-face.png",
+      "path": "创作归档/儿童乐园/摇摇车/后罩投影补绘/review/kiddie-ride-d2-rear-paint-face.png",
       "bytes": 262018,
       "sha256": "24bdb3e393b5fbb3fa2bb3ec34a052e82340858128ec37820663a6624b176594",
       "status": "D2 后罩重绘的420×410脸部保护校样（与候选02原裁切逐字节一致）",
@@ -686,7 +686,7 @@
     },
     {
       "id": "EXP-D2RPAINT-90DP-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-rear-paint/review/kiddie-ride-d2-rear-paint-90dp-1x.png",
+      "path": "创作归档/儿童乐园/摇摇车/后罩投影补绘/review/kiddie-ride-d2-rear-paint-90dp-1x.png",
       "bytes": 16421,
       "sha256": "6e8abddf86b770b03e02fa24093573482679b15ef2961ff84cb1d47e1b1e8696",
       "status": "D2 后罩重绘的90dp等效1×缩放校样（非客户端实机）",
@@ -694,7 +694,7 @@
     },
     {
       "id": "EXP-D2RPAINT-ENVELOPE-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-rear-paint/review/kiddie-ride-d2-rear-paint-rear-envelope.png",
+      "path": "创作归档/儿童乐园/摇摇车/后罩投影补绘/review/kiddie-ride-d2-rear-paint-rear-envelope.png",
       "bytes": 2946,
       "sha256": "41291559f4429f3c075ee0e808d99a267138261ca29251d7a7476705789b2d2e",
       "status": "D2 后罩结构重绘的合成允许区灰度蒙版（1432×580 L，派生）",
@@ -790,7 +790,7 @@
     },
     {
       "id": "EXP-R3SWING-08-GIF",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-8.gif",
+      "path": "创作归档/儿童乐园/摇摇车/R3三档摆幅对照/review/ride-swing-r3-8.gif",
       "bytes": 267618,
       "sha256": "53450aafadaff4812c784ad73cef2a28597ef66d6f19825836e2cb5e03565126",
       "status": "摇摇车 R3 ±8° 完整动态预览 GIF（机构示意候选，首推幅度；待用户动态预览确认）",
@@ -798,7 +798,7 @@
     },
     {
       "id": "EXP-R3SWING-10-GIF",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-10.gif",
+      "path": "创作归档/儿童乐园/摇摇车/R3三档摆幅对照/review/ride-swing-r3-10.gif",
       "bytes": 281551,
       "sha256": "ddd6aab7dbe03d9bbdbc5c6c60c256f2d28f5583ab5bd80b7c5aef8277509bad",
       "status": "摇摇车 R3 ±10° 完整动态预览 GIF（备选幅度候选；待用户确认）",
@@ -806,7 +806,7 @@
     },
     {
       "id": "EXP-R3SWING-12-GIF",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-12.gif",
+      "path": "创作归档/儿童乐园/摇摇车/R3三档摆幅对照/review/ride-swing-r3-12.gif",
       "bytes": 295469,
       "sha256": "3a69ea964ca7b722a0c88b688d982c072c5aedd1c19cbd00be3cf8334d833cf3",
       "status": "摇摇车 R3 ±12° 完整动态预览 GIF（不推荐按现有机构族使用）",
@@ -814,7 +814,7 @@
     },
     {
       "id": "EXP-R3SWING-COMPARE-GIF",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-compare.gif",
+      "path": "创作归档/儿童乐园/摇摇车/R3三档摆幅对照/review/ride-swing-r3-compare.gif",
       "bytes": 249161,
       "sha256": "d659518810e181a3d6f57ed34721cf232b026a75f6d265476828babd70f86c2a",
       "status": "摇摇车 R3 ±8°/±10°/±12° 并排动态对照 GIF（稳定段2.4s循环）",
@@ -822,7 +822,7 @@
     },
     {
       "id": "EXP-R3SWING-COMPARE-PNG",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-compare.png",
+      "path": "创作归档/儿童乐园/摇摇车/R3三档摆幅对照/review/ride-swing-r3-compare.png",
       "bytes": 64247,
       "sha256": "65f3ccc7548a5deed34d23c46d1607fdec303ce1504e105e3241ba3620bec34c",
       "status": "摇摇车 R3 三档极位对照图（车尾最低/中立/最高，9格静帧）",
@@ -830,7 +830,7 @@
     },
     {
       "id": "EXP-R3SWING-PARAMS-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-ride-swing-r3/ride-swing-r3-params.json",
+      "path": "创作归档/儿童乐园/摇摇车/R3三档摆幅对照/ride-swing-r3-params.json",
       "bytes": 7628,
       "sha256": "407f92c696cb17c66a267c68cdd053b4683110c38b3284e0e75d351cc58fe1fd",
       "status": "摇摇车 R3 三档候选参数与1440相位整周检查 JSON（参考数据）",
@@ -1006,7 +1006,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-ORIG",
-      "path": "创作归档/儿童乐园/攀爬网/climbing-frame/static-local-01/original/playground-climbing-original.png",
+      "path": "创作归档/儿童乐园/攀爬网/playground-climbing-original.png",
       "bytes": 6634803,
       "sha256": "91aa0fbd7a2f8b518c356c0d034f4e33ce054cd98530e3124e36c0652e78e0ef",
       "status": "小乐攀爬网原画（本地 Seedream 5.5 原图，tkook7 局部修复前）",
@@ -1014,7 +1014,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-RAWGPT",
-      "path": "创作归档/儿童乐园/攀爬网/climbing-frame/static-local-01/repair/raw-gpt/playground-climbing-gpt-raw.png",
+      "path": "创作归档/儿童乐园/攀爬网/playground-climbing-gpt-raw.png",
       "bytes": 2363688,
       "sha256": "1123ccab843284e94fd7a84f75e86cb2828e4385d4e4d53add3e013f56b58d09",
       "status": "攀爬网原画 GPT Image 局部修复原始输出（非高清终稿）",
@@ -1094,7 +1094,7 @@
     },
     {
       "id": "CAND-KIDDIERIDE-CAR-EMPTY-01",
-      "path": "创作归档/儿童乐园/摇摇车/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-empty-01.png",
+      "path": "创作归档/儿童乐园/摇摇车/汽车款静态稿与座椅配色/kiddie-ride-car-empty-01.png",
       "bytes": 5303170,
       "sha256": "5e7cf162ab7d905be226fd70ffaae750a4cff6adc5c22fdfa0d7e8b07d2927df",
       "status": "经典卡通汽车摇摇车空车静态候选（暖红坐垫对照稿；无人物无鲸鱼）",
@@ -1506,7 +1506,7 @@
         "prop: RIDE-D2-R2-01"
       ],
       "output": {
-        "path": "创作归档/儿童乐园/摇摇车/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
+        "path": "创作归档/儿童乐园/摇摇车/局部编辑接口样张/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
         "bytes": 2070205,
         "dimensions": [
           1215,
