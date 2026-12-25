@@ -124,9 +124,18 @@
 
 **[下载 v1.2.0-rc.1 预发布试用包](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.2.0-rc.1/xiaojingtong-live2d-1.2.0-rc.1.zip)**
 
-在 DSH Go 打开「更多 → 伙伴 → 添加伙伴 → 导入素材包」，选择下载好的 ZIP。这版沿用早期模型，加入了张望、困倦点头和无声哼唱等动作。上面的水粉场景还在制作。[上一版试用包 v1.1.0-rc.1](https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.1.0-rc.1)
+在 DSH Go 打开「更多 → 伙伴 → 添加伙伴 → 导入素材包」，选择下载好的 ZIP。试用包里是穿蓝白连帽衫的早期小鲸童。这版加了柔和微笑、困倦和开心哼唱三种表情，还加了轻摇待机、左右张望、困倦点头和无声哼唱四个动作。上面的水粉形象仍在制作中。[上一版试用包 v1.1.0-rc.1](https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.1.0-rc.1)
 
 两版试用包在 Windows 正式客户端上都能导入和切换角色，舞台暂时无法加载。Android 模拟器里的独立测试舞台已试过竖屏取景和点按，实体手机的正式客户端尚待验收。[版本状态与兼容性](docs/verification/LIVE2D-STATUS.md)
+
+<details>
+<summary>试用包校验</summary>
+
+文件大小为 722,337 字节。SHA-256 为 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`。
+
+[完整发布说明](docs/releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)
+
+</details>
 
 ### 口袋里的小鲸童
 
