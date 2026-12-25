@@ -1,0 +1,102 @@
+{
+  "method": "single-layer local warp previs; not layered/bound/Live2D",
+  "loops": [
+    {
+      "name": "pudding",
+      "stem": "xiaole-pudding-sleep-breath-v1",
+      "source": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png",
+      "source_sha256": "3ca2a818c7c6c07ad7af78976f3d63122e0bb99c07129d2978f815bffc258958",
+      "crop": [
+        150,
+        150,
+        2200,
+        1690
+      ],
+      "size": [
+        820,
+        616
+      ],
+      "frames": 30,
+      "fps": 10,
+      "duration_ms": 3000,
+      "loop": true,
+      "breath": {
+        "cx": 0.46,
+        "cy": 0.37,
+        "rx": 0.14,
+        "ry": 0.11,
+        "pivot_y": 0.6,
+        "amount": 0.02
+      },
+      "tail": null,
+      "detail_crop": [
+        300,
+        150,
+        700,
+        480
+      ]
+    },
+    {
+      "name": "cookie",
+      "stem": "xiaole-cookie-chair-breath-tail-v1",
+      "source": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png",
+      "source_sha256": "18e108548e3bf38c3fe65502d5a1b3938208aeb79e82d0d4ea335d3b9fca2ed5",
+      "crop": [
+        0,
+        0,
+        1900,
+        1760
+      ],
+      "size": [
+        760,
+        704
+      ],
+      "frames": 30,
+      "fps": 10,
+      "duration_ms": 3000,
+      "loop": true,
+      "breath": {
+        "cx": 0.72,
+        "cy": 0.44,
+        "rx": 0.13,
+        "ry": 0.13,
+        "pivot_y": 0.64,
+        "amount": 0.018
+      },
+      "tail": {
+        "points": [
+          [
+            0.78,
+            0.62
+          ],
+          [
+            0.72,
+            0.7
+          ],
+          [
+            0.64,
+            0.78
+          ],
+          [
+            0.56,
+            0.85
+          ],
+          [
+            0.47,
+            0.89
+          ]
+        ],
+        "sigma_px": 24.0,
+        "fade_from": 0.3,
+        "amount": 7.0,
+        "phase_lag": 0.6
+      },
+      "detail_crop": [
+        250,
+        170,
+        650,
+        610
+      ]
+    }
+  ]
+}
