@@ -1,0 +1,100 @@
+{
+  "asset": "eight-note-glockenspiel",
+  "purpose": "technical silent mallet contact/rebound previs; not final character animation and not audio implementation",
+  "source": "../../eight-note-glockenspiel-01.png",
+  "source_sha256": "2b921cd2be7c837db7b062a56be5022af3b368c82e4c7e7e573d4254745d238f",
+  "fps": 24,
+  "duration_s": 3.6,
+  "frames": 86,
+  "canvas_px": [
+    1248,
+    832
+  ],
+  "hit_order": [
+    {
+      "order": 1,
+      "plate": 1,
+      "color": "red",
+      "note": "C4",
+      "mallet": "mallet-01-red",
+      "time_s": 0.45
+    },
+    {
+      "order": 2,
+      "plate": 2,
+      "color": "orange",
+      "note": "D4",
+      "mallet": "mallet-02-teal",
+      "time_s": 0.8
+    },
+    {
+      "order": 3,
+      "plate": 3,
+      "color": "yellow",
+      "note": "E4",
+      "mallet": "mallet-01-red",
+      "time_s": 1.15
+    },
+    {
+      "order": 4,
+      "plate": 4,
+      "color": "green",
+      "note": "F4",
+      "mallet": "mallet-02-teal",
+      "time_s": 1.5
+    },
+    {
+      "order": 5,
+      "plate": 5,
+      "color": "teal",
+      "note": "G4",
+      "mallet": "mallet-01-red",
+      "time_s": 1.85
+    },
+    {
+      "order": 6,
+      "plate": 6,
+      "color": "blue",
+      "note": "A4",
+      "mallet": "mallet-02-teal",
+      "time_s": 2.2
+    },
+    {
+      "order": 7,
+      "plate": 7,
+      "color": "indigo",
+      "note": "B4",
+      "mallet": "mallet-01-red",
+      "time_s": 2.55
+    },
+    {
+      "order": 8,
+      "plate": 8,
+      "color": "purple",
+      "note": "C5",
+      "mallet": "mallet-02-teal",
+      "time_s": 2.9
+    }
+  ],
+  "targets": "plate center_source_px (plate top face), head_lower_contour aligned to target; no rotation in this technical pass",
+  "plate_motion": "small damped vertical bounce after hit; no permanent displacement",
+  "mallet_motion": "alternating downward strike + upward rebound, translation only; no wrist/hands/character in previs",
+  "not_final": "Temporary locally reconstructed body used only for this previs; no formal empty-body or audio/final interaction claimed",
+  "ambiguities": [
+    "silent previs only",
+    "future C4-C5 mapping is recorded, not implemented",
+    "temporary body must be replaced by approved GPT Image empty-body when available"
+  ],
+  "files": [
+    "rebound-loop.webp",
+    "contact-sheet.jpg",
+    "hit-01.jpg",
+    "hit-02.jpg",
+    "hit-03.jpg",
+    "hit-04.jpg",
+    "hit-05.jpg",
+    "hit-06.jpg",
+    "hit-07.jpg",
+    "hit-08.jpg"
+  ]
+}
