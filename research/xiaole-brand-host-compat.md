@@ -12,7 +12,7 @@
 
 ## 一、仓库与历史链接（已实测）
 
-- GitHub 仓库已由 `OrekiDawson/deepy-boy` 重命名为 **`OrekiDawson/xiaole`**，仓库描述已改为小乐品牌表述，默认分支仍为 `master`。
+- GitHub 仓库已由 `OrekiDawson/deepy-boy` 重命名为 **`OrekiDawson/xiaole`**，仓库描述已改为小乐品牌表述。默认分支当时为 `master`，后于 2026-12-25 由 GitHub 原生重命名为 **`main`** 并设为默认分支（见[默认分支迁移记录](../evidence/xiaole-rebrand-2026-12-25/README.md)）。
 - `gh repo view OrekiDawson/deepy-boy --json name,url` 返回 `xiaole`；旧 slug 的普通页面、API、release 路径和 Git 操作由 GitHub 重定向。手机侧独立复核：旧 slug `git ls-remote` 可读到 HEAD；旧 slug 下载 `v1.2.0-rc.1` 的附件仍得到 722,337 B、SHA-256 `973a4247…7c8c8`，与发布记录一致。
 - 3 个 Release、所有 tag、附件、默认分支和远端分支保留；历史 Release 标题及旧包内名称未改。**旧 URL 只作为兼容入口保留，现行文档和新发布使用新仓库名。**
 - GitHub 官方说明：重命名后，除 GitHub Pages 站点 URL 外，Issue、Wiki、Star、Follower 及 `git clone/fetch/push` 等旧地址会自动重定向；建议所有本地克隆更新 remote。当前仓库无 GitHub Pages、无 `.github/workflows` CI，仓库迁移没有需要改写的构建/发布配置。
@@ -76,7 +76,7 @@
 | 层级 | 历史/已发布 | 新版建议 | 兼容处理 |
 | --- | --- | --- | --- |
 | GitHub 仓库 | `OrekiDawson/deepy-boy`（旧路径） | `OrekiDawson/xiaole` | 已重命名；旧 slug 重定向；不重建旧名仓库 |
-| 默认分支 / 标签 | `master`；旧 tags | 继续保留 | 不改写历史 |
+| 默认分支 | `master`（旧） | `main`（2026-12-25 原生重命名为当前默认） | 不改写历史；旧 tags 照常保留 |
 | 像素 `pack.json.id` | `xiaojingtong` | `xiaole` | 新 id 为独立宠物；旧 id 不动 |
 | 像素显示名 | `小鲸童 Deepy Boy` | `小乐 Xiaole` | 旧安装不自动刷新；新包重新导入/选择 |
 | 像素 zip | `xiaojingtong.zip` | `xiaole.zip` 或带版本新名 | 旧附件原样保留 |
