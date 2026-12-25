@@ -363,6 +363,30 @@
       "note": "90×90 RGBA；仅观察小尺寸轮廓/配色可辨性，不能替代 DSH Go 正式客户端验收，亦不掩盖全幅机械未通过。"
     },
     {
+      "id": "EXP-D2REAR-TARGET-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-layout/review/kiddie-ride-d2-rear-target.png",
+      "bytes": 1099280,
+      "sha256": "9b098b43f77edfd0486c9501d447fc5137d16e6dd3a0c28b87a7e29685d4b043",
+      "status": "D2 车尾局部续接的编辑裁片（准备稿；未回图、非候选、非通过稿）",
+      "note": "1024×720 RGBA，以左上角为原点从候选02原图(1952×2080)的(904,1024)–(1928,1744)原样裁出；听雨独立比对逐像素一致。电脑Codex分支 art/desktop-kiddie-ride-rear-layout 提交5148f8b，听雨核对后合入 master 690dea7。它是候选02的车尾局部，前A、角色外区域不在裁片内；候选02既有问题仍在。只作后续局部研究/续接输入，不等于新回图或静态通过；最终若使用应明确合成基座，不能覆盖已归档最佳合成稿。配套遮罩 EXP-D2REAR-MASK-01、预览 EXP-D2REAR-PREVIEW-01 及短提示词/脚本见同目录。"
+    },
+    {
+      "id": "EXP-D2REAR-MASK-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-layout/review/kiddie-ride-d2-rear-mask.png",
+      "bytes": 4588,
+      "sha256": "2b38093cfc99865942640933f2227916582190b8d9fefddfc90dab3d56c55203",
+      "status": "D2 车尾局部续接的二值允许区遮罩（准备稿；只覆盖后窗/驱动舱/紫内裙/部分底座上沿）",
+      "note": "1024×720 L，非零边界约(74,190)–(925,631)（裁片坐标）。由全幅 d2-compositing-mask.png 与 prepare-rear.py 的车尾多边形相交并裁切；听雨复跑脚本，target/mask/preview 三个文件与原提交逐字节一致。限制：前A两支承/横轴/绿套筒完全不在内；Q叉耳与罩顶净开口是否覆盖不全；底图是候选02非正式回图。听雨与手机DeepSeek已向codex-2反馈：下一轮若以通过为目标，需改以正式1952×2080合成稿为底并扩遮罩含前A+后Q/罩顶/远侧舱，再出预览；当前仅登记为准备稿。"
+    },
+    {
+      "id": "EXP-D2REAR-PREVIEW-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-layout/review/kiddie-ride-d2-rear-mask-preview.png",
+      "bytes": 1068538,
+      "sha256": "e6d8d6e09e7dd8aab7dd6a1a9cef4f612c8ae35bab8c221606c81154b3f72dd3",
+      "status": "D2 车尾局部续接遮罩预览（粉色覆盖车尾允许区；准备稿，不是生成结果）",
+      "note": "1024×720 RGB，由候选02裁片叠加粉色遮罩。听雨与手机DeepSeek均实际打开；可见只覆盖后部，不是通过稿。配套脚本 prepare-rear.py 1,846 B SHA 19542322…85142、短提示词 964 B SHA bee22fef…34352；均随分支归档。没有第二次 KimiArena 回图。"
+    },
+    {
       "id": "EXP-GPTIMG-01",
       "path": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
       "bytes": 2070205,
