@@ -1045,6 +1045,14 @@
       "note": "2560×1920 JPG，764,061 B；来源用户消息 np59d 附件 fh4nws-scaled_1000116289.jpg（附件 ID fh4nws）；台式机 DeepSeek 按原字节归档并实际看图：深色狸花猫在浅青绿色电脑椅上自然休息，前腿前伸、后腿放松、尾巴垂落、双眼半眯，保留深色狸花纹路。仅内部设计参考，不直接用于 README 展示。"
     },
     {
+      "id": "CAND-PET-COOKIE-CHAIR-RESTING-03",
+      "path": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-03.png",
+      "bytes": 2430631,
+      "sha256": "11753089e3657c81fad653e62bc7831b92a5dacce4b423508ccc21456386e0e7",
+      "status": "曲奇放松表情精调候选（README 当前展示，待用户确认）",
+      "note": "GPT Image 局部编辑：保留狸花纹路、脸型、体态、椅子、背景和水粉画风，仅柔化眼睑、眼周线条与耳姿。"
+    },
+    {
       "id": "CAND-PET-PUDDING-SLEEPING-01",
       "path": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-01.png",
       "bytes": 5799102,

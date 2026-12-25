@@ -92,7 +92,7 @@
 </p>
 
 <p align="center">
-  <a href="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png">
+  <a href="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-03.png">
     <img src="assets/design/gallery/cookie-resting.webp" width="600" alt="狸花猫曲奇在青绿色电脑椅上侧卧，前腿向前伸展">
   </a>
 </p>
