@@ -1,0 +1,730 @@
+{
+  "schema": "clap-hop-actions/v3",
+  "title": "小鲸童拍手踏步全掌承重版与开心蹦跳动作预演",
+  "description": "在 v2 落跟预演基础上，接入 tu7hkk 的拍手全掌承重补片：拍手从双脚平放的待机姿势抬脚准备、合掌、回收、落跟，再全掌承重回到双脚待机。保留旧 v1/v2，不覆盖；蹦跳动作保持不变。",
+  "task": "tha1ur",
+  "provenance": {
+    "frame_task": "t92v4i",
+    "keyframe_branch": "art/phone-clap-hop-keyframes",
+    "keyframe_commit": "3cab074",
+    "clap_prepare_branch": "art/phone-clap-step-static",
+    "clap_prepare_commit": "05474b9",
+    "happy_hop_branch": "art/phone-happy-hop-static",
+    "happy_hop_commit": "9e18b6e",
+    "note": "本分支已合入上述三条来源分支；源图保持原样，本包只做动作时间线、对齐与预演。"
+  },
+  "source_frames": {
+    "clap_prepare": {
+      "file": "../2026-12-25-clap-step/xiaojingtong-clap-step-01.png",
+      "sha256": "afcd11735038e8f1eee824f2fa2df1c8664714c5d0152d276d0cdc64684cbc69",
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "role": "拍手踏步准备/待机；双手分开、右脚鞋尖点地",
+      "landmarks": {
+        "eye_centers": [
+          [
+            851.7953216374269,
+            486.187134502924
+          ],
+          [
+            698.3975155279503,
+            526.0931677018634
+          ]
+        ],
+        "eye_mid_xy": [
+          775.0964185826886,
+          506.1401511023937
+        ],
+        "eye_distance_px": 158.50355959686027,
+        "support_sole_xy": [
+          576,
+          2313
+        ],
+        "right_toe_xy": [
+          1071,
+          2320
+        ]
+      }
+    },
+    "clap_contact": {
+      "file": "../2026-12-25-clap-hop-keyframes/frames/clap-contact.png",
+      "sha256": "1e47b417628ebb21f03fbd0d9ea56f1b47da3d984a40e642cab51f305875f689",
+      "size_wh": [
+        1248,
+        1664
+      ],
+      "role": "拍手合掌；掌心相遇、左脚承重、右脚鞋尖点地",
+      "landmarks": {
+        "eye_centers": [
+          [
+            638.3225806451612,
+            327.8709677419355
+          ],
+          [
+            534.8507462686567,
+            351.95522388059703
+          ]
+        ],
+        "eye_mid_xy": [
+          586.586663456909,
+          339.91309581126626
+        ],
+        "eye_distance_px": 106.2378082557779,
+        "palms_touch_xy": [
+          463,
+          577
+        ],
+        "support_sole_xy": [
+          447,
+          1547
+        ],
+        "right_toe_xy": [
+          803,
+          1534
+        ]
+      }
+    },
+    "clap_recovery": {
+      "file": "../2026-12-25-clap-hop-keyframes/frames/clap-recovery.png",
+      "sha256": "fd79d569dc687fe94aaf8c2969d85efc176ab2196aea3cdd8d0553cf829b2590",
+      "size_wh": [
+        1248,
+        1664
+      ],
+      "role": "分掌回收；双掌分开、右脚仍为鞋尖点地",
+      "landmarks": {
+        "eye_centers": [
+          [
+            632.1891891891892,
+            324.3378378378378
+          ],
+          [
+            524.8827586206896,
+            351.1586206896552
+          ]
+        ],
+        "eye_mid_xy": [
+          578.5359739049394,
+          337.7482292637465
+        ],
+        "eye_distance_px": 110.60752431067496,
+        "left_palm_xy": [
+          400,
+          593
+        ],
+        "right_palm_xy": [
+          517,
+          593
+        ],
+        "support_sole_xy": [
+          471,
+          1550
+        ],
+        "right_toe_xy": [
+          798,
+          1534
+        ]
+      }
+    },
+    "hop_takeoff": {
+      "file": "../2026-12-25-clap-hop-keyframes/frames/hop-takeoff.png",
+      "sha256": "ce87e3ff765b542c1196fb53e8f8b5f931d4cf9e98af4a979f24100bbf5fdce7",
+      "size_wh": [
+        1380,
+        1584
+      ],
+      "role": "蹦跳准备/推地起跳；双脚接近地面、双膝轻屈",
+      "landmarks": {
+        "eye_centers": [
+          [
+            728.4835164835165,
+            275.2967032967033
+          ],
+          [
+            642.0439560439561,
+            291.9340659340659
+          ]
+        ],
+        "eye_mid_xy": [
+          685.2637362637363,
+          283.61538461538464
+        ],
+        "eye_distance_px": 88.02612932823712,
+        "left_forefoot_xy": [
+          531,
+          1452
+        ],
+        "right_forefoot_xy": [
+          848,
+          1467
+        ],
+        "shadow_center_xy": [
+          738.5105551211884,
+          1449.6340891321345
+        ],
+        "shadow_bottom_y": 1478,
+        "shoe_bottom_y": 1477
+      }
+    },
+    "hop_airborne": {
+      "file": "../2026-12-25-happy-hop/xiaojingtong-happy-hop-01.png",
+      "sha256": "4619c06fc06567a56c21f5dabc4af4d2310e4f03a041d0e72c36e1fede7d79ca",
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "role": "蹦跳腾空；双脚离地、双膝微屈、落影在下方",
+      "landmarks": {
+        "eye_centers": [
+          [
+            837.593220338983,
+            487.1101694915254
+          ],
+          [
+            708.8034934497816,
+            515.5371179039302
+          ]
+        ],
+        "eye_mid_xy": [
+          773.1983568943823,
+          501.3236436977278
+        ],
+        "eye_distance_px": 131.88967036215,
+        "shadow_center_xy": [
+          806.1096080471731,
+          2267.575211007053
+        ],
+        "shadow_bottom_y": 2322,
+        "shoe_bottom_y": 2123
+      }
+    },
+    "hop_landing": {
+      "file": "../2026-12-25-clap-hop-keyframes/frames/hop-landing.png",
+      "sha256": "14b7f61d3126234886b6a020209c9335a85be12280ee50a24fa960e496e97d7f",
+      "size_wh": [
+        1381,
+        1584
+      ],
+      "role": "蹦跳落地；双膝弯曲、两脚落地接触",
+      "landmarks": {
+        "eye_centers": [
+          [
+            656.5581395348837,
+            497.16279069767444
+          ],
+          [
+            575.6623376623377,
+            514.987012987013
+          ]
+        ],
+        "eye_mid_xy": [
+          616.1102385986107,
+          506.0749018423437
+        ],
+        "eye_distance_px": 82.83618569696445,
+        "left_sole_xy": [
+          551,
+          1458
+        ],
+        "right_sole_xy": [
+          786,
+          1470
+        ],
+        "shadow_center_xy": [
+          724.6369346733668,
+          1441.2204773869346
+        ],
+        "shadow_bottom_y": 1478,
+        "shoe_bottom_y": 1477
+      }
+    }
+  },
+  "normalization": {
+    "clap": {
+      "canvas_wh": [
+        1248,
+        1664
+      ],
+      "ground_target_xy": [
+        447,
+        1547
+      ],
+      "frames": {
+        "clap_prepare": {
+          "scale": 0.6702550310288573,
+          "translate": [
+            60.93310212737822,
+            -3.2998867697469905
+          ]
+        },
+        "clap_contact": {
+          "scale": 1.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        },
+        "clap_recovery": {
+          "scale": 1.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "notes": [
+        "以准备与合掌的双眼瞳孔距离之比确定准备帧缩放，约 0.670；",
+        "把准备帧支撑脚底锚点 (576,2313) 映射到合掌帧支撑脚底 (447,1547)；",
+        "合掌与回收帧共用同一 1248×1664 画布，不再缩放。"
+      ]
+    },
+    "hop": {
+      "canvas_wh": [
+        1380,
+        1584
+      ],
+      "ground_shadow_bottom_y": 1478,
+      "frames": {
+        "hop_takeoff": {
+          "scale": 1.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        },
+        "hop_airborne": {
+          "scale": 0.6674224682382636,
+          "translate": [
+            200.49489084776496,
+            -71.754971249248
+          ]
+        },
+        "hop_landing": {
+          "scale": 1.0,
+          "translate": [
+            21.0,
+            0.0
+          ]
+        }
+      },
+      "notes": [
+        "以起跳与腾空双眼瞳孔距离之比确定腾空帧缩放，约 0.667；",
+        "把腾空帧落影中心 x 与落影底边 y 对齐到起跳帧的落影参考 (738.51,1478)；",
+        "落地帧水平对齐双脚中心到起跳帧 (689.5)，使腾空与落地在地面参考上连贯；",
+        "腾空鞋底在归一化后距地面约 132.8 px（全幅），用于核对腾空高度。"
+      ]
+    }
+  },
+  "preview": {
+    "size_wh": [
+      520,
+      780
+    ],
+    "fps": 10,
+    "fit": "contain_on_paper",
+    "background_rgb": [
+      250,
+      247,
+      240
+    ],
+    "method": "对齐后的整帧关键帧软过渡（hold + blend），拍手回收后依次叠加 ttdy42 heel-v1 与 tu7hkk plant-v1 局部补片；不是分层绑定，交叉淡化期间会看到姿态叠影。",
+    "notes": [
+      "只做两条无声动作，没有音乐、歌词或音频文件。",
+      "拍手踏步从双脚平放待机开始，依次准备、合掌、回收、落跟、全掌承重，再回到双脚平放；拍手循环总长 3.0 秒。开心蹦跳仍为单次 2.0 秒（GIF 2.1 秒）。",
+      "预演采用整帧交叉淡化加落跟/全掌承重局部补片；未做角色分层或骨架绑定，过渡帧会有姿态叠影。",
+      "拍手踏步已接入落跟与全掌承重，双脚平放作为待机；但上半身沿用分掌回收，没有独立绘制整身中性待机。蹦跳起跳的右跟幅度沿用原图，未做局部校正。",
+      "预演不是 Live2D 绑定、客户端播放或最终审美确认。"
+    ]
+  },
+  "actions": [
+    {
+      "id": "clap_step",
+      "title": "拍手踏步",
+      "summary": "双脚平放待机，抬脚回到鞋尖点地的准备姿势，掌心合拢，分掌回收，右鞋跟落地，再全掌承重回到双脚平放；左脚承重。",
+      "duration_s": 3.0,
+      "loop": true,
+      "fps": 10,
+      "start_image": "clap_plant",
+      "end_image": "clap_plant",
+      "preview_file": "review/clap-step.gif",
+      "phases": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "kind": "hold",
+          "image": "clap_plant",
+          "label": "双脚平放 · 待机"
+        },
+        {
+          "start": 0.4,
+          "end": 0.6,
+          "kind": "blend",
+          "from": "clap_plant",
+          "to": "clap_prepare",
+          "label": "抬脚准备"
+        },
+        {
+          "start": 0.6,
+          "end": 0.9,
+          "kind": "hold",
+          "image": "clap_prepare",
+          "label": "准备 · 鞋尖点地"
+        },
+        {
+          "start": 0.9,
+          "end": 1.1,
+          "kind": "blend",
+          "from": "clap_prepare",
+          "to": "clap_contact",
+          "label": "合掌"
+        },
+        {
+          "start": 1.1,
+          "end": 1.4,
+          "kind": "hold",
+          "image": "clap_contact",
+          "label": "掌心相合"
+        },
+        {
+          "start": 1.4,
+          "end": 1.6,
+          "kind": "blend",
+          "from": "clap_contact",
+          "to": "clap_recovery",
+          "label": "分掌"
+        },
+        {
+          "start": 1.6,
+          "end": 1.8,
+          "kind": "hold",
+          "image": "clap_recovery",
+          "label": "回收 · 鞋尖点地"
+        },
+        {
+          "start": 1.8,
+          "end": 2.0,
+          "kind": "blend",
+          "from": "clap_recovery",
+          "to": "clap_heel_down",
+          "label": "落跟"
+        },
+        {
+          "start": 2.0,
+          "end": 2.3,
+          "kind": "hold",
+          "image": "clap_heel_down",
+          "label": "落跟 · 鞋跟着地"
+        },
+        {
+          "start": 2.3,
+          "end": 2.5,
+          "kind": "blend",
+          "from": "clap_heel_down",
+          "to": "clap_plant",
+          "label": "全掌承重"
+        },
+        {
+          "start": 2.5,
+          "end": 3.0,
+          "kind": "hold",
+          "image": "clap_plant",
+          "label": "双脚平放 · 待机"
+        }
+      ]
+    },
+    {
+      "id": "happy_hop",
+      "title": "开心蹦跳",
+      "summary": "准备、推地、腾空、落地，伸膝起身回到准备姿态；落地双脚接触。",
+      "duration_s": 2.0,
+      "loop": false,
+      "fps": 10,
+      "start_image": "hop_takeoff",
+      "end_image": "hop_takeoff",
+      "preview_file": "review/happy-hop.gif",
+      "phases": [
+        {
+          "start": 0.0,
+          "end": 0.3,
+          "kind": "hold",
+          "image": "hop_takeoff",
+          "label": "准备"
+        },
+        {
+          "start": 0.3,
+          "end": 0.5,
+          "kind": "blend",
+          "from": "hop_takeoff",
+          "to": "hop_airborne",
+          "label": "推地起跳"
+        },
+        {
+          "start": 0.5,
+          "end": 0.8,
+          "kind": "hold",
+          "image": "hop_airborne",
+          "label": "腾空"
+        },
+        {
+          "start": 0.8,
+          "end": 1.0,
+          "kind": "blend",
+          "from": "hop_airborne",
+          "to": "hop_landing",
+          "label": "下落"
+        },
+        {
+          "start": 1.0,
+          "end": 1.3,
+          "kind": "hold",
+          "image": "hop_landing",
+          "label": "落地"
+        },
+        {
+          "start": 1.3,
+          "end": 1.5,
+          "kind": "blend",
+          "from": "hop_landing",
+          "to": "hop_takeoff",
+          "label": "起身"
+        },
+        {
+          "start": 1.5,
+          "end": 2.0,
+          "kind": "hold",
+          "image": "hop_takeoff",
+          "label": "待机 · 准备"
+        }
+      ]
+    }
+  ],
+  "mapping": {
+    "clap_step": {
+      "frame_layers": {
+        "clap_prepare": "抬脚准备（鞋尖点地）",
+        "clap_contact": "掌心相合",
+        "clap_recovery": "分掌回收（鞋尖点地）",
+        "clap_heel_down": "落跟；叠加 ttdy42 heel-v1 补片",
+        "clap_plant": "全掌承重 / 双脚平放待机；叠加 tu7hkk plant-v1 补片"
+      },
+      "proposed_parameters": [
+        {
+          "parameter": "ParamBodyAngleX",
+          "use": "重心在左脚与右脚之间转移时的上身左右"
+        },
+        {
+          "parameter": "ParamBodyAngleZ",
+          "use": "踏步和拍手时的身体侧倾"
+        },
+        {
+          "parameter": "ParamAngleX",
+          "use": "头和视线跟随手掌"
+        },
+        {
+          "parameter": "ParamAngleZ",
+          "use": "拍手时的头部轻摆"
+        },
+        {
+          "parameter": "ParamWaveArm",
+          "use": "仅能辅助手臂抬落；现有模型没有双掌接触的专用参数"
+        },
+        {
+          "parameter": "ParamEyeSmile",
+          "use": "拍手时的笑容"
+        },
+        {
+          "parameter": "ParamMouthOpenY",
+          "use": "拍手时的笑口"
+        },
+        {
+          "parameter": "ParamBreath",
+          "use": "拍手节奏里的呼吸"
+        }
+      ],
+      "missing": [
+        "独立双手/前臂层与掌心接触形状",
+        "独立的整身上半身待机姿势（clap_plant 的上半身沿用分掌回收）",
+        "拍手踏步的 Live2D 原生动作曲线或模型绑定"
+      ]
+    },
+    "happy_hop": {
+      "frame_layers": {
+        "hop_takeoff": "准备/推地与回待机",
+        "hop_airborne": "腾空",
+        "hop_landing": "落地"
+      },
+      "proposed_parameters": [
+        {
+          "parameter": "ParamBodyAngleY",
+          "use": "上身起伏与推地/落地前倾的辅助"
+        },
+        {
+          "parameter": "ParamBreath",
+          "use": "起跳与回稳的呼吸"
+        },
+        {
+          "parameter": "ParamAngleX/Y/Z",
+          "use": "抬头、低头与空中视线"
+        },
+        {
+          "parameter": "ParamEyeSmile",
+          "use": "开心表情"
+        },
+        {
+          "parameter": "ParamWaveArm",
+          "use": "手臂张开/回收的辅助"
+        }
+      ],
+      "missing": [
+        "整体根骨骼的垂直位移以真正腾空",
+        "屈膝/伸膝的腿部层或绑定",
+        "双鞋离地与落地接触的独立脚部层",
+        "落影缩放与场景层",
+        "蹦跳的 Live2D 原生动作曲线或模型绑定"
+      ]
+    }
+  },
+  "live2d": {
+    "status": "not_connected",
+    "note": "本包只做无声 2.5D 预演和可编辑轨道；未修改、未导入、未在 Live2D 或客户端中验证。现有 v1.2.0-rc.1 没有拍手踏步或开心蹦跳的原生动作资源。"
+  },
+  "limitations": [
+    "本包是整帧关键帧软过渡加落跟/全掌承重局部补片的预演，不是骨架、分层绑定或 Live2D 成品；过渡帧存在姿态叠影。",
+    "拍手踏步已接入 ttdy42 落跟补片与 tu7hkk 全掌承重补片，脚部从鞋尖点地经落跟到双脚平放；clap_plant 的上半身沿用分掌回收，整身独立待机仍不是新绘制。",
+    "蹦跳起跳图的右跟幅度沿用原图，未做局部校正；落地双脚接触来自原定帧。",
+    "腾空高度来自原腾空帧的对齐，未做骨架根位移；预演中过渡帧不是物理计算的抛物线。",
+    "没有音频、音乐或歌词；未接入 Live2D；未做用户最终审美确认。"
+  ],
+  "revision": {
+    "version": 3,
+    "based_on": "clap-hop-actions/v2",
+    "changes": [
+      "合入 tu7hkk plant-v1 的 clap-recovery 全掌承重补片，生成 clap_plant 派生态",
+      "拍手踏步改为 双脚平放待机 → 抬踵准备 → 合掌 → 回收 → 落跟 → 全掌承重 → 双脚平放待机，3.0 秒循环",
+      "拍手时间线增加双脚待机与全掌承重保持；校对图扩展为五帧",
+      "保留 v1/v2 目录；开心蹦跳保持不变"
+    ]
+  },
+  "heel_patch": {
+    "task": "ttdy42",
+    "branch": "art/laptop-clap-step-heel",
+    "commit": "54ffca418712a5cfde0f8a5027bfd9646efced24",
+    "manifest": "../2026-12-25-clap-hop-keyframes/heel-v1/manifest.json",
+    "manifest_sha256": "ed79f261571184827b132ce6defc8e182384d1f0c5da0e0ad99d8be38ba3e0d7",
+    "patch": "../2026-12-25-clap-hop-keyframes/heel-v1/clap-recovery-heel-patch.png",
+    "patch_sha256": "dc97813570d7c1cdce820a2be2a8221f361ddf7b151ff761e7521846330ae76d",
+    "source_frame": "clap_recovery",
+    "source_sha256": "fd79d569dc687fe94aaf8c2969d85efc176ab2196aea3cdd8d0553cf829b2590",
+    "canvas_wh": [
+      1248,
+      1664
+    ],
+    "floor_y": 1549,
+    "target_ankle_xy": [
+      838.42,
+      1438.83
+    ],
+    "sole_near_floor_x_range": [
+      695,
+      839
+    ],
+    "shoe_rotation_clockwise_deg": 51,
+    "note": "把补片叠在 clap_recovery 上得到落跟阶段：右鞋跟回落、脚尖略抬。后续全掌承重采样已由 tu7hkk 接入。",
+    "patch_bbox_xyxy": [
+      629,
+      1156,
+      987,
+      1565
+    ],
+    "authorized_crop_xyxy": [
+      611,
+      1130,
+      1065,
+      1584
+    ]
+  },
+  "derived_frames": {
+    "clap_heel_down": {
+      "base": "clap_recovery",
+      "base_sha256": "fd79d569dc687fe94aaf8c2969d85efc176ab2196aea3cdd8d0553cf829b2590",
+      "overlay": "../2026-12-25-clap-hop-keyframes/heel-v1/clap-recovery-heel-patch.png",
+      "overlay_sha256": "dc97813570d7c1cdce820a2be2a8221f361ddf7b151ff761e7521846330ae76d",
+      "manifest": "../2026-12-25-clap-hop-keyframes/heel-v1/manifest.json",
+      "manifest_sha256": "ed79f261571184827b132ce6defc8e182384d1f0c5da0e0ad99d8be38ba3e0d7",
+      "size_wh": [
+        1248,
+        1664
+      ],
+      "note": "由归一化后的 clap_recovery 与 heel-v1 补片原坐标叠加；只用于拍手踏步的落跟阶段。"
+    },
+    "clap_plant": {
+      "base": "clap_recovery",
+      "base_sha256": "fd79d569dc687fe94aaf8c2969d85efc176ab2196aea3cdd8d0553cf829b2590",
+      "overlay": "../2026-12-25-clap-hop-keyframes/plant-v1/clap-recovery-plant-patch.png",
+      "overlay_sha256": "c7bcc9618f9fb33b0743780fccbb8d8399fbd061148203cdf528aeb0b6379b83",
+      "manifest": "../2026-12-25-clap-hop-keyframes/plant-v1/manifest.json",
+      "manifest_sha256": "b56f9e65f4787aa75bce64b38d2b9715cee6b2fb8c64e8f3283f4c9138e1b404",
+      "size_wh": [
+        1248,
+        1664
+      ],
+      "note": "由归一化后的 clap_recovery 与 tu7hkk plant-v1 补片原坐标叠加；用于拍手踏步的全掌承重与双脚平放待机。"
+    }
+  },
+  "follow_up_of": "tfthlz",
+  "plant_patch": {
+    "task": "tu7hkk",
+    "branch": "art/laptop-clap-step-plant",
+    "commit": "b68bdca6397c77d13da76505d00de5f0820c6bb3",
+    "manifest": "../2026-12-25-clap-hop-keyframes/plant-v1/manifest.json",
+    "manifest_sha256": "b56f9e65f4787aa75bce64b38d2b9715cee6b2fb8c64e8f3283f4c9138e1b404",
+    "patch": "../2026-12-25-clap-hop-keyframes/plant-v1/clap-recovery-plant-patch.png",
+    "patch_sha256": "c7bcc9618f9fb33b0743780fccbb8d8399fbd061148203cdf528aeb0b6379b83",
+    "source_frame": "clap_recovery",
+    "source_sha256": "fd79d569dc687fe94aaf8c2969d85efc176ab2196aea3cdd8d0553cf829b2590",
+    "canvas_wh": [
+      1248,
+      1664
+    ],
+    "origin_xy": [
+      0,
+      0
+    ],
+    "patch_bbox_xyxy": [
+      629,
+      1156,
+      987,
+      1569
+    ],
+    "authorized_crop_xyxy": [
+      611,
+      1130,
+      1065,
+      1584
+    ],
+    "floor_y": 1549,
+    "screen_right_ankle_xy": [
+      852.26,
+      1442.38
+    ],
+    "screen_right_forefoot_xy": [
+      747,
+      1548
+    ],
+    "screen_right_heel_xy": [
+      825,
+      1546
+    ],
+    "screen_right_sole_angle_clockwise_degrees": 59,
+    "screen_right_heel_horizontal_match_x": 840.581,
+    "target_sequence": [
+      "clap_recovery_toe_tap",
+      "clap_recovery_heel_down",
+      "clap_recovery_foot_plant",
+      "neutral_foot_hold"
+    ],
+    "note": "补片按全幅 1248×1664、原点 (0,0) 叠在原始 clap_recovery 上；落跟帧之后切换到本帧。左脚不动，右鞋前掌/后跟同落地；双脚平放可作为下半身的中性待机取样，上半身沿用分掌回收。"
+  }
+}
