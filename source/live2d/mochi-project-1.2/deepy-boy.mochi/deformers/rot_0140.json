@@ -1,0 +1,45 @@
+{
+  "kind": "rotation",
+  "uid": "rot_0140",
+  "exportId": "Rotation_ForearmWorkR",
+  "name": "Rotation_ForearmWorkR",
+  "part": null,
+  "parent": "rot_0139",
+  "enabled": true,
+  "baseAngle": 0,
+  "rig": {
+    "bindings": [
+      {
+        "parameter": "param_0138",
+        "keys": [0, 1]
+      }
+    ],
+    "keyforms": [
+      {
+        "authored": true,
+        "angle": 0,
+        "originX": -57,
+        "originY": 199,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      },
+      {
+        "authored": true,
+        "angle": -76.33,
+        "originX": -57,
+        "originY": 199,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      }
+    ]
+  },
+  "blendShapes": []
+}

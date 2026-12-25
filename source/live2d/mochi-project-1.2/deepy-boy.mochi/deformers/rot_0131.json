@@ -1,0 +1,73 @@
+{
+  "kind": "rotation",
+  "uid": "rot_0131",
+  "exportId": "Rotation_ForearmWave",
+  "name": "Rotation_ForearmWave",
+  "part": null,
+  "parent": "rot_0130",
+  "enabled": true,
+  "baseAngle": 0,
+  "rig": {
+    "bindings": [
+      {
+        "parameter": "param_0121",
+        "keys": [0, 1]
+      },
+      {
+        "parameter": "param_0138",
+        "keys": [0, 1]
+      }
+    ],
+    "keyforms": [
+      {
+        "authored": true,
+        "angle": 0,
+        "originX": 57,
+        "originY": 199,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      },
+      {
+        "authored": true,
+        "angle": -24,
+        "originX": 57,
+        "originY": 199,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      },
+      {
+        "authored": true,
+        "angle": 78.1,
+        "originX": 57,
+        "originY": 199,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      },
+      {
+        "authored": true,
+        "angle": 74.5,
+        "originX": 57,
+        "originY": 199,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      }
+    ]
+  },
+  "blendShapes": []
+}

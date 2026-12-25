@@ -1,0 +1,45 @@
+{
+  "kind": "rotation",
+  "uid": "rot_0124",
+  "exportId": "Rotation_Breath",
+  "name": "Rotation_Breath",
+  "part": null,
+  "parent": "rot_0122",
+  "enabled": true,
+  "baseAngle": 0,
+  "rig": {
+    "bindings": [
+      {
+        "parameter": "param_0111",
+        "keys": [0, 1]
+      }
+    ],
+    "keyforms": [
+      {
+        "authored": true,
+        "angle": 0,
+        "originX": 0,
+        "originY": -332,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      },
+      {
+        "authored": true,
+        "angle": 0,
+        "originX": 0,
+        "originY": -335,
+        "scale": 1.014,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      }
+    ]
+  },
+  "blendShapes": []
+}

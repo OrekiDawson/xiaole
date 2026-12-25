@@ -1,0 +1,12 @@
+--------- beginning of main
+12-25 11:24:26.506  2504  2594 I DeepyLive2DHarness: 命令 → {"type":"action","name":"sleepy_nod","native":true}
+12-25 11:24:26.869  2504  2594 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.4 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 11:24:27.682  2504  2594 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 11:24:29.182  2504  2594 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 11:24:30.704  2504  2594 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 11:24:32.175  2504  2594 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 11:24:33.680  2504  2594 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 11:24:35.181  2504  2594 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=18.7 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 11:24:36.671  2504  2594 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=14.5 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 11:24:38.182  2504  2594 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5
+12-25 11:24:39.695  2504  2594 I DeepyLive2DHarness: diag mood=idle | emotion=calm | fps=17.1 | drawables=50 | canvas=[360,568] | masks={"sets":3,"textures":1,"precise":false} | zonesFrom=character | quality=0.5

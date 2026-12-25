@@ -1,0 +1,34 @@
+{
+  "kind": "expression",
+  "uid": "expr_0147",
+  "name": "singing_joy",
+  "fadeIn": 0.3,
+  "fadeOut": 0.35,
+  "entries": [
+    {
+      "parameter": "param_0116",
+      "value": 0.7,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0115",
+      "value": 0.55,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0114",
+      "value": 0.55,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0117",
+      "value": 0.18,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0118",
+      "value": 0.18,
+      "blend": "Overwrite"
+    }
+  ]
+}

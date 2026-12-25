@@ -1,0 +1,29 @@
+{
+  "kind": "expression",
+  "uid": "expr_0145",
+  "name": "soft_smile",
+  "fadeIn": 0.35,
+  "fadeOut": 0.45,
+  "entries": [
+    {
+      "parameter": "param_0116",
+      "value": 0.62,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0114",
+      "value": 0.42,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0117",
+      "value": 0.17,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0118",
+      "value": 0.13,
+      "blend": "Overwrite"
+    }
+  ]
+}
