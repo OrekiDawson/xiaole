@@ -1,6 +1,8 @@
 # 美术资产登记（截至 2026-12-25）
 
-本目录以私有仓库 `OrekiDawson/deepy-boy` 为唯一正式版本库，登记当前仍在使用或需要保留的美术候选、已确认的美术基准、结构基准与审阅副本。文件哈希与字节数见 [manifest.json](manifest.json)。**用户已认可当前 Seedream 5.5 原画的整个头部形象（发型、头型、脸型及五官），正式确定为小鲸童的头部美术基准 `HEAD-ARK55-01`（见下）；其他设计仍在推进，本目录中的“候选”不等于整体定稿。**
+本目录以私有仓库 `OrekiDawson/xiaole` 的 `main` 为正式版本入口，登记当前仍在使用或需要保留的美术候选、已确认的美术基准、结构基准与审阅副本。文件哈希与字节数见 [manifest.json](manifest.json)。**用户已认可当前 Seedream 5.5 原画的整个头部形象（发型、头型、脸型及五官），正式确定为小鲸童的头部美术基准 `HEAD-ARK55-01`（见下）；其他设计仍在推进，本目录中的“候选”不等于整体定稿。**
+
+[独立衣柜](wardrobe/README.md) · [校园衣柜](wardrobe/wardrobe-school/README.md) · [阅读与叶脉观察](character-proposals/2026-12-25-study-reading-science/README.md) · [抱鲸鱼动作预演](character-proposals/2026-12-25-plush-whale-idle/actions-v2/README.md)
 
 ## 已确认的固定美术基准
 
