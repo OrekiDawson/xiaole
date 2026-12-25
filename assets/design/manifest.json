@@ -3,6 +3,28 @@
   "repository": "OrekiDawson/deepy-boy",
   "assets": [
     {
+      "id": "STUDY-READING-01",
+      "path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01-clean-wall.png",
+      "bytes": 4927101,
+      "sha256": "15fadeca98c49ea33aeb286090f3021c8e8364c9461ad6c4987a08d8e21300fb",
+      "status": "静态候选，待独立实看",
+      "note": "Seedream 5.5 图生图，局部清理墙面。",
+      "generation_record": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01.json",
+      "source": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01.png",
+      "verification": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/verification.json"
+    },
+    {
+      "id": "STUDY-SCIENCE-MAGNIFIER-01",
+      "path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png",
+      "bytes": 5230771,
+      "sha256": "c0edfcf3e487146c25ba84ef0fec341995aaa3739b7176da08c665c1c3e3f54c",
+      "status": "静态候选，待独立实看",
+      "note": "Seedream 5.5 图生图，GPT Image 2 局部精修握柄和镜片。",
+      "generation_record": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-optics-edit-01.json",
+      "source": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01.png",
+      "verification": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/verification.json"
+    },
+    {
       "id": "CH-PROP-ARK-55-01",
       "path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
       "bytes": 5639781,
