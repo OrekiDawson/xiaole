@@ -13,7 +13,7 @@
 
 ## 从绘本到像素
 
-<p><a href="../../design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png"><img src="../../design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png" alt="新版像素桌宠取形所依据的小乐正式全身原画" width="400"></a></p>
+<p><a href="../../design/角色原画/小乐全身正式原画.png"><img src="../../design/角色原画/小乐全身正式原画.png" alt="新版像素桌宠取形所依据的小乐正式全身原画" width="400"></a></p>
 
 **新版取形基准。** 从正式原画提取小呆毛、圆润的脸部轮廓和关键五官位置，用简洁的轮廓与少量明暗交代衣料和姿势。新版像素基础角色可与 Live2D 立绘、分层及绑定并行制作，先在实际显示尺寸下检查造型和动作可读性，后续结合成熟的原画、关键姿势和对应动画扩展服装、表情及动作。新版像素样稿尚待交付。
 

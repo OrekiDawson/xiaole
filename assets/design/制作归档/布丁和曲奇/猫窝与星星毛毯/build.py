@@ -11,7 +11,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 HERE = Path(__file__).resolve().parent
 DESIGN = HERE.parents[2]
-PHOTO = DESIGN / "baselines/pet-cats/reference/pudding-sleeping-20261225.jpg"
+PHOTO = DESIGN / "制作归档/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg"
 ART = DESIGN / "布丁和曲奇/布丁午睡-02.png"
 SIZE = (1120, 740)
 

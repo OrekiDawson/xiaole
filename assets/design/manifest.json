@@ -36,7 +36,7 @@
       "sha256": "3f89ad8c8b8238e50801467fe44b579ae11eccfd6668d827653a920d7223c088",
       "status": "透明生活道具候选",
       "note": "布丁睡姿照中的米色浅口窝。含独立卧面，组合前后遮挡层见道具目录。",
-      "source": "assets/design/baselines/pet-cats/reference/pudding-sleeping-20261225.jpg",
+      "source": "assets/design/制作归档/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
       "verification": "assets/design/制作归档/布丁和曲奇/猫窝与星星毛毯/exports/layout.json"
     },
     {
@@ -46,7 +46,7 @@
       "sha256": "9842bcb0e93d71430d71d88e8d538d1b4b8d4590a07c398199062b9d935a082a",
       "status": "透明生活道具候选",
       "note": "布丁睡姿照中的灰蓝星纹毯。可独立摆放，和猫窝共用画布坐标。",
-      "source": "assets/design/baselines/pet-cats/reference/pudding-sleeping-20261225.jpg",
+      "source": "assets/design/制作归档/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
       "verification": "assets/design/制作归档/布丁和曲奇/猫窝与星星毛毯/exports/layout.json"
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       "id": "CH-PROP-ARK-55-01",
-      "path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "path": "assets/design/角色原画/小乐全身正式原画.png",
       "bytes": 5639781,
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "status": "原始高清原画；用户已确认的正式美术基准原画；整个头部形象正式确定为头部美术基准 HEAD-ARK55-01；其他未确认设计继续推进",
@@ -144,7 +144,7 @@
         "reference_images": [
           {
             "asset_id": "CH-PROP-ARK-55-01",
-            "path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+            "path": "assets/design/角色原画/小乐全身正式原画.png",
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
@@ -199,7 +199,7 @@
         "reference_images": [
           {
             "asset_id": "CH-PROP-ARK-55-01",
-            "path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+            "path": "assets/design/角色原画/小乐全身正式原画.png",
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
@@ -702,7 +702,7 @@
     },
     {
       "id": "BASE-BGPROP-BACKGROUND-01",
-      "path": "assets/design/baselines/background-and-props/background-reference.webp",
+      "path": "assets/design/场景与家具/暖纸与背景参考.webp",
       "bytes": 138846,
       "sha256": "2ff0eeb751b4450d3db6e7879e1418f90cc18e7a930b6f339a44792efced85dc",
       "status": "场景背景纸面制作基准参考图（暖米白目标；非修订定稿）",
@@ -710,7 +710,7 @@
     },
     {
       "id": "BASE-BGPROP-FURNITURE-01",
-      "path": "assets/design/baselines/background-and-props/furniture-reference.webp",
+      "path": "assets/design/场景与家具/木色与家具参考.webp",
       "bytes": 115354,
       "sha256": "908f1f9a2b12eecc66a562ad73dea411cbc594196a0a05d036dbf4040db3f236",
       "status": "道具与家具木材与造型制作基准参考图（非修订定稿）",
@@ -718,7 +718,7 @@
     },
     {
       "id": "BASE-BGPROP-MEASURE-01",
-      "path": "assets/design/baselines/background-and-props/background-measurements.json",
+      "path": "assets/design/制作归档/生活场景/background-measurements.json",
       "bytes": 17918,
       "sha256": "b4853e8c6bc2272cd36d581615361c7cd27c9e676c2fe7e077c215b1be014f8b",
       "status": "场景背景四角取样与纸面测量原始数据（参考）",
@@ -958,7 +958,7 @@
     },
     {
       "id": "BASE-HEAD-DETAIL-01",
-      "path": "assets/design/baselines/HEAD-ARK55-01/head-detail.webp",
+      "path": "assets/design/角色原画/小乐表情特写.webp",
       "bytes": 45810,
       "sha256": "0dcf54ac6fbbaaf0a8f51a3c2741d8a48d4ec696dc66fbe8d85543f858de8ef5",
       "status": "HEAD-ARK55-01 正式全身原画的文档派生面部裁切（528×512 RGB WebP；非新基准、非新生成稿、非定稿）",
@@ -966,7 +966,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-COOKIE-01",
-      "path": "assets/design/baselines/pet-cats/reference/pudding-cookie-prototype-01.jpg",
+      "path": "assets/design/制作归档/布丁和曲奇/原型照片/pudding-cookie-prototype-01.jpg",
       "bytes": 912846,
       "sha256": "9f5a98ddcaf3612b2c9c510d6c12b410a9337fa86d6491839f76cee87a6ce3fe",
       "status": "布丁与曲奇现实原型同框参考照片（用户提供；非角色定稿/非正式美术）",
@@ -974,7 +974,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-01",
-      "path": "assets/design/baselines/pet-cats/reference/pudding-prototype-01.jpg",
+      "path": "assets/design/制作归档/布丁和曲奇/原型照片/pudding-prototype-01.jpg",
       "bytes": 776498,
       "sha256": "3a832fd8a87398787626750536cb617d701d2fc9587fc2c4f349d62250669b57",
       "status": "布丁（小桔宝原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
@@ -982,7 +982,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-COOKIE-01",
-      "path": "assets/design/baselines/pet-cats/reference/cookie-prototype-01.jpg",
+      "path": "assets/design/制作归档/布丁和曲奇/原型照片/cookie-prototype-01.jpg",
       "bytes": 606754,
       "sha256": "d876c9ac61636603343c30192e6dd06a4b22c71f1d4c597abb6cd2441cd9000b",
       "status": "曲奇（小狸花原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
@@ -1030,7 +1030,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-SLEEPING-01",
-      "path": "assets/design/baselines/pet-cats/reference/pudding-sleeping-20261225.jpg",
+      "path": "assets/design/制作归档/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
       "bytes": 883007,
       "sha256": "a9326a9cae455d9092491860e79a02ec74e97ab6e85a2125e96eff17fab646cd",
       "status": "布丁新增生活姿态真实参考照片（用户提供；非角色定稿或正式美术资产）",
@@ -1038,7 +1038,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-COOKIE-CHAIR-RESTING-01",
-      "path": "assets/design/baselines/pet-cats/reference/cookie-chair-resting-20261225.jpg",
+      "path": "assets/design/制作归档/布丁和曲奇/原型照片/cookie-chair-resting-20261225.jpg",
       "bytes": 764061,
       "sha256": "c03ecdd378bdfa07b64d906930c39008a45d30f3f54a881b75274cc59bbae6d1",
       "status": "曲奇新增生活姿态真实参考照片（用户提供；非角色定稿或正式美术资产）",
@@ -1122,13 +1122,13 @@
       "bytes": 5202473,
       "sha256": "ecca8cd4fd14b1566c000e2e5b2df4a779b345a5e642cae4b71013765bc3a568",
       "status": "标准全身比例正站候选；已实看，待用户确认",
-      "source": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "source": "assets/design/角色原画/小乐全身正式原画.png",
       "generation_record": "assets/design/制作归档/角色与体态/人体比例/xiaole-standard-body-candidate-01.json",
       "note": "Seedream 5.5 单图参考编辑，1664×2496。候选投影约 5.0 头身，正式原画约 5.1。保留 AI 生成标识。"
     },
     {
       "id": "BASE-BODYPROP-ARK55-01",
-      "path": "assets/design/baselines/HEAD-ARK55-01/body-proportion-reference.png",
+      "path": "assets/design/角色原画/小乐全身比例标注.png",
       "bytes": 5070286,
       "sha256": "2954e0b8a2046b8069256ec483f5bcc3dfb72a246b3acfdd8934636e1c4aeac9",
       "status": "正式全身比例基准的测量标注派生参考（基于 HEAD-ARK55-01 正式全身原画；非新原画，原图不替代；图面140cm为历史标注）",
@@ -1136,7 +1136,7 @@
     },
     {
       "id": "BASE-BODYPROP-MEASURE-01",
-      "path": "assets/design/baselines/HEAD-ARK55-01/body-proportion-measurements.json",
+      "path": "assets/design/制作归档/角色与体态/body-proportion-measurements.json",
       "bytes": 1777,
       "sha256": "5b41255e30136e75c9eb3114b198c3c2d421da5f993b08172dbd2483adcc1c9f",
       "status": "正式全身比例基准测量记录（正式原画像素坐标、口径、头身比与说明；现行角色设定11岁/145cm）",
@@ -1260,7 +1260,7 @@
         "Live2D分层、模型绑定及像素桌宠制作"
       ],
       "original_asset": {
-        "path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+        "path": "assets/design/角色原画/小乐全身正式原画.png",
         "bytes": 5639781,
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
         "dimensions": [
@@ -1339,7 +1339,7 @@
     "mode": "Seedream 5.5 图生图、参考图编辑、多参考图生成；结束以纯文生图为主的角色探索阶段",
     "identity_reference": {
       "asset_id": "CH-PROP-ARK-55-01",
-      "path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "path": "assets/design/角色原画/小乐全身正式原画.png",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "role": "唯一正式角色身份基准"
     },

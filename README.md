@@ -117,8 +117,8 @@
 小乐还喜欢木头小火车、积木和儿歌。玩累了，他会抱着毛绒鲸鱼坐一会儿，眼皮一点点沉下去。[抱鲸鱼的无声动作预演记录](assets/design/制作归档/毛绒玩具/抱鲸鱼原画与动作/actions-v2/README.md)已经能看到眨眼、抚摸和困倦点头。绘本短片还在积累原画与动作素材。
 
 <p align="center">
-  <a href="assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png">
-    <img src="assets/design/baselines/HEAD-ARK55-01/head-detail.webp" width="180" alt="小乐的表情特写，眼睛微弯，脸颊带着一点红晕">
+  <a href="assets/design/角色原画/小乐全身正式原画.png">
+    <img src="assets/design/角色原画/小乐表情特写.webp" width="180" alt="小乐的表情特写，眼睛微弯，脸颊带着一点红晕">
   </a>
 </p>
 

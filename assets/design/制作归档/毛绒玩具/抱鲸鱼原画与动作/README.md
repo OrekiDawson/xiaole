@@ -6,7 +6,7 @@
 
 - [高清 PNG](xiaojingtong-plush-whale-idle-01.png) 为 Seedream 5.5 原始回图，1664 × 2496 像素，5,476,634 字节。原文件完整保留，包含右下角淡色的“AI生成”标记。
 - [提示词](plush-whale-prompt.txt)和[生成记录](xiaojingtong-plush-whale-idle-01.json)随原图归档。请求使用 `doubao-seedream-5-5-261028`、`size=2K`，先完成离线预检，再由桌面提交一次图生图。
-- 唯一输入为[正式角色原画 HEAD-ARK55-01](../../../baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png)，原画只提供角色身份和绘本笔触。矮凳、玩偶设计与抱姿为本次探索内容。
+- 唯一输入为[正式角色原画 HEAD-ARK55-01](../../../角色原画/小乐全身正式原画.png)，原画只提供角色身份和绘本笔触。矮凳、玩偶设计与抱姿为本次探索内容。
 
 ## 看图检查
 

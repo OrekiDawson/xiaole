@@ -17,7 +17,7 @@
 
 | 款式编号 | 名称与状态 | 参考原画 / 款式图 | 整体特征、必要配饰与徽章口径 |
 | --- | --- | --- | --- |
-| `WARDROBE-SPORT-CLASSIC-01` | 蓝白运动服（经典形象；**统一设计口径为无鲸鱼徽章版本**；旧带徽章原画保留为历史，待正常制作逐步修正） | [HEAD-ARK55-01 正式角色原画](../baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png)（历史原画含鲸鱼胸章，仅作角色身份与历史参考；新版无鲸鱼服装参考待正常制作补建，不改本款编号） | 蓝色立领运动夹克，白色肩袖拼片与米白色拉链，深蓝罗纹袖口及下摆。配外侧带白条的深蓝短裤、白底双蓝条袜和蓝白运动鞋。新版左胸保留净色。历史参考的左胸带蓝白鲸鱼徽章，旧原画和旧发行均保留 |
+| `WARDROBE-SPORT-CLASSIC-01` | 蓝白运动服（经典形象；**统一设计口径为无鲸鱼徽章版本**；旧带徽章原画保留为历史，待正常制作逐步修正） | [HEAD-ARK55-01 正式角色原画](../角色原画/小乐全身正式原画.png)（历史原画含鲸鱼胸章，仅作角色身份与历史参考；新版无鲸鱼服装参考待正常制作补建，不改本款编号） | 蓝色立领运动夹克，白色肩袖拼片与米白色拉链，深蓝罗纹袖口及下摆。配外侧带白条的深蓝短裤、白底双蓝条袜和蓝白运动鞋。新版左胸保留净色。历史参考的左胸带蓝白鲸鱼徽章，旧原画和旧发行均保留 |
 | `WARDROBE-SUMMER-CITRUS-01` | 柑橘夏装（身体比例修订候选 02） | [夏装服装参考](柑橘夏装平铺.png) | 柑橘橙短袖、墨青短裤、灰袜、米白包头凉鞋；无鲸鱼 |
 | `WARDROBE-RAIN-YELLOW-01` | 黄色雨装（身体比例回校候选 04；旧 01–03 保留为历史） | [雨装服装参考](黄色雨装平铺.png) | 黄色连帽雨衣（帽落在背后）、深青短裤、深青雨靴；无鲸鱼 |
 | `WARDROBE-WINTER-PINE-01` | 无鲸鱼日常冬装（**目标款式**；现行候选/服装参考仍带鲸鱼徽章，待正常制作局部修订后另立新版本） | [冬装服装参考](松针绿冬装平铺.png)（现行参考带鲸鱼徽章） | 设计目标：松针绿横向圆润绗缝短款轻羽绒、领口露出酒红针织毛衣与砖红短围巾、棕手套、深蓝直筒裤、白底蓝条纹厚袜、深棕圆头冬鞋；应无鲸鱼胸章或图案。**定性：原始冬装提示词未指定鲸鱼图案，现行参考与 v03 试穿/平铺胸口的鲸鱼徽章属生图从角色参考带入的未清理附带图案，不是已确定的正式设计。** 后续仅在正常制作中做局部清理并实看后另立版本（如 v04）与无鲸鱼参考，保留旧图/记录；在此之前 v03 只能按“含鲸鱼徽章候选”使用并计入≤30%，不得称无鲸鱼参考；不得在其他版本中随机增删徽章 |
@@ -37,7 +37,7 @@
 
 | 款式编号 | manifest 登记（如已登记） | 生成记录 / 来源 |
 | --- | --- | --- |
-| `WARDROBE-SPORT-CLASSIC-01` | `CH-PROP-ARK-55-01`（人物+旧经典服混合基准；含历史鲸鱼徽章，非新版无鲸鱼服装参考） | [HEAD-ARK55-01 基准说明](../baselines/HEAD-ARK55-01/README.md)；独立无鲸鱼服装参考待后续正常制作补建 |
+| `WARDROBE-SPORT-CLASSIC-01` | `CH-PROP-ARK-55-01`（人物+旧经典服混合基准；含历史鲸鱼徽章，非新版无鲸鱼服装参考） | [HEAD-ARK55-01 基准说明](../角色原画/README.md)；独立无鲸鱼服装参考待后续正常制作补建 |
 | `WARDROBE-SUMMER-CITRUS-01` | 未单列（待补登记） | [原画生成记录](../制作归档/衣柜/wardrobe-summer/xiaole-wardrobe-summer-01.json) · [比例修订记录](../制作归档/衣柜/wardrobe-summer/xiaole-wardrobe-summer-02-proportion.json) |
 | `WARDROBE-RAIN-YELLOW-01` | 未单列（待补登记） | [01](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-01.json) · [02 比例原始回图](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-02-proportion.json) · [03 比例修订合成记录](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-03.json) · [04 比例回校记录](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-04.json) |
 | `WARDROBE-WINTER-PINE-01` | 未单列（待补登记） | [01](../制作归档/衣柜/wardrobe-winter/xiaole-wardrobe-winter-01.json) · [02](../制作归档/衣柜/wardrobe-winter/xiaole-wardrobe-winter-02.json) · [03](../制作归档/衣柜/wardrobe-winter/xiaole-wardrobe-winter-03.json) |
