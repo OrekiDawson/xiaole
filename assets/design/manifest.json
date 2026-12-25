@@ -866,6 +866,14 @@
       "sha256": "81e32d77f25bd56fdf97ad47c46b87191edd0e88a95b6662a31fdd05a3a70576",
       "status": "数字娱乐设备尺寸、场景、原创界面与动作节奏参数 JSON（参考数据）",
       "note": "21796 B、17个顶层键；含角色140cm、设备尺寸/视距、四类场景清单与优先级、原创界面概念、动作节奏、Live2D/像素建议与参考来源。听雨核对JSON可解析；生成脚本 make_digital_play_reference.py（Pillow，py_compile通过）可复算，字体缺失时回退默认字体，未覆盖提交输出。仅基准示意；正式客户端NOT RUN。"
+    },
+    {
+      "id": "BASE-HEAD-DETAIL-01",
+      "path": "assets/design/baselines/HEAD-ARK55-01/head-detail.webp",
+      "bytes": 45810,
+      "sha256": "0dcf54ac6fbbaaf0a8f51a3c2741d8a48d4ec696dc66fbe8d85543f858de8ef5",
+      "status": "HEAD-ARK55-01 正式全身原画的文档派生面部裁切（528×512 RGB WebP；非新基准、非新生成稿、非定稿）",
+      "note": "从正式原画 seedream55-xiaojingtong-proof.png 裁切，仅供 CHARACTER.md/ART-STYLE 图文示例；点图仍指向原图。听雨实际打开核对为正式头部小呆毛/短发/圆润脸颊/微笑的局部；不替代 HEAD-ARK55-01，也未作为新角色参考。源基准仍 CH-PROP-ARK-55-01 / HEAD-ARK55-01。"
     }
   ],
   "baselines": [
