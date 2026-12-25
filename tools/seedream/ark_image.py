@@ -229,8 +229,11 @@ def main():
     parser.add_argument("--execute", action="store_true", help="在现有授权额度内提交一次真实请求")
     parser.add_argument("--provider", choices=("ark", "kimiarena"), default="ark")
     parser.add_argument("--quality", choices=("low", "medium", "high"), default="low", help="仅 KimiArena 编辑使用")
-    parser.add_argument("--use-active-kimiarena-channel", action="store_true",
+    kimi_credentials = parser.add_mutually_exclusive_group()
+    kimi_credentials.add_argument("--use-active-kimiarena-channel", action="store_true",
                         help="确认本进程由 KimiArena 渠道启动，并复用该进程注入的渠道凭据")
+    kimi_credentials.add_argument("--use-kimiarena-env", action="store_true",
+                        help="使用用户配置的 KIMIARENA_API_KEY，沿用现有 KimiArena 渠道地址")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", args.name):
         raise SafeError("输出名只允许字母、数字、短横线和下划线。")
@@ -256,10 +259,11 @@ def main():
         if out.exists() or receipt.exists() or attempt.exists():
             raise SafeError("同名文件已存在；不会重复生成。")
         if args.provider == "kimiarena":
-            if not args.use_active_kimiarena_channel:
-                raise SafeError("仅在现有 KimiArena 渠道启动的进程中运行，并明确加 --use-active-kimiarena-channel。")
+            if not (args.use_active_kimiarena_channel or args.use_kimiarena_env):
+                raise SafeError("请明确指定现有渠道注入的凭据或用户配置的 KIMIARENA_API_KEY。")
             endpoint = kimiarena_endpoint(Path.home() / KIMIARENA_CHANNELS)
-            key = os.environ.get("DSH_TUI_CODEX_CHANNEL_TOKEN", "")
+            key_name = "KIMIARENA_API_KEY" if args.use_kimiarena_env else "DSH_TUI_CODEX_CHANNEL_TOKEN"
+            key = os.environ.get(key_name, "")
             if not re.fullmatch(r"[!-~]{8,512}", key):
                 raise SafeError("当前进程缺少有效渠道凭据；不会尝试其他凭据。")
             sdk = {"name": "httpx", "version": version("httpx")}
@@ -283,7 +287,8 @@ def main():
                                  "sha256": hashlib.sha256(data).hexdigest()}}
             if args.provider == "kimiarena":
                 record.update(provider="KimiArena", endpoint="/images/edits")
-            tmp_receipt.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            tmp_receipt.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n",
+                                   encoding="utf-8", newline="\n")
             # 先落记录；若写图片失败，保留记录阻止同名重发。
             os.link(tmp_receipt, receipt)
             os.link(tmp, out)
