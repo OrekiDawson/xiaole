@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T04:30:30.355262+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：局部编辑目标。\n图 3：道具结构参考。\n图 4：姿态与构图参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n改动：把现有 D2 骑乘场景按正式儿童绘本水粉风格重新绘制一张。三分之四侧前视图，全身和整台车都入镜，留有页边空间。孩子稳稳坐进车座，髋部落在坐垫上，两手分别握住同一个方向盘的两个位置，手指沿轮缘自然弯曲，两只鞋的鞋底都完整落在同一踏板上。微微带笑，视线望向车头前方。背景简洁，温暖奶油色纸面与柔和接触影。图 1 决定人物身份，图 2 只借座位、构图、部件位置与相对大小，图 3 决定机械关系，图 4 只借暖光、纸纹和柔和水粉笔触。\n\n保留：图 1 的完整头部、自然亚洲儿童五官、短黑发和翘起的小呆毛。角色实际 10 至 11 岁，站立赤足约 140 厘米，面部观感约 7 至 8 岁，四肢和头身比例按原画。穿同一套蓝白运动夹克、鲸鱼徽章、深蓝短裤、条纹袜和蓝白闭口运动鞋。车壳保留青绿色鲸鱼车头、尾鳍、座椅和淡色波纹，保留银色投币器、圆形启动按钮、扬声器和灯。车头灯已装在壳上，不增加方向盘、车轮或游乐设备。\n\n结构：下方深青底座固定，上方车体、座椅和活动内裙共同绕前铰摆动。前铰是一根沿车体横向贯穿的短银轴，有两座固定支承和两只绿色活动套筒，近远支承沿景深错开。后部固定防护罩保留上方净开口，观察窗位于传动件近侧。远侧壁后收住减速箱，窗内可见横向驱动轴和偏心盘。中心 O 和盘缘内偏心销 P 分开，橙色连杆从 P 连至绿色双耳 Q，紫色内裙通过横梁随车体活动。全车结构按图 3，但成图中不出现字母标签、线框、尺寸或标注。\n\n画法：儿童绘本式水粉插画。柔和手绘轮廓与纸面颗粒，低饱和青绿配暖黄色灯光，能看出喷漆木质车身、磨砂金属和透明观察窗的不同质感。避免光滑塑料光泽、夸张大眼大头、动漫脸、摄影式写实和僵硬矢量平涂。画面只画一个人物和一台摇摇车。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "edit",
+      "filename": "kiddie-ride-d2-gouache-full.png",
+      "repo_path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-paint/gouache-finish/seam-v2/kiddie-ride-d2-gouache-full.png",
+      "sha256": "9729f2c814b44a961ab89775335cbf28f27d96acf4b0831b82a63472e69f3998",
+      "bytes": 5472315
+    },
+    {
+      "role": "prop",
+      "filename": "kiddie-ride-d2-structure-r2.png",
+      "repo_path": "assets/design/kiddie-ride/kiddie-ride-d2-structure-r2.png",
+      "sha256": "ad20d79c52233a2789c808e511b59cc50ae055c237b71a86e59252d7f23cd6a4",
+      "bytes": 239532
+    },
+    {
+      "role": "pose",
+      "filename": "xiaojingtong-plush-whale-idle-01.png",
+      "repo_path": "assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png",
+      "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "bytes": 5476634
+    }
+  ],
+  "output": {
+    "filename": "kiddie-ride-gouache-ride-01.png",
+    "bytes": 5813837,
+    "width": 1664,
+    "height": 2496,
+    "sha256": "6e4581990c580362309bc478459b403a843791fc8a6858166d93001e52941cff"
+  }
+}

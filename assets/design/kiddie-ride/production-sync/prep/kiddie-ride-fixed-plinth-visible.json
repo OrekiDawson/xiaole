@@ -1,0 +1,26 @@
+{
+  "source_sha256": "23edac0183a2e2c04d813808c32cf3426b983bd5826ceaeb3e592939d4cf0469",
+  "canvas": [
+    1664,
+    2496
+  ],
+  "bounds_px": [
+    124,
+    1719,
+    1562,
+    2289
+  ],
+  "parent": "fixed_base",
+  "coverage": "visible_plinth_only",
+  "includes": [
+    "controls",
+    "lamps",
+    "speaker",
+    "feet"
+  ],
+  "excludes": [
+    "ground_shadow",
+    "front_hinge",
+    "guard_and_drive"
+  ]
+}

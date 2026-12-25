@@ -1,0 +1,1939 @@
+{
+  "canvas": [
+    1664,
+    2496
+  ],
+  "source_sha256": "23edac0183a2e2c04d813808c32cf3426b983bd5826ceaeb3e592939d4cf0469",
+  "motion_sha256": "db7ea3242459deab575b04cab8368b087be7a149fd324d3fdd828c7ff432987d",
+  "fixed": {
+    "front_pivot": [
+      690,
+      1761
+    ],
+    "coin_slot": [
+      474,
+      2016
+    ],
+    "start_button": [
+      627,
+      2028
+    ]
+  },
+  "fit_xz_to_image": [
+    [
+      127.87347844000818,
+      -26.125150756070408
+    ],
+    [
+      -0.43187643464148995,
+      -120.49345951462128
+    ]
+  ],
+  "fit_residual_pixels": [
+    0.0,
+    3.956,
+    4.344,
+    0.585
+  ],
+  "fps": 10,
+  "frames": [
+    {
+      "t": 0.0,
+      "pitch_deg": 1.2667624967967959,
+      "contacts": {
+        "grip_screen_left": [
+          652.0,
+          777.0
+        ],
+        "grip_screen_right": [
+          855.0,
+          859.0
+        ],
+        "foot_screen_left_partial": [
+          748.0,
+          1326.0
+        ],
+        "foot_screen_right": [
+          856.0,
+          1370.0
+        ],
+        "seat_estimate": [
+          1128.0,
+          1105.0
+        ]
+      }
+    },
+    {
+      "t": 0.1,
+      "pitch_deg": 1.2680309408981174,
+      "contacts": {
+        "grip_screen_left": [
+          651.996,
+          776.997
+        ],
+        "grip_screen_right": [
+          854.996,
+          858.997
+        ],
+        "foot_screen_left_partial": [
+          747.997,
+          1325.995
+        ],
+        "foot_screen_right": [
+          855.997,
+          1369.995
+        ],
+        "seat_estimate": [
+          1127.997,
+          1104.992
+        ]
+      }
+    },
+    {
+      "t": 0.2,
+      "pitch_deg": 1.2766877768072373,
+      "contacts": {
+        "grip_screen_left": [
+          651.965,
+          776.975
+        ],
+        "grip_screen_right": [
+          854.965,
+          858.975
+        ],
+        "foot_screen_left_partial": [
+          747.978,
+          1325.959
+        ],
+        "foot_screen_right": [
+          855.978,
+          1369.959
+        ],
+        "seat_estimate": [
+          1127.976,
+          1104.938
+        ]
+      }
+    },
+    {
+      "t": 0.3,
+      "pitch_deg": 1.299476026850282,
+      "contacts": {
+        "grip_screen_left": [
+          651.886,
+          776.919
+        ],
+        "grip_screen_right": [
+          854.886,
+          858.919
+        ],
+        "foot_screen_left_partial": [
+          747.927,
+          1325.865
+        ],
+        "foot_screen_right": [
+          855.927,
+          1369.865
+        ],
+        "seat_estimate": [
+          1127.919,
+          1104.796
+        ]
+      }
+    },
+    {
+      "t": 0.4,
+      "pitch_deg": 1.342331281258656,
+      "contacts": {
+        "grip_screen_left": [
+          651.737,
+          776.813
+        ],
+        "grip_screen_right": [
+          854.737,
+          858.813
+        ],
+        "foot_screen_left_partial": [
+          747.832,
+          1325.688
+        ],
+        "foot_screen_right": [
+          855.832,
+          1369.688
+        ],
+        "seat_estimate": [
+          1127.814,
+          1104.53
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "pitch_deg": 1.4102081856073678,
+      "contacts": {
+        "grip_screen_left": [
+          651.5,
+          776.645
+        ],
+        "grip_screen_right": [
+          854.5,
+          858.645
+        ],
+        "foot_screen_left_partial": [
+          747.68,
+          1325.408
+        ],
+        "foot_screen_right": [
+          855.68,
+          1369.408
+        ],
+        "seat_estimate": [
+          1127.646,
+          1104.108
+        ]
+      }
+    },
+    {
+      "t": 0.6,
+      "pitch_deg": 1.5068282266367459,
+      "contacts": {
+        "grip_screen_left": [
+          651.163,
+          776.407
+        ],
+        "grip_screen_right": [
+          854.163,
+          858.407
+        ],
+        "foot_screen_left_partial": [
+          747.464,
+          1325.01
+        ],
+        "foot_screen_right": [
+          855.464,
+          1369.01
+        ],
+        "seat_estimate": [
+          1127.406,
+          1103.507
+        ]
+      }
+    },
+    {
+      "t": 0.7,
+      "pitch_deg": 1.634320631894215,
+      "contacts": {
+        "grip_screen_left": [
+          650.717,
+          776.093
+        ],
+        "grip_screen_right": [
+          853.717,
+          858.093
+        ],
+        "foot_screen_left_partial": [
+          747.177,
+          1324.485
+        ],
+        "foot_screen_right": [
+          855.177,
+          1368.485
+        ],
+        "seat_estimate": [
+          1127.088,
+          1102.716
+        ]
+      }
+    },
+    {
+      "t": 0.8,
+      "pitch_deg": 1.7927229144617567,
+      "contacts": {
+        "grip_screen_left": [
+          650.162,
+          775.705
+        ],
+        "grip_screen_right": [
+          853.162,
+          857.705
+        ],
+        "foot_screen_left_partial": [
+          746.819,
+          1323.835
+        ],
+        "foot_screen_right": [
+          854.819,
+          1367.835
+        ],
+        "seat_estimate": [
+          1126.69,
+          1101.735
+        ]
+      }
+    },
+    {
+      "t": 0.9,
+      "pitch_deg": 1.9793186204917135,
+      "contacts": {
+        "grip_screen_left": [
+          649.506,
+          775.251
+        ],
+        "grip_screen_right": [
+          852.506,
+          857.251
+        ],
+        "foot_screen_left_partial": [
+          746.395,
+          1323.07
+        ],
+        "foot_screen_right": [
+          854.395,
+          1367.07
+        ],
+        "seat_estimate": [
+          1126.216,
+          1100.581
+        ]
+      }
+    },
+    {
+      "t": 1.0,
+      "pitch_deg": 2.1878237600189117,
+      "contacts": {
+        "grip_screen_left": [
+          648.77,
+          774.745
+        ],
+        "grip_screen_right": [
+          851.77,
+          856.745
+        ],
+        "foot_screen_left_partial": [
+          745.917,
+          1322.218
+        ],
+        "foot_screen_right": [
+          853.917,
+          1366.218
+        ],
+        "seat_estimate": [
+          1125.683,
+          1099.294
+        ]
+      }
+    },
+    {
+      "t": 1.1,
+      "pitch_deg": 2.407496241646604,
+      "contacts": {
+        "grip_screen_left": [
+          647.993,
+          774.217
+        ],
+        "grip_screen_right": [
+          850.993,
+          856.217
+        ],
+        "foot_screen_left_partial": [
+          745.41,
+          1321.323
+        ],
+        "foot_screen_right": [
+          853.41,
+          1365.323
+        ],
+        "seat_estimate": [
+          1125.114,
+          1097.942
+        ]
+      }
+    },
+    {
+      "t": 1.2,
+      "pitch_deg": 2.6223369048467395,
+      "contacts": {
+        "grip_screen_left": [
+          647.23,
+          773.702
+        ],
+        "grip_screen_right": [
+          850.23,
+          855.702
+        ],
+        "foot_screen_left_partial": [
+          744.91,
+          1320.45
+        ],
+        "foot_screen_right": [
+          852.91,
+          1364.45
+        ],
+        "seat_estimate": [
+          1124.553,
+          1096.622
+        ]
+      }
+    },
+    {
+      "t": 1.3,
+      "pitch_deg": 2.810669713988084,
+      "contacts": {
+        "grip_screen_left": [
+          646.559,
+          773.254
+        ],
+        "grip_screen_right": [
+          849.559,
+          855.254
+        ],
+        "foot_screen_left_partial": [
+          744.468,
+          1319.687
+        ],
+        "foot_screen_right": [
+          852.468,
+          1363.687
+        ],
+        "seat_estimate": [
+          1124.056,
+          1095.468
+        ]
+      }
+    },
+    {
+      "t": 1.4,
+      "pitch_deg": 2.945508114314725,
+      "contacts": {
+        "grip_screen_left": [
+          646.077,
+          772.935
+        ],
+        "grip_screen_right": [
+          849.077,
+          854.935
+        ],
+        "foot_screen_left_partial": [
+          744.15,
+          1319.141
+        ],
+        "foot_screen_right": [
+          852.15,
+          1363.141
+        ],
+        "seat_estimate": [
+          1123.698,
+          1094.643
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "pitch_deg": 2.9961836370517285,
+      "contacts": {
+        "grip_screen_left": [
+          645.896,
+          772.816
+        ],
+        "grip_screen_right": [
+          848.896,
+          854.816
+        ],
+        "foot_screen_left_partial": [
+          744.03,
+          1318.937
+        ],
+        "foot_screen_right": [
+          852.03,
+          1362.937
+        ],
+        "seat_estimate": [
+          1123.562,
+          1094.334
+        ]
+      }
+    },
+    {
+      "t": 1.6,
+      "pitch_deg": 2.9316484455883476,
+      "contacts": {
+        "grip_screen_left": [
+          646.126,
+          772.968
+        ],
+        "grip_screen_right": [
+          849.126,
+          854.968
+        ],
+        "foot_screen_left_partial": [
+          744.183,
+          1319.197
+        ],
+        "foot_screen_right": [
+          852.183,
+          1363.197
+        ],
+        "seat_estimate": [
+          1123.734,
+          1094.728
+        ]
+      }
+    },
+    {
+      "t": 1.7,
+      "pitch_deg": 2.725558576667695,
+      "contacts": {
+        "grip_screen_left": [
+          646.862,
+          773.457
+        ],
+        "grip_screen_right": [
+          849.862,
+          855.457
+        ],
+        "foot_screen_left_partial": [
+          744.668,
+          1320.031
+        ],
+        "foot_screen_right": [
+          852.668,
+          1364.031
+        ],
+        "seat_estimate": [
+          1124.281,
+          1095.989
+        ]
+      }
+    },
+    {
+      "t": 1.8,
+      "pitch_deg": 2.3626145259731173,
+      "contacts": {
+        "grip_screen_left": [
+          648.152,
+          774.324
+        ],
+        "grip_screen_right": [
+          851.152,
+          856.324
+        ],
+        "foot_screen_left_partial": [
+          745.514,
+          1321.505
+        ],
+        "foot_screen_right": [
+          853.514,
+          1365.505
+        ],
+        "seat_estimate": [
+          1125.231,
+          1098.218
+        ]
+      }
+    },
+    {
+      "t": 1.9,
+      "pitch_deg": 1.844733866530436,
+      "contacts": {
+        "grip_screen_left": [
+          649.979,
+          775.578
+        ],
+        "grip_screen_right": [
+          852.979,
+          857.578
+        ],
+        "foot_screen_left_partial": [
+          746.701,
+          1323.621
+        ],
+        "foot_screen_right": [
+          854.701,
+          1367.621
+        ],
+        "seat_estimate": [
+          1126.558,
+          1101.413
+        ]
+      }
+    },
+    {
+      "t": 2.0,
+      "pitch_deg": 1.1948161971374365,
+      "contacts": {
+        "grip_screen_left": [
+          652.25,
+          777.179
+        ],
+        "grip_screen_right": [
+          855.25,
+          859.179
+        ],
+        "foot_screen_left_partial": [
+          748.16,
+          1326.297
+        ],
+        "foot_screen_right": [
+          856.16,
+          1370.297
+        ],
+        "seat_estimate": [
+          1128.177,
+          1105.448
+        ]
+      }
+    },
+    {
+      "t": 2.1,
+      "pitch_deg": 0.455843100766172,
+      "contacts": {
+        "grip_screen_left": [
+          654.802,
+          779.033
+        ],
+        "grip_screen_right": [
+          857.802,
+          861.033
+        ],
+        "foot_screen_left_partial": [
+          749.774,
+          1329.368
+        ],
+        "foot_screen_right": [
+          857.774,
+          1373.368
+        ],
+        "seat_estimate": [
+          1129.953,
+          1110.069
+        ]
+      }
+    },
+    {
+      "t": 2.2,
+      "pitch_deg": -0.3155218860320008,
+      "contacts": {
+        "grip_screen_left": [
+          657.431,
+          781.01
+        ],
+        "grip_screen_right": [
+          860.431,
+          863.01
+        ],
+        "foot_screen_left_partial": [
+          751.41,
+          1332.603
+        ],
+        "foot_screen_right": [
+          859.41,
+          1376.603
+        ],
+        "seat_estimate": [
+          1131.734,
+          1114.931
+        ]
+      }
+    },
+    {
+      "t": 2.3,
+      "pitch_deg": -1.0591202482459634,
+      "contacts": {
+        "grip_screen_left": [
+          659.931,
+          782.953
+        ],
+        "grip_screen_right": [
+          862.931,
+          864.953
+        ],
+        "foot_screen_left_partial": [
+          752.938,
+          1335.751
+        ],
+        "foot_screen_right": [
+          860.938,
+          1379.751
+        ],
+        "seat_estimate": [
+          1133.381,
+          1119.652
+        ]
+      }
+    },
+    {
+      "t": 2.4,
+      "pitch_deg": -1.721548944657459,
+      "contacts": {
+        "grip_screen_left": [
+          662.13,
+          784.715
+        ],
+        "grip_screen_right": [
+          865.13,
+          866.715
+        ],
+        "foot_screen_left_partial": [
+          754.26,
+          1338.579
+        ],
+        "foot_screen_right": [
+          862.26,
+          1382.579
+        ],
+        "seat_estimate": [
+          1134.789,
+          1123.887
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "pitch_deg": -2.2638429259687363,
+      "contacts": {
+        "grip_screen_left": [
+          663.91,
+          786.18
+        ],
+        "grip_screen_right": [
+          866.91,
+          868.18
+        ],
+        "foot_screen_left_partial": [
+          755.313,
+          1340.91
+        ],
+        "foot_screen_right": [
+          863.313,
+          1384.91
+        ],
+        "seat_estimate": [
+          1135.901,
+          1127.373
+        ]
+      }
+    },
+    {
+      "t": 2.6,
+      "pitch_deg": -2.66428836427893,
+      "contacts": {
+        "grip_screen_left": [
+          665.213,
+          787.274
+        ],
+        "grip_screen_right": [
+          868.213,
+          869.274
+        ],
+        "foot_screen_left_partial": [
+          756.075,
+          1342.641
+        ],
+        "foot_screen_right": [
+          864.075,
+          1386.641
+        ],
+        "seat_estimate": [
+          1136.698,
+          1129.958
+        ]
+      }
+    },
+    {
+      "t": 2.7,
+      "pitch_deg": -2.9107781886527504,
+      "contacts": {
+        "grip_screen_left": [
+          666.009,
+          787.952
+        ],
+        "grip_screen_right": [
+          869.009,
+          869.952
+        ],
+        "foot_screen_left_partial": [
+          756.537,
+          1343.71
+        ],
+        "foot_screen_right": [
+          864.537,
+          1387.71
+        ],
+        "seat_estimate": [
+          1137.178,
+          1131.554
+        ]
+      }
+    },
+    {
+      "t": 2.8,
+      "pitch_deg": -2.9965792916559,
+      "contacts": {
+        "grip_screen_left": [
+          666.286,
+          788.19
+        ],
+        "grip_screen_right": [
+          869.286,
+          870.19
+        ],
+        "foot_screen_left_partial": [
+          756.696,
+          1344.083
+        ],
+        "foot_screen_right": [
+          864.696,
+          1388.083
+        ],
+        "seat_estimate": [
+          1137.343,
+          1132.11
+        ]
+      }
+    },
+    {
+      "t": 2.9,
+      "pitch_deg": -2.9185415688713654,
+      "contacts": {
+        "grip_screen_left": [
+          666.034,
+          787.974
+        ],
+        "grip_screen_right": [
+          869.034,
+          869.974
+        ],
+        "foot_screen_left_partial": [
+          756.551,
+          1343.744
+        ],
+        "foot_screen_right": [
+          864.551,
+          1387.744
+        ],
+        "seat_estimate": [
+          1137.193,
+          1131.604
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "pitch_deg": -2.6769239967872225,
+      "contacts": {
+        "grip_screen_left": [
+          665.254,
+          787.308
+        ],
+        "grip_screen_right": [
+          868.254,
+          869.308
+        ],
+        "foot_screen_left_partial": [
+          756.099,
+          1342.696
+        ],
+        "foot_screen_right": [
+          864.099,
+          1386.696
+        ],
+        "seat_estimate": [
+          1136.723,
+          1130.04
+        ]
+      }
+    },
+    {
+      "t": 3.1,
+      "pitch_deg": -2.276819874038134,
+      "contacts": {
+        "grip_screen_left": [
+          663.952,
+          786.215
+        ],
+        "grip_screen_right": [
+          866.952,
+          868.215
+        ],
+        "foot_screen_left_partial": [
+          755.338,
+          1340.966
+        ],
+        "foot_screen_right": [
+          863.338,
+          1384.966
+        ],
+        "seat_estimate": [
+          1135.927,
+          1127.456
+        ]
+      }
+    },
+    {
+      "t": 3.2,
+      "pitch_deg": -1.730781465766835,
+      "contacts": {
+        "grip_screen_left": [
+          662.161,
+          784.74
+        ],
+        "grip_screen_right": [
+          865.161,
+          866.74
+        ],
+        "foot_screen_left_partial": [
+          754.278,
+          1338.618
+        ],
+        "foot_screen_right": [
+          862.278,
+          1382.618
+        ],
+        "seat_estimate": [
+          1134.809,
+          1123.946
+        ]
+      }
+    },
+    {
+      "t": 3.3,
+      "pitch_deg": -1.061801366286999,
+      "contacts": {
+        "grip_screen_left": [
+          659.94,
+          782.96
+        ],
+        "grip_screen_right": [
+          862.94,
+          864.96
+        ],
+        "foot_screen_left_partial": [
+          752.944,
+          1335.762
+        ],
+        "foot_screen_right": [
+          860.944,
+          1379.762
+        ],
+        "seat_estimate": [
+          1133.387,
+          1119.669
+        ]
+      }
+    },
+    {
+      "t": 3.4,
+      "pitch_deg": -0.3054357633705189,
+      "contacts": {
+        "grip_screen_left": [
+          657.397,
+          780.983
+        ],
+        "grip_screen_right": [
+          860.397,
+          862.983
+        ],
+        "foot_screen_left_partial": [
+          751.389,
+          1332.56
+        ],
+        "foot_screen_right": [
+          859.389,
+          1376.56
+        ],
+        "seat_estimate": [
+          1131.712,
+          1114.867
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "pitch_deg": 0.49013644535140805,
+      "contacts": {
+        "grip_screen_left": [
+          654.684,
+          778.947
+        ],
+        "grip_screen_right": [
+          857.684,
+          860.947
+        ],
+        "foot_screen_left_partial": [
+          749.7,
+          1329.224
+        ],
+        "foot_screen_right": [
+          857.7,
+          1373.224
+        ],
+        "seat_estimate": [
+          1129.872,
+          1109.854
+        ]
+      }
+    },
+    {
+      "t": 3.6,
+      "pitch_deg": 1.2667624967967959,
+      "contacts": {
+        "grip_screen_left": [
+          652.0,
+          777.0
+        ],
+        "grip_screen_right": [
+          855.0,
+          859.0
+        ],
+        "foot_screen_left_partial": [
+          748.0,
+          1326.0
+        ],
+        "foot_screen_right": [
+          856.0,
+          1370.0
+        ],
+        "seat_estimate": [
+          1128.0,
+          1105.0
+        ]
+      }
+    },
+    {
+      "t": 3.7,
+      "pitch_deg": 1.9614542085732138,
+      "contacts": {
+        "grip_screen_left": [
+          649.569,
+          775.294
+        ],
+        "grip_screen_right": [
+          852.569,
+          857.294
+        ],
+        "foot_screen_left_partial": [
+          746.436,
+          1323.143
+        ],
+        "foot_screen_right": [
+          854.436,
+          1367.143
+        ],
+        "seat_estimate": [
+          1126.262,
+          1100.691
+        ]
+      }
+    },
+    {
+      "t": 3.8,
+      "pitch_deg": 2.5131410037642348,
+      "contacts": {
+        "grip_screen_left": [
+          647.618,
+          773.963
+        ],
+        "grip_screen_right": [
+          850.618,
+          855.963
+        ],
+        "foot_screen_left_partial": [
+          745.165,
+          1320.893
+        ],
+        "foot_screen_right": [
+          853.165,
+          1364.893
+        ],
+        "seat_estimate": [
+          1124.839,
+          1097.293
+        ]
+      }
+    },
+    {
+      "t": 3.9,
+      "pitch_deg": 2.8699693177462926,
+      "contacts": {
+        "grip_screen_left": [
+          646.347,
+          773.114
+        ],
+        "grip_screen_right": [
+          849.347,
+          855.114
+        ],
+        "foot_screen_left_partial": [
+          744.329,
+          1319.447
+        ],
+        "foot_screen_right": [
+          852.329,
+          1363.447
+        ],
+        "seat_estimate": [
+          1123.899,
+          1095.105
+        ]
+      }
+    },
+    {
+      "t": 4.0,
+      "pitch_deg": 2.9961653851270857,
+      "contacts": {
+        "grip_screen_left": [
+          645.896,
+          772.816
+        ],
+        "grip_screen_right": [
+          848.896,
+          854.816
+        ],
+        "foot_screen_left_partial": [
+          744.031,
+          1318.937
+        ],
+        "foot_screen_right": [
+          852.031,
+          1362.937
+        ],
+        "seat_estimate": [
+          1123.562,
+          1094.334
+        ]
+      }
+    },
+    {
+      "t": 4.1,
+      "pitch_deg": 2.8775122424461057,
+      "contacts": {
+        "grip_screen_left": [
+          646.32,
+          773.096
+        ],
+        "grip_screen_right": [
+          849.32,
+          855.096
+        ],
+        "foot_screen_left_partial": [
+          744.311,
+          1319.416
+        ],
+        "foot_screen_right": [
+          852.311,
+          1363.416
+        ],
+        "seat_estimate": [
+          1123.879,
+          1095.059
+        ]
+      }
+    },
+    {
+      "t": 4.2,
+      "pitch_deg": 2.5243753318322892,
+      "contacts": {
+        "grip_screen_left": [
+          647.578,
+          773.936
+        ],
+        "grip_screen_right": [
+          850.578,
+          855.936
+        ],
+        "foot_screen_left_partial": [
+          745.138,
+          1320.847
+        ],
+        "foot_screen_right": [
+          853.138,
+          1364.847
+        ],
+        "seat_estimate": [
+          1124.81,
+          1097.224
+        ]
+      }
+    },
+    {
+      "t": 4.3,
+      "pitch_deg": 1.971184831770168,
+      "contacts": {
+        "grip_screen_left": [
+          649.534,
+          775.27
+        ],
+        "grip_screen_right": [
+          852.534,
+          857.27
+        ],
+        "foot_screen_left_partial": [
+          746.414,
+          1323.103
+        ],
+        "foot_screen_right": [
+          854.414,
+          1367.103
+        ],
+        "seat_estimate": [
+          1126.237,
+          1100.631
+        ]
+      }
+    },
+    {
+      "t": 4.4,
+      "pitch_deg": 1.271752999392638,
+      "contacts": {
+        "grip_screen_left": [
+          651.983,
+          776.988
+        ],
+        "grip_screen_right": [
+          854.983,
+          858.988
+        ],
+        "foot_screen_left_partial": [
+          747.989,
+          1325.979
+        ],
+        "foot_screen_right": [
+          855.989,
+          1369.979
+        ],
+        "seat_estimate": [
+          1127.988,
+          1104.969
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "pitch_deg": 0.4909709673816515,
+      "contacts": {
+        "grip_screen_left": [
+          654.682,
+          778.944
+        ],
+        "grip_screen_right": [
+          857.682,
+          860.944
+        ],
+        "foot_screen_left_partial": [
+          749.699,
+          1329.221
+        ],
+        "foot_screen_right": [
+          857.699,
+          1373.221
+        ],
+        "seat_estimate": [
+          1129.87,
+          1109.849
+        ]
+      }
+    },
+    {
+      "t": 4.6,
+      "pitch_deg": -0.30510072628168383,
+      "contacts": {
+        "grip_screen_left": [
+          657.396,
+          780.983
+        ],
+        "grip_screen_right": [
+          860.396,
+          862.983
+        ],
+        "foot_screen_left_partial": [
+          751.388,
+          1332.559
+        ],
+        "foot_screen_right": [
+          859.388,
+          1376.559
+        ],
+        "seat_estimate": [
+          1131.711,
+          1114.865
+        ]
+      }
+    },
+    {
+      "t": 4.7,
+      "pitch_deg": -1.0579054253658984,
+      "contacts": {
+        "grip_screen_left": [
+          659.927,
+          782.95
+        ],
+        "grip_screen_right": [
+          862.927,
+          864.95
+        ],
+        "foot_screen_left_partial": [
+          752.936,
+          1335.746
+        ],
+        "foot_screen_right": [
+          860.936,
+          1379.746
+        ],
+        "seat_estimate": [
+          1133.378,
+          1119.644
+        ]
+      }
+    },
+    {
+      "t": 4.8,
+      "pitch_deg": -1.7215489446574994,
+      "contacts": {
+        "grip_screen_left": [
+          662.13,
+          784.715
+        ],
+        "grip_screen_right": [
+          865.13,
+          866.715
+        ],
+        "foot_screen_left_partial": [
+          754.26,
+          1338.579
+        ],
+        "foot_screen_right": [
+          862.26,
+          1382.579
+        ],
+        "seat_estimate": [
+          1134.789,
+          1123.887
+        ]
+      }
+    },
+    {
+      "t": 4.9,
+      "pitch_deg": -2.2630369941531705,
+      "contacts": {
+        "grip_screen_left": [
+          663.907,
+          786.178
+        ],
+        "grip_screen_right": [
+          866.907,
+          868.178
+        ],
+        "foot_screen_left_partial": [
+          755.312,
+          1340.907
+        ],
+        "foot_screen_right": [
+          863.312,
+          1384.907
+        ],
+        "seat_estimate": [
+          1135.899,
+          1127.368
+        ]
+      }
+    },
+    {
+      "t": 5.0,
+      "pitch_deg": -2.659949507203536,
+      "contacts": {
+        "grip_screen_left": [
+          665.199,
+          787.262
+        ],
+        "grip_screen_right": [
+          868.199,
+          869.262
+        ],
+        "foot_screen_left_partial": [
+          756.067,
+          1342.622
+        ],
+        "foot_screen_right": [
+          864.067,
+          1386.622
+        ],
+        "seat_estimate": [
+          1136.689,
+          1129.93
+        ]
+      }
+    },
+    {
+      "t": 5.1,
+      "pitch_deg": -2.9032868071312325,
+      "contacts": {
+        "grip_screen_left": [
+          665.985,
+          787.932
+        ],
+        "grip_screen_right": [
+          868.985,
+          869.932
+        ],
+        "foot_screen_left_partial": [
+          756.523,
+          1343.678
+        ],
+        "foot_screen_right": [
+          864.523,
+          1387.678
+        ],
+        "seat_estimate": [
+          1137.164,
+          1131.505
+        ]
+      }
+    },
+    {
+      "t": 5.2,
+      "pitch_deg": -2.9953062325576503,
+      "contacts": {
+        "grip_screen_left": [
+          666.282,
+          788.186
+        ],
+        "grip_screen_right": [
+          869.282,
+          870.186
+        ],
+        "foot_screen_left_partial": [
+          756.694,
+          1344.078
+        ],
+        "foot_screen_right": [
+          864.694,
+          1388.078
+        ],
+        "seat_estimate": [
+          1137.341,
+          1132.102
+        ]
+      }
+    },
+    {
+      "t": 5.3,
+      "pitch_deg": -2.946585224326473,
+      "contacts": {
+        "grip_screen_left": [
+          666.125,
+          788.051
+        ],
+        "grip_screen_right": [
+          869.125,
+          870.051
+        ],
+        "foot_screen_left_partial": [
+          756.603,
+          1343.866
+        ],
+        "foot_screen_right": [
+          864.603,
+          1387.866
+        ],
+        "seat_estimate": [
+          1137.247,
+          1131.786
+        ]
+      }
+    },
+    {
+      "t": 5.4,
+      "pitch_deg": -2.7740467826071873,
+      "contacts": {
+        "grip_screen_left": [
+          665.568,
+          787.575
+        ],
+        "grip_screen_right": [
+          868.568,
+          869.575
+        ],
+        "foot_screen_left_partial": [
+          756.281,
+          1343.117
+        ],
+        "foot_screen_right": [
+          864.281,
+          1387.117
+        ],
+        "seat_estimate": [
+          1136.913,
+          1130.668
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "pitch_deg": -2.499566232647209,
+      "contacts": {
+        "grip_screen_left": [
+          664.678,
+          786.822
+        ],
+        "grip_screen_right": [
+          867.678,
+          868.822
+        ],
+        "foot_screen_left_partial": [
+          755.763,
+          1341.928
+        ],
+        "foot_screen_right": [
+          863.763,
+          1385.928
+        ],
+        "seat_estimate": [
+          1136.372,
+          1128.893
+        ]
+      }
+    },
+    {
+      "t": 5.6,
+      "pitch_deg": -2.148545835142368,
+      "contacts": {
+        "grip_screen_left": [
+          663.533,
+          785.867
+        ],
+        "grip_screen_right": [
+          866.533,
+          867.867
+        ],
+        "foot_screen_left_partial": [
+          755.092,
+          1340.413
+        ],
+        "foot_screen_right": [
+          863.092,
+          1384.413
+        ],
+        "seat_estimate": [
+          1135.668,
+          1126.63
+        ]
+      }
+    },
+    {
+      "t": 5.7,
+      "pitch_deg": -1.7480734122856867,
+      "contacts": {
+        "grip_screen_left": [
+          662.218,
+          784.786
+        ],
+        "grip_screen_right": [
+          865.218,
+          866.786
+        ],
+        "foot_screen_left_partial": [
+          754.312,
+          1338.692
+        ],
+        "foot_screen_right": [
+          862.312,
+          1382.692
+        ],
+        "seat_estimate": [
+          1134.845,
+          1124.057
+        ]
+      }
+    },
+    {
+      "t": 5.8,
+      "pitch_deg": -1.3247099971621055,
+      "contacts": {
+        "grip_screen_left": [
+          660.816,
+          783.656
+        ],
+        "grip_screen_right": [
+          863.816,
+          865.656
+        ],
+        "foot_screen_left_partial": [
+          753.473,
+          1336.882
+        ],
+        "foot_screen_right": [
+          861.473,
+          1380.882
+        ],
+        "seat_estimate": [
+          1133.952,
+          1121.347
+        ]
+      }
+    },
+    {
+      "t": 5.9,
+      "pitch_deg": -0.9023001064251325,
+      "contacts": {
+        "grip_screen_left": [
+          659.407,
+          782.54
+        ],
+        "grip_screen_right": [
+          862.407,
+          864.54
+        ],
+        "foot_screen_left_partial": [
+          752.62,
+          1335.085
+        ],
+        "foot_screen_right": [
+          860.62,
+          1379.085
+        ],
+        "seat_estimate": [
+          1133.04,
+          1118.654
+        ]
+      }
+    },
+    {
+      "t": 6.0,
+      "pitch_deg": -0.5002853887261989,
+      "contacts": {
+        "grip_screen_left": [
+          658.055,
+          781.489
+        ],
+        "grip_screen_right": [
+          861.055,
+          863.489
+        ],
+        "foot_screen_left_partial": [
+          751.794,
+          1333.382
+        ],
+        "foot_screen_right": [
+          859.794,
+          1377.382
+        ],
+        "seat_estimate": [
+          1132.15,
+          1116.101
+        ]
+      }
+    },
+    {
+      "t": 6.1,
+      "pitch_deg": -0.13283303260424004,
+      "contacts": {
+        "grip_screen_left": [
+          656.812,
+          780.538
+        ],
+        "grip_screen_right": [
+          859.812,
+          862.538
+        ],
+        "foot_screen_left_partial": [
+          751.027,
+          1331.834
+        ],
+        "foot_screen_right": [
+          859.027,
+          1375.834
+        ],
+        "seat_estimate": [
+          1131.319,
+          1113.776
+        ]
+      }
+    },
+    {
+      "t": 6.2,
+      "pitch_deg": 0.1911876655876535,
+      "contacts": {
+        "grip_screen_left": [
+          655.708,
+          779.707
+        ],
+        "grip_screen_right": [
+          858.708,
+          861.707
+        ],
+        "foot_screen_left_partial": [
+          750.341,
+          1330.474
+        ],
+        "foot_screen_right": [
+          858.341,
+          1374.474
+        ],
+        "seat_estimate": [
+          1130.573,
+          1111.733
+        ]
+      }
+    },
+    {
+      "t": 6.3,
+      "pitch_deg": 0.4675749527804547,
+      "contacts": {
+        "grip_screen_left": [
+          654.762,
+          779.004
+        ],
+        "grip_screen_right": [
+          857.762,
+          861.004
+        ],
+        "foot_screen_left_partial": [
+          749.749,
+          1329.319
+        ],
+        "foot_screen_right": [
+          857.749,
+          1373.319
+        ],
+        "seat_estimate": [
+          1129.925,
+          1109.996
+        ]
+      }
+    },
+    {
+      "t": 6.4,
+      "pitch_deg": 0.6958066354785272,
+      "contacts": {
+        "grip_screen_left": [
+          653.977,
+          778.427
+        ],
+        "grip_screen_right": [
+          856.977,
+          860.427
+        ],
+        "foot_screen_left_partial": [
+          749.255,
+          1328.367
+        ],
+        "foot_screen_right": [
+          857.255,
+          1372.367
+        ],
+        "seat_estimate": [
+          1129.384,
+          1108.565
+        ]
+      }
+    },
+    {
+      "t": 6.5,
+      "pitch_deg": 0.8779767749575429,
+      "contacts": {
+        "grip_screen_left": [
+          653.348,
+          777.969
+        ],
+        "grip_screen_right": [
+          856.348,
+          859.969
+        ],
+        "foot_screen_left_partial": [
+          748.858,
+          1327.61
+        ],
+        "foot_screen_right": [
+          856.858,
+          1371.61
+        ],
+        "seat_estimate": [
+          1128.947,
+          1107.425
+        ]
+      }
+    },
+    {
+      "t": 6.6,
+      "pitch_deg": 1.0178604118124315,
+      "contacts": {
+        "grip_screen_left": [
+          652.864,
+          777.619
+        ],
+        "grip_screen_right": [
+          855.864,
+          859.619
+        ],
+        "foot_screen_left_partial": [
+          748.551,
+          1327.03
+        ],
+        "foot_screen_right": [
+          856.551,
+          1371.03
+        ],
+        "seat_estimate": [
+          1128.608,
+          1106.551
+        ]
+      }
+    },
+    {
+      "t": 6.7,
+      "pitch_deg": 1.1202145314212748,
+      "contacts": {
+        "grip_screen_left": [
+          652.509,
+          777.364
+        ],
+        "grip_screen_right": [
+          855.509,
+          859.364
+        ],
+        "foot_screen_left_partial": [
+          748.325,
+          1326.606
+        ],
+        "foot_screen_right": [
+          856.325,
+          1370.606
+        ],
+        "seat_estimate": [
+          1128.359,
+          1105.913
+        ]
+      }
+    },
+    {
+      "t": 6.8,
+      "pitch_deg": 1.190342160624341,
+      "contacts": {
+        "grip_screen_left": [
+          652.266,
+          777.19
+        ],
+        "grip_screen_right": [
+          855.266,
+          859.19
+        ],
+        "foot_screen_left_partial": [
+          748.17,
+          1326.316
+        ],
+        "foot_screen_right": [
+          856.17,
+          1370.316
+        ],
+        "seat_estimate": [
+          1128.188,
+          1105.476
+        ]
+      }
+    },
+    {
+      "t": 6.9,
+      "pitch_deg": 1.2338904390655732,
+      "contacts": {
+        "grip_screen_left": [
+          652.114,
+          777.082
+        ],
+        "grip_screen_right": [
+          855.114,
+          859.082
+        ],
+        "foot_screen_left_partial": [
+          748.073,
+          1326.136
+        ],
+        "foot_screen_right": [
+          856.073,
+          1370.136
+        ],
+        "seat_estimate": [
+          1128.081,
+          1105.205
+        ]
+      }
+    },
+    {
+      "t": 7.0,
+      "pitch_deg": 1.2568226739339061,
+      "contacts": {
+        "grip_screen_left": [
+          652.035,
+          777.025
+        ],
+        "grip_screen_right": [
+          855.035,
+          859.025
+        ],
+        "foot_screen_left_partial": [
+          748.022,
+          1326.041
+        ],
+        "foot_screen_right": [
+          856.022,
+          1370.041
+        ],
+        "seat_estimate": [
+          1128.024,
+          1105.062
+        ]
+      }
+    },
+    {
+      "t": 7.1,
+      "pitch_deg": 1.2654938154762747,
+      "contacts": {
+        "grip_screen_left": [
+          652.004,
+          777.003
+        ],
+        "grip_screen_right": [
+          855.004,
+          859.003
+        ],
+        "foot_screen_left_partial": [
+          748.003,
+          1326.005
+        ],
+        "foot_screen_right": [
+          856.003,
+          1370.005
+        ],
+        "seat_estimate": [
+          1128.003,
+          1105.008
+        ]
+      }
+    },
+    {
+      "t": 7.2,
+      "pitch_deg": 1.2667624967967959,
+      "contacts": {
+        "grip_screen_left": [
+          652.0,
+          777.0
+        ],
+        "grip_screen_right": [
+          855.0,
+          859.0
+        ],
+        "foot_screen_left_partial": [
+          748.0,
+          1326.0
+        ],
+        "foot_screen_right": [
+          856.0,
+          1370.0
+        ],
+        "seat_estimate": [
+          1128.0,
+          1105.0
+        ]
+      }
+    }
+  ]
+}
