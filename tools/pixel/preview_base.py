@@ -14,5 +14,5 @@ for i,p in enumerate(poses):
     fr = A.render(p)
     big = fr.resize((A.W*zoom, A.H*zoom), Image.NEAREST)
     sheet.alpha_composite(big, (i*A.W*zoom, 0))
-sheet.save(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "pixel", "xiaole-pet", "preview", "base.png"))
+sheet.save(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "动画", "像素桌宠", "xiaole-pet", "preview", "base.png"))
 print("saved")

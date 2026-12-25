@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """把小乐的 22 段动画组装成 DSH Go 可导入的宠物包。
 
 输出：
@@ -25,7 +25,7 @@ sys.path.insert(0, HERE)
 import anims  # noqa: E402
 import petart as A  # noqa: E402
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "assets", "pixel", "xiaole-pet")
+ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "动画", "像素桌宠", "xiaole-pet")
 DIST = os.path.join(ROOT, 'dist')
 PACK_ID = 'xiaole'
 PACK_DIR = os.path.join(DIST, PACK_ID)

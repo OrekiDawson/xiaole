@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 import json
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2] / "assets" / "pixel" / "xiaole-pet"
+ROOT = Path(__file__).resolve().parents[2] / "动画" / "像素桌宠" / "xiaole-pet"
 r=json.loads((ROOT / "dist" / "xiaole-build_report.json").read_text(encoding="utf-8"))
 p=json.loads((ROOT / "dist" / "xiaole" / "pack.json").read_text(encoding="utf-8"))
 print('titles/roles:')

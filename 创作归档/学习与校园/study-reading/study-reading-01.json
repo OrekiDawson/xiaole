@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T06:15:17.086362+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：道具结构参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n改动：绘制小鲸童在家中学习角专注阅读课外读物的全身绘本插画。竖幅 2:3，三分之四侧前方，既能看清脸和书页，也能看到双脚踏实地面。暖蜜木儿童学习桌面约 62 厘米，椅面约 38 厘米，家具方腿和圆角。打开的原创自然观察故事书放在桌前沿内侧，左手按住左页外缘，右手拇指和食指捏起右页一角，翻页有自然的纸面弧度。视线看向书页，肩膀放松，身体稍前倾并有会心微笑。跨页上只有原创植物、小鸟插图及少量无字段落线，无品牌和真实书页。场景不含其他人物和猫咪。左上柔暖光，暖米白纸面 #F1E8DC、柔和灰蓝接地影。图二只提供学习家具与书页接触关系，勿画成图解。\n保留：图一 HEAD-ARK55-01 正式角色的头型、亚洲儿童五官、黑短发、头身比例、经典蓝白运动外套、鲸鱼胸章、深蓝短裤、条纹袜和蓝白鞋。男孩实际约 10～11 岁、赤足身高 140 厘米，保持原画脸部观感与童稚气质。使用柔和水粉笔触、暖纸纹与温润低饱和配色。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "美术资源/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "prop",
+      "filename": "learning-life-reference.png",
+      "repo_path": "美术资源/baselines/learning-life/learning-life-reference.png",
+      "sha256": "48be7d38f61264fbf5ac2817a87ddfb07e863a7d6c5dd8d5965be7d021262ac9",
+      "bytes": 323973
+    }
+  ],
+  "output": {
+    "filename": "study-reading-01.png",
+    "bytes": 5942572,
+    "width": 1664,
+    "height": 2496,
+    "sha256": "30c443c332944bf008d8441a1411016231fdf011f7695daeeccb987c3ecfecc0"
+  }
+}

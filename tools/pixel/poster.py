@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """生成预览海报 preview/xiaole_overview.png 与动态预览 GIF。"""
 import os
 import sys
@@ -6,7 +6,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "assets", "pixel", "xiaole-pet")
+ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "动画", "像素桌宠", "xiaole-pet")
 sys.path.insert(0, HERE)
 import anims  # noqa: E402
 import petart as A  # noqa: E402

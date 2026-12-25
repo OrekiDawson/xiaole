@@ -1,7 +1,7 @@
 # 小乐品牌迁移：DSH Go 宿主角色与素材包兼容性说明
 
 > 任务 `thyn73`（手机DeepSeek）｜日期 2026-12-25｜范围：只做宿主兼容性研究，不执行仓库改名、不改 `docs/`、不改 DSH Go 核心、不改任何美术或已发布资产。
-> 仓库改名与旧链接实测记录见 [dsh-2 的仓库迁移记录](../../evidence/小乐品牌迁移记录-2026-12-25/README.md)；DSH Go 通用导入、pet/companion 机制以下方引用的官方文档和 v2.3.3 源码为准。本文件补充品牌迁移时角色显示名、角色 ID、素材包标识与历史版本的处理边界。
+> 仓库改名与旧链接实测记录见 [dsh-2 的仓库迁移记录](../../技术资料/制作验证/小乐品牌迁移记录-2026-12-25/README.md)；DSH Go 通用导入、pet/companion 机制以下方引用的官方文档和 v2.3.3 源码为准。本文件补充品牌迁移时角色显示名、角色 ID、素材包标识与历史版本的处理边界。
 
 ## 结论
 
@@ -12,7 +12,7 @@
 
 ## 一、仓库与历史链接（已实测）
 
-- GitHub 仓库已由 `OrekiDawson/deepy-boy` 重命名为 **`OrekiDawson/xiaole`**，仓库描述已改为小乐品牌表述。默认分支当时为 `master`，后于 2026-12-25 由 GitHub 原生重命名为 **`main`** 并设为默认分支（见[默认分支迁移记录](../../evidence/小乐品牌迁移记录-2026-12-25/README.md)）。
+- GitHub 仓库已由 `OrekiDawson/deepy-boy` 重命名为 **`OrekiDawson/xiaole`**，仓库描述已改为小乐品牌表述。默认分支当时为 `master`，后于 2026-12-25 由 GitHub 原生重命名为 **`main`** 并设为默认分支（见[默认分支迁移记录](../../技术资料/制作验证/小乐品牌迁移记录-2026-12-25/README.md)）。
 - `gh repo view OrekiDawson/deepy-boy --json name,url` 返回 `xiaole`；旧 slug 的普通页面、API、release 路径和 Git 操作由 GitHub 重定向。手机侧独立复核：旧 slug `git ls-remote` 可读到 HEAD；旧 slug 下载 `v1.2.0-rc.1` 的附件仍得到 722,337 B、SHA-256 `973a4247…7c8c8`，与发布记录一致。
 - 3 个 Release、所有 tag、附件、默认分支和远端分支保留；历史 Release 标题及旧包内名称未改。**旧 URL 只作为兼容入口保留，现行文档和新发布使用新仓库名。**
 - GitHub 官方说明：重命名后，除 GitHub Pages 站点 URL 外，Issue、Wiki、Star、Follower 及 `git clone/fetch/push` 等旧地址会自动重定向；建议所有本地克隆更新 remote。当前仓库无 GitHub Pages、无 `.github/workflows` CI，仓库迁移没有需要改写的构建/发布配置。
@@ -105,4 +105,4 @@
 - [DSH Go v2.3.3 伙伴包源码](https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/app/lib/companion/companion_pack.dart)、[伙伴名册](https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/app/lib/companion/companion_roster.dart)
 - [DSH Go 桌宠规则](https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/docs/pets/README.md)、[Live2D 规则](https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/docs/live2d/README.md)
 - [GitHub 官方：重命名仓库](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)
-- 项目内：[dsh-2 仓库迁移记录](../../evidence/小乐品牌迁移记录-2026-12-25/README.md)
+- 项目内：[dsh-2 仓库迁移记录](../../技术资料/制作验证/小乐品牌迁移记录-2026-12-25/README.md)

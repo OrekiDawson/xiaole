@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """独立回放校验：只读 dist/xiaole.zip 里的 pack.json 与 PNG，逐帧切图并
 还原到画布，与绘制引擎的原始帧（3× 最近邻）逐像素比较；同时核对 zip 完整性。
 """
@@ -15,7 +15,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 TOOLS = os.path.join(REPO, 'tools', 'pixel')
-ROOT = os.path.join(REPO, 'assets', 'pixel', 'xiaole-pet')
+ROOT = os.path.join(REPO, '动画', '像素桌宠', 'xiaole-pet')
 sys.path.insert(0, TOOLS)
 import anims  # noqa: E402
 import petart as A  # noqa: E402

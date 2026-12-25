@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-24T21:37:32.168664+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：局部编辑目标。\n图 3：道具结构参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n绘制一张完整的儿童绘本静态图。沿用图 2 的三分之四视角、浅青色背景、薄荷绿鲸鱼小火车、座舱、鲸尾、玩具及车身配色，从头发到固定底座的橡胶脚都要入画。画风以图 1 的柔和绘本笔触为准。\n\n改动：把图 2 的旧传动替换为图 3 的 R2 结构。在图 2 的座舱和握轮构图里画图 1 的同一个小鲸童，不沿用图 2 的旧脸。以正面看得到投币器和护罩观察窗的构图明确区分下方固定底座与上方可摇摆车身。\n\n保留：图 1 人物的黑色短发、小呆毛、圆润头脸、淡红脸颊、清澈眼睛、五官造型和相对位置、头部与身体比例、经典蓝白运动服及鲸鱼胸章，不重新设计角色。表情可自然开心。男孩坐稳，双手握同一个方向盘，双脚踩在随车身活动的脚踏上，方向盘不压腿。\n\n图 3 只指导机械关系，不复刻它的图例、视图板式或标注。主要结构：前部固定底座上有同轴的左右轴承座，承托一根横轴；活动车架通过套筒连接横轴，近处应可读出这个连接，另侧可被遮挡。后部电机和减速箱的箱体固定在底座，横向输出轴与前横轴平行，偏心盘垂直于输出轴。连杆从偏心盘上的偏心销连到车架下方的活动叉耳；叉耳必须连在车架上，不能连固定护罩。把连杆和偏心盘留在防护内；外罩固定在底座，内裙罩随车身动，两者重叠留活动间隙，不露可伸手的夹缝。固定侧面用封闭观察窗可读出一部分偏心盘、连杆和连接点。底座侧面保留投币器、启动按钮、扬声器孔与柔光灯；底座用固定橡胶脚、无行驶轮。无字、无水印、无新增人物，只交一张完整静态图。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "美术资源/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "edit",
+      "filename": "kiddie-ride-d2-original.png",
+      "repo_path": "美术资源/kiddie-ride/kiddie-ride-d2-original.png",
+      "sha256": "1af34c1a0b7fd9797b19ba7a879dd01a306020796038704aa7396eb97186d13e",
+      "bytes": 1798452
+    },
+    {
+      "role": "prop",
+      "filename": "kiddie-ride-d2-structure-r2.png",
+      "repo_path": "美术资源/kiddie-ride/kiddie-ride-d2-structure-r2.png",
+      "sha256": "ad20d79c52233a2789c808e511b59cc50ae055c237b71a86e59252d7f23cd6a4",
+      "bytes": 239532
+    }
+  ],
+  "output": {
+    "filename": "kiddie-ride-d2-r2-candidate-01.png",
+    "bytes": 5469555,
+    "width": 1952,
+    "height": 2080,
+    "sha256": "e8c47d748374dc61fcf216b9653c94148424c06ef1fbf7fbf2dbbc0e6e3b1f26"
+  }
+}

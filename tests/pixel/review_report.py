@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 import json
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2] / "assets" / "pixel" / "xiaole-pet"
+ROOT = Path(__file__).resolve().parents[2] / "动画" / "像素桌宠" / "xiaole-pet"
 r=json.loads((ROOT / "dist" / "xiaole-build_report.json").read_text(encoding="utf-8"))
 for n,m in r["animationsMeta"].items():
     b=m["box"]; hb=r["hitBoxes"]["byAnim"].get(n) or (r["hitBoxes"]["wide"] if n in r["hitBoxes"]["wideAnims"] else None) or (r["hitBoxes"]["sleeping"] if n=="sleeping" else r["hitBoxes"]["default"])

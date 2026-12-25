@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T08:46:03.448761+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：局部编辑目标。\n图 3：道具结构参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n改动：在图二的侧背全身原画上，只补双脚的鞋袜。两只脚分别穿白色短袜和浅色系带运动鞋，鞋底平稳落地。按图三的夏装运动鞋取款式与配色，结合图二四分之三侧背视角，让两双鞋的后跟与内外侧透视一致，近脚方向和原来的脚趾一致。两只鞋都要完整可见，脚趾和脚跟全部由鞋覆盖，两只袜口都自然可见。接触阴影贴合鞋底。交付图二原构图的完整全身插画，不裁成脚部特写。\n保留：图一是角色和画风基准。图二除脚踝以下的鞋袜和脚下接触阴影外，请沿用现有黑发、侧脸、两手、白色夏装和浅蓝袖口、藏蓝短裤、红领巾的肩背轮廓与褶皱、站姿、原始画幅及暖米白纸面。红领巾的宽浅三角与钝角保持可读。不添加校徽、手表、道具或字样。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "美术资源/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "edit",
+      "filename": "xiaole-school-summer-back-try-on-01.png",
+      "repo_path": "创作归档/衣柜/wardrobe-school/xiaole-school-summer-back-try-on-01.png",
+      "sha256": "00af334590d3ce06e83a13d5302edd8f4591139460ff3270a6b17ecabd9c93e7",
+      "bytes": 5075782
+    },
+    {
+      "role": "prop",
+      "filename": "xiaole-school-summer-try-on-01.png",
+      "repo_path": "美术资源/衣柜/夏季校服正视-01.png",
+      "sha256": "a439c0dfb6215bf2b9341b5c7c497a8947856ddf605d525c8f4a141317d46ff3",
+      "bytes": 5391214
+    }
+  ],
+  "output": {
+    "filename": "xiaole-school-summer-back-try-on-02.png",
+    "bytes": 5212939,
+    "width": 1664,
+    "height": 2496,
+    "sha256": "0aa653c8f541168375ef8dffd45020cfe423b44aece65964553d87fa0f6383b5"
+  }
+}

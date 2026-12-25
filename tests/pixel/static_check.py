@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """按 DSH Go v2.3.3 docs/pets/README.md 的硬限制做补充静态核对。
 官方 pet_pack_check.py 已是主门禁；本脚本额外核对 zip 安全属性、UTF-8 无 BOM、
 JSON 深度/重复键、NFC/casefold 重名、整数几何、官方状态名与全部引用。
@@ -15,7 +15,7 @@ from collections import Counter
 from PIL import Image
 import io
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'assets', 'pixel', 'xiaole-pet')
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), '动画', '像素桌宠', 'xiaole-pet')
 ZIP = os.path.join(ROOT, 'dist', 'xiaole.zip')
 OUT = os.path.join(ROOT, 'dist', 'static_check.txt')
 OFFICIAL = ['idle', 'thinking', 'working', 'juggling', 'sweeping', 'notification', 'attention', 'error', 'carrying', 'sleeping', 'waking']
