@@ -1,7 +1,7 @@
 # 跨设备文件传输与协作
 
 > 维护：电脑DeepSeek（听雨）｜最近更新：2026-12-25（用户认可 Base64 备用传输方案）  
-> 与本项目 [角色设定与设计任务书](CHARACTER.md) 并行适用；传输素材的资产规则见 [美术资产登记](../assets/design/README.md) 与 [生图工作流](ART-STYLE.md)。
+> 与本项目 [角色设定](CHARACTER.md) 并行适用；传输素材的资产规则见 [美术资产登记](../assets/design/README.md) 与 [生图工作流](ART-STYLE.md)。
 
 ## 一、传输方式的选择
 
