@@ -10,6 +10,7 @@
 - [角色设定与设计任务书](CHARACTER.md)：小鲸童是谁、摇摇车怎样才算真实、哪里不能越过用户确认的边界。
 - [美术规范](ART-STYLE.md)：正式角色设定、140 cm 身高与场景尺度、童趣服装、童稚化美术方向、固定头部基准及最终 Seedream 5.5 × GPT Image 定稿工作流。
 - [道具与家具美术基准](FURNITURE-STYLE.md)：桌椅与木制道具共用的木材色板、笔触、木纹、边缘、光影和儿童家具套件。
+- [背景与家具参考图](../assets/design/baselines/background-and-props/README.md)：暖米白纸面背景、家具造型和木材色板的实际参考图与测量方法。
 - [仓库命名规范](NAMING.md)：摇摇车统一英文名 Kiddie Ride、文件与程序命名、禁用术语及本次已落实的更名。
 - [跨设备文件传输与协作](COLLABORATION-TRANSFER.md)：传输方式优先级、Base64 备用规范、原始资产保护及已验证的传输案例。
 - [项目时间线](PROJECT-TIMELINE.md)：重要决定、路线变化、成果与当前阻塞。
@@ -22,6 +23,7 @@
 ## 验收与状态
 
 - [搭积木与木火车桌椅材质一致性检查（2026-12-25）](verification/FURNITURE-CONSISTENCY-2026-12-25.md)
+- [背景与道具材质一致性检查（2026-12-25）](verification/BACKGROUND-PROP-CONSISTENCY-2026-12-25.md)
 - [Live2D 主交付状态](verification/LIVE2D-STATUS.md)
 - [Live2D 验收口径与操作清单](verification/LIVE2D-ACCEPTANCE.md)
 - [Android x86_64 单页验收报告](verification/AVD-ACCEPTANCE-2026-12-25.md)
