@@ -58,4 +58,4 @@
 
 - 新版绘本水粉角色的外观、分层和完整动画尚未进入本候选；本包仍是早期连帽衫绑定底稿。
 - 待实机补测：Android 正式客户端的导入、待机取景、触摸分区、状态联动、动作表情试播与恢复原伙伴；Android 实体机性能、长时间待机与前后台切换；其他平台。
-- 完整验收口径与逐项结果见 `docs/验收记录/LIVE2D-ACCEPTANCE.md`、`docs/验收记录/LIVE2D-STATUS.md`；资源与版本索引见 `assets/live2d/README.md`。
+- 完整验收口径与逐项结果见 `docs/验收记录/Live2D验收口径与操作清单.md`、`docs/验收记录/Live2D站立伙伴与历史验收记录.md`；资源与版本索引见 `assets/live2d/README.md`。

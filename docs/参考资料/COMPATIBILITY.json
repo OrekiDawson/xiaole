@@ -70,7 +70,7 @@
     "reason": "Desktop automation access to DSH Go timed out waiting for approval (APP_ACCESS_TIMED_OUT); the agent did not bypass it.",
     "performed": ["bundled official pet_pack_check.py --compat-reactions (PASS)", "independent ZIP replay pixel comparison (PASS)", "visual review of rendered preview sheets (by agent)", "design-draft reconstruction and review (not importable)"],
     "notPerformed": ["clicking Import in the DSH Go desktop UI", "observing character rendering, animations and real state transitions in the App", "Live2D companion house import"],
-    "nextActions": "A human or authorized integration agent should import assets/pixel/xiaole-pet/dist/xiaojingtong.zip via Settings > Pets > Import in DSH Go 2.3.x, verify display/animations/state switching, and record results in VERIFICATION.md. See CHECKLIST.md section 2.",
+    "nextActions": "A human or authorized integration agent should import assets/pixel/xiaole-pet/dist/xiaojingtong.zip via Settings > Pets > Import in DSH Go 2.3.x, verify display/animations/state switching, and record results in 像素桌宠验收记录.md. See 像素桌宠验收清单.md section 2.",
     "doNotClaim": "Do not describe the pack as 'App-import verified' until the above manual step is actually done."
   },
   "boundaries": [

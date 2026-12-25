@@ -30,25 +30,25 @@
 
 当前名称是小乐（Xiaole），主题为童年、快乐、好奇心与陪伴。小乐儿童乐园（Xiaole Playground）和“小乐的玩具屋”是现行生活空间，“小乐的童年”可作未来绘本系列名。仓库为 `OrekiDawson/xiaole`，默认分支 `main`。小鲸童（Deepy Boy）、旧仓库链接和旧默认分支 `master` 可在历史记录中遇到。下列说明保留历史版本和验收路径，旧 GitHub Release 和 Tag 已撤下；新版正式验收并获准发布后恢复下载入口。
 
-- [Live2D 历史候选 v1.2.0-rc.1](发行记录/RELEASE-LIVE2D-v1.2.0-rc.1.md)
-- [Live2D 历史候选 v1.1.0-rc.1](发行记录/RELEASE-LIVE2D-v1.1.0-rc.1.md)
-- [第一代像素桌宠 v1.0.0](发行记录/RELEASE-v1.0.0.md)
+- [Live2D 历史候选 v1.2.0-rc.1](发行记录/Live2D-v1.2.0-rc.1-发行说明.md)
+- [Live2D 历史候选 v1.1.0-rc.1](发行记录/Live2D-v1.1.0-rc.1-发行说明.md)
+- [第一代像素桌宠 v1.0.0](发行记录/像素桌宠-v1.0.0-发行说明.md)
 
 ## 验收与状态
 
-- [搭积木与木火车桌椅材质一致性检查（2026-12-25）](验收记录/FURNITURE-CONSISTENCY-2026-12-25.md)
-- [背景与道具材质一致性检查（2026-12-25）](验收记录/BACKGROUND-PROP-CONSISTENCY-2026-12-25.md)
-- [Live2D 主交付状态](验收记录/LIVE2D-STATUS.md)
-- [Live2D 验收口径与操作清单](验收记录/LIVE2D-ACCEPTANCE.md)
-- [Android x86_64 单页验收报告](验收记录/AVD-ACCEPTANCE-2026-12-25.md)
+- [搭积木与木火车桌椅材质一致性检查（2026-12-25）](验收记录/桌椅材质一致性检查-2026-12-25.md)
+- [背景与道具材质一致性检查（2026-12-25）](验收记录/背景与道具一致性检查-2026-12-25.md)
+- [Live2D 主交付状态](验收记录/Live2D站立伙伴与历史验收记录.md)
+- [Live2D 验收口径与操作清单](验收记录/Live2D验收口径与操作清单.md)
+- [Android x86_64 单页验收报告](验收记录/Live2D-安卓模拟器验收-2026-12-25.md)
 - [Windows 正式 DSH Go 实机验收记录（2026-12-25）](../evidence/live2d-windows-2026-12-25/README.md)
 - [Windows 正式客户端 v1.2.0-rc.1 复验记录（2026-12-25）](../evidence/live2d-windows-2026-12-25/recheck-v1.2.0/README.md)
 - [AVD 单页验收器 v1.2.0-rc.1 复跑记录（2026-12-25）](../evidence/live2d-avd-recheck-2026-12-25/README.md)
-- [DSH Go Windows 舞台空值错误只读定位（2026-12-25）](验收记录/WINDOWS-STAGE-NULLCHECK-2026-12-25.md)
-- [Oreki-Laptop 接入 DSH Go 蜂巢记录（2026-12-25）](验收记录/UBUNTU-LAPTOP-HIVE-2026-12-25.md)
-- [像素桌宠验收记录](验收记录/VERIFICATION.md)
-- [像素桌宠验收清单](验收记录/CHECKLIST.md)
-- [v1.0.0 素材清单与历史哈希](验收记录/ASSET-MANIFEST.md)
+- [DSH Go Windows 舞台空值错误只读定位（2026-12-25）](验收记录/Windows舞台空值错误定位-2026-12-25.md)
+- [Oreki-Laptop 接入 DSH Go 蜂巢记录（2026-12-25）](验收记录/笔记本接入DSH-Go蜂巢记录-2026-12-25.md)
+- [像素桌宠验收记录](验收记录/像素桌宠验收记录.md)
+- [像素桌宠验收清单](验收记录/像素桌宠验收清单.md)
+- [v1.0.0 素材清单与历史哈希](验收记录/素材清单与验收规则.md)
 
 ## 参考资料
 

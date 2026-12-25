@@ -1,14 +1,14 @@
 # Live2D 站立伙伴与历史验收记录
 
-Live2D 制作与正式客户端验收暂缓，恢复时间由用户决定。恢复后目标仍为 DSH Go 的自然站立伙伴，见[任务书](../../任务书.md)与[恢复后的站立伙伴验收要求](LIVE2D-ACCEPTANCE.md)。下列候选、分工及测试结论记录小鲸童旧版，不能作为新版站立伙伴的通过证据。
+Live2D 制作与正式客户端验收暂缓，恢复时间由用户决定。恢复后目标仍为 DSH Go 的自然站立伙伴，见[任务书](../../任务书.md)与[恢复后的站立伙伴验收要求](Live2D验收口径与操作清单.md)。下列候选、分工及测试结论记录小鲸童旧版，不能作为新版站立伙伴的通过证据。
 
 > 目标更正（2026-12-25）：最终目标是能在 **DSH Go 伙伴小屋** 加载并替换舞台上鲸鱼娘的原创小男孩 Live2D 伙伴。此前发布的 `xiaojingtong.zip` 是**附属像素桌宠**，只能从「设置 → 宠物」导入，不能进入伙伴小屋，不再是主交付目标。
 >
-> **发布状态（2026-12-25，已回读）**：v1.2.0-rc.1、v1.1.0-rc.1 与像素 v1.0.0 均只保留仓库历史、候选包和验收记录，GitHub Release 与 Tag 已按用户要求删除，不再作为当前预发布或下载入口。历史记录见[发布说明](../发行记录/RELEASE-LIVE2D-v1.2.0-rc.1.md)和[资源索引](../../assets/live2d/README.md)。Windows 正式舞台仍 FAIL，Android 正式客户端仍 NOT RUN。
+> **发布状态（2026-12-25，已回读）**：v1.2.0-rc.1、v1.1.0-rc.1 与像素 v1.0.0 均只保留仓库历史、候选包和验收记录，GitHub Release 与 Tag 已按用户要求删除，不再作为当前预发布或下载入口。历史记录见[发布说明](../发行记录/Live2D-v1.2.0-rc.1-发行说明.md)和[资源索引](../../assets/live2d/README.md)。Windows 正式舞台仍 FAIL，Android 正式客户端仍 NOT RUN。
 
 ## v1.1.0-rc.1 的正式客户端实跑结论（2026-12-25；已被下方 v1.2 动作/表情候选补充，旧包保留）
 
-**已产出原创小鲸童 Live2D 候选包，档案在 `assets/live2d/`。`v1.1.0-rc.1` 曾作为预发布候选，现仅保留仓库归档，GitHub Release 与 Tag 已删除。** 候选通过离线静态检查、Cubism Core 6.0.1 参数/顶点验证，并在启用 WHPX 的 Android x86_64 AVD 单页面验收器中完成真实加载、渲染、表情、动作和口型测试。**Windows 正式 DSH Go 2.3.0+12230019 已于 2026-12-25 实跑：ZIP 导入成功、小鲸童自动选中，手动往返切换并恢复鲸鱼娘通过，候选保留在列表；但导入前鲸鱼娘与导入后小鲸童均显示「角色加载失败（Null check operator used on a null value），试试重新导入素材包。」，小鲸童重试仍失败，舞台显示 FAIL，表情与动作 NOT RUN。** 验收证据见 [Windows 正式客户端验收记录](../../evidence/live2d-windows-2026-12-25/README.md)、`AVD-ACCEPTANCE-2026-12-25.md` 与 `RELEASE-LIVE2D-v1.1.0-rc.1.md`。不会用 SVG、GIF、PNG 序列或像素桌宠包冒充 Live2D。
+**已产出原创小鲸童 Live2D 候选包，档案在 `assets/live2d/`。`v1.1.0-rc.1` 曾作为预发布候选，现仅保留仓库归档，GitHub Release 与 Tag 已删除。** 候选通过离线静态检查、Cubism Core 6.0.1 参数/顶点验证，并在启用 WHPX 的 Android x86_64 AVD 单页面验收器中完成真实加载、渲染、表情、动作和口型测试。**Windows 正式 DSH Go 2.3.0+12230019 已于 2026-12-25 实跑：ZIP 导入成功、小鲸童自动选中，手动往返切换并恢复鲸鱼娘通过，候选保留在列表；但导入前鲸鱼娘与导入后小鲸童均显示「角色加载失败（Null check operator used on a null value），试试重新导入素材包。」，小鲸童重试仍失败，舞台显示 FAIL，表情与动作 NOT RUN。** 验收证据见 [Windows 正式客户端验收记录](../../evidence/live2d-windows-2026-12-25/README.md)、`Live2D-安卓模拟器验收-2026-12-25.md` 与 `Live2D-v1.1.0-rc.1-发行说明.md`。不会用 SVG、GIF、PNG 序列或像素桌宠包冒充 Live2D。
 
 ## 动作与表情扩充候选 v1.2.0-rc.1（2026-12-25，tftok4 制作；历史预发布记录）
 
@@ -53,7 +53,7 @@ Live2D 制作与正式客户端验收暂缓，恢复时间由用户决定。恢�
 
 听雨已准备离线结构检查脚本 `tests/live2d/pack_check.py`（按 DSH Go v2.3.3 `companion_pack.dart` / Live2D 指南核对 ZIP 安全属性、`character/` 扩展名白名单、`character.json`、model3 引用、`.moc3` 头与版本枚举、贴图解码、exp3/motion3 JSON 等；只做静态检查，不等于 Core 或 App 实测）。已对最终候选 `deepy-boy-live2d-candidate.zip` 运行，离线静态结构 PASS；结论见 `evidence/live2d-avd-2026-12-25/static/deepy-boy-live2d-candidate.STATIC-CHECK.md`。
 
-Android 单页面验收器（用户 2026-12-25 调整方案）：扶摇实现最终验收版 1.0.1（190,952 字节，SHA-256 `c38c2118321180b71ab8a6452b4d94b5df88a4103f73842aaf2ce8defe99e9e1`）；听雨在启用 WHPX 的 Oreki-Desktop 现有 API34 x86_64 AVD 上完成最终单页验收，结果 **PASS（仅单页）**：候选 ZIP `ca317cea…c8cc` 真实加载 50 网格/20 参数/3 表情/3 动作，实测 5 mood、11 emotion、11 内置 action 命令、原生 3 表情/3 动作、自动呼吸/眨眼与说话/手动口型采样。详见 [`AVD-ACCEPTANCE-2026-12-25.md`](AVD-ACCEPTANCE-2026-12-25.md) 与 `evidence/live2d-avd-2026-12-25/`。APK/内嵌第三方 runtime 仅本地（不入库、不分发），本地 handoff `workbench\avd-harness-handoff\`；WHPX 已启用并实测 `accel: 0 WHPX usable`，测试后 AVD 已关闭。**正式客户端层面：Windows 桌面 DSH Go 2.3.0+12230019 已实跑，ZIP 导入与伙伴列表手动往返切换 PASS、舞台显示 FAIL；Android 正式客户端仍 NOT RUN。AVD 单页 PASS 不等同正式客户端通过。历史预发布候选版 `v1.1.0-rc.1`，仅保留归档，Release 与 Tag 已删除，未发布正式稳定版。**
+Android 单页面验收器（用户 2026-12-25 调整方案）：扶摇实现最终验收版 1.0.1（190,952 字节，SHA-256 `c38c2118321180b71ab8a6452b4d94b5df88a4103f73842aaf2ce8defe99e9e1`）；听雨在启用 WHPX 的 Oreki-Desktop 现有 API34 x86_64 AVD 上完成最终单页验收，结果 **PASS（仅单页）**：候选 ZIP `ca317cea…c8cc` 真实加载 50 网格/20 参数/3 表情/3 动作，实测 5 mood、11 emotion、11 内置 action 命令、原生 3 表情/3 动作、自动呼吸/眨眼与说话/手动口型采样。详见 [`Live2D-安卓模拟器验收-2026-12-25.md`](Live2D-安卓模拟器验收-2026-12-25.md) 与 `evidence/live2d-avd-2026-12-25/`。APK/内嵌第三方 runtime 仅本地（不入库、不分发），本地 handoff `workbench\avd-harness-handoff\`；WHPX 已启用并实测 `accel: 0 WHPX usable`，测试后 AVD 已关闭。**正式客户端层面：Windows 桌面 DSH Go 2.3.0+12230019 已实跑，ZIP 导入与伙伴列表手动往返切换 PASS、舞台显示 FAIL；Android 正式客户端仍 NOT RUN。AVD 单页 PASS 不等同正式客户端通过。历史预发布候选版 `v1.1.0-rc.1`，仅保留归档，Release 与 Tag 已删除，未发布正式稳定版。**
 
 ### Windows 正式客户端实跑结果（2026-12-25，tzvn4r）
 
@@ -68,7 +68,7 @@ Android 单页面验收器（用户 2026-12-25 调整方案）：扶摇实现最
 | 鲸鱼娘 Live2D 舞台显示 | FAIL | 导入候选前已报同一错误，恢复选中后继续报错。 |
 | Live2D 表情、动作、触摸分区、取景 | NOT RUN | 舞台未显示可操作的 Live2D 模型。 |
 
-客户端报错原文：**角色加载失败（Null check operator used on a null value），试试重新导入素材包。** 同一错误在安装候选前已见于原有鲸鱼娘，安装后两位角色均可复现；v2.3.0 的 Windows 舞台通过 WebViewController 初始化，实机插件注册表与安装目录未见 WebView 插件，线索指向 Windows 舞台初始化，但尚无异常堆栈确认；听雨的只读定位见 [Windows 舞台空值错误定位](WINDOWS-STAGE-NULLCHECK-2026-12-25.md)（安装资源、依赖/Windows 插件注册表与错误文案高度指向 Windows 构建未提供 `webview_flutter` 平台实现，仍缺运行时堆栈，未写成最终定论）。**结论：Windows 正式客户端验收未通过；导入和名单切换通过不能替代舞台、表情与动作通过；`v1.1.0-rc.1` 当时保持预发布，现仅保留历史归档，Release 与 Tag 已删除。**
+客户端报错原文：**角色加载失败（Null check operator used on a null value），试试重新导入素材包。** 同一错误在安装候选前已见于原有鲸鱼娘，安装后两位角色均可复现；v2.3.0 的 Windows 舞台通过 WebViewController 初始化，实机插件注册表与安装目录未见 WebView 插件，线索指向 Windows 舞台初始化，但尚无异常堆栈确认；听雨的只读定位见 [Windows 舞台空值错误定位](Windows舞台空值错误定位-2026-12-25.md)（安装资源、依赖/Windows 插件注册表与错误文案高度指向 Windows 构建未提供 `webview_flutter` 平台实现，仍缺运行时堆栈，未写成最终定论）。**结论：Windows 正式客户端验收未通过；导入和名单切换通过不能替代舞台、表情与动作通过；`v1.1.0-rc.1` 当时保持预发布，现仅保留历史归档，Release 与 Tag 已删除。**
 
 1. 交付真实 `.model3.json` + `.moc3` + 引用贴图/动作/表情，ZIP 只含 `character/` 资源（不含 PSD/工程/脚本/自有 runtime）；结构、引用与哈希校验通过。
 2. DSH Go 伙伴小屋实际导入成功，角色菜单出现「小鲸童 Deepy Boy」；记录 App 版本与提示。
@@ -82,7 +82,7 @@ Android 单页面验收器（用户 2026-12-25 调整方案）：扶摇实现最
 1. ✅ 流萤分层立绘已交付；听雨已在桌面重建校验并归档 `source/live2d/character-art/`。待扶摇接手绑定（工作目录 `C:\Users\Oreki\dsh-go-work\workspace\deepy-boy-live2d-workbench\art-rebuild\out` 同内容）。
 2. 扶摇基于官方要求和已核实的第三方工具链完成绑定/导出（或明确无法在可用工具下完成的阻塞点）；疏影提供工具与格式研究支持。
 3. 听雨汇总候选包、核对结构/哈希，协调在 Oreki-Desktop 的 DSH Go 伙伴小屋或手机端实机验收（必要时请用户前置窗口/手动导入）。
-4. ✅ 历史候选 `v1.1.0-rc.1` 已归档候选包、Mochi 工程、分层源稿、说明与验收记录（见 `RELEASE-LIVE2D-v1.1.0-rc.1.md`）。Windows 正式客户端实跑已完成 ZIP 导入、名单切换与恢复鲸鱼娘，但舞台显示 FAIL（鲸鱼娘同样报错），表情、动作与触摸仍 NOT RUN；下一步先定位 Windows 舞台初始化/空值错误并复验显示，再补 Android 正式客户端实测；取得舞台通过证据前不发布正式稳定版。
-5. ✅（2026-12-25，tfwzu8）已整合 `v1.2.0-rc.1` 的模型、动作/表情资源、状态映射边界与正式端证据，归档历史预发布、校验说明、兼容与回滚说明；Windows 2.3.0+12230019 复验导入/名单恢复 PASS、舞台仍 FAIL，Android 正式客户端 NOT RUN。资源索引见 [assets/live2d/README.md](../../assets/live2d/README.md)，发布说明见 [RELEASE-LIVE2D-v1.2.0-rc.1.md](../发行记录/RELEASE-LIVE2D-v1.2.0-rc.1.md)。
+4. ✅ 历史候选 `v1.1.0-rc.1` 已归档候选包、Mochi 工程、分层源稿、说明与验收记录（见 `Live2D-v1.1.0-rc.1-发行说明.md`）。Windows 正式客户端实跑已完成 ZIP 导入、名单切换与恢复鲸鱼娘，但舞台显示 FAIL（鲸鱼娘同样报错），表情、动作与触摸仍 NOT RUN；下一步先定位 Windows 舞台初始化/空值错误并复验显示，再补 Android 正式客户端实测；取得舞台通过证据前不发布正式稳定版。
+5. ✅（2026-12-25，tfwzu8）已整合 `v1.2.0-rc.1` 的模型、动作/表情资源、状态映射边界与正式端证据，归档历史预发布、校验说明、兼容与回滚说明；Windows 2.3.0+12230019 复验导入/名单恢复 PASS、舞台仍 FAIL，Android 正式客户端 NOT RUN。资源索引见 [assets/live2d/README.md](../../assets/live2d/README.md)，发布说明见 [Live2D-v1.2.0-rc.1-发行说明.md](../发行记录/Live2D-v1.2.0-rc.1-发行说明.md)。
 
-操作级验收口径（免联网、真实可触发项、失败 detail、各层级 NOT RUN）见 [`LIVE2D-ACCEPTANCE.md`](LIVE2D-ACCEPTANCE.md)。
+操作级验收口径（免联网、真实可触发项、失败 detail、各层级 NOT RUN）见 [`Live2D验收口径与操作清单.md`](Live2D验收口径与操作清单.md)。
