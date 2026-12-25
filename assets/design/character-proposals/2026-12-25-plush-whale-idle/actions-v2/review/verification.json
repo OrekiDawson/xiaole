@@ -1,0 +1,126 @@
+{
+  "verifier": "verify_plush_whale_actions_v2.py",
+  "verdict": "PASS",
+  "summary": {
+    "checks": 23,
+    "passed": 23,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "原画存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/xiaole-plush-motion/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png，SHA-256 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
+    },
+    {
+      "name": "原画尺寸与动作计划一致",
+      "status": "PASS",
+      "detail": "实际 [1664, 2496]，计划 [1664, 2496]"
+    },
+    {
+      "name": "layers-v1 清单存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/xiaole-plush-motion/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json，SHA-256 51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9"
+    },
+    {
+      "name": "分层清单声明 back_to_front 且来源原画一致",
+      "status": "PASS",
+      "detail": "layer_order=back_to_front，source=827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
+    },
+    {
+      "name": "19 张分层文件全部存在且 SHA-256 与清单一致",
+      "status": "PASS",
+      "detail": "层数=19，异常=[]"
+    },
+    {
+      "name": "blink-v1 清单存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/xiaole-plush-motion/assets/design/character-proposals/2026-12-25-plush-whale-idle/blink-v1/manifest.json，SHA-256 66641d177fa0e7e97e0f90f0403c29e0ab8e0a7b58841bea820f3b95a183c3ec"
+    },
+    {
+      "name": "blink-v1 继承同一原画与 layers-v1 清单",
+      "status": "PASS",
+      "detail": "source=827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f，v1_manifest=51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9"
+    },
+    {
+      "name": "双眼睁/半闭/闭眼补层文件与哈希一致",
+      "status": "PASS",
+      "detail": "眼=['eye-screen-left', 'eye-screen-right']，异常=[]"
+    },
+    {
+      "name": "petting-underlay-v1 清单存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/xiaole-plush-motion/assets/design/character-proposals/2026-12-25-plush-whale-idle/petting-underlay-v1/manifest.json，SHA-256 55a95c3bdb8181cf0574f4d20124b35470532b4136f730ef8d0b57548a84fd3b"
+    },
+    {
+      "name": "抚摸补底与动作右手文件哈希一致",
+      "status": "PASS",
+      "detail": "source=827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f，异常=[]"
+    },
+    {
+      "name": "动作计划内的补底文件路径存在",
+      "status": "PASS",
+      "detail": "underlay=True，motion_hand=True"
+    },
+    {
+      "name": "动作计划只有 pet_whale 与 sleepy 两个预演",
+      "status": "PASS",
+      "detail": "动作=['pet_whale', 'sleepy']"
+    },
+    {
+      "name": "upper_body 旋转枢轴明确为 seat",
+      "status": "PASS",
+      "detail": "pivot=seat"
+    },
+    {
+      "name": "区域父子链无环",
+      "status": "PASS",
+      "detail": "成环区域=[]"
+    },
+    {
+      "name": "所有轨道首尾时间、递增、回待机与合理幅度通过",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "pet_whale 右手轨道明确、未支持轨道不混入",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "存在生成报告 render-report.json",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/xiaole-plush-motion/assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v2/review/render-report.json"
+    },
+    {
+      "name": "生成报告记录的计划/原画/清单哈希与当前一致",
+      "status": "PASS",
+      "detail": "plan=2b38526831373f8eae765a2af8fbead6900d4379a2ca9aac786b721bd50ce02e"
+    },
+    {
+      "name": "rest 画面逐像素还原原画（pet t=0、sleepy t=6.0）",
+      "status": "PASS",
+      "detail": "[{\"action\": \"pet_whale\", \"t\": 0.0, \"identical\": true, \"diff_bbox\": null}, {\"action\": \"sleepy\", \"t\": 6.0, \"identical\": true, \"diff_bbox\": null}]"
+    },
+    {
+      "name": "GIF 尺寸、时长、帧数、运动与报告中的眼睑/右手计数一致",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "19 张分层静止顺序合成逐像素还原原画且无透明洞",
+      "status": "PASS",
+      "detail": "alpha=(255, 255)，diff_bbox=None"
+    },
+    {
+      "name": "关键姿势、右手补底与眼睑局部校对图尺寸通过",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "README 已写入",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/xiaole-plush-motion/assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v2/README.md，字节数 5358"
+    }
+  ]
+}
