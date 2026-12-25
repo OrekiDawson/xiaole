@@ -1,0 +1,318 @@
+{
+  "schema": "plush-whale-actions-library-verification/v1",
+  "task": "tzluht",
+  "source_packages": {
+    "actions-v2": {
+      "plan": "../actions-v2/action-plan.json",
+      "plan_sha256": "7ab43cc9d02ff5ce41083f8fb4b75b8a1739e5a98c8fe24d90e6bb2669353d30",
+      "branch": "art/laptop-plush-whale-actions-v2",
+      "commit": "76c1c8586ffab9667abc173bbef0bb86fc9a7023",
+      "sha256sums_entries": 12
+    },
+    "actions-v3": {
+      "plan": "../actions-v3/action-plan.json",
+      "plan_sha256": "9d73810c06cf4975edd83b021f5bd4e3781e5dc2884d9dda8e966355a244459b",
+      "branch": "art/laptop-plush-whale-actions-v3",
+      "commit": "b8cc3ab69648670602971f51d5ba45842bfd652a",
+      "sha256sums_entries": 11
+    },
+    "performance-v1": {
+      "plan": "../performance-v1/action-plan.json",
+      "plan_sha256": "7d5d033ecbc067c8f9d1a151e662ccfb2a3db90a38df9a7f56259dc005172561",
+      "branch": "art/laptop-plush-whale-performance",
+      "commit": "a702bddfc3b01b4a54f0c65d99b259399cdd987e",
+      "sha256sums_entries": 11
+    }
+  },
+  "actions": [
+    {
+      "id": "idle_breath",
+      "title": "安静呼吸",
+      "source_package": "actions-v2",
+      "render_mode": "mesh",
+      "preview": true,
+      "preview_file": "../actions-v2/review/idle-breath.gif",
+      "duration_s": 4.8,
+      "loop": true
+    },
+    {
+      "id": "pet_whale",
+      "title": "抚摸玩偶",
+      "source_package": "performance-v1",
+      "render_mode": "underlay",
+      "preview": true,
+      "preview_file": "../performance-v1/review/pet-whale.gif",
+      "duration_s": 3.6,
+      "loop": true
+    },
+    {
+      "id": "head_smile",
+      "title": "低头微笑",
+      "source_package": "actions-v2",
+      "render_mode": "mesh",
+      "preview": true,
+      "preview_file": "../actions-v2/review/head-smile.gif",
+      "duration_s": 2.8,
+      "loop": false
+    },
+    {
+      "id": "hug_tight",
+      "title": "轻轻抱紧",
+      "source_package": "actions-v2",
+      "render_mode": "mesh",
+      "preview": true,
+      "preview_file": "../actions-v2/review/hug-tight.gif",
+      "duration_s": 2.8,
+      "loop": false
+    },
+    {
+      "id": "sleepy",
+      "title": "困倦打盹",
+      "source_package": "actions-v2",
+      "render_mode": "mesh",
+      "preview": true,
+      "preview_file": "../actions-v2/review/sleepy.gif",
+      "duration_s": 6.0,
+      "loop": false
+    },
+    {
+      "id": "look_up",
+      "title": "抬头看你",
+      "source_package": "actions-v3",
+      "render_mode": "mesh",
+      "preview": true,
+      "preview_file": "../actions-v3/review/look-up.gif",
+      "duration_s": 2.4,
+      "loop": false
+    },
+    {
+      "id": "curious_tilt",
+      "title": "好奇歪头",
+      "source_package": "actions-v3",
+      "render_mode": "mesh",
+      "preview": true,
+      "preview_file": "../actions-v3/review/curious-tilt.gif",
+      "duration_s": 2.6,
+      "loop": false
+    },
+    {
+      "id": "nuzzle_whale",
+      "title": "贴贴鲸鱼",
+      "source_package": "actions-v3",
+      "render_mode": "mesh",
+      "preview": true,
+      "preview_file": "../actions-v3/review/nuzzle-whale.gif",
+      "duration_s": 3.0,
+      "loop": false
+    },
+    {
+      "id": "gentle_sway",
+      "title": "轻轻摇摆",
+      "source_package": "actions-v3",
+      "render_mode": "mesh",
+      "preview": true,
+      "preview_file": "../actions-v3/review/gentle-sway.gif",
+      "duration_s": 4.0,
+      "loop": true
+    },
+    {
+      "id": "wave",
+      "title": "挥手打招呼",
+      "source_package": "actions-v2",
+      "render_mode": "mesh",
+      "preview": false,
+      "preview_file": null,
+      "duration_s": 2.6,
+      "loop": false
+    }
+  ],
+  "library_preview": {
+    "showreel": "review/library-showreel.gif",
+    "showreel_size_wh": [
+      520,
+      780
+    ],
+    "showreel_duration_ms": 12000,
+    "showreel_frame_count": 92,
+    "title_card_ms": 1200,
+    "segment_ms": 1200,
+    "segments": [
+      {
+        "id": "idle_breath",
+        "source_package": "actions-v2",
+        "center_s": 2.9,
+        "duration_ms": 1200
+      },
+      {
+        "id": "pet_whale",
+        "source_package": "performance-v1",
+        "center_s": 1.8,
+        "duration_ms": 1200
+      },
+      {
+        "id": "head_smile",
+        "source_package": "actions-v2",
+        "center_s": 1.2,
+        "duration_ms": 1200
+      },
+      {
+        "id": "hug_tight",
+        "source_package": "actions-v2",
+        "center_s": 1.4,
+        "duration_ms": 1200
+      },
+      {
+        "id": "sleepy",
+        "source_package": "actions-v2",
+        "center_s": 3.2,
+        "duration_ms": 1200
+      },
+      {
+        "id": "look_up",
+        "source_package": "actions-v3",
+        "center_s": 1.6,
+        "duration_ms": 1200
+      },
+      {
+        "id": "curious_tilt",
+        "source_package": "actions-v3",
+        "center_s": 1.2,
+        "duration_ms": 1200
+      },
+      {
+        "id": "nuzzle_whale",
+        "source_package": "actions-v3",
+        "center_s": 1.6,
+        "duration_ms": 1200
+      },
+      {
+        "id": "gentle_sway",
+        "source_package": "actions-v3",
+        "center_s": 2.0,
+        "duration_ms": 1200
+      }
+    ],
+    "note": "速览按动作库顺序截取每条动作关键段落的 1.2 秒；完整时长和完整预演仍在来源包。",
+    "index_sheet": "review/library-index.png",
+    "index_sheet_size_wh": [
+      984,
+      1622
+    ]
+  },
+  "showreel_metrics": {
+    "size": [
+      520,
+      780
+    ],
+    "mode": "RGB",
+    "frames": 92,
+    "frame_ms": [
+      100,
+      200,
+      400,
+      500,
+      600,
+      1200
+    ],
+    "total_ms": 12000,
+    "loop": 0
+  },
+  "live2d": {
+    "status": "not_connected",
+    "note": "本库只整理动作数据与预演引用，没有修改 Live2D 模型、参数绑定或 moc3。"
+  },
+  "checks": [
+    {
+      "name": "统一库计划存在，schema、任务号与标题正确",
+      "status": "PASS",
+      "detail": "schema=plush-whale-actions/v4，task=tzluht，title=小鲸童抱鲸鱼 · 统一动作库（10 条）"
+    },
+    {
+      "name": "三个来源动作包的 action-plan 哈希与全部 SHA256SUMS 条目一致",
+      "status": "PASS",
+      "detail": "actions-v2: plan=7ab43cc9d02f，SHA 条目 12；actions-v3: plan=9d73810c06cf，SHA 条目 11；performance-v1: plan=7d5d033ecbc0，SHA 条目 11"
+    },
+    {
+      "name": "库记录标出来源分支、提交、计划哈希与来源动作集合",
+      "status": "PASS",
+      "detail": "actions-v2: art/laptop-plush-whale-actions-v2 @ 76c1c8586ffa；actions-v3: art/laptop-plush-whale-actions-v3 @ b8cc3ab69648；performance-v1: art/laptop-plush-whale-performance @ a702bddfc3b0"
+    },
+    {
+      "name": "来源艺术、分层接口、锚点与父级区域在三个来源包与统一库中一致",
+      "status": "PASS",
+      "detail": "已比较 source_art、layer_interface、pivots、regions"
+    },
+    {
+      "name": "统一库采用 actions-v3 的完整参数表，所有动作轨道参数都在表中",
+      "status": "PASS",
+      "detail": "参数 15 个；动作使用 idle_breath=19 个参数，pet_whale=21 个参数，head_smile=16 个参数，hug_tight=24 个参数，sleepy=21 个参数，look_up=19 个参数，curious_tilt=20 个参数，nuzzle_whale=19 个参数，gentle_sway=16 个参数，wave=18 个参数"
+    },
+    {
+      "name": "统一的角色原画存在且哈希、尺寸一致",
+      "status": "PASS",
+      "detail": "assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png @ 827b3f093676"
+    },
+    {
+      "name": "layers-v1 清单与各层文件哈希一致",
+      "status": "PASS",
+      "detail": "层 19 个，核对 19 个文件"
+    },
+    {
+      "name": "blink-v1 睁开/底色/半闭/闭眼层哈希一致",
+      "status": "PASS",
+      "detail": "核对 8 个眼层文件"
+    },
+    {
+      "name": "petting-underlay-v1 清单、补底与动作右手层哈希一致",
+      "status": "PASS",
+      "detail": "文件 hand-screen-right-underlay.png、hand-screen-right-motion.png；uses_action=pet_whale"
+    },
+    {
+      "name": "统一库动作顺序、数量、预演标记和渲染方式符合预期",
+      "status": "PASS",
+      "detail": "idle_breath: actions-v2 / mesh / preview=True；pet_whale: performance-v1 / underlay / preview=True；head_smile: actions-v2 / mesh / preview=True；hug_tight: actions-v2 / mesh / preview=True；sleepy: actions-v2 / mesh / preview=True；look_up: actions-v3 / mesh / preview=True；curious_tilt: actions-v3 / mesh / preview=True；nuzzle_whale: actions-v3 / mesh / preview=True；gentle_sway: actions-v3 / mesh / preview=True；wave: actions-v2 / mesh / preview=False"
+    },
+    {
+      "name": "十条动作的核心字段与来源逐条一致，九条预演引用及哈希通过，挥手仍无预演",
+      "status": "PASS",
+      "detail": "已逐条比较，含 underlay 的抚摸归属 performance-v1"
+    },
+    {
+      "name": "动作库速览 GIF 尺寸、循环、时长与九段取样记录一致",
+      "status": "PASS",
+      "detail": "GIF [520, 780]，12000 ms，92 帧；标题卡 1200 ms，九段合计 12000 ms"
+    },
+    {
+      "name": "动作库索引图为 984×1622 RGB PNG",
+      "status": "PASS",
+      "detail": "(984, 1622)"
+    },
+    {
+      "name": "库 review 目录没有复制单条动作 GIF",
+      "status": "PASS",
+      "detail": "review 仅保留 library-showreel.gif 作为库级 GIF"
+    },
+    {
+      "name": "README 说明十条动作、九条预演、补底来源、挥手缺口与未接入 Live2D",
+      "status": "PASS",
+      "detail": "存在"
+    },
+    {
+      "name": "统一库记录 Live2D 未接入",
+      "status": "PASS",
+      "detail": "status=not_connected"
+    }
+  ],
+  "summary": {
+    "pass": 16,
+    "fail": 0
+  },
+  "limitations": [
+    "本库是 actions-v2、actions-v3 与 performance-v1 的动作数据合流索引，不是新的动画或美术；单条预演仍在来源包。",
+    "统一库覆盖 10 条动作，其中 9 条有来源预演；挥手仍只交参数轨，未生成预演。",
+    "预演为单张原图与 layers-v1 分层软遮罩的 2.5D 网格/补底预演，不是 Live2D 模型、moc3 或客户端成品。",
+    "预演已接入 blink-v1 的半闭/闭眼替换层；嘴型、视线、笑眼与眉部仍只以参数轨道交付。",
+    "抚摸使用 petting-underlay-v1，只覆盖小幅抚摸的 -2°/-2px 与 4.5°/+5px 极位；轻抱、挥手和更大手臂动作不在补底范围。",
+    "未在实体扬声器、DSH Go 客户端或伙伴小屋中验证；本库没有修改模型绑定。"
+  ]
+}

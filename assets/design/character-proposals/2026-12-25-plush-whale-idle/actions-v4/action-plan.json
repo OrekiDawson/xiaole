@@ -1,0 +1,6363 @@
+{
+  "schema": "plush-whale-actions/v4",
+  "title": "小鲸童抱鲸鱼 · 统一动作库（10 条）",
+  "description": "把 actions-v2 的 6 条动作、actions-v3 的 4 条安静陪伴动作与 performance-v1 的抚摸补底表演合流为统一动作库；抚摸使用 petting-underlay-v1，其余动作保持 2.5D 网格预演。本库不重绘角色、不新增动作美术；每个动作的完整预演仍留在来源包，本目录提供合并计划、速览与索引。",
+  "revision": {
+    "version": 4,
+    "based_on": [
+      "actions-v2/v2",
+      "actions-v3/v3",
+      "performance-v1/v1"
+    ],
+    "changes": [
+      "合并 10 条动作，统一动作顺序和 render_mode",
+      "把 actions-v2 的 6 条、actions-v3 的 4 条与 performance-v1 的抚摸补底放到同一动作计划",
+      "保留挥手参数轨道与 preview=false，放到库末",
+      "新增统一库速览 GIF 与九宫格索引图，不改写来源预演"
+    ]
+  },
+  "source_art": {
+    "id": "CH-PROP-ARK-55-03",
+    "file": "assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png",
+    "size_wh": [
+      1664,
+      2496
+    ],
+    "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
+  },
+  "layer_interface": {
+    "source_task": "t1oui6",
+    "source_branch": "art/laptop-plush-whale-layers-v1",
+    "source_commit": "5f9a0c4711bf71e6cb98d3bcf13d07620c4d07ca",
+    "manifest": "assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json",
+    "manifest_sha256": "51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9",
+    "coordinate_system": "full-resolution image pixels; top-left origin; screen-left/right mean viewer's left/right",
+    "layer_order": "back_to_front",
+    "note": "只读沿用 layers-v1 的层名、bbox 与 alpha 区域作为动作分区和预演权重；本文件不复制、不改写生产分层。",
+    "blink_v1": {
+      "source_task": "tn7n3m",
+      "source_branch": "art/laptop-plush-whale-blink",
+      "source_commit": "dc9f4a34aa57e396c0772d5e6a57c51b09004481",
+      "manifest": "assets/design/character-proposals/2026-12-25-plush-whale-idle/blink-v1/manifest.json",
+      "manifest_sha256": "66641d177fa0e7e97e0f90f0403c29e0ab8e0a7b58841bea820f3b95a183c3ec",
+      "states": [
+        "open",
+        "half",
+        "closed"
+      ],
+      "note": "每只眼独立选择 open/half/closed 替换原眼；open 指向首版睁眼层，半闭与闭眼自带眼下底色；全幅 1664×2496，从 (0,0) 贴入。"
+    }
+  },
+  "pivots": {
+    "seat": [
+      950,
+      1580
+    ],
+    "chest": [
+      980,
+      1100
+    ],
+    "neck": [
+      843,
+      850
+    ],
+    "hair_root": [
+      800,
+      690
+    ],
+    "shoulder_screen_left": [
+      690,
+      835
+    ],
+    "shoulder_screen_right": [
+      1110,
+      830
+    ],
+    "wrist_screen_left": [
+      520,
+      1210
+    ],
+    "wrist_screen_right": [
+      1020,
+      1300
+    ],
+    "whale_center": [
+      856,
+      1286
+    ]
+  },
+  "parameters": {
+    "ParamBreath": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "ParamBodyAngleZ": {
+      "min": -10.0,
+      "max": 10.0,
+      "default": 0.0
+    },
+    "ParamAngleX": {
+      "min": -30.0,
+      "max": 30.0,
+      "default": 0.0
+    },
+    "ParamAngleY": {
+      "min": -30.0,
+      "max": 30.0,
+      "default": 0.0
+    },
+    "ParamAngleZ": {
+      "min": -30.0,
+      "max": 30.0,
+      "default": 0.0
+    },
+    "ParamEyeLOpen": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0
+    },
+    "ParamEyeROpen": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 1.0
+    },
+    "ParamEyeSmile": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "ParamEyeBallX": {
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "ParamEyeBallY": {
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "ParamMouthForm": {
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "ParamMouthOpenY": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "ParamBrowLY": {
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "ParamBrowRY": {
+      "min": -1.0,
+      "max": 1.0,
+      "default": 0.0
+    },
+    "ParamWaveArm": {
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.0
+    }
+  },
+  "regions": {
+    "upper_body": {
+      "kind": "virtual",
+      "parent": null,
+      "children": [
+        "jacket",
+        "sleeve-screen-left",
+        "sleeve-screen-right",
+        "whale",
+        "head",
+        "hair"
+      ],
+      "note": "安静呼吸、前倾与轻抱的身体父级；不含短裤、腿、鞋、矮凳和背景。二版把双手放到左右袖下面，袖子转动时手会跟着袖口走。"
+    },
+    "jacket": {
+      "kind": "leaf",
+      "layers": [
+        "jacket"
+      ],
+      "parent": "upper_body",
+      "pivot": "chest"
+    },
+    "sleeve-screen-left": {
+      "kind": "leaf",
+      "layers": [
+        "sleeve-screen-left"
+      ],
+      "parent": "upper_body",
+      "pivot": "shoulder_screen_left"
+    },
+    "sleeve-screen-right": {
+      "kind": "leaf",
+      "layers": [
+        "sleeve-screen-right"
+      ],
+      "parent": "upper_body",
+      "pivot": "shoulder_screen_right"
+    },
+    "hand-screen-left": {
+      "kind": "leaf",
+      "layers": [
+        "hand-screen-left"
+      ],
+      "parent": "sleeve-screen-left",
+      "pivot": "wrist_screen_left",
+      "note": "二版父级由 upper_body 改为 sleeve-screen-left，保持袖口与手腕相接。"
+    },
+    "hand-screen-right": {
+      "kind": "leaf",
+      "layers": [
+        "hand-screen-right"
+      ],
+      "parent": "sleeve-screen-right",
+      "pivot": "wrist_screen_right",
+      "note": "二版父级由 upper_body 改为 sleeve-screen-right，保持袖口与手腕相接。"
+    },
+    "whale": {
+      "kind": "leaf",
+      "layers": [
+        "plush-whale"
+      ],
+      "parent": "upper_body",
+      "pivot": "whale_center"
+    },
+    "head": {
+      "kind": "leaf",
+      "layers": [
+        "head",
+        "eye-screen-left",
+        "eye-screen-right"
+      ],
+      "parent": "upper_body",
+      "pivot": "neck",
+      "note": "脸、耳、鼻、嘴、眉与颈部；眼层并入头部区域一起随头移动。"
+    },
+    "hair": {
+      "kind": "leaf",
+      "layers": [
+        "hair"
+      ],
+      "parent": "head",
+      "pivot": "hair_root",
+      "note": "头发在头部父级之上再做少量滞后摆动。"
+    }
+  },
+  "actions": [
+    {
+      "id": "idle_breath",
+      "title": "安静呼吸",
+      "summary": "抱住毛绒鲸坐在小木凳上，胸口轻轻起伏，头和鲸鱼跟着呼吸微微起落。",
+      "duration_s": 4.8,
+      "fps": 10,
+      "loop": true,
+      "preview": true,
+      "preview_file": "../actions-v2/review/idle-breath.gif",
+      "key_poses_s": [
+        0.0,
+        2.4,
+        2.9,
+        3.6
+      ],
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                -3
+              ]
+            ],
+            [
+              4.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              2.4,
+              [
+                1.004,
+                1.008
+              ]
+            ],
+            [
+              4.8,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              2.4,
+              0.25
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "jacket",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              2.4,
+              [
+                1.004,
+                1.006
+              ]
+            ],
+            [
+              4.8,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              4.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.2,
+              0.35
+            ],
+            [
+              2.4,
+              0.6
+            ],
+            [
+              3.6,
+              -0.2
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              4.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              2.4,
+              -0.35
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              4.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              2.4,
+              [
+                1,
+                0.997
+              ]
+            ],
+            [
+              4.8,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "ParamBreath",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              2.4,
+              0.85
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBodyAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              2.4,
+              0.35
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              2.4,
+              0.5
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              2.4,
+              -0.4
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              2.76,
+              1
+            ],
+            [
+              2.88,
+              0.1
+            ],
+            [
+              3.02,
+              1
+            ],
+            [
+              4.8,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              2.76,
+              1
+            ],
+            [
+              2.88,
+              0.1
+            ],
+            [
+              3.02,
+              1
+            ],
+            [
+              4.8,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.12
+            ],
+            [
+              2.4,
+              0.18
+            ],
+            [
+              4.8,
+              0.12
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.15
+            ],
+            [
+              2.4,
+              0.22
+            ],
+            [
+              4.8,
+              0.15
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        }
+      ],
+      "source_package": "actions-v2",
+      "render_mode": "mesh",
+      "preview_package": "actions-v2"
+    },
+    {
+      "id": "pet_whale",
+      "title": "抚摸玩偶",
+      "summary": "画面右手在毛绒鲸背上轻轻抚两下，头稍稍偏向玩偶，鲸鱼随抚摸轻轻回弹。",
+      "duration_s": 3.6,
+      "fps": 10,
+      "loop": true,
+      "preview": true,
+      "preview_file": "../performance-v1/review/pet-whale.gif",
+      "key_poses_s": [
+        0.0,
+        0.9,
+        1.8,
+        2.7
+      ],
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.8,
+              [
+                0,
+                -1.5
+              ]
+            ],
+            [
+              3.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.8,
+              0.15
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              1.2
+            ],
+            [
+              1.8,
+              1.8
+            ],
+            [
+              2.7,
+              1.0
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.9,
+              [
+                -1,
+                3
+              ]
+            ],
+            [
+              1.8,
+              [
+                -2,
+                5
+              ]
+            ],
+            [
+              2.7,
+              [
+                -1,
+                3
+              ]
+            ],
+            [
+              3.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              -0.4
+            ],
+            [
+              1.8,
+              -0.6
+            ],
+            [
+              2.7,
+              -0.3
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "sleeve-screen-right",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.7,
+              1.0
+            ],
+            [
+              1.4,
+              -0.5
+            ],
+            [
+              2.1,
+              1.0
+            ],
+            [
+              2.8,
+              -0.5
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "hand-screen-right",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.7,
+              [
+                0,
+                5
+              ]
+            ],
+            [
+              1.4,
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              2.1,
+              [
+                0,
+                5
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              3.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hand-screen-right",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.7,
+              4.5
+            ],
+            [
+              1.4,
+              -2.0
+            ],
+            [
+              2.1,
+              4.5
+            ],
+            [
+              2.8,
+              -2.0
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "hand-screen-left",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.8,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              3.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hand-screen-left",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.8,
+              1.5
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.7,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              1.4,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              2.1,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              3.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              0.7,
+              [
+                1.004,
+                0.992
+              ]
+            ],
+            [
+              1.4,
+              [
+                1,
+                1.002
+              ]
+            ],
+            [
+              2.1,
+              [
+                1.004,
+                0.992
+              ]
+            ],
+            [
+              2.8,
+              [
+                1,
+                1.002
+              ]
+            ],
+            [
+              3.6,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.8,
+              0.5
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBreath",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.8,
+              0.7
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBodyAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.8,
+              0.5
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.8,
+              1.2
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.8,
+              -1.5
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              2.16,
+              1
+            ],
+            [
+              2.28,
+              0.15
+            ],
+            [
+              2.42,
+              1
+            ],
+            [
+              3.6,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              2.16,
+              1
+            ],
+            [
+              2.28,
+              0.15
+            ],
+            [
+              2.42,
+              1
+            ],
+            [
+              3.6,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.18
+            ],
+            [
+              0.9,
+              0.42
+            ],
+            [
+              2.7,
+              0.32
+            ],
+            [
+              3.6,
+              0.18
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.2
+            ],
+            [
+              0.9,
+              0.45
+            ],
+            [
+              2.7,
+              0.35
+            ],
+            [
+              3.6,
+              0.2
+            ]
+          ]
+        }
+      ],
+      "render_mode": "underlay",
+      "source_package": "performance-v1",
+      "preview_package": "performance-v1"
+    },
+    {
+      "id": "head_smile",
+      "title": "低头微笑",
+      "summary": "听到什么开心的事，小鲸童低头看一眼怀里的毛绒鲸，肩膀放松，嘴角轻轻弯起再抬起来。",
+      "duration_s": 2.8,
+      "fps": 10,
+      "loop": false,
+      "preview": true,
+      "preview_file": "../actions-v2/review/head-smile.gif",
+      "key_poses_s": [
+        0.0,
+        0.8,
+        1.2,
+        2.8
+      ],
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              1.8,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.6
+            ],
+            [
+              1.8,
+              0.6
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              2.0
+            ],
+            [
+              1.8,
+              2.0
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                -1,
+                9
+              ]
+            ],
+            [
+              1.8,
+              [
+                -1,
+                9
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              -0.6
+            ],
+            [
+              1.8,
+              -0.6
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "jacket",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              0.8,
+              [
+                1.002,
+                1.003
+              ]
+            ],
+            [
+              1.8,
+              [
+                1.002,
+                1.003
+              ]
+            ],
+            [
+              2.6,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              2.8,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              1.8,
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.15
+            ],
+            [
+              0.8,
+              0.55
+            ],
+            [
+              1.8,
+              0.55
+            ],
+            [
+              2.6,
+              0.15
+            ],
+            [
+              2.8,
+              0.15
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.8,
+              0.4
+            ],
+            [
+              1.8,
+              0.4
+            ],
+            [
+              2.6,
+              0.1
+            ],
+            [
+              2.8,
+              0.1
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              -3.5
+            ],
+            [
+              1.8,
+              -3.5
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              1.5
+            ],
+            [
+              1.8,
+              1.5
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowLY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.15
+            ],
+            [
+              1.8,
+              0.15
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowRY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.15
+            ],
+            [
+              1.8,
+              0.15
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              -0.15
+            ],
+            [
+              1.8,
+              -0.15
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.08,
+              1
+            ],
+            [
+              1.2,
+              0.1
+            ],
+            [
+              1.34,
+              1
+            ],
+            [
+              2.8,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.08,
+              1
+            ],
+            [
+              1.2,
+              0.1
+            ],
+            [
+              1.34,
+              1
+            ],
+            [
+              2.8,
+              1
+            ]
+          ]
+        }
+      ],
+      "source_package": "actions-v2",
+      "render_mode": "mesh",
+      "preview_package": "actions-v2"
+    },
+    {
+      "id": "hug_tight",
+      "title": "轻轻抱紧",
+      "summary": "两只手把毛绒鲸往怀里收，鲸鱼轻轻抬起并被按软一点，小鲸童低头贴近它，停一下再放松。",
+      "duration_s": 2.8,
+      "fps": 10,
+      "loop": false,
+      "preview": true,
+      "preview_file": "../actions-v2/review/hug-tight.gif",
+      "key_poses_s": [
+        0.0,
+        0.9,
+        1.4,
+        2.8
+      ],
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.9,
+              [
+                0,
+                -4
+              ]
+            ],
+            [
+              1.6,
+              [
+                0,
+                -4
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              0.9,
+              [
+                0.996,
+                1.006
+              ]
+            ],
+            [
+              1.6,
+              [
+                0.996,
+                1.006
+              ]
+            ],
+            [
+              2.4,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              2.8,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              0.5
+            ],
+            [
+              1.6,
+              0.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              1.6
+            ],
+            [
+              1.6,
+              1.6
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.9,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              1.6,
+              [
+                0,
+                7
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              -0.5
+            ],
+            [
+              1.6,
+              -0.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "sleeve-screen-left",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              -4.0
+            ],
+            [
+              1.6,
+              -4.0
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "sleeve-screen-left",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.9,
+              [
+                3,
+                2
+              ]
+            ],
+            [
+              1.6,
+              [
+                3,
+                2
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "sleeve-screen-right",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              4.0
+            ],
+            [
+              1.6,
+              4.0
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "sleeve-screen-right",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.9,
+              [
+                -3,
+                1
+              ]
+            ],
+            [
+              1.6,
+              [
+                -3,
+                1
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hand-screen-left",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              -3.5
+            ],
+            [
+              1.6,
+              -3.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "hand-screen-left",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.9,
+              [
+                4,
+                2
+              ]
+            ],
+            [
+              1.6,
+              [
+                4,
+                2
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hand-screen-right",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              3.5
+            ],
+            [
+              1.6,
+              3.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "hand-screen-right",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.9,
+              [
+                -4,
+                1
+              ]
+            ],
+            [
+              1.6,
+              [
+                -4,
+                1
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.9,
+              [
+                0,
+                -6
+              ]
+            ],
+            [
+              1.6,
+              [
+                0,
+                -6
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              0.9,
+              [
+                1.012,
+                0.985
+              ]
+            ],
+            [
+              1.6,
+              [
+                1.012,
+                0.985
+              ]
+            ],
+            [
+              2.4,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              2.8,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              -0.5
+            ],
+            [
+              1.6,
+              -0.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.2
+            ],
+            [
+              0.9,
+              0.4
+            ],
+            [
+              1.6,
+              0.4
+            ],
+            [
+              2.4,
+              0.2
+            ],
+            [
+              2.8,
+              0.2
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.9,
+              0.3
+            ],
+            [
+              1.6,
+              0.3
+            ],
+            [
+              2.4,
+              0.1
+            ],
+            [
+              2.8,
+              0.1
+            ]
+          ]
+        },
+        {
+          "target": "ParamBodyAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              1.5
+            ],
+            [
+              1.6,
+              1.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              1.5
+            ],
+            [
+              1.6,
+              1.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.9,
+              -2.5
+            ],
+            [
+              1.6,
+              -2.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.26,
+              1
+            ],
+            [
+              1.38,
+              0.1
+            ],
+            [
+              1.52,
+              1
+            ],
+            [
+              2.8,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.26,
+              1
+            ],
+            [
+              1.38,
+              0.1
+            ],
+            [
+              1.52,
+              1
+            ],
+            [
+              2.8,
+              1
+            ]
+          ]
+        }
+      ],
+      "source_package": "actions-v2",
+      "render_mode": "mesh",
+      "preview_package": "actions-v2"
+    },
+    {
+      "id": "sleepy",
+      "title": "困倦打盹",
+      "summary": "玩着玩着困了，眼皮慢慢合上，头一点一点往下垂，怀里的毛绒鲸跟着呼吸轻轻起伏，再慢慢睁开眼抬起头。",
+      "duration_s": 6.0,
+      "fps": 10,
+      "loop": false,
+      "preview": true,
+      "preview_file": "../actions-v2/review/sleepy.gif",
+      "key_poses_s": [
+        0.0,
+        1.8,
+        3.2,
+        6.0
+      ],
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.6,
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              3.2,
+              [
+                0,
+                4
+              ]
+            ],
+            [
+              4.4,
+              [
+                0,
+                4
+              ]
+            ],
+            [
+              6.0,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              1.6,
+              [
+                0.997,
+                0.995
+              ]
+            ],
+            [
+              3.2,
+              [
+                0.995,
+                0.993
+              ]
+            ],
+            [
+              4.4,
+              [
+                0.995,
+                0.993
+              ]
+            ],
+            [
+              6.0,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.6,
+              0.5
+            ],
+            [
+              3.2,
+              0.9
+            ],
+            [
+              4.4,
+              0.9
+            ],
+            [
+              6.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.2,
+              2.0
+            ],
+            [
+              2.4,
+              4.5
+            ],
+            [
+              3.2,
+              5.2
+            ],
+            [
+              4.2,
+              5.2
+            ],
+            [
+              5.2,
+              2.0
+            ],
+            [
+              6.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.2,
+              [
+                1,
+                8
+              ]
+            ],
+            [
+              2.4,
+              [
+                2,
+                16
+              ]
+            ],
+            [
+              3.2,
+              [
+                2,
+                20
+              ]
+            ],
+            [
+              4.2,
+              [
+                2,
+                20
+              ]
+            ],
+            [
+              5.2,
+              [
+                1,
+                8
+              ]
+            ],
+            [
+              6.0,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.2,
+              -0.5
+            ],
+            [
+              2.4,
+              -0.8
+            ],
+            [
+              3.2,
+              -1.0
+            ],
+            [
+              4.2,
+              -1.0
+            ],
+            [
+              5.2,
+              -0.4
+            ],
+            [
+              6.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.2,
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              3.2,
+              [
+                0,
+                2.5
+              ]
+            ],
+            [
+              4.2,
+              [
+                0,
+                2.5
+              ]
+            ],
+            [
+              5.2,
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              6.0,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.6,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              3.2,
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              4.4,
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              6.0,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              1.6,
+              [
+                1.004,
+                0.995
+              ]
+            ],
+            [
+              3.2,
+              [
+                1.006,
+                0.992
+              ]
+            ],
+            [
+              4.4,
+              [
+                1.006,
+                0.992
+              ]
+            ],
+            [
+              6.0,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.4,
+              1
+            ],
+            [
+              1.9,
+              0.3
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              4.4,
+              0
+            ],
+            [
+              5.0,
+              0.35
+            ],
+            [
+              5.6,
+              1
+            ],
+            [
+              6.0,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.4,
+              1
+            ],
+            [
+              1.9,
+              0.3
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              4.4,
+              0
+            ],
+            [
+              5.0,
+              0.35
+            ],
+            [
+              5.6,
+              1
+            ],
+            [
+              6.0,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.1
+            ],
+            [
+              2.2,
+              0.0
+            ],
+            [
+              4.4,
+              0.0
+            ],
+            [
+              5.6,
+              0.1
+            ],
+            [
+              6.0,
+              0.1
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.15
+            ],
+            [
+              1.6,
+              0.05
+            ],
+            [
+              2.4,
+              0.05
+            ],
+            [
+              4.2,
+              0.05
+            ],
+            [
+              5.2,
+              0.15
+            ],
+            [
+              6.0,
+              0.15
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthOpenY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.8,
+              0.05
+            ],
+            [
+              2.2,
+              0.35
+            ],
+            [
+              2.8,
+              0.35
+            ],
+            [
+              3.2,
+              0.08
+            ],
+            [
+              4.0,
+              0.02
+            ],
+            [
+              4.4,
+              0.02
+            ],
+            [
+              5.0,
+              0.05
+            ],
+            [
+              6.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBreath",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              3.2,
+              1
+            ],
+            [
+              4.4,
+              1
+            ],
+            [
+              6.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBodyAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.6,
+              1.0
+            ],
+            [
+              3.2,
+              2.0
+            ],
+            [
+              4.4,
+              2.0
+            ],
+            [
+              6.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.6,
+              2.0
+            ],
+            [
+              3.2,
+              3.5
+            ],
+            [
+              4.4,
+              3.5
+            ],
+            [
+              6.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.6,
+              -2.0
+            ],
+            [
+              3.2,
+              -4.0
+            ],
+            [
+              4.4,
+              -4.0
+            ],
+            [
+              6.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.6,
+              -0.3
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              4.4,
+              0
+            ],
+            [
+              5.6,
+              0
+            ],
+            [
+              6.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowLY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              2.4,
+              0.2
+            ],
+            [
+              4.4,
+              0.2
+            ],
+            [
+              5.4,
+              0
+            ],
+            [
+              6.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowRY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              2.4,
+              0.2
+            ],
+            [
+              4.4,
+              0.2
+            ],
+            [
+              5.4,
+              0
+            ],
+            [
+              6.0,
+              0
+            ]
+          ]
+        }
+      ],
+      "source_package": "actions-v2",
+      "render_mode": "mesh",
+      "preview_package": "actions-v2"
+    },
+    {
+      "id": "look_up",
+      "title": "抬头看你",
+      "summary": "听到你叫它，小鲸童从鲸鱼身上慢慢抬起头，眼睛看向你，轻轻笑一下，再低回去。",
+      "duration_s": 2.4,
+      "fps": 10,
+      "loop": false,
+      "preview": true,
+      "preview_file": "../actions-v3/review/look-up.gif",
+      "key_poses_s": [
+        0.0,
+        0.8,
+        1.6,
+        2.4
+      ],
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                0,
+                -3
+              ]
+            ],
+            [
+              1.4,
+              [
+                0,
+                -3
+              ]
+            ],
+            [
+              2.2,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              -0.4
+            ],
+            [
+              1.4,
+              -0.4
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              2.4,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              0.8,
+              [
+                1.002,
+                1.004
+              ]
+            ],
+            [
+              1.4,
+              [
+                1.002,
+                1.004
+              ]
+            ],
+            [
+              2.2,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              2.4,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              -2.4
+            ],
+            [
+              1.4,
+              -2.4
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              2.4,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                0,
+                -10
+              ]
+            ],
+            [
+              1.4,
+              [
+                0,
+                -10
+              ]
+            ],
+            [
+              2.2,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.5
+            ],
+            [
+              1.4,
+              0.5
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              2.4,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              1.4,
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              2.2,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                0,
+                -3
+              ]
+            ],
+            [
+              1.4,
+              [
+                0,
+                -3
+              ]
+            ],
+            [
+              2.2,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.4,
+              0.2
+            ],
+            [
+              2.4,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.48,
+              1
+            ],
+            [
+              1.6,
+              0.1
+            ],
+            [
+              1.74,
+              1
+            ],
+            [
+              2.4,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.48,
+              1
+            ],
+            [
+              1.6,
+              0.1
+            ],
+            [
+              1.74,
+              1
+            ],
+            [
+              2.4,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              3.0
+            ],
+            [
+              1.4,
+              3.0
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              2.4,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleX",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.8
+            ],
+            [
+              1.4,
+              0.8
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              2.4,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.3
+            ],
+            [
+              1.4,
+              0.3
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              2.4,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.15
+            ],
+            [
+              0.8,
+              0.4
+            ],
+            [
+              1.4,
+              0.4
+            ],
+            [
+              2.2,
+              0.15
+            ],
+            [
+              2.4,
+              0.15
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.8,
+              0.3
+            ],
+            [
+              1.4,
+              0.3
+            ],
+            [
+              2.2,
+              0.1
+            ],
+            [
+              2.4,
+              0.1
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowLY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.12
+            ],
+            [
+              1.4,
+              0.12
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              2.4,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowRY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.12
+            ],
+            [
+              1.4,
+              0.12
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              2.4,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBreath",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.2,
+              0.5
+            ],
+            [
+              2.4,
+              0
+            ]
+          ]
+        }
+      ],
+      "source_package": "actions-v3",
+      "render_mode": "mesh",
+      "preview_package": "actions-v3"
+    },
+    {
+      "id": "curious_tilt",
+      "title": "好奇歪头",
+      "summary": "听到一点新鲜动静，小鲸童把头歪向一边，眼睛亮亮地看着你，停一会儿再慢慢摆正。",
+      "duration_s": 2.6,
+      "fps": 10,
+      "loop": false,
+      "preview": true,
+      "preview_file": "../actions-v3/review/curious-tilt.gif",
+      "key_poses_s": [
+        0.0,
+        0.8,
+        1.2,
+        2.6
+      ],
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                1,
+                -1
+              ]
+            ],
+            [
+              1.6,
+              [
+                1,
+                -1
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.5
+            ],
+            [
+              1.6,
+              0.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              3.8
+            ],
+            [
+              1.6,
+              4.2
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                5,
+                -5
+              ]
+            ],
+            [
+              1.6,
+              [
+                6,
+                -4
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              -0.4
+            ],
+            [
+              1.6,
+              -0.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                2,
+                0
+              ]
+            ],
+            [
+              1.6,
+              [
+                2,
+                0
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                2,
+                -1
+              ]
+            ],
+            [
+              1.6,
+              [
+                2,
+                -1
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.5
+            ],
+            [
+              1.6,
+              0.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.08,
+              1
+            ],
+            [
+              1.2,
+              0.1
+            ],
+            [
+              1.34,
+              1
+            ],
+            [
+              2.6,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.08,
+              1
+            ],
+            [
+              1.2,
+              0.1
+            ],
+            [
+              1.34,
+              1
+            ],
+            [
+              2.6,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              4.0
+            ],
+            [
+              1.6,
+              4.2
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleX",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              2.0
+            ],
+            [
+              1.6,
+              2.0
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              1.5
+            ],
+            [
+              1.6,
+              1.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallX",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.25
+            ],
+            [
+              1.6,
+              0.25
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.15
+            ],
+            [
+              1.6,
+              0.15
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.15
+            ],
+            [
+              0.8,
+              0.35
+            ],
+            [
+              1.6,
+              0.35
+            ],
+            [
+              2.4,
+              0.15
+            ],
+            [
+              2.6,
+              0.15
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.8,
+              0.3
+            ],
+            [
+              1.6,
+              0.3
+            ],
+            [
+              2.4,
+              0.1
+            ],
+            [
+              2.6,
+              0.1
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowLY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.12
+            ],
+            [
+              1.6,
+              0.12
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowRY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.8,
+              0.12
+            ],
+            [
+              1.6,
+              0.12
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBreath",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.3,
+              0.6
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        }
+      ],
+      "source_package": "actions-v3",
+      "render_mode": "mesh",
+      "preview_package": "actions-v3"
+    },
+    {
+      "id": "nuzzle_whale",
+      "title": "贴贴鲸鱼",
+      "summary": "小鲸童把脸轻轻埋向毛绒鲸的头顶，闭上眼睛蹭一蹭，再慢慢抬起来。",
+      "duration_s": 3.0,
+      "fps": 10,
+      "loop": false,
+      "preview": true,
+      "preview_file": "../actions-v3/review/nuzzle-whale.gif",
+      "key_poses_s": [
+        0.0,
+        1.0,
+        1.6,
+        3.0
+      ],
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.0,
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              1.8,
+              [
+                0,
+                4
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              3.0,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              0.6
+            ],
+            [
+              1.8,
+              0.8
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              3.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              1.0,
+              [
+                0.997,
+                0.997
+              ]
+            ],
+            [
+              1.8,
+              [
+                0.996,
+                0.996
+              ]
+            ],
+            [
+              2.6,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              3.0,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              4.0
+            ],
+            [
+              1.8,
+              5.2
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              3.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.0,
+              [
+                -4,
+                16
+              ]
+            ],
+            [
+              1.8,
+              [
+                -5,
+                22
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              3.0,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              -0.6
+            ],
+            [
+              1.8,
+              -0.9
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              3.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.0,
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              1.8,
+              [
+                1,
+                3
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              3.0,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.0,
+              [
+                0,
+                -3
+              ]
+            ],
+            [
+              1.8,
+              [
+                0,
+                -4
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              3.0,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              0.4
+            ],
+            [
+              1.8,
+              0.5
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              3.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              1.0,
+              [
+                1.004,
+                0.995
+              ]
+            ],
+            [
+              1.8,
+              [
+                1.006,
+                0.993
+              ]
+            ],
+            [
+              2.6,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              3.0,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.0,
+              1
+            ],
+            [
+              1.2,
+              0.3
+            ],
+            [
+              1.4,
+              0
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              2.5,
+              0.35
+            ],
+            [
+              2.8,
+              1
+            ],
+            [
+              3.0,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.0,
+              1
+            ],
+            [
+              1.2,
+              0.3
+            ],
+            [
+              1.4,
+              0
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              2.5,
+              0.35
+            ],
+            [
+              2.8,
+              1
+            ],
+            [
+              3.0,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.1
+            ],
+            [
+              1.2,
+              0.0
+            ],
+            [
+              2.2,
+              0.0
+            ],
+            [
+              2.8,
+              0.1
+            ],
+            [
+              3.0,
+              0.1
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.15
+            ],
+            [
+              1.0,
+              0.25
+            ],
+            [
+              1.8,
+              0.25
+            ],
+            [
+              2.6,
+              0.15
+            ],
+            [
+              3.0,
+              0.15
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              -3.0
+            ],
+            [
+              1.8,
+              -4.0
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              3.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              1.2
+            ],
+            [
+              1.8,
+              1.5
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              3.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBodyAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              0.6
+            ],
+            [
+              1.8,
+              0.8
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              3.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              -0.2
+            ],
+            [
+              1.4,
+              0
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              3.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBreath",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.5,
+              0.7
+            ],
+            [
+              3.0,
+              0
+            ]
+          ]
+        }
+      ],
+      "source_package": "actions-v3",
+      "render_mode": "mesh",
+      "preview_package": "actions-v3"
+    },
+    {
+      "id": "gentle_sway",
+      "title": "轻轻摇摆",
+      "summary": "小鲸童抱着毛绒鲸慢慢朝左、朝右各晃一下，像在哼歌前找一个安静的拍子。",
+      "duration_s": 4.0,
+      "fps": 10,
+      "loop": true,
+      "preview": true,
+      "preview_file": "../actions-v3/review/gentle-sway.gif",
+      "key_poses_s": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.0,
+              [
+                2,
+                -1
+              ]
+            ],
+            [
+              2.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              3.0,
+              [
+                -2,
+                -1
+              ]
+            ],
+            [
+              4.0,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              0.9
+            ],
+            [
+              2.0,
+              0
+            ],
+            [
+              3.0,
+              -0.9
+            ],
+            [
+              4.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "scale",
+          "keys": [
+            [
+              0.0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              2.0,
+              [
+                1.002,
+                1.004
+              ]
+            ],
+            [
+              4.0,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              -0.5
+            ],
+            [
+              2.0,
+              0
+            ],
+            [
+              3.0,
+              0.5
+            ],
+            [
+              4.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.0,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              2.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              3.0,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              4.0,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              -0.4
+            ],
+            [
+              2.0,
+              0
+            ],
+            [
+              3.0,
+              0.4
+            ],
+            [
+              4.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.0,
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              2.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              3.0,
+              [
+                -1,
+                0
+              ]
+            ],
+            [
+              4.0,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.0,
+              [
+                2,
+                -1
+              ]
+            ],
+            [
+              2.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              3.0,
+              [
+                -2,
+                -1
+              ]
+            ],
+            [
+              4.0,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              0.4
+            ],
+            [
+              2.0,
+              0
+            ],
+            [
+              3.0,
+              -0.4
+            ],
+            [
+              4.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              2.48,
+              1
+            ],
+            [
+              2.6,
+              0.1
+            ],
+            [
+              2.74,
+              1
+            ],
+            [
+              4.0,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              2.48,
+              1
+            ],
+            [
+              2.6,
+              0.1
+            ],
+            [
+              2.74,
+              1
+            ],
+            [
+              4.0,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamBreath",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              2.0,
+              0.8
+            ],
+            [
+              4.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBodyAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              2.0,
+              0
+            ],
+            [
+              3.0,
+              -1.0
+            ],
+            [
+              4.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              1.0,
+              0.8
+            ],
+            [
+              2.0,
+              0
+            ],
+            [
+              3.0,
+              -0.8
+            ],
+            [
+              4.0,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.2
+            ],
+            [
+              2.0,
+              0.3
+            ],
+            [
+              4.0,
+              0.2
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.15
+            ],
+            [
+              2.0,
+              0.25
+            ],
+            [
+              4.0,
+              0.15
+            ]
+          ]
+        }
+      ],
+      "source_package": "actions-v3",
+      "render_mode": "mesh",
+      "preview_package": "actions-v3"
+    },
+    {
+      "id": "wave",
+      "title": "挥手打招呼",
+      "summary": "画面右手离开鲸背抬起来轻轻挥两下，头和视线转向你，笑一下再把手放回毛绒鲸背上。",
+      "duration_s": 2.6,
+      "fps": 10,
+      "loop": false,
+      "preview": false,
+      "preview_file": null,
+      "preview_note": "整段动作只交付参数轨道；挥手需要更大的遮挡补绘与右袖分节，暂不生成预演。",
+      "key_poses_s": [],
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.6,
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              1.8,
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.6,
+              -0.5
+            ],
+            [
+              1.8,
+              -0.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.6,
+              -1.5
+            ],
+            [
+              1.8,
+              -1.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.6,
+              [
+                1,
+                -3
+              ]
+            ],
+            [
+              1.8,
+              [
+                1,
+                -3
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "hair",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.6,
+              0.4
+            ],
+            [
+              1.8,
+              0.4
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "sleeve-screen-right",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.7,
+              -38
+            ],
+            [
+              1.1,
+              -42
+            ],
+            [
+              1.5,
+              -36
+            ],
+            [
+              1.9,
+              -42
+            ],
+            [
+              2.2,
+              -20
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "hand-screen-right",
+          "property": "rotate",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.7,
+              -8
+            ],
+            [
+              1.0,
+              10
+            ],
+            [
+              1.3,
+              -10
+            ],
+            [
+              1.6,
+              10
+            ],
+            [
+              1.9,
+              -8
+            ],
+            [
+              2.2,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "hand-screen-left",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              2.0,
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "whale",
+          "property": "translate",
+          "keys": [
+            [
+              0.0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.8,
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              2.0,
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              2.6,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "ParamWaveArm",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.7,
+              1
+            ],
+            [
+              1.9,
+              1
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.2
+            ],
+            [
+              0.8,
+              0.6
+            ],
+            [
+              1.8,
+              0.6
+            ],
+            [
+              2.4,
+              0.2
+            ],
+            [
+              2.6,
+              0.2
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.8,
+              0.4
+            ],
+            [
+              1.8,
+              0.4
+            ],
+            [
+              2.4,
+              0.1
+            ],
+            [
+              2.6,
+              0.1
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleX",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.6,
+              3
+            ],
+            [
+              1.8,
+              3
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleY",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.6,
+              -2
+            ],
+            [
+              1.8,
+              -2
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.6,
+              -1.5
+            ],
+            [
+              1.8,
+              -1.5
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBodyAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              0
+            ],
+            [
+              0.6,
+              -0.8
+            ],
+            [
+              1.8,
+              -0.8
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              2.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.16,
+              1
+            ],
+            [
+              1.28,
+              0.1
+            ],
+            [
+              1.42,
+              1
+            ],
+            [
+              2.6,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0.0,
+              1
+            ],
+            [
+              1.16,
+              1
+            ],
+            [
+              1.28,
+              0.1
+            ],
+            [
+              1.42,
+              1
+            ],
+            [
+              2.6,
+              1
+            ]
+          ]
+        }
+      ],
+      "source_package": "actions-v2",
+      "render_mode": "mesh",
+      "preview_package": "actions-v2"
+    }
+  ],
+  "preview": {
+    "size_wh": [
+      520,
+      780
+    ],
+    "scale_from_fullres": 0.3125,
+    "fps": 10,
+    "frame_duration_ms": 100,
+    "method": "各来源包既有的 2.5D 网格/补底预演；本库只复用并制作速览与索引，不重新渲染单条动作。",
+    "label": "来源预览保留各自标签；库速览首帧为动作库标题卡",
+    "library_preview": {
+      "showreel": "review/library-showreel.gif",
+      "showreel_size_wh": [
+        520,
+        780
+      ],
+      "showreel_duration_ms": 12000,
+      "showreel_frame_count": 92,
+      "title_card_ms": 1200,
+      "segment_ms": 1200,
+      "segments": [
+        {
+          "id": "idle_breath",
+          "source_package": "actions-v2",
+          "center_s": 2.9,
+          "duration_ms": 1200
+        },
+        {
+          "id": "pet_whale",
+          "source_package": "performance-v1",
+          "center_s": 1.8,
+          "duration_ms": 1200
+        },
+        {
+          "id": "head_smile",
+          "source_package": "actions-v2",
+          "center_s": 1.2,
+          "duration_ms": 1200
+        },
+        {
+          "id": "hug_tight",
+          "source_package": "actions-v2",
+          "center_s": 1.4,
+          "duration_ms": 1200
+        },
+        {
+          "id": "sleepy",
+          "source_package": "actions-v2",
+          "center_s": 3.2,
+          "duration_ms": 1200
+        },
+        {
+          "id": "look_up",
+          "source_package": "actions-v3",
+          "center_s": 1.6,
+          "duration_ms": 1200
+        },
+        {
+          "id": "curious_tilt",
+          "source_package": "actions-v3",
+          "center_s": 1.2,
+          "duration_ms": 1200
+        },
+        {
+          "id": "nuzzle_whale",
+          "source_package": "actions-v3",
+          "center_s": 1.6,
+          "duration_ms": 1200
+        },
+        {
+          "id": "gentle_sway",
+          "source_package": "actions-v3",
+          "center_s": 2.0,
+          "duration_ms": 1200
+        }
+      ],
+      "note": "速览按动作库顺序截取每条动作关键段落的 1.2 秒；完整时长和完整预演仍在来源包。",
+      "index_sheet": "review/library-index.png",
+      "index_sheet_size_wh": [
+        984,
+        1622
+      ]
+    },
+    "notes": [
+      "per-action preview_file 指向来源包；preview_package 记录归属。来源预览的尺寸、时长和字节未改动。",
+      "抚摸的动作数据取 performance-v1，使用 petting-underlay-v1 补底与动作右手；其余动作保持网格预演。",
+      "挥手仍 preview=false，只交参数轨道；需要更大的遮挡补绘与右袖分节后再预演。",
+      "动作库速览为每条动作关键段落的 1.2 秒取样，不是完整动作播放；完整预演见来源包。",
+      "本库不是 Live2D 绑定、客户端播放或最终审美确认。"
+    ]
+  },
+  "rig_handoff": {
+    "status": "统一动作库；10 条动作，9 条可预演；抚摸使用补底；挥手仍待遮挡补绘与右袖分节。",
+    "preview_deferred": {
+      "wave": [
+        "整段动作（preview=false）"
+      ],
+      "reason": "单层袖子与大角度抬臂会露出鲸背/鲸头与外套遮挡空洞；需先补绘并把右袖做成可弯曲、可分段的前臂/手腕。"
+    },
+    "facial": "眼睑开合优先使用 blink-v1 的 open/half/closed 替换层（每只眼独立选择，保持全幅 (0,0) 坐标）；嘴型、视线与笑眼使用 parameters 中的标准参数：ParamEyeLOpen/ROpen、ParamEyeSmile、ParamMouthForm、ParamMouthOpenY、ParamAngleX/Y/Z、ParamBodyAngleZ、ParamBreath、ParamEyeBallY 等。",
+    "body": "regions 给出完整父级链（upper_body → jacket/左右袖/whale/head；左右手在左右袖下面；head → hair）。translate 为全幅像素，rotate 为度（屏幕坐标，正值顺时针），scale 为倍率；各部位 pivot 为全幅像素坐标；预演时按 0.3125 缩放 pivot 与 translate。",
+    "hidden_areas": "相对位移时，须补齐鲸背/鲸头被双手遮挡处、外套被袖口遮挡处、手臂下方及颈部；挥手还需要把整只袖子做成可弯曲、可分段的前臂绑定。",
+    "z_order": "沿用 layers-v1 的 back_to_front；绑定阶段若为遮挡补绘新层，请保留原层 id 并在 manifest 中登记父子/前后关系。",
+    "first_actions": [
+      "idle_breath",
+      "pet_whale",
+      "head_smile",
+      "hug_tight",
+      "sleepy",
+      "look_up",
+      "curious_tilt",
+      "nuzzle_whale",
+      "gentle_sway"
+    ],
+    "deferred_actions": [
+      "wave"
+    ],
+    "underlay": "抚摸玩偶：先显示补底并插入 hand-screen-right 下方，再以 hand-screen-right-motion.png 替换原右手；补底随上身，动作右手随腕部。静止时使用原右手并隐藏补底。",
+    "related_actions": "来源：actions-v2（6 条）、actions-v3（安静陪伴 4 条）、performance-v1（抚摸补底表演）；来源目录均保留。"
+  },
+  "limitations": [
+    "本库是 actions-v2、actions-v3 与 performance-v1 的动作数据合流索引，不是新的动画或美术；单条预演仍在来源包。",
+    "统一库覆盖 10 条动作，其中 9 条有来源预演；挥手仍只交参数轨，未生成预演。",
+    "预演为单张原图与 layers-v1 分层软遮罩的 2.5D 网格/补底预演，不是 Live2D 模型、moc3 或客户端成品。",
+    "预演已接入 blink-v1 的半闭/闭眼替换层；嘴型、视线、笑眼与眉部仍只以参数轨道交付。",
+    "抚摸使用 petting-underlay-v1，只覆盖小幅抚摸的 -2°/-2px 与 4.5°/+5px 极位；轻抱、挥手和更大手臂动作不在补底范围。",
+    "未在实体扬声器、DSH Go 客户端或伙伴小屋中验证；本库没有修改模型绑定。"
+  ],
+  "task": "tzluht",
+  "underlay": {
+    "source_task": "tc2xfo",
+    "source_branch": "art/laptop-plush-whale-petting-underlay",
+    "source_commit": "355f8f6bf99ef34fadcb489455b03e507ca4784a",
+    "manifest": "assets/design/character-proposals/2026-12-25-plush-whale-idle/petting-underlay-v1/manifest.json",
+    "manifest_sha256": "55a95c3bdb8181cf0574f4d20124b35470532b4136f730ef8d0b57548a84fd3b",
+    "underlay_file": "assets/design/character-proposals/2026-12-25-plush-whale-idle/petting-underlay-v1/hand-screen-right-underlay.png",
+    "underlay_sha256": "1a7ecf172c9b7e560d87b9f61bb614340848f7c7e6b34207bfcb948c21407b2b",
+    "motion_hand_file": "assets/design/character-proposals/2026-12-25-plush-whale-idle/petting-underlay-v1/hand-screen-right-motion.png",
+    "motion_hand_sha256": "5aa57ca0108ebcb5170ac50e18bc7a1e403f60fc29ef89daaf1846adae45f496",
+    "insert_below": "hand-screen-right",
+    "underlay_parent": "upper_body",
+    "wrist_pivot_xy": [
+      1020,
+      1300
+    ],
+    "fixed_cuff_x_px": 1085,
+    "uses_action": "pet_whale",
+    "validated_extremes": [
+      [
+        -2.0,
+        -2.0
+      ],
+      [
+        4.5,
+        5.0
+      ]
+    ],
+    "at_rest": "手掌回到静止位置时使用原图原右手，隐藏动作补底。",
+    "during_petting": "进入抚摸后显示动作补底，并以动作右手替换原右手；补底随上身，动作右手随腕部轨道。",
+    "limits": "只覆盖小幅抚摸动作的 -2°/-2px 与 4.5°/+5px 极位；轻抱、挥手和更大手臂动作不在本补底范围。"
+  },
+  "library": {
+    "version": 4,
+    "action_count": 10,
+    "preview_action_count": 9,
+    "source_packages": {
+      "actions-v2": {
+        "plan": "../actions-v2/action-plan.json",
+        "plan_sha256": "7ab43cc9d02ff5ce41083f8fb4b75b8a1739e5a98c8fe24d90e6bb2669353d30",
+        "branch": "art/laptop-plush-whale-actions-v2",
+        "commit": "76c1c8586ffab9667abc173bbef0bb86fc9a7023",
+        "action_ids": [
+          "idle_breath",
+          "pet_whale",
+          "head_smile",
+          "hug_tight",
+          "wave",
+          "sleepy"
+        ]
+      },
+      "actions-v3": {
+        "plan": "../actions-v3/action-plan.json",
+        "plan_sha256": "9d73810c06cf4975edd83b021f5bd4e3781e5dc2884d9dda8e966355a244459b",
+        "branch": "art/laptop-plush-whale-actions-v3",
+        "commit": "b8cc3ab69648670602971f51d5ba45842bfd652a",
+        "action_ids": [
+          "look_up",
+          "curious_tilt",
+          "nuzzle_whale",
+          "gentle_sway"
+        ]
+      },
+      "performance-v1": {
+        "plan": "../performance-v1/action-plan.json",
+        "plan_sha256": "7d5d033ecbc067c8f9d1a151e662ccfb2a3db90a38df9a7f56259dc005172561",
+        "branch": "art/laptop-plush-whale-performance",
+        "commit": "a702bddfc3b01b4a54f0c65d99b259399cdd987e",
+        "action_ids": [
+          "pet_whale",
+          "hug_tight",
+          "sleepy"
+        ]
+      }
+    },
+    "dependencies": {
+      "layers-v1": {
+        "manifest": "assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json",
+        "manifest_sha256": "51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9",
+        "source_branch": "art/laptop-plush-whale-layers-v1",
+        "source_commit": "5f9a0c4711bf71e6cb98d3bcf13d07620c4d07ca"
+      },
+      "blink-v1": {
+        "manifest": "assets/design/character-proposals/2026-12-25-plush-whale-idle/blink-v1/manifest.json",
+        "manifest_sha256": "66641d177fa0e7e97e0f90f0403c29e0ab8e0a7b58841bea820f3b95a183c3ec",
+        "source_branch": "art/laptop-plush-whale-blink",
+        "source_commit": "dc9f4a34aa57e396c0772d5e6a57c51b09004481"
+      },
+      "petting-underlay-v1": {
+        "manifest": "assets/design/character-proposals/2026-12-25-plush-whale-idle/petting-underlay-v1/manifest.json",
+        "manifest_sha256": "55a95c3bdb8181cf0574f4d20124b35470532b4136f730ef8d0b57548a84fd3b",
+        "source_branch": "art/laptop-plush-whale-petting-underlay",
+        "source_commit": "355f8f6bf99ef34fadcb489455b03e507ca4784a"
+      }
+    },
+    "branch": "art/laptop-plush-whale-actions-v4",
+    "note": "本分支已合流 actions-v2、actions-v3、performance-v1、layers-v1、blink-v1 与 petting-underlay-v1。"
+  },
+  "live2d": {
+    "status": "not_connected",
+    "note": "本库只整理动作数据与预演引用，没有修改 Live2D 模型、参数绑定或 moc3。"
+  }
+}
