@@ -4,7 +4,7 @@
     {
       "name": "pudding",
       "stem": "xiaole-pudding-sleep-breath-v1",
-      "source": "美术资源/布丁和曲奇/布丁午睡-02.png",
+      "source": "assets/design/布丁和曲奇/布丁午睡-02.png",
       "source_sha256": "3ca2a818c7c6c07ad7af78976f3d63122e0bb99c07129d2978f815bffc258958",
       "crop": [
         150,
@@ -39,7 +39,7 @@
     {
       "name": "cookie",
       "stem": "xiaole-cookie-chair-breath-tail-v1",
-      "source": "美术资源/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png",
+      "source": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png",
       "source_sha256": "18e108548e3bf38c3fe65502d5a1b3938208aeb79e82d0d4ea335d3b9fca2ed5",
       "crop": [
         0,

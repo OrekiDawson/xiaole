@@ -5,23 +5,23 @@
   "created": "2026-12-25",
   "method": "Seedream 5.5 character reference edit: HEAD-ARK55-01 as identity/full-body-proportion reference; original outfit art as edit target. Raw edit candidate kept separately; final revision uses raw left panel and restores original right flat-lay panel.",
   "source_original": {
-    "path": "创作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-03.png",
+    "path": "assets/design/制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-03.png",
     "bytes": 4932953,
     "sha256": "a2e54a674f14ba00d3885c286d32f69bd010278c93413bf9cfde1b7ee7403432"
   },
   "prompt": {
-    "path": "创作归档/衣柜/wardrobe-festival/wardrobe-festival-04-proportion-prompt.txt",
+    "path": "assets/design/制作归档/衣柜/wardrobe-festival/wardrobe-festival-04-proportion-prompt.txt",
     "sha256": "be1147854d571d78e0e6389d12939680179d56c4dea14de108e3eee9a9716557"
   },
   "raw_generation": {
-    "path": "创作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-04-proportion.png",
+    "path": "assets/design/制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-04-proportion.png",
     "bytes": 5396997,
     "sha256": "64a1573062cab40a6e34f23c091cdafc914b6e8eae6ab23a6a647af9ee8e7372",
-    "record": "创作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-04-proportion.json",
+    "record": "assets/design/制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-04-proportion.json",
     "record_sha256": "61996b330175833ba7751974040373f56529c5e8af3865728c7b85fc60442a2b"
   },
   "final_composite": {
-    "path": "创作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-05.png",
+    "path": "assets/design/制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-05.png",
     "width": 2368,
     "height": 1776,
     "bytes": 4831318,

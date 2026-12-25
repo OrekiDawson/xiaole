@@ -25,7 +25,7 @@
     {
       "role": "identity",
       "filename": "seedream55-xiaojingtong-proof.png",
-      "repo_path": "美术资源/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "bytes": 5639781,
       "asset_id": "CH-PROP-ARK-55-01",
@@ -34,7 +34,7 @@
     {
       "role": "prop",
       "filename": "learning-life-reference.png",
-      "repo_path": "美术资源/baselines/learning-life/learning-life-reference.png",
+      "repo_path": "assets/design/baselines/learning-life/learning-life-reference.png",
       "sha256": "48be7d38f61264fbf5ac2817a87ddfb07e863a7d6c5dd8d5965be7d021262ac9",
       "bytes": 323973
     }

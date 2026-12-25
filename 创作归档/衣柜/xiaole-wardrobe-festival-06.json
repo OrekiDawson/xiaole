@@ -5,7 +5,7 @@
   "created": "2026-12-25",
   "method": "确定性局部纵向比例回校：保留头部像素块不变并整体下移；仅对躯干/上腿区间做纵向重采样回收总高；靴鞋与落地阴影保持原像素；右栏平铺不动；非 Seedream 重绘、非整图拉伸。",
   "source_candidate": {
-    "path": "创作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-05.png",
+    "path": "assets/design/制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-05.png",
     "sha256": "dc975738583c3b47fb79ed21f5a28234858f93cf027c017f8ca5320c971aea06"
   },
   "parameters": {

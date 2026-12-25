@@ -4,7 +4,7 @@
     {
       "name": "pudding 来源存在",
       "status": "PASS",
-      "detail": "美术资源/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png"
+      "detail": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png"
     },
     {
       "name": "pudding 来源哈希",
@@ -52,7 +52,7 @@
     {
       "name": "cookie 来源存在",
       "status": "PASS",
-      "detail": "美术资源/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png"
+      "detail": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png"
     },
     {
       "name": "cookie 来源哈希",

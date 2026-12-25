@@ -17,14 +17,14 @@
     {
       "role": "edit",
       "filename": "cookie-prototype-01.jpg",
-      "repo_path": "美术资源/baselines/pet-cats/reference/cookie-prototype-01.jpg",
+      "repo_path": "assets/design/baselines/pet-cats/reference/cookie-prototype-01.jpg",
       "sha256": "d876c9ac61636603343c30192e6dd06a4b22c71f1d4c597abb6cd2441cd9000b",
       "bytes": 606754
     },
     {
       "role": "pose",
       "filename": "cookie-chair-resting-20261225.jpg",
-      "repo_path": "美术资源/baselines/pet-cats/reference/cookie-chair-resting-20261225.jpg",
+      "repo_path": "assets/design/baselines/pet-cats/reference/cookie-chair-resting-20261225.jpg",
       "sha256": "c03ecdd378bdfa07b64d906930c39008a45d30f3f54a881b75274cc59bbae6d1",
       "bytes": 764061
     }

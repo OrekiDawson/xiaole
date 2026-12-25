@@ -17,14 +17,14 @@
     {
       "role": "edit",
       "filename": "pudding-sleeping-20261225.jpg",
-      "repo_path": "美术资源/baselines/pet-cats/reference/pudding-sleeping-20261225.jpg",
+      "repo_path": "assets/design/baselines/pet-cats/reference/pudding-sleeping-20261225.jpg",
       "sha256": "a9326a9cae455d9092491860e79a02ec74e97ab6e85a2125e96eff17fab646cd",
       "bytes": 883007
     },
     {
       "role": "pose",
       "filename": "pudding-prototype-01.jpg",
-      "repo_path": "美术资源/baselines/pet-cats/reference/pudding-prototype-01.jpg",
+      "repo_path": "assets/design/baselines/pet-cats/reference/pudding-prototype-01.jpg",
       "sha256": "3a832fd8a87398787626750536cb617d701d2fc9587fc2c4f349d62250669b57",
       "bytes": 776498
     }

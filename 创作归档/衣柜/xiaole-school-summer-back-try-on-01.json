@@ -17,7 +17,7 @@
     {
       "role": "identity",
       "filename": "seedream55-xiaojingtong-proof.png",
-      "repo_path": "美术资源/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "bytes": 5639781,
       "asset_id": "CH-PROP-ARK-55-01",
@@ -26,14 +26,14 @@
     {
       "role": "prop",
       "filename": "xiaole-school-summer-try-on-01.png",
-      "repo_path": "美术资源/衣柜/夏季校服正视-01.png",
+      "repo_path": "assets/design/衣柜/夏季校服正视-01.png",
       "sha256": "a439c0dfb6215bf2b9341b5c7c497a8947856ddf605d525c8f4a141317d46ff3",
       "bytes": 5391214
     },
     {
       "role": "prop",
       "filename": "school-uniform-reference-v2.png",
-      "repo_path": "技术资料/结构参考/衣柜/校园校服款式-02.png",
+      "repo_path": "assets/design/衣柜/校园校服款式-02.png",
       "sha256": "f16fc1327d1ad4723a0e0d2b0bc87602d406af7a19929d5800f262c7cd3b5510",
       "bytes": 132484
     }

@@ -17,7 +17,7 @@
     {
       "role": "identity",
       "filename": "seedream55-xiaojingtong-proof.png",
-      "repo_path": "美术资源/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "bytes": 5639781,
       "asset_id": "CH-PROP-ARK-55-01",
@@ -26,7 +26,7 @@
     {
       "role": "edit",
       "filename": "xiaole-wardrobe-festival-06.png",
-      "repo_path": "创作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-06.png",
+      "repo_path": "assets/design/制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-06.png",
       "sha256": "53790aee936cf8b25ab7e015064c26683e61aea6e615fbd35a96cc228fed0b36",
       "bytes": 4817082
     }
