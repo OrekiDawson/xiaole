@@ -2,6 +2,8 @@
 
 > 本文既是首批候选的来源记录，也是[独立衣柜规范](../../../docs/美术规范.md)的款式资产登记。候选状态如实保留，登记编号不等于用户已确认正式定稿。
 
+[校园衣柜](校园衣柜.md) · [全身展示图索引](展示图索引.md)。
+
 ## 一、衣柜资产一致性规范（2026-12-25 用户明确）
 
 - **款式认定以整体视觉观感为准**：看起来是同一款衣服就按同一款管理；不因领口、袖口、徽章、色差或生图造成的细微剪裁差异另立款式编号，尤其不得用新编号合理化鲸鱼徽章随机出现或消失。只有普通读者一眼可见整体明显不同的服装才作为独立款式，不做细节考据、不过度分类、不增加不必要的管理负担。
@@ -79,7 +81,7 @@
 - 生日装：[修订候选 05](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-05.png)（[合成与来源记录](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-05.json)）；[原始回图 04](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-04-proportion.png)（[生成记录](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-04-proportion.json)、[提示词](../wardrobe/wardrobe-festival/wardrobe-festival-04-proportion-prompt.txt)）保留。实看：左侧躯干与腿段加长、肩宽略展，整体身体年龄感提升，头脸/发型仍为同一小乐，彩星蓝衬衫、麦芽色背带裤、米白袜鞋及水粉纸面保持设计，右侧平铺由原 03 逐像素取回；仍为静态候选，待用户确认，旧 01–03 不覆盖。
 - 两版均未使用简单纵向拉伸整图；右侧平铺与原图逐像素一致（仅纸面接缝 x=1178–1189 有窄幅过渡）。
 
-[校园衣柜](../wardrobe/wardrobe-school/README.md)收录四款少先队员服装参考和夏季校服的正视、侧背试穿候选。
+[校园衣柜](校园衣柜.md)收录四款少先队员服装参考和夏季校服的正视、侧背试穿候选。
 
 
 ## 长期男童化、童趣化服装原则（2026-12-25 用户明确）

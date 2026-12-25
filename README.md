@@ -25,14 +25,14 @@
 </p>
 
 <p align="center">
-  <a href="assets/design/wardrobe/wardrobe-school/xiaole-school-spring-autumn-try-on-01.png">
+  <a href="assets/design/衣柜/春秋校服正视-01.png">
     <img src="assets/design/衣柜/春秋校服正视-01.webp" width="210" alt="春秋校服正视候选，红领巾在蓝色运动夹克的衣领下系起">
   </a>
 </p>
 
 天气凉一点，就换上浅蓝运动夹克。这张春秋试穿候选可以看清红领巾在领口下方的布结和双尖尾。
 
-[夏季正视原图](assets/design/wardrobe/wardrobe-school/xiaole-school-summer-try-on-01.png) · [查看校园衣柜和其他款式](assets/design/wardrobe/wardrobe-school/README.md)
+[夏季正视原图](assets/design/衣柜/夏季校服正视-01.png) · [查看校园衣柜和其他款式](assets/design/衣柜/校园衣柜.md)
 
 ## 看看叶子里的小路
 

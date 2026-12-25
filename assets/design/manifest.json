@@ -13,7 +13,7 @@
     },
     {
       "id": "WARDROBE-SCHOOL-SUMMER-FRONT-01",
-      "path": "assets/design/wardrobe/wardrobe-school/xiaole-school-summer-try-on-01.png",
+      "path": "assets/design/衣柜/夏季校服正视-01.png",
       "bytes": 5391214,
       "sha256": "a439c0dfb6215bf2b9341b5c7c497a8947856ddf605d525c8f4a141317d46ff3",
       "status": "夏装正视候选",
@@ -1110,7 +1110,7 @@
     },
     {
       "id": "WARDROBE-SCHOOL-SPRING-AUTUMN-FRONT-01",
-      "path": "assets/design/wardrobe/wardrobe-school/xiaole-school-spring-autumn-try-on-01.png",
+      "path": "assets/design/衣柜/春秋校服正视-01.png",
       "bytes": 5358886,
       "sha256": "bfd3b0f4bb70d468e7d6f7765463bf85a05d311943b27d3856452cf39a8f131d",
       "status": "春秋校服正视试穿静态候选（tivevy，台式机DeepSeek生成并实看；待用户确认，非定稿）",
