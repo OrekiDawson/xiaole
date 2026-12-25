@@ -61,6 +61,13 @@
 - manifest 登记 4 项：`BASE-TRAMPOLINE-SCALE-01` 比例与部件参考、`BASE-TRAMPOLINE-GUIDE-01` 连续弹跳示意 GIF、`BASE-TRAMPOLINE-PHASES-01` 六相位图、`BASE-TRAMPOLINE-PARAMS-01` 参数 JSON。听雨实际打开比例参考与六相位图，核对 GIF 560×620、24 帧×50 ms=1200 ms 循环、20 fps；`make_trampoline_reference.py` `py_compile` 通过（字体不可用时回退 Pillow 默认字体，Windows 重生成的文字外观会与提交不同，故未覆盖提交输出）。
 - **当前状态与关系**：这里只有 DeepSeek 的比例/动作示意与制作规范初稿，**不是最终美术稿、关键帧、分层或循环动画**。手机 Codex `tvxgcp`（绘本原画与关键姿势）与笔记本 Codex `tdojo8`（人物/围网/护垫/可变形跳布分层、接触锚点与循环）尚未交付；DeepSeek `tymtvl` 负责审美与运动审阅，Live2D 竖屏与像素简化待后续。旧资产与其他制作全部保留，未被本基准替代；GPT 正式资产交付并验收后再逐项登记并写明版本关系。
 
+### 滑板车场景比例、装备与运动基准（2026-12-25，dsh-hpri0 制作，听雨审阅合入）
+
+- 分支 `art/laptop-kick-scooter-baseline` `c783640` 经听雨核对后以 `--no-ff` 合入 master `7f300db`（基于 `ec3d795`）。规范初稿：[KICK-SCOOTER.md](../../docs/KICK-SCOOTER.md)；参考目录与说明：[kick-scooter/README.md](baselines/kick-scooter/README.md)。
+- manifest 登记 3 项：`BASE-KICKSCOOTER-SCALE-01` 比例与部件参考、`BASE-KICKSCOOTER-PHASES-01` 六相位示意、`BASE-KICKSCOOTER-PARAMS-01` 运动参数 JSON。听雨实际打开比例参考与六相位图，核对前双轮后单轮三轮脚蹬车、140 cm 站姿、车把/踏板/轮径标注与六个相位；`make_kick_scooter_reference.py` `py_compile` 通过（字体不可用时回退默认字体，Windows 重生成文字外观会与提交不同，未覆盖提交输出）。
+- **审阅备注**：比例参考与相位图是侧面平涂示意，人物腿部/护具线条较粗、下肢连接读图不够自然，**不能作为最终美术或关节/护具结构依据**；几何尺寸与运动参数可作后续原画、运动校样与分层的约束。正式美术仍须按 HEAD-ARK55-01 与水粉规范由 GPT 完成。
+- **当前状态与关系**：只有 DeepSeek 比例/相位示意与规范初稿，**不是最终原画、关键帧、分层、运动校样或循环动画**。手机 Codex `ty9ukt`（绘本原画与关键姿势）与笔记本 Codex `tll1t9`（接触运动校样）尚未交付，审阅卡 `tgmqnn` 待前置完成；Live2D 竖屏原地循环与像素简化未验证。旧资产全部保留、未被本基准替代；正式资产交付并验收后再逐项登记并写明版本关系。
+
 ## 历史探索归档
 
 早期本地 z-image 的七张有参考价值的候选原图及对应提示词已按原字节归档到 [explorations/local-zimage-2026-12-25/](explorations/local-zimage-2026-12-25/README.md)，在 manifest 中以 `EXP-LZ-*` 登记。它们仅作历史追溯，不是当前角色身份参考、也不是 Seedream 5.5 图生图输出；不再用于后续生图。

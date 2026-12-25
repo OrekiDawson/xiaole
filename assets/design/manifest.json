@@ -778,6 +778,30 @@
       "sha256": "660530f63b204f2dd72ef9ceb5fdf51a526a1f5103cee64d64f8a37ad545939f",
       "status": "蹦床场景尺寸与动作示意参数 JSON（参考数据）",
       "note": "1445 B；记5ft圆床、跳布/护垫/围网高度、角色140cm、1.2s循环、35cm弹跳、10cm下沉等示意参数。参考数据非制造/安全认证；原始生成脚本 make_trampoline_reference.py 仅依赖 Pillow 可复算，未入manifest资产列表。"
+    },
+    {
+      "id": "BASE-KICKSCOOTER-SCALE-01",
+      "path": "assets/design/baselines/kick-scooter/kick-scooter-scale-reference.png",
+      "bytes": 102949,
+      "sha256": "35a045703b45f6bf7a4502fa0c9a89617184644d99605dc8083a9ad91a9ca2c8",
+      "status": "滑板车场景比例与部件基准参考图（DeepSeek示意，不是最终美术稿）",
+      "note": "1400×900 PNG。前双轮Ø12、后单轮Ø8、轴距55、踏板50×13/高10、车把高84（可调67～94）/宽30、车长约82；140cm站姿角色与头盔护具配色示意。听雨实际打开：作为比例/部件示意可用；人物腿部与护具线条较粗、连接读图不够自然，不能作为最终美术或关节结构依据，待GPT原画与运动校样补足。"
+    },
+    {
+      "id": "BASE-KICKSCOOTER-PHASES-01",
+      "path": "assets/design/baselines/kick-scooter/kick-scooter-motion-phases.png",
+      "bytes": 45320,
+      "sha256": "806fa7b9858090b7f780d1eead7143be0ac354719b4efda78d407a2be3931d39",
+      "status": "滑板车六相位动作示意图（蹬地推进/蹬地末/收脚/滑行/减速/停车，示意）",
+      "note": "1160×842 PNG；六相位在0.20/0.50/0.85/1.80/3.10/3.80s的侧面示意。示意蹬地—收脚—滑行—减速—停车与重心变化，非正式原画/关键帧/循环动画；听雨已实际打开查看。"
+    },
+    {
+      "id": "BASE-KICKSCOOTER-PARAMS-01",
+      "path": "assets/design/baselines/kick-scooter/kick-scooter-motion-params.json",
+      "bytes": 3096,
+      "sha256": "098cbe6540b9a18e699ea9b940d93f280f5aa29c6be0356b8612c112a6f68421",
+      "status": "滑板车完整位移与原地循环运动参数 JSON（参考数据）",
+      "note": "3096 B；完整位移4.2s、原地循环3.0s（地面位移452.4cm、前轮12圈/后轮18圈、平均约1.508m/s）、尺寸/装备/重心/表情参数。车轮弧长=地面位移、蹬地脚接触期固定、支撑脚固定踏板；数据为示意，非制造或安全认证；生成脚本 make_kick_scooter_reference.py 仅依赖 Pillow，可复算，未入manifest资产列表。"
     }
   ],
   "baselines": [
