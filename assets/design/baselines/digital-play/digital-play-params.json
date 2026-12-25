@@ -1,0 +1,869 @@
+{
+  "schema": "digital-play-baseline/1",
+  "version": "2026-12-25.1",
+  "status": "基准示意：非定稿美术，非动作绑定数据，非产品/安全认证",
+  "maintainer": "手机DeepSeek",
+  "date": "2026-12-25",
+  "units": {
+    "length": "cm",
+    "time": "s",
+    "angle": "deg",
+    "image": "px"
+  },
+  "character": {
+    "age": "约10～11岁",
+    "height_cm": 140,
+    "face_age": "约7～8岁",
+    "hand_length_cm": [
+      15,
+      17
+    ],
+    "palm_width_cm": [
+      7,
+      8
+    ],
+    "standing_eye_height_cm": [
+      125,
+      130
+    ],
+    "sitting_eye_height_cm": [
+      98,
+      103
+    ],
+    "identity_reference": "HEAD-ARK55-01",
+    "outfit": "蓝白运动服、鲸鱼胸章、深蓝短裤、条纹袜、蓝白运动鞋"
+  },
+  "furniture": {
+    "existing_low_play_table": {
+      "desk_height_cm": 55,
+      "seat_height_cm": 30,
+      "use": "积木、木火车等既有低矮玩桌场景；历史画稿不改"
+    },
+    "computer_variant_proposal": {
+      "desk_height_cm": [
+        60,
+        64
+      ],
+      "seat_height_cm": 38,
+      "under_desk_clearance_cm": [
+        50,
+        55
+      ],
+      "style": "同一暖蜜色橡木套件：低对比宽木纹、圆润边缘、直方桌腿、微撇椅腿、H形横撑；不使用金属、塑料或滚轮办公椅",
+      "status": "建议较高尺寸变体，待家具规范维护者登记；若不采用，电脑场景改为矮桌加坐垫并重新核对膝部、肘部与视线"
+    },
+    "reference": "公开儿童桌椅建议：身高1.40～1.60 m，椅面约0.38 m、书桌约0.67 m、桌下空区约0.55 m；本项目取更适配140 cm角色和显示器的高度"
+  },
+  "devices": {
+    "smartphone": {
+      "height_cm": [
+        15.0,
+        16.3
+      ],
+      "width_cm": [
+        7.1,
+        7.8
+      ],
+      "thickness_cm": [
+        0.75,
+        0.9
+      ],
+      "weight_g": [
+        170,
+        210
+      ],
+      "screen_inch": [
+        6.1,
+        6.7
+      ],
+      "view_distance_cm": [
+        25,
+        35
+      ],
+      "hold": "双手托住机身两侧与下沿，双拇指在屏幕下半部操作；横屏时双手握两端，食指和中指在机身后侧承托"
+    },
+    "tablet": {
+      "width_cm": [
+        24.5,
+        25.8
+      ],
+      "height_cm": [
+        16.5,
+        17.8
+      ],
+      "thickness_cm": [
+        0.55,
+        0.7
+      ],
+      "with_kid_case_edge_cm": [
+        1.0,
+        1.5
+      ],
+      "weight_g": [
+        460,
+        500
+      ],
+      "screen_inch": [
+        10,
+        11
+      ],
+      "view_distance_cm": [
+        35,
+        50
+      ],
+      "stand_angle_deg": [
+        55,
+        75
+      ],
+      "hold": "触控用食指或中指，另一手轻扶边框；涂鸦时三指握笔，非握笔手扶边框或平放桌面"
+    },
+    "stylus": {
+      "length_cm": 16.5,
+      "diameter_cm": 0.9,
+      "grip": "拇指、食指、中指捏住笔身前三分之一，笔尖与屏幕约30～45度"
+    },
+    "tablet_stand": {
+      "base_width_cm": 18,
+      "base_depth_cm": 12,
+      "angle_deg": [
+        55,
+        75
+      ],
+      "note": "底座落在桌面，铰接清楚，平板不悬空"
+    },
+    "desktop_computer": {
+      "monitor_inch": [
+        24,
+        27
+      ],
+      "monitor_screen_width_cm": [
+        53,
+        60
+      ],
+      "monitor_screen_height_cm": [
+        30,
+        34
+      ],
+      "monitor_center_height_cm": [
+        98,
+        105
+      ],
+      "monitor_bottom_above_desk_cm": [
+        12,
+        15
+      ],
+      "view_distance_cm": [
+        50,
+        70
+      ]
+    },
+    "keyboard": {
+      "width_cm": [
+        36,
+        40
+      ],
+      "depth_cm": 13,
+      "thickness_cm": [
+        1.5,
+        3
+      ],
+      "home_row": "左手四指放主键区，拇指近空格；右手握鼠标"
+    },
+    "mouse": {
+      "length_cm": [
+        10,
+        11
+      ],
+      "width_cm": [
+        6,
+        6.5
+      ],
+      "grip": "右手掌心覆鼠标，食指中指在左右键，无名指小指在侧边"
+    },
+    "headphones": {
+      "headband_width_cm": [
+        14,
+        16
+      ],
+      "earcup_diameter_cm": [
+        7,
+        8
+      ],
+      "note": "包耳或压耳；头梁压头发外侧，耳罩不压脸颊和眼睛"
+    },
+    "gamepad": {
+      "width_cm": [
+        15.3,
+        16.5
+      ],
+      "height_cm": [
+        10,
+        10.5
+      ],
+      "depth_cm": [
+        6,
+        6.5
+      ],
+      "weight_g": [
+        260,
+        300
+      ],
+      "grip": "双手包握手柄两端，拇指在摇杆/按键，食指在肩键，中指可轻搭扳机"
+    },
+    "handheld_console": {
+      "width_cm": [
+        24,
+        24.2
+      ],
+      "height_cm": 10.2,
+      "thickness_cm": [
+        1.4,
+        2.8
+      ],
+      "screen_inch": 7,
+      "weight_g": [
+        300,
+        450
+      ],
+      "view_distance_cm": [
+        30,
+        40
+      ],
+      "grip": "双手握两端，拇指在摇杆/按键，食指在肩键"
+    },
+    "tv": {
+      "screen_inch": [
+        43,
+        50
+      ],
+      "width_cm": [
+        96,
+        110
+      ],
+      "height_cm": [
+        54,
+        62
+      ],
+      "center_height_cm": [
+        90,
+        105
+      ],
+      "view_distance_cm": [
+        150,
+        200
+      ],
+      "note": "薄边框、简单底座或壁挂；屏幕内为原创内容"
+    }
+  },
+  "scenes": [
+    {
+      "code": "phone-casual-game",
+      "device": "smartphone",
+      "activity": "双手捧着手机玩休闲小游戏",
+      "priority": "first-batch",
+      "loop_s": [
+        2.4,
+        3.6
+      ],
+      "screen": "鲸鱼泡泡",
+      "grip": "双手掌托两侧与下沿，双拇指在屏幕下半部交替点按或轻拖",
+      "gaze": "屏幕，距眼25～35 cm",
+      "emotion": "专注、自然微笑，开心时轻抬肩"
+    },
+    {
+      "code": "phone-landscape-game",
+      "device": "smartphone",
+      "activity": "横屏玩游戏，双手拇指自然操作",
+      "priority": "later",
+      "loop_s": [
+        2.4,
+        4.0
+      ],
+      "screen": "鲸鱼泡泡（横版）或彩带节拍",
+      "grip": "双手握两端，食指和中指在机身后侧承托，双拇指在左右下角",
+      "gaze": "屏幕，身体略前倾",
+      "emotion": "专注、期待、微笑"
+    },
+    {
+      "code": "phone-video",
+      "device": "smartphone",
+      "activity": "观看儿童动画及儿歌视频",
+      "priority": "low-cost",
+      "loop_s": [
+        3.0,
+        5.0
+      ],
+      "screen": "鲸鱼小剧场",
+      "grip": "双手持机或小支架，拇指轻点",
+      "gaze": "屏幕，眼神随画面移动",
+      "emotion": "放松、随画面微笑"
+    },
+    {
+      "code": "phone-music",
+      "device": "smartphone",
+      "activity": "听儿歌、切换歌曲，跟着音乐轻轻摇摆",
+      "priority": "low-cost",
+      "loop_s": [
+        2.4,
+        3.2
+      ],
+      "screen": "儿歌点唱机",
+      "grip": "一手持机，另一手拇指点切歌或暂停；头肩轻摆",
+      "gaze": "屏幕或轻闭眼",
+      "emotion": "放松微笑"
+    },
+    {
+      "code": "phone-cheer",
+      "device": "smartphone",
+      "activity": "玩到开心处露出笑容或轻轻欢呼",
+      "priority": "emotion-layer",
+      "loop_s": [
+        0.8,
+        1.2
+      ],
+      "screen": "沿用 phone-casual-game 或 phone-music",
+      "grip": "保持握机，不抛手机",
+      "gaze": "屏幕",
+      "emotion": "张口笑、肩微抬、身体轻弹2～3 cm"
+    },
+    {
+      "code": "tablet-touch-game",
+      "device": "tablet",
+      "activity": "使用触摸屏玩儿童益智游戏",
+      "priority": "low-cost",
+      "loop_s": [
+        2.4,
+        4.0
+      ],
+      "screen": "原创建智游戏：形状配对或路径拼图",
+      "grip": "食指或中指点击、拖动，另一手轻扶边框；平板在支架上或平放",
+      "gaze": "屏幕，距眼35～50 cm",
+      "emotion": "专注、偶尔微笑"
+    },
+    {
+      "code": "tablet-stylus-doodle",
+      "device": "tablet+stylus+tablet-stand",
+      "activity": "用触控笔涂鸦、画小鲸鱼及彩色图案",
+      "priority": "first-batch",
+      "loop_s": [
+        3.6,
+        4.8
+      ],
+      "screen": "小鲸鱼画板",
+      "grip": "三指握笔，非握笔手扶住平板边或放桌面；笔尖贴屏；平板支架约55～65度",
+      "gaze": "屏幕上的画线与笔尖",
+      "emotion": "专注、画完时开心"
+    },
+    {
+      "code": "tablet-ebook",
+      "device": "tablet",
+      "activity": "阅读电子绘本",
+      "priority": "low-cost",
+      "loop_s": [
+        4.0,
+        6.0
+      ],
+      "screen": "晚安小鲸鱼",
+      "grip": "手指轻扫翻页或点角落；平板在支架上或平放",
+      "gaze": "页面文字和插画间移动",
+      "emotion": "安静、温和微笑"
+    },
+    {
+      "code": "tablet-video",
+      "device": "tablet",
+      "activity": "观看动画片及儿童音乐节目",
+      "priority": "later",
+      "loop_s": [
+        3.0,
+        5.0
+      ],
+      "screen": "鲸鱼小剧场或原创儿童音乐节目",
+      "grip": "平板支架，双手轻放桌面或托腮",
+      "gaze": "屏幕",
+      "emotion": "专注、开心"
+    },
+    {
+      "code": "desktop-build-game",
+      "device": "desktop-computer",
+      "activity": "坐在符合角色身高的桌椅前玩积木建造游戏",
+      "priority": "first-batch",
+      "loop_s": [
+        2.4,
+        4.0
+      ],
+      "screen": "积木小屋",
+      "grip": "左手键盘 home row，右手鼠标；椅面约38 cm、桌面约60～64 cm；双脚落地",
+      "gaze": "显示器，距眼50～70 cm",
+      "emotion": "专注、期待、搭成时开心"
+    },
+    {
+      "code": "desktop-keyboard-mouse",
+      "device": "desktop-computer",
+      "activity": "自然使用键盘及鼠标",
+      "priority": "low-cost",
+      "loop_s": [
+        2.4,
+        4.0
+      ],
+      "screen": "任一原创游戏",
+      "grip": "左手手指落在主键区，右手掌心覆鼠标，食指中指在左右键；手腕不反折",
+      "gaze": "显示器",
+      "emotion": "专注、自然"
+    },
+    {
+      "code": "desktop-race-game",
+      "device": "desktop-computer",
+      "activity": "玩赛车等童趣电脑游戏",
+      "priority": "later",
+      "loop_s": [
+        2.4,
+        4.0
+      ],
+      "screen": "纸风车赛道",
+      "grip": "键盘方向键或少量键位，也可搭配鼠标；身体随转向轻摆",
+      "gaze": "显示器",
+      "emotion": "专注、紧张期待、开心"
+    },
+    {
+      "code": "desktop-sim-game",
+      "device": "desktop-computer",
+      "activity": "玩模拟经营等童趣游戏",
+      "priority": "later",
+      "loop_s": [
+        2.4,
+        4.0
+      ],
+      "screen": "海边小店",
+      "grip": "鼠标点选为主，左手可轻放键盘",
+      "gaze": "显示器",
+      "emotion": "专注、偶尔惊喜"
+    },
+    {
+      "code": "desktop-headphones-music",
+      "device": "desktop-computer+headphones",
+      "activity": "戴着耳机听儿歌",
+      "priority": "low-cost",
+      "loop_s": [
+        2.4,
+        3.2
+      ],
+      "screen": "原创儿歌点唱机或原创专辑封面",
+      "grip": "耳机包住耳朵，头梁压在头发外侧；双手自然放在键盘或桌面",
+      "gaze": "屏幕或半闭眼",
+      "emotion": "放松、轻摆头肩"
+    },
+    {
+      "code": "desktop-victory",
+      "device": "desktop-computer",
+      "activity": "游戏取得胜利时开心地举手欢呼",
+      "priority": "low-cost",
+      "loop_s": [
+        2.0,
+        2.4
+      ],
+      "screen": "原创胜利界面",
+      "grip": "双手离键向上举起或单手举起；椅子略后仰，双脚仍落地",
+      "gaze": "显示器",
+      "emotion": "张口笑、肩抬起、轻弹"
+    },
+    {
+      "code": "console-controller-tv",
+      "device": "game-console+gamepad+tv",
+      "activity": "双手握持无线游戏手柄，坐在电视前玩游戏",
+      "priority": "first-batch",
+      "loop_s": [
+        3.0,
+        5.0
+      ],
+      "screen": "纸风车赛道或轻松派对",
+      "grip": "双手包握手柄，双拇指落在摇杆或按键，食指在肩键；身体位于电视前，视距约1.5～2.0 m",
+      "gaze": "电视屏幕",
+      "emotion": "专注、期待、惊喜、开心"
+    },
+    {
+      "code": "console-handheld",
+      "device": "handheld-console",
+      "activity": "玩掌上游戏机",
+      "priority": "low-cost",
+      "loop_s": [
+        3.0,
+        4.8
+      ],
+      "screen": "纸云跳跃",
+      "grip": "双手握两端，拇指在摇杆/按键，食指在肩键；屏幕距眼30～40 cm",
+      "gaze": "掌机屏幕",
+      "emotion": "专注、期待、开心"
+    },
+    {
+      "code": "console-race",
+      "device": "game-console+gamepad+tv",
+      "activity": "玩赛车游戏",
+      "priority": "later",
+      "loop_s": [
+        3.0,
+        4.8
+      ],
+      "screen": "纸风车赛道",
+      "grip": "手柄摇杆和扳机操作，身体随车轻摆",
+      "gaze": "电视屏幕",
+      "emotion": "专注、紧张期待、开心"
+    },
+    {
+      "code": "console-platform",
+      "device": "game-console+gamepad+tv",
+      "activity": "玩平台跳跃游戏",
+      "priority": "later",
+      "loop_s": [
+        3.0,
+        4.8
+      ],
+      "screen": "纸云跳跃",
+      "grip": "拇指按键，上身前倾，手柄握持稳定",
+      "gaze": "电视屏幕",
+      "emotion": "专注、期待、惊喜"
+    },
+    {
+      "code": "console-party",
+      "device": "game-console+gamepad+tv",
+      "activity": "玩轻松的派对游戏",
+      "priority": "later",
+      "loop_s": [
+        3.0,
+        4.8
+      ],
+      "screen": "原创小游戏集合",
+      "grip": "手柄仍握在手中，笑、举手、轻晃身体",
+      "gaze": "电视屏幕或与电视画面呼应",
+      "emotion": "开心、互动"
+    },
+    {
+      "code": "console-motion",
+      "device": "game-console+tv",
+      "activity": "尝试体感游戏",
+      "priority": "later",
+      "loop_s": [
+        2.4,
+        4.8
+      ],
+      "screen": "原创体感节奏或平衡游戏",
+      "grip": "站立，双手持体感手柄或空手；小幅度摇摆、伸臂、踏步；周围留约1.5 m见方空间",
+      "gaze": "电视屏幕",
+      "emotion": "专注、开心、跃跃欲试"
+    },
+    {
+      "code": "console-rhythm",
+      "device": "game-console+gamepad或handheld-console或体感",
+      "activity": "音乐节奏游戏",
+      "priority": "later",
+      "loop_s": [
+        2.4,
+        4.8
+      ],
+      "screen": "彩带节拍",
+      "grip": "手柄、掌机或体感；随节拍轻轻摇摆",
+      "gaze": "屏幕",
+      "emotion": "专注、开心"
+    }
+  ],
+  "screen_concepts": [
+    {
+      "code": "whale-bubbles",
+      "name": "鲸鱼泡泡",
+      "type": "休闲配对/点点乐",
+      "elements": [
+        "圆润泡泡",
+        "鲸尾",
+        "星星",
+        "心形计分"
+      ],
+      "devices": [
+        "smartphone",
+        "tablet"
+      ]
+    },
+    {
+      "code": "whale-doodle",
+      "name": "小鲸鱼画板",
+      "type": "涂鸦/涂色",
+      "elements": [
+        "小鲸鱼线稿",
+        "六色色点",
+        "画笔粗细",
+        "撤销箭头",
+        "彩色涂鸦笔触"
+      ],
+      "devices": [
+        "tablet"
+      ]
+    },
+    {
+      "code": "block-cottage",
+      "name": "积木小屋",
+      "type": "积木建造",
+      "elements": [
+        "木色方积木",
+        "拱块",
+        "图纸卡片",
+        "小鲸鱼伙伴",
+        "搭起的小屋"
+      ],
+      "devices": [
+        "desktop-computer"
+      ]
+    },
+    {
+      "code": "paper-pinwheel-race",
+      "name": "纸风车赛道",
+      "type": "赛车",
+      "elements": [
+        "纸制玩具车",
+        "蜿蜒纸路",
+        "纸风车路标",
+        "终点旗"
+      ],
+      "devices": [
+        "desktop-computer",
+        "game-console"
+      ]
+    },
+    {
+      "code": "seaside-shop",
+      "name": "海边小店",
+      "type": "模拟经营",
+      "elements": [
+        "小柜台",
+        "贝壳",
+        "星星币",
+        "鲸鱼顾客",
+        "午后海边"
+      ],
+      "devices": [
+        "desktop-computer"
+      ]
+    },
+    {
+      "code": "paper-cloud-hop",
+      "name": "纸云跳跃",
+      "type": "平台跳跃",
+      "elements": [
+        "纸云平台",
+        "星星",
+        "小鲸鱼或纸偶角色"
+      ],
+      "devices": [
+        "handheld-console",
+        "game-console"
+      ]
+    },
+    {
+      "code": "ribbon-beat",
+      "name": "彩带节拍",
+      "type": "音乐节奏",
+      "elements": [
+        "三条柔和彩带轨道",
+        "圆形音符",
+        "节拍光点"
+      ],
+      "devices": [
+        "game-console",
+        "smartphone"
+      ]
+    },
+    {
+      "code": "songbox",
+      "name": "儿歌点唱机",
+      "type": "儿童音乐/儿歌",
+      "elements": [
+        "大播放键",
+        "歌曲卡片",
+        "音符",
+        "切换箭头",
+        "原创歌曲名"
+      ],
+      "devices": [
+        "smartphone",
+        "desktop-computer"
+      ]
+    },
+    {
+      "code": "goodnight-whale",
+      "name": "晚安小鲸鱼",
+      "type": "电子绘本",
+      "elements": [
+        "月夜",
+        "海浪",
+        "小鲸鱼",
+        "星星",
+        "翻页角标"
+      ],
+      "devices": [
+        "tablet"
+      ]
+    },
+    {
+      "code": "whale-theater",
+      "name": "鲸鱼小剧场",
+      "type": "儿童动画/儿歌视频",
+      "elements": [
+        "小鲸鱼",
+        "纸风车",
+        "木火车",
+        "原创字幕和片头"
+      ],
+      "devices": [
+        "smartphone",
+        "tablet"
+      ]
+    }
+  ],
+  "motion": {
+    "blink_interval_s": [
+      3,
+      5
+    ],
+    "blink_duration_s": [
+      0.12,
+      0.18
+    ],
+    "phone_tap_s": [
+      0.5,
+      0.8
+    ],
+    "phone_swipe_s": [
+      0.4,
+      0.6
+    ],
+    "phone_cheer_s": [
+      0.8,
+      1.2
+    ],
+    "tablet_tap_s": [
+      0.5,
+      0.8
+    ],
+    "stylus_stroke_s": [
+      0.8,
+      1.4
+    ],
+    "page_turn_s": [
+      0.6,
+      0.8
+    ],
+    "key_tap_s": [
+      0.2,
+      0.35
+    ],
+    "mouse_click_s": [
+      0.2,
+      0.3
+    ],
+    "desktop_victory_s": [
+      2.0,
+      2.4
+    ],
+    "head_sway_deg": [
+      3,
+      5
+    ],
+    "body_bounce_cm": [
+      2,
+      4
+    ],
+    "hair_cloth_lag_cm": [
+      1,
+      3
+    ],
+    "preview_frame_rate_min": 20,
+    "notes": "这是动作设计建议，不是最终绑定参数；每个场景需有自然进入、循环和回待机，循环首尾手/设备/屏幕状态一致"
+  },
+  "live2d": {
+    "master_px": [
+      1664,
+      2496
+    ],
+    "safe_top_percent": 8,
+    "safe_bottom_percent": 12,
+    "portrait_priority": [
+      "phone-casual-game",
+      "tablet-stylus-doodle",
+      "phone-music",
+      "tablet-touch-game"
+    ],
+    "wide_scene_recomposition": [
+      "desktop-build-game",
+      "desktop-headphones-music",
+      "console-controller-tv",
+      "console-handheld"
+    ],
+    "layers": [
+      "background",
+      "floor-shadow",
+      "furniture",
+      "device-body",
+      "screen-content",
+      "hair-ahoge",
+      "face-expression",
+      "torso",
+      "arms",
+      "hands-thumbs",
+      "clothing-badge",
+      "props",
+      "screen-light"
+    ],
+    "notes": "手机竖屏舞台优先；设备与手不合并成不可替换贴图；屏幕可独立贴图或面片；动作触发与参数名以宿主实际支持为准，不虚构接口"
+  },
+  "pixel": {
+    "frames": [
+      6,
+      12
+    ],
+    "notes": "先有对应Live2D美术与动作，再做像素；保留黑短发、呆毛、蓝白服、胸章、袜子鞋和四类设备轮廓；第一代像素与v1.0.0保留"
+  },
+  "naming": {
+    "baseline_dir": "assets/design/baselines/digital-play/",
+    "device_assets_dir": "assets/design/props/digital-play/<device>/",
+    "scene_dir": "assets/design/digital-play/<scene-code>/",
+    "source_dir": "source/digital-play/<scene-code>/",
+    "devices": [
+      "smartphone",
+      "tablet",
+      "stylus",
+      "tablet-stand",
+      "desktop-computer",
+      "keyboard",
+      "mouse",
+      "headphones",
+      "game-console",
+      "gamepad",
+      "handheld-console",
+      "tv"
+    ],
+    "examples": [
+      "smartphone-body.png",
+      "smartphone-screen-casual-game.png",
+      "gamepad-body.png",
+      "tablet-stylus-doodle-master.png"
+    ]
+  },
+  "references": [
+    "docs/CHARACTER.md",
+    "docs/ART-STYLE.md",
+    "docs/FURNITURE-STYLE.md",
+    "docs/TRAMPOLINE.md",
+    "docs/KIDDIE-RIDE.md",
+    "docs/PHASE-TWO-BOARD.md",
+    "docs/PROJECT-TIMELINE.md",
+    "docs/NAMING.md",
+    "https://www.ykhospital.com.cn/Html/News/Articles/1155.html",
+    "https://www.nintendo.com/sg/hardware/switch/modal/specs/body_oled.html",
+    "https://learn.microsoft.com/nl-nl/archive/blogs/xboxjapanblog/wireless-controller-phantom-black",
+    "https://www.samsung.com/my/tablets/galaxy-tab-s11/buy/",
+    "https://www.gsmarena.com/compare.php3?idPhone1=13269&idPhone2=13291&idPhone3=12541"
+  ],
+  "limits": [
+    "外部尺寸只用于数量级参考，不代表品牌合作、推荐或认证",
+    "设备尺寸、桌椅高度、视距和动作节奏为绘本示意值，最终以角色140 cm尺度、画面构图和确认后的设备参考为准",
+    "本文件不替代原画、分层、动作、Live2D模型、正式客户端验收或用户逐图审美确认",
+    "电脑桌椅较高尺寸变体是建议，待家具规范维护者确认"
+  ]
+}
