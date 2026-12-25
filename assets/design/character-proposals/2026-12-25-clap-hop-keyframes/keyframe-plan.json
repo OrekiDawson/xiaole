@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "baseline": "HEAD-ARK55-01",
+  "coordinates": "裁切生成的单帧 PNG 像素，从左上起。锚点为人工目测位置，后续绑定时可微调。",
+  "sequences": {
+    "clap_step": [
+      {
+        "phase": "prepare",
+        "source_commit": "05474b9",
+        "source_file": "assets/design/character-proposals/2026-12-25-clap-step/xiaojingtong-clap-step-01.png"
+      },
+      {
+        "phase": "contact",
+        "frame": "clap-contact"
+      },
+      {
+        "phase": "release",
+        "frame": "clap-recovery"
+      },
+      {
+        "phase": "settle",
+        "input": "沿用准备姿势的支撑脚位置，右脚鞋跟回到地面后再回待机；本轮无独立收势图。"
+      }
+    ],
+    "happy_hop": [
+      {
+        "phase": "takeoff",
+        "frame": "hop-takeoff"
+      },
+      {
+        "phase": "airborne",
+        "source_commit": "9e18b6e",
+        "source_file": "assets/design/character-proposals/2026-12-25-happy-hop/xiaojingtong-happy-hop-01.png"
+      },
+      {
+        "phase": "landing",
+        "frame": "hop-landing"
+      }
+    ]
+  },
+  "frames": {
+    "clap-contact": {
+      "file": "frames/clap-contact.png",
+      "sheet": "clap-contact-recovery.png",
+      "crop_xyxy": [
+        0,
+        0,
+        1248,
+        1664
+      ],
+      "dimensions": [
+        1248,
+        1664
+      ],
+      "anchors": {
+        "palms_touch": [
+          463,
+          577
+        ],
+        "left_support_sole": [
+          447,
+          1547
+        ],
+        "right_toe": [
+          803,
+          1534
+        ],
+        "left_wrist": [
+          421,
+          642
+        ],
+        "right_wrist": [
+          536,
+          640
+        ]
+      },
+      "review_note": "双掌相遇，画面左鞋承重、右鞋前掌点地。"
+    },
+    "clap-recovery": {
+      "file": "frames/clap-recovery.png",
+      "sheet": "clap-contact-recovery.png",
+      "crop_xyxy": [
+        1248,
+        0,
+        2496,
+        1664
+      ],
+      "dimensions": [
+        1248,
+        1664
+      ],
+      "anchors": {
+        "left_palm": [
+          400,
+          593
+        ],
+        "right_palm": [
+          517,
+          593
+        ],
+        "left_support_sole": [
+          471,
+          1550
+        ],
+        "right_toe": [
+          798,
+          1534
+        ],
+        "left_wrist": [
+          403,
+          650
+        ],
+        "right_wrist": [
+          541,
+          647
+        ]
+      },
+      "review_note": "手掌已分开。画面右鞋仍是点地位，不能当作鞋跟已落地的收势。"
+    },
+    "hop-takeoff": {
+      "file": "frames/hop-takeoff.png",
+      "sheet": "hop-takeoff-landing.png",
+      "crop_xyxy": [
+        0,
+        0,
+        1380,
+        1584
+      ],
+      "dimensions": [
+        1380,
+        1584
+      ],
+      "anchors": {
+        "left_forefoot": [
+          531,
+          1452
+        ],
+        "right_forefoot": [
+          848,
+          1467
+        ],
+        "left_ankle": [
+          581,
+          1317
+        ],
+        "right_ankle": [
+          827,
+          1317
+        ]
+      },
+      "review_note": "双脚接近地面，画面左跟抬起，右脚角度较正，右跟抬起量不明确；用作推地起跳参考。"
+    },
+    "hop-landing": {
+      "file": "frames/hop-landing.png",
+      "sheet": "hop-takeoff-landing.png",
+      "crop_xyxy": [
+        1435,
+        0,
+        2816,
+        1584
+      ],
+      "dimensions": [
+        1381,
+        1584
+      ],
+      "anchors": {
+        "left_sole": [
+          551,
+          1458
+        ],
+        "right_sole": [
+          786,
+          1470
+        ],
+        "left_knee": [
+          551,
+          1121
+        ],
+        "right_knee": [
+          730,
+          1147
+        ]
+      },
+      "review_note": "双膝屈曲，左右鞋都回到地面的接触影。"
+    }
+  }
+}
