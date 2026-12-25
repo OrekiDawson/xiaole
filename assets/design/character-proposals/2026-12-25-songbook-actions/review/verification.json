@@ -1,0 +1,290 @@
+{
+  "schema": "songbook-actions-verification/v1",
+  "task": "t2ti40",
+  "source": {
+    "file": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-seedream55-songbook-candidate-01.png",
+    "sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
+    "size_wh": [
+      1664,
+      2496
+    ]
+  },
+  "mouth_layers": {
+    "manifest": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-songbook-mouth/manifest.json",
+    "manifest_sha256": "7e8d24c12a580afb62e3fa1a3178d076ece57ceaab3129cc6bf58073b8559345",
+    "task": "tmnbs1",
+    "half": "60818cb16fc18d5f31306d4617d9285569a2c345ee6a4fe6007b4773bd21d8d6",
+    "closed": "6f5f79ae916e43586f405a45be82a9257c890ec760a0f8352d7dd698593ce038"
+  },
+  "live2d_core": {
+    "package": "v1.2.0-rc.1",
+    "commit": "f4820865891832237a050684b670006130dc1d14",
+    "existing_parameters": [
+      "ParamAngleZ",
+      "ParamEyeLOpen",
+      "ParamEyeROpen",
+      "ParamAngleX",
+      "ParamAngleY",
+      "ParamBodyAngleX",
+      "ParamBodyAngleY",
+      "ParamBodyAngleZ",
+      "ParamBreath",
+      "ParamEyeBallX",
+      "ParamEyeBallY",
+      "ParamEyeSmile",
+      "ParamMouthOpenY",
+      "ParamMouthForm",
+      "ParamBrowLY",
+      "ParamBrowRY",
+      "ParamBrowLAngle",
+      "ParamBrowRAngle",
+      "ParamWaveArm",
+      "ParamWorkTablet"
+    ],
+    "target_expressions": [
+      "singing_joy",
+      "soft_smile"
+    ],
+    "target_actions": [
+      "hum_soft",
+      "cozy_idle"
+    ],
+    "note": "参数名称与范围沿用 v1.2.0-rc.1 的 20 个核心参数；本包的 2.5D 预演不是 Live2D 绑定。"
+  },
+  "actions": {
+    "reading": {
+      "duration_s": 3.6,
+      "loop": false,
+      "fps": 10,
+      "preview_file": "review/reading.gif",
+      "start_pose": "base",
+      "end_pose": "reading_pose",
+      "mouth_states": {
+        "open": 6,
+        "half": 2,
+        "closed": 29
+      }
+    },
+    "look_up": {
+      "duration_s": 2.8,
+      "loop": false,
+      "fps": 10,
+      "preview_file": "review/look-up.gif",
+      "start_pose": "reading_pose",
+      "end_pose": "base",
+      "mouth_states": {
+        "open": 16,
+        "half": 2,
+        "closed": 11
+      }
+    },
+    "singing": {
+      "duration_s": 4.8,
+      "loop": true,
+      "fps": 10,
+      "preview_file": "review/singing.gif",
+      "start_pose": "base",
+      "end_pose": "base",
+      "mouth_states": {
+        "open": 12,
+        "half": 24,
+        "closed": 12
+      }
+    }
+  },
+  "sequence": {
+    "id": "read_look_sing",
+    "title": "读谱 → 抬眼 → 哼唱",
+    "file": "review/read-look-sing.gif",
+    "actions": [
+      "reading",
+      "look_up",
+      "singing"
+    ],
+    "duration_s": 11.2,
+    "fps": 10,
+    "loop": false,
+    "note": "读谱去掉末帧（0–3.5，共 36 帧）接抬眼；抬眼去掉末帧（0–2.7，共 28 帧）接哼唱循环完整 48 帧（0–4.7）；合计 112 帧、11.2 秒。"
+  },
+  "gifs": {
+    "reading.gif": {
+      "frames": 22,
+      "total_ms": 3700,
+      "frame_ms": [
+        100,
+        600,
+        1100
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    },
+    "look-up.gif": {
+      "frames": 15,
+      "total_ms": 2900,
+      "frame_ms": [
+        100,
+        700,
+        900
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    },
+    "singing.gif": {
+      "frames": 48,
+      "total_ms": 4800,
+      "frame_ms": [
+        100
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    }
+  },
+  "sequence_gif": {
+    "file": "read-look-sing.gif",
+    "raw_render_frames": 112,
+    "gif_frames": 83,
+    "total_ms": 11200
+  },
+  "checks": [
+    {
+      "name": "计划存在、schema 与任务号正确",
+      "status": "PASS",
+      "detail": "schema=songbook-actions/v1，task=t2ti40"
+    },
+    {
+      "name": "歌本底稿存在且 SHA-256/尺寸与计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-seedream55-songbook-candidate-01.png，SHA-256 21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7"
+    },
+    {
+      "name": "嘴型清单存在、哈希一致且引用同一底稿",
+      "status": "PASS",
+      "detail": "清单 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-songbook-mouth/manifest.json，SHA-256 7e8d24c12a580afb62e3fa1a3178d076ece57ceaab3129cc6bf58073b8559345，task=tmnbs1"
+    },
+    {
+      "name": "嘴型 half/closed 文件哈希与计划和嘴型清单一致",
+      "status": "PASS",
+      "detail": "half: 相符；closed: 相符"
+    },
+    {
+      "name": "Live2D 核心参数名称、范围与 v1.2.0-rc.1 模型一致",
+      "status": "PASS",
+      "detail": "模型参数 20 个，计划参数 20 个"
+    },
+    {
+      "name": "计划引用的 Live2D 哼唱/微笑动作与表情在 v1.2.0-rc.1 中存在",
+      "status": "PASS",
+      "detail": "动作 ['cozy_idle', 'hum_soft']，表情 ['singing_joy', 'soft_smile']"
+    },
+    {
+      "name": "区域、遮罩、pivot 引用完整且遮罩未越过全幅",
+      "status": "PASS",
+      "detail": "无异常"
+    },
+    {
+      "name": "区域父级链无环",
+      "status": "PASS",
+      "detail": "upper_body->None；head->upper_body；book_hands->upper_body"
+    },
+    {
+      "name": "三条动作与预览文件集合正确",
+      "status": "PASS",
+      "detail": "reading -> review/reading.gif；look_up -> review/look-up.gif；singing -> review/singing.gif"
+    },
+    {
+      "name": "动作轨道时间、目标、参数范围与循环闭合合法",
+      "status": "PASS",
+      "detail": "无异常"
+    },
+    {
+      "name": "读谱、抬眼、哼唱的起点/终点/回环与共享姿态一致，可自然衔接",
+      "status": "PASS",
+      "detail": "reading 起点=相符；reading 终点=相符；look_up 起点=相符；look_up 终点=相符；singing 起点=相符；singing 回环=相符"
+    },
+    {
+      "name": "读谱动作收束到 reading_pose、抬眼动作从 reading_pose 回到 base",
+      "status": "PASS",
+      "detail": "reading: base -> reading_pose；look_up: reading_pose -> base；singing: base -> base"
+    },
+    {
+      "name": "读谱时头与视线向下、抬眼时头与视线向上",
+      "status": "PASS",
+      "detail": "reading 终点 head.rotate=6.5，ParamAngleY=-6.0，ParamEyeBallY=-0.45；look_up ParamAngleY -6.0->0，ParamEyeBallY -0.45->0"
+    },
+    {
+      "name": "三条动作都出现张口、半闭与闭合，读谱收口、抬眼开口",
+      "status": "PASS",
+      "detail": "reading: {'open': 6, 'half': 2, 'closed': 29}；look_up: {'open': 16, 'half': 2, 'closed': 11}；singing: {'open': 12, 'half': 24, 'closed': 12}；reading 终点=closed，look_up 起点=closed、终点=open"
+    },
+    {
+      "name": "连续表演序列按 reading → look_up → singing，共 11.2 秒",
+      "status": "PASS",
+      "detail": "actions=['reading', 'look_up', 'singing']，duration=11.2，fps=10"
+    },
+    {
+      "name": "读谱→抬眼、抬眼→哼唱同姿态；哼唱循环首尾逐像素一致",
+      "status": "PASS",
+      "detail": "reading 终点 vs look_up 起点: 一致；look_up 终点 vs singing 起点: 一致；singing t=0 vs t=4.8: 一致"
+    },
+    {
+      "name": "闭合嘴型层实际进入成片，张口时使用原图不叠层",
+      "status": "PASS",
+      "detail": "闭合帧与无嘴型层渲染的差异 bbox=(192, 164, 242, 207)；张口帧差异 bbox=None"
+    },
+    {
+      "name": "关键姿势图为 1044×1414 RGB PNG",
+      "status": "PASS",
+      "detail": "1044×1414 RGB"
+    },
+    {
+      "name": "嘴型与头部校样为 1776×652 RGB PNG",
+      "status": "PASS",
+      "detail": "1776×652 RGB"
+    },
+    {
+      "name": "三条动作 GIF 的尺寸、时长、循环与帧时长正确",
+      "status": "PASS",
+      "detail": "reading.gif: {'frames': 22, 'total_ms': 3700, 'frame_ms': [100, 600, 1100], 'size': [520, 780], 'loop': 0}；look-up.gif: {'frames': 15, 'total_ms': 2900, 'frame_ms': [100, 700, 900], 'size': [520, 780], 'loop': 0}；singing.gif: {'frames': 48, 'total_ms': 4800, 'frame_ms': [100], 'size': [520, 780], 'loop': 0}"
+    },
+    {
+      "name": "连续表演序列按计划渲染 112 帧（GIF 编码会合并相同帧）",
+      "status": "PASS",
+      "detail": "原始渲染帧 112，目标 112"
+    },
+    {
+      "name": "连续表演 GIF 总时长 11.2 秒、520×780、loop=0",
+      "status": "PASS",
+      "detail": "83 帧，总时长 11200 ms，520×780，loop=0"
+    },
+    {
+      "name": "本包没有音乐或歌词文件，保持无声预演",
+      "status": "PASS",
+      "detail": "音频文件 无"
+    },
+    {
+      "name": "README 写清读谱、抬眼、哼唱、嘴型层、接入与限制",
+      "status": "PASS",
+      "detail": "README 存在"
+    }
+  ],
+  "summary": {
+    "pass": 24,
+    "fail": 0
+  },
+  "limitations": [
+    "本包是三条可编辑轨道和 2.5D 无声预演，不是 Live2D 绑定、moc3 或客户端成品。",
+    "嘴部 half/closed 来自 tmnbs1 局部层；眼睛、头发、服饰、书页与背景不改，也不做眨眼替换。",
+    "读谱与抬眼的瞳孔移动只交 ParamEyeBallX/Y 轨道；预演没有移动瞳孔，正式绑定以模型参数与眼睑层实现。",
+    "精修歌本页分支 b9ecb8c 尚未到 origin；本包以原始候选为底稿，合入后需换源复跑。",
+    "未在实体扬声器、DSH Go 客户端或伙伴小屋中验证；未做用户最终审美确认。"
+  ]
+}
