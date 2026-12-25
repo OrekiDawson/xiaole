@@ -1,0 +1,437 @@
+{
+  "schema": "ride-musicbox-beats/v1",
+  "title": "小鲸童摇摇车·原创八音盒节拍",
+  "generator": "generate_ride_musicbox.py",
+  "source_motion": {
+    "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-motion-study/review/kiddie-ride-d2-motion-study.json",
+    "sha256": "db7ea3242459deab575b04cab8368b087be7a149fd324d3fdd828c7ff432987d",
+    "fps": 10,
+    "frame_count": 73,
+    "duration_s": 7.2,
+    "steady_period_s": 2.4,
+    "stages_s": [
+      0,
+      2.4,
+      4.8,
+      7.2
+    ],
+    "steady_window_s": [
+      2.4,
+      4.8
+    ],
+    "steady_frames": [
+      24,
+      48
+    ]
+  },
+  "tempo": {
+    "bpm": 100.0,
+    "beat_s": 0.6,
+    "eighth_note_s": 0.3,
+    "meter": "4/4",
+    "beats_per_loop": 4,
+    "loop_s": 2.4,
+    "crank_quarter_turns_per_loop": 4,
+    "crank_degrees_per_beat": 90.0
+  },
+  "audio": {
+    "sample_rate": 44100,
+    "channels": 2,
+    "bits_per_sample": 16,
+    "loop": {
+      "file": "ride-musicbox-loop.wav",
+      "peak_dbfs": -1.412,
+      "rms_dbfs": -14.743,
+      "frames_per_channel": 105840,
+      "duration_s": 2.4,
+      "seamless": true
+    },
+    "motion": {
+      "file": "ride-musicbox-motion-7s2.wav",
+      "repeats": 3,
+      "peak_dbfs": -1.412,
+      "rms_dbfs": -14.743,
+      "frames_per_channel": 317520,
+      "duration_s": 7.2,
+      "timeline_note": "与源运动 JSON 的 0–7.2 秒时间轴对齐；源 GIF 首尾另有 750 ms 停留，因此不按 GIF 播放时长做音画同步。"
+    }
+  },
+  "loop_schedule": {
+    "loop_start_motion_t_s": 2.4,
+    "loop_end_motion_t_s": 4.8,
+    "beats": [
+      {
+        "beat": 1,
+        "loop_t_s": 0.0,
+        "motion_t_s": 2.4,
+        "motion_frame": 24,
+        "phase_deg": 210.0,
+        "body_pitch_deg": -1.721549,
+        "crank_turn": 0.0,
+        "accent": "strong"
+      },
+      {
+        "beat": 2,
+        "loop_t_s": 0.6,
+        "motion_t_s": 3.0,
+        "motion_frame": 30,
+        "phase_deg": 300.0,
+        "body_pitch_deg": -2.676924,
+        "crank_turn": 0.25,
+        "accent": "weak"
+      },
+      {
+        "beat": 3,
+        "loop_t_s": 1.2,
+        "motion_t_s": 3.6,
+        "motion_frame": 36,
+        "phase_deg": 390.0,
+        "body_pitch_deg": 1.266762,
+        "crank_turn": 0.5,
+        "accent": "strong"
+      },
+      {
+        "beat": 4,
+        "loop_t_s": 1.8,
+        "motion_t_s": 4.2,
+        "motion_frame": 42,
+        "phase_deg": 480.0,
+        "body_pitch_deg": 2.524375,
+        "crank_turn": 0.75,
+        "accent": "weak"
+      }
+    ],
+    "eighth_notes": [
+      {
+        "eighth": 1,
+        "loop_t_s": 0.0,
+        "motion_t_s": 2.4,
+        "motion_frame": 24,
+        "phase_deg": 210.0,
+        "body_pitch_deg": -1.721549
+      },
+      {
+        "eighth": 2,
+        "loop_t_s": 0.3,
+        "motion_t_s": 2.7,
+        "motion_frame": 27,
+        "phase_deg": 255.0,
+        "body_pitch_deg": -2.910778
+      },
+      {
+        "eighth": 3,
+        "loop_t_s": 0.6,
+        "motion_t_s": 3.0,
+        "motion_frame": 30,
+        "phase_deg": 300.0,
+        "body_pitch_deg": -2.676924
+      },
+      {
+        "eighth": 4,
+        "loop_t_s": 0.9,
+        "motion_t_s": 3.3,
+        "motion_frame": 33,
+        "phase_deg": 345.0,
+        "body_pitch_deg": -1.061801
+      },
+      {
+        "eighth": 5,
+        "loop_t_s": 1.2,
+        "motion_t_s": 3.6,
+        "motion_frame": 36,
+        "phase_deg": 390.0,
+        "body_pitch_deg": 1.266762
+      },
+      {
+        "eighth": 6,
+        "loop_t_s": 1.5,
+        "motion_t_s": 3.9,
+        "motion_frame": 39,
+        "phase_deg": 435.0,
+        "body_pitch_deg": 2.869969
+      },
+      {
+        "eighth": 7,
+        "loop_t_s": 1.8,
+        "motion_t_s": 4.2,
+        "motion_frame": 42,
+        "phase_deg": 480.0,
+        "body_pitch_deg": 2.524375
+      },
+      {
+        "eighth": 8,
+        "loop_t_s": 2.1,
+        "motion_t_s": 4.5,
+        "motion_frame": 45,
+        "phase_deg": 525.0,
+        "body_pitch_deg": 0.490971
+      }
+    ]
+  },
+  "melody": [
+    {
+      "voice": "melody",
+      "t_s": 0.0,
+      "midi": 72,
+      "note": "C5",
+      "frequency_hz": 523.2511,
+      "velocity": 0.95,
+      "pan": -0.15
+    },
+    {
+      "voice": "melody",
+      "t_s": 0.3,
+      "midi": 76,
+      "note": "E5",
+      "frequency_hz": 659.2551,
+      "velocity": 0.72,
+      "pan": 0.1
+    },
+    {
+      "voice": "melody",
+      "t_s": 0.6,
+      "midi": 79,
+      "note": "G5",
+      "frequency_hz": 783.9909,
+      "velocity": 0.82,
+      "pan": -0.1
+    },
+    {
+      "voice": "melody",
+      "t_s": 0.9,
+      "midi": 84,
+      "note": "C6",
+      "frequency_hz": 1046.5023,
+      "velocity": 0.78,
+      "pan": 0.15
+    },
+    {
+      "voice": "melody",
+      "t_s": 1.2,
+      "midi": 83,
+      "note": "B5",
+      "frequency_hz": 987.7666,
+      "velocity": 0.9,
+      "pan": 0.2
+    },
+    {
+      "voice": "melody",
+      "t_s": 1.5,
+      "midi": 86,
+      "note": "D6",
+      "frequency_hz": 1174.6591,
+      "velocity": 0.72,
+      "pan": -0.05
+    },
+    {
+      "voice": "melody",
+      "t_s": 1.8,
+      "midi": 79,
+      "note": "G5",
+      "frequency_hz": 783.9909,
+      "velocity": 0.82,
+      "pan": 0.1
+    },
+    {
+      "voice": "melody",
+      "t_s": 2.1,
+      "midi": 74,
+      "note": "D5",
+      "frequency_hz": 587.3295,
+      "velocity": 0.78,
+      "pan": -0.1
+    },
+    {
+      "voice": "bass",
+      "t_s": 0.0,
+      "midi": 60,
+      "note": "C4",
+      "frequency_hz": 261.6256,
+      "velocity": 0.55,
+      "pan": 0.0
+    },
+    {
+      "voice": "bass",
+      "t_s": 1.2,
+      "midi": 55,
+      "note": "G3",
+      "frequency_hz": 195.9977,
+      "velocity": 0.58,
+      "pan": 0.0
+    },
+    {
+      "voice": "inner",
+      "t_s": 0.0,
+      "midi": 67,
+      "note": "G4",
+      "frequency_hz": 391.9954,
+      "velocity": 0.3,
+      "pan": -0.35
+    },
+    {
+      "voice": "inner",
+      "t_s": 1.2,
+      "midi": 71,
+      "note": "B4",
+      "frequency_hz": 493.8833,
+      "velocity": 0.32,
+      "pan": 0.35
+    },
+    {
+      "voice": "inner",
+      "t_s": 1.8,
+      "midi": 74,
+      "note": "D5",
+      "frequency_hz": 587.3295,
+      "velocity": 0.26,
+      "pan": 0.25
+    }
+  ],
+  "motion_schedule": {
+    "duration_s": 7.2,
+    "loop_boundaries_s": [
+      0.0,
+      2.4,
+      4.8,
+      7.2
+    ],
+    "steady_window_s": [
+      2.4,
+      4.8
+    ],
+    "steady_loop_index": 1,
+    "steady_beats": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "beats": [
+      {
+        "beat": 1,
+        "t_s": 0.0,
+        "motion_frame": 0,
+        "loop_index": 0,
+        "loop_beat": 1,
+        "phase_deg": 30.0,
+        "body_pitch_deg": 1.266762,
+        "crank_quarter_turn_aligned": false
+      },
+      {
+        "beat": 2,
+        "t_s": 0.6,
+        "motion_frame": 6,
+        "loop_index": 0,
+        "loop_beat": 2,
+        "phase_deg": 34.921875,
+        "body_pitch_deg": 1.506828,
+        "crank_quarter_turn_aligned": false
+      },
+      {
+        "beat": 3,
+        "t_s": 1.2,
+        "motion_frame": 12,
+        "loop_index": 0,
+        "loop_beat": 3,
+        "phase_deg": 63.75,
+        "body_pitch_deg": 2.622337,
+        "crank_quarter_turn_aligned": false
+      },
+      {
+        "beat": 4,
+        "t_s": 1.8,
+        "motion_frame": 18,
+        "loop_index": 0,
+        "loop_beat": 4,
+        "phase_deg": 124.921875,
+        "body_pitch_deg": 2.362615,
+        "crank_quarter_turn_aligned": false
+      },
+      {
+        "beat": 5,
+        "t_s": 2.4,
+        "motion_frame": 24,
+        "loop_index": 1,
+        "loop_beat": 1,
+        "phase_deg": 210.0,
+        "body_pitch_deg": -1.721549,
+        "crank_quarter_turn_aligned": true
+      },
+      {
+        "beat": 6,
+        "t_s": 3.0,
+        "motion_frame": 30,
+        "loop_index": 1,
+        "loop_beat": 2,
+        "phase_deg": 300.0,
+        "body_pitch_deg": -2.676924,
+        "crank_quarter_turn_aligned": true
+      },
+      {
+        "beat": 7,
+        "t_s": 3.6,
+        "motion_frame": 36,
+        "loop_index": 1,
+        "loop_beat": 3,
+        "phase_deg": 390.0,
+        "body_pitch_deg": 1.266762,
+        "crank_quarter_turn_aligned": true
+      },
+      {
+        "beat": 8,
+        "t_s": 4.2,
+        "motion_frame": 42,
+        "loop_index": 1,
+        "loop_beat": 4,
+        "phase_deg": 480.0,
+        "body_pitch_deg": 2.524375,
+        "crank_quarter_turn_aligned": true
+      },
+      {
+        "beat": 9,
+        "t_s": 4.8,
+        "motion_frame": 48,
+        "loop_index": 2,
+        "loop_beat": 1,
+        "phase_deg": 570.0,
+        "body_pitch_deg": -1.721549,
+        "crank_quarter_turn_aligned": false
+      },
+      {
+        "beat": 10,
+        "t_s": 5.4,
+        "motion_frame": 54,
+        "loop_index": 2,
+        "loop_beat": 2,
+        "phase_deg": 655.078125,
+        "body_pitch_deg": -2.774047,
+        "crank_quarter_turn_aligned": false
+      },
+      {
+        "beat": 11,
+        "t_s": 6.0,
+        "motion_frame": 60,
+        "loop_index": 2,
+        "loop_beat": 3,
+        "phase_deg": 716.25,
+        "body_pitch_deg": -0.500285,
+        "crank_quarter_turn_aligned": false
+      },
+      {
+        "beat": 12,
+        "t_s": 6.6,
+        "motion_frame": 66,
+        "loop_index": 2,
+        "loop_beat": 4,
+        "phase_deg": 745.078125,
+        "body_pitch_deg": 1.01786,
+        "crank_quarter_turn_aligned": false
+      }
+    ],
+    "note": "仅稳定段 2.4–4.8 秒的拍点与曲柄每 90° 对齐；启动和减速段节拍仍为 100 BPM，但机械相位不匀速。"
+  },
+  "verification": {
+    "file": "ride-musicbox-verification.json",
+    "note": "时长、峰值、循环接缝与拍点对齐的独立检查见该文件。"
+  }
+}
