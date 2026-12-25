@@ -64,7 +64,7 @@
 
 侧面的小面板上有投币口和按钮，空座舱里能看清蓝色坐垫和脚台。
 
-这是经典汽车摇摇车的骑乘候选。摇摆机构与动作仍待验证。[查看同款空车与制作记录](assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/README.md) · [儿童乐园设计](docs/儿童乐园.md)
+这是经典汽车摇摇车的骑乘候选。摇摆机构与动作仍待验证。[查看空车和骑乘的制作记录](assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/README.md) · [儿童乐园设计](docs/儿童乐园.md)
 
 ## 雨天和生日穿什么
 
@@ -97,14 +97,14 @@
   </a>
 </p>
 
-[布丁和曲奇的生活姿态](docs/布丁和曲奇.md) · [猫窝与星星毛毯](assets/design/布丁和曲奇/猫窝与星星毛毯.md) · [两只猫的动作预演](assets/design/character-proposals/2026-12-25-pet-cats-life-pose/actions-v1/README.md)
+[布丁和曲奇的生活姿态](docs/布丁和曲奇.md) · [猫窝与星星毛毯](assets/design/布丁和曲奇/猫窝与星星毛毯.md) · [两只猫的动作预演](docs/布丁和曲奇.md#猫咪动作预演)
 
 <details>
 <summary>看看布丁睡觉时的呼吸</summary>
 
 <p align="center">
-  <a href="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/actions-v1/README.md">
-    <img src="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/actions-v1/xiaole-pudding-sleep-breath-v1.webp" width="280" alt="布丁蜷睡时肩背轻轻起伏，3 秒无声动作预演">
+  <a href="docs/布丁和曲奇.md#猫咪动作预演">
+    <img src="assets/design/布丁和曲奇/布丁午睡呼吸-预演.webp" width="280" alt="布丁蜷睡时肩背轻轻起伏，3 秒无声动作预演">
   </a>
 </p>
 
@@ -114,7 +114,7 @@
 
 ## 更多童年故事
 
-小乐还喜欢木头小火车、积木和儿歌。玩累了，他会抱着毛绒鲸鱼坐一会儿，眼皮一点点沉下去。[抱鲸鱼的无声动作预演](assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v2/README.md)已经能看到眨眼、抚摸和困倦点头。绘本短片还在积累原画与动作素材。
+小乐还喜欢木头小火车、积木和儿歌。玩累了，他会抱着毛绒鲸鱼坐一会儿，眼皮一点点沉下去。[抱鲸鱼的无声动作预演记录](assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v2/README.md)已经能看到眨眼、抚摸和困倦点头。绘本短片还在积累原画与动作素材。
 
 <p align="center">
   <a href="assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png">

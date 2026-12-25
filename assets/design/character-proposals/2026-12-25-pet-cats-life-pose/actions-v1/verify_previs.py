@@ -14,6 +14,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from build_previs import loop_path
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[4]
 
@@ -58,7 +60,7 @@ def main() -> None:
     loops = []
     for loop in report["loops"]:
         src = REPO / loop["source"]
-        webp = HERE / f"{loop['stem']}.webp"
+        webp = loop_path(loop["stem"])
         checks.append({"name": f"{loop['name']} 来源存在", "status": "PASS" if src.is_file() else "FAIL",
                        "detail": str(src.relative_to(REPO))})
         actual_hash = sha256(src) if src.is_file() else None

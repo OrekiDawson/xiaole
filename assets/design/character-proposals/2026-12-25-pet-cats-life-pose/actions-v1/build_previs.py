@@ -23,6 +23,14 @@ SOURCES = {
 }
 
 
+def loop_path(stem: str) -> Path:
+    preview_names = {
+        "xiaole-pudding-sleep-breath-v1": "布丁午睡呼吸-预演.webp",
+        "xiaole-cookie-chair-breath-tail-v1": "曲奇呼吸与摆尾-预演.webp",
+    }
+    return REPO / "assets/design/布丁和曲奇" / preview_names[stem]
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -133,7 +141,7 @@ def make_frames(base: Image.Image, spec: dict) -> list[Image.Image]:
 
 def save_loop(frames: list[Image.Image], stem: str, fps: int) -> None:
     duration_ms = int(round(1000 / fps))
-    frames[0].save(HERE / f"{stem}.webp", save_all=True, append_images=frames[1:],
+    frames[0].save(loop_path(stem), save_all=True, append_images=frames[1:],
                    duration=duration_ms, loop=0, quality=88, method=6)
 
 
