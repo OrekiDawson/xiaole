@@ -562,6 +562,54 @@
       "sha256": "e09ef6349f51f40bcf3b0efaecc1ea34449e4f93d4e0c718208ed16b5b7cc067",
       "status": "八音盒波形/节拍与源运动相位映射图（1600×1196 RGB数据图，非正式角色成品图）",
       "note": "听雨实际打开：顶部7.2秒波形（启动0–2.4s/稳定2.4–4.8s/减速4.8–7.2s、每0.6s拍点），中部73帧曲柄相位/车体俯仰，底部2.4秒循环的4拍与八分音符、旋律与低音音名。为原生成脚本绘制的审阅图，不含新角色素材。"
+    },
+    {
+      "id": "EXP-D2RPAINT-RENDER-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-paint/kiddie-ride-d2-rear-paint-render.png",
+      "bytes": 300516,
+      "sha256": "f5905e65584f6499e0a2a8d2801196e7d002387c159005fb5f22a6298111e07a",
+      "status": "D2 后罩按 R2 投影重绘的本地矢量上色裁片（合成输入，非成图）",
+      "note": "1432×580 RGBA。由分支脚本以R2 solve(30°)的P/Q/O/A等投影经本地Edge渲染；听雨实看的是合成后车底特写/全幅/90dp，未把本裁片当作独立成图。合成器从本裁片与第二轮全幅生成的五张review输出均与提交逐字节一致。"
+    },
+    {
+      "id": "EXP-D2RPAINT-FULL-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-paint/review/kiddie-ride-d2-rear-paint-full.png",
+      "bytes": 5440125,
+      "sha256": "63dd189f7b8fc14238998e44960164e1e7a318c9b5812c91b2e689d824daa9a7",
+      "status": "D2 后罩按 R2 投影重绘的全身合成候选（保留前铰；结构读图候选，非最终静态通过/非定稿）",
+      "note": "1952×2080 RGBA、alpha全255。以第二轮合成稿为底，在裁片偏移(448,1096)、1432×580允许区内合成；听雨实看全幅/放大特写：近侧观察窗边框与玻璃在橙杆前，橙杆端接黄盘缘的浅色偏心销P，O为中心另一银点并经水平轴通到远侧壁座圈，O/P不再混为同一点；Q绿色叉耳/横销与紫色内裙两组边界可辨。仍存：外罩为透明盒，壁后的深色驱动箱仍可透见，壁厚遮挡/舱体连接不能靠单图确认；内裙折边与绿色叉架/车壳接合及净空未证；后罩轮廓较直且笔触硬于手绘底稿，天空/底座局部融合处仍见色阶接缝；只画30°一个代表姿态，不证最小/最大姿态。听雨独立复算：允许区非零284,821像素，允许区内284,820像素变化，保护区3,775,339像素RGBA四通道零差异；由渲染裁片复跑合成器五输出逐字节一致。分支 art/desktop-kiddie-ride-d2-rear-paint 提交7e28680（前6d157a5），听雨合并master 047e182。未发新生图，不覆盖前铰/原稿。"
+    },
+    {
+      "id": "EXP-D2RPAINT-CHASSIS-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-paint/review/kiddie-ride-d2-rear-paint-chassis.png",
+      "bytes": 1231317,
+      "sha256": "24168740524c36e29f6b7baae0aa2a1d041f05af8acbdb11eda2fdc86e85f623",
+      "status": "D2 后罩结构重绘的车底特写校样（1432×580，非成品图）",
+      "note": "听雨放大2×/3×实看：O盘心银点与P盘缘浅色销分开，橙杆端接到P；轴穿过远侧壁座圈，透明罩框/玻璃挡在机构前。仍见罩体偏透明、内裙折边连接与舱壁后驱动箱只能结合剖面理解，后罩线条/底座边缘仍有矢量感和局部接缝。与重算合成输出的chassis逐字节一致。"
+    },
+    {
+      "id": "EXP-D2RPAINT-FACE-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-paint/review/kiddie-ride-d2-rear-paint-face.png",
+      "bytes": 262018,
+      "sha256": "24bdb3e393b5fbb3fa2bb3ec34a052e82340858128ec37820663a6624b176594",
+      "status": "D2 后罩重绘的420×410脸部保护校样（与候选02原裁切逐字节一致）",
+      "note": "脸部不在本轮允许区内；听雨核对与第二轮合成稿同裁切RGBA零差异，SHA-256与前版脸部校样相同。只能证明角色脸部没有被本轮重绘改动，不能据此宣称整体美学/头脸笔触已与原稿一致。"
+    },
+    {
+      "id": "EXP-D2RPAINT-90DP-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-paint/review/kiddie-ride-d2-rear-paint-90dp-1x.png",
+      "bytes": 16421,
+      "sha256": "6e8abddf86b770b03e02fa24093573482679b15ef2961ff84cb1d47e1b1e8696",
+      "status": "D2 后罩重绘的90dp等效1×缩放校样（非客户端实机）",
+      "note": "90×90 RGBA；听雨实看小尺寸下角色/车体与大轮廓仍可辨，只作缩小可辨性参考，不能替代DSH Go正式客户端或GPU舞台验收，也不掩盖后罩笔触/接缝和舱体读图限制。由合成器复跑输出逐字节一致。"
+    },
+    {
+      "id": "EXP-D2RPAINT-ENVELOPE-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-paint/review/kiddie-ride-d2-rear-paint-rear-envelope.png",
+      "bytes": 2946,
+      "sha256": "41291559f4429f3c075ee0e808d99a267138261ca29251d7a7476705789b2d2e",
+      "status": "D2 后罩结构重绘的合成允许区灰度蒙版（1432×580 L，派生）",
+      "note": "听雨原样读入并与底图复核：非零允许像素284,821；全幅4,060,160像素减允许区=3,775,339保护像素，保护像素RGBA四通道对第二轮底稿零差异；允许区内284,820像素改变。蒙版只定义合成范围，不证明被修改处机械/审美正确。"
     }
   ],
   "baselines": [
