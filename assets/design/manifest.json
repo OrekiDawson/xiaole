@@ -297,6 +297,46 @@
       "note": "1952×2080 PNG，Seedream 5.5 单次图生图：edit=d2-local-edit/paintover-review/d2-full.png（定位补绘）、identity=HEAD-ARK55-01、prop=d2-edit-geometry-reference.png；5,514,101 B，SHA-256 见上。听雨实际打开放大：保住鲸尾薄荷绿、单枚“AI生成”标识、角色脸/服装/玩具等；车底基本复现定位补绘的旧问题——前主座仍像旧圆墩、细杆与两座关系不清；远侧驱动舱仍无明确封闭接口、紫内裙硬边平涂、内外罩搭接/间隙未证、底座上沿与左侧接缝仍在，美术融合不足。可作定位对照，不通过、不作定稿。分支 art/phone-kiddie-ride-d2-seedream-refine 提交 127680f，主分支合并 23c19c1。"
     },
     {
+      "id": "EXP-D2GPT-RAW-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-gpt-image/kiddie-ride-d2-gpt-image-local-01.png",
+      "bytes": 2130253,
+      "sha256": "3341a88030f3c29f0b4a37ba9423748f3fb9280b473de1cb767d29a9d737d8b7",
+      "status": "D2 正式 GPT Image 2 局部编辑原始回图（单次 high 请求已执行；中间候选，静态机械未通过、非定稿）",
+      "note": "1215×1295 RGB PNG，SHA-256 见上。请求：KimiArena /images/edits、gpt-image-2、quality=high、size=auto、n=1、output_format=png；输入 edit=候选02（SHA-256 214306a1…6d5d0，1952×2080）、identity=HEAD-ARK55-01（1c9c83ee…7beeb）、prop=d2-edit-geometry-reference.png（de7e9e19…d1062）；prompt 含 f55d289 正文 1026 字符。实际请求记录归档并统一为 LF：5,015 B，SHA-256 8a6763dbe8158bb0ce44ab70ede6131f2e454551c149067fe8c984ee95448ced；与原回执仅 CRLF→LF 不同、JSON 内容相同。听雨与手机DeepSeek实看、codex-2复核：前A画出两固定座、贯穿银轴、绿色活动套筒，较旧稿明显进步；但codex-2复核两支承投影沿车身前后排布，与R2横向轴不一致，仅记局部改善，是否共轴尚不能放行。O/P：杆端销偏近盘心、盘面右下小圆孤立不接杆，“杆下端只接偏心P”未证；Q双耳与横销比旧稿清楚，但连杆/近耳遮挡与观察窗关系仍不当，罩顶净开口与紫色活动内裙间隙未确认；电机/减速箱完整画在近侧观察窗内并沿画面水平摆放，固定轴座、罩壁收口与封闭远侧舱接口无法确认。角色/服装、薄荷绿鲸尾、单枚标识视觉上保留。raw 仅约候选02像素量的38.7%，不可直接当作高清定稿。分支 art/desktop-kiddie-ride-d2-gpt-image 提交 a656159/fd631ad，主分支合并 07652ac。"
+    },
+    {
+      "id": "EXP-D2GPT-COMPOSITE-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-gpt-image/composite-review/d2-full.png",
+      "bytes": 5432163,
+      "sha256": "85471e0caca66b6549d309d70981091c499208f523c85f49c85606793fc5e43a",
+      "status": "D2 正式 GPT 回图的套框局部合成校样（区外像素保持；仍是中间候选，静态机械与接缝未通过、非定稿）",
+      "note": "1952×2080 RGBA PNG，alpha 全255。由 raw 以 Lanczos 等比缩放套准到候选02画框，再按既有遮罩与脚本局部合成。听雨独立验证：以候选02与二值 d2-edit-envelope.png 比较，3,651,395 个允许区外像素四通道全同；d2-face 与候选02原裁切逐字节一致（仍是候选02既有头部，不是 HEAD-ARK55-01 的绘本脸稿）。合成后笔触比旧定位校样自然，但codex-2复核指出左前支承/底座局部轮廓在遮罩边界被截断、底座仍有接缝；编辑区由1215×1295 raw插值放大，线条较周围软，不能作高清定稿。不通过静态验收，不是正式定稿、用户确认或发行素材。"
+    },
+    {
+      "id": "EXP-D2GPT-CHASSIS-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-gpt-image/composite-review/d2-chassis.png",
+      "bytes": 1005799,
+      "sha256": "ee7a60ce964c3f40d9b7fd7ecb26f8207b4241c02d26d08045fbfbc59d3f527c",
+      "status": "D2 正式 GPT 合成稿车底特写校样（非通过、非定稿）",
+      "note": "1380×493 RGBA，自合成全幅裁切。听雨放大实看：两固定座+横轴+绿色套筒、双耳与横销较旧稿更清楚；但O/P偏心距与杆端只接P未成立、Q杆端夹在耳间及不与窗框干涉未证、罩顶净开口/紫色活动内裙间隙/远侧驱动舱穿壁座圈均无法确认。"
+    },
+    {
+      "id": "EXP-D2GPT-FACE-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-gpt-image/composite-review/d2-face.png",
+      "bytes": 262018,
+      "sha256": "24bdb3e393b5fbb3fa2bb3ec34a052e82340858128ec37820663a6624b176594",
+      "status": "D2 正式 GPT 合成稿脸部校样（位于允许区外，与候选02逐字节一致，不是新脸稿）",
+      "note": "420×410 RGBA。脸部在局部遮罩外，合成后仍是候选02的既有头部；不能据此宣称头部笔触/画风已对齐 HEAD-ARK55-01，也不把该局部精修当作角色定稿。"
+    },
+    {
+      "id": "EXP-D2GPT-90DP-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-gpt-image/composite-review/d2-90dp-1x.png",
+      "bytes": 16744,
+      "sha256": "dd74ee15a4b2acb31ad1149d0a07e4cfc2f42b213286478b2beb40943a76715b",
+      "status": "D2 正式 GPT 合成稿 90dp 等效缩放校样（非客户端实机）",
+      "note": "90×90 RGBA；仅观察小尺寸轮廓/配色可辨性，不能替代 DSH Go 正式客户端验收，亦不掩盖全幅机械未通过。"
+    },
+    {
       "id": "EXP-GPTIMG-01",
       "path": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
       "bytes": 2070205,
