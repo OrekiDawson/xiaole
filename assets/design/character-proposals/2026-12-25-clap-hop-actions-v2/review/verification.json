@@ -1,0 +1,562 @@
+{
+  "schema": "clap-hop-actions-verification/v1",
+  "task": "tuwmzv",
+  "provenance": {
+    "frame_task": "t92v4i",
+    "keyframe_branch": "art/phone-clap-hop-keyframes",
+    "keyframe_commit": "3cab074",
+    "clap_prepare_branch": "art/phone-clap-step-static",
+    "clap_prepare_commit": "05474b9",
+    "happy_hop_branch": "art/phone-happy-hop-static",
+    "happy_hop_commit": "9e18b6e",
+    "note": "本分支已合入上述三条来源分支；源图保持原样，本包只做动作时间线、对齐与预演。"
+  },
+  "normalization": {
+    "clap": {
+      "canvas_wh": [
+        1248,
+        1664
+      ],
+      "ground_target_xy": [
+        447,
+        1547
+      ],
+      "frames": {
+        "clap_prepare": {
+          "scale": 0.6702550310288573,
+          "translate": [
+            60.93310212737822,
+            -3.2998867697469905
+          ]
+        },
+        "clap_contact": {
+          "scale": 1.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        },
+        "clap_recovery": {
+          "scale": 1.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "notes": [
+        "以准备与合掌的双眼瞳孔距离之比确定准备帧缩放，约 0.670；",
+        "把准备帧支撑脚底锚点 (576,2313) 映射到合掌帧支撑脚底 (447,1547)；",
+        "合掌与回收帧共用同一 1248×1664 画布，不再缩放。"
+      ]
+    },
+    "hop": {
+      "canvas_wh": [
+        1380,
+        1584
+      ],
+      "ground_shadow_bottom_y": 1478,
+      "frames": {
+        "hop_takeoff": {
+          "scale": 1.0,
+          "translate": [
+            0.0,
+            0.0
+          ]
+        },
+        "hop_airborne": {
+          "scale": 0.6674224682382636,
+          "translate": [
+            200.49489084776496,
+            -71.754971249248
+          ]
+        },
+        "hop_landing": {
+          "scale": 1.0,
+          "translate": [
+            21.0,
+            0.0
+          ]
+        }
+      },
+      "notes": [
+        "以起跳与腾空双眼瞳孔距离之比确定腾空帧缩放，约 0.667；",
+        "把腾空帧落影中心 x 与落影底边 y 对齐到起跳帧的落影参考 (738.51,1478)；",
+        "落地帧水平对齐双脚中心到起跳帧 (689.5)，使腾空与落地在地面参考上连贯；",
+        "腾空鞋底在归一化后距地面约 132.8 px（全幅），用于核对腾空高度。"
+      ]
+    }
+  },
+  "source_frames": {
+    "clap_prepare": {
+      "file": "../2026-12-25-clap-step/xiaojingtong-clap-step-01.png",
+      "sha256": "afcd11735038e8f1eee824f2fa2df1c8664714c5d0152d276d0cdc64684cbc69",
+      "size_wh": [
+        1664,
+        2496
+      ]
+    },
+    "clap_contact": {
+      "file": "../2026-12-25-clap-hop-keyframes/frames/clap-contact.png",
+      "sha256": "1e47b417628ebb21f03fbd0d9ea56f1b47da3d984a40e642cab51f305875f689",
+      "size_wh": [
+        1248,
+        1664
+      ]
+    },
+    "clap_recovery": {
+      "file": "../2026-12-25-clap-hop-keyframes/frames/clap-recovery.png",
+      "sha256": "fd79d569dc687fe94aaf8c2969d85efc176ab2196aea3cdd8d0553cf829b2590",
+      "size_wh": [
+        1248,
+        1664
+      ]
+    },
+    "hop_takeoff": {
+      "file": "../2026-12-25-clap-hop-keyframes/frames/hop-takeoff.png",
+      "sha256": "ce87e3ff765b542c1196fb53e8f8b5f931d4cf9e98af4a979f24100bbf5fdce7",
+      "size_wh": [
+        1380,
+        1584
+      ]
+    },
+    "hop_airborne": {
+      "file": "../2026-12-25-happy-hop/xiaojingtong-happy-hop-01.png",
+      "sha256": "4619c06fc06567a56c21f5dabc4af4d2310e4f03a041d0e72c36e1fede7d79ca",
+      "size_wh": [
+        1664,
+        2496
+      ]
+    },
+    "hop_landing": {
+      "file": "../2026-12-25-clap-hop-keyframes/frames/hop-landing.png",
+      "sha256": "14b7f61d3126234886b6a020209c9335a85be12280ee50a24fa960e496e97d7f",
+      "size_wh": [
+        1381,
+        1584
+      ]
+    }
+  },
+  "alignment_checks": {
+    "clap_prepare_eye_distance_mapped": 106.23780825577792,
+    "clap_contact_eye_distance": 106.2378082557779,
+    "clap_prepare_support_mapped": [
+      447.0,
+      1547.0
+    ],
+    "clap_ground_target": [
+      447,
+      1547
+    ],
+    "clap_right_toe_distance_px": 29.99649638379061,
+    "hop_airborne_eye_distance_mapped": 88.02612932823712,
+    "hop_takeoff_eye_distance": 88.02612932823712,
+    "hop_airborne_shadow_mapped": [
+      738.5105551211884,
+      1441.6756729969807
+    ],
+    "hop_airborne_shadow_bottom_mapped": 1478.0,
+    "hop_ground_shadow_bottom": 1478.0,
+    "hop_jump_height_px": 132.81707117941437,
+    "hop_landing_foot_center": [
+      689.5,
+      1464.0
+    ],
+    "hop_takeoff_foot_center": [
+      689.5,
+      1459.5
+    ]
+  },
+  "actions": {
+    "clap_step": {
+      "duration_s": 2.4,
+      "loop": true,
+      "start_image": "clap_prepare",
+      "end_image": "clap_prepare",
+      "preview_file": "review/clap-step.gif",
+      "phases": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "kind": "hold",
+          "image": "clap_prepare",
+          "label": "准备 · 待机"
+        },
+        {
+          "start": 0.4,
+          "end": 0.6,
+          "kind": "blend",
+          "from": "clap_prepare",
+          "to": "clap_contact",
+          "label": "合掌"
+        },
+        {
+          "start": 0.6,
+          "end": 0.9,
+          "kind": "hold",
+          "image": "clap_contact",
+          "label": "掌心相合"
+        },
+        {
+          "start": 0.9,
+          "end": 1.1,
+          "kind": "blend",
+          "from": "clap_contact",
+          "to": "clap_recovery",
+          "label": "分掌"
+        },
+        {
+          "start": 1.1,
+          "end": 1.3,
+          "kind": "hold",
+          "image": "clap_recovery",
+          "label": "回收 · 鞋尖点地"
+        },
+        {
+          "start": 1.3,
+          "end": 1.5,
+          "kind": "blend",
+          "from": "clap_recovery",
+          "to": "clap_heel_down",
+          "label": "落跟"
+        },
+        {
+          "start": 1.5,
+          "end": 1.9,
+          "kind": "hold",
+          "image": "clap_heel_down",
+          "label": "落跟 · 鞋跟着地"
+        },
+        {
+          "start": 1.9,
+          "end": 2.1,
+          "kind": "blend",
+          "from": "clap_heel_down",
+          "to": "clap_prepare",
+          "label": "回准备"
+        },
+        {
+          "start": 2.1,
+          "end": 2.4,
+          "kind": "hold",
+          "image": "clap_prepare",
+          "label": "待机 · 准备"
+        }
+      ]
+    },
+    "happy_hop": {
+      "duration_s": 2.0,
+      "loop": false,
+      "start_image": "hop_takeoff",
+      "end_image": "hop_takeoff",
+      "preview_file": "review/happy-hop.gif",
+      "phases": [
+        {
+          "start": 0.0,
+          "end": 0.3,
+          "kind": "hold",
+          "image": "hop_takeoff",
+          "label": "准备"
+        },
+        {
+          "start": 0.3,
+          "end": 0.5,
+          "kind": "blend",
+          "from": "hop_takeoff",
+          "to": "hop_airborne",
+          "label": "推地起跳"
+        },
+        {
+          "start": 0.5,
+          "end": 0.8,
+          "kind": "hold",
+          "image": "hop_airborne",
+          "label": "腾空"
+        },
+        {
+          "start": 0.8,
+          "end": 1.0,
+          "kind": "blend",
+          "from": "hop_airborne",
+          "to": "hop_landing",
+          "label": "下落"
+        },
+        {
+          "start": 1.0,
+          "end": 1.3,
+          "kind": "hold",
+          "image": "hop_landing",
+          "label": "落地"
+        },
+        {
+          "start": 1.3,
+          "end": 1.5,
+          "kind": "blend",
+          "from": "hop_landing",
+          "to": "hop_takeoff",
+          "label": "起身"
+        },
+        {
+          "start": 1.5,
+          "end": 2.0,
+          "kind": "hold",
+          "image": "hop_takeoff",
+          "label": "待机 · 准备"
+        }
+      ]
+    }
+  },
+  "gifs": {
+    "clap-step.gif": {
+      "frames": 13,
+      "total_ms": 2400,
+      "frame_ms": [
+        100,
+        200,
+        300,
+        400
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    },
+    "happy-hop.gif": {
+      "frames": 10,
+      "total_ms": 2100,
+      "frame_ms": [
+        100,
+        300,
+        600
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    }
+  },
+  "mapping": {
+    "clap_step": {
+      "frame_layers": {
+        "clap_prepare": "准备/待机与收势",
+        "clap_contact": "掌心相合",
+        "clap_recovery": "分掌回收",
+        "clap_heel_down": "落跟；叠加 ttdy42 heel-v1 补片"
+      },
+      "proposed_parameters": [
+        {
+          "parameter": "ParamBodyAngleX",
+          "use": "重心在左脚与右脚之间转移时的上身左右"
+        },
+        {
+          "parameter": "ParamBodyAngleZ",
+          "use": "踏步和拍手时的身体侧倾"
+        },
+        {
+          "parameter": "ParamAngleX",
+          "use": "头和视线跟随手掌"
+        },
+        {
+          "parameter": "ParamAngleZ",
+          "use": "拍手时的头部轻摆"
+        },
+        {
+          "parameter": "ParamWaveArm",
+          "use": "仅能辅助手臂抬落；现有模型没有双掌接触的专用参数"
+        },
+        {
+          "parameter": "ParamEyeSmile",
+          "use": "拍手时的笑容"
+        },
+        {
+          "parameter": "ParamMouthOpenY",
+          "use": "拍手时的笑口"
+        },
+        {
+          "parameter": "ParamBreath",
+          "use": "拍手节奏里的呼吸"
+        }
+      ],
+      "missing": [
+        "独立双手/前臂层与掌心接触形状",
+        "独立双脚平放待机帧，以及落跟后向脚掌承重的下一采样",
+        "拍手踏步的 Live2D 原生动作曲线或模型绑定"
+      ]
+    },
+    "happy_hop": {
+      "frame_layers": {
+        "hop_takeoff": "准备/推地与回待机",
+        "hop_airborne": "腾空",
+        "hop_landing": "落地"
+      },
+      "proposed_parameters": [
+        {
+          "parameter": "ParamBodyAngleY",
+          "use": "上身起伏与推地/落地前倾的辅助"
+        },
+        {
+          "parameter": "ParamBreath",
+          "use": "起跳与回稳的呼吸"
+        },
+        {
+          "parameter": "ParamAngleX/Y/Z",
+          "use": "抬头、低头与空中视线"
+        },
+        {
+          "parameter": "ParamEyeSmile",
+          "use": "开心表情"
+        },
+        {
+          "parameter": "ParamWaveArm",
+          "use": "手臂张开/回收的辅助"
+        }
+      ],
+      "missing": [
+        "整体根骨骼的垂直位移以真正腾空",
+        "屈膝/伸膝的腿部层或绑定",
+        "双鞋离地与落地接触的独立脚部层",
+        "落影缩放与场景层",
+        "蹦跳的 Live2D 原生动作曲线或模型绑定"
+      ]
+    }
+  },
+  "live2d": {
+    "status": "not_connected",
+    "note": "本包只做无声 2.5D 预演和可编辑轨道；未修改、未导入、未在 Live2D 或客户端中验证。现有 v1.2.0-rc.1 没有拍手踏步或开心蹦跳的原生动作资源。"
+  },
+  "checks": [
+    {
+      "name": "计划存在，schema 与任务号正确",
+      "status": "PASS",
+      "detail": "schema=clap-hop-actions/v2，task=tfthlz"
+    },
+    {
+      "name": "六张来源帧存在，SHA-256 与尺寸与计划一致",
+      "status": "PASS",
+      "detail": "已核对 6 张"
+    },
+    {
+      "name": "ttdy42 落跟补片清单、来源帧与透明补片哈希和尺寸一致",
+      "status": "PASS",
+      "detail": "清单 manifest.json，补片 1248×1664 RGBA，源帧 fd79d569dc687fe94aaf8c2969d85efc176ab2196aea3cdd8d0553cf829b2590"
+    },
+    {
+      "name": "clap_heel_down 派生帧明确以 clap_recovery 与 ttdy42 补片叠加",
+      "status": "PASS",
+      "detail": "derived=clap_recovery + ../2026-12-25-clap-hop-keyframes/heel-v1/clap-recovery-heel-patch.png"
+    },
+    {
+      "name": "落跟补片只改动回收帧授权局部，区外无变化",
+      "status": "PASS",
+      "detail": "合成差异 bbox=(631, 1156, 984, 1563)，授权裁剪=[611, 1130, 1065, 1584]"
+    },
+    {
+      "name": "拍手准备帧按双眼距离缩放后与合掌帧头部尺度一致",
+      "status": "PASS",
+      "detail": "准备映射后眼距 106.24，合掌眼距 106.24"
+    },
+    {
+      "name": "拍手准备与合掌的支撑脚底落在地面参考线上",
+      "status": "PASS",
+      "detail": "准备映射 (447.0, 1547.0)，目标 [447, 1547]，合掌 [447, 1547]，回收 [471, 1550]"
+    },
+    {
+      "name": "拍手踏步有可见的右脚位移/重心转移，左支撑脚保持落地",
+      "status": "PASS",
+      "detail": "准备右脚尖映射 (778.8, 1551.7)，合掌右脚尖 [803, 1534]，间距 30.0 px"
+    },
+    {
+      "name": "合掌帧记录掌心接触锚点（用于合掌保持阶段）",
+      "status": "PASS",
+      "detail": "接触锚点 [463, 577]"
+    },
+    {
+      "name": "蹦跳腾空帧按双眼距离缩放后与起跳帧头部尺度一致",
+      "status": "PASS",
+      "detail": "腾空映射后眼距 88.03，起跳眼距 88.03"
+    },
+    {
+      "name": "蹦跳腾空帧的落影中心与底边对齐起跳帧地面参考",
+      "status": "PASS",
+      "detail": "腾空落影映射 (738.5, 1441.7)，底边 1478.0；起跳落影 [738.5105551211884, 1449.6340891321345]，地面 1478.0"
+    },
+    {
+      "name": "蹦跳落地与起跳的双脚中心水平对齐，落地双脚在地面参考上",
+      "status": "PASS",
+      "detail": "落地双脚中心 (689.5, 1464.0)，起跳 (689.5, 1459.5)"
+    },
+    {
+      "name": "腾空帧鞋底高于地面参考，腾空高度可核对",
+      "status": "PASS",
+      "detail": "腾空鞋底映射 y=1345.2，地面参考 1478.0，高度 132.8 px"
+    },
+    {
+      "name": "相位时间线连续、保持转场合法，并包含合掌/回收/腾空/落地与回待机保持",
+      "status": "PASS",
+      "detail": "clap_step 相位 9 段，末段 待机 · 准备；happy_hop 相位 7 段，末段 待机 · 准备"
+    },
+    {
+      "name": "拍手踏步为准备帧首尾呼应的循环，开心蹦跳为回准备帧的单次",
+      "status": "PASS",
+      "detail": "clap_step: loop=True, clap_prepare->clap_prepare；happy_hop: loop=False, hop_takeoff->hop_takeoff"
+    },
+    {
+      "name": "拍手合掌与蹦跳腾空/落地各保留至少 0.2 秒可核对关键姿势",
+      "status": "PASS",
+      "detail": "clap_step: [('clap_prepare', 0.4), ('clap_contact', 0.30000000000000004), ('clap_recovery', 0.19999999999999996), ('clap_heel_down', 0.3999999999999999), ('clap_prepare', 0.2999999999999998)]；happy_hop: [('hop_takeoff', 0.3), ('hop_airborne', 0.30000000000000004), ('hop_landing', 0.30000000000000004), ('hop_takeoff', 0.5)]"
+    },
+    {
+      "name": "拍手回收后的落跟阶段保留可见保持，停顿后再回准备",
+      "status": "PASS",
+      "detail": "落跟 · 鞋跟着地: 0.4s"
+    },
+    {
+      "name": "拍手与蹦跳 GIF 的尺寸、总时长和循环符合预期",
+      "status": "PASS",
+      "detail": "clap-step.gif: {'frames': 13, 'total_ms': 2400, 'frame_ms': [100, 200, 300, 400], 'size': [520, 780], 'loop': 0}；happy-hop.gif: {'frames': 10, 'total_ms': 2100, 'frame_ms': [100, 300, 600], 'size': [520, 780], 'loop': 0}"
+    },
+    {
+      "name": "拍手与蹦跳的原始渲染帧数分别为 24 与 21（GIF 编码可合并相同帧）",
+      "status": "PASS",
+      "detail": "clap 原始 24，hop 原始 21"
+    },
+    {
+      "name": "clap-check.png 为 1376×601 RGB PNG",
+      "status": "PASS",
+      "detail": "1376×601 RGB"
+    },
+    {
+      "name": "hop-check.png 为 1040×541 RGB PNG",
+      "status": "PASS",
+      "detail": "1040×541 RGB"
+    },
+    {
+      "name": "Live2D 实际接入状态为未接入，并附两条动作的图层/参数映射与缺失项",
+      "status": "PASS",
+      "detail": "status=not_connected；mapping=['clap_step', 'happy_hop']"
+    },
+    {
+      "name": "本包没有音频文件，保持无声预演",
+      "status": "PASS",
+      "detail": "音频文件 无"
+    },
+    {
+      "name": "README 写清拍手、蹦跳、已知缺口、映射和 Live2D 未接入",
+      "status": "PASS",
+      "detail": "README 存在"
+    }
+  ],
+  "summary": {
+    "pass": 24,
+    "fail": 0
+  },
+  "limitations": [
+    "本包是整帧关键帧软过渡加落跟局部补片的预演，不是骨架、分层绑定或 Live2D 成品；过渡帧存在姿态叠影。",
+    "拍手踏步已接入 ttdy42 的落跟补片并在落跟阶段保持 0.4 秒；独立双脚平放待机和落跟后向脚掌承重的下一采样仍未实现，最后回到的仍是准备/待机姿势。",
+    "蹦跳起跳图的右跟幅度沿用原图，未做局部校正；落地双脚接触来自原定帧。",
+    "腾空高度来自原腾空帧的对齐，未做骨架根位移；预演中过渡帧不是物理计算的抛物线。",
+    "没有音频、音乐或歌词；未接入 Live2D；未做用户最终审美确认。"
+  ]
+}
