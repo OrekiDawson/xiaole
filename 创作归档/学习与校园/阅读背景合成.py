@@ -8,7 +8,7 @@ output_dir = parser.parse_args().output.resolve()
 output_dir.mkdir(parents=True, exist_ok=True)
 from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
-p=Path(SCENE / 'study-reading-01.png')
+p=Path(SCENE / '翻阅绘本·原始回图.png')
 with Image.open(p) as source:
  im=source.convert('RGB'); icc=source.info.get('icc_profile')
 box=(801,65,1664,803); src=im.crop(box); w,h=src.size

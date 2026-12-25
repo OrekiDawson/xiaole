@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageSequence
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[3] / "美术资源" / "学习与校园" / "放大镜看叶脉-坐姿参考.png"
+SOURCE = HERE.parents[2] / "技术资料" / "结构参考" / "学习与校园" / "放大镜看叶脉-坐姿参考.png"
 
 
 def read_trace():
@@ -108,7 +108,7 @@ def main():
     original = Image.open(SOURCE).convert("RGB")
     crop = tuple(trace["crop_xyxy"])
     pixels = original.crop(crop)
-    with Image.open(HERE.parent / "study-science-magnifier-01.png") as earlier:
+    with Image.open(HERE.parent / "叶脉观察·原始回图.png") as earlier:
         earlier_crop = earlier.convert("RGB").crop(crop)
     masks = {name: trace_mask(pixels.size, path) for name, path in trace["paths"].items()}
     hand = masks["gripping_hand"]

@@ -9,7 +9,7 @@
       "sha256": "f16fc1327d1ad4723a0e0d2b0bc87602d406af7a19929d5800f262c7cd3b5510",
       "status": "现行款式参考",
       "note": "四款校园服装及红领巾佩戴示意，第二版修正平铺与肩背三角。",
-      "source": "创作归档/衣柜/wardrobe-school/school-uniform-reference-v2.svg"
+      "source": "创作归档/衣柜/school-uniform-reference-v2.svg"
     },
     {
       "id": "WARDROBE-SCHOOL-SUMMER-FRONT-01",
@@ -18,7 +18,7 @@
       "sha256": "a439c0dfb6215bf2b9341b5c7c497a8947856ddf605d525c8f4a141317d46ff3",
       "status": "夏装正视候选",
       "note": "胸前布结和双尖尾可辨。保留手表、背景色块与首轮审阅记录。",
-      "generation_record": "创作归档/衣柜/wardrobe-school/xiaole-school-summer-try-on-01.json"
+      "generation_record": "创作归档/衣柜/xiaole-school-summer-try-on-01.json"
     },
     {
       "id": "WARDROBE-SCHOOL-SUMMER-BACK-03",
@@ -27,7 +27,7 @@
       "sha256": "b505b68bc0ffd2014785b2949727b59b9375c4d9ee02443c4985ba03ccec4de5",
       "status": "夏装侧背合成候选；用户已确认其身高观感为跨视角参考",
       "note": "保留首轮侧背姿势与纸面，仅从补绘回图取鞋袜和相邻接地阴影。原始回图、蒙版与两次生成记录见校园衣柜说明。",
-      "source": "创作归档/衣柜/wardrobe-school/xiaole-school-summer-back-try-on-01.png"
+      "source": "创作归档/衣柜/夏季校服侧背·试穿初稿.png"
     },
     {
       "id": "PET-PROP-LOW-BED-01",
@@ -57,7 +57,7 @@
       "status": "可见分层与抬页校样，待独立审阅",
       "note": "纸页与捏页手共用接触点，书脊固定，压书手保持原位。3.5 秒无声循环。",
       "source": "美术资源/学习与校园/翻阅绘本.png",
-      "verification": "创作归档/学习与校园/study-reading/page-turn-v1/exports/verification.json"
+      "verification": "创作归档/学习与校园/翻阅绘本书页分层工程/exports/verification.json"
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-OPTICS-LOOP-01",
@@ -67,7 +67,7 @@
       "status": "局部分层与无声校样，待独立审阅",
       "note": "握镜手和叶柄位置保持固定，镜圈倾转与镜内叶脉取样同步。72 帧、3 秒。六层中位合成逐像素还原原画。",
       "source": "技术资料/结构参考/学习与校园/放大镜看叶脉-坐姿参考.png",
-      "verification": "创作归档/学习与校园/study-science-magnifier/layers-v1/exports/verification.json"
+      "verification": "创作归档/学习与校园/叶脉观察镜片分层工程/exports/verification.json"
     },
     {
       "id": "STUDY-READING-01",
@@ -76,9 +76,9 @@
       "sha256": "15fadeca98c49ea33aeb286090f3021c8e8364c9461ad6c4987a08d8e21300fb",
       "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
       "note": "Seedream 5.5 图生图，局部清理墙面。 2026-12-25 dsh-2独立实看：翻页与双手关系、书本/桌面、双脚鞋袜和暖色书房均成立，角色外貌一致，未见阻断问题；胸口蓝白运动服鲸鱼徽章清晰可见，计入含鲸鱼服装出镜，不能当无鲸鱼封面/主图，适合学习生活辅图。",
-      "generation_record": "创作归档/学习与校园/study-reading/study-reading-01.json",
-      "source": "创作归档/学习与校园/study-reading/study-reading-01.png",
-      "verification": "创作归档/学习与校园/study-reading/verification.json"
+      "generation_record": "创作归档/学习与校园/study-reading-01.json",
+      "source": "创作归档/学习与校园/翻阅绘本·原始回图.png",
+      "verification": "创作归档/学习与校园/阅读背景校验.json"
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-01",
@@ -87,9 +87,9 @@
       "sha256": "c0edfcf3e487146c25ba84ef0fec341995aaa3739b7176da08c665c1c3e3f54c",
       "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
       "note": "Seedream 5.5 图生图，GPT Image 2 局部精修握柄和镜片。 2026-12-25 dsh-2独立实看：握镜姿势、镜片对叶面、另一手压观察本、双脚落地自然，未见阻断问题；胸口同样有鲸鱼徽章，计入鲸鱼服装出镜比例，适合学习生活辅图。",
-      "generation_record": "创作归档/学习与校园/study-science-magnifier/study-science-optics-edit-01.json",
-      "source": "创作归档/学习与校园/study-science-magnifier/study-science-magnifier-01.png",
-      "verification": "创作归档/学习与校园/study-science-magnifier/verification.json"
+      "generation_record": "创作归档/学习与校园/study-science-optics-edit-01.json",
+      "source": "创作归档/学习与校园/叶脉观察·原始回图.png",
+      "verification": "创作归档/学习与校园/镜片局部校验.json"
     },
     {
       "id": "CH-PROP-ARK-55-01",
@@ -148,7 +148,7 @@
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
-        "prompt_file": "创作归档/学习与校园/2026-12-25-seedream55-songbook-prompt.txt",
+        "prompt_file": "创作归档/学习与校园/双手托歌本提示词.txt",
         "dimensions": [
           1664,
           2496
@@ -1054,7 +1054,7 @@
     },
     {
       "id": "CAND-PET-PUDDING-SLEEPING-01",
-      "path": "创作归档/布丁和曲奇/生活原画与动作/xiaole-pudding-sleeping-01.png",
+      "path": "创作归档/布丁和曲奇/布丁午睡·睡脸可见.png",
       "bytes": 5799102,
       "sha256": "bdaa3e9fba4e8f4016452e77d1c9ac92c87fdbed88b113ac8d5c50132c044796",
       "status": "布丁睡姿 Seedream 独立原画备选候选（睡脸可见、前爪未遮眼；非定稿）",
@@ -1070,7 +1070,7 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-01",
-      "path": "创作归档/布丁和曲奇/生活原画与动作/xiaole-cookie-chair-resting-01.png",
+      "path": "创作归档/布丁和曲奇/曲奇椅上小憩·闭眼.png",
       "bytes": 6102202,
       "sha256": "0500a70306f64014256599fe6ad19eb555617cfebc22267723291d91d65d334c",
       "status": "曲奇椅上休息 Seedream 独立原画闭眼休息备选（-02半眯首选；待用户确认，非定稿）",
@@ -1078,7 +1078,7 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-02",
-      "path": "创作归档/布丁和曲奇/生活原画与动作/xiaole-cookie-chair-resting-02.png",
+      "path": "创作归档/布丁和曲奇/曲奇椅上小憩·半眯.png",
       "bytes": 5872370,
       "sha256": "18e108548e3bf38c3fe65502d5a1b3938208aeb79e82d0d4ea335d3b9fca2ed5",
       "status": "曲奇椅上休息 Seedream 独立原画半眯首选候选（已独立复核；眼神略严肃；待用户确认，非定稿）",

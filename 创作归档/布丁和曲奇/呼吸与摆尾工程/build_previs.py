@@ -15,11 +15,11 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 PET_DIR = HERE.parent
-REPO = HERE.parents[3]
+REPO = HERE.parents[2]
 
 SOURCES = {
     "pudding": REPO / "美术资源/布丁和曲奇/布丁午睡-02.png",
-    "cookie": PET_DIR / "xiaole-cookie-chair-resting-02.png",
+    "cookie": PET_DIR / "曲奇椅上小憩·半眯.png",
 }
 
 
@@ -28,7 +28,7 @@ def loop_path(stem: str) -> Path:
         "xiaole-pudding-sleep-breath-v1": "布丁午睡呼吸-预演.webp",
         "xiaole-cookie-chair-breath-tail-v1": "曲奇呼吸与摆尾-预演.webp",
     }
-    return REPO / "美术资源/布丁和曲奇" / preview_names[stem]
+    return REPO / "动画/动画校样" / preview_names[stem]
 
 
 def sha256(path: Path) -> str:

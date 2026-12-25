@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parent / "xiaole-wardrobe-summer-01.png"
+SOURCE = HERE.parent / "柑橘夏装·首版试穿.png"
 
 
 def polygon(path, scale):
