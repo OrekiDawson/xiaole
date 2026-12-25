@@ -1,0 +1,25 @@
+{
+  "canvas_px": [1584, 2816],
+  "tracing_canvas_px": [594, 1056],
+  "coordinate_notes": "描画坐标从画布左上起算，乘 8/3 得原图坐标。左右按角色自身判断；左手和左鞋位于画面左侧。接触点为画面投影取样。",
+  "contacts": {
+    "left_hand": {"hold": [214, 500], "higher_hold": [216, 413], "joint": [227, 514], "rope": [[174, 510], [214, 500], [249, 491]]},
+    "right_hand": {"hold": [391, 364], "higher_hold": [380, 273], "joint": [391, 388], "rope": [[352, 375], [391, 364], [429, 351]]},
+    "left_foot": {"hold": [269, 716], "higher_hold": [248, 604], "joint": [286, 676], "rope": [[230, 723], [269, 716], [313, 704]]},
+    "right_foot": {"hold": [380, 787], "higher_hold": [380, 685], "joint": [381, 751], "rope": [[346, 791], [380, 787], [421, 773]]}
+  },
+  "fixed_frame": {"top_left": [53, 178], "top_right": [452, 93], "near_left_base": [139, 920], "near_right_base": [553, 797], "pad_front": [195, 1000]},
+  "pelvis": [345, 601],
+  "head_center": [300, 421],
+  "phases": [
+    {"t": 0.0, "label": "稳定抓握", "pelvis": [345, 601], "head": [300, 421], "lift": null, "raised": []},
+    {"t": 0.32, "label": "松左手，重心移向右侧", "pelvis": [352, 599], "head": [310, 416], "lift": "left_hand", "raised": []},
+    {"t": 0.78, "label": "左手抓稳上一行", "pelvis": [350, 588], "head": [305, 403], "lift": null, "raised": ["left_hand"]},
+    {"t": 1.09, "label": "左鞋离绳，右鞋仍承重", "pelvis": [355, 585], "head": [307, 399], "lift": "left_foot", "raised": ["left_hand"]},
+    {"t": 1.55, "label": "左鞋踩稳，重心上移", "pelvis": [340, 550], "head": [293, 369], "lift": null, "raised": ["left_hand", "left_foot"]},
+    {"t": 1.83, "label": "松右手，向左脚移重", "pelvis": [334, 543], "head": [287, 359], "lift": "right_hand", "raised": ["left_hand", "left_foot"]},
+    {"t": 2.24, "label": "右手抓稳上一行", "pelvis": [337, 534], "head": [294, 347], "lift": null, "raised": ["left_hand", "left_foot", "right_hand"]},
+    {"t": 2.53, "label": "右鞋离绳，左鞋承重", "pelvis": [331, 524], "head": [290, 340], "lift": "right_foot", "raised": ["left_hand", "left_foot", "right_hand"]},
+    {"t": 2.98, "label": "右鞋踩稳，继续观察上方", "pelvis": [332, 508], "head": [290, 331], "lift": null, "raised": ["left_hand", "left_foot", "right_hand", "right_foot"]}
+  ]
+}
