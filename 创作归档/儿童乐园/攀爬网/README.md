@@ -38,7 +38,7 @@
 
 ## DeepSeek 实际看图审阅
 
-审阅对象为[高清修复版](../../../美术资源/儿童乐园/攀爬网-01.png)及[修复原始输出](playground-climbing-gpt-raw.png)，并对照[原画](playground-climbing-original.png)；局部对比见 [evidence 审阅证据](../../../技术资料/制作验证/攀爬网脚部修复对照-2026-12-25/README.md)。
+审阅对象为[高清修复版](../../../美术资源/儿童乐园/攀爬网-01.png)及[修复原始输出](playground-climbing-gpt-raw.png)，并对照[原画](playground-climbing-original.png)；局部对比见 [evidence 审阅证据](../../../技术资料/制作验证/攀爬网脚部修复对照.md)。
 
 | 检查项 | 结果 | 实际画面依据 |
 | --- | --- | --- |
