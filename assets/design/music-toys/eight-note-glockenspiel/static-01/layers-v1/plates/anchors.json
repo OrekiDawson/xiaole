@@ -33,7 +33,15 @@
         217.43,
         204.24
       ],
-      "sha256": "448b99cff490d6c3c3b8fae2801e429971758044a65e0d778368a8219a5deeca"
+      "sha256": "448b99cff490d6c3c3b8fae2801e429971758044a65e0d778368a8219a5deeca",
+      "strike_point_source_px": [
+        662.43,
+        699.24
+      ],
+      "strike_point_local_px": [
+        217.43,
+        204.24
+      ]
     },
     {
       "id": "plate-02",
@@ -59,7 +67,15 @@
         213.25,
         192.86
       ],
-      "sha256": "ca27d92a9924c84017ad7a0241dcb6a48d515d9d07b96429a0d642bbe80a8861"
+      "sha256": "ca27d92a9924c84017ad7a0241dcb6a48d515d9d07b96429a0d642bbe80a8861",
+      "strike_point_source_px": [
+        823.25,
+        668.86
+      ],
+      "strike_point_local_px": [
+        213.25,
+        192.86
+      ]
     },
     {
       "id": "plate-03",
@@ -85,7 +101,15 @@
         215.11,
         182.29
       ],
-      "sha256": "df54f3e72ae7d83f7484b5adf198f42d782781e9db4c3c04727561e6adf4f879"
+      "sha256": "df54f3e72ae7d83f7484b5adf198f42d782781e9db4c3c04727561e6adf4f879",
+      "strike_point_source_px": [
+        988.11,
+        637.29
+      ],
+      "strike_point_local_px": [
+        215.11,
+        182.29
+      ]
     },
     {
       "id": "plate-04",
@@ -111,7 +135,15 @@
         213.52,
         171.3
       ],
-      "sha256": "9563d69b2ede3e024808dea3ec2bbde3c0511ae3913b52736bc7d7e8778b6d3d"
+      "sha256": "9563d69b2ede3e024808dea3ec2bbde3c0511ae3913b52736bc7d7e8778b6d3d",
+      "strike_point_source_px": [
+        1156.52,
+        602.3
+      ],
+      "strike_point_local_px": [
+        213.52,
+        171.3
+      ]
     },
     {
       "id": "plate-05",
@@ -137,7 +169,15 @@
         214.56,
         161.83
       ],
-      "sha256": "8970f8ccffec5977ade7c3254cd4383016170b3e2bbec812fe8385cf18ecefa3"
+      "sha256": "8970f8ccffec5977ade7c3254cd4383016170b3e2bbec812fe8385cf18ecefa3",
+      "strike_point_source_px": [
+        1329.56,
+        568.83
+      ],
+      "strike_point_local_px": [
+        214.56,
+        161.83
+      ]
     },
     {
       "id": "plate-06",
@@ -163,7 +203,15 @@
         213.11,
         150.62
       ],
-      "sha256": "9e655f3d70b0b04c6358dc610444633e1248b81af47e2875ec624bf71f17f2d0"
+      "sha256": "9e655f3d70b0b04c6358dc610444633e1248b81af47e2875ec624bf71f17f2d0",
+      "strike_point_source_px": [
+        1495.11,
+        537.62
+      ],
+      "strike_point_local_px": [
+        213.11,
+        150.62
+      ]
     },
     {
       "id": "plate-07",
@@ -189,7 +237,15 @@
         210.53,
         142.83
       ],
-      "sha256": "183113207fde36dd761facc34a13659319ceb2947e2e30aa3b93d3519672e639"
+      "sha256": "183113207fde36dd761facc34a13659319ceb2947e2e30aa3b93d3519672e639",
+      "strike_point_source_px": [
+        1652.53,
+        508.83
+      ],
+      "strike_point_local_px": [
+        210.53,
+        142.83
+      ]
     },
     {
       "id": "plate-08",
@@ -215,7 +271,16 @@
         172.54,
         138.71
       ],
-      "sha256": "850b0b35f5c008ed0b27cff14d891db13b74c2cdc7c87be9e6ca4c9f8367bb84"
+      "sha256": "850b0b35f5c008ed0b27cff14d891db13b74c2cdc7c87be9e6ca4c9f8367bb84",
+      "strike_point_source_px": [
+        1816.54,
+        486.71
+      ],
+      "strike_point_local_px": [
+        172.54,
+        138.71
+      ]
     }
-  ]
+  ],
+  "strike_point_note": "Each plate records strike_point_source_px/strike_point_local_px (same point as the plate mask center) used as the silent mallet contact target: the mallet head_lower_contour is aligned to it without rotating the mallet. If a mallet is rotated in a later animation, recompute the contact point from the rotated head outer edge."
 }

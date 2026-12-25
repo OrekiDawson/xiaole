@@ -3,6 +3,9 @@
   "purpose": "technical silent mallet contact/rebound previs; not final character animation and not audio implementation",
   "source": "../../eight-note-glockenspiel-01.png",
   "source_sha256": "2b921cd2be7c837db7b062a56be5022af3b368c82e4c7e7e573d4254745d238f",
+  "body": "../../empty-body-edit/eight-note-glockenspiel-empty-body-01.png",
+  "body_sha256": "9f320a63b058ffedae8e8df345b33442aa5ae3d07bc715153d9fafc8f50c43de",
+  "body_note": "GPT Image clean empty-body candidate 9ba8c5a; the technical previs now uses this clean body/paper/shadow, not the earlier temporary reconstruction. The separate transparent body layer is in ../body/.",
   "fps": 24,
   "duration_s": 3.6,
   "frames": 86,
@@ -76,15 +79,15 @@
       "time_s": 2.9
     }
   ],
-  "targets": "plate center_source_px (plate top face), head_lower_contour aligned to target; no rotation in this technical pass",
-  "plate_motion": "small damped vertical bounce after hit; no permanent displacement",
-  "mallet_motion": "alternating downward strike + upward rebound, translation only; no wrist/hands/character in previs",
-  "not_final": "Temporary locally reconstructed body used only for this previs; no formal empty-body or audio/final interaction claimed",
-  "ambiguities": [
-    "silent previs only",
-    "future C4-C5 mapping is recorded, not implemented",
-    "temporary body must be replaced by approved GPT Image empty-body when available"
+  "contacts": "plates/anchors.json center_source_px = plate-face strike target; head_lower_contour aligned to target. Source image lower-edge orientation only; recompute contact if a mallet is rotated.",
+  "mallet_motion": "two mallets alternate low→high; hover height 150 px above plate target at 2496 scale; downward strike and upward rebound, translation only; no wrist/hands/character in this technical pass",
+  "plate_motion": "small damped vertical bounce after hit (~4 px amplitude at 2496 scale, decaying <=0.3 s); no permanent displacement",
+  "not_final": [
+    "technical silent previs only",
+    "final character interaction must lift non-active mallet, add wrist arc/grip and true front/back occlusion, and keep only the active head tangent to its plate",
+    "no audio, tuning, or automatic performance implemented"
   ],
+  "future_note": "C4-C5 mapping is a recorded future proposal, not implemented audio.",
   "files": [
     "rebound-loop.webp",
     "contact-sheet.jpg",

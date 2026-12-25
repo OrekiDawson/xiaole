@@ -1,0 +1,44 @@
+{
+  "asset": "eight-note-glockenspiel",
+  "layer": "body",
+  "file": "eight-note-glockenspiel-body.png",
+  "source": "../../eight-note-glockenspiel-01.png",
+  "source_size_px": [
+    2496,
+    1664
+  ],
+  "source_sha256": "2b921cd2be7c837db7b062a56be5022af3b368c82e4c7e7e573d4254745d238f",
+  "empty_body_source": "../../empty-body-edit/eight-note-glockenspiel-empty-body-01.png",
+  "empty_body_source_sha256": "9f320a63b058ffedae8e8df345b33442aa5ae3d07bc715153d9fafc8f50c43de",
+  "canvas": "2496x1664 full source canvas; place at (0,0)",
+  "coordinates": "Top-left origin, x right, y down; RGBA full canvas.",
+  "alpha_bbox_source_px": [
+    300,
+    336,
+    2117,
+    1359
+  ],
+  "included": [
+    "wood frame and end panels",
+    "front panel and sound hole",
+    "four feet",
+    "top deck/support rails",
+    "8 dark felt support pads",
+    "original end-panel screws"
+  ],
+  "excluded": [
+    "eight coloured metal plates",
+    "plate fixing nails/attachments (these stay with the plate layers)",
+    "both mallets",
+    "paper background",
+    "cast shadow"
+  ],
+  "alpha_note": "Transparent body cutout from the GPT Image clean empty-body candidate, foreground silhouette refined against the original frame/plate mask and clean-image GrabCut; top residual plate silhouettes excluded; edges lightly feathered 0.9 px. The untrimmed paper/shadow empty-body reference remains at ../../empty-body-edit/.",
+  "felt_pad_count_observed": 8,
+  "sha256": "b1a13a34dae91196c15c2c84c7eb334941b3e34315ddb371e0018048e7e19e84",
+  "related": {
+    "plates": "../plates/anchors.json",
+    "mallets": "../mallets/anchors.json",
+    "previs": "../previs/verification.json"
+  }
+}
