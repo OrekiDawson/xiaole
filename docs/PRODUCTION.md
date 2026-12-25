@@ -20,9 +20,9 @@
 
 ## 二、正式生图工具与审阅
 
-- 后续正式采用火山方舟原生 Python SDK 调用 `doubao-seedream-5-5-261028`。独立的 Claude Agent 已移除，其原有生图职责由 Python 脚本替代；不再依赖独立 Claude Agent 或 DSH Go 原生文生图成员，也不尝试恢复已移除成员或为生图修改 DSH Go 核心源码。
-- 复用已经验证可用的 Python 生图脚本，不重复研究已解决的接入问题；由电脑Codex统一维护脚本及调用环境。当前正式采用 Seedream 5.5 的**图生图、参考图编辑及多参考图生成**；电脑Codex须完善参考图输入及图像编辑能力。脚本保留透明背景、图层拆分等素材生成能力的研究，但不再以纯文生图重新生成小乐长相。
-- 正式工具位于 `tools/seedream/ark_image.py`，使用说明见 `tools/seedream/README.md`，离线测试见 `tests/seedream/test_ark_image.py`。六项离线测试、正式原画与 D2/R2 三图离线预检已通过；**多参考图真实出图仍为 NOT RUN，本轮没有调用或产生费用**。仅在授权额度内由电脑Codex统一提交真实请求，不覆盖同名输出，不自动重发。
+- 角色生图和局部精修可直接使用现有 GPT Image，也可按任务需要使用 Seedream 等已授权工具。使用正式头部、身体比例及适用服装参考。
+- 选用 Seedream 5.5 时，复用台式机 Codex 维护的火山方舟 Python 脚本，通过原生 SDK 调用 `doubao-seedream-5-5-261028`。脚本承接原独立 Claude Agent 的生图职责，支持图生图、参考图编辑和多参考图生成。角色长相沿用正式参考。
+- 正式工具位于 `tools/seedream/ark_image.py`，使用说明见 `tools/seedream/README.md`，离线测试见 `tests/seedream/test_ark_image.py`。早期工具验收通过六项离线测试，并完成正式原画与 D2/R2 的三图离线预检。当次记录中的多参考图真实出图为 NOT RUN，验收未调用生图接口。仅在授权额度内由电脑Codex统一提交真实请求，不覆盖同名输出，不自动重发。
 - 统一调度生图请求，避免重复生成与不必要费用；仅在用户已授权的服务及额度范围内使用，不擅自充值、购买额外服务或更换供应商；不在源码、日志、GitHub 仓库及群聊中泄露 API Key，不将密钥写入仓库或报告。
 - 保留本地生图方案作为备用能力，不再作为当前任务主要研究方向；高资源消耗任务优先在电脑端执行。
 - 已取得的成果：通过方舟原生 Python SDK 成功生成并保存一张小乐全身静态原画（`xiaojingtong-natural-pet/concepts/ark/seedream55-xiaojingtong-proof.png`，1664×2496）。电脑DeepSeek 已实际查看原图；手机DeepSeek 已实际查看由原图压缩的全身、脸部 WebP 校样并给出初评，但尚未查看原始全分辨率 PNG，不能记为两位都已查看原图或手机最终通过。该图属于 Python 生图能力已验证，并已获用户认可为正式美术基准；其整个头部形象正式确定为头部美术基准 HEAD-ARK55-01（原始高清图作为唯一正式角色身份参考归档于 `assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png`）。它是后续图生图/参考图编辑的唯一正式角色身份基准；其他设计按最新美术规范继续推进。DSH Go 原生生图成员仍未验证，且不再作为后续制作前置条件。

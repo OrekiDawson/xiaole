@@ -27,9 +27,9 @@
 
 ### 生图工作流：图生图与参考图编辑（2026-12-25 用户明确）
 
-即日起正式采用 Seedream 5.5 的图生图、参考图编辑及多参考图生成；以 `CH-PROP-ARK-55-01` 高清原画（`baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png`）为唯一正式角色身份基准。每次生成包含小鲸童的图片都必须提供正式角色参考图；不得只用纯文字重新生成角色长相，不得长期只用上一轮生成结果作唯一参考而累积漂移。复杂场景可同时提供角色原画、已确认道具图、真实设备照片与姿态/构图参考；角色身份以正式原画为准，道具结构以正式参考为准。电脑Codex负责完善脚本的参考图/多参考输入与编辑能力；两位DeepSeek按角色一致性、童趣表现、道具真实性及动作自然程度审阅，不再重评已确认容貌。纯文生图仅用于不涉及小鲸童身份的独立道具、背景或其他原创素材。详见 [美术规范](../../docs/ART-STYLE.md)。
+可直接用现有 GPT Image 做图生图或局部精修，也可选择 Seedream 5.5 等已授权工具。以 `CH-PROP-ARK-55-01` 高清原画（`baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png`）为唯一正式角色身份基准。每次生成包含小鲸童的图片都必须提供正式角色参考图；不得只用纯文字重新生成角色长相，不得长期只用上一轮生成结果作唯一参考而累积漂移。复杂场景可同时提供角色原画、已确认道具图、真实设备照片与姿态/构图参考；角色身份以正式原画为准，道具结构以正式参考为准。电脑Codex负责完善脚本的参考图/多参考输入与编辑能力；两位DeepSeek按角色一致性、童趣表现、道具真实性及动作自然程度审阅，不再重评已确认容貌。纯文生图仅用于不涉及小鲸童身份的独立道具、背景或其他原创素材。详见 [美术规范](../../docs/ART-STYLE.md)。
 
-**最终美术定稿（GPT Image 协同）**：Seedream 5.5 负责美术探索、批量图生图、服装、玩具及童趣动作创作；GPT Image 负责最终精修、局部修复、角色一致性调整及正式资产定稿，统一使用当前已经配置的 **KimiArena Provider** 的 GPT Image 接口（复用现有 API Base URL、API Key 与授权配置；不新增供应商、不购买额外服务、不修改现有对话模型配置；不支持/权限不足/地区限制须如实报告，不绕过）。Codex 可扩展现有 Python 工具支持 KimiArena GPT Image 的图生图及编辑，先以一次实际图像编辑验证接口，成功后再投入正式制作，且不因接入研究暂停其他任务。所有涉及小鲸童的生成必须带已确认原画；最终精修同时带入确认原画及对应道具设计图（需要时带 R2 结构与姿态/构图参考），严格保留童稚容貌、145 cm、5～7岁低龄童趣服饰，不得重新设计；摇摇车必须保留正确的电机、减速箱、偏心轮、传动连杆、支点与防护罩。精修前后高清原图、参考图、提示词、模型版本与必要参数都要留存并及时推送；最终成果经用户确认后锁定版本，作为后续 Live2D 分层及动画的正式素材；GPT Image 暂不可用时继续其他可执行任务，不购买额外服务、不阻塞项目。详见 [美术规范](../../docs/ART-STYLE.md) 第八节。
+**最终美术定稿与精修**可按需要直接使用现有 GPT Image，也可复用 Seedream 5.5 等已授权工具。GPT Image 使用当前已配置的 **KimiArena Provider** 接口（复用现有 API Base URL、API Key 与授权配置；不新增供应商、不购买额外服务、不修改现有对话模型配置；不支持/权限不足/地区限制须如实报告，不绕过）。Codex 可扩展现有 Python 工具支持 KimiArena GPT Image 的图生图及编辑，先以一次实际图像编辑验证接口，成功后再投入正式制作，且不因接入研究暂停其他任务。所有涉及小鲸童的生成必须带已确认原画；最终精修同时带入确认原画及对应道具设计图（需要时带 R2 结构与姿态/构图参考），严格保留童稚容貌、145 cm、5～7岁低龄童趣服饰，不得重新设计；摇摇车必须保留正确的电机、减速箱、偏心轮、传动连杆、支点与防护罩。精修前后高清原图、参考图、提示词、模型版本与必要参数都要留存并及时推送；最终成果经用户确认后锁定版本，作为后续 Live2D 分层及动画的正式素材；GPT Image 暂不可用时继续其他可执行任务，不购买额外服务、不阻塞项目。详见 [美术规范](../../docs/ART-STYLE.md) 第八节。
 
 ## 当前条目
 
@@ -101,7 +101,7 @@
 ### 布丁与曲奇新增生活姿态参考与独立原画候选（2026-12-25，台式机 DeepSeek）
 
 - 用户追加两张现实生活姿态照，按原字节归档于 [baselines/pet-cats/reference/](baselines/pet-cats/reference/README.md)：`pudding-sleeping-20261225.jpg`（883,007 B，SHA-256 `a9326a9c…f646cd`）与 `cookie-chair-resting-20261225.jpg`（764,061 B，SHA-256 `c03ecdd3…bae6d1`），均 2560×1920 JPG。仅内部设计参考，不直接用于 README 展示。
-- 用 Seedream 5.5 将新照与既有 `pudding-prototype-01.jpg` / `cookie-prototype-01.jpg` 做参考，先出三张独立猫咪水粉候选，再按独立审阅意见对曲奇做一次眼区半眯修正，共四张，归档于 [character-proposals/2026-12-25-pet-cats-life-pose/](character-proposals/2026-12-25-pet-cats-life-pose/README.md)：布丁 `xiaole-pudding-sleeping-02.png` 首选（前爪遮住眼睛，尾巴卷向前爪附近略外露），`xiaole-pudding-sleeping-01.png` 备选（睡脸可见但前爪未遮眼）；曲奇 `xiaole-cookie-chair-resting-02.png` 半眯首选候选（已独立复核，眼神略严肃；两重淡“AI生成”水印正式稿前须清除或裁切），`xiaole-cookie-chair-resting-01.png` 为闭眼休息备选（右下角一处淡“AI生成”水印）。四张均 2368×1776 PNG，附实际提示词与同名生成记录。
+- 用 Seedream 5.5 将新照与既有 `pudding-prototype-01.jpg` / `cookie-prototype-01.jpg` 做参考，先出三张独立猫咪水粉候选，再按独立审阅意见对曲奇做一次眼区半眯修正，共四张，归档于 [character-proposals/2026-12-25-pet-cats-life-pose/](character-proposals/2026-12-25-pet-cats-life-pose/README.md)：布丁 `xiaole-pudding-sleeping-02.png` 首选（前爪遮住眼睛，尾巴卷向前爪附近略外露），`xiaole-pudding-sleeping-01.png` 备选（睡脸可见但前爪未遮眼）；曲奇 `xiaole-cookie-chair-resting-02.png` 半眯首选候选（已独立复核，眼神略严肃；右下有两重淡色“AI 生成”标识，展示时保留依法要求的标识及相关元数据），`xiaole-cookie-chair-resting-01.png` 为闭眼休息备选（右下角一处淡“AI生成”水印）。四张均 2368×1776 PNG，附实际提示词与同名生成记录。
 - **状态与边界**：现有四张（布丁两稿、曲奇两稿：半眯首选与闭眼休息备选）均为候选原画，**待用户最终确认，不是正式定稿、未分层、未绑定，也未进入动画或发布**；新参考照片与候选已登记 manifest（`BASE-PETCAT-REF-PUDDING-SLEEPING-01`、`BASE-PETCAT-REF-COOKIE-CHAIR-RESTING-01`、`CAND-PET-PUDDING-SLEEPING-01/02`、`CAND-PET-COOKIE-CHAIR-RESTING-01/02`）；[docs/PET-CATS.md](../../docs/PET-CATS.md) 已新增生活姿态参考与候选路径说明。不扩充 AGENTS.md，不重开基础角色设计。
 
 ### 学习与校园生活场景基准（2026-12-25，dsh 制作，听雨审阅合入）
