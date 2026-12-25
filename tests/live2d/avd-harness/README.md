@@ -23,4 +23,4 @@
 
 1.0.2 的[竖屏、横屏与触摸预验](../../../evidence/live2d-mobile-layout-2026-12-25/README.md)使用 `v1.2.0-rc.1`，下面的历史验收继续对应 1.0.1 测试 APK 和当时的候选包。
 
-最终 APK + 最终候选 `deepy-boy-live2d-candidate.zip` 的 AVD 实测报告见根 [`AVD-ACCEPTANCE-2026-12-25.md`](../../../docs/verification/AVD-ACCEPTANCE-2026-12-25.md)，原始截图/logcat 在 `evidence/live2d-avd-2026-12-25/`。测试环境为 WHPX 加速的 Android 14 API34 x86_64 AVD；结果仅代表该单页测试环境，**DSH Go 正式客户端（桌面/手机）验收未执行，不等于正式通过**。
+最终 APK + 最终候选 `deepy-boy-live2d-candidate.zip` 的 AVD 实测报告见根 [`AVD-ACCEPTANCE-2026-12-25.md`](../../../docs/验收记录/AVD-ACCEPTANCE-2026-12-25.md)，原始截图/logcat 在 `evidence/live2d-avd-2026-12-25/`。测试环境为 WHPX 加速的 Android 14 API34 x86_64 AVD；结果仅代表该单页测试环境，**DSH Go 正式客户端（桌面/手机）验收未执行，不等于正式通过**。

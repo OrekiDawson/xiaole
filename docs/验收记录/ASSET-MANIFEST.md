@@ -62,8 +62,8 @@ ZIP 内部结构：根目录 23 个普通条目，无目录、无加密、无多
 - `assets/pixel/xiaole-pet/preview/anim_<name>.png`：22 段逐帧接触表（3× 放大）。
 - `tools/pixel/`：原创绘制引擎与构建/预览脚本（`petart.py`, `props.py`, `anims.py`, `build_pet.py`, `poster.py` 等）；`verify_pack.py` 与 `static_check.py` 等校验脚本在 `tests/pixel/`，复现步骤见子 README §7。
 - `assets/pixel/xiaole-pet/dist/static_check.txt` 与 `tests/pixel/static_check.py`：按官方 v2.3.3 硬限制的补充静态核对（zip 安全属性、UTF-8 无 BOM/无重复键/深度 5、NFC+casefold 不重名、整数几何、官方状态名及全部引用、无 APNG、体积上限）。
-- `docs/reference/dsh-go-pet/`：官方 DSH Go `app/lib/ui/pets/pet_sprite.dart`、`app/lib/pets/pet_library.dart`、`pet_prefs.dart` 源码摘录（从 GitHub `ccch1mneyyy/dsh-go@v2.3.3` 获取，用于核对尺寸/缩放规则与存储位置；不进入 ZIP）。
-- 文档：根 `README.md`、`RELEASE-v1.0.0.md`（v1.0.0 发行说明正文）、`LIVE2D-STATUS.md`（Live2D 主交付状态）、`LIVE2D-ACCEPTANCE.md`（Live2D 验收口径）、`CHARACTER.md`、`STATE-MAP.md`、`VERIFICATION.md`、`CHECKLIST.md`、`docs/reference/COMPATIBILITY.json`。
+- `docs/参考资料/dsh-go-pet/`：官方 DSH Go `app/lib/ui/pets/pet_sprite.dart`、`app/lib/pets/pet_library.dart`、`pet_prefs.dart` 源码摘录（从 GitHub `ccch1mneyyy/dsh-go@v2.3.3` 获取，用于核对尺寸/缩放规则与存储位置；不进入 ZIP）。
+- 文档：根 `README.md`、`RELEASE-v1.0.0.md`（v1.0.0 发行说明正文）、`LIVE2D-STATUS.md`（Live2D 主交付状态）、`LIVE2D-ACCEPTANCE.md`（Live2D 验收口径）、`CHARACTER.md`、`STATE-MAP.md`、`VERIFICATION.md`、`CHECKLIST.md`、`docs/参考资料/COMPATIBILITY.json`。
 
 ## 4. 验收规则与当前结果
 

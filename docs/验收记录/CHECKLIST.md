@@ -10,7 +10,7 @@
 - [x] 回放校验：`verify_pack.py` 只读 ZIP 还原 226 帧与源渲染逐像素一致（输出存 `dist/verify_report.txt`）。
 - [x] 逐帧预览人工查看：`preview/anim_*.png`、`preview/xiaojingtong_overview.png`、`preview/xiaojingtong_demo.gif`。
 - [x] 设计源稿 7 SVG + `ASSET-NOTES.md` 从完整 base64 还原并入 `archive/full-state-vectors/`；确认仅设计源稿、不是可导入 Live2D。
-- [x] 中文文档：根 README、`CHARACTER.md`、`STATE-MAP.md`、`ASSET-MANIFEST.md`、`VERIFICATION.md`、像素子 README；许可与哈希清单；`docs/reference/COMPATIBILITY.json`。
+- [x] 中文文档：根 README、`CHARACTER.md`、`STATE-MAP.md`、`ASSET-MANIFEST.md`、`VERIFICATION.md`、像素子 README；许可与哈希清单；`docs/参考资料/COMPATIBILITY.json`。
 - [x] 私有仓库 `OrekiDawson/deepy-boy` 推送（中文提交说明）、`v1.0.0` Release 附 `xiaojingtong.zip`。
 - [x] 确认未公开仓库、未上传 API Key/SSH 密码/私人会话/凭据/用户数据，未修改 DSH Go 上游源码或默认宠物/Agent 配置。
 

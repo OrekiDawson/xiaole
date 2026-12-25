@@ -1,11 +1,11 @@
 # 小乐 Live2D 交付与候选归档
 
-新版 Live2D 制作和宿主验收暂缓，恢复时间由用户决定。恢复后仍以 DSH Go 的自然站立伙伴为目标，见[任务书](../../任务书.md)及[验收清单](../../docs/verification/LIVE2D-ACCEPTANCE.md)。本页下方是旧版与过渡包的实测、兼容和回退记录。
+新版 Live2D 制作和宿主验收暂缓，恢复时间由用户决定。恢复后仍以 DSH Go 的自然站立伙伴为目标，见[任务书](../../任务书.md)及[验收清单](../../docs/验收记录/LIVE2D-ACCEPTANCE.md)。本页下方是旧版与过渡包的实测、兼容和回退记录。
 
 **历史预发布候选 `v1.2.0-rc.1`（2026-12-25）**。这是动作与表情扩充候选：在早期 `v1.1.0-rc.1` 的模型与 50 层绑定不变的基础上，新增 3 个原生表情与 4 个原生动作。它仍是早期蓝白连帽衫绑定底稿，**不是新版水粉绘本角色的外观定稿，也不是正式稳定版**。
 
 - 仓库归档包 `dist/xiaojingtong-live2d-1.2.0-rc.1.zip`，**722,337 字节**，SHA-256 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`。
-- 发布说明：[RELEASE-LIVE2D-v1.2.0-rc.1.md](../../docs/releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)。两版历史预发布的 GitHub Release 与 Tag 均已删除。
+- 发布说明：[RELEASE-LIVE2D-v1.2.0-rc.1.md](../../docs/发行记录/RELEASE-LIVE2D-v1.2.0-rc.1.md)。两版历史预发布的 GitHub Release 与 Tag 均已删除。
 - 旧候选正式客户端实跑：Windows 2.3.0+12230019 导入/名单恢复 PASS、舞台 Null check FAIL（状态联动、动作、表情 NOT RUN）；Android 正式客户端 NOT RUN；Android x86_64 单页验收器 PASS（仅测试环境）。详见下方[正式端证据](#正式端证据与结论)。
 
 ## Xiaole 品牌重封装候选（2026-12-25）
@@ -22,7 +22,7 @@
 | --- | --- | --- | ---: | --- | --- |
 | **`v1.2.0-rc.1`** | **历史预发布（2026-12-25）** | 18 | 722,337 B | `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8` | 新增 3 原生表情 + 4 原生动作；旧 MOC3/贴图/绑定未改 |
 | `v1.1.0-rc.1` | 历史预发布（仓库归档） | 11 | 716,360 B | `ca317cea0da0881fee0721a4e404d7301c52326e69365bb68f4e57a4fd34c8cc` | 首份 Live2D 候选 |
-| 像素桌宠 `v1.0.0` | 正式发行（保留，不在本目录） | — | — | 见 [RELEASE-v1.0.0.md](../../docs/releases/RELEASE-v1.0.0.md) | 独立发布，附属像素版本；未被本次覆盖 |
+| 像素桌宠 `v1.0.0` | 正式发行（保留，不在本目录） | — | — | 见 [RELEASE-v1.0.0.md](../../docs/发行记录/RELEASE-v1.0.0.md) | 独立发布，附属像素版本；未被本次覆盖 |
 
 两版的 ZIP、解包资源和 Mochi 源工程均留在仓库。正式稳定版尚未发布。
 
@@ -76,7 +76,7 @@ assets/live2d/
 | Cubism Core 6.0.1 离线 `tests/live2d/motion_pack_check.cjs` | **PASS**：50 drawables/20 参数；新旧 7 动作/6 表情非零位移，采样不越界、循环闭合 | [evidence/live2d-motion-pack-2026-12-25](../../evidence/live2d-motion-pack-2026-12-25/README.md) |
 | Android x86_64 单页验收器（非正式客户端） | **PASS（仅单页）**：1.0.1 与 1.0.2 均实跑；清数据冷启动导入 18 文件/864,394 B，ready 6 表情/7 动作、50 drawables/20 参数；实看新 3 表情、4 动作与 mood 命令响应；后期 `quality` 降至 0.5，`cozy_idle` 未捕全闭 | [motion-pack 证据](../../evidence/live2d-motion-pack-2026-12-25/README.md)、[tn9m60 AVD 复跑](../../evidence/live2d-avd-recheck-2026-12-25/README.md)、[取景/触摸预验](../../evidence/live2d-mobile-layout-2026-12-25/README.md) |
 | Windows 正式 DSH Go `2.3.0+12230019` | 导入与伙伴名单恢复 **PASS**（活动伙伴变为本候选，v1.1.0 与 v1.2.0 均在列表，切回鲸鱼娘恢复选中）；舞台显示 **FAIL**（`Null check operator used on a null value`，重试同错）；状态联动/动作/表情 **NOT RUN** | [Windows v1.2.0 复验](../../evidence/live2d-windows-2026-12-25/recheck-v1.2.0/README.md)；首次 v1.1.0 实跑见[上级记录](../../evidence/live2d-windows-2026-12-25/README.md) |
-| Android 正式客户端 / 实体手机 | **NOT RUN**。官方 v2.3.3 APK 仅 `arm64-v8a`，当前 x86_64 AVD 安装返回 `INSTALL_FAILED_NO_MATCHING_ABIS`；m9k8v 手机 Agent 无点按/截图 DSH Go 自身界面的权限，需持 GUI 真机验收人 | [LIVE2D-STATUS](../../docs/verification/LIVE2D-STATUS.md)、[LIVE2D-ACCEPTANCE](../../docs/verification/LIVE2D-ACCEPTANCE.md) |
+| Android 正式客户端 / 实体手机 | **NOT RUN**。官方 v2.3.3 APK 仅 `arm64-v8a`，当前 x86_64 AVD 安装返回 `INSTALL_FAILED_NO_MATCHING_ABIS`；m9k8v 手机 Agent 无点按/截图 DSH Go 自身界面的权限，需持 GUI 真机验收人 | [LIVE2D-STATUS](../../docs/验收记录/LIVE2D-STATUS.md)、[LIVE2D-ACCEPTANCE](../../docs/验收记录/LIVE2D-ACCEPTANCE.md) |
 
 Windows 的 Null check 在导入前内置鲸鱼娘就存在，不是本候选引起的；上游 `v2.3.3` 与当前 `main` 的 Windows 插件注册仍无 WebView 平台实现，舞台仍直接构造 `WebViewController`。在官方提供含 Windows WebView（或后备舞台）的构建之前，换模型包不会消除它。本候选留作历史记录。
 
@@ -84,7 +84,7 @@ Windows 的 Null check 在导入前内置鲸鱼娘就存在，不是本候选引
 
 使用 DSH Go **伙伴小屋 → 更多 → 伙伴 → 添加伙伴 → 导入素材包**，选择 `dist/xiaojingtong-live2d-1.2.0-rc.1.zip`。不是「设置 → 宠物」——那里只用于附属像素桌宠。若只想离线验收，可先在「更多 → 适配这个模型」关闭「导入新模型时自动适配」，不要点 AI 适配。
 
-Windows 正式客户端当前可导入并切换伙伴，但舞台报错，见上；完整手工验收清单与口径见 [LIVE2D-ACCEPTANCE.md](../../docs/verification/LIVE2D-ACCEPTANCE.md)。
+Windows 正式客户端当前可导入并切换伙伴，但舞台报错，见上；完整手工验收清单与口径见 [LIVE2D-ACCEPTANCE.md](../../docs/验收记录/LIVE2D-ACCEPTANCE.md)。
 
 ## 回滚与保留
 
@@ -104,4 +104,4 @@ Windows 正式客户端当前可导入并切换伙伴，但舞台报错，见上
 
 - Windows 正式 DSH Go 2.3.0+12230019：导入与名单恢复 PASS；舞台显示 FAIL（内置鲸鱼娘同样报错），状态联动、动作、表情、触摸分区、取景试播 NOT RUN。需上游 Windows 舞台修复后复验。
 - Android 正式客户端/实体手机（Android 16 / arm64）导入、舞台显示、触摸、联动与恢复原伙伴 NOT RUN；Android x86_64 单页结果不代替正式客户端。逐动作视觉定量、长时间待机与性能未测。
-- 新版水粉绘本角色外观、新分层、真实声音/口型对轨、摇摇车/道具绑定未进入本候选；详见 [RELEASE-LIVE2D-v1.2.0-rc.1.md](../../docs/releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)。
+- 新版水粉绘本角色外观、新分层、真实声音/口型对轨、摇摇车/道具绑定未进入本候选；详见 [RELEASE-LIVE2D-v1.2.0-rc.1.md](../../docs/发行记录/RELEASE-LIVE2D-v1.2.0-rc.1.md)。

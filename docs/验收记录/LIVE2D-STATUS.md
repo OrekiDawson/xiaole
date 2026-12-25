@@ -4,7 +4,7 @@ Live2D 制作与正式客户端验收暂缓，恢复时间由用户决定。恢�
 
 > 目标更正（2026-12-25）：最终目标是能在 **DSH Go 伙伴小屋** 加载并替换舞台上鲸鱼娘的原创小男孩 Live2D 伙伴。此前发布的 `xiaojingtong.zip` 是**附属像素桌宠**，只能从「设置 → 宠物」导入，不能进入伙伴小屋，不再是主交付目标。
 >
-> **发布状态（2026-12-25，已回读）**：v1.2.0-rc.1、v1.1.0-rc.1 与像素 v1.0.0 均只保留仓库历史、候选包和验收记录，GitHub Release 与 Tag 已按用户要求删除，不再作为当前预发布或下载入口。历史记录见[发布说明](../releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)和[资源索引](../../assets/live2d/README.md)。Windows 正式舞台仍 FAIL，Android 正式客户端仍 NOT RUN。
+> **发布状态（2026-12-25，已回读）**：v1.2.0-rc.1、v1.1.0-rc.1 与像素 v1.0.0 均只保留仓库历史、候选包和验收记录，GitHub Release 与 Tag 已按用户要求删除，不再作为当前预发布或下载入口。历史记录见[发布说明](../发行记录/RELEASE-LIVE2D-v1.2.0-rc.1.md)和[资源索引](../../assets/live2d/README.md)。Windows 正式舞台仍 FAIL，Android 正式客户端仍 NOT RUN。
 
 ## v1.1.0-rc.1 的正式客户端实跑结论（2026-12-25；已被下方 v1.2 动作/表情候选补充，旧包保留）
 
@@ -83,6 +83,6 @@ Android 单页面验收器（用户 2026-12-25 调整方案）：扶摇实现最
 2. 扶摇基于官方要求和已核实的第三方工具链完成绑定/导出（或明确无法在可用工具下完成的阻塞点）；疏影提供工具与格式研究支持。
 3. 听雨汇总候选包、核对结构/哈希，协调在 Oreki-Desktop 的 DSH Go 伙伴小屋或手机端实机验收（必要时请用户前置窗口/手动导入）。
 4. ✅ 历史候选 `v1.1.0-rc.1` 已归档候选包、Mochi 工程、分层源稿、说明与验收记录（见 `RELEASE-LIVE2D-v1.1.0-rc.1.md`）。Windows 正式客户端实跑已完成 ZIP 导入、名单切换与恢复鲸鱼娘，但舞台显示 FAIL（鲸鱼娘同样报错），表情、动作与触摸仍 NOT RUN；下一步先定位 Windows 舞台初始化/空值错误并复验显示，再补 Android 正式客户端实测；取得舞台通过证据前不发布正式稳定版。
-5. ✅（2026-12-25，tfwzu8）已整合 `v1.2.0-rc.1` 的模型、动作/表情资源、状态映射边界与正式端证据，归档历史预发布、校验说明、兼容与回滚说明；Windows 2.3.0+12230019 复验导入/名单恢复 PASS、舞台仍 FAIL，Android 正式客户端 NOT RUN。资源索引见 [assets/live2d/README.md](../../assets/live2d/README.md)，发布说明见 [RELEASE-LIVE2D-v1.2.0-rc.1.md](../releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)。
+5. ✅（2026-12-25，tfwzu8）已整合 `v1.2.0-rc.1` 的模型、动作/表情资源、状态映射边界与正式端证据，归档历史预发布、校验说明、兼容与回滚说明；Windows 2.3.0+12230019 复验导入/名单恢复 PASS、舞台仍 FAIL，Android 正式客户端 NOT RUN。资源索引见 [assets/live2d/README.md](../../assets/live2d/README.md)，发布说明见 [RELEASE-LIVE2D-v1.2.0-rc.1.md](../发行记录/RELEASE-LIVE2D-v1.2.0-rc.1.md)。
 
 操作级验收口径（免联网、真实可触发项、失败 detail、各层级 NOT RUN）见 [`LIVE2D-ACCEPTANCE.md`](LIVE2D-ACCEPTANCE.md)。

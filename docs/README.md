@@ -30,30 +30,30 @@
 
 当前名称是小乐（Xiaole），主题为童年、快乐、好奇心与陪伴。小乐儿童乐园（Xiaole Playground）和“小乐的玩具屋”是现行生活空间，“小乐的童年”可作未来绘本系列名。仓库为 `OrekiDawson/xiaole`，默认分支 `main`。小鲸童（Deepy Boy）、旧仓库链接和旧默认分支 `master` 可在历史记录中遇到。下列说明保留历史版本和验收路径，旧 GitHub Release 和 Tag 已撤下；新版正式验收并获准发布后恢复下载入口。
 
-- [Live2D 历史候选 v1.2.0-rc.1](releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)
-- [Live2D 历史候选 v1.1.0-rc.1](releases/RELEASE-LIVE2D-v1.1.0-rc.1.md)
-- [第一代像素桌宠 v1.0.0](releases/RELEASE-v1.0.0.md)
+- [Live2D 历史候选 v1.2.0-rc.1](发行记录/RELEASE-LIVE2D-v1.2.0-rc.1.md)
+- [Live2D 历史候选 v1.1.0-rc.1](发行记录/RELEASE-LIVE2D-v1.1.0-rc.1.md)
+- [第一代像素桌宠 v1.0.0](发行记录/RELEASE-v1.0.0.md)
 
 ## 验收与状态
 
-- [搭积木与木火车桌椅材质一致性检查（2026-12-25）](verification/FURNITURE-CONSISTENCY-2026-12-25.md)
-- [背景与道具材质一致性检查（2026-12-25）](verification/BACKGROUND-PROP-CONSISTENCY-2026-12-25.md)
-- [Live2D 主交付状态](verification/LIVE2D-STATUS.md)
-- [Live2D 验收口径与操作清单](verification/LIVE2D-ACCEPTANCE.md)
-- [Android x86_64 单页验收报告](verification/AVD-ACCEPTANCE-2026-12-25.md)
+- [搭积木与木火车桌椅材质一致性检查（2026-12-25）](验收记录/FURNITURE-CONSISTENCY-2026-12-25.md)
+- [背景与道具材质一致性检查（2026-12-25）](验收记录/BACKGROUND-PROP-CONSISTENCY-2026-12-25.md)
+- [Live2D 主交付状态](验收记录/LIVE2D-STATUS.md)
+- [Live2D 验收口径与操作清单](验收记录/LIVE2D-ACCEPTANCE.md)
+- [Android x86_64 单页验收报告](验收记录/AVD-ACCEPTANCE-2026-12-25.md)
 - [Windows 正式 DSH Go 实机验收记录（2026-12-25）](../evidence/live2d-windows-2026-12-25/README.md)
 - [Windows 正式客户端 v1.2.0-rc.1 复验记录（2026-12-25）](../evidence/live2d-windows-2026-12-25/recheck-v1.2.0/README.md)
 - [AVD 单页验收器 v1.2.0-rc.1 复跑记录（2026-12-25）](../evidence/live2d-avd-recheck-2026-12-25/README.md)
-- [DSH Go Windows 舞台空值错误只读定位（2026-12-25）](verification/WINDOWS-STAGE-NULLCHECK-2026-12-25.md)
-- [Oreki-Laptop 接入 DSH Go 蜂巢记录（2026-12-25）](verification/UBUNTU-LAPTOP-HIVE-2026-12-25.md)
-- [像素桌宠验收记录](verification/VERIFICATION.md)
-- [像素桌宠验收清单](verification/CHECKLIST.md)
-- [v1.0.0 素材清单与历史哈希](verification/ASSET-MANIFEST.md)
+- [DSH Go Windows 舞台空值错误只读定位（2026-12-25）](验收记录/WINDOWS-STAGE-NULLCHECK-2026-12-25.md)
+- [Oreki-Laptop 接入 DSH Go 蜂巢记录（2026-12-25）](验收记录/UBUNTU-LAPTOP-HIVE-2026-12-25.md)
+- [像素桌宠验收记录](验收记录/VERIFICATION.md)
+- [像素桌宠验收清单](验收记录/CHECKLIST.md)
+- [v1.0.0 素材清单与历史哈希](验收记录/ASSET-MANIFEST.md)
 
 ## 参考资料
 
-- [官方兼容性记录](reference/COMPATIBILITY.json)
-- [DSH Go 宠物源码摘录](reference/dsh-go-pet/)（仅作规则核对，不随宠物包分发）
+- [官方兼容性记录](参考资料/COMPATIBILITY.json)
+- [DSH Go 宠物源码摘录](参考资料/dsh-go-pet/)（仅作规则核对，不随宠物包分发）
 
 ## 仓库里的其他房间
 

@@ -290,7 +290,7 @@ tests/pixel/
 ├─ static_check.py                官方 v2.3.3 硬限制的补充静态核对
 └─ review_report.py、dump_meta.py  度量导出小工具
 
-docs/reference/dsh-go-pet/        官方机制调研摘录（仅参考，不进入 ZIP）
+docs/参考资料/dsh-go-pet/        官方机制调研摘录（仅参考，不进入 ZIP）
 archive/full-state-vectors/       早期七状态矢量设计源稿（不是可导入伙伴）
 ```
 
