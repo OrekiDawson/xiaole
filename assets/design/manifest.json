@@ -1163,8 +1163,8 @@
       "path": "assets/design/music-toys/eight-note-glockenspiel/static-01/eight-note-glockenspiel-01.png",
       "bytes": 5677419,
       "sha256": "2b921cd2be7c837db7b062a56be5022af3b368c82e4c7e7e573d4254745d238f",
-      "status": "音乐玩具首轮独立静态原画候选（待用户确认）",
-      "note": "彩虹八音手敲琴 eight-note-glockenspiel：原木梯形底架/共鸣箱、八片不同长度彩虹金属音板由低到高（红橙黄绿青蓝靛紫）、双钉+毡垫振动空间、两根原木琴槌圆彩头；Seedream assets首轮2496×1664，DeepSeek实际实看通过首轮候选，无人物猫文字品牌；未分层/动画/音频验收。规范docs/MUSIC-TOYS.md。"
+      "status": "历史横式木箱初稿：与用户2026-12-25附件（竖式八音琴）外观不符，不采用为现行外观/最终交互基准；原图、旧层/预演保留历史",
+      "note": "彩虹八音手敲琴 eight-note-glockenspiel：原木梯形底架/共鸣箱、八片不同长度彩虹金属音板由低到高（红橙黄绿青蓝靛紫）、双钉+毡垫振动空间、两根原木琴槌圆彩头；Seedream assets首轮2496×1664，DeepSeek实际实看通过首轮候选，无人物猫文字品牌；未分层/动画/音频验收。规范docs/MUSIC-TOYS.md。 2026-12-25用户提供竖式婴儿八音手敲琴实拍附件后，本横式稿仍保留历史，不继续作现行外观；新对齐候选见PROP-GLOCKENSPIEL-02。"
     },
     {
       "id": "PROP-GLOCKENSPIEL-EMPTY-BODY-01",
@@ -1197,6 +1197,14 @@
       "sha256": "2c865889440314be77cb926fea57e7675c84b04c1dbdde32ab783244c5b559cc",
       "status": "现行全黑8英寸修长外观首轮候选（DeepSeek实看：主机主体成立；握把似鼠标/底座过小待局部精修；待用户确认）",
       "note": "全黑修长混合主机修订首稿：机身+左右手柄+包/充电/底座/握把大体黑色；薄边大屏屏占主体、双柄窄，优于旧01；原创卡丁车屏幕无品牌；问题：下中握把像鼠标无滑轨、右下TV底座过小不像能容纳27cm主机、支架细节未现；不视为定稿。规范docs/HYBRID-GAME-CONSOLE.md；旧01历史不采用。"
+    },
+    {
+      "id": "PROP-GLOCKENSPIEL-02",
+      "path": "assets/design/music-toys/eight-note-glockenspiel/static-03-reference-retry/eight-note-glockenspiel-02b-retry.png",
+      "bytes": 5962528,
+      "sha256": "322e8fd19e59647ec70574c8b9908ca5b20270c29e3f58d09567e45905264234",
+      "status": "用户附件对齐竖式八音琴首轮候选（DeepSeek实看：8板彩虹上短下长/圆木钉/两槌各一红头成立；待用户确认，旧横式层/预演历史）",
+      "note": "按用户2026-12-25淘宝婴儿八音手敲琴实拍附件文字化参考重做（未上传/提交第三方截图）。1664×2496暖米白水粉；原木竖式A字/梯形架、正好8片自短到长横板粉紫深蓝天蓝绿黄橙红、每板两圆木钉、两原木柄每根一红球头（共两个头/两根）；暖纸水粉材质成立无文字品牌人物猫。DeepSeek实际实看候选待确认。旧01横式木箱稿/层/回弹历史不采用；02初版三红球双头槌失败历史；新竖式分层/互动需另做。"
     }
   ],
   "baselines": [
