@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T08:44:17.446625+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：道具结构参考。\n图 3：道具结构参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n改动：绘制小乐穿夏季校服的单幅全身侧背面试穿。镜头从左后方约四分之三视角看向小乐，背面为主，保持可见的半侧脸。小乐头部随身体自然微转，两脚平稳站立，两手放松垂在身体两侧，手腕和手指轮廓可辨。图二仅用于核对夏装的白色短袖翻领、浅蓝袖口滚边、藏蓝及膝短裤、白短袜和浅色运动鞋。省去手表与蓝橙色背景块。图三底部右侧示意是一块贴服肩背的红色三角布。布巾从两侧肩颈汇到背面，长边沿肩颈走，红色主体横向铺展于肩胛之间，底部约 113 度的钝角短尖垂在脊柱中线，白色翻领只覆盖边缘，自然可见短褶皱和轻柔垂坠。背片呈宽浅三角，不延伸到背部中下段。胸前结在画面不可见的一侧自然完成，背面不出现结或垂下的两条巾尾。不要画成窄红带、披肩或斗篷。衣裤和鞋不加校徽、字样或图标。仅一个小乐，单一侧背角度，不照搬墙报式图版。\n保留：图一 HEAD-ARK55-01 是唯一身份和风格基准。保持黑色短发、圆润头型、原有侧脸及头身比例，实际年龄 10～11 岁，赤足身高 140 cm，面部视觉约 7～8 岁。保持温暖柔和的儿童绘本水粉画风，暖米白细纸纹背景，柔和的自然光和接触阴影，全身完整入画。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "prop",
+      "filename": "xiaole-school-summer-try-on-01.png",
+      "repo_path": "assets/design/wardrobe/wardrobe-school/xiaole-school-summer-try-on-01.png",
+      "sha256": "a439c0dfb6215bf2b9341b5c7c497a8947856ddf605d525c8f4a141317d46ff3",
+      "bytes": 5391214
+    },
+    {
+      "role": "prop",
+      "filename": "school-uniform-reference-v2.png",
+      "repo_path": "assets/design/wardrobe/wardrobe-school/school-uniform-reference-v2.png",
+      "sha256": "f16fc1327d1ad4723a0e0d2b0bc87602d406af7a19929d5800f262c7cd3b5510",
+      "bytes": 132484
+    }
+  ],
+  "output": {
+    "filename": "xiaole-school-summer-back-try-on-01.png",
+    "bytes": 5075782,
+    "width": 1664,
+    "height": 2496,
+    "sha256": "00af334590d3ce06e83a13d5302edd8f4591139460ff3270a6b17ecabd9c93e7"
+  }
+}

@@ -15,4 +15,4 @@
 
 根据视觉复核，[冬装修订 03](wardrobe-winter/xiaole-wardrobe-winter-03.png)处理靴底残留的肤色边缘并压低右靴口亮部，[生日装修订 03](wardrobe-festival/xiaole-wardrobe-festival-03.png)延续鞋口内的袜面并清理鞋跟暖边。两款均保留 02 版及新补片，仍以静态候选归档。
 
-[校园衣柜](wardrobe-school/README.md)收录四款少先队员服装参考和夏季校服试穿候选。
+[校园衣柜](wardrobe-school/README.md)收录四款少先队员服装参考和夏季校服的正视、侧背试穿候选。

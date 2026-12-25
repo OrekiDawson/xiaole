@@ -1,7 +1,34 @@
 {
   "updated": "2026-12-25",
-  "repository": "OrekiDawson/deepy-boy",
+  "repository": "OrekiDawson/xiaole",
   "assets": [
+    {
+      "id": "WARDROBE-SCHOOL-REFERENCE-V2",
+      "path": "assets/design/wardrobe/wardrobe-school/school-uniform-reference-v2.png",
+      "bytes": 132484,
+      "sha256": "f16fc1327d1ad4723a0e0d2b0bc87602d406af7a19929d5800f262c7cd3b5510",
+      "status": "现行款式参考",
+      "note": "四款校园服装及红领巾佩戴示意，第二版修正平铺与肩背三角。",
+      "source": "assets/design/wardrobe/wardrobe-school/school-uniform-reference-v2.svg"
+    },
+    {
+      "id": "WARDROBE-SCHOOL-SUMMER-FRONT-01",
+      "path": "assets/design/wardrobe/wardrobe-school/xiaole-school-summer-try-on-01.png",
+      "bytes": 5391214,
+      "sha256": "a439c0dfb6215bf2b9341b5c7c497a8947856ddf605d525c8f4a141317d46ff3",
+      "status": "夏装正视候选",
+      "note": "胸前布结和双尖尾可辨。保留手表、背景色块与首轮审阅记录。",
+      "generation_record": "assets/design/wardrobe/wardrobe-school/xiaole-school-summer-try-on-01.json"
+    },
+    {
+      "id": "WARDROBE-SCHOOL-SUMMER-BACK-03",
+      "path": "assets/design/wardrobe/wardrobe-school/xiaole-school-summer-back-try-on-03.png",
+      "bytes": 4412751,
+      "sha256": "b505b68bc0ffd2014785b2949727b59b9375c4d9ee02443c4985ba03ccec4de5",
+      "status": "夏装侧背合成候选",
+      "note": "保留首轮侧背姿势与纸面，仅从补绘回图取鞋袜和相邻接地阴影。原始回图、蒙版与两次生成记录见校园衣柜说明。",
+      "source": "assets/design/wardrobe/wardrobe-school/xiaole-school-summer-back-try-on-01.png"
+    },
     {
       "id": "PET-PROP-LOW-BED-01",
       "path": "assets/design/pet-props/sleeping-nest-v1/exports/low-cat-bed.png",
