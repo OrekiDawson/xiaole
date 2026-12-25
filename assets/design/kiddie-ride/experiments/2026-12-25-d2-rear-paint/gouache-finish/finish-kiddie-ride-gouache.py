@@ -1,5 +1,6 @@
 """参考木火车原画的纸纹，给已经合成的车底定点补色。"""
 
+import argparse
 import hashlib
 from io import BytesIO
 from pathlib import Path
@@ -84,14 +85,48 @@ def finish(patch, envelope):
     return Image.composite(paint, patch, envelope)
 
 
+def blend_deck_seam(patch, envelope):
+    """以同一张图缝两侧的油漆颜色补齐底座接缝。"""
+    original = np.asarray(patch, dtype=np.float32)
+    pixels = original.copy()
+    low_frequency = np.asarray(patch.filter(ImageFilter.GaussianBlur(2.4)), dtype=np.float32)
+    anchors_x = [604, 626, 640, 655, 675, 702, 745, 820, 905, 951, 970]
+    anchors_y = [546, 552, 555, 557, 558, 559, 558, 559, 556, 552, 549]
+    columns = np.arange(anchors_x[0], anchors_x[-1] + 1)
+    center = np.rint(np.interp(columns, anchors_x, anchors_y)).astype(int)
+    taper = np.minimum(np.clip((columns - 604) / 28, 0, 1), np.clip((970 - columns) / 75, 0, 1))
+    above = low_frequency[center - 8, columns]
+    below = low_frequency[center + 6, columns]
+    seam = np.zeros(original.shape[:2], dtype=np.uint8)
+    for offset in range(-5, 6):
+        rows = center + offset
+        fraction = (offset + 8) / 14
+        interpolated = above + fraction * (below - above)
+        texture = np.clip(original[rows, columns] - low_frequency[rows, columns], -2, 2)
+        edge_strength = .98 * (1 + np.cos(offset * np.pi / 6)) / 2
+        weight = (taper * edge_strength)[:, None]
+        pixels[rows, columns] += weight * (interpolated + texture - original[rows, columns])
+        seam[rows, columns] = np.where(taper > 0, 255, 0)
+    paint = Image.fromarray(np.clip(pixels.round(), 0, 255).astype(np.uint8))
+    seam_mask = Image.fromarray(seam)
+    return Image.composite(paint, patch, seam_mask), ImageChops.lighter(envelope, seam_mask)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--deck-seam", action="store_true", help="同步柔化底座接缝")
+    parser.add_argument("--output", type=Path, default=HERE)
+    args = parser.parse_args()
     with Image.open(BASE / f"{NAME}-full.png") as image:
         original = image.convert("RGBA")
         profile = image.info.get("icc_profile")
     with Image.open(BASE / f"{NAME}-rear-envelope.png") as image:
         envelope = image.convert("L")
     patch = original.crop(CROP)
-    merged = finish(patch.convert("RGB"), envelope).convert("RGBA")
+    painted = finish(patch.convert("RGB"), envelope)
+    if args.deck_seam:
+        painted, envelope = blend_deck_seam(painted, envelope)
+    merged = painted.convert("RGBA")
     for before, after in zip(patch.split(), merged.split(), strict=True):
         assert ImageChops.multiply(ImageChops.difference(before, after),
                                   ImageChops.invert(envelope)).getbbox() is None
@@ -103,8 +138,11 @@ def main():
     icon.thumbnail((90, 90), Image.Resampling.LANCZOS)
     square = Image.new("RGBA", (90, 90))
     square.paste(icon, ((90 - icon.width) // 2, (90 - icon.height) // 2))
+    args.output.mkdir(parents=True, exist_ok=True)
+    if args.deck_seam:
+        envelope.save(args.output / f"{PREFIX}-envelope.png")
     for label, image in {"full": full, "chassis": merged, "face": full.crop(FACE), "90dp-1x": square}.items():
-        image.save(HERE / f"{PREFIX}-{label}.png", icc_profile=profile)
+        image.save(args.output / f"{PREFIX}-{label}.png", icc_profile=profile)
 
 
 if __name__ == "__main__":
