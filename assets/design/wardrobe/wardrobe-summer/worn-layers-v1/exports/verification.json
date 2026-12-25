@@ -1,0 +1,49 @@
+{
+  "source": "xiaole-wardrobe-summer-01.png",
+  "source_sha256": "09788c300adbccfc4818e7624b5752f874950fa142bf38ee9ced4fbcde90f8fd",
+  "crop_xyxy": [
+    55,
+    18,
+    1145,
+    1750
+  ],
+  "canvas": [
+    1090,
+    1732
+  ],
+  "anchors_crop_px": {
+    "collar": [
+      498,
+      498
+    ],
+    "left_cuff_in_image": [
+      300,
+      710
+    ],
+    "right_cuff_in_image": [
+      706,
+      716
+    ],
+    "waistline": [
+      462,
+      848
+    ],
+    "left_sock_cuff_in_image": [
+      414,
+      1402
+    ],
+    "right_sock_cuff_in_image": [
+      632,
+      1408
+    ],
+    "left_sole_in_image": [
+      344,
+      1608
+    ],
+    "right_sole_in_image": [
+      700,
+      1648
+    ]
+  },
+  "neutral_composite_pixel_exact": true
+}
