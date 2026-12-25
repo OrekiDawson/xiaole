@@ -17,9 +17,9 @@
 | --- | --- | --- | --- |
 | `WARDROBE-SPORT-CLASSIC-01` | 蓝白运动服（经典形象；**统一设计口径为无鲸鱼徽章版本**；旧带徽章原画保留为历史，待正常制作逐步修正） | [HEAD-ARK55-01 正式角色原画](../baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png)（历史原画含鲸鱼胸章，仅作角色身份与历史参考；新版无鲸鱼服装参考待正常制作补建，不改本款编号） | 蓝色立领运动夹克，白色肩袖拼片与米白色拉链，深蓝罗纹袖口及下摆。配外侧带白条的深蓝短裤、白底双蓝条袜和蓝白运动鞋。新版左胸保留净色。历史参考的左胸带蓝白鲸鱼徽章，旧原画和旧发行均保留 |
 | `WARDROBE-SUMMER-CITRUS-01` | 柑橘夏装（身体比例修订候选 02） | [夏装服装参考](wardrobe-summer/wardrobe-summer-reference.png) | 柑橘橙短袖、墨青短裤、灰袜、米白包头凉鞋；无鲸鱼 |
-| `WARDROBE-RAIN-YELLOW-01` | 黄色雨装（身体比例修订候选 03；旧 01 保留为历史） | [雨装服装参考](wardrobe-rain/wardrobe-rain-reference.png) | 黄色连帽雨衣（帽落在背后）、深青短裤、深青雨靴；无鲸鱼 |
+| `WARDROBE-RAIN-YELLOW-01` | 黄色雨装（身体比例回校候选 04；旧 01–03 保留为历史） | [雨装服装参考](wardrobe-rain/wardrobe-rain-reference.png) | 黄色连帽雨衣（帽落在背后）、深青短裤、深青雨靴；无鲸鱼 |
 | `WARDROBE-WINTER-PINE-01` | 无鲸鱼日常冬装（**目标款式**；现行候选/服装参考仍带鲸鱼徽章，待正常制作局部修订后另立新版本） | [冬装服装参考](wardrobe-winter/wardrobe-winter-reference.png)（现行参考带鲸鱼徽章） | 设计目标：松针绿横向圆润绗缝短款轻羽绒、领口露出酒红针织毛衣与砖红短围巾、棕手套、深蓝直筒裤、白底蓝条纹厚袜、深棕圆头冬鞋；应无鲸鱼胸章或图案。**定性：原始冬装提示词未指定鲸鱼图案，现行参考与 v03 试穿/平铺胸口的鲸鱼徽章属生图从角色参考带入的未清理附带图案，不是已确定的正式设计。** 后续仅在正常制作中做局部清理并实看后另立版本（如 v04）与无鲸鱼参考，保留旧图/记录；在此之前 v03 只能按“含鲸鱼徽章候选”使用并计入≤30%，不得称无鲸鱼参考；不得在其他版本中随机增删徽章 |
-| `WARDROBE-FESTIVAL-STARS-01` | 彩星生日装（身体比例修订候选 05；旧 01–03 保留为历史） | [节日装服装参考](wardrobe-festival/wardrobe-festival-reference.png) | 天蓝短袖衬衫（口袋有彩色星星）、麦芽色背带短裤、米白袜、米白搭扣鞋；无鲸鱼 |
+| `WARDROBE-FESTIVAL-STARS-01` | 彩星生日装（身体比例回校候选 06；旧 01–05 保留为历史） | [节日装服装参考](wardrobe-festival/wardrobe-festival-reference.png) | 天蓝短袖衬衫（口袋有彩色星星）、麦芽色背带短裤、米白袜、米白搭扣鞋；无鲸鱼 |
 | `WARDROBE-SCHOOL-SUMMER-01` | 校园夏季校服（正视、侧背试穿候选） | [校园衣柜 v2 款式参考](wardrobe-school/school-uniform-reference-v2.png) | 白色翻领短袖、浅蓝细包边、藏蓝短裤、白袜、浅色运动鞋、红领巾（胸前布结双尖尾、背面宽浅三角）；通用校园设计无校徽，无鲸鱼 |
 | `WARDROBE-SCHOOL-SPRING-AUTUMN-01` | 校园春秋运动校服（正视试穿候选） | [校园衣柜 v2 款式参考](wardrobe-school/school-uniform-reference-v2.png) | 浅蓝白拼袖拉链运动外套、肩袖留白、藏蓝直筒运动长裤、浅色运动鞋与白袜、红领巾；通用校园设计无校徽，蓝白运动夹克同样采用无鲸鱼徽章口径。按整体校园着装独立管理，不以领口、袖口或色差等细节分款；正式款式以 v2 为准，现有正视候选的束口裤脚/蓝色略深属已记录候选偏差，不写回本款设计 |
 | `WARDROBE-SCHOOL-WINTER-01` | 校园冬季校服（款式参考；无试穿） | [校园衣柜 v2 款式参考](wardrobe-school/school-uniform-reference-v2.png) | 藏蓝或灰蓝低立领保暖外套、宽绗线、合身袖口、深色保暖长裤、防滑运动鞋、红领巾结与两尾露在领口外；通用校园设计无校徽 |
@@ -37,9 +37,9 @@
 | --- | --- | --- |
 | `WARDROBE-SPORT-CLASSIC-01` | `CH-PROP-ARK-55-01`（人物+旧经典服混合基准；含历史鲸鱼徽章，非新版无鲸鱼服装参考） | [HEAD-ARK55-01 基准说明](../baselines/HEAD-ARK55-01/README.md)；独立无鲸鱼服装参考待后续正常制作补建 |
 | `WARDROBE-SUMMER-CITRUS-01` | 未单列（待补登记） | [原画生成记录](wardrobe-summer/xiaole-wardrobe-summer-01.json) · [比例修订记录](wardrobe-summer/xiaole-wardrobe-summer-02-proportion.json) |
-| `WARDROBE-RAIN-YELLOW-01` | 未单列（待补登记） | [01](wardrobe-rain/xiaole-wardrobe-rain-01.json) · [02 比例原始回图](wardrobe-rain/xiaole-wardrobe-rain-02-proportion.json) · [03 比例修订合成记录](wardrobe-rain/xiaole-wardrobe-rain-03.json) |
+| `WARDROBE-RAIN-YELLOW-01` | 未单列（待补登记） | [01](wardrobe-rain/xiaole-wardrobe-rain-01.json) · [02 比例原始回图](wardrobe-rain/xiaole-wardrobe-rain-02-proportion.json) · [03 比例修订合成记录](wardrobe-rain/xiaole-wardrobe-rain-03.json) · [04 比例回校记录](wardrobe-rain/xiaole-wardrobe-rain-04.json) |
 | `WARDROBE-WINTER-PINE-01` | 未单列（待补登记） | [01](wardrobe-winter/xiaole-wardrobe-winter-01.json) · [02](wardrobe-winter/xiaole-wardrobe-winter-02.json) · [03](wardrobe-winter/xiaole-wardrobe-winter-03.json) |
-| `WARDROBE-FESTIVAL-STARS-01` | 未单列（待补登记） | [01](wardrobe-festival/xiaole-wardrobe-festival-01.json) · [02](wardrobe-festival/xiaole-wardrobe-festival-02.json) · [03](wardrobe-festival/xiaole-wardrobe-festival-03.json) · [04 比例原始回图](wardrobe-festival/xiaole-wardrobe-festival-04-proportion.json) · [05 比例修订合成记录](wardrobe-festival/xiaole-wardrobe-festival-05.json) |
+| `WARDROBE-FESTIVAL-STARS-01` | 未单列（待补登记） | [01](wardrobe-festival/xiaole-wardrobe-festival-01.json) · [02](wardrobe-festival/xiaole-wardrobe-festival-02.json) · [03](wardrobe-festival/xiaole-wardrobe-festival-03.json) · [04 比例原始回图](wardrobe-festival/xiaole-wardrobe-festival-04-proportion.json) · [05 比例修订合成记录](wardrobe-festival/xiaole-wardrobe-festival-05.json) · [06 比例回校记录](wardrobe-festival/xiaole-wardrobe-festival-06.json) |
 | `WARDROBE-SCHOOL-SUMMER-01` | 参考 `WARDROBE-SCHOOL-REFERENCE-V2`；图像 `WARDROBE-SCHOOL-SUMMER-FRONT-01`、`WARDROBE-SCHOOL-SUMMER-BACK-03` | [正视记录](wardrobe-school/xiaole-school-summer-try-on-01.json) · [侧背首稿](wardrobe-school/xiaole-school-summer-back-try-on-01.json) · [补绘记录](wardrobe-school/xiaole-school-summer-back-try-on-02.json) |
 | `WARDROBE-SCHOOL-SPRING-AUTUMN-01` | 参考 `WARDROBE-SCHOOL-REFERENCE-V2`；图像 `WARDROBE-SCHOOL-SPRING-AUTUMN-FRONT-01` | [正视试穿记录](wardrobe-school/xiaole-school-spring-autumn-try-on-01.json) |
 | `WARDROBE-SCHOOL-WINTER-01` | 仅款式参考 `WARDROBE-SCHOOL-REFERENCE-V2` | 无试穿/服装生成记录 |
@@ -67,7 +67,13 @@
 
 根据视觉复核，[冬装修订 03](wardrobe-winter/xiaole-wardrobe-winter-03.png)处理靴底残留的肤色边缘并压低右靴口亮部，[生日装修订 03](wardrobe-festival/xiaole-wardrobe-festival-03.png)延续鞋口内的袜面并清理鞋跟暖边。两款均保留 02 版及新补片，仍以静态候选归档。
 
-**雨装与生日装的身体比例修订（2026-12-25，DeepSeek 实看并修订候选）**：对照 `HEAD-ARK55-01` 正式全身比例，原雨装 01 与生日装 03 左侧试穿人物整体偏矮、腿部与躯干偏短，视觉身体年龄偏低。
+**雨装与生日装的身体比例回校（2026-12-25，保鞋型小幅回收；最新候选 04／06）**：dsh-2 独立实看03/05后确认身体年龄、结构、服装与右栏保留均通过；但按正式全身可见点口径粗测约5.3–5.4头身，略瘦长。根据 Codex 按固定约5.1原画轮廓复核的要求，对03/05做小幅局部回校，分别生成 [雨装回校候选 04](wardrobe-rain/xiaole-wardrobe-rain-04.png) 与 [生日装回校候选 06](wardrobe-festival/xiaole-wardrobe-festival-06.png)，旧03/05及此前全部版本保留为回退候选；本轮回校未使用现有试穿图作身体比例基准，目标仅来自正式全身原画的测量口径，标准全身比例参考仍待用户确认锁定。
+
+- 方式：保留03/05头部像素块原样并整体下移（雨装 +88 px、生日装 +84 px）；只对躯干至上腿区间的像素做纵向轻微重采样以收回总高（雨装 970→882 px，约0.909；生日装 992→908 px，约0.915）；靴鞋、落地阴影及其下纸面保持原像素位置不动；右栏平铺、面板纸面与原画风不动。不是整图拉伸、不是重新生成脸或服装。
+- 实看：两张新稿的头脸/发型、眉眼表情与肩宽保持03/05；躯干略收、腿段从偏瘦长回到更接近约5.1头身；雨衣扣位/口袋/黄雨衣、深青短裤、雨靴、彩星蓝衬衫、麦芽色背带裤、白袜白鞋与水粉纸面保持设计；靴鞋原地落地，无新增撕边、重影、错指或脚部裁切。
+- 本记录所用的同一像素检测复测：雨装由约5.46→约5.15头身，生日装由约5.43→约5.13头身（此检测口径仅供此次回校对照，不是正式可见点实测值；正式测量与标准参考由Codex统一、待用户确认）。回校参数、源稿/新稿哈希、头部/靴鞋/右栏逐像素一致的检查与实看记录见各 `xiaole-wardrobe-rain-04.json`、`xiaole-wardrobe-festival-06.json`。仍为静态候选，不写成已锁定或最终定稿；待 dsh-2 按同一口径独立复核与用户确认。
+
+**前一轮：雨装与生日装的身体比例修订（2026-12-25，DeepSeek 实看并修订候选；03/05现保留为回校前候选）**：对照 `HEAD-ARK55-01` 正式全身比例，原雨装 01 与生日装 03 左侧试穿人物整体偏矮、腿部与躯干偏短，视觉身体年龄偏低。
 
 - 雨装：[修订候选 03](wardrobe-rain/xiaole-wardrobe-rain-03.png)（[合成与来源记录](wardrobe-rain/xiaole-wardrobe-rain-03.json)）。保持图1正式角色基准及原图2，以 Seedream 5.5 对左侧人物做比例局部编辑：[原始回图 02](wardrobe-rain/xiaole-wardrobe-rain-02-proportion.png)（[生成记录](wardrobe-rain/xiaole-wardrobe-rain-02-proportion.json)、[提示词](wardrobe-rain/wardrobe-rain-02-proportion-prompt.txt)）；最终 03 采用原始回图的左栏，右栏平铺由原 01 逐像素取回，纸面接缝窄幅过渡。实看：左侧肩宽略展，躯干与腿段拉长，整体更接近约10～11岁设定；黑短发、小呆毛与童稚面容保留为同一角色，黄色雨衣、深青短裤、雨靴、水彩纸面及原有站姿未改设计，右侧平铺保持原 01。仍为静态候选，待用户确认；旧 01 保留，不覆盖。
 - 生日装：[修订候选 05](wardrobe-festival/xiaole-wardrobe-festival-05.png)（[合成与来源记录](wardrobe-festival/xiaole-wardrobe-festival-05.json)）；[原始回图 04](wardrobe-festival/xiaole-wardrobe-festival-04-proportion.png)（[生成记录](wardrobe-festival/xiaole-wardrobe-festival-04-proportion.json)、[提示词](wardrobe-festival/wardrobe-festival-04-proportion-prompt.txt)）保留。实看：左侧躯干与腿段加长、肩宽略展，整体身体年龄感提升，头脸/发型仍为同一小乐，彩星蓝衬衫、麦芽色背带裤、米白袜鞋及水粉纸面保持设计，右侧平铺由原 03 逐像素取回；仍为静态候选，待用户确认，旧 01–03 不覆盖。

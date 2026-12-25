@@ -11,7 +11,7 @@
       ]
     },
     "rain": {
-      "source": "wardrobe-rain/xiaole-wardrobe-rain-03.png",
+      "source": "wardrobe-rain/xiaole-wardrobe-rain-04.png",
       "crop_xyxy": [
         50,
         10,
@@ -20,7 +20,7 @@
       ]
     },
     "birthday": {
-      "source": "wardrobe-festival/xiaole-wardrobe-festival-05.png",
+      "source": "wardrobe-festival/xiaole-wardrobe-festival-06.png",
       "crop_xyxy": [
         40,
         18,
