@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T03:20:26.080422+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：局部编辑目标。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n改动：在一张横向画布中并排画两个等宽竖幅定帧，左、右各一个完整的小鲸童，中线两侧各留空，整张不加边框、文字、箭头或编号。图 2 是拍手踏步的准备姿势，各定帧沿用它的三分之四正面机位、笑容、脚朝向和人物大小。左格画拍掌接触一瞬：胸前两只手掌掌心相对，十指轻松伸展，两掌贴合，独立手腕和两个袖口可见；画面左鞋全掌着地，右脚前掌点地，后跟微抬。右格画分掌回收：双手在胸前分开约一个掌宽，掌心仍相对，手腕从前一姿态向两侧小幅回移；右脚鞋跟放下，双鞋在同一地面上。脸、手和双鞋都有边距，胸章完整。背景沿用浅暖米纸、同一画面机位和地平面。\n保留：图 1 HEAD-ARK55-01 是唯一身份和画风参考，保持正式男孩的乌黑蓬松短发、小呆毛、圆润脸型、五官形状比例与位置、儿童绘本笔触、真实头身比例，实际年龄约 10～11 岁、赤足身高 140 厘米，面部视觉约 7～8 岁。保留两格相同的正式蓝白鲸鱼章夹克、深蓝短裤、蓝白条纹白袜及两只完整蓝白闭口系带运动鞋，不露趾，不带书本、道具、音符或动作线。两个定帧的头部大小、观看方向、光源和画面尺度一致。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "edit",
+      "filename": "xiaojingtong-clap-step-01.png",
+      "repo_path": "tmp/action-refs/xiaojingtong-clap-step-01.png",
+      "sha256": "afcd11735038e8f1eee824f2fa2df1c8664714c5d0152d276d0cdc64684cbc69",
+      "bytes": 5361309
+    }
+  ],
+  "output": {
+    "filename": "clap-contact-recovery.png",
+    "bytes": 5314018,
+    "width": 2496,
+    "height": 1664,
+    "sha256": "ac4bdbcfca3cc64fb8f9a2176da3f8682a007aa171598da4ef0558e3839728fd"
+  }
+}
