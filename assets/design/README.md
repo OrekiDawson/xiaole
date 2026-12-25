@@ -88,6 +88,12 @@
 - manifest 登记 3 项：`BASE-PETCAT-REF-PUDDING-COOKIE-01`（同框）、`BASE-PETCAT-REF-PUDDING-01`（布丁原型单猫）、`BASE-PETCAT-REF-COOKIE-01`（曲奇原型单猫）。三张均为 2560×1920 JPG，大小 912,846 / 776,498 / 606,754 B；SHA-256 与同目录 `SHA256SUMS` 一致，手机端与桌面已核对；听雨已实际打开三张核对：同框为橙白猫与狸花猫靠在绿椅上，布丁单照为橙白猫卧在星星图案软垫上，曲奇单照为狸花猫卧在椅上垫黑衣物。原图未改、未裁切；文件原名与附件 ID 记在[归档 README](baselines/pet-cats/reference/README.md)。
 - **状态与边界**：仅作现实原型、毛色、体型与脸部参考，**不是角色定稿或正式美术资产**；花纹、脸型、个体性格的绘本表现仍由用户确认，不把猫拟人化或凭空添加性格。旧资产不覆盖；正式原画/三视图/动作交付并验收后再逐项登记版本关系。
 
+### 布丁与曲奇新增生活姿态参考与独立原画候选（2026-12-25，台式机 DeepSeek）
+
+- 用户追加两张现实生活姿态照，按原字节归档于 [baselines/pet-cats/reference/](baselines/pet-cats/reference/README.md)：`pudding-sleeping-20261225.jpg`（883,007 B，SHA-256 `a9326a9c…f646cd`）与 `cookie-chair-resting-20261225.jpg`（764,061 B，SHA-256 `c03ecdd3…bae6d1`），均 2560×1920 JPG。仅内部设计参考，不直接用于 README 展示。
+- 用 Seedream 5.5 将新照与既有 `pudding-prototype-01.jpg` / `cookie-prototype-01.jpg` 做参考，生成三张独立猫咪水粉候选，归档于 [character-proposals/2026-12-25-pet-cats-life-pose/](character-proposals/2026-12-25-pet-cats-life-pose/README.md)：布丁 `xiaole-pudding-sleeping-02.png` 首选（前爪遮住眼睛，尾巴卷向前爪附近略外露），`xiaole-pudding-sleeping-01.png` 备选（睡脸可见但前爪未遮眼）；曲奇 `xiaole-cookie-chair-resting-01.png` 首选（前腿前伸、尾巴垂落、双眼近乎闭合，右下角有淡“AI生成”水印）。三张均 2368×1776 PNG，附实际提示词与同名生成记录。
+- **状态与边界**：三张均为候选原画，**待用户最终确认，不是正式定稿、未分层、未绑定，也未进入动画或发布**；新参考照片与候选已登记 manifest（`BASE-PETCAT-REF-PUDDING-SLEEPING-01`、`BASE-PETCAT-REF-COOKIE-CHAIR-RESTING-01`、`CAND-PET-PUDDING-SLEEPING-01/02`、`CAND-PET-COOKIE-CHAIR-RESTING-01`）；[docs/PET-CATS.md](../../docs/PET-CATS.md) 已新增生活姿态参考与候选路径说明。不扩充 AGENTS.md，不重开基础角色设计。
+
 ### 学习与校园生活场景基准（2026-12-25，dsh 制作，听雨审阅合入）
 
 - 分支 `docs/phone-learning-life-baseline` `2a88349`（基于 `docs/whale-park-learning` `6d6bc06`，已在 master `12b71ba`）经听雨核对后以 `--no-ff` 合入 master `9adc163`。规范：[LEARNING-LIFE.md](../../docs/LEARNING-LIFE.md)（257 行，SHA-256 `c03dbc21…feaa48`）；参考目录与说明：[learning-life/README.md](baselines/learning-life/README.md)。CHARACTER 第十七节末补详细规范链接，PHASE-TWO-BOARD 学习行、PROJECT-TIMELINE 学习条与 docs/README 入口同步；未改 AGENTS.md，未重复改学习/认知年龄定位。

@@ -938,6 +938,46 @@
       "sha256": "e4b9583b89ee9b397647f92608ed0635e9105def1302abdbeed853ed14e70043",
       "status": "小乐攀爬网原画局部修复高清合成版（tkook7，鞋脚重复问题修复）",
       "note": "1584×2816 RGB PNG，5,862,305 B，SHA-256 e4b9583b…14e70043。仅把双手、双脚及接触绳四个羽化 ROI 从 GPT 输出放大合成回 Seedream 原图，其他区域保留原图；听雨代为核对、dsh-hpri0 已实际打开原图/raw/终稿审阅：多余裸脚移除、两鞋两脚、鞋底/手部与绳接触、轻微受力形变与角色场景保留（可见范围 PASS；被遮挡手指不下超范围断言）。仍仅为静态修复候选，不是关键姿势/分层/动画；新视觉标志未确认前胸章保留。合成脚本 build_refined_composite.py 在 Windows 重跑得到逐像素一致输出（PNG 字节编码不同，未覆盖提交版）；证据见 evidence/climbing-foot-repair-2026-12-25/。"
+    },
+    {
+      "id": "BASE-PETCAT-REF-PUDDING-SLEEPING-01",
+      "path": "assets/design/baselines/pet-cats/reference/pudding-sleeping-20261225.jpg",
+      "bytes": 883007,
+      "sha256": "a9326a9cae455d9092491860e79a02ec74e97ab6e85a2125e96eff17fab646cd",
+      "status": "布丁新增生活姿态真实参考照片（用户提供；非角色定稿或正式美术资产）",
+      "note": "2560×1920 JPG，883,007 B；来源用户消息 np59d 附件 ff4dn5-scaled_1000116288.jpg（附件 ID ff4dn5）；台式机 DeepSeek 按原字节归档并实际看图：橙白猫自然蜷睡、前爪遮住眼睛、后腿收拢、尾巴贴近后腿，灰色星星毛毯与米色猫窝可作独立生活道具参考。仅内部设计参考，不直接用于 README 展示。"
+    },
+    {
+      "id": "BASE-PETCAT-REF-COOKIE-CHAIR-RESTING-01",
+      "path": "assets/design/baselines/pet-cats/reference/cookie-chair-resting-20261225.jpg",
+      "bytes": 764061,
+      "sha256": "c03ecdd378bdfa07b64d906930c39008a45d30f3f54a881b75274cc59bbae6d1",
+      "status": "曲奇新增生活姿态真实参考照片（用户提供；非角色定稿或正式美术资产）",
+      "note": "2560×1920 JPG，764,061 B；来源用户消息 np59d 附件 fh4nws-scaled_1000116289.jpg（附件 ID fh4nws）；台式机 DeepSeek 按原字节归档并实际看图：深色狸花猫在浅青绿色电脑椅上自然休息，前腿前伸、后腿放松、尾巴垂落、双眼半眯，保留深色狸花纹路。仅内部设计参考，不直接用于 README 展示。"
+    },
+    {
+      "id": "CAND-PET-PUDDING-SLEEPING-01",
+      "path": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-01.png",
+      "bytes": 5799102,
+      "sha256": "bdaa3e9fba4e8f4016452e77d1c9ac92c87fdbed88b113ac8d5c50132c044796",
+      "status": "布丁睡姿 Seedream 独立原画备选候选（睡脸可见、前爪未遮眼；非定稿）",
+      "note": "2368×1776 PNG，5,799,102 B；Seedream 5.5 以布丁既有参考照片与新增睡姿照作两张参考图生图，水粉纸面、橙白毛色、星星毛毯与猫窝都成立；但前爪只在下巴脸侧、眼睛闭合可见，未达成指定的前爪遮眼，尾巴也绕向身前。保留为睡脸可见备选，不作首要睡姿参考。同名 JSON 记录提示词、参考图 SHA-256 与输出校验值。"
+    },
+    {
+      "id": "CAND-PET-PUDDING-SLEEPING-02",
+      "path": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png",
+      "bytes": 5580404,
+      "sha256": "3ca2a818c7c6c07ad7af78976f3d63122e0bb99c07129d2978f815bffc258958",
+      "status": "布丁睡姿 Seedream 独立原画首选候选（前爪遮住眼睛；待用户确认，非定稿）",
+      "note": "2368×1776 PNG，5,580,404 B；Seedream 5.5 第二稿以新增睡姿照为首要依据、既有参考照补充个体；橙白猫蜷成团，一只前爪实实在在遮住双眼、只露耳朵鼻尖胡须，头埋胸前、后腿收拢；灰色星星毛毯与暖木色猫窝质感自然。尾巴沿身体下缘卷到前爪附近，比原照更外露；整体为候选待用户确认。同名 JSON 记录提示词、参考图 SHA-256 与输出校验值。"
+    },
+    {
+      "id": "CAND-PET-COOKIE-CHAIR-RESTING-01",
+      "path": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-01.png",
+      "bytes": 6102202,
+      "sha256": "0500a70306f64014256599fe6ad19eb555617cfebc22267723291d91d65d334c",
+      "status": "曲奇椅上休息 Seedream 独立原画首选候选（待用户确认，非定稿）",
+      "note": "2368×1776 PNG，6,102,202 B；Seedream 5.5 以曲奇既有参考照与新增椅上休息照作两张参考图生图，深色狸花纹路保留，侧卧浅青绿布面电脑椅，前腿并拢前伸、后腿放松、尾巴自然垂落，双眼近乎闭合；黑布与扶手结构清楚，背景为暖米白纸面与少量柔和绿意，未带贴纸杂物。右下角有淡“AI生成”水印未去除。同名 JSON 记录提示词、参考图 SHA-256 与输出校验值。"
     }
   ],
   "baselines": [
