@@ -1184,7 +1184,7 @@
     },
     {
       "id": "PROP-MELODICA-01",
-      "path": "assets/design/music-toys/melodica/static-01/melodica-01.png",
+      "path": "assets/design/音乐玩具/口风琴-01.png",
       "bytes": 6419087,
       "sha256": "e943b1b98d48410ec9dc02abb7f09f6565509c8bbd8b36bd1512884f9f722357",
       "status": "首轮静态稿不通过待局部精修：键床仅约12黑键/非标准2+3组序，非32/37键；琴盒内长不足；仅其余散件材质/造型通过，不作合格资产或指法依据",
@@ -1208,7 +1208,7 @@
     },
     {
       "id": "PROP-GLOCKENSPIEL-02",
-      "path": "assets/design/music-toys/eight-note-glockenspiel/static-03-reference-retry/eight-note-glockenspiel-02b-retry.png",
+      "path": "assets/design/音乐玩具/彩虹八音琴-02b.png",
       "bytes": 5962528,
       "sha256": "322e8fd19e59647ec70574c8b9908ca5b20270c29e3f58d09567e45905264234",
       "status": "用户附件对齐竖式八音琴首轮候选（DeepSeek+dsh-2独立实看通过：8板彩虹上短下长/16圆木钉/两槌各一红头成立；顶梁小圆孔可选观察非阻断；待用户确认，旧横式层/预演历史）",
