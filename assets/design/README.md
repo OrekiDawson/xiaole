@@ -109,7 +109,7 @@
 ### 汽车摇摇车静态候选汇入与 README 展示素材清单（2026-12-25，台式机 DeepSeek）
 
 - 旧分支 `art/phone-kiddie-ride-car` 的提交 `91f7205` 原样摘入 main：目录 `kiddie-ride/experiments/2026-12-25-kiddie-ride-car/` 原有骑乘稿、空车 01 两张 1728×2400 PNG，以及总览 `kiddie-ride-car-review.webp`、提示词、生成记录与 `SHA256SUMS`；manifest 登记 `CAND-KIDDIERIDE-CAR-RIDING-01`、`CAND-KIDDIERIDE-CAR-EMPTY-01`。骑乘稿小乐穿经典蓝白服装、胸前有鲸鱼徽章（计入含鲸鱼服装≤30%）；空车稿无人物无鲸鱼。
-- **2026-12-25 `tjkasv` 座舱坐垫统一：** 新增 `kiddie-ride-car-empty-02-seat-blue.png`（1728×2400，5,141,661 B；manifest `CAND-KIDDIERIDE-CAR-EMPTY-02`）及提示词、Seedream 生成记录：只把空车横向坐垫与靠背内芯从暖红改成与骑乘稿一致的柔和灰蓝/石青蓝水彩色，其余车体、轮组、深蓝底座、踏板、投币口/按钮/扬声孔和暖米白纸面保持，无人物无鲸鱼；右下留一处淡水印。空车 01 保留为暖红坐垫对照稿。可交用户确认的静态定稿候选为骑乘 01（原图不变）+ 空车 02；均未分层、未动画/机构验收，待用户确认后再排后续。
+- **2026-12-25 `tjkasv` 座舱坐垫统一：** 新增 `kiddie-ride-car-empty-02-seat-blue.png`（1728×2400，5,141,661 B；manifest `CAND-KIDDIERIDE-CAR-EMPTY-02`）及提示词、Seedream 生成记录：只把空车横向坐垫与靠背内芯从暖红改成与骑乘稿一致的柔和灰蓝/石青蓝水彩色，其余车体、轮组、深蓝底座、踏板、投币口/按钮/扬声孔和暖米白纸面保持，无人物无鲸鱼；右下留一处淡水印。空车 01 保留为暖红坐垫对照稿。可交用户确认的静态展示候选为骑乘 01（原图不变）+ 空车 02（均非定稿）；dsh-2 已独立实看空车 02：坐垫蓝与骑乘 01 更一致，车体/方向盘/轮饰/固定底座与暖纸背景保留，无人物无鲸鱼、无新增遮挡，列为蓝色坐垫统一版静态展示候选。两稿均未分层、未动画/机构验收，待用户确认后再排后续。
 - 非鲸鱼 README 展示备选与审阅状态汇总见 [docs/README-SHOWCASE-ASSETS.md](../../docs/README-SHOWCASE-ASSETS.md)（供指定 GPT 主笔选题；不修改根 README 正文与最终选图）。
 
 ## 历史探索归档
