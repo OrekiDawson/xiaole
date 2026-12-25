@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T07:05:03.568271+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：局部编辑目标。\n图 3：道具结构参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n这是原创角色小乐（Xiaole）的三个小胸章方案打样。同一块经典蓝白运动外套的三个等宽局部视图，依次标作 A、B、C。以图 2 的横向局部对照版作为唯一编辑底图，保持三个蓝色胸口裁片、字母标签、边距、投影方向和 3 列构图。图 1 是小乐正式角色原画和水粉笔触参考，图 3 是三个原创扁平标志的几何、配色和剪影参考。三个图标已在图 2 中准确放在胸章位置。\n改动：只在图 2 的三个胸章剪影和紧邻边缘内，让原稿上的扁平标志变成有轻微纸纹的儿童绘本水粉印花。形状、大小、色序和位置全部按底图。A 左上珊瑚红、左下青绿、右下暖黄的三块圆角积木，保留阶梯轮廓；B 奶油圆边内四色旋叶和圆心的纸风车；C 暖黄软方轮廓、蓝黑双眼和露小小白牙的笑脸。属于印在布上的薄层图样，无金属反光、厚边、悬空阴影或文字。周围出现的蓝色布面拼接痕迹仅在胸章近邻范围内补顺，恢复原有水粉笔触。\n保留：图 2 的袖片颜色、缝线、书角、布褶、观察角度、轮廓、胸章前后对应关系与三块画面位置。三列标签 A、B、C 维持原样。禁止重画全身、添加人脸或换衣，禁止加入鲸鱼、动物、商标、文字、水花和新饰件。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "edit",
+      "filename": "xiaole-mark-edit-layout.png",
+      "repo_path": "tmp/xiaole-mark-01/xiaole-mark-edit-layout.png",
+      "sha256": "6566620d27ea9b62ed18bae96205df730d84f9c469eb66cd70cf34939a09934d",
+      "bytes": 267903
+    },
+    {
+      "role": "prop",
+      "filename": "xiaole-mark-shape-guide.png",
+      "repo_path": "tmp/xiaole-mark-01/xiaole-mark-shape-guide.png",
+      "sha256": "2919bc9fd8f2e1a6c6f5161eb2216a8fb28cf44cfd3df41ece69f60bfab379bd",
+      "bytes": 31528
+    }
+  ],
+  "output": {
+    "filename": "xiaole-mark-fabric-01.png",
+    "bytes": 5067973,
+    "width": 3264,
+    "height": 1360,
+    "sha256": "7a2686fb8659cb9e6217ea5e2489f86d14b1042f9573bca566052cdfcf06e915"
+  }
+}

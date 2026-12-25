@@ -1,0 +1,11 @@
+{
+  "baseline_id": "HEAD-ARK55-01",
+  "baseline_sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+  "baseline_crop_xyxy": [680, 800, 930, 1010],
+  "raw_size": [3264, 1360],
+  "source_panels_xyxy": {
+    "blocks": [78, 90, 1056, 917],
+    "pinwheel": [1141, 90, 2114, 917],
+    "smile": [2201, 90, 3176, 917]
+  }
+}
