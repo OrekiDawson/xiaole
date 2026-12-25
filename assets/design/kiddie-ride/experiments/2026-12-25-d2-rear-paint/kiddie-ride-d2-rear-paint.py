@@ -106,10 +106,14 @@ def main():
 
     sx, sy, sz = R2["SX"], R2["SY"], R2["SZ"]
     # 只画随车架的裙板，保留中央开口与侧向空隙。
-    for side in (sy, -sy):
+    for side, tab_top in ((sy, 1.28), (-sy, 1.57)):
         points = [body(x, side, z) for x, z in ((sx[0], sz[0]), (sx[1], sz[0]),
                   (sx[1], sz[1]), (sx[0], sz[1]))]
         art.append(poly(points, "url(#purple)", 3, "#594567"))
+        # 窄折边从裙板伸向叉座上段，随车壳一同俯仰。
+        art.append(poly([body(x, side, z) for x, z in ((4.20, .58), (4.40, .58),
+                        (4.40, tab_top), (4.20, tab_top))],
+                        "url(#purple)", 2.5, "#675071"))
     # 暂保留同一车架挂接点。上端延伸到已保留的车壳下缘。
     art += box((4.26, 4.54), (-.23, .23), (.19, 1.38),
                ("#4a704b", "#68935b", "#91af71", "#789e65"), body)

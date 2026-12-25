@@ -42,8 +42,16 @@ def main():
     ImageDraw.Draw(previous_allowed).polygon(
         [(553, 239), (650, 228), (650, 252), (553, 260)], fill=255)
     envelope = ImageChops.multiply(outline, previous_allowed)
-    alpha = ImageChops.multiply(envelope, envelope.filter(ImageFilter.MinFilter(3))
-                                .filter(ImageFilter.GaussianBlur(1.2)))
+    crisp = envelope.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
+    feather = envelope.filter(ImageFilter.MinFilter(19)).filter(ImageFilter.GaussianBlur(12))
+    blend_zones = Image.new("L", paint.size)
+    guides = ImageDraw.Draw(blend_zones)
+    # 加宽天空与底座上的过渡，保留车壳接线、窗框和新零件边缘。
+    guides.rectangle((552, 307, 671, 425), fill=255)
+    guides.rectangle((1322, 195, 1431, 548), fill=255)
+    guides.rectangle((685, 565, 1350, 579), fill=255)
+    alpha = ImageChops.multiply(envelope, Image.composite(
+        feather, crisp, blend_zones.filter(ImageFilter.GaussianBlur(8))))
     # 固定种子的低幅纸纹独立于旧图，避免把旧窗框的轮廓混回新罩。
     random = Random(232)
     grain = Image.frombytes("L", paint.size,

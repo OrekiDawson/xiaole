@@ -39,7 +39,9 @@
 <line x1="944.28" y1="428.73" x2="1028.94" y2="444.71" stroke="#33535a" stroke-width="15"/>
 <line x1="945.71" y1="429.00" x2="1028.94" y2="444.71" stroke="#b5c2ba" stroke-width="8"/>
 <polygon points="834.76,363.47 1077.25,327.75 1073.35,184.28 830.86,220.00" fill="url(#purple)" stroke="#594567" stroke-width="3"/>
+<polygon points="926.71,217.89 956.11,213.56 953.83,129.87 924.44,134.20" fill="url(#purple)" stroke="#675071" stroke-width="2.5"/>
 <polygon points="992.06,393.17 1234.55,357.45 1230.65,213.98 988.16,249.70" fill="url(#purple)" stroke="#594567" stroke-width="3"/>
+<polygon points="1084.01,247.59 1113.41,243.26 1110.19,124.90 1080.80,129.23" fill="url(#purple)" stroke="#675071" stroke-width="2.5"/>
 <polygon points="982.56,271.85 1023.71,265.79 1019.84,123.53 978.69,129.59" fill="#4a704b" stroke="#264b54" stroke-width="3"/>
 <polygon points="1048.34,284.27 982.56,271.85 978.69,129.59 1044.47,142.01" fill="#68935b" stroke="#264b54" stroke-width="3"/>
 <polygon points="1044.47,142.01 978.69,129.59 1019.84,123.53 1085.62,135.95" fill="#91af71" stroke="#264b54" stroke-width="3"/>
