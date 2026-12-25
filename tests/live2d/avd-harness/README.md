@@ -4,7 +4,7 @@
 
 ## 归档内容（仅自写代码）
 
-- `AndroidManifest.xml`：包 `com.oreki.deepyboy.harness`，versionCode 2 / versionName `1.0.1-avd-harness`，minSdk 26 / targetSdk 34。
+- `AndroidManifest.xml`：包 `com.oreki.deepyboy.harness`，versionCode 3 / versionName `1.0.2-avd-harness`，minSdk 26 / targetSdk 34。随设备旋转，模型就绪且面板收起时，将操作入口收至右上角。重新导入时先展开面板。
 - `src/com/oreki/deepyboy/harness/MainActivity.java`：单 Activity WebView；无 INTERNET 权限；`shouldInterceptRequest` 将 `https://appassets.androidplatform.net/app/...` 与 `/pack/runtime/...` 映射到 APK 本地资产，`/pack/character/...` 映射到应用私有 `files/character/`；支持 SAF 选择 ZIP 与 ADB `files/import.zip` 自动导入；写 `DeepyLive2DHarness` logcat。
 - `assets/app/harness.js`、`harness.css`：测试面板与桥；`window.DshCompanion.postMessage` 收 ready/error/mood；`window.stage.command` 驱动 mood/emotion/action/say/quiet/mouth；只读采样 Core 参数 `ParamBreath`、`ParamEyeLOpen/ROpen`、`ParamMouthOpenY`；ready 前禁用所有测试按钮；40 秒超时与错误显示。
 - `build.ps1`：aapt2 link + javac + d8 + zipalign + apksigner（无需 Gradle）；需 JDK 21、Android SDK platform 34、build-tools 35.0.0（34 的 D8 在本机 JDK21 上会报错）。可用 `-OutDir` 指定产物目录。
@@ -20,5 +20,7 @@
 要本地重建，需要在本地 handoff 的 `assets/app/` 与 `assets/pack/runtime/` 补齐上述官方/本地文件（`index.html` 仅追加 `harness.css`、`harness.js` 引用）。本仓库只归档自写源码，不提供第三方 runtime、模型或 APK。
 
 ## 验收记录
+
+1.0.2 的[竖屏、横屏与触摸预验](../../../evidence/live2d-mobile-layout-2026-12-25/README.md)使用 `v1.2.0-rc.1`，下面的历史验收继续对应 1.0.1 测试 APK 和当时的候选包。
 
 最终 APK + 最终候选 `deepy-boy-live2d-candidate.zip` 的 AVD 实测报告见根 [`AVD-ACCEPTANCE-2026-12-25.md`](../../../docs/verification/AVD-ACCEPTANCE-2026-12-25.md)，原始截图/logcat 在 `evidence/live2d-avd-2026-12-25/`。测试环境为 WHPX 加速的 Android 14 API34 x86_64 AVD；结果仅代表该单页测试环境，**DSH Go 正式客户端（桌面/手机）验收未执行，不等于正式通过**。
