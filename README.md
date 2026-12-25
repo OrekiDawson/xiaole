@@ -10,9 +10,9 @@
 
 小乐是个喜欢唱歌的小学生。他会蹲下来看看纸飞机落在哪里，也会把放大镜凑到叶子边，顺着叶脉一路找下去。回到家，他常把故事书摊开，让布丁和曲奇自己挑个舒服的角落。
 
-小乐是一个原创儿童绘本角色。插画用柔和的水粉笔触和暖色纸面画出他的衣柜、学校和游乐园。点开插画可以看高清候选原画，猫咪旁边还有一段可以展开的动作预演。你也可以下载早期的 Live2D 伙伴和像素桌宠。
+小乐是一个原创儿童绘本角色。插画用柔和的水粉笔触和暖色纸面画出他的衣柜、学校和游乐园。点开插画可以看高清候选原画，猫咪旁边还有一段可以展开的动作预演。新版 Live2D 伙伴和像素桌宠正在制作中。
 
-[下载与验收](#下载) · [角色设定](docs/CHARACTER.md) · [项目文档](docs/README.md)
+[角色设定](docs/CHARACTER.md) · [项目文档](docs/README.md)
 
 ## 系好红领巾去上学
 
@@ -125,32 +125,5 @@
 [童趣活动与玩具](docs/PLAY-ACTIVITIES.md) · [童年生活](docs/CHILDHOOD-LIFE.md)
 
 童年的故事也可以从两只猫出发。[《小桔宝带着小狸花去游乐园！》](https://www.bilibili.com/video/BV1y7Hd69EDQ)为猫咪出游的构图、光线和故事节奏提供了创意参考。
-
-## 下载
-
-目前可下载的包均来自早期制作阶段，导入后仍显示当时的名称“小鲸童”。上面画中的水粉小乐正在制作，新版像素桌宠将沿用同一套绘本造型。
-
-### Live2D 伙伴预发布
-
-**[下载 Live2D v1.2.0-rc.1](https://github.com/OrekiDawson/xiaole/releases/download/v1.2.0-rc.1/xiaojingtong-live2d-1.2.0-rc.1.zip)** · [上一版 v1.1.0-rc.1](https://github.com/OrekiDawson/xiaole/releases/tag/v1.1.0-rc.1)
-
-在 DSH Go 打开「更多 → 伙伴 → 添加伙伴 → 导入素材包」，选择下载的 ZIP。试用包里是穿蓝白连帽衫的早期角色。v1.2.0-rc.1 增加了柔和微笑、困倦和开心张口笑三种表情，以及轻摇待机、左右张望、困倦点头和无声哼唱四个动作。
-
-Windows 正式客户端已验证导入和切换伙伴，舞台加载仍失败，正式端的状态联动、动作和表情未测。Android 模拟器的独立验收器已验证显示、竖屏取景和点按。Android 正式客户端尚未在真机验收。[版本状态与证据](docs/verification/LIVE2D-STATUS.md) · [预发布说明](docs/releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)
-
-### 第一代像素桌宠
-
-**[下载像素桌宠 v1.0.0](https://github.com/OrekiDawson/xiaole/releases/download/v1.0.0/xiaojingtong.zip)** · [第一代发布说明](docs/releases/RELEASE-v1.0.0.md)
-
-第一代像素小人会打字、眨眼，开心时还会举起手。在 DSH Go 打开「设置 → 宠物」，在宠物选择器里点「导入」，选择 ZIP。
-
-<details>
-<summary>下载文件校验</summary>
-
-- Live2D v1.2.0-rc.1，722,337 字节，SHA-256 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`
-- Live2D v1.1.0-rc.1，716,360 字节，SHA-256 `ca317cea0da0881fee0721a4e404d7301c52326e69365bb68f4e57a4fd34c8cc`
-- 像素桌宠 v1.0.0，85,105 字节，SHA-256 `eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591`
-
-</details>
 
 [作品与素材索引](assets/design/README.md) · [项目文档](docs/README.md) · [原创内容许可（CC BY-NC-SA 4.0）](LICENSE) · [代码许可（MIT）](LICENSE-CODE)
