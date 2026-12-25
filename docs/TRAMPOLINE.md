@@ -79,13 +79,13 @@
 ## 六、Live2D 移动端与像素桌宠
 
 - Live2D：优先手机竖屏伙伴小屋。角色和围网顶、床架、双脚必须完整可见；按舞台等比缩放，不拉伸人物；弹跳的垂直空间按 35 cm 示意与围网 180 cm 留够，避免头顶被裁。跳布形变、人物 root 垂直运动和头发/衣摆随动分层；前围网可单独降低透明度或简化网格，保证表情清楚。运行时使用透明层，不把纸面背景烘焙进角色贴图；实际能触发的动作名和客户端入口以宿主能力为准，不虚构。
-- 像素桌宠：先有 Live2D 蹦床美术与动作，再制作 6～8 帧的简化循环：保留圆形床和青绿跳布、米白/蓝护垫、简化的围网弧线（可去掉网格细线）、人物上下弹跳与 2～3 像素的跳布下沉；保留蓝白服装、黑发、呆毛和胸前徽章（过渡期保留现行鲸鱼图样）的关键像素；不另做像素人设。第一代像素发行包继续保留。
+- 像素桌宠：与 Live2D 并行渐进迁移，可基于相应原画、关键姿势或成熟动作素材制作 6～8 帧的简化循环，不等待全部 Live2D 完成：保留圆形床和青绿跳布、米白/蓝护垫、简化的围网弧线（可去掉网格细线）、人物上下弹跳与 2～3 像素的跳布下沉；保留蓝白服装、黑发、呆毛的关键像素；不另做像素人设。第一代像素发行包继续保留。
 
 ## 七、命名、版本与交付
 
 - 资产目录建议 `assets/design/character-proposals/2026-12-25-trampoline/`，主图 `xiaojingtong-trampoline-01.png`，同名 `.json`、提示词、参考图、审阅 WebP；分层/网格/锚点与循环预演放同目录或子目录，文件名统一带 `trampoline`。
 - 保留原图、提示词、参考图、生成记录、分层源、预览 GIF 和哈希；旧版本不覆盖。未通过审阅的候选标明“候选/未通过”，不进入正式展示。
-- 交付顺序与责任：手机 Codex `tvxgcp` 先出绘本原画和关键姿势；DeepSeek 实看并检查审美/运动/比例；通过后笔记本 Codex `tdojo8` 做分层、接触锚点、跳布形变和循环；Live2D/像素按成熟度另立或接续。README 展示图由手机 Codex 主笔决定，发布由主分支负责人统筹。
+- 交付顺序与责任：由当前四成员自主分工，Codex 负责原画、关键姿势、分层、接触锚点、跳布形变和循环，DeepSeek 实际审阅审美/运动/比例；Live2D 与像素可并行按成熟度推进、不互相等待。README 展示图由任一 Codex 主笔决定，发布由主分支负责人统筹。
 - 当前 DeepSeek 参考：[比例与部件参考](../assets/design/baselines/trampoline/trampoline-scale-reference.png)、[动作示意 GIF](../assets/design/baselines/trampoline/trampoline-motion-guide.gif)、[六相位对照](../assets/design/baselines/trampoline/trampoline-motion-phases.png)、[动作参数 JSON](../assets/design/baselines/trampoline/trampoline-motion-params.json)。这些是 DeepSeek 的动作/比例示意，不是最终美术稿，也不替代 GPT 的原画与关键帧。
 
 ## 八、资料依据与边界

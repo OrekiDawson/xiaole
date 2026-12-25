@@ -57,7 +57,7 @@ AGENTS.md 的“设计方法论沉淀”原则适用于本文件：方法论属�
 - **证据**：[攀爬网原画鞋脚重复修复 01](../assets/design/playground/climbing-frame/static-local-01/README.md)；[前后对比与编辑区证据](../evidence/climbing-foot-repair-2026-12-25/README.md)（原画左脚鞋下多出裸脚；只在双手/双脚/接触绳四个 ROI 修改；最终 1584×2816 保留原始构图和未编辑区域）。
 - **失败原因（已观察）**：Seedream 首张原画在左脚运动鞋下多生成一只裸脚；GPT Image 局部编辑输出为 941×1672，若直接当高清原画会降分辨率，若整图重新生成又可能引入其他漂移。故采用“局部修复 + 原高清图局部合成”，只让四处 ROI 变化。
 - **适用条件**：原图构图/角色/场景整体已可用，仅局部出现手脚重复、多余裸脚、接触错误等解剖问题；修复后必须由 DeepSeek 实际打开图片复核脚数、手指数、鞋袜完整性和接触关系。不用于改变构图、角色身份或开展画风探索，不替代骨骼/结构研究。
-- **可复用工具/流程**：本次使用现有 `tools/seedream/ark_image.py` 的 KimiArena 局部编辑路径；局部 ROI 合成脚本保存在 [交付目录](../assets/design/playground/climbing-frame/static-local-01/build_refined_composite.py)，尚不并入 `tools/`，待同类修复重复出现后再工具化。鲸鱼胸章按用户要求暂不改动；新视觉标志确认后再统一调整。
+- **可复用工具/流程**：本次使用现有 `tools/seedream/ark_image.py` 的 KimiArena 局部编辑路径；局部 ROI 合成脚本保存在 [交付目录](../assets/design/playground/climbing-frame/static-local-01/build_refined_composite.py)，尚不并入 `tools/`，待同类修复重复出现后再工具化。新版经典运动服按现行规则采用无鲸鱼徽章设计；既有鲸鱼胸章历史素材与发行保留，不批量重绘。
 
 ## 证据—方法—工具—再实践循环
 
