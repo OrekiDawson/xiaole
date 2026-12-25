@@ -39,12 +39,12 @@
 台灯边摊着观察本。小乐一手按住书页，一手把放大镜往叶子上方挪了挪。“这条粗的线旁边，还有好几条细一点的。”他想把看到的样子画下来。
 
 <p align="center">
-  <a href="assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png">
-    <img src="assets/design/gallery/study-leaf.webp" width="540" alt="小乐坐在木桌前，用放大镜观察叶脉，一手按住观察本">
+  <a href="assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-02-plain-chest.png">
+    <img src="assets/design/gallery/study-leaf-plain-chest.webp" width="540" alt="小乐坐在木桌前，用放大镜观察叶脉，一手按住观察本">
   </a>
 </p>
 
-[学习与校园生活](docs/LEARNING-LIFE.md) · [阅读、叶脉原画与动作校样](assets/design/character-proposals/2026-12-25-study-reading-science/README.md)
+[学习与校园生活](docs/LEARNING-LIFE.md) · [阅读、叶脉插画候选与动作校样](assets/design/character-proposals/2026-12-25-study-reading-science/README.md)
 
 ## 小乐儿童乐园
 
