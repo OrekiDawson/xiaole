@@ -72,7 +72,9 @@
 
 ## 把小鲸童请进 DSH Go
 
-### Live2D 伙伴
+小鲸童有两种模样。铺开画页，他是伙伴小屋里的绘本小男孩。把画缩成小小的像素，他就能陪在屏幕一角。
+
+### 绘本里的小鲸童
 
 **[下载 v1.1.0-rc.1 预发布试用包](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.1.0-rc.1/xiaojingtong-live2d-1.1.0-rc.1.zip)**
 
@@ -80,10 +82,12 @@
 
 [v1.2.0-rc.1 工作候选包](assets/live2d/dist/xiaojingtong-live2d-1.2.0-rc.1.zip)在早期模型上增加了待机、张望、困倦和无声哼唱等动作，已在独立测试环境试播，尚未发布为 Release。Windows 正式客户端已验证早期包的导入与切换，舞台显示仍有兼容性问题。Android 正式客户端尚待验收。[版本状态与兼容性](docs/verification/LIVE2D-STATUS.md)
 
-### 口袋里的像素小鲸童
+### 口袋里的小鲸童
 
-**[下载经典像素桌宠 v1.0.0](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong.zip)**
+新版像素桌宠会从同一套绘本原画出发。蓝白运动服、胸前的小鲸鱼和翘起的那绺头发，缩到屏幕角落也认得出来。等绘本里的动作做稳了，再把唱歌、拍手、玩玩具和坐摇摇车的模样，一点一点画进像素里。新版仍在筹备。
 
-像素小鲸童会在桌面上打字、眨眼，开心时举起手。这是独立的像素桌宠包。在 DSH Go 打开「设置 → 宠物」，在宠物选择器里点「导入」，选择 `xiaojingtong.zip`。[像素版说明](docs/releases/RELEASE-v1.0.0.md)
+**[下载第一代像素桌宠 v1.0.0](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.0.0/xiaojingtong.zip)**
+
+现在能下载的是小鲸童的第一代像素模样。他会打字、眨眼，开心时举起手。在 DSH Go 打开「设置 → 宠物」，在宠物选择器里点「导入」，选择 `xiaojingtong.zip`。[第一代像素版说明](docs/releases/RELEASE-v1.0.0.md)
 
 [角色设定](docs/CHARACTER.md) · [作品与素材索引](assets/design/README.md) · [项目文档](docs/README.md) · [许可](LICENSE)
