@@ -1,0 +1,50 @@
+{
+  "source": {
+    "file": "../wardrobe-summer-reference.png",
+    "sha256": "e0df766f677b1956368bae3b48e1db3fd2308fc1954eb7d2ea40520724de3d68"
+  },
+  "method": "???????????????????????????????????????????",
+  "use": "????????????????????????????????",
+  "assets": [
+    {
+      "file": "shirt.png",
+      "offset_xy": [
+        158,
+        103
+      ],
+      "width": 787,
+      "height": 624,
+      "sha256": "1962145f1cb50e0c0ad572b01650d5104d91e234ae54147b96f72d0fa2dc1356"
+    },
+    {
+      "file": "shorts.png",
+      "offset_xy": [
+        231,
+        759
+      ],
+      "width": 631,
+      "height": 458,
+      "sha256": "cd72d8ad848dc82068bd944bea9568503fe0cfaabed7e72bfa4007e29908b5c1"
+    },
+    {
+      "file": "socks.png",
+      "offset_xy": [
+        177,
+        1278
+      ],
+      "width": 294,
+      "height": 358,
+      "sha256": "775e55d99543c121af83d48d4c5cd1737f3ff306702af4a3495f9742d66957e2"
+    },
+    {
+      "file": "sandals.png",
+      "offset_xy": [
+        565,
+        1275
+      ],
+      "width": 383,
+      "height": 378,
+      "sha256": "3ecd140f24126d513e739c1933498fe4f97ad6df07e8fdc71bfc1d7210eac119"
+    }
+  ]
+}
