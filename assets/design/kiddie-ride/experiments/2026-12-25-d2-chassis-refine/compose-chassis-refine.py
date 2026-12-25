@@ -17,13 +17,16 @@ FRONT_REACH = [(464, 1512), (528, 1500), (555, 1449), (607, 1444),
                (639, 1440), (640, 1600), (569, 1615), (460, 1606)]
 
 
-def masks(size):
+def masks(size, repair_front_seam=False):
     with Image.open(OLD_ENVELOPE) as source:
         old = source.copy()
     edit = Image.new("L", size)
     drawing = ImageDraw.Draw(edit)
     drawing.rectangle((449, 1200, 961, 1640), fill=255)
     drawing.rectangle((992, 1196, 1850, 1659), fill=255)
+    if repair_front_seam:
+        # 回图的近侧支承跨过原两块遮罩之间的窄缝。
+        drawing.rectangle((958, 1341, 995, 1640), fill=255)
     allowed = ImageChops.multiply(old, edit)
     ImageDraw.Draw(allowed).polygon(FRONT_REACH, fill=255)
     return allowed, ImageChops.multiply(
@@ -35,13 +38,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--aligned-crop", type=Path, help="按原裁片坐标套准后的 RGB 或 RGBA PNG")
+    parser.add_argument("--repair-front-seam", action="store_true", help="补齐前支承穿过的原遮罩窄缝")
     args = parser.parse_args()
     if hashlib.sha256(BASE.read_bytes()).hexdigest() != BASE_SHA256:
         parser.error("合成底图与已归档版本不一致。")
     with Image.open(BASE) as source:
         base = source.convert("RGBA")
         profile = source.info.get("icc_profile")
-    envelope, alpha = masks(base.size)
+    envelope, alpha = masks(base.size, args.repair_front_seam)
     target = base.crop(CROP)
     crop_alpha = alpha.crop(CROP)
     if args.aligned_crop:
