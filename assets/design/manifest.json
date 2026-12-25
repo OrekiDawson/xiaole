@@ -1109,6 +1109,16 @@
       "note": "1664×2496 PNG，5,358,886 B；Seedream 5.5 以 HEAD-ARK55-01 为唯一身份/画风基准、wardrobe-school/school-uniform-reference-v2.png 为春秋校服与红领巾款式参考；浅蓝拉链运动外套肩袖留白、藏蓝束脚运动长裤、浅灰白运动鞋白袜；红领巾置于翻领下，胸前小布结加两条尖巾尾，布褶自然，非领带/蝴蝶结/围巾；无鲸鱼、无校徽/品牌/手表，暖米白纸面。实看：脸/发/年龄感/身形一致，双手五指自然、双鞋袜完整；偏差为裤脚束口非参考平直裤脚、蓝色略深、右下一处淡AI生成水印。静态候选未分层未动画，待用户确认。提示词/生成记录同名保存于同目录。"
     },
     {
+      "id": "CAND-STANDARD-BODY-01",
+      "path": "assets/design/character-proposals/2026-12-25-standard-body/xiaole-standard-body-candidate-01.png",
+      "bytes": 5202473,
+      "sha256": "ecca8cd4fd14b1566c000e2e5b2df4a779b345a5e642cae4b71013765bc3a568",
+      "status": "标准全身比例正站候选；已实看，待用户确认",
+      "source": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "generation_record": "assets/design/character-proposals/2026-12-25-standard-body/xiaole-standard-body-candidate-01.json",
+      "note": "Seedream 5.5 单图参考编辑，1664×2496。候选投影约 5.0 头身，正式原画约 5.1。保留 AI 生成标识。"
+    },
+    {
       "id": "BASE-BODYPROP-ARK55-01",
       "path": "assets/design/baselines/HEAD-ARK55-01/body-proportion-reference.png",
       "bytes": 5070286,

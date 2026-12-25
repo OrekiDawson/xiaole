@@ -1,8 +1,8 @@
 # 小乐（Xiaole）
 
 <p align="center">
-  <a href="assets/design/wardrobe/wardrobe-summer/xiaole-wardrobe-summer-01.png">
-    <img src="assets/design/gallery/wardrobe/summer.webp" width="500" alt="小乐穿柑橘橙短袖、墨青短裤和包头凉鞋站在暖米白纸面上">
+  <a href="assets/design/wardrobe/wardrobe-summer/xiaole-wardrobe-summer-02-proportion.png">
+    <img src="assets/design/gallery/wardrobe/summer-proportion.webp" width="500" alt="小乐穿柑橘橙短袖、墨青短裤和包头凉鞋站在暖米白纸面上">
   </a>
 </p>
 
@@ -71,10 +71,10 @@
 晴天穿橙色短袖和包头凉鞋。下雨了，小乐从衣柜里拿出黄色雨衣，把裤脚理一理，再套上深青色雨靴。生日那天，他挑了件有彩色星星的短衬衫，配一条麦芽色背带短裤。
 
 <p align="center">
-  <a href="assets/design/wardrobe/wardrobe-rain/xiaole-wardrobe-rain-01.png">
+  <a href="assets/design/wardrobe/wardrobe-rain/xiaole-wardrobe-rain-04.png">
     <img src="assets/design/gallery/wardrobe/rain.webp" width="150" alt="小乐穿黄色连帽雨衣和深青色雨靴">
   </a>
-  <a href="assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-03.png">
+  <a href="assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-06.png">
     <img src="assets/design/gallery/wardrobe/birthday.webp" width="150" alt="小乐穿彩色星星短衬衫和麦芽色背带短裤">
   </a>
 </p>
