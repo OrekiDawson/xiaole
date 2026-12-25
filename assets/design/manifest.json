@@ -522,6 +522,46 @@
       "status": "KimiArena GPT Image 接口验收样张（单次多参考编辑成功；机械未通过、非定稿、含原AI生成标识、不发布）",
       "note": "以 D2 过程稿02为编辑目标，同时带 HEAD-ARK55-01 正式原画与 R2 结构图；KimiArena gpt-image-2 单次 POST /images/edits，n=1、quality=low、size=auto，HTTP 200，1215×1295 PNG。电脑Codex与听雨均已实看；听雨放大复核：橙杆投影虽落入观察窗轮廓内，但 Q 上端销落在贴窗框的绿色螺钉条板上，02 的窗外绿色活动叉耳与窗内紫色活动内裙均消失，Q 端未通过；前横轴远侧支承、内外护罩活动间隙无法确认，P 偏心距未证，140cm 乘坐尺度未复核；与 HEAD-ARK55-01 对照仍延续 02 的描线平涂偏差。输出 1215×1295、quality=low，仅接口验收样张（像素量约 02 的 38.7%），不充高清底稿；原“AI生成”标识保留。不是机械放行、角色新基准、定稿或发行素材。原始JSON作为真实请求记录保持原样，不再次发真实请求。",
       "generation_record": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.json"
+    },
+    {
+      "id": "EXP-D2MUSIC-LOOP-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-musicbox-rhythm/review/ride-musicbox-loop.wav",
+      "bytes": 423404,
+      "sha256": "723403eb28eae9a6c44d1a73c079844817b3453a1bffcb0d1b21947238ff10d8",
+      "status": "D2 原创八音盒无采样循环（2.4秒、4拍、与稳定摇摆对齐；参考音频，非客户端成品）",
+      "note": "44.1kHz/16-bit/立体声，105,840帧/声道=2.400s；100BPM、4拍每拍0.6s；C大调旋律C5 E5 G5 C6 B5 D6 G5 D5，低音/内声部见逐拍JSON；峰值-1.412 dBFS、RMS-14.743 dBFS、无削波样本、环形写入无缝接缝（最大阶跃114 LSB小于内部最大5206）。Oreki-Laptop笔记本DeepSeek「玄武」任务t81o59制作，分支art/laptop-kiddie-ride-rhythm 81e5c5c；听雨合并master 06ac0f9，独立用stdlib wave复算时长/格式/峰值、7.2秒版=循环×3，并复跑验证脚本（Windows：24 PASS/0 FAIL/2 NOT RUN；笔记本原始报告含ALSA null解码PASS）。纯代码合成、无采样/网络/额外付费音频；未接入DSH Go/舞台/Live2D，未做实体扬声器或听感审美验收。"
+    },
+    {
+      "id": "EXP-D2MUSIC-MOTION-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-musicbox-rhythm/review/ride-musicbox-motion-7s2.wav",
+      "bytes": 1270124,
+      "sha256": "06c2561c4d6c1213a6568cd503657d58967abde62ded89a6059b55665cba64d8",
+      "status": "八音盒节拍7.2秒时间轴对齐版（2.4秒循环等幅重复3次；参考音频）",
+      "note": "44.1kHz/16-bit/立体声，317,520帧/声道=7.200s；左右声道每样本与loop×3完全一致。只对齐源运动JSON的0–7.2秒时间网格；启动/减速段并非曲柄每拍90°的机械同步，不能按源GIF 8.6秒播放时长理解；未合成带声音的视频。"
+    },
+    {
+      "id": "EXP-D2MUSIC-BEATS-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-musicbox-rhythm/review/ride-musicbox-beats.json",
+      "bytes": 9731,
+      "sha256": "f09023bdd0472cf4516f15c4a937c5c8efb9bf48302a86881ee318ae92860218",
+      "status": "原创八音盒逐拍/八分音符/旋律/运动时间映射数据（参考）",
+      "note": "schema ride-musicbox-beats/v1；100BPM，循环拍点0/0.6/1.2/1.8s对应源运动帧24/30/36/42，相位210/300/390/480°，稳定段每拍+90°；motion_schedule含7.2秒内12个拍点，只有2.4–4.8秒稳定段标记crank_quarter_turn_aligned=true；13个音符事件（旋律8/低音2/内声部3）。听雨读回并核对拍点/相位与WAV时长。非动作绑定，不改源运动校样。"
+    },
+    {
+      "id": "EXP-D2MUSIC-VERIFY-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-musicbox-rhythm/review/ride-musicbox-verification.json",
+      "bytes": 7171,
+      "sha256": "43934e10bf1ddb40abd3088346712283069f985bfe8b2565965cad4bb3276c46",
+      "status": "原分支独立验证报告（笔记本端：PASS24/FAIL0/NOT RUN2；文件、信号与解码路径验证）",
+      "note": "由verify_ride_musicbox.py在Oreki-Laptop复算写出；听雨在Windows复跑同为24 PASS/0 FAIL，平台相关的ALSA null解码为NOT RUN（笔记本原验证aplay -D null PASS），已还原复跑对报告的改写并保持分支原字节。报告未覆盖实体扬声器听感、DSH Go客户端、伙伴小屋或Live2D集成；带音频的音画预览NOT RUN。"
+    },
+    {
+      "id": "EXP-D2MUSIC-WAVEFORM-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-musicbox-rhythm/review/ride-musicbox-waveform-beats.png",
+      "bytes": 160988,
+      "sha256": "e09ef6349f51f40bcf3b0efaecc1ea34449e4f93d4e0c718208ed16b5b7cc067",
+      "status": "八音盒波形/节拍与源运动相位映射图（1600×1196 RGB数据图，非正式角色成品图）",
+      "note": "听雨实际打开：顶部7.2秒波形（启动0–2.4s/稳定2.4–4.8s/减速4.8–7.2s、每0.6s拍点），中部73帧曲柄相位/车体俯仰，底部2.4秒循环的4拍与八分音符、旋律与低音音名。为原生成脚本绘制的审阅图，不含新角色素材。"
     }
   ],
   "baselines": [
