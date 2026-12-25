@@ -96,13 +96,13 @@
 
 ### 常驻宠物猫布丁/曲奇现实原型参考照片（2026-12-25，用户提供，手机DeepSeek原字节归档，听雨核对）
 
-- 分支 `art/phone-pet-cat-reference` `ba26ef5` 经听雨核对后以 `--no-ff` 合入 master `4f484f1`。三张原始 JPG 位于 [创作归档/布丁和曲奇/原型照片/](../创作归档/布丁和曲奇/原型照片/README.md)，来自用户消息 `1504.m9k8v.ofgx` 的手机附件（用户正式定名：**布丁 Pudding** 以现实小桔宝为原型，橙白短毛公猫；**曲奇 Cookie** 以现实小狸花为原型，狸花短毛公猫；英文资产标识 `pudding`、`cookie`）。
-- manifest 登记 3 项：`BASE-PETCAT-REF-PUDDING-COOKIE-01`（同框）、`BASE-PETCAT-REF-PUDDING-01`（布丁原型单猫）、`BASE-PETCAT-REF-COOKIE-01`（曲奇原型单猫）。三张均为 2560×1920 JPG，大小 912,846 / 776,498 / 606,754 B；SHA-256 与同目录 `SHA256SUMS` 一致，手机端与桌面已核对；听雨已实际打开三张核对：同框为橙白猫与狸花猫靠在绿椅上，布丁单照为橙白猫卧在星星图案软垫上，曲奇单照为狸花猫卧在椅上垫黑衣物。原图未改、未裁切；文件原名与附件 ID 记在[归档 README](../创作归档/布丁和曲奇/原型照片/README.md)。
+- 分支 `art/phone-pet-cat-reference` `ba26ef5` 经听雨核对后以 `--no-ff` 合入 master `4f484f1`。三张原始 JPG 位于 [技术资料/结构参考/布丁和曲奇原型照片/](../技术资料/结构参考/布丁和曲奇原型照片/README.md)，来自用户消息 `1504.m9k8v.ofgx` 的手机附件（用户正式定名：**布丁 Pudding** 以现实小桔宝为原型，橙白短毛公猫；**曲奇 Cookie** 以现实小狸花为原型，狸花短毛公猫；英文资产标识 `pudding`、`cookie`）。
+- manifest 登记 3 项：`BASE-PETCAT-REF-PUDDING-COOKIE-01`（同框）、`BASE-PETCAT-REF-PUDDING-01`（布丁原型单猫）、`BASE-PETCAT-REF-COOKIE-01`（曲奇原型单猫）。三张均为 2560×1920 JPG，大小 912,846 / 776,498 / 606,754 B；SHA-256 与同目录 `SHA256SUMS` 一致，手机端与桌面已核对；听雨已实际打开三张核对：同框为橙白猫与狸花猫靠在绿椅上，布丁单照为橙白猫卧在星星图案软垫上，曲奇单照为狸花猫卧在椅上垫黑衣物。原图未改、未裁切；文件原名与附件 ID 记在[归档 README](../技术资料/结构参考/布丁和曲奇原型照片/README.md)。
 - **状态与边界**：仅作现实原型、毛色、体型与脸部参考，**不是角色定稿或正式美术资产**；花纹、脸型、个体性格的绘本表现仍由用户确认，不把猫拟人化或凭空添加性格。旧资产不覆盖；正式原画/三视图/动作交付并验收后再逐项登记版本关系。
 
 ### 布丁与曲奇新增生活姿态参考与独立原画候选（2026-12-25，台式机 DeepSeek）
 
-- 用户追加两张现实生活姿态照，按原字节归档于 [创作归档/布丁和曲奇/原型照片/](../创作归档/布丁和曲奇/原型照片/README.md)：`pudding-sleeping-20261225.jpg`（883,007 B，SHA-256 `a9326a9c…f646cd`）与 `cookie-chair-resting-20261225.jpg`（764,061 B，SHA-256 `c03ecdd3…bae6d1`），均 2560×1920 JPG。仅内部设计参考，不直接用于 README 展示。
+- 用户追加两张现实生活姿态照，按原字节归档于 [技术资料/结构参考/布丁和曲奇原型照片/](../技术资料/结构参考/布丁和曲奇原型照片/README.md)：`pudding-sleeping-20261225.jpg`（883,007 B，SHA-256 `a9326a9c…f646cd`）与 `cookie-chair-resting-20261225.jpg`（764,061 B，SHA-256 `c03ecdd3…bae6d1`），均 2560×1920 JPG。仅内部设计参考，不直接用于 README 展示。
 - 用 Seedream 5.5 将新照与既有 `pudding-prototype-01.jpg` / `cookie-prototype-01.jpg` 做参考，先出三张独立猫咪水粉候选，再按独立审阅意见对曲奇做一次眼区半眯修正，共四张，归档于 [创作归档/布丁和曲奇/](../创作归档/布丁和曲奇/README.md)：布丁[午睡候选 02](布丁和曲奇/布丁午睡-02.png)首选（前爪遮住眼睛，尾巴卷向前爪附近略外露），`xiaole-pudding-sleeping-01.png` 备选（睡脸可见但前爪未遮眼）；曲奇 `xiaole-cookie-chair-resting-02.png` 半眯首选候选（已独立复核，眼神略严肃；右下有两重淡色“AI 生成”标识，展示时保留依法要求的标识及相关元数据），`xiaole-cookie-chair-resting-01.png` 为闭眼休息备选（右下角一处淡“AI生成”水印）。四张均 2368×1776 PNG，附实际提示词与同名生成记录。
 - **状态与边界**：现有四张（布丁两稿、曲奇两稿：半眯首选与闭眼休息备选）均为候选原画，**待用户最终确认，不是正式定稿、未分层、未绑定，也未进入动画或发布**；新参考照片与候选已登记 manifest（`BASE-PETCAT-REF-PUDDING-SLEEPING-01`、`BASE-PETCAT-REF-COOKIE-CHAIR-RESTING-01`、`CAND-PET-PUDDING-SLEEPING-01/02`、`CAND-PET-COOKIE-CHAIR-RESTING-01/02`）；[docs/布丁和曲奇.md](../docs/布丁和曲奇.md) 已新增生活姿态参考与候选路径说明。不扩充 AGENTS.md，不重开基础角色设计。
 

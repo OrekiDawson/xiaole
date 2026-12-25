@@ -10,10 +10,9 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+REPO = HERE.parents[1]
 DESIGN = REPO / "美术资源"
-ARCHIVE = REPO / "创作归档"
-PHOTO = ARCHIVE / "布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg"
+PHOTO = REPO / "技术资料/结构参考/布丁和曲奇原型照片/pudding-sleeping-20261225.jpg"
 ART = DESIGN / "布丁和曲奇/布丁午睡-02.png"
 SIZE = (1120, 740)
 

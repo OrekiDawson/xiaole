@@ -108,7 +108,7 @@ def main():
     original = Image.open(SOURCE).convert("RGB")
     crop = tuple(trace["crop_xyxy"])
     pixels = original.crop(crop)
-    with Image.open(HERE.parent / "叶脉观察·原始回图.png") as earlier:
+    with Image.open(HERE.parents[2] / "创作归档" / "学习与校园" / "叶脉观察·原始回图.png") as earlier:
         earlier_crop = earlier.convert("RGB").crop(crop)
     masks = {name: trace_mask(pixels.size, path) for name, path in trace["paths"].items()}
     hand = masks["gripping_hand"]

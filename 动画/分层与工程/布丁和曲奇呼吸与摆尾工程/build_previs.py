@@ -14,11 +14,11 @@ import numpy as np
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-PET_DIR = HERE.parent
 REPO = HERE.parents[2]
+PET_DIR = REPO / "美术资源/布丁和曲奇"
 
 SOURCES = {
-    "pudding": REPO / "美术资源/布丁和曲奇/布丁午睡-02.png",
+    "pudding": PET_DIR / "布丁午睡-02.png",
     "cookie": PET_DIR / "曲奇椅上小憩·半眯.png",
 }
 

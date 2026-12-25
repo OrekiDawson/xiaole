@@ -1,7 +1,7 @@
 from pathlib import Path
 import argparse
 
-SCENE = Path(__file__).resolve().parent
+SCENE = Path(__file__).resolve().parents[2] / "创作归档" / "学习与校园"
 parser = argparse.ArgumentParser()
 parser.add_argument('output', type=Path)
 output_dir = parser.parse_args().output.resolve()

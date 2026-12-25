@@ -9,7 +9,7 @@
       "sha256": "f16fc1327d1ad4723a0e0d2b0bc87602d406af7a19929d5800f262c7cd3b5510",
       "status": "现行款式参考",
       "note": "四款校园服装及红领巾佩戴示意，第二版修正平铺与肩背三角。",
-      "source": "创作归档/衣柜/school-uniform-reference-v2.svg"
+      "source": "技术资料/结构参考/衣柜/校园校服款式-02.svg"
     },
     {
       "id": "WARDROBE-SCHOOL-SUMMER-FRONT-01",
@@ -36,8 +36,8 @@
       "sha256": "3f89ad8c8b8238e50801467fe44b579ae11eccfd6668d827653a920d7223c088",
       "status": "透明生活道具候选",
       "note": "布丁睡姿照中的米色浅口窝。含独立卧面，组合前后遮挡层见道具目录。",
-      "source": "创作归档/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
-      "verification": "创作归档/布丁和曲奇/猫窝与星星毛毯/exports/layout.json"
+      "source": "技术资料/结构参考/布丁和曲奇原型照片/pudding-sleeping-20261225.jpg",
+      "verification": "source/猫窝与星星毛毯/exports/layout.json"
     },
     {
       "id": "PET-PROP-STAR-BLANKET-01",
@@ -46,8 +46,8 @@
       "sha256": "9842bcb0e93d71430d71d88e8d538d1b4b8d4590a07c398199062b9d935a082a",
       "status": "透明生活道具候选",
       "note": "布丁睡姿照中的灰蓝星纹毯。可独立摆放，和猫窝共用画布坐标。",
-      "source": "创作归档/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
-      "verification": "创作归档/布丁和曲奇/猫窝与星星毛毯/exports/layout.json"
+      "source": "技术资料/结构参考/布丁和曲奇原型照片/pudding-sleeping-20261225.jpg",
+      "verification": "source/猫窝与星星毛毯/exports/layout.json"
     },
     {
       "id": "STUDY-READING-PAGE-LIFT-01",
@@ -57,7 +57,7 @@
       "status": "可见分层与抬页校样，待独立审阅",
       "note": "纸页与捏页手共用接触点，书脊固定，压书手保持原位。3.5 秒无声循环。",
       "source": "美术资源/学习与校园/翻阅绘本.png",
-      "verification": "创作归档/学习与校园/翻阅绘本书页分层工程/exports/verification.json"
+      "verification": "动画/分层与工程/翻阅绘本书页分层工程/exports/verification.json"
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-OPTICS-LOOP-01",
@@ -67,7 +67,7 @@
       "status": "局部分层与无声校样，待独立审阅",
       "note": "握镜手和叶柄位置保持固定，镜圈倾转与镜内叶脉取样同步。72 帧、3 秒。六层中位合成逐像素还原原画。",
       "source": "技术资料/结构参考/学习与校园/放大镜看叶脉-坐姿参考.png",
-      "verification": "创作归档/学习与校园/叶脉观察镜片分层工程/exports/verification.json"
+      "verification": "动画/分层与工程/叶脉观察镜片分层工程/exports/verification.json"
     },
     {
       "id": "STUDY-READING-01",
@@ -78,7 +78,7 @@
       "note": "Seedream 5.5 图生图，局部清理墙面。 2026-12-25 dsh-2独立实看：翻页与双手关系、书本/桌面、双脚鞋袜和暖色书房均成立，角色外貌一致，未见阻断问题；胸口蓝白运动服鲸鱼徽章清晰可见，计入含鲸鱼服装出镜，不能当无鲸鱼封面/主图，适合学习生活辅图。",
       "generation_record": "创作归档/学习与校园/study-reading-01.json",
       "source": "创作归档/学习与校园/翻阅绘本·原始回图.png",
-      "verification": "创作归档/学习与校园/阅读背景校验.json"
+      "verification": "技术资料/制作验证/阅读背景校验.json"
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-01",
@@ -89,7 +89,7 @@
       "note": "Seedream 5.5 图生图，GPT Image 2 局部精修握柄和镜片。 2026-12-25 dsh-2独立实看：握镜姿势、镜片对叶面、另一手压观察本、双脚落地自然，未见阻断问题；胸口同样有鲸鱼徽章，计入鲸鱼服装出镜比例，适合学习生活辅图。",
       "generation_record": "创作归档/学习与校园/study-science-optics-edit-01.json",
       "source": "创作归档/学习与校园/叶脉观察·原始回图.png",
-      "verification": "创作归档/学习与校园/镜片局部校验.json"
+      "verification": "技术资料/制作验证/镜片局部校验.json"
     },
     {
       "id": "CH-PROP-ARK-55-01",
@@ -966,7 +966,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-COOKIE-01",
-      "path": "创作归档/布丁和曲奇/原型照片/pudding-cookie-prototype-01.jpg",
+      "path": "技术资料/结构参考/布丁和曲奇原型照片/pudding-cookie-prototype-01.jpg",
       "bytes": 912846,
       "sha256": "9f5a98ddcaf3612b2c9c510d6c12b410a9337fa86d6491839f76cee87a6ce3fe",
       "status": "布丁与曲奇现实原型同框参考照片（用户提供；非角色定稿/非正式美术）",
@@ -974,7 +974,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-01",
-      "path": "创作归档/布丁和曲奇/原型照片/pudding-prototype-01.jpg",
+      "path": "技术资料/结构参考/布丁和曲奇原型照片/pudding-prototype-01.jpg",
       "bytes": 776498,
       "sha256": "3a832fd8a87398787626750536cb617d701d2fc9587fc2c4f349d62250669b57",
       "status": "布丁（小桔宝原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
@@ -982,7 +982,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-COOKIE-01",
-      "path": "创作归档/布丁和曲奇/原型照片/cookie-prototype-01.jpg",
+      "path": "技术资料/结构参考/布丁和曲奇原型照片/cookie-prototype-01.jpg",
       "bytes": 606754,
       "sha256": "d876c9ac61636603343c30192e6dd06a4b22c71f1d4c597abb6cd2441cd9000b",
       "status": "曲奇（小狸花原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
@@ -998,7 +998,7 @@
     },
     {
       "id": "BASE-LEARNINGLIFE-PARAMS-01",
-      "path": "创作归档/学习与校园/图板生成/learning-life-params.json",
+      "path": "技术资料/结构参考/学习与校园/learning-life-params.json",
       "bytes": 15544,
       "sha256": "2745d940f71ad95915262358382488d8847ba2f2aed60fc77e082c3ec9f108b7",
       "status": "学习与校园生活43个场景及尺度/动作/分工参数 JSON（参考数据）",
@@ -1030,7 +1030,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-SLEEPING-01",
-      "path": "创作归档/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
+      "path": "技术资料/结构参考/布丁和曲奇原型照片/pudding-sleeping-20261225.jpg",
       "bytes": 883007,
       "sha256": "a9326a9cae455d9092491860e79a02ec74e97ab6e85a2125e96eff17fab646cd",
       "status": "布丁新增生活姿态真实参考照片（用户提供；非角色定稿或正式美术资产）",
@@ -1038,7 +1038,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-COOKIE-CHAIR-RESTING-01",
-      "path": "创作归档/布丁和曲奇/原型照片/cookie-chair-resting-20261225.jpg",
+      "path": "技术资料/结构参考/布丁和曲奇原型照片/cookie-chair-resting-20261225.jpg",
       "bytes": 764061,
       "sha256": "c03ecdd378bdfa07b64d906930c39008a45d30f3f54a881b75274cc59bbae6d1",
       "status": "曲奇新增生活姿态真实参考照片（用户提供；非角色定稿或正式美术资产）",
@@ -1054,7 +1054,7 @@
     },
     {
       "id": "CAND-PET-PUDDING-SLEEPING-01",
-      "path": "创作归档/布丁和曲奇/布丁午睡·睡脸可见.png",
+      "path": "美术资源/布丁和曲奇/布丁午睡·睡脸可见.png",
       "bytes": 5799102,
       "sha256": "bdaa3e9fba4e8f4016452e77d1c9ac92c87fdbed88b113ac8d5c50132c044796",
       "status": "布丁睡姿 Seedream 独立原画备选候选（睡脸可见、前爪未遮眼；非定稿）",
@@ -1070,7 +1070,7 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-01",
-      "path": "创作归档/布丁和曲奇/曲奇椅上小憩·闭眼.png",
+      "path": "美术资源/布丁和曲奇/曲奇椅上小憩·闭眼.png",
       "bytes": 6102202,
       "sha256": "0500a70306f64014256599fe6ad19eb555617cfebc22267723291d91d65d334c",
       "status": "曲奇椅上休息 Seedream 独立原画闭眼休息备选（-02半眯首选；待用户确认，非定稿）",
@@ -1078,11 +1078,11 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-02",
-      "path": "创作归档/布丁和曲奇/曲奇椅上小憩·半眯.png",
+      "path": "美术资源/布丁和曲奇/曲奇椅上小憩·半眯.png",
       "bytes": 5872370,
       "sha256": "18e108548e3bf38c3fe65502d5a1b3938208aeb79e82d0d4ea335d3b9fca2ed5",
       "status": "曲奇椅上休息 Seedream 独立原画半眯首选候选（已独立复核；眼神略严肃；待用户确认，非定稿）",
-      "note": "2368×1776 PNG，5,872,370 B；Seedream 5.5 以 xiaole-cookie-chair-resting-01.png 为局部编辑目标、曲奇新增真实照为眼睑状态参考再生成一次：双眼睑张开窄缝、露出黄绿色眼睛，保留狸花纹、侧卧、前腿前伸、尾巴垂落、青绿椅与黑布；实看眼神略偏锐、胸颈蓬毛与偏灰浅毛色未改，右下出现两重淡“AI生成”水印；与-01约16%像素有可见差异，不是严格局部替换，待独立审阅复核。 独立审阅（dsh-2）复核：半眯目标达成（眼睑张开窄缝、可见黄绿色眼睛），构图、狸花纹、前伸前腿、后腿、垂尾与青绿椅保留，猫仍第一焦点，可作半眯首选；-01留作闭眼休息变体。眼神略严肃属表情气质问题；正式稿前清除或裁切两重水印；不再追加生成。"
+      "note": "2368×1776 PNG，5,872,370 B；Seedream 5.5 以 xiaole-cookie-chair-resting-01.png 为局部编辑目标、曲奇新增真实照为眼睑状态参考再生成一次：双眼睑张开窄缝、露出黄绿色眼睛，保留狸花纹、侧卧、前腿前伸、尾巴垂落、青绿椅与黑布；实看眼神略偏锐、胸颈蓬毛与偏灰浅毛色未改，右下出现两重淡“AI生成”水印；与-01约16%像素有可见差异，不是严格局部替换，待独立审阅复核。 独立审阅（dsh-2）复核：半眯目标达成（眼睑张开窄缝、可见黄绿色眼睛），构图、狸花纹、前伸前腿、后腿、垂尾与青绿椅保留，猫仍第一焦点，可作半眯首选；-01留作闭眼休息变体。眼神略严肃属表情气质问题；保留原图及合规标识，展示按适用要求标明 AI 生成；不再追加生成。"
     },
     {
       "id": "CAND-KIDDIERIDE-CAR-RIDING-01",
