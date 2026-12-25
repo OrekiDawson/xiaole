@@ -10,7 +10,8 @@
 
 ## 2026-12-25 主要决定与路线变化
 
-- **小乐儿童乐园命名迁移（2026-12-25，用户明确）**：资产目录 `assets/design/playground/` 与规范 `docs/PLAYGROUND.md` 已由 `playground`／`PLAYGROUND` 统一替换旧目录名与旧规范文件名；同步更新根 README、素材与展示清单、文档链接、脚本路径引用、manifest 与证据链接。中文统一「小乐儿童乐园」，英文统一 Xiaole Playground；保留历史素材、鲸鱼造型设施、内部文件与生成记录（文件名中的 `whale-park-*` 前缀仅作历史兼容）、旧分支名与 Git 历史，不因改名重新生成或重绘素材。
+- **小乐品牌命名统一迁移（2026-12-25，用户明确，台式机DeepSeek执行）**：像素桌宠目录 `assets/pixel/xiaojingtong-pet/` → `assets/pixel/xiaole-pet/`，并由既有 22 张像素图重封装 Xiaole 品牌新包 `dist/xiaole.zip`（id `xiaole`、显示名小乐 Xiaole；图集逐字节不变，旧 v1.0.0 包/预览/报告保留）。新增 Live2D 品牌重封装候选 `assets/live2d/dist/xiaole-live2d-1.2.0-rc.1.zip`（只改 character.json name/source；内部 `deepy-boy.*` 按宿主兼容保留，旧包与旧 tag 原样）；抱鲸鱼现行稿改为 `xiaole-plush-whale-idle-01.png/.json`，乐园现行攀爬稿改为 `playground-climbing-*`。同步构建/校验脚本、素材清单、文档链接与证据引用；原始基准参考、历史记录/发行包/旧分支名保留，未重新生成或重绘美术。详见 [NAMING.md](NAMING.md) 第六节。
+- **小乐儿童乐园命名迁移（2026-12-25，用户明确）**：资产目录 `assets/design/playground/` 与规范 `docs/PLAYGROUND.md` 已由 `playground`／`PLAYGROUND` 统一替换旧目录名与旧规范文件名；同步更新根 README、素材与展示清单、文档链接、脚本路径引用、manifest 与证据链接。中文统一「小乐儿童乐园」，英文统一 Xiaole Playground；保留历史素材、鲸鱼造型设施、历史生成记录、旧分支名与 Git 历史，不因改名重新生成或重绘素材；随后在品牌命名统一迁移中把现行攀爬稿文件名也改为 `playground-climbing-*`，仅原始生成记录内部的旧输入/输出文件名保留原样。
 - **阅读与叶脉观察候选（tm1mpp）**：沿用 HEAD-ARK55-01 的阅读与科学观察候选，保留原画和局部精修源。将放大镜场景拆成六个可见图层，补镜圈倾转露出的窄边，交付 3 秒无声校样。另从阅读原画拆出书本、弯页和双手，交付 3.5 秒[抬页校样](../assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/page-turn-v1/README.md)。两套素材静态均可逐像素还原原画，待独立审阅。[场景与素材](../assets/design/character-proposals/2026-12-25-study-reading-science/README.md)
 
 - **方法论沉淀与持续改进机制落地（2026-12-25，用户明确）**：AGENTS 已由 dsh-2 增加方法论长期原则（commit `6130256`）；本文件建立 [METHODOLOGY.md](METHODOLOGY.md) 初版，按现有 `evidence/` 的实际证据提炼宿主验收分层、画面验收以当前版本为准、品牌/技术迁移兼容、机械摆幅不做静态极位替代、可复算链与 NOT RUN 边界五个方法，并互链现有规范、工具与测试。只引用现有证据与目录，不复制截图/日志、不建平行 evidence 目录、不进行全量历史审计、不扩 AGENTS；稳定方法后续可沉淀到 `tools/`/现有测试，未验证经验不固化为强制规则。初始版本覆盖现有 evidence 能支撑的领域；机械摆幅等旧实验仍链接现有 `assets/design/...` 资料，不重复归档。不暂停现有制作。

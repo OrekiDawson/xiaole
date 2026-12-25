@@ -183,7 +183,7 @@
     },
     {
       "id": "CH-PROP-ARK-55-03",
-      "path": "assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png",
+      "path": "assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaole-plush-whale-idle-01.png",
       "bytes": 5476634,
       "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
       "status": "抱鲸鱼待机静态推荐候选（电脑DeepSeek实看推荐保留；待用户最终审美确认；未定稿，未做分层、绑定、动画或客户端试播）",
@@ -204,7 +204,7 @@
           }
         ],
         "prompt_file": "assets/design/character-proposals/2026-12-25-plush-whale-idle/plush-whale-prompt.txt",
-        "record_file": "assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.json"
+        "record_file": "assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaole-plush-whale-idle-01.json"
       }
     },
     {
@@ -1006,7 +1006,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-ORIG",
-      "path": "assets/design/playground/climbing-frame/static-local-01/original/whale-park-climbing-original.png",
+      "path": "assets/design/playground/climbing-frame/static-local-01/original/playground-climbing-original.png",
       "bytes": 6634803,
       "sha256": "91aa0fbd7a2f8b518c356c0d034f4e33ce054cd98530e3124e36c0652e78e0ef",
       "status": "小乐攀爬网原画（本地 Seedream 5.5 原图，tkook7 局部修复前）",
@@ -1014,7 +1014,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-RAWGPT",
-      "path": "assets/design/playground/climbing-frame/static-local-01/repair/raw-gpt/whale-park-climbing-gpt-raw.png",
+      "path": "assets/design/playground/climbing-frame/static-local-01/repair/raw-gpt/playground-climbing-gpt-raw.png",
       "bytes": 2363688,
       "sha256": "1123ccab843284e94fd7a84f75e86cb2828e4385d4e4d53add3e013f56b58d09",
       "status": "攀爬网原画 GPT Image 局部修复原始输出（非高清终稿）",
@@ -1022,7 +1022,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-REFINED",
-      "path": "assets/design/playground/climbing-frame/static-local-01/repair/final/whale-park-climbing-refined-1584x2816.png",
+      "path": "assets/design/playground/climbing-frame/static-local-01/repair/final/playground-climbing-refined-1584x2816.png",
       "bytes": 5862305,
       "sha256": "e4b9583b89ee9b397647f92608ed0635e9105def1302abdbeed853ed14e70043",
       "status": "小乐攀爬网原画局部修复高清合成版（tkook7，鞋脚重复问题修复）",

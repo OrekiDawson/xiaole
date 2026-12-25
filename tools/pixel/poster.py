@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""生成预览海报 preview/xiaojingtong_overview.png 与动态预览 GIF。"""
+"""生成预览海报 preview/xiaole_overview.png 与动态预览 GIF。"""
 import os
 import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "assets", "pixel", "xiaojingtong-pet")
+ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "assets", "pixel", "xiaole-pet")
 sys.path.insert(0, HERE)
 import anims  # noqa: E402
 import petart as A  # noqa: E402
@@ -68,7 +68,7 @@ def poster(all_frames):
     f_sub = ImageFont.truetype(FONT_REG, 14)
     f_card = ImageFont.truetype(FONT_BOLD, 14)
     f_key = ImageFont.truetype(FONT_REG, 10)
-    d.text((margin, 18), '小鲸童 Deepy Boy', font=f_title, fill=(27, 35, 66, 255))
+    d.text((margin, 18), '小乐 Deepy Boy', font=f_title, fill=(27, 35, 66, 255))
     d.text((margin + 318, 34), '原创像素桌宠 · DSH Go 宠物包', font=f_sub, fill=(45, 90, 165, 255))
     d.text((margin, 60), '11 个状态动画 + 2 个待机小剧场 + 2 个彩蛋 + 4 个互动反应 + 分级工作/协作动画 · 共 22 段 226 帧',
            font=f_sub, fill=(60, 82, 120, 255))
@@ -86,7 +86,7 @@ def poster(all_frames):
         img.alpha_composite(big, (x + (cw - A.W * Z) // 2, y + 2))
         tw = d.textlength(label, font=f_card)
         d.text((x + (cw - tw) / 2, y + 180), label, font=f_card, fill=(27, 35, 66, 255))
-    out = os.path.join(PREVIEW, 'xiaojingtong_overview.png')
+    out = os.path.join(PREVIEW, 'xiaole_overview.png')
     img.convert('RGB').save(out, optimize=True)
     print('poster saved', out, img.size)
 
@@ -116,7 +116,7 @@ def gif(all_frames):
     # 统一调色板，避免闪烁
     pal = flat[0].quantize(colors=128, method=Image.Quantize.MEDIANCUT)
     quant = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in flat]
-    out = os.path.join(PREVIEW, 'xiaojingtong_demo.gif')
+    out = os.path.join(PREVIEW, 'xiaole_demo.gif')
     quant[0].save(out, save_all=True, append_images=quant[1:], duration=durs, loop=0, optimize=False, disposal=2)
     print('gif saved', out, os.path.getsize(out), 'bytes', len(flat), 'frames')
 

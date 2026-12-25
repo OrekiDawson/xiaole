@@ -21,7 +21,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_PLAN = HERE / "action-plan.json"
-DEFAULT_SOURCE = HERE.parent / "xiaojingtong-plush-whale-idle-01.png"
+DEFAULT_SOURCE = HERE.parent / "xiaole-plush-whale-idle-01.png"
 DEFAULT_LAYERS = HERE.parent / "layers-v1"
 DEFAULT_REVIEW = HERE / "review"
 

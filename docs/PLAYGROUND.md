@@ -73,7 +73,7 @@
 
 ## 五、命名、看板与当前状态
 
-- 目录与规范已统一为 `assets/design/playground/` 与 `docs/PLAYGROUND.md`；历史素材文件名或资产标识中已存在的 `whale-park` 前缀（如 `whale-park-climbing-frame`、`whale-park-climbing-original.png` 等）保留为历史兼容名，不强制重命名旧文件、不改写生成记录；未来子主题与新资产统一使用 Xiaole Playground／`playground` 命名语境，可在制作卡另定标识，不强制鲸鱼主题或新标志。已存在的 `trampoline`、`kiddie-ride`、`kiddie-ride-car`、`carousel`、`rocking-horse` 等沿用/按命名规范；布丁/曲奇沿用 `pudding`/`cookie`，单独素材。
+- 目录、规范与现行攀爬稿文件名已统一为 `playground`：`playground-climbing-original.png`、`playground-climbing-gpt-raw.png`、`playground-climbing-refined-1584x2816.png`（及其配对 JSON 记录）；仅原始生成记录内部的旧输入/输出文件名、历史资产标识与旧 Git 分支名保留 `whale-park` 字样，不改写历史记录，也不删除相关素材。未来子主题与新资产统一使用 Xiaole Playground／`playground` 命名语境，可在制作卡另定标识，不强制鲸鱼主题或新标志。已存在的 `trampoline`、`kiddie-ride`、`kiddie-ride-car`、`carousel`、`rocking-horse` 等沿用/按命名规范；布丁/曲奇沿用 `pudding`/`cookie`，单独素材。
 - 首批优先：普通直滑梯、秋千、海洋球池、弹簧摇摇马、儿童攀爬设施；现有蹦床、鲸鱼款摇摇车、旋转木马等任务继续，不重复建卡。汽车款摇摇车使用 `tfzyzp`（静态原画）、`tn9pj3`（结构适配）、`ttywy9`（审阅）；卡片、审阅、评审记录按看板执行；核心任务优先，不扩充 AGENTS.md。
 - 当前状态：本规范与主题/结构基准正在建立（DeepSeek）；正式原画、关键姿势、动态校样、分层、Live2D 与像素尚未交付；先静态/结构参考，再由 DeepSeek 实看审美、尺度、接触与机械运动。参考当代设施的真实结构与颜色，避免只靠成人怀旧或过度几何化最终美术；本阶段只积累资产。
 

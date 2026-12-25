@@ -1,3 +1,0 @@
-REPLAY PASS: 22 animations, 226 frames pixel-identical
-ZIP entries: 23 | bytes: 85105
-sha256: eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591

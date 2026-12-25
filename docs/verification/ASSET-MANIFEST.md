@@ -6,13 +6,13 @@
 
 | 文件 | 大小（字节） | SHA-256 | 说明 |
 |---|---:|---|---|
-| `assets/pixel/xiaojingtong-pet/dist/xiaojingtong.zip` | 85,105 | `eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591` | ★ Release 附件 / 直接导入 DSH Go「设置→宠物→导入」 |
-| `assets/pixel/xiaojingtong-pet/dist/xiaojingtong/pack.json` | 22,662 | `b39f9a8e68392271ca0d3fa710b1929861e59ff1a43a636c98f7d27d554fda8d` | 宠物清单（schema 1） |
-| `assets/pixel/xiaojingtong-pet/dist/xiaojingtong/*.png` | 22 张，合计 99260 字节 | 见子目录 `dist/SHA256SUMS.txt` | 索引色 + tRNS 无损图集；无文本/ICC 块；非 APNG |
-| `assets/pixel/xiaojingtong-pet/dist/build_report.json` | 14,704 | 见 `SHA256SUMS.txt` | 锚点、命中框、各动画帧数与 catch 占比、角色/用途映射 |
-| `assets/pixel/xiaojingtong-pet/dist/official_check.txt` | — | 见 `SHA256SUMS.txt` | 官方 `pet_pack_check.py` 实跑输出（PASS） |
-| `assets/pixel/xiaojingtong-pet/dist/verify_report.txt` | — | 见 `SHA256SUMS.txt` | ZIP 回放逐像素校验输出 |
-| `assets/pixel/xiaojingtong-pet/dist/SHA256SUMS.txt` | — | — | 上述素材、预览、源脚本、README、LICENSE 的完整哈希清单 |
+| `assets/pixel/xiaole-pet/dist/xiaojingtong.zip` | 85,105 | `eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591` | ★ Release 附件 / 直接导入 DSH Go「设置→宠物→导入」 |
+| `assets/pixel/xiaole-pet/dist/xiaojingtong/pack.json` | 22,662 | `b39f9a8e68392271ca0d3fa710b1929861e59ff1a43a636c98f7d27d554fda8d` | 宠物清单（schema 1） |
+| `assets/pixel/xiaole-pet/dist/xiaojingtong/*.png` | 22 张，合计 99260 字节 | 见子目录 `dist/SHA256SUMS.txt` | 索引色 + tRNS 无损图集；无文本/ICC 块；非 APNG |
+| `assets/pixel/xiaole-pet/dist/build_report.json` | 14,704 | 见 `SHA256SUMS.txt` | 锚点、命中框、各动画帧数与 catch 占比、角色/用途映射 |
+| `assets/pixel/xiaole-pet/dist/official_check.txt` | — | 见 `SHA256SUMS.txt` | 官方 `pet_pack_check.py` 实跑输出（PASS） |
+| `assets/pixel/xiaole-pet/dist/verify_report.txt` | — | 见 `SHA256SUMS.txt` | ZIP 回放逐像素校验输出 |
+| `assets/pixel/xiaole-pet/dist/SHA256SUMS.txt` | — | — | 上述素材、预览、源脚本、README、LICENSE 的完整哈希清单 |
 
 ZIP 内部结构：根目录 23 个普通条目，无目录、无加密、无多余文件——`pack.json` + `idle.png, thinking.png, typing.png, building.png, music.png, conducting.png, error.png, happy.png, smile-hearts.png, thumbs-up.png, notification.png, compacting.png, carrying.png, sleeping.png, waking.png, roam.png, idle-look.png, idle-spout.png, poke-left.png, poke-right.png, tickle.png, drag.png`。包内 ID `xiaojingtong`，名称「小鲸童 Deepy Boy」。
 
@@ -36,7 +36,7 @@ ZIP 内部结构：根目录 23 个普通条目，无目录、无加密、无多
 | `timings` | `minDisplay`: attention 2240、error 1500、sweeping 1400、notification 2880、carrying 2160、working 1000、thinking 1000；`autoReturn`: attention 2240、error 1500、sweeping 300000、carrying 2160；`wakeMs` 1150 |
 | `hitBoxes` | `default {20,8,40,72}`、`wide {13,7,55,73}`、`sleeping {21,10,46,71}`；wideAnims 6 个；byAnim 7 个；全部动画 catch ≥ 0.981 |
 
-完整逐帧结构（`frames[].i/ms`、每格 `box/frameW/frameH/cols`）以 `dist/xiaojingtong/pack.json` 与 `build_report.json` 为准；状态语义见 `STATE-MAP.md`，设计说明与逐帧动画清单见 `assets/pixel/xiaojingtong-pet/README.md`。
+完整逐帧结构（`frames[].i/ms`、每格 `box/frameW/frameH/cols`）以 `dist/xiaojingtong/pack.json` 与 `build_report.json` 为准；状态语义见 `STATE-MAP.md`，设计说明与逐帧动画清单见 `assets/pixel/xiaole-pet/README.md`。
 
 ## 2. 原创设计源稿（不可导入）
 
@@ -57,11 +57,11 @@ ZIP 内部结构：根目录 23 个普通条目，无目录、无加密、无多
 
 ## 3. 预览、源代码与验收材料
 
-- `assets/pixel/xiaojingtong-pet/preview/xiaojingtong_overview.png`：22 段动画各选一帧的中文总览海报（1092×992）。
-- `assets/pixel/xiaojingtong-pet/preview/xiaojingtong_demo.gif`：160×180、约 18 秒的循环演示动图。
-- `assets/pixel/xiaojingtong-pet/preview/anim_<name>.png`：22 段逐帧接触表（3× 放大）。
+- `assets/pixel/xiaole-pet/preview/xiaojingtong_overview.png`：22 段动画各选一帧的中文总览海报（1092×992）。
+- `assets/pixel/xiaole-pet/preview/xiaojingtong_demo.gif`：160×180、约 18 秒的循环演示动图。
+- `assets/pixel/xiaole-pet/preview/anim_<name>.png`：22 段逐帧接触表（3× 放大）。
 - `tools/pixel/`：原创绘制引擎与构建/预览脚本（`petart.py`, `props.py`, `anims.py`, `build_pet.py`, `poster.py` 等）；`verify_pack.py` 与 `static_check.py` 等校验脚本在 `tests/pixel/`，复现步骤见子 README §7。
-- `assets/pixel/xiaojingtong-pet/dist/static_check.txt` 与 `tests/pixel/static_check.py`：按官方 v2.3.3 硬限制的补充静态核对（zip 安全属性、UTF-8 无 BOM/无重复键/深度 5、NFC+casefold 不重名、整数几何、官方状态名及全部引用、无 APNG、体积上限）。
+- `assets/pixel/xiaole-pet/dist/static_check.txt` 与 `tests/pixel/static_check.py`：按官方 v2.3.3 硬限制的补充静态核对（zip 安全属性、UTF-8 无 BOM/无重复键/深度 5、NFC+casefold 不重名、整数几何、官方状态名及全部引用、无 APNG、体积上限）。
 - `docs/reference/dsh-go-pet/`：官方 DSH Go `app/lib/ui/pets/pet_sprite.dart`、`app/lib/pets/pet_library.dart`、`pet_prefs.dart` 源码摘录（从 GitHub `ccch1mneyyy/dsh-go@v2.3.3` 获取，用于核对尺寸/缩放规则与存储位置；不进入 ZIP）。
 - 文档：根 `README.md`、`RELEASE-v1.0.0.md`（v1.0.0 发行说明正文）、`LIVE2D-STATUS.md`（Live2D 主交付状态）、`LIVE2D-ACCEPTANCE.md`（Live2D 验收口径）、`CHARACTER.md`、`STATE-MAP.md`、`VERIFICATION.md`、`CHECKLIST.md`、`docs/reference/COMPATIBILITY.json`。
 

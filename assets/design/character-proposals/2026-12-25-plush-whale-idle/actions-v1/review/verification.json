@@ -1,7 +1,7 @@
 {
   "schema": "plush-whale-actions-verification/v1",
   "source_art": {
-    "file": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png",
+    "file": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaole-plush-whale-idle-01.png",
     "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
     "size_wh": [
       1664,
@@ -150,7 +150,7 @@
     {
       "name": "原画存在且 SHA-256 与动作计划一致",
       "status": "PASS",
-      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png，SHA-256 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaole-plush-whale-idle-01.png，SHA-256 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
     },
     {
       "name": "原画尺寸与动作计划一致",

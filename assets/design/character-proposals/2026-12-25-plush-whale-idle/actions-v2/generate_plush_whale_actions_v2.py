@@ -25,7 +25,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFo
 HERE = Path(__file__).resolve().parent
 PLUSH = HERE.parent
 PLAN = HERE / "action-plan.json"
-SOURCE = PLUSH / "xiaojingtong-plush-whale-idle-01.png"
+SOURCE = PLUSH / "xiaole-plush-whale-idle-01.png"
 LAYERS_DIR = PLUSH / "layers-v1"
 BLINK_DIR = PLUSH / "blink-v1"
 UNDERLAY_DIR = PLUSH / "petting-underlay-v1"

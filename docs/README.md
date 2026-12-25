@@ -4,7 +4,7 @@
 
 > **现行名称**：小乐（Xiaole）；原名小鲸童（Deepy Boy）仅用于历史版本、历史提交、归档素材与历史发布记录。GitHub 仓库现为 `OrekiDawson/xiaole`，默认分支为 `main`；旧仓库链接由 GitHub 重定向；历史发布与旧下载保留。历史记录中的 `master` 指迁移前的旧默认分支。品牌主题：童年、快乐、好奇心与陪伴。小乐儿童乐园（Xiaole Playground，原小鲸鱼儿童乐园）与“小乐的玩具屋”是现行生活空间名称；未来绘本系列可用“小乐的童年”。
 
-[![绘本里的小乐坐在木凳上，怀里抱着毛绒鲸鱼](../assets/design/character-proposals/2026-12-25-plush-whale-idle/review/plush-whale-full.webp)](../assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png)
+[![绘本里的小乐坐在木凳上，怀里抱着毛绒鲸鱼](../assets/design/character-proposals/2026-12-25-plush-whale-idle/review/plush-whale-full.webp)](../assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaole-plush-whale-idle-01.png)
 
 抱鲸鱼是现行绘本画风的场景参考。点图可看高清原画。
 

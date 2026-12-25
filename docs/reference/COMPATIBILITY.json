@@ -31,12 +31,12 @@
     "name": "小鲸童 Deepy Boy",
     "author": "听雨（dsh-2）",
     "license": "CC-BY-4.0",
-    "archive": "assets/pixel/xiaojingtong-pet/dist/xiaojingtong.zip",
+    "archive": "assets/pixel/xiaole-pet/dist/xiaojingtong.zip",
     "archiveBytes": 85105,
     "archiveSha256": "eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591",
-    "packJson": "assets/pixel/xiaojingtong-pet/dist/xiaojingtong/pack.json",
+    "packJson": "assets/pixel/xiaole-pet/dist/xiaojingtong/pack.json",
     "packJsonSha256": "b39f9a8e68392271ca0d3fa710b1929861e59ff1a43a636c98f7d27d554fda8d",
-    "unpackedAssets": "assets/pixel/xiaojingtong-pet/dist/xiaojingtong/",
+    "unpackedAssets": "assets/pixel/xiaole-pet/dist/xiaojingtong/",
     "requiredRootFiles": ["pack.json", "22 PNG sprite sheets referenced by pack.json"],
     "zipRootEntries": 23,
     "animations": 22,
@@ -53,11 +53,11 @@
     "reactions": {"tapLeft": "poke-left", "tapRight": "poke-right", "tickle": "tickle", "drag": "drag"},
     "validation": "pet_pack_check.py <unpacked-pet-directory> --compat-reactions",
     "validationOutput": "PASS: the pack passes the import checks (old-app reactions)",
-    "validationLog": "assets/pixel/xiaojingtong-pet/dist/official_check.txt",
+    "validationLog": "assets/pixel/xiaole-pet/dist/official_check.txt",
     "replayValidation": "REPLAY PASS: 22 animations, 226 frames reconstructed from ZIP are pixel-identical to the drawing engine output",
-    "replayLog": "assets/pixel/xiaojingtong-pet/dist/verify_report.txt",
-    "hashes": "assets/pixel/xiaojingtong-pet/dist/SHA256SUMS.txt",
-    "licenseFile": "assets/pixel/xiaojingtong-pet/LICENSE"
+    "replayLog": "assets/pixel/xiaole-pet/dist/verify_report.txt",
+    "hashes": "assets/pixel/xiaole-pet/dist/SHA256SUMS.txt",
+    "licenseFile": "assets/pixel/xiaole-pet/LICENSE"
   },
   "live2dCompanion": {
     "status": "not-produced",
@@ -70,7 +70,7 @@
     "reason": "Desktop automation access to DSH Go timed out waiting for approval (APP_ACCESS_TIMED_OUT); the agent did not bypass it.",
     "performed": ["bundled official pet_pack_check.py --compat-reactions (PASS)", "independent ZIP replay pixel comparison (PASS)", "visual review of rendered preview sheets (by agent)", "design-draft reconstruction and review (not importable)"],
     "notPerformed": ["clicking Import in the DSH Go desktop UI", "observing character rendering, animations and real state transitions in the App", "Live2D companion house import"],
-    "nextActions": "A human or authorized integration agent should import assets/pixel/xiaojingtong-pet/dist/xiaojingtong.zip via Settings > Pets > Import in DSH Go 2.3.x, verify display/animations/state switching, and record results in VERIFICATION.md. See CHECKLIST.md section 2.",
+    "nextActions": "A human or authorized integration agent should import assets/pixel/xiaole-pet/dist/xiaojingtong.zip via Settings > Pets > Import in DSH Go 2.3.x, verify display/animations/state switching, and record results in VERIFICATION.md. See CHECKLIST.md section 2.",
     "doNotClaim": "Do not describe the pack as 'App-import verified' until the above manual step is actually done."
   },
   "boundaries": [

@@ -2,7 +2,7 @@
 sys.path.insert(0, os.path.dirname(__file__))
 from PIL import Image
 import anims, petart as A
-out = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "pixel", "xiaojingtong-pet", "preview")
+out = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "pixel", "xiaole-pet", "preview")
 which = sys.argv[1:] or [n for n,_,_,_ in anims.ANIMS]
 Z = 3
 for name, fn, title, role in anims.ANIMS:

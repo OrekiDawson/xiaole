@@ -23,7 +23,7 @@
 
 ## 资产与复算
 
-- 输入：唯一原画 [xiaojingtong-plush-whale-idle-01.png](../xiaojingtong-plush-whale-idle-01.png)、[layers-v1 清单](../layers-v1/manifest.json)、[blink-v1 清单](../blink-v1/manifest.json)与 [petting-underlay-v1 清单](../petting-underlay-v1/manifest.json)。三份清单的哈希都写在动作计划中，生成器先核对再出图。
+- 输入：唯一原画 [xiaole-plush-whale-idle-01.png](../xiaole-plush-whale-idle-01.png)、[layers-v1 清单](../layers-v1/manifest.json)、[blink-v1 清单](../blink-v1/manifest.json)与 [petting-underlay-v1 清单](../petting-underlay-v1/manifest.json)。三份清单的哈希都写在动作计划中，生成器先核对再出图。
 - 本目录：[动作计划](action-plan.json)、[生成器](generate_plush_whale_actions_v2.py)、[独立验证器](verify_plush_whale_actions_v2.py)、[校验清单](SHA256SUMS)、[验证报告](review/verification.json)与[生成报告](review/render-report.json)。
 - 在 `actions-v2` 目录运行以下命令，需要 Python 3.10+ 与 Pillow：
 

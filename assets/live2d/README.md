@@ -6,6 +6,14 @@
 - 发布说明：[RELEASE-LIVE2D-v1.2.0-rc.1.md](../../docs/releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)；Release 页面：<https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.2.0-rc.1>。
 - 当前正式客户端实跑：Windows 2.3.0+12230019 导入/名单恢复 PASS、舞台 Null check FAIL（状态联动、动作、表情 NOT RUN）；Android 正式客户端 NOT RUN；Android x86_64 单页验收器 PASS（仅测试环境）。详见下方[正式端证据](#正式端证据与结论)。
 
+## Xiaole 品牌重封装候选（2026-12-25）
+
+本轮品牌迁移保留所有旧品牌预发布包的原字节：`dist/xiaojingtong-live2d-1.1.0-rc.1.zip`、`dist/xiaojingtong-live2d-1.2.0-rc.1.zip` 及对应 `packages/xiaojingtong-live2d-*` 不覆盖（旧 Release 附件与历史下载仍指向旧名）。同时把现行 v1.2.0-rc.1 重新封装为 Xiaole 品牌候选：
+
+- [xiaole-live2d-1.2.0-rc.1.zip](dist/xiaole-live2d-1.2.0-rc.1.zip)：**722,608 字节**，SHA-256 `5fa1f3b51501b9e73af8c8c7ffd61ed05f889171bc11fa9055321438c651111c`；解包见 [packages/xiaole-live2d-1.2.0-rc.1/](packages/xiaole-live2d-1.2.0-rc.1/character/character.json)。
+- 与旧 v1.2.0-rc.1 包相比，**只改 `character.json` 的 `name`（小鲸童 Deepy Boy → 小乐 Xiaole）和 `source`（旧仓库 URL → `https://github.com/OrekiDawson/xiaole`）**；其余 17 个文件逐字节相同，内部模型文件名 `deepy-boy.model3.json`、`deepy-boy.moc3`、`deepy-boy.cdi3.json`、`deepy-boy.4096/` 按宿主兼容性研究保留旧内部路径，不盲目替换。
+- 离线结构校验：`python tests/live2d/pack_check.py assets/live2d/dist/xiaole-live2d-1.2.0-rc.1.zip` → **PASS**（18 文件、6 表情/7 动作、MOC3 v6、4096×1024 贴图；输出 `name='小乐 Xiaole'`）。**未**在 Windows/Android 正式客户端或 AVD 重新导入/运行验收；下方正式端验收属于旧包字节的历史结果，不冒充新包运行态。新包仅本地品牌重封装候选，未上传 Release、未改旧 tag，不发布正式稳定版。
+
 ## 版本、校验与保留关系
 
 | 版本 | 状态 | 包内文件 | 大小 | SHA-256 | 说明 |

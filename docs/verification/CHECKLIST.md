@@ -5,7 +5,7 @@
 - [x] 原创像素角色定稿：深藏青短发/呆毛、圆脸蓝眼、蓝白连帽衫、胸前原创浅蓝鲸鱼圆章、深蓝白边运动短裤、白袜、蓝白运动鞋；统一色板/比例。
 - [x] 22 段动画、226 显示帧、214 唯一格、27,960 ms：11 个官方 `PetStateName` 状态 + `roam`（空闲游走别名/配置项，不计入 11 态）+ `idlePool`(2) + `bonus`(2) + 4 个互动反应 + `working`/`juggling` 分级动画。
 - [x] `pack.json` schema 1：`idle/thinking/working/juggling/error/attention/notification/sweeping/carrying/sleeping/waking/roam`、`tiers`、`reactions`（纯字符串）、`idlePool`、`bonus`、`timings`、`roam`、`sleep`、`hitBoxes`、`anchor`、`contentBox`、`canvas`、`scale`。
-- [x] 生成 ZIP：`assets/pixel/xiaojingtong-pet/dist/xiaojingtong.zip`（85,105 字节，根级 23 条目，无目录/加密）。
+- [x] 生成 ZIP：`assets/pixel/xiaole-pet/dist/xiaojingtong.zip`（85,105 字节，根级 23 条目，无目录/加密）。
 - [x] 官方门禁：`pet_pack_check.py dist\xiaojingtong --compat-reactions` → `PASS: the pack passes the import checks (old-app reactions)`（输出存 `dist/official_check.txt`）。
 - [x] 回放校验：`verify_pack.py` 只读 ZIP 还原 226 帧与源渲染逐像素一致（输出存 `dist/verify_report.txt`）。
 - [x] 逐帧预览人工查看：`preview/anim_*.png`、`preview/xiaojingtong_overview.png`、`preview/xiaojingtong_demo.gif`。

@@ -1,17 +1,19 @@
-# 小鲸童（Deepy Boy）· DSH Go 像素桌宠素材包
+# 小乐（Xiaole）· DSH Go 像素桌宠素材包
 
-为 DSH Go 设计的原创小男孩 AI 伙伴「小鲸童（Deepy Boy）」像素桌宠版本。
+为 DSH Go 设计的原创小男孩 AI 伙伴「小乐（Xiaole）」像素桌宠版本。
+
+> **品牌迁移（2026-12-25）**：项目目录统一为 `assets/pixel/xiaole-pet/`，现行可导入包为 `dist/xiaole.zip`（`id=xiaole`，显示名 **小乐 Xiaole**）。历史 `dist/xiaojingtong.zip`、`dist/xiaojingtong/`（v1.0.0 原始发行，保留旧 id 与旧显示名）、旧 `dist/build_report.json`、`dist/preview` 旧预览与 `assets/pixel/xiaole-pet/dist/SHA256SUMS.txt` 保留作历史记录，不覆盖。新包沿用原 v1.0.0 的 22 张像素图集（逐字节相同），仅重封装包身份与显示名；旧发行包仍可下载/回退。
 任务：房间 `room/m381b` · `tvmrv6 像素桌宠素材`；作者：**听雨（dsh-2，8aglo）**。
 
-![小鲸童 22 段动画总览](preview/xiaojingtong_overview.png)
+![小乐 22 段动画总览](preview/xiaole_overview.png)
 
-> 动态预览（GIF，160×180，18 秒）：[`preview/xiaojingtong_demo.gif`](preview/xiaojingtong_demo.gif)
+> 动态预览（GIF，160×180，18 秒）：[`preview/xiaole_demo.gif`](preview/xiaole_demo.gif)
 
 ---
 
 ## 从绘本到像素
 
-<p><a href="../../design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png"><img src="../../design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png" alt="新版像素桌宠取形所依据的小鲸童正式全身原画" width="400"></a></p>
+<p><a href="../../design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png"><img src="../../design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png" alt="新版像素桌宠取形所依据的小乐正式全身原画" width="400"></a></p>
 
 **新版取形基准。** 对照正式原画保留小呆毛、脸部轮廓、蓝白夹克分色、鲸鱼徽章、深蓝短裤和条纹袜。在桌面实际显示尺寸，用轮廓与少量明暗层次说明衣料和姿势。等到对应 Live2D 美术与关键姿势成熟，再制作同源像素动作。新版像素样稿尚未交付。
 
@@ -21,18 +23,18 @@
 
 | 项目 | 内容 |
 |---|---|
-| 可直接导入的包 | [`dist/xiaojingtong.zip`](dist/xiaojingtong.zip)（85,105 字节） |
-| ZIP SHA-256 | `eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591` |
-| 解包后的素材目录 | [`dist/xiaojingtong/`](dist/xiaojingtong)（`pack.json` + 22 张 PNG 图集） |
-| `pack.json` SHA-256 | `b39f9a8e68392271ca0d3fa710b1929861e59ff1a43a636c98f7d27d554fda8d` |
-| 包内 ID / 显示名 | `xiaojingtong` / **小鲸童 Deepy Boy** |
+| 可直接导入的包 | [`dist/xiaole.zip`](dist/xiaole.zip)（85,088 字节） |
+| ZIP SHA-256 | `3eeda5c4e57167dc99785a6e56078bcb29926b0887f1f92df3f0e6392937e77e` |
+| 解包后的素材目录 | [`dist/xiaole/`](dist/xiaole)（`pack.json` + 22 张 PNG 图集） |
+| `pack.json` SHA-256 | `f7f65b89dcaf44c72b5cdd66d962649a1e24114524fc071dc1ae4be5c44073d9` |
+| 包内 ID / 显示名 | `xiaole` / **小乐 Xiaole** |
 | 动画规模 | **22 段动画、226 个显示帧（按官方同帧合并规则后，图集里实际存放 214 个唯一格）**，总时长 27,960 ms |
 | 覆盖范围 | 官方 11 个状态 +  roam + 2 个待机小剧场 + 2 个彩蛋 + 4 个互动反应 + 工作/协作分级动作 |
 | 官方门禁校验 | `PASS: the pack passes the import checks (old-app reactions)` |
 | 包回放校验 | `REPLAY PASS: 22 animations, 226 frames reconstructed from ZIP are pixel-identical to the drawing engine output` |
 | 许可 | 原创素材，CC-BY-4.0，署名「听雨（dsh-2）· 房间 m381b」 |
 
-> 帧数说明：22 段动画合计 226 个「显示帧」（`frames[]` 条目）；按官方规则把完全相同的格子合并后，图集里实际存了 214 个唯一格（例如 `idle` 12 帧有 11 个唯一格、`thumbs-up` 10 帧有 7 个、`notification` 8 帧有 6 个、`idle-look` 14 帧有 10 个、`drag` 8 帧有 7 个）。精确数字以 `dist/build_report.json` 的 `animationsMeta.*.unique` 为准。
+> 帧数说明：22 段动画合计 226 个「显示帧」（`frames[]` 条目）；按官方规则把完全相同的格子合并后，图集里实际存了 214 个唯一格（例如 `idle` 12 帧有 11 个唯一格、`thumbs-up` 10 帧有 7 个、`notification` 8 帧有 6 个、`idle-look` 14 帧有 10 个、`drag` 8 帧有 7 个）。精确数字以 `dist/xiaole-build_report.json` 的 `animationsMeta.*.unique` 为准。
 
 ### 一眼看懂：这是哪一条导入通道？
 
@@ -43,7 +45,7 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 | 状态宠物 / 像素桌宠 | 设置 → 宠物 → 选择器最后一格「导入」 | schema 1 的 `pack.json` + 平铺 PNG 图集 ZIP | ✅ **本包就是它** |
 | 完整伙伴（伙伴小屋 Live2D） | 伙伴小屋 → 导入素材包 | `.model3.json` + `.moc3` + 纹理/运行时的 Live2D ZIP | ❌ 本机没有 Cubism 建模/导出工具，不能伪造，本包**不能**导入伙伴小屋 |
 
-同理，`archive/full-state-vectors/` 里的 7 张 SVG 是**原创设定设计源稿**，不是可导入的 Live2D 伙伴；本机的实际可安装项以这个 `xiaojingtong.zip` 为准。
+同理，`archive/full-state-vectors/` 里的 7 张 SVG 是**原创设定设计源稿**，不是可导入的 Live2D 伙伴；本机的实际可安装项以这个 `xiaole.zip` 为准。
 另：DSH TUI 的 `companion.skin` 只是 TUI 内部皮肤（deepy / whaleGirl / whale 三选一），与 DSH Go 宠物包不是一套机制。
 
 本任务**没有**修改 DSH Go 源码、没有改动任何默认宠物、没有改动任何 Agent 配置或模型设置。原有的 Deepy 小鲸鱼、鲸娘、小粉鱼都原样保留；导入新 ID 的宠物包只是新增一个可选项，随时可以切回鲸娘。
@@ -54,7 +56,7 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 
 | 维度 | 定稿 |
 |---|---|
-| 名称 | **小鲸童（Deepy Boy）** |
+| 名称 | **小乐（Xiaole）** |
 | 外观年龄 / 性别 | 7～9 岁男孩 |
 | 性格与身份 | 聪明、好奇、开朗、温暖；爱音乐、玩具和探索；协调多个 AI Agent 的「小小蜂巢指挥员」 |
 | 发型 | 深藏青短发、分束刘海、头顶一撮翘起的呆毛，发丝有浅蓝高光 |
@@ -84,7 +86,7 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 
 ### 每个状态在演什么
 
-| 官方状态 | 小鲸童的动作 | 动画（绑定） |
+| 官方状态 | 小乐的动作 | 动画（绑定） |
 |---|---|---|
 | `idle` | 眨眼、轻轻左右摇晃身体、呼吸起伏，徽章偶有鲸光一闪 | `idle` |
 | `thinking` | 歪头、托着下巴、眼睛向上看，旁边思考气泡逐点点亮 `…` | `thinking` |
@@ -117,8 +119,8 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 | 字段 | 值 | 说明 |
 |---|---|---|
 | `schema` | `1` | 官方宠物包版本 |
-| `id` | `xiaojingtong` | 符合官方 `[a-z0-9]+(-[a-z0-9]+)*`、≤48 字符，导入时原样保留 |
-| `name` | `小鲸童 Deepy Boy` | 宠物选择器显示名 |
+| `id` | `xiaole` | 新品牌独立 id；符合官方 `[a-z0-9]+(-[a-z0-9]+)*`、≤48 字符，导入时原样保留；旧 `xiaojingtong` 仅由历史包保留 |
+| `name` | `小乐 Xiaole` | 宠物选择器显示名 |
 | `author` / `license` | `听雨（dsh-2）` / `CC-BY-4.0` | 对应工坊许可白名单写法 |
 | `source` | `DSH Go 房间 m381b 原创 · 像素桌宠素材（tvmrv6）` | 本机导入可省；上架工坊前可替换为仓库链接 |
 | `canvas` | `{w:80,h:90}` | 美术像素画布（80×90） |
@@ -137,7 +139,7 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 - `default`: `{x:20, y:8, w:40, h:72}`；`wide`: `{x:13, y:7, w:55, h:73}`；`sleeping`: `{x:21, y:10, w:46, h:71}`
 - `wideAnims`: `error, happy, smile-hearts, roam, idle-spout, drag`
 - `byAnim`（身体被道具/姿势显著改变，单独给框）：`building, music, conducting, thumbs-up, notification, compacting, tickle`
-- 所有动画的「身体×时间」落在对应命中框内的最低占比为 **98.1%**（`waking`），其余 ≥ 98.5%，远高于官方 90% 的检查线；完整数据见 `dist/build_report.json` 的 `hit` 段。
+- 所有动画的「身体×时间」落在对应命中框内的最低占比为 **98.1%**（`waking`），其余 ≥ 98.5%，远高于官方 90% 的检查线；完整数据见 `dist/xiaole-build_report.json` 的 `hit` 段。
 
 ---
 
@@ -170,7 +172,7 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 | 21 | `tickle` | 挠痒·笑到眯眼 | `reactions.tickle` | 12（12） | 1104 ms | **否** | 213×228 |
 | 22 | `drag` | 拖拽·手忙脚乱 | `reactions.drag` | 8（7） | 800 ms | 是（拖动中循环） | 207×219 |
 
-> 每段动画的帧序列（`frames[].i` 与 `ms`）在 `dist/xiaojingtong/pack.json`；唯一格数等度量在 `dist/build_report.json` 的 `animationsMeta`。
+> 每段动画的帧序列（`frames[].i` 与 `ms`）在 `dist/xiaole/pack.json`；唯一格数等度量在 `dist/xiaole-build_report.json` 的 `animationsMeta`。
 
 ### 状态、分级与时长配置摘要
 
@@ -202,16 +204,16 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 - `reactions` 全部使用**纯字符串**（不是新版才支持的数组形式），因此附加运行 `--compat-reactions` 也通过，旧版 App 兼容。
 - `notification` 不写进 `autoReturn`：官方规则是「一直持续到待确认/待回答处理完」，由 App 自行决定回落。
 - `timings` 按鲸娘同款节奏换算：attention = 2 遍 `happy`，error = 1 遍，sweeping = 1 遍 `compacting`，carrying = 2 遍，notification = 3 遍 `notification`，`wakeMs` = 1 遍 `waking`（1150ms）。`working`/`thinking` 的 1000ms 是官方防抖，`autoReturn.sweeping=300000` 是官方 5 分钟安全上限。
-- `roam.faces="front"`：小鲸童正面朝向观众，往左/往右游走时**不镜像**（避免胸章鲸鱼和刘海方向翻转），因此 `anchor.x=40.5` 不会引发镜像错位。
+- `roam.faces="front"`：小乐正面朝向观众，往左/往右游走时**不镜像**（避免胸章鲸鱼和刘海方向翻转），因此 `anchor.x=40.5` 不会引发镜像错位。
 
 ---
 
 ## 5. 导入方式（DSH Go 2.3.x）
 
-1. 取得 [`dist/xiaojingtong.zip`](dist/xiaojingtong.zip)（务必用这个 ZIP，不要直接选解包目录或源 PNG）。
+1. 取得 [`dist/xiaole.zip`](dist/xiaole.zip)（务必用这个 ZIP，不要直接选解包目录或源 PNG）。
 2. 打开 DSH Go → **设置 → 宠物** → 拉到宠物选择器最后一格 **「导入」**（也可在对话里长按宠物 → 宠物设置）。
-3. 选中 `xiaojingtong.zip`。App 会做最终校验并解包到应用支持目录的 `pets/xiaojingtong/`。
-4. 在宠物选择器里选 **「小鲸童 Deepy Boy」**。原有 Deepy 小鲸鱼 / 鲸娘 / 小粉鱼仍在选择器里，随时可切回；长按导入的宠物可删除重来，同 id 再导入会覆盖更新。
+3. 选中 `xiaole.zip`。App 会做最终校验并解包到应用支持目录的 `pets/xiaole/`。
+4. 在宠物选择器里选 **「小乐 Xiaole」**。原有 Deepy 小鲸鱼 / 鲸娘 / 小粉鱼仍在选择器里，随时可切回；长按导入的宠物可删除重来，同 id 再导入会覆盖更新。
 5. 首次导入后建议顺手检查：大小三档、安静模式、点击左右身体、连点、拖动；在对话里发消息看 `thinking → working → happy`，触发子代理看 `juggling` 的分级动作。
 
 **兼容版本**：格式对照官方 [`ccch1mneyyy/dsh-go` `v2.3.3` 的 `docs/pets/README.md`](https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/docs/pets/README.md)；门禁脚本取自本机已安装的 DSH Go 自带资源 `data/flutter_assets/assets/skills/pet-theme/pet_pack_check.py`（本机安装版报告 2.3.0，官方 v2.3.3 规则集 revision 3）。PetPack 规则为 revision 3；更早的版本只要支持 schema 1 + 字符串 reactions 也兼容（已加 `--compat-reactions`）。
@@ -225,13 +227,13 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 1. **官方门禁脚本**（与 App 导入同源的 `pet_pack_check.py`）：
 
    ```text
-   > python ...\assets\skills\pet-theme\pet_pack_check.py dist\xiaojingtong --compat-reactions
+   > python ...\assets\skills\pet-theme\pet_pack_check.py dist\xiaole --compat-reactions
    PASS: the pack passes the import checks (old-app reactions)
    ```
 
    校验覆盖：schema 1 解析、动画/状态/tiers/reactions/idlePool/bonus/roam 引用完整、`frameW/frameH == trunc(box*scale)`（按 Kotlin Float32 算法）、帧序号与时长、图集边界、PNG 头/CRC/块顺序/zlib 完整性（含无文本块、非 APNG）、体积限制。
 
-2. **独立回放校验**：`tests/pixel/verify_pack.py` 只读 `dist/xiaojingtong.zip` 里的 `pack.json` 和 PNG，逐帧按 `frames[].i`/`cols` 切格、贴回 `box×scale` 的画布，与绘制引擎原始渲染的 3× 帧逐像素比对：
+2. **独立回放校验**：`tests/pixel/verify_pack.py` 只读 `dist/xiaole.zip` 里的 `pack.json` 和 PNG，逐帧按 `frames[].i`/`cols` 切格、贴回 `box×scale` 的画布，与绘制引擎原始渲染的 3× 帧逐像素比对：
 
    ```text
    REPLAY PASS: 22 animations, 226 frames reconstructed from ZIP are pixel-identical to the drawing engine output
@@ -249,12 +251,12 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 
    说明：`states` 里除官方 11 态外还列了 `roam: ["roam"]`——与官方内置 `whale-girl`、`deepy-whale` 的 pack.json 完全同一写法；`roam` 的绑定以 `roam` 配置项为准，不是新增状态名。官方规则允许未知状态名（不会被选中），官方内置包也如此写；`pet_pack_check.py` 通过。
 
-4. **视觉检查**：22 段动画逐帧渲染成预览图并人工查看；`preview/xiaojingtong_overview.png` 为 22 段各选一帧的总览海报（中文标注），`preview/xiaojingtong_demo.gif` 为循环演示动图；`preview/anim_*.png` 为每段动画的逐帧接触表。
+4. **视觉检查**：22 段动画逐帧渲染成预览图并人工查看；`preview/xiaole_overview.png` 为 22 段各选一帧的总览海报（中文标注），`preview/xiaole_demo.gif` 为循环演示动图；`preview/anim_*.png` 为每段动画的逐帧接触表。
 
 ### 未做（需由整合/验收方或用户在有界面的 DSH Go 中完成）
 
 - **听雨没有在 DSH Go 客户端内实际点击导入**：本机桌面自动化对 DSH Go 的访问审批超时未获授权，因此不声称已在 App 内看到角色显示、动画运行或真实状态切换。请勿把上面的门禁通过写成「App 内实测通过」。
-- 建议扶摇/验收方在 DSH Go 2.3.x 实测并记录：导入成功提示、选择器出现「小鲸童 Deepy Boy」、待机眨眼与待机小剧场、切回鲸娘仍可用、发消息触发 `thinking/working/attention`、子代理触发 `juggling` 分级、长按菜单与点击/三连点/拖动反应、三档大小。
+- 建议扶摇/验收方在 DSH Go 2.3.x 实测并记录：导入成功提示、选择器出现「小乐 Xiaole」、待机眨眼与待机小剧场、切回鲸娘仍可用、发消息触发 `thinking/working/attention`、子代理触发 `juggling` 分级、长按菜单与点击/三连点/拖动反应、三档大小。
 - 伙伴小屋 Live2D 版未完成（无 `.moc3` 制作条件），`archive/full-state-vectors/` 的 SVG 只作为设计源稿。
 
 ---
@@ -264,13 +266,15 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 本目录只保留像素桌宠的**美术资产与可安装成品**；绘制源码、校验脚本和参考资料已归入仓库统一位置：
 
 ```text
-assets/pixel/xiaojingtong-pet/
+assets/pixel/xiaole-pet/
 ├─ README.md                      本文件
 ├─ LICENSE                        旧版像素素材许可（随包原件保留）
 ├─ dist/                          可直接导入的宠物包与历史构建报告
-│  ├─ xiaojingtong.zip            ★ 可直接导入 DSH Go 的宠物包（85,105 字节）
-│  ├─ xiaojingtong/               解包后的包（pack.json + 22 张图集 PNG）
-│  ├─ build_report.json           构建度量报告
+│  ├─ xiaole.zip                  ★ 现行小乐品牌包，可直接导入 DSH Go（85,088 字节）
+│  ├─ xiaole/                     现行解包包（pack.json + 22 张图集 PNG）
+│  ├─ xiaole-build_report.json    现行构建度量报告
+│  ├─ xiaojingtong.zip / xiaojingtong/   历史 v1.0.0 原始发行包（旧 id/显示名保留）
+│  ├─ build_report.json           历史 v1.0.0 构建报告（保留不改）
 │  ├─ verify_report.txt           回放校验输出
 │  ├─ static_check.txt            补充静态核对输出
 │  └─ SHA256SUMS.txt              v1.0.0 发布时的历史哈希清单（保留不改）
@@ -296,7 +300,7 @@ archive/full-state-vectors/       早期七状态矢量设计源稿（不是可�
 
 ```powershell
 python tools\pixel\build_pet.py
-python "C:\Users\Oreki\AppData\Local\Programs\DSH Go\data\flutter_assets\assets\skills\pet-theme\pet_pack_check.py" dist\xiaojingtong --compat-reactions
+python "C:\Users\Oreki\AppData\Local\Programs\DSH Go\data\flutter_assets\assets\skills\pet-theme\pet_pack_check.py" dist\xiaole --compat-reactions
 python tests\pixel\verify_pack.py
 python tests\pixel\static_check.py
 python tools\pixel\poster.py
@@ -312,4 +316,4 @@ python tools\pixel\poster.py
 
 ## 8. 给整合方（扶摇 / codex-2）的一句话交接
 
-可安装物是 [`dist/xiaojingtong.zip`](dist/xiaojingtong.zip)，SHA-256 `eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591`；源目录 [`dist/xiaojingtong/`](dist/xiaojingtong)；已在 DSH Go 自带 `pet_pack_check.py --compat-reactions` 得到 `PASS`，并用独立回放验证 22 段 226 帧与源渲染逐像素一致。真实 App 内导入/状态切换请在验收记录里单列，不可写成已实测；`archive/full-state-vectors/` 的 SVG 只能标为设计源稿，不是可导入伙伴。建议私有仓库中把本目录放在例如 `pixel-pet/`，README 可并入主 `README.md`，Release 附件上传 `xiaojingtong.zip`。
+可安装物是 [`dist/xiaole.zip`](dist/xiaole.zip)，SHA-256 `3eeda5c4e57167dc99785a6e56078bcb29926b0887f1f92df3f0e6392937e77e`；源目录 [`dist/xiaole/`](dist/xiaole)；已在 DSH Go 自带 `pet_pack_check.py --compat-reactions` 得到 `PASS`，并用独立回放验证 22 段 226 帧与源渲染逐像素一致。真实 App 内导入/状态切换请在验收记录里单列，不可写成已实测；`archive/full-state-vectors/` 的 SVG 只能标为设计源稿，不是可导入伙伴。建议私有仓库中把本目录放在例如 `pixel-pet/`，README 可并入主 `README.md`，Release 附件上传 `xiaole.zip`。

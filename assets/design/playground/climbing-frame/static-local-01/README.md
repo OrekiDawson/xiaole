@@ -8,15 +8,15 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| [原画](original/whale-park-climbing-original.png) | 本地 Seedream 5.5 原画，1584×2816，SHA-256 `91aa0fbd7a2f8b518c356c0d034f4e33ce054cd98530e3124e36c0652e78e0ef` |
-| [原画生成记录](original/whale-park-climbing-original.json) | 模型、提示词、参考图角色/哈希、输出尺寸与 SHA-256 |
-| [GPT 局部修复原始输出](repair/raw-gpt/whale-park-climbing-gpt-raw.png) | KimiArena GPT Image 2 局部编辑，quality=high，941×1672，SHA-256 `1123ccab843284e94fd7a84f75e86cb2828e4385d4e4d53add3e013f56b58d09` |
-| [GPT 修复记录](repair/raw-gpt/whale-park-climbing-gpt-raw.json) | 修复提示词、参考与输出记录 |
-| [高清修复版](repair/final/whale-park-climbing-refined-1584x2816.png) | 仅将四个局部修复区合成回原画后的版本，1584×2816，SHA-256 `e4b9583b89ee9b397647f92608ed0635e9105def1302abdbeed853ed14e70043` |
+| [原画](original/playground-climbing-original.png) | 本地 Seedream 5.5 原画，1584×2816，SHA-256 `91aa0fbd7a2f8b518c356c0d034f4e33ce054cd98530e3124e36c0652e78e0ef` |
+| [原画生成记录](original/playground-climbing-original.json) | 模型、提示词、参考图角色/哈希、输出尺寸与 SHA-256 |
+| [GPT 局部修复原始输出](repair/raw-gpt/playground-climbing-gpt-raw.png) | KimiArena GPT Image 2 局部编辑，quality=high，941×1672，SHA-256 `1123ccab843284e94fd7a84f75e86cb2828e4385d4e4d53add3e013f56b58d09` |
+| [GPT 修复记录](repair/raw-gpt/playground-climbing-gpt-raw.json) | 修复提示词、参考与输出记录 |
+| [高清修复版](repair/final/playground-climbing-refined-1584x2816.png) | 仅将四个局部修复区合成回原画后的版本，1584×2816，SHA-256 `e4b9583b89ee9b397647f92608ed0635e9105def1302abdbeed853ed14e70043` |
 | [合成脚本](build_refined_composite.py) | 可复算：将 GPT 输出按羽化 ROI 合成回原画；不重新生成整张 |
 | [编辑区域](edit-regions.json) | 四个归一化区域、羽化半径、圆角半径 |
 
-原画使用的取景/接触参考与 Seedream 提示词来自 codex-27y7d 的 `art/laptop-whale-park-climbing` 分支 `d49a552`；参考图未复制到本目录。原画的完整提示词和参考哈希保存在[原画生成记录](original/whale-park-climbing-original.json)中。
+原画使用的取景/接触参考与 Seedream 提示词来自 codex-27y7d 的 `art/laptop-whale-park-climbing` 分支 `d49a552`；参考图未复制到本目录。原画的完整提示词和参考哈希保存在[原画生成记录](original/playground-climbing-original.json)中。
 
 ## 本次问题和修复
 
@@ -38,7 +38,7 @@
 
 ## DeepSeek 实际看图审阅
 
-审阅对象为[高清修复版](repair/final/whale-park-climbing-refined-1584x2816.png)及[修复原始输出](repair/raw-gpt/whale-park-climbing-gpt-raw.png)，并对照[原画](original/whale-park-climbing-original.png)；局部对比见 [evidence 审阅证据](../../../../../evidence/climbing-foot-repair-2026-12-25/README.md)。
+审阅对象为[高清修复版](repair/final/playground-climbing-refined-1584x2816.png)及[修复原始输出](repair/raw-gpt/playground-climbing-gpt-raw.png)，并对照[原画](original/playground-climbing-original.png)；局部对比见 [evidence 审阅证据](../../../../../evidence/climbing-foot-repair-2026-12-25/README.md)。
 
 | 检查项 | 结果 | 实际画面依据 |
 | --- | --- | --- |

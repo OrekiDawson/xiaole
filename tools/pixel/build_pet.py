@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""把小鲸童的 22 段动画组装成 DSH Go 可导入的宠物包。
+"""把小乐的 22 段动画组装成 DSH Go 可导入的宠物包。
 
 输出：
-  dist/xiaojingtong/pack.json + *.png
-  dist/xiaojingtong.zip
-  dist/build_report.json
+  dist/xiaole/pack.json + *.png
+  dist/xiaole.zip
+  dist/xiaole-build_report.json
 
 遵循 DSH Go 内置 pet-theme 技能的 schema 1 规范；命中框、锚点、contentBox 用与
 官方 make_pet_pack.py 相同的度量算法（逻辑像素）计算。
@@ -25,9 +25,9 @@ sys.path.insert(0, HERE)
 import anims  # noqa: E402
 import petart as A  # noqa: E402
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "assets", "pixel", "xiaojingtong-pet")
+ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "assets", "pixel", "xiaole-pet")
 DIST = os.path.join(ROOT, 'dist')
-PACK_ID = 'xiaojingtong'
+PACK_ID = 'xiaole'
 PACK_DIR = os.path.join(DIST, PACK_ID)
 SCALE = A.EXPORT
 OPAQUE = 128
@@ -262,7 +262,7 @@ def main():
     pack = {
         'schema': 1,
         'id': PACK_ID,
-        'name': '小鲸童 Deepy Boy',
+        'name': '小乐 Xiaole',
         'author': '听雨（dsh-2）',
         'license': 'CC-BY-4.0',
         'source': 'DSH Go 房间 m381b 原创 · 像素桌宠素材（tvmrv6）',
@@ -322,7 +322,7 @@ def main():
                             for n in order},
         'timings': timings,
     }
-    with open(os.path.join(DIST, 'build_report.json'), 'w', encoding='utf-8', newline='\n') as fh:
+    with open(os.path.join(DIST, 'xiaole-build_report.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(report_out, fh, ensure_ascii=False, indent=2)
         fh.write('\n')
 

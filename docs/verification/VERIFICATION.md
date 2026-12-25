@@ -23,7 +23,7 @@
 PASS: the pack passes the import checks (old-app reactions)
 ```
 
-完整输出保存于 `assets/pixel/xiaojingtong-pet/dist/official_check.txt`。该脚本镜像 App 导入门：schema 1、字符串 reactions 旧版兼容、所有状态/分级/反应/idlePool/bonus/roam 引用、`frameW/frameH == trunc(box×scale)`（Kotlin Float32 算法）、帧序号与毫秒、图集边界、PNG 头/CRC/块顺序/zlib 完整性、无文本块/非 APNG、体积限制。
+完整输出保存于 `assets/pixel/xiaole-pet/dist/official_check.txt`。该脚本镜像 App 导入门：schema 1、字符串 reactions 旧版兼容、所有状态/分级/反应/idlePool/bonus/roam 引用、`frameW/frameH == trunc(box×scale)`（Kotlin Float32 算法）、帧序号与毫秒、图集边界、PNG 头/CRC/块顺序/zlib 完整性、无文本块/非 APNG、体积限制。
 
 ### 2.2 ZIP 回放逐像素校验（PASS）
 
@@ -92,6 +92,6 @@ PASS static check complete: 22 animations, 22 sheets, 23 zip entries
 
 ## 4. 结论
 
-- **可交付**：原创像素桌宠包 `assets/pixel/xiaojingtong-pet/dist/xiaojingtong.zip`（SHA-256 `eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591`），通过 DSH Go 自带官方格式门禁（含旧版 reactions 兼容）与独立逐像素回放校验；22 段动画覆盖全部官方状态、分级、待机小剧场、彩蛋与 4 个互动反应。
+- **可交付**：原创像素桌宠包 `assets/pixel/xiaole-pet/dist/xiaojingtong.zip`（SHA-256 `eb470b463792585f70aba68310cb22450fe0c472cdc4de85399208ecabf3a591`），通过 DSH Go 自带官方格式门禁（含旧版 reactions 兼容）与独立逐像素回放校验；22 段动画覆盖全部官方状态、分级、待机小剧场、彩蛋与 4 个互动反应。
 - **仅设计源稿**：`archive/full-state-vectors/` 七张 SVG，不可导入；无 Live2D 成品。
 - **未完成实测**：DSH Go App 内导入、显示与真实状态切换；不在本记录中宣称已通过。最终一句话报告请如实写为：「像素桌宠包已制作并通过官方校验脚本与回放校验；App 内实机导入验收待有授权界面的验收人完成（自动化审批超时）；完整 Live2D 伙伴因缺少 .moc3 制作条件未交付，仅保留原创 SVG 设计源稿。」

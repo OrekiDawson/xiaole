@@ -68,7 +68,16 @@
 ## 五、角色品牌与仓库命名（2026-12-25 用户明确）
 
 - 现行角色中文名：**小乐**；英文名：**Xiaole**；GitHub 仓库：**`OrekiDawson/xiaole`**。品牌主题：童年、快乐、好奇心与陪伴。
-- 原名“小鲸童（Deepy Boy）”及旧仓库名“deepy-boy”仅用于历史版本、历史提交、归档素材、旧发布记录与旧链接重定向；不篡改历史。
+- 原名“小鲸童（Deepy Boy）”及旧仓库名“deepy-boy”仅用于历史版本、历史提交、归档素材、旧发布记录、原始参考素材、宿主兼容内部文件名与旧链接重定向；不篡改历史。本轮迁移落实见第六节。
 - 现有资产文件、角色基准 ID（如 `HEAD-ARK55-01`、`CH-PROP-ARK-55-01`）、宠物资产标识（`pudding`、`cookie`）与既有摇摇车术语 `kiddie-ride` 暂不批量更名；旧素材路径与历史下载入口保持可用。内部角色 ID、素材包标识与安装兼容性以宿主兼容性调研结论为准，不盲目替换。
 - 新版独立视觉标志及新版经典服装参考图在用户确认后命名与建立；确认前不批量替换现有原画中的鲸鱼胸章，不将鲸鱼作为品牌或生活世界的统一主题，也不强制所有新资产加入鲸鱼或新标志。
 - 新版素材包与发布版本使用小乐品牌；旧版本保持原名与原内容。历史发布、标签及下载入口不因仓库更名而改写。
+
+## 六、品牌命名统一迁移落实（2026-12-25）
+
+按用户明确要求继续完成品牌命名迁移；历史发行包、历史记录与原始参考素材保留，不重新生成或重绘美术，不扩充 AGENTS.md。
+
+- **像素桌宠**：项目目录由 `assets/pixel/xiaojingtong-pet/` 迁移为 `assets/pixel/xiaole-pet/`。现行包为 `dist/xiaole.zip`（85,088 B，SHA-256 `3eeda5c4…e77e`；解包 `dist/xiaole/`），`pack.json` 使用 `id: xiaole`、显示名 **小乐 Xiaole**；22 张像素图集与旧 v1.0.0 包逐字节相同，仅重封装身份/显示名与包名。旧 `dist/xiaojingtong.zip`、`dist/xiaojingtong/`（v1.0.0 原始发行，旧 id/显示名）及旧报告/校验/预览保留，不覆盖；旧已安装宠物不自动改名，新包以独立 id 并存。相关构建与校验脚本已改为新目录与 Xiaole 包名。
+- **Live2D**：旧 `xiaojingtong-live2d-1.1.0-rc.1.zip`、`xiaojingtong-live2d-1.2.0-rc.1.zip`、对应解包 `packages/xiaojingtong-live2d-*` 与旧 Release/tag 保持原字节与原文件名。另据宿主兼容性研究重封装 Xiaole 品牌候选 `assets/live2d/dist/xiaole-live2d-1.2.0-rc.1.zip`（722,608 B，SHA-256 `5fa1f3b5…111c`，解包 `packages/xiaole-live2d-1.2.0-rc.1/`）：只改 `character.json.name` 为 **小乐 Xiaole**、`source` 为新仓库 URL，其余 17 个文件与内部模型文件名 `deepy-boy.model3.json`/`.moc3`/`.cdi3.json`/`.4096/` 保留。离线结构检查 PASS；新包未重新做 Windows/Android/AVD 运行验收、未上传 Release，旧包的正式端验收历史不冒充新包结果。
+- **设计资产**：现行 `xiaojingtong-plush-whale-idle-01.png/.json` 改名为 `xiaole-plush-whale-idle-01.png/.json`；儿童乐园现行攀爬稿 `whale-park-climbing-original.png/.json`、`whale-park-climbing-gpt-raw.png/.json`、`whale-park-climbing-refined-1584x2816.png` 改名为 `playground-climbing-*`（内容均未改）。原始角色基准参考 `assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png` 属原始参考素材，保留原文件名；历史生成记录中的原始输入/输出文件名、旧 Git 分支名与资产 ID（`HEAD-ARK55-01`、`WPARK-*` 等）不盲改。素材清单、文档链接、脚本路径与生成/验证引用已同步到新文件名与像素目录。
+- **保留的旧字符串口径**：仅限历史发行包/发行说明、历史验收与生成记录、原始参考素材、旧分支名，以及宿主/工具兼容内部标识（Live2D 内部模型文件名 `deepy-boy.*`、Android 验收器包 `com.oreki.deepyboy.harness`、DSH 内置 `deepy`/`deepy-whale` 等）。现行可展示名称、新包 ID/ZIP 与新增资产使用 Xiaole／小乐；不要为消除历史字样而批量改写记录或强制重命名内部 ID。

@@ -15,8 +15,8 @@ from collections import Counter
 from PIL import Image
 import io
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'assets', 'pixel', 'xiaojingtong-pet')
-ZIP = os.path.join(ROOT, 'dist', 'xiaojingtong.zip')
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'assets', 'pixel', 'xiaole-pet')
+ZIP = os.path.join(ROOT, 'dist', 'xiaole.zip')
 OUT = os.path.join(ROOT, 'dist', 'static_check.txt')
 OFFICIAL = ['idle', 'thinking', 'working', 'juggling', 'sweeping', 'notification', 'attention', 'error', 'carrying', 'sleeping', 'waking']
 lines = []
