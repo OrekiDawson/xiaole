@@ -8,7 +8,7 @@ Live2D 制作与宿主验收暂缓。待用户决定恢复后，按以下清单�
 
 ## 从绘本原画到舞台
 
-**原画与分层。** 抱鲸鱼候选展示当前水粉笔触、服饰和道具。19 张透明层保留原画像素，眼睛、手、袖子和玩偶可分别编辑。角色身份由 [HEAD-ARK55-01](../../美术资源/角色原画/README.md) 定义。[抱鲸鱼高清原画](../../创作归档/毛绒玩具/抱鲸鱼原画与动作/xiaojingtong-plush-whale-idle-01.png) · [图层示例与清单](https://github.com/OrekiDawson/deepy-boy/blob/5f9a0c4711bf71e6cb98d3bcf13d07620c4d07ca/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/README.md)
+**原画与分层。** 抱鲸鱼候选展示当前水粉笔触、服饰和道具。19 张透明层保留原画像素，眼睛、手、袖子和玩偶可分别编辑。角色身份由 [HEAD-ARK55-01](../../美术资源/角色原画/README.md) 定义。[抱鲸鱼高清原画](../../动画/毛绒玩具/抱鲸鱼原画与动作/xiaojingtong-plush-whale-idle-01.png) · [图层示例与清单](https://github.com/OrekiDawson/deepy-boy/blob/5f9a0c4711bf71e6cb98d3bcf13d07620c4d07ca/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/README.md)
 
 **动作预演。** 抱鲸速览里的眨眼、抚摸和轻抱来自绘本图层动画，供检查节奏、关节与接触。绑定与客户端验收另行记录。[查看 12 秒无声速览](https://github.com/OrekiDawson/deepy-boy/blob/c7c71342c869cc2f479ff60c1667e6da9601ecb9/assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v4/review/library-showreel.gif)
 

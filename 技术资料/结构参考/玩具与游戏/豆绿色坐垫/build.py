@@ -179,7 +179,7 @@ def preview(rest, shadow, back, front, toy, paper, font):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=HERE.parents[2])
+    parser.add_argument('--root', type=Path, default=HERE.parents[3])
     parser.add_argument('--font', default=DEFAULT_FONT)
     parser.add_argument('--output', type=Path, default=HERE / 'exports')
     args = parser.parse_args()

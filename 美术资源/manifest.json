@@ -183,7 +183,7 @@
     },
     {
       "id": "CH-PROP-ARK-55-03",
-      "path": "创作归档/毛绒玩具/抱鲸鱼原画与动作/xiaojingtong-plush-whale-idle-01.png",
+      "path": "动画/毛绒玩具/抱鲸鱼原画与动作/xiaojingtong-plush-whale-idle-01.png",
       "bytes": 5476634,
       "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
       "status": "抱鲸鱼待机静态推荐候选（电脑DeepSeek实看推荐保留；待用户最终审美确认；未定稿，未做分层、绑定、动画或客户端试播）",
@@ -203,8 +203,8 @@
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
-        "prompt_file": "创作归档/毛绒玩具/抱鲸鱼原画与动作/plush-whale-prompt.txt",
-        "record_file": "创作归档/毛绒玩具/抱鲸鱼原画与动作/xiaojingtong-plush-whale-idle-01.json"
+        "prompt_file": "动画/毛绒玩具/抱鲸鱼原画与动作/plush-whale-prompt.txt",
+        "record_file": "动画/毛绒玩具/抱鲸鱼原画与动作/xiaojingtong-plush-whale-idle-01.json"
       }
     },
     {
@@ -918,7 +918,7 @@
     },
     {
       "id": "BASE-RCCAR-TRANSFORMING-TOY-PARAMS-01",
-      "path": "创作归档/玩具与游戏/遥控车与变形玩具/结构图板/params.json",
+      "path": "技术资料/结构参考/玩具与游戏/遥控车与变形玩具/结构图板/params.json",
       "bytes": 1164,
       "sha256": "61c32e925057eb39b1c5589e65be87eda8b3681efb49bfd976ab76c390639f48",
       "status": "遥控车与变形玩具尺寸、动作与变形约束参数 JSON（参考数据）",
@@ -950,7 +950,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-PARAMS-01",
-      "path": "创作归档/数字娱乐/设备与屏幕图板/digital-play-params.json",
+      "path": "技术资料/结构参考/数字娱乐/设备与屏幕图板/digital-play-params.json",
       "bytes": 22141,
       "sha256": "ecb039e5f2ab207ed9970b53b7b59ea76e2ab0971cb0b1198aece6015baca5b4",
       "status": "数字娱乐设备尺寸、场景、原创界面与动作节奏参数 JSON（参考数据；已同步电脑桌椅变体登记生效）",
