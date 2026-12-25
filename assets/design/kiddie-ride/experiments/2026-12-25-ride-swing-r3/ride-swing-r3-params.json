@@ -1,0 +1,362 @@
+{
+  "source": "R2 geometry (A, O, lever, rod, guard, skirt) + R3 swing variants",
+  "notes": "示意比例；仅检查指定几何，不是制造或安全认证。",
+  "r2_reference": {
+    "params": {
+      "name": "R2",
+      "target_deg": 3.0,
+      "A": [
+        0.0,
+        0.0,
+        2.18
+      ],
+      "O": [
+        4.4,
+        0.0,
+        1.04
+      ],
+      "lever": 4.4,
+      "eccentric_radius": 0.23,
+      "rod_length": 1.14,
+      "body_lift": 0.0,
+      "skirt_bottom": -0.52,
+      "skirt_top": 0.68,
+      "guard": {
+        "x": [
+          3.25,
+          5.55
+        ],
+        "y": 0.76,
+        "top": 2.3,
+        "floor": 0.56
+      },
+      "inner_skirt": {
+        "x": [
+          3.55,
+          5.2
+        ],
+        "y": 0.55,
+        "z": [
+          -0.52,
+          0.68
+        ]
+      },
+      "well_floor": 0.56,
+      "base_bottom": 0.15
+    },
+    "checks": {
+      "pitch_deg": [
+        -2.9966,
+        2.9962
+      ],
+      "amplitude_deg": 2.9964,
+      "transmission_sin_min": 0.9769,
+      "transmission_angle_min_deg": 77.66,
+      "crank_pin_height": [
+        0.81,
+        1.27
+      ],
+      "q_height": [
+        1.95,
+        2.41
+      ],
+      "q_height_vs_guard_top": [
+        -0.35,
+        0.11
+      ],
+      "platform_guard_clearance": 0.2689,
+      "skirt_top_guard_gap": 0.2872,
+      "skirt_guard_overlap": 0.3675,
+      "rod_pq_x": [
+        4.17,
+        4.63
+      ],
+      "rod_guard_open_margin": 0.855,
+      "fork_x": [
+        4.2186,
+        4.5693
+      ],
+      "fork_guard_open_margin": 0.9686,
+      "skirt_x": [
+        3.5096,
+        5.2284
+      ],
+      "skirt_guard_x_margin": 0.2596,
+      "pin_envelope_bottom": 0.745,
+      "well_clearance": 0.185,
+      "base_shell_under_well": 0.41,
+      "base_bottom": 0.15,
+      "crank_stroke": 0.46,
+      "skirt_bottom_abs": 1.66
+    }
+  },
+  "variants": [
+    {
+      "params": {
+        "name": "R3-8",
+        "target_deg": 8,
+        "A": [
+          0.0,
+          0.0,
+          2.18
+        ],
+        "O": [
+          4.4,
+          0.0,
+          1.04
+        ],
+        "lever": 4.4,
+        "eccentric_radius": 0.6118,
+        "rod_length": 1.1411,
+        "body_lift": 0.2717,
+        "skirt_bottom": -0.9318,
+        "skirt_top": 0.68,
+        "guard": {
+          "x": [
+            3.25,
+            5.55
+          ],
+          "y": 0.76,
+          "top": 2.3,
+          "floor": 0.56
+        },
+        "inner_skirt": {
+          "x": [
+            3.55,
+            5.2
+          ],
+          "y": 0.55,
+          "z": [
+            -0.9318,
+            0.68
+          ]
+        },
+        "well_floor": 0.3232,
+        "base_bottom": 0.15
+      },
+      "checks": {
+        "pitch_deg": [
+          -8.001,
+          8.0002
+        ],
+        "amplitude_deg": 8.0006,
+        "transmission_sin_min": 0.8068,
+        "transmission_angle_min_deg": 53.78,
+        "crank_pin_height": [
+          0.4282,
+          1.6518
+        ],
+        "q_height": [
+          1.5676,
+          2.7924
+        ],
+        "q_height_vs_guard_top": [
+          -0.7324,
+          0.4924
+        ],
+        "platform_guard_clearance": 0.0499,
+        "skirt_top_guard_gap": 0.0986,
+        "skirt_guard_overlap": 0.05,
+        "rod_pq_x": [
+          3.7882,
+          5.0118
+        ],
+        "rod_guard_open_margin": 0.4732,
+        "fork_x": [
+          4.0861,
+          4.6283
+        ],
+        "fork_guard_open_margin": 0.8361,
+        "skirt_x": [
+          3.383,
+          5.2818
+        ],
+        "skirt_guard_x_margin": 0.133,
+        "pin_envelope_bottom": 0.3632,
+        "well_clearance": 0.04,
+        "base_shell_under_well": 0.1732,
+        "base_bottom": 0.15,
+        "crank_stroke": 1.2236,
+        "skirt_bottom_abs": 1.5199
+      }
+    },
+    {
+      "params": {
+        "name": "R3-10",
+        "target_deg": 10,
+        "A": [
+          0.0,
+          0.0,
+          2.18
+        ],
+        "O": [
+          4.4,
+          0.0,
+          1.04
+        ],
+        "lever": 4.4,
+        "eccentric_radius": 0.7617,
+        "rod_length": 1.1435,
+        "body_lift": 0.4712,
+        "skirt_bottom": -1.3171,
+        "skirt_top": 0.68,
+        "guard": {
+          "x": [
+            3.25,
+            5.55
+          ],
+          "y": 0.76,
+          "top": 2.3,
+          "floor": 0.56
+        },
+        "inner_skirt": {
+          "x": [
+            3.55,
+            5.2
+          ],
+          "y": 0.55,
+          "z": [
+            -1.3171,
+            0.68
+          ]
+        },
+        "well_floor": 0.1733,
+        "base_bottom": 0.1133
+      },
+      "checks": {
+        "pitch_deg": [
+          -10.0006,
+          9.9997
+        ],
+        "amplitude_deg": 10.0001,
+        "transmission_sin_min": 0.6671,
+        "transmission_angle_min_deg": 41.84,
+        "crank_pin_height": [
+          0.2783,
+          1.8017
+        ],
+        "q_height": [
+          1.4159,
+          2.944
+        ],
+        "q_height_vs_guard_top": [
+          -0.8841,
+          0.644
+        ],
+        "platform_guard_clearance": 0.0499,
+        "skirt_top_guard_gap": 0.1107,
+        "skirt_guard_overlap": 0.0501,
+        "rod_pq_x": [
+          3.6383,
+          5.1617
+        ],
+        "rod_guard_open_margin": 0.3233,
+        "fork_x": [
+          3.9954,
+          4.6709
+        ],
+        "fork_guard_open_margin": 0.7454,
+        "skirt_x": [
+          3.2962,
+          5.3209
+        ],
+        "skirt_guard_x_margin": 0.0462,
+        "pin_envelope_bottom": 0.2133,
+        "well_clearance": 0.04,
+        "base_shell_under_well": 0.06,
+        "base_bottom": 0.1133,
+        "crank_stroke": 1.5234,
+        "skirt_bottom_abs": 1.3341
+      }
+    },
+    {
+      "params": {
+        "name": "R3-12",
+        "target_deg": 12,
+        "A": [
+          0.0,
+          0.0,
+          2.18
+        ],
+        "O": [
+          4.4,
+          0.0,
+          1.04
+        ],
+        "lever": 4.4,
+        "eccentric_radius": 0.9061,
+        "rod_length": 1.151,
+        "body_lift": 0.6735,
+        "skirt_bottom": -1.7072,
+        "skirt_top": 0.68,
+        "guard": {
+          "x": [
+            3.25,
+            5.55
+          ],
+          "y": 0.76,
+          "top": 2.3,
+          "floor": 0.56
+        },
+        "inner_skirt": {
+          "x": [
+            3.55,
+            5.2
+          ],
+          "y": 0.55,
+          "z": [
+            -1.7072,
+            0.68
+          ]
+        },
+        "well_floor": 0.0289,
+        "base_bottom": 0.0
+      },
+      "checks": {
+        "pitch_deg": [
+          -11.9993,
+          12.0005
+        ],
+        "amplitude_deg": 11.9999,
+        "transmission_sin_min": 0.4524,
+        "transmission_angle_min_deg": 26.9,
+        "crank_pin_height": [
+          0.1339,
+          1.9461
+        ],
+        "q_height": [
+          1.2652,
+          3.0949
+        ],
+        "q_height_vs_guard_top": [
+          -1.0348,
+          0.7949
+        ],
+        "platform_guard_clearance": 0.0501,
+        "skirt_top_guard_gap": 0.1228,
+        "skirt_guard_overlap": 0.0499,
+        "rod_pq_x": [
+          3.4939,
+          5.3061
+        ],
+        "rod_guard_open_margin": 0.1789,
+        "fork_x": [
+          3.8855,
+          4.7222
+        ],
+        "fork_guard_open_margin": 0.6355,
+        "skirt_x": [
+          3.191,
+          5.3678
+        ],
+        "skirt_guard_x_margin": -0.059,
+        "pin_envelope_bottom": 0.0689,
+        "well_clearance": 0.04,
+        "base_shell_under_well": 0.0289,
+        "base_bottom": 0.0,
+        "crank_stroke": 1.8122,
+        "skirt_bottom_abs": 1.1463
+      }
+    }
+  ]
+}
