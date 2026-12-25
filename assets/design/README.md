@@ -72,7 +72,14 @@
 
 - 分支 `docs/horse-and-toy-baseline` `20a0382`（含已并入的 `docs/activity-library` `8c0806b` 与合并 `f897344`）经听雨核对后以 `--no-ff` 合入 master `eba96ef`（基于 `088b639`）。规范初稿：[ROCKING-HORSE-CAROUSEL.md](../../docs/ROCKING-HORSE-CAROUSEL.md)（`rocking-horse`／`carousel`）、[RC-CAR-TRANSFORMING-TOY.md](../../docs/RC-CAR-TRANSFORMING-TOY.md)（`rc-car`／`transforming-toy`）；活动库同步写入 [CHARACTER.md](../../docs/CHARACTER.md) 第九节、[PHASE-TWO-BOARD.md](../../docs/PHASE-TWO-BOARD.md) 与 [PROJECT-TIMELINE.md](../../docs/PROJECT-TIMELINE.md)，并保留文档原有内容。
 - manifest 登记 4 项：`BASE-ROCKHORSE-CAROUSEL-REF-01` 摇木马与旋转木马结构参考、`BASE-ROCKHORSE-CAROUSEL-PARAMS-01` 参数、`BASE-RCCAR-TRANSFORMING-TOY-REF-01` 遥控车与变形玩具结构参考、`BASE-RCCAR-TRANSFORMING-TOY-PARAMS-01` 参数。听雨实际打开两张参考图（1280×810 与 1280×780），核对结构区分、尺寸标注与三形态示意；两个生成脚本 `py_compile` 通过（Pillow；字体不可用时回退默认字体，未覆盖提交输出），两个 JSON 可解析。
-- **当前状态与关系**：这里只有 DeepSeek 结构/比例示意与规范初稿，**不是最终原画、关键姿势、分层、结构校样或动画**。GPT 制作卡 `tbs8n5`（摇木马/旋转木马）、`tpc76o`（遥控车）、`tojuxk`（变形玩具）尚未交付，审阅卡 `tqlpcl` 待前置；Live2D 竖屏与像素简化未验证。数字娱乐详细基准由 dsh 在 `tco46d` 制作 `docs/DIGITAL-PLAY.md`，尚未交付，活动库仅先记该对接；旧资产全部保留、未被本基准替代，正式资产交付并验收后再逐项登记并写明版本关系。
+- **当前状态与关系**：这里只有 DeepSeek 结构/比例示意与规范初稿，**不是最终原画、关键姿势、分层、结构校样或动画**。GPT 制作卡 `tbs8n5`（摇木马/旋转木马）、`tpc76o`（遥控车）、`tojuxk`（变形玩具）尚未交付，审阅卡 `tqlpcl` 待前置；Live2D 竖屏与像素简化未验证。数字娱乐详细基准由 dsh 在 `tco46d` 制作 `docs/DIGITAL-PLAY.md`，已随后续数字娱乐基准分支交付；旧资产全部保留、未被本基准替代，正式资产交付并验收后再逐项登记并写明版本关系。
+
+### 现代儿童数字娱乐设备、环境与原创界面基准（2026-12-25，dsh 制作，听雨审阅合入）
+
+- 分支 `docs/phone-digital-play-baseline` `12b4822`（含合入 master `4702559` 的 merge `31563b5`）经听雨核对后以 `--no-ff` 合入 master `a018e8c`（基于 `4702559`）。规范：[DIGITAL-PLAY.md](../../docs/DIGITAL-PLAY.md)；参考目录说明：[digital-play/README.md](baselines/digital-play/README.md)。CHARACTER 第九节活动库、PHASE-TWO-BOARD、PROJECT-TIMELINE 与 docs/README 的数字娱乐占位已换成实际入口；AGENTS.md 未改。
+- manifest 登记 4 项：`BASE-DIGITALPLAY-SCALE-01` 设备同尺度参考、`BASE-DIGITALPLAY-SETUP-01` 四组布置、`BASE-DIGITALPLAY-UI-01` 原创屏幕界面方向、`BASE-DIGITALPLAY-PARAMS-01` 参数 JSON。听雨实际打开三张 1800×1250 PNG，核对设备种类/比例、布置标注与原创界面方向；`make_digital_play_reference.py` `py_compile` 通过（字体缺失时回退默认字体，未覆盖提交输出），参数 JSON 可解析。
+- **待确认的桌椅尺度**：文档与 SETUP 图把电脑椅面 38 cm／桌面 60～64 cm 定义为现有家具基准 30/55 矮玩桌的“较高尺寸变体”，并明确**须家具规范维护者 `dsh-hpri0` 登记后生效**；当前尚未确认登记，不当作已采纳规范，现有 30/55 矮桌方案继续保留。若维护者不采纳，高桌方案不生效并应按文档改为矮桌/坐垫方案重核；在确认前电脑场景只作候选示意。
+- **当前状态与关系**：只有 DeepSeek 基准示意与规范，**不含正式原画、关键姿势、分层、动作、Live2D 模型或像素素材**；首批原画卡 `tvnumq`（codex）与 `tyvy3e`（codex-2）已建、未交付。正式客户端 NOT RUN；旧资产不覆盖，正式资产交付并验收后再逐项登记版本关系。
 
 ## 历史探索归档
 
