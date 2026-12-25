@@ -3,6 +3,16 @@
   "repository": "OrekiDawson/deepy-boy",
   "assets": [
     {
+      "id": "STUDY-SCIENCE-MAGNIFIER-OPTICS-LOOP-01",
+      "path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/layers-v1/exports/optics-loop.webp",
+      "bytes": 861690,
+      "sha256": "073fbb3538d9b7efdd6758b0e1db9856985b15a7fd5887dac34db08b65daa25f",
+      "status": "局部分层与无声校样，待独立审阅",
+      "note": "握镜手和叶柄位置保持固定，镜圈倾转与镜内叶脉取样同步。72 帧、3 秒。六层中位合成逐像素还原原画。",
+      "source": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png",
+      "verification": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/layers-v1/exports/verification.json"
+    },
+    {
       "id": "STUDY-READING-01",
       "path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01-clean-wall.png",
       "bytes": 4927101,

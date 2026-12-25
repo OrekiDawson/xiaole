@@ -1,0 +1,26 @@
+{
+  "source": "study-science-magnifier-01-optics.png",
+  "source_sha256": "c0edfcf3e487146c25ba84ef0fec341995aaa3739b7176da08c665c1c3e3f54c",
+  "canvas": [
+    1664,
+    2496
+  ],
+  "layer_origin": [
+    305,
+    790
+  ],
+  "layer_size": [
+    620,
+    450
+  ],
+  "neutral_composite_exact": true,
+  "loop_frames": 72,
+  "loop_duration_ms": 3000,
+  "outside_swept_patch_unchanged": true,
+  "max_changed_pixels_per_frame": 25892,
+  "grip_pivot": [
+    142,
+    194
+  ],
+  "grip_foreground_unchanged": true
+}
