@@ -7,6 +7,6 @@
 - `preview-paper.jpg` / `preview-dark.jpg`：浅底/深底裁切预览；`preview-*-crop.jpg` 为琴体局部。
 - `registration-with-eight-plates.jpg`：把现有8片音板按原裁切框叠回空琴体后的复叠核对图（背景保留空琴体源图的纸面/阴影，不是透明琴体层本身）。
 
-琴体透明层来自 Codex 的 GPT Image 干净空琴体候选（`extract clean empty-body`，main `9ba8c5a`；来源与 SHA 见 anchors.json）；原先的临时本地木纹补绘不要用于正式合层。纸面、柔和阴影与完整空白琴体仍在 `../../empty-body-edit/eight-note-glockenspiel-empty-body-01.png`，可按需作为背景/投影参考。音板层在 `../plates/`，双槌层在 `../mallets/`，无声预演在 `../previs/`。
+琴体透明层来自 Codex 的 GPT Image 干净空琴体候选（`extract clean empty-body`，main `9ba8c5a`；来源与 SHA 见 anchors.json）；原先的临时本地木纹补绘不要用于正式合层。纸面、柔和阴影与完整空白琴体仍在 `../../旧横式01-空琴体修订/eight-note-glockenspiel-empty-body-01.png`，可按需作为背景/投影参考。音板层在 `../音板/`，双槌层在 `../琴槌/`，无声预演在 `../预演/`。
 
 合层顺序：纸面/阴影（可选）→ 琴体 body → 音板 01–08 → 琴槌/手。音板层各自带钉，琴体已带毡垫；不要把琴体毡垫叠成第二组，也不要把源图或临时琴体当正式层。

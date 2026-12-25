@@ -1,6 +1,6 @@
 # 彩虹八音手敲琴 · 双槌透明层
 
-从 [Seedream 静态原画](../../eight-note-glockenspiel-01.png) 提取暖红橙、青蓝两根完整琴槌。保留原画的水粉笔触、木纹和柄尾端面，沿实物轮廓手工描出透明边缘，去除纸底及落影。两张 RGBA PNG 裁切自同一原图，维持原图透视。Seedream 原始图片及[生成记录](../../eight-note-glockenspiel-01.json)保存在原位。
+从 [Seedream 静态原画](../../旧横式01/eight-note-glockenspiel-01.png) 提取暖红橙、青蓝两根完整琴槌。保留原画的水粉笔触、木纹和柄尾端面，沿实物轮廓手工描出透明边缘，去除纸底及落影。两张 RGBA PNG 裁切自同一原图，维持原图透视。Seedream 原始图片及[生成记录](../../旧横式01/eight-note-glockenspiel-01.json)保存在原位。
 
 - [红橙琴槌](eight-note-glockenspiel-mallet-01-red.png)
 - [青蓝琴槌](eight-note-glockenspiel-mallet-02-teal.png)

@@ -1168,7 +1168,7 @@
     },
     {
       "id": "PROP-GLOCKENSPIEL-01",
-      "path": "assets/design/制作归档/音乐玩具/eight-note-glockenspiel/static-01/eight-note-glockenspiel-01.png",
+      "path": "assets/design/制作归档/音乐玩具/八音琴/旧横式01/eight-note-glockenspiel-01.png",
       "bytes": 5677419,
       "sha256": "2b921cd2be7c837db7b062a56be5022af3b368c82e4c7e7e573d4254745d238f",
       "status": "历史横式木箱初稿：与用户2026-12-25附件（竖式八音琴）外观不符，不采用为现行外观/最终交互基准；原图、旧层/预演保留历史",
@@ -1176,7 +1176,7 @@
     },
     {
       "id": "PROP-GLOCKENSPIEL-EMPTY-BODY-01",
-      "path": "assets/design/制作归档/音乐玩具/eight-note-glockenspiel/static-01/empty-body-edit/eight-note-glockenspiel-empty-body-01.png",
+      "path": "assets/design/制作归档/音乐玩具/八音琴/旧横式01-空琴体修订/eight-note-glockenspiel-empty-body-01.png",
       "bytes": 4840743,
       "sha256": "9f320a63b058ffedae8e8df345b33442aa5ae3d07bc715153d9fafc8f50c43de",
       "status": "空琴体候选，待视觉复核及透明音板复叠",
