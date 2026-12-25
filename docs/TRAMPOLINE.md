@@ -1,17 +1,10 @@
-# 小乐蹦床场景制作规范（2026-12-25 初稿）
+# 小乐在蹦床上跳起来
 
-> 服装说明：本规范中的经典蓝白运动服为可选经典造型；服装可按 [美术规范](ART-STYLE.md) 第十三节独立衣柜换装，不强制蓝白或固定服装；换装不改变 HEAD-ARK55-01 与角色身份。
-
-
-> 维护：笔记本DeepSeek｜适用：小乐玩蹦床场景的原画、关键姿势、分层、弹性形变、循环动画、Live2D 移动端与像素简化；资产英文名 `trampoline`。
-> 角色身份、服装和整体画风以 [角色设定](CHARACTER.md)、[美术规范](ART-STYLE.md) 为准；材质和背景遵守 [道具与家具美术基准](FURNITURE-STYLE.md) 及 ART-STYLE“场景背景与道具材质”。本文件是制作规范，不是制造图或安全认证。
+双脚落到跳布上，膝盖先弯一下，小乐的头发才跟着颤。下一跳离开床面，跳布自己还会轻轻回弹。这册保留 `trampoline` 原画、关键姿势、弹性形变、分层和循环的作画依据，供 Live2D 移动端与像素桌宠接续。人物与衣柜见[角色](CHARACTER.md)和[美术](ART-STYLE.md)，背景与材质见[家具分册](FURNITURE-STYLE.md)。尺度和动作参数供绘本设计。
 
 ## 一、场景定位
 
-- 小乐在室内或简洁背景中玩一张圆形儿童蹦床。画面重点是孩子的开心笑容、连续弹跳、跳布真实受力形变，以及浅蓝白/青绿色的圆床、弹簧护垫和安全围网。
-- 以 [HEAD-ARK55-01](../assets/design/baselines/HEAD-ARK55-01/README.md) 为唯一角色身份基准，保持11岁（正式设定赤足145 cm；本儿童向场景表现及道具适配参考尺度140 cm）、7～8岁面部观感和经典蓝白运动服；不重新设计人物。
-- 用已确认的水粉风格图生图；场景背景为暖米白纸面（均值约 `#F1E8DC`），保留纸纹、柔和暖光和冷灰蓝软影，不出现纯白、灰暗或强彩色背景块。
-- 先生成静态场景与关键姿势，经 DeepSeek 审美及运动审阅后，再做人物、围网前后景、护垫和可变形跳布的分层、下沉/回弹及循环动画。顺序不能颠倒。
+把浅蓝白或青绿色圆床放在室内或简洁背景里，让人看清护垫、围网和受力的跳布，也能看见小乐笑起来的样子。用 [HEAD-ARK55-01](../assets/design/baselines/HEAD-ARK55-01/README.md)图生图，保持 11 岁、赤足 145 厘米的正式设定，儿童向画面参考约 140 厘米，面容仍是 7～8 岁观感。蓝白运动服可按衣柜另选，不改角色身份。用约 `#F1E8DC` 的暖米白纸面、暖光和冷灰蓝软影，保留水粉与纸纹，避免纯白、灰暗或强彩色背景块。静态场景和关键姿势先交 DeepSeek 实看审美及运动，再拆人物、围网前后景、护垫和可变形跳布，完成下沉、回弹和循环。
 
 ## 二、设备尺寸与造型
 
@@ -44,7 +37,7 @@
 
 ## 四、连续弹跳动作
 
-建议 1.0～1.3 s 一个循环；当前示意取 **1.2 s**，弹跳高度 **35 cm**，跳布中心下沉 **10 cm**，离床后跳布做衰减回弹（示意最大上冲 4 cm）。这是舒缓的绘本节奏，不是高频弹跳。
+动作从脚压低跳布开始，身体往上蹬时布才回升，离床后再柔和衰减。给一跳 1.0～1.3 s 的舒缓节奏。当前校样是 **1.2 s**，跳高 **35 cm**，中心下沉 **10 cm**，离床后最大上冲约 **4 cm**。可对照[无声动作示意](../assets/design/baselines/trampoline/trampoline-motion-guide.gif)，再逐相位校脚底、膝盖与布面。
 
 | 相位 | 时间（示意） | 动作 | 跳布 |
 | --- | --- | --- | --- |
@@ -86,7 +79,7 @@
 - 资产目录建议 `assets/design/character-proposals/2026-12-25-trampoline/`，主图 `xiaojingtong-trampoline-01.png`，同名 `.json`、提示词、参考图、审阅 WebP；分层/网格/锚点与循环预演放同目录或子目录，文件名统一带 `trampoline`。
 - 保留原图、提示词、参考图、生成记录、分层源、预览 GIF 和哈希；旧版本不覆盖。未通过审阅的候选标明“候选/未通过”，不进入正式展示。
 - 交付顺序与责任：由当前四成员自主分工，Codex 负责原画、关键姿势、分层、接触锚点、跳布形变和循环，DeepSeek 实际审阅审美/运动/比例；Live2D 与像素可并行按成熟度推进、不互相等待。README 展示图由任一 Codex 主笔决定，发布由主分支负责人统筹。
-- 当前 DeepSeek 参考：[比例与部件参考](../assets/design/baselines/trampoline/trampoline-scale-reference.png)、[动作示意 GIF](../assets/design/baselines/trampoline/trampoline-motion-guide.gif)、[六相位对照](../assets/design/baselines/trampoline/trampoline-motion-phases.png)、[动作参数 JSON](../assets/design/baselines/trampoline/trampoline-motion-params.json)。这些是 DeepSeek 的动作/比例示意，不是最终美术稿，也不替代 GPT 的原画与关键帧。
+- 比例与动作参考：[比例与部件参考](../assets/design/baselines/trampoline/trampoline-scale-reference.png)、[动作示意 GIF](../assets/design/baselines/trampoline/trampoline-motion-guide.gif)、[六相位对照](../assets/design/baselines/trampoline/trampoline-motion-phases.png)、[动作参数 JSON](../assets/design/baselines/trampoline/trampoline-motion-params.json)。这些资料用于对照动作和比例。最终美术仍需交原画与关键帧。
 
 ## 八、资料依据与边界
 
