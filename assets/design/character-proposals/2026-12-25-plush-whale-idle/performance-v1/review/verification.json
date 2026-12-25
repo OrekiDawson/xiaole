@@ -1,0 +1,337 @@
+{
+  "schema": "plush-whale-performance-verification/v1",
+  "source_art": {
+    "file": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png",
+    "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+    "size_wh": [
+      1664,
+      2496
+    ]
+  },
+  "layer_interface": {
+    "manifest": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json",
+    "manifest_sha256": "51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9",
+    "layer_count": 19,
+    "source_commit": "5f9a0c4711bf71e6cb98d3bcf13d07620c4d07ca",
+    "blink_manifest": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/blink-v1/manifest.json",
+    "blink_manifest_sha256": "66641d177fa0e7e97e0f90f0403c29e0ab8e0a7b58841bea820f3b95a183c3ec",
+    "blink_commit": "dc9f4a34aa57e396c0772d5e6a57c51b09004481",
+    "underlay_manifest": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/petting-underlay-v1/manifest.json",
+    "underlay_manifest_sha256": "55a95c3bdb8181cf0574f4d20124b35470532b4136f730ef8d0b57548a84fd3b",
+    "underlay_commit": "355f8f6bf99ef34fadcb489455b03e507ca4784a",
+    "underlay_files": {
+      "underlay": {
+        "file": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/petting-underlay-v1/hand-screen-right-underlay.png",
+        "sha256": "1a7ecf172c9b7e560d87b9f61bb614340848f7c7e6b34207bfcb948c21407b2b"
+      },
+      "motion_hand": {
+        "file": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/petting-underlay-v1/hand-screen-right-motion.png",
+        "sha256": "5aa57ca0108ebcb5170ac50e18bc7a1e403f60fc29ef89daaf1846adae45f496"
+      }
+    }
+  },
+  "actions": {
+    "pet_whale": {
+      "duration_s": 3.6,
+      "loop": true,
+      "preview": true,
+      "preview_file": "review/pet-whale.gif",
+      "render_mode": "underlay",
+      "deferred_tracks": [],
+      "track_count": 21
+    },
+    "hug_tight": {
+      "duration_s": 2.8,
+      "loop": false,
+      "preview": true,
+      "preview_file": "review/hug-tight.gif",
+      "render_mode": "mesh",
+      "deferred_tracks": [],
+      "track_count": 24
+    },
+    "sleepy": {
+      "duration_s": 6.0,
+      "loop": false,
+      "preview": true,
+      "preview_file": "review/sleepy.gif",
+      "render_mode": "mesh",
+      "deferred_tracks": [],
+      "track_count": 21
+    }
+  },
+  "gifs": {
+    "pet-whale.gif": {
+      "frames": 36,
+      "total_ms": 3600,
+      "frame_ms": [
+        100
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    },
+    "hug-tight.gif": {
+      "frames": 20,
+      "total_ms": 2900,
+      "frame_ms": [
+        100,
+        200,
+        500
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    },
+    "sleepy.gif": {
+      "frames": 51,
+      "total_ms": 6100,
+      "frame_ms": [
+        100,
+        1100
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    }
+  },
+  "eye_states": {
+    "pet_whale": {
+      "open": 70,
+      "closed": 2
+    },
+    "hug_tight": {
+      "open": 56,
+      "closed": 2
+    },
+    "sleepy": {
+      "open": 48,
+      "half": 18,
+      "closed": 56
+    }
+  },
+  "preview_scale_check": "全幅 pivot (800,800) -> 预览 (250,250)，全幅位移 16px -> 预览 5px；映射结果 (255.000000, 250.000000)",
+  "checks": [
+    {
+      "name": "原画存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png，SHA-256 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
+    },
+    {
+      "name": "原画尺寸与动作计划一致",
+      "status": "PASS",
+      "detail": "实际 [1664, 2496]，计划 [1664, 2496]"
+    },
+    {
+      "name": "分层清单存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json，SHA-256 51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9"
+    },
+    {
+      "name": "分层清单来源与动作计划一致",
+      "status": "PASS",
+      "detail": "清单 source.sha256 = 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
+    },
+    {
+      "name": "分层清单声明 back_to_front 顺序",
+      "status": "PASS",
+      "detail": "layer_order = back_to_front"
+    },
+    {
+      "name": "分层清单中的 19 张 RGBA 层文件与清单哈希一致",
+      "status": "PASS",
+      "detail": "层数 19；异常 无"
+    },
+    {
+      "name": "眨眼补层清单存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/blink-v1/manifest.json，SHA-256 66641d177fa0e7e97e0f90f0403c29e0ab8e0a7b58841bea820f3b95a183c3ec"
+    },
+    {
+      "name": "眨眼补层引用同一原画与首版分层",
+      "status": "PASS",
+      "detail": "source_sha256=827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f，v1_manifest_sha256=51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9"
+    },
+    {
+      "name": "眨眼补层左右眼 open/skin/half/closed 八份文件哈希一致",
+      "status": "PASS",
+      "detail": "已核对 8 份；异常 无"
+    },
+    {
+      "name": "抚摸遮挡补层清单存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/petting-underlay-v1/manifest.json，SHA-256 55a95c3bdb8181cf0574f4d20124b35470532b4136f730ef8d0b57548a84fd3b"
+    },
+    {
+      "name": "抚摸遮挡补层引用同一原画、首版分层与原右手",
+      "status": "PASS",
+      "detail": "source=827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f，layers=51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9，original_hand=584c2c1c06b623f66ce321d229abd094d2bf512f11fec11fc2a425cb97322b3d"
+    },
+    {
+      "name": "抚摸补底与动作右手文件哈希一致",
+      "status": "PASS",
+      "detail": "异常 无"
+    },
+    {
+      "name": "抚摸补底腕锚、插入层位与动作计划一致",
+      "status": "PASS",
+      "detail": "underlay wrist=[1020, 1300]，plan wrist=[1020, 1300]"
+    },
+    {
+      "name": "抚摸补底覆盖原右手的全部非透明像素",
+      "status": "PASS",
+      "detail": "原手非透明像素 24568 个，补底未覆盖 0 个"
+    },
+    {
+      "name": "九个锚点都在全幅原画坐标范围内",
+      "status": "PASS",
+      "detail": "锚点 9 个；越界 无"
+    },
+    {
+      "name": "区域父级、pivot 与分层引用合法",
+      "status": "PASS",
+      "detail": "异常 无"
+    },
+    {
+      "name": "区域父级链无环且叶区域都能追到 upper_body",
+      "status": "PASS",
+      "detail": "upper_body 的直接子级 ['jacket', 'sleeve-screen-left', 'sleeve-screen-right', 'whale', 'head', 'hair']"
+    },
+    {
+      "name": "二版父级：左右手挂在左右袖下面（袖动带手）",
+      "status": "PASS",
+      "detail": "hand-screen-left -> sleeve-screen-left；hand-screen-right -> sleeve-screen-right"
+    },
+    {
+      "name": "动作 id 唯一",
+      "status": "PASS",
+      "detail": "动作 ['pet_whale', 'hug_tight', 'sleepy']"
+    },
+    {
+      "name": "三条片段的时长、帧率与循环声明完整",
+      "status": "PASS",
+      "detail": "pet_whale 3.6s 循环；hug_tight 2.8s 单次；sleepy 6.0s 单次"
+    },
+    {
+      "name": "所有轨道 target、首尾时间、首尾值、参数范围与循环闭合合法",
+      "status": "PASS",
+      "detail": "轨道异常 无"
+    },
+    {
+      "name": "循环与单次动作的所有轨道首尾姿态都回到起点",
+      "status": "PASS",
+      "detail": "全部 3 个片段按轨道回环；单次动作可自然停止"
+    },
+    {
+      "name": "预演保守限制：预览旋转不超过 8°、位移不超过 24 px、缩放落在 0.95–1.05",
+      "status": "PASS",
+      "detail": "最大旋转 5.2°，最大位移 20.0 px，缩放范围 0.9850–1.0120"
+    },
+    {
+      "name": "三条片段均有可预演或可绑定的身体/表情轨道",
+      "status": "PASS",
+      "detail": "最少轨道数 21"
+    },
+    {
+      "name": "预演动作与预期一致",
+      "status": "PASS",
+      "detail": "实际 ['pet_whale', 'hug_tight', 'sleepy']"
+    },
+    {
+      "name": "三条片段全部可预演、无延后轨道；抚摸使用补底模式，轻抱/困倦使用网格模式",
+      "status": "PASS",
+      "detail": "预演延后轨道 False；render_mode [('pet_whale', 'underlay'), ('hug_tight', 'mesh'), ('sleepy', 'mesh')]"
+    },
+    {
+      "name": "表演片段接入 blink-v1：三条片段都有闭眼帧，并出现半闭过渡",
+      "status": "PASS",
+      "detail": "pet_whale: 睁眼 70 / 半闭 0 / 闭眼 2；hug_tight: 睁眼 56 / 半闭 0 / 闭眼 2；sleepy: 睁眼 48 / 半闭 18 / 闭眼 56"
+    },
+    {
+      "name": "三条片段的四个关键姿势时间都落在实际预演帧上",
+      "status": "PASS",
+      "detail": "pet_whale: [0.0, 0.9, 1.8, 2.7]；hug_tight: [0.0, 0.9, 1.4, 2.8]；sleepy: [0.0, 1.8, 3.2, 6.0]"
+    },
+    {
+      "name": "预演规格为 520×780、10 fps、由 1664×2496 原画按 0.3125 缩放",
+      "status": "PASS",
+      "detail": "size=[520, 780]，fps=10，scale=0.3125"
+    },
+    {
+      "name": "预览坐标缩放自检：全幅 pivot/位移按 0.3125 映射（首版缺陷回归）",
+      "status": "PASS",
+      "detail": "全幅 pivot (800,800) -> 预览 (250,250)，全幅位移 16px -> 预览 5px；映射结果 (255.000000, 250.000000)"
+    },
+    {
+      "name": "预演 GIF 规格与总时长：pet-whale.gif",
+      "status": "PASS",
+      "detail": "520×780，总时长 3600 ms（应为 3600 ms），帧时长 [100]，loop=0"
+    },
+    {
+      "name": "预演 GIF 规格与总时长：hug-tight.gif",
+      "status": "PASS",
+      "detail": "520×780，总时长 2900 ms（应为 2900 ms），帧时长 [100, 200, 500]，loop=0"
+    },
+    {
+      "name": "预演 GIF 规格与总时长：sleepy.gif",
+      "status": "PASS",
+      "detail": "520×780，总时长 6100 ms（应为 6100 ms），帧时长 [100, 1100]，loop=0"
+    },
+    {
+      "name": "预演 GIF 文件集合与计划一致",
+      "status": "PASS",
+      "detail": "实际 ['hug-tight.gif', 'pet-whale.gif', 'sleepy.gif']"
+    },
+    {
+      "name": "循环动作首尾帧逐像素一致（抚摸玩偶）",
+      "status": "PASS",
+      "detail": "pet_whale: t=0 与 t=3.6s 逐像素一致"
+    },
+    {
+      "name": "抚摸右手轨道覆盖补底验证过的 -2°/-2px 与 4.5°/+5px 极位",
+      "status": "PASS",
+      "detail": "hand translate_y 极值 -2.0..5.0 px；hand rotate 极值 -2.0..4.5°"
+    },
+    {
+      "name": "抚摸片段静止帧用原图原手、离开静止后才显示补底",
+      "status": "PASS",
+      "detail": "t=0 与 t=3.6 静止用原图原手；t=0.7 / 1.4 启用补底与动作右手"
+    },
+    {
+      "name": "关键姿势图为 1044×1414 RGB PNG",
+      "status": "PASS",
+      "detail": "1044×1414 RGB"
+    },
+    {
+      "name": "锚点图为 1400×1120 RGB PNG",
+      "status": "PASS",
+      "detail": "1400×1120 RGB"
+    },
+    {
+      "name": "抚摸补底极位图为 2136×638 RGB PNG",
+      "status": "PASS",
+      "detail": "2136×638 RGB"
+    },
+    {
+      "name": "README 存在并写清抚摸补底、轻抱、困倦与限制",
+      "status": "PASS",
+      "detail": "README 存在"
+    }
+  ],
+  "summary": {
+    "pass": 41,
+    "fail": 0
+  },
+  "limitations": [
+    "本包是抚摸、轻抱与困倦三条表演片段的无声预演，不是 Live2D 绑定、moc3 或客户端成品。",
+    "抚摸玩偶已接入 petting-underlay-v1 的补底与动作右手；补底只覆盖小幅抚摸 -2°/-2px 与 4.5°/+5px 极位，静止时使用原图原手。",
+    "预演已接入 blink-v1 的左右眼 open/half/closed 替换层；嘴型、视线、笑眼与眉部仍只以参数轨道交付，需在正式绑定中实现。",
+    "轻抱与困倦继续使用保守幅度的网格预演，没有同样的遮挡补片；挥手未启用，待前臂分节与更宽遮挡补绘。",
+    "预演没有实体扬声器、DSH Go 客户端或伙伴小屋内的播放验收。"
+  ]
+}
