@@ -39,7 +39,7 @@
 | 实际制作任务认领 | PASS | 创建并分配 `t1oui6`「抱鲸鱼分层首版」（獬豸）、`t81o59`「摇摇车音乐盒节拍」（玄武）；房间记录显示两者 `state=doing, who=<自身seat>`，笔记本本地各自建立独立工作分支并开始制作。后续交付物另行审阅，不先写为完成。 |
 | 公钥登录：台式机→笔记本 | PASS | 台式机 Ed25519 公钥已追加到笔记本 `~/.ssh/authorized_keys`；`BatchMode` 登录成功执行 `uname/hostname/id`。 |
 | 公钥登录：笔记本→台式机 | PASS | 笔记本现有 `oreki@Oreki-Laptop` 公钥已追加到 Windows `C:\ProgramData\ssh\administrators_authorized_keys`，保留手机公钥；笔记本用密钥登录 Windows，`whoami` 返回 `oreki-desktop\oreki`。主机指纹 `/RJsZZddBmDfJP41Nto/WftpaxBdE68yU2kZoZOg/MM` 与 Windows 管理员侧一致。 |
-| 公钥登录：手机→笔记本 | 已装公钥、等待手机回报 | 手机的 `phone_to_oreki_laptop_ed25519.pub`（指纹 `TwxXrVTRRgHfArzLcqqi7rxPDw73u3DzacpzP6Hyd0`）已写入笔记本 `authorized_keys`；听雨已把笔记本主机指纹 `i/WZMZLdHjKj+WdNeC9BSB4IE1jrgXT9QhtdiLsmhXo` 发给手机Codex请其核对并实连。手机侧结果未回报前不写 PASS。 |
+| 公钥登录：手机→笔记本 | PASS | 手机的 `phone_to_oreki_laptop_ed25519.pub`（指纹 `TwxXrVTRRgHfArzLcqqi7rxPDw73u3DzacpzP6Hyd0`）已写入笔记本 `authorized_keys`。手机Codex先用 ssh-keyscan 实测并因听雨首条手抄指纹少两字符而停连；听雨在已核验笔记本会话执行 `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` 得到 `i/WZMZLdHjKj+WdNeC9BSB4IE1jrgXT9QhtdiLsmhXo` 并更正文书；手机随后仅用手机专用 Ed25519 密钥实测登录 PASS，whoami 返回 oreki、退出码0，privkey未离开手机。 |
 | 密码登录能力保留 | PASS | 笔记本 `sshd -T`：`passwordauthentication yes`、`pubkeyauthentication yes`；Windows sshd 有效配置 `PasswordAuthentication yes`、`PubkeyAuthentication yes`。 |
 | 手机作为入站 SSH 服务端 | NOT APPLICABLE / 未证 | 既有信息显示手机未发现 sshd、入站通路没有证据；因此不声称手机可被入站公钥登录。手机→桌面既有密钥、手机→笔记本出站公钥路径为本次两条可验证方向。 |
 
