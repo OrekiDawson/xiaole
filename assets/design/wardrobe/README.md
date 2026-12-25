@@ -16,7 +16,7 @@
 | 款式编号 | 名称与状态 | 参考原画 / 款式图 | 整体特征、必要配饰与徽章口径 |
 | --- | --- | --- | --- |
 | `WARDROBE-SPORT-CLASSIC-01` | 蓝白运动服（经典形象；**统一设计口径为无鲸鱼徽章版本**；旧带徽章原画保留为历史，待正常制作逐步修正） | [HEAD-ARK55-01 正式角色原画](../baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png)（历史原画含鲸鱼胸章，仅作角色身份与历史参考；新版无鲸鱼服装参考待正常制作补建，不改本款编号） | 蓝色立领运动夹克，白色肩袖拼片与米白色拉链，深蓝罗纹袖口及下摆。配外侧带白条的深蓝短裤、白底双蓝条袜和蓝白运动鞋。新版左胸保留净色。历史参考的左胸带蓝白鲸鱼徽章，旧原画和旧发行均保留 |
-| `WARDROBE-SUMMER-CITRUS-01` | 柑橘夏装（静态候选） | [夏装服装参考](wardrobe-summer/wardrobe-summer-reference.png) | 柑橘橙短袖、墨青短裤、灰袜、米白包头凉鞋；无鲸鱼 |
+| `WARDROBE-SUMMER-CITRUS-01` | 柑橘夏装（身体比例修订候选 02） | [夏装服装参考](wardrobe-summer/wardrobe-summer-reference.png) | 柑橘橙短袖、墨青短裤、灰袜、米白包头凉鞋；无鲸鱼 |
 | `WARDROBE-RAIN-YELLOW-01` | 黄色雨装（身体比例修订候选 03；旧 01 保留为历史） | [雨装服装参考](wardrobe-rain/wardrobe-rain-reference.png) | 黄色连帽雨衣（帽落在背后）、深青短裤、深青雨靴；无鲸鱼 |
 | `WARDROBE-WINTER-PINE-01` | 无鲸鱼日常冬装（**目标款式**；现行候选/服装参考仍带鲸鱼徽章，待正常制作局部修订后另立新版本） | [冬装服装参考](wardrobe-winter/wardrobe-winter-reference.png)（现行参考带鲸鱼徽章） | 设计目标：松针绿横向圆润绗缝短款轻羽绒、领口露出酒红针织毛衣与砖红短围巾、棕手套、深蓝直筒裤、白底蓝条纹厚袜、深棕圆头冬鞋；应无鲸鱼胸章或图案。**定性：原始冬装提示词未指定鲸鱼图案，现行参考与 v03 试穿/平铺胸口的鲸鱼徽章属生图从角色参考带入的未清理附带图案，不是已确定的正式设计。** 后续仅在正常制作中做局部清理并实看后另立版本（如 v04）与无鲸鱼参考，保留旧图/记录；在此之前 v03 只能按“含鲸鱼徽章候选”使用并计入≤30%，不得称无鲸鱼参考；不得在其他版本中随机增删徽章 |
 | `WARDROBE-FESTIVAL-STARS-01` | 彩星生日装（身体比例修订候选 05；旧 01–03 保留为历史） | [节日装服装参考](wardrobe-festival/wardrobe-festival-reference.png) | 天蓝短袖衬衫（口袋有彩色星星）、麦芽色背带短裤、米白袜、米白搭扣鞋；无鲸鱼 |
@@ -36,7 +36,7 @@
 | 款式编号 | manifest 登记（如已登记） | 生成记录 / 来源 |
 | --- | --- | --- |
 | `WARDROBE-SPORT-CLASSIC-01` | `CH-PROP-ARK-55-01`（人物+旧经典服混合基准；含历史鲸鱼徽章，非新版无鲸鱼服装参考） | [HEAD-ARK55-01 基准说明](../baselines/HEAD-ARK55-01/README.md)；独立无鲸鱼服装参考待后续正常制作补建 |
-| `WARDROBE-SUMMER-CITRUS-01` | 未单列（待补登记） | [xiaole-wardrobe-summer-01.json](wardrobe-summer/xiaole-wardrobe-summer-01.json) |
+| `WARDROBE-SUMMER-CITRUS-01` | 未单列（待补登记） | [原画生成记录](wardrobe-summer/xiaole-wardrobe-summer-01.json) · [比例修订记录](wardrobe-summer/xiaole-wardrobe-summer-02-proportion.json) |
 | `WARDROBE-RAIN-YELLOW-01` | 未单列（待补登记） | [01](wardrobe-rain/xiaole-wardrobe-rain-01.json) · [02 比例原始回图](wardrobe-rain/xiaole-wardrobe-rain-02-proportion.json) · [03 比例修订合成记录](wardrobe-rain/xiaole-wardrobe-rain-03.json) |
 | `WARDROBE-WINTER-PINE-01` | 未单列（待补登记） | [01](wardrobe-winter/xiaole-wardrobe-winter-01.json) · [02](wardrobe-winter/xiaole-wardrobe-winter-02.json) · [03](wardrobe-winter/xiaole-wardrobe-winter-03.json) |
 | `WARDROBE-FESTIVAL-STARS-01` | 未单列（待补登记） | [01](wardrobe-festival/xiaole-wardrobe-festival-01.json) · [02](wardrobe-festival/xiaole-wardrobe-festival-02.json) · [03](wardrobe-festival/xiaole-wardrobe-festival-03.json) · [04 比例原始回图](wardrobe-festival/xiaole-wardrobe-festival-04-proportion.json) · [05 比例修订合成记录](wardrobe-festival/xiaole-wardrobe-festival-05.json) |
@@ -56,7 +56,7 @@
 
 | 款式 | 服装参考 | 试穿实看 |
 | --- | --- | --- |
-| 夏装 | [柑橘短袖、墨青短裤、包头凉鞋](wardrobe-summer/wardrobe-summer-reference.png) | [原图](wardrobe-summer/xiaole-wardrobe-summer-01.png)的衣着与两只鞋袜通过视觉复核，保留为候选。 |
+| 夏装 | [柑橘短袖、墨青短裤、包头凉鞋](wardrobe-summer/wardrobe-summer-reference.png) | [比例修订候选 02](wardrobe-summer/xiaole-wardrobe-summer-02-proportion.png)对照正式全身原画，局部调整上身、肩线与腿段。头脸、柑橘图案和右栏平铺沿用原画像素。[原图](wardrobe-summer/xiaole-wardrobe-summer-01.png)及[旧姿势的试穿分层](wardrobe-summer/worn-layers-v1/README.md)随档保留。 |
 | 雨装 | [黄色连帽雨衣、深青雨靴](wardrobe-rain/wardrobe-rain-reference.png) | [原图](wardrobe-rain/xiaole-wardrobe-rain-01.png)的衣着与两只雨靴通过视觉复核，保留为候选。 |
 | 冬装 | [松针绿外套、砖红围巾、手套和冬鞋](wardrobe-winter/wardrobe-winter-reference.png) | [原图](wardrobe-winter/xiaole-wardrobe-winter-01.png)两只试穿鞋只画出鞋口。[修订候选](wardrobe-winter/xiaole-wardrobe-winter-02.png)用右栏相同款式补齐双鞋，并修整鞋口及落地阴影。 |
 | 生日装 | [彩星短衬衫、麦芽色背带短裤](wardrobe-festival/wardrobe-festival-reference.png) | [原图](wardrobe-festival/xiaole-wardrobe-festival-01.png)缺一只试穿鞋。[修订候选](wardrobe-festival/xiaole-wardrobe-festival-02.png)补齐画面左侧的米白搭扣鞋，保留原有另一只鞋。 |

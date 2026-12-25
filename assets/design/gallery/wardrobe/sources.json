@@ -45,6 +45,15 @@
         1664,
         2496
       ]
+    },
+    "summer-proportion": {
+      "source": "wardrobe-summer/xiaole-wardrobe-summer-02-proportion.png",
+      "crop_xyxy": [
+        55,
+        18,
+        1145,
+        1776
+      ]
     }
   }
 }

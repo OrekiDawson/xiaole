@@ -1,0 +1,68 @@
+{
+  "style_id": "WARDROBE-SUMMER-CITRUS-01",
+  "status": "身体比例修订静态候选，待标准全身比例参考确认",
+  "source": {
+    "repo_path": "assets/design/wardrobe/wardrobe-summer/xiaole-wardrobe-summer-01.png",
+    "sha256": "09788c300adbccfc4818e7624b5752f874950fa142bf38ee9ced4fbcde90f8fd"
+  },
+  "reference": {
+    "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+    "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+    "baseline_id": "HEAD-ARK55-01",
+    "measurement_path": "assets/design/baselines/HEAD-ARK55-01/body-proportion-measurements.json"
+  },
+  "output": {
+    "repo_path": "assets/design/wardrobe/wardrobe-summer/xiaole-wardrobe-summer-02-proportion.png",
+    "sha256": "24371a878ec831042d558689e2848e5ae540f37a680b7f3281ba0368f7d0f070",
+    "size_px": [
+      2368,
+      1776
+    ],
+    "bytes": 4928763
+  },
+  "method": "Pillow 8 像素网格逆向局部重采样。从肩袖略展、上衣下段延长，调整裤腿到大腿的衔接，鞋袜和接地影一起下移约 35 像素。沿左栏空白纸面渐收，头脸、右栏平铺及胸前柑橘图案所在的固定区域均与原稿逐像素一致。沿用原 Seedream 5.5 画稿，未调用新一轮生成。",
+  "landmarks": {
+    "convention": "可见主发团顶部到下颏及近侧鞋底，含鞋、不计细呆毛与投影。近似读数仅用于当前姿态比较。",
+    "source_y_px": [
+      145,
+      451,
+      1676
+    ],
+    "output_y_px": [
+      145,
+      451,
+      1711
+    ],
+    "output_ratio_approx": 5.12
+  },
+  "preserved_pixel_regions_xyxy": [
+    [
+      0,
+      0,
+      2368,
+      480
+    ],
+    [
+      475,
+      480,
+      650,
+      655
+    ],
+    [
+      1160,
+      0,
+      2368,
+      1776
+    ]
+  ],
+  "review": {
+    "status": "静态候选实看通过",
+    "independent_y_px": [
+      145,
+      453,
+      1713
+    ],
+    "independent_ratio_approx": 5.09,
+    "notes": "独立看全图与局部后，肩袖、前臂、膝腿及鞋底落地连续，头脸和右栏与旧稿一致。约 5.1 头身，仍保留童稚面容与原有水粉质感。候选可归档，待标准全身比例参考确认后按统一口径复核。"
+  }
+}
