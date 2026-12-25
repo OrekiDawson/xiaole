@@ -1,0 +1,26 @@
+# 小乐（Xiaole）品牌迁移：仓库与技术兼容性记录（2026-12-25）
+
+> 任务 `t1nml2`，负责人听雨（dsh-2）。本记录只覆盖仓库更名与技术兼容，不替代角色规范、README 主笔或美术设计；历史版本、发布标题、旧包内名称均按原样保留。
+
+## 一、已完成
+
+- **GitHub 仓库更名**：`OrekiDawson/deepy-boy` → **`OrekiDawson/xiaole`**（私有仓库，默认分支仍 `master`）。仓库描述改为：“小乐（Xiaole）——原创儿童绘本角色：童年、快乐、好奇心与陪伴。记录角色设定、绘本水粉美术与可复用动画资产。”
+- **主分支与本地 remote**：更名时 `master` 为 `2371876b45d652344307d16226718f53e2c740a9`；当前主仓库 `origin` 为 `https://github.com/OrekiDawson/xiaole.git`。`git fetch origin master`、`git push --dry-run origin master` 均通过；同仓链接的本地 worktree 共用此 remote 配置。本地工作目录名 `deepy-boy-companion` 未改，避免断开各工作树路径。
+- **旧路径与下载入口**：
+  - `gh api repos/OrekiDawson/deepy-boy --jq .full_name` 返回 `OrekiDawson/xiaole`；仓库级旧 slug 正常重定向。
+  - 用旧 slug 执行 `gh release download v1.2.0-rc.1 -R OrekiDawson/deepy-boy -p xiaojingtong-live2d-1.2.0-rc.1.zip` 成功；下载得到 **722,337 B**，SHA-256 **973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8**，与发布记录一致。
+- **保留的历史与发行**：三个 Release（`v1.0.0`、`v1.1.0-rc.1`、`v1.2.0-rc.1`）及其标题、附件、digest、tag 对象均保留；默认分支与全部远端分支保留。远端 tag 仍为 `v1.0.0` → `ba5f73848fb24445319addb62a312a5ef31a5bcb`、`v1.1.0-rc.1` → `54c123505d4f13b0822a2012ba660c1e3a5d93ea`（其指向对象 `b3255b9572a27fe5135232d5b9032d75aa24985a`）、`v1.2.0-rc.1` → `5eea3b060313bf09ddce4968de709bde00d7fe71`（其指向提交 `fe053f3d8fb8ba560c3d932b670fd73176d28e07`）。未改写 Git 历史、标签、旧 Release 名或附件。
+
+## 二、宿主兼容性（源码级，DSH Go v2.3.3 `da15c4d81b3c56b58c070838898fcb7a3df33d73`）
+
+- DSH Go 上游 `app/`、`packages/`、`docs/` 内没有本项目的旧品牌名或旧仓库名命中；本次不需要修改 DSH Go 核心。
+- **像素桌宠（`pack.json`）**：当前已发布 v1.0.0 的 `id` 为 `xiaojingtong`、`name` 为 `小鲸童 Deepy Boy`。宿主 `app/lib/pets/pet_library.dart` 以 `id` 建目录：同 `id` 的导入会替换现有宠物，不同 `id` 会成为独立宠物。因此旧包与旧 `id` 保持原字节；未来小乐新像素包应使用新的 `id`/`name` 作为独立新包，不覆盖已安装旧版。旧安装仍显示旧显示名，属于历史包的正常表现。
+- **Live2D 伙伴包（`character/character.json`）**：已发布的 `v1.1.0-rc.1` 与 `v1.2.0-rc.1` 的 `name` / `source` 为旧名 / `https://github.com/OrekiDawson/deepy-boy`。宿主 `app/lib/companion/companion_pack.dart` 的 `CompanionCharacter.fromJson` 只把 `name`、`author`、`license`、`source`、`lines` 当显示元数据；角色身份键来自本地随机 `local:…`（`.companion-character.json`）或工坊回执，而不是 `name`、`source` 或文件名。不同角色装在 shelf 保留。因此新小乐 Live2D 包可换新的显示名与来源 URL，旧已安装角色与旧包不会被改坏或覆盖；旧 URL 的 GitHub 重定向亦兼容旧包内 `source`。
+- 旧包中的 `deepy-boy.model3.json`、`deepy-boy.moc3`、`xiaojingtong` 目录和旧包文件名均是已发布内容的组成部分，**不改名**。`tools/pixel/build_pet.py`、`tests/live2d/pack_check.py`、`tests/live2d/motion_pack_check.cjs`、`source/live2d` 生成器等保留旧名，用于复现已冻结的 v1.x 历史包，不能通过改这些脚本生成“换名为小乐”的旧包。仓库当前没有 GitHub Actions、CI 或通用发布流水线；没有其他“构建配置”需要改名。
+- 新版 Live2D / 像素包尚无最终品牌版素材，因此没有在本卡创建或发布任何 xiaole 包；新版生成时应另用新包标识/版本目录/文件名并保留旧包，不覆盖 `dist` 历史附件。
+
+## 三、边界与未确认项
+
+- 文档（`docs/` 现行规范）、根 `README.md` 与 `AGENTS.md` 由文档负责人与 GPT 主笔分别迁移；本卡不并行修改，以免同文件冲突。
+- 旧显示名、旧角色 ID、旧文件名和旧 URL 的保留是**兼容策略**，不是继续使用旧品牌作现行名称；新版素材包、新安装名称及技术标识在宿主兼容性研究（`thyn73`）与新版素材完成后再切换。
+- 本卡仅做源码级核对，未在桌面或手机 DSH Go 中执行新包安装、卸载或旧已安装角色的运行态迁移测试；`dsh` 的 `thyn73` 宿主兼容性研究作为并行补充，尚待其最终回执。未改 DSH Go 核心，未启动独立应用，未重新设计角色或替换任何鲸鱼胸章。
