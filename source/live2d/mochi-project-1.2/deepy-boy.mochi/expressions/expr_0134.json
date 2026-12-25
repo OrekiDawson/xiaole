@@ -1,0 +1,29 @@
+{
+  "kind": "expression",
+  "uid": "expr_0134",
+  "name": "puzzled",
+  "fadeIn": 0.22,
+  "fadeOut": 0.28,
+  "entries": [
+    {
+      "parameter": "param_0116",
+      "value": -0.55,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0117",
+      "value": 0.72,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0118",
+      "value": -0.35,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0120",
+      "value": 0.6,
+      "blend": "Overwrite"
+    }
+  ]
+}

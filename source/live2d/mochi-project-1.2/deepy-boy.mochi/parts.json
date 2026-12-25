@@ -1,0 +1,30 @@
+{
+  "parts": [
+    {
+      "kind": "part",
+      "uid": "part_0001",
+      "exportId": "Part_deepy_boy",
+      "name": "deepy-boy",
+      "parent": null,
+      "children": ["mesh_0003", "mesh_0005", "mesh_0007", "mesh_0009", "mesh_0011", "mesh_0013", "mesh_0015", "mesh_0017", "mesh_0019", "mesh_0021", "mesh_0023", "mesh_0025", "mesh_0027", "mesh_0029", "mesh_0031", "mesh_0033", "mesh_0035", "mesh_0037", "mesh_0039", "mesh_0041", "mesh_0043", "mesh_0045", "mesh_0047", "mesh_0049", "mesh_0051", "mesh_0053", "mesh_0055", "mesh_0057", "mesh_0059", "mesh_0061", "mesh_0063", "mesh_0065", "mesh_0067", "mesh_0069", "mesh_0071", "mesh_0073", "mesh_0075", "mesh_0077", "mesh_0079", "mesh_0081", "mesh_0083", "mesh_0085", "mesh_0087", "mesh_0089", "mesh_0091", "mesh_0093", "mesh_0095", "mesh_0097", "mesh_0099", "mesh_0101"],
+      "visibleAtStart": true,
+      "enabled": true,
+      "sortingScope": "inherit",
+      "guide": false,
+      "offscreen": null,
+      "rig": {
+        "bindings": [],
+        "keyforms": [
+          {
+            "authored": true,
+            "drawOrder": 500,
+            "opacity": 1,
+            "multiply": [1, 1, 1],
+            "screen": [0, 0, 0]
+          }
+        ]
+      },
+      "blendShapes": []
+    }
+  ]
+}

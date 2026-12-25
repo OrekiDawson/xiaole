@@ -1,0 +1,73 @@
+{
+  "kind": "rotation",
+  "uid": "rot_0130",
+  "exportId": "Rotation_UpperWave",
+  "name": "Rotation_UpperWave",
+  "part": null,
+  "parent": "rot_0122",
+  "enabled": true,
+  "baseAngle": 0,
+  "rig": {
+    "bindings": [
+      {
+        "parameter": "param_0121",
+        "keys": [0, 1]
+      },
+      {
+        "parameter": "param_0138",
+        "keys": [0, 1]
+      }
+    ],
+    "keyforms": [
+      {
+        "authored": true,
+        "angle": 0,
+        "originX": 194,
+        "originY": -493,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      },
+      {
+        "authored": true,
+        "angle": -46,
+        "originX": 194,
+        "originY": -493,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      },
+      {
+        "authored": true,
+        "angle": -15.68,
+        "originX": 194,
+        "originY": -493,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      },
+      {
+        "authored": true,
+        "angle": -22.58,
+        "originX": 194,
+        "originY": -493,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      }
+    ]
+  },
+  "blendShapes": []
+}

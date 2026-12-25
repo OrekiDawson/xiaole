@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "name": "小鲸童 Deepy Boy",
+  "model": "deepy-boy.model3.json",
+  "author": "流萤（美术）、扶摇（Live2D 绑定）",
+  "license": "项目授权内私有测试；不授权公开再分发",
+  "source": "https://github.com/OrekiDawson/deepy-boy",
+  "framing": { "zoom": 0.86, "y": 0 },
+  "mark": [0.34, 0.72],
+  "zones": [
+    { "id": "head", "from": 0.045, "to": 0.235, "xFrom": -0.29, "xTo": 0.29 },
+    { "id": "face", "from": 0.235, "to": 0.365, "xFrom": -0.30, "xTo": 0.30 },
+    { "id": "body", "from": 0.365, "to": 0.715, "xFrom": -0.34, "xTo": 0.34 },
+    { "id": "legs", "from": 0.715, "to": 0.93, "xFrom": -0.25, "xTo": 0.25 }
+  ],
+  "emotions": {
+    "happy": { "expression": "cheerful" },
+    "shy": { "expression": "bashful" },
+    "confused": { "expression": "puzzled" }
+  },
+  "actions": {
+    "wave": {
+      "ms": 2100,
+      "tracks": {
+        "ParamWaveArm": [[0, 0], [0.214, 1], [0.362, 0.66], [0.476, 1], [0.581, 0.72], [0.7, 0.95], [1, 0]]
+      }
+    }
+  }
+}

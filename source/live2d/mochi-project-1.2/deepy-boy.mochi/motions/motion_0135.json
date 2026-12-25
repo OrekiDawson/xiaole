@@ -1,0 +1,28 @@
+{
+  "kind": "motion",
+  "uid": "motion_0135",
+  "name": "wave_hello",
+  "group": "wave_hello",
+  "duration": 2.1,
+  "fps": 30,
+  "loop": false,
+  "restrictedBeziers": false,
+  "fadeIn": 0.2,
+  "fadeOut": 0.24,
+  "curves": [
+    {
+      "target": "parameter",
+      "model": null,
+      "object": "param_0121",
+      "fadeIn": null,
+      "fadeOut": null,
+      "segments": [0, 0, 0, 0.45, 1, 0, 0.76, 0.66, 0, 1, 1, 0, 1.22, 0.72, 0, 1.47, 0.95, 0, 2.1, 0],
+      "auto": []
+    }
+  ],
+  "events": [],
+  "sound": null,
+  "motionSync": null,
+  "workArea": null,
+  "markers": []
+}

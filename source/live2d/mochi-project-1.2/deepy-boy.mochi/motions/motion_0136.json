@@ -1,0 +1,55 @@
+{
+  "kind": "motion",
+  "uid": "motion_0136",
+  "name": "work_focus",
+  "group": "work_focus",
+  "duration": 2.5,
+  "fps": 30,
+  "loop": false,
+  "restrictedBeziers": false,
+  "fadeIn": 0.2,
+  "fadeOut": 0.24,
+  "curves": [
+    {
+      "target": "parameter",
+      "model": null,
+      "object": "param_0107",
+      "fadeIn": null,
+      "fadeOut": null,
+      "segments": [0, 0, 0, 0.55, -17, 0, 1.32, -17, 0, 1.7, 7, 0, 1.94, -6, 0, 2.5, 0],
+      "auto": []
+    },
+    {
+      "target": "parameter",
+      "model": null,
+      "object": "param_0102",
+      "fadeIn": null,
+      "fadeOut": null,
+      "segments": [0, 0, 0, 0.55, -12, 0, 1.32, -9, 0, 2.5, 0],
+      "auto": []
+    },
+    {
+      "target": "parameter",
+      "model": null,
+      "object": "param_0117",
+      "fadeIn": null,
+      "fadeOut": null,
+      "segments": [0, 0, 0, 0.55, 0.45, 0, 1.32, 0.45, 0, 2.5, 0],
+      "auto": []
+    },
+    {
+      "target": "parameter",
+      "model": null,
+      "object": "param_0138",
+      "fadeIn": null,
+      "fadeOut": null,
+      "segments": [0, 0, 0, 0.55, 1, 0, 1.91, 1, 0, 2.5, 0],
+      "auto": []
+    }
+  ],
+  "events": [],
+  "sound": null,
+  "motionSync": null,
+  "workArea": null,
+  "markers": []
+}
