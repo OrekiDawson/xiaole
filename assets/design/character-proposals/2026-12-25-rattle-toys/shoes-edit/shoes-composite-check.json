@@ -1,0 +1,14 @@
+{
+  "crop_xyxy": [
+    590,
+    1790,
+    1390,
+    2350
+  ],
+  "resize_filter": "LANCZOS",
+  "mask_erosion_width_px": 17,
+  "mask_blur_radius_px": 5,
+  "outside_pixels": 3966282,
+  "changed_outside": 0,
+  "composite_sha256": "6749416bd6fae2eab15af5d98b0e1052125f9f4154cb990d3c5039c9bf1c23a9"
+}

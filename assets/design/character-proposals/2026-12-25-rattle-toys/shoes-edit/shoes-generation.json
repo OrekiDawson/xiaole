@@ -1,0 +1,44 @@
+{
+  "created_at_utc": "2026-12-25T03:13:38.489480+00:00",
+  "provider": "KimiArena",
+  "endpoint": "/images/edits",
+  "request": {
+    "model": "gpt-image-2",
+    "prompt": "图 1：局部编辑目标。\n图 2：唯一正式角色身份与绘本画风基准。\n图 3：道具结构参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 2 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n改动：只编辑第一张横向鞋袜裁片。参照图 2 正式原画的运动鞋和袜子，将图 1 画面左侧裸足补为完整闭口蓝白系带运动鞋，画面右侧鞋头改成完全包住脚趾的同款鞋。两只有相同蓝白条纹的白袜和完整鞋带、鞋头、鞋底。双脚位置、地面接触、原图视角保持。用柔和绘本笔触描绘两侧鞋，鞋跟稳稳贴地。\n保留：沿用第一张图精确构图和边界，原样保留上方小腿、背景、落影走向及桌腿。第三张完整插画仅供核对道具与坐标，不重画人物上半身，不输出整张图。只输出与第一张相同构图和裁切的横向鞋袜小图。",
+    "size": "auto",
+    "output_format": "png",
+    "quality": "high",
+    "n": 1
+  },
+  "references": [
+    {
+      "role": "edit",
+      "filename": "shoes-input.png",
+      "repo_path": "assets/design/character-proposals/2026-12-25-rattle-toys/shoes-edit/shoes-input.png",
+      "sha256": "85818927d9011aa466d417c97963af14749a49e0050acab20ee2683403de784c",
+      "bytes": 537407
+    },
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "prop",
+      "filename": "xiaojingtong-rattle-toys-01.png",
+      "repo_path": "assets/design/character-proposals/2026-12-25-rattle-toys/xiaojingtong-rattle-toys-01.png",
+      "sha256": "22117e5939c35af523bcd405e6ed0509e063e30e068fcef3b9b366f7eca308e6",
+      "bytes": 5527066
+    }
+  ],
+  "output": {
+    "width": 1500,
+    "height": 1049,
+    "bytes": 2298165,
+    "sha256": "24aa9ebccaa81dd39f791992b21d812dec41d6a5f7b886e55820120e467f0ef5"
+  }
+}
