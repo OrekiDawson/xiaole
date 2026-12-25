@@ -12,6 +12,12 @@
 - 性格：活泼、阳光、好奇、亲切，乐于陪伴用户；喜欢唱歌、听儿歌、玩玩具和探索新鲜事物。
 - 年龄感：自然、阳光、活泼、天真，具有鲜明的童稚感；脸型、五官及面部视觉年龄约 7～8 岁。视觉上稍显年轻是用户明确认可的童稚化特色，不是缺陷；不刻意成人化或提高视觉年龄。服装与道具场景均按约 5～7 岁儿童童趣服饰审美与 140 cm 身高尺度设计；角色年龄、容貌、着装和兴趣是独立的艺术设计维度，不要求机械对应同一年龄段。 娱乐兴趣偏好的具体定位见第三节“长期兴趣设定”（以当代中国 5 岁左右儿童的兴趣为主要创作参考）。
 
+### 正式全身原画
+
+<p><a href="../assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png"><img src="../assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png" alt="身穿蓝白运动夹克、深蓝短裤和条纹袜的小鲸童站着捧书" width="430"></a></p>
+
+**正式角色原画。** 以自然站姿核对头身、肩宽和腿长，场景尺标采用设定的赤足身高 140 厘米。图中可见蓝白拼色、鲸鱼胸章、短裤、条纹袜与运动鞋。童趣来自衣服的拼色、宽松剪裁和小徽章。点图可查看高清原件。
+
 ### 年龄感与童稚化美术规范（2026-12-25 用户明确）
 
 - 正式设定：性别男孩；实际年龄约 10～11 岁；自然站立、赤足身高 140 cm；身体发育接近 10 岁中国男孩；脸型、五官及面部视觉年龄约 7～8 岁；全身着装风格约为 5～7 岁儿童的童趣服饰；整体气质自然、阳光、活泼、天真，具有鲜明的童稚感。
@@ -43,6 +49,10 @@
 - **不再针对已确认的头部形象进行重新设计，也不得以提高年龄感、减少卡通化或追求写实比例为由擅自修改。**
 
 后续生图优先采用原画参考图编辑，确保不同表情、姿态、服装及游乐场景中的人物形象一致。允许根据动作需要自然改变表情、视线、头部朝向及头发摆动，但不得改变角色的基本容貌。Live2D 分层、模型绑定及像素桌宠制作均以该头部基准为准，在不同表现形式下尽可能保留角色辨识度。本次确认针对整个头部形象，其他尚未确认的设计内容继续推进，不代表其他设计自动通过。
+
+<p><a href="../assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png"><img src="../assets/design/baselines/HEAD-ARK55-01/head-detail.webp" alt="正式原画的面部特写，显示小呆毛、短发、圆润的脸颊和自然微笑" width="360"></a></p>
+
+**正式头部基准的原图裁切。** 核对发际线、耳朵、眉眼间距和嘴角。坐姿、低头或侧看时，可以按视角和表情改变这些特征的可见程度。
 
 ### 服装设计（2026-12-25 用户明确）
 
@@ -91,6 +101,12 @@
 - 电机、减速机构、偏心轮、曲柄/连杆等必须是为实现摇摆功能而存在的真实传动路径，不能仅为体现机械感而添加；安全防护罩可以透明或半透明，但不得遮住关键连接，也不能用透明罩掩盖不合理的悬空或错误连接。
 - **D2 方案因摇摇车机械结构未通过用户确认，已退出首轮初选。** 保留其角色美术、配色与童趣表达成果，重点修正摇摇车机械结构，不必推倒现有角色重来。
 
+### 水粉骑乘稿与结构参考
+
+<p><a href="https://github.com/OrekiDawson/deepy-boy/blob/5263787bfbe4d4ec915b69548dfccf2ca3d0d768/assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-gouache-upgrade/review/kiddie-ride-gouache-ride-01-full.png"><img src="https://github.com/OrekiDawson/deepy-boy/blob/5263787bfbe4d4ec915b69548dfccf2ca3d0d768/assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-gouache-upgrade/review/kiddie-ride-gouache-ride-01-full.png?raw=true" alt="小鲸童坐在青绿色鲸鱼摇摇车上，双手握方向盘，双脚落在踏板位置" width="500"></a></p>
+
+**已通过独立看图的分层画源。** 对照座面、握盘和脚踏位置。进入绑定前还需补齐遮挡层，车身随动按[新版机构校样](KIDDIE-RIDE.md#四动态预览与验收)确定。[分层画源交付说明](https://github.com/OrekiDawson/deepy-boy/blob/5263787bfbe4d4ec915b69548dfccf2ca3d0d768/assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-gouache-upgrade/README.md) · [历史 R2 多视角与完整运动预览](../assets/design/kiddie-ride/experiments/2026-12-25-d2-motion-study/README.md)
+
 ### 摇摇车的当前机制边界（DSH Go 2.3.3）
 
 以下边界用于让静态设计与后续实现提前对齐；摇摇车不能因此取消，须在支持的机制内完整呈现“小鲸童 + 专属摇摇车”。
@@ -103,6 +119,24 @@
 ## 四、动作与童趣元素
 
 保留现有工作状态及交互动作；可围绕音乐与童年生活适当融入：戴耳机开心地听儿歌、捧歌谱唱歌、随音乐摇摆或拍手、活泼地做广播体操、玩玩具、看绘本、打瞌睡、完成任务后欢呼。除摇摇车外，这些是创作方向，不要求机械地全部实现，根据实际支持的动画机制自主选择。摇摇车互动动画属于正式交付范围，应按本文第三节的要求落实。
+
+### 关键姿势与无声预演
+
+下列样例用于比对姿势、接触和节奏，处于绘本分层与动作预演阶段。点图可查看原始 GIF。[Live2D 绑定与移动端验收](verification/LIVE2D-ACCEPTANCE.md)
+
+**读谱、抬眼、轻唱。** 让书页停稳，嘴型和眼神各自完成过渡。[关键姿势图](https://github.com/OrekiDawson/deepy-boy/blob/a97c06b93d631c8140470a788e6da20f00a0f904/assets/design/character-proposals/2026-12-25-songbook-actions-refined/review/key-poses.png)
+
+<p><a href="https://github.com/OrekiDawson/deepy-boy/blob/a97c06b93d631c8140470a788e6da20f00a0f904/assets/design/character-proposals/2026-12-25-songbook-actions-refined/review/read-look-sing.gif"><img src="https://github.com/OrekiDawson/deepy-boy/blob/a97c06b93d631c8140470a788e6da20f00a0f904/assets/design/character-proposals/2026-12-25-songbook-actions-refined/review/read-look-sing.gif?raw=true" alt="读谱、抬眼和无声哼唱的 11.2 秒预演" width="390"></a></p>
+
+**拍手与踏步。** 双脚平放起步，抬踵准备、合掌、分掌，最后由后跟过渡到全掌承重。[五个姿势与落脚校样](https://github.com/OrekiDawson/deepy-boy/blob/c194630c62e1261bde4c9eba5b9cdabc76213e96/assets/design/character-proposals/2026-12-25-clap-hop-actions-v3/review/clap-check.png)
+
+<p><a href="https://github.com/OrekiDawson/deepy-boy/blob/c194630c62e1261bde4c9eba5b9cdabc76213e96/assets/design/character-proposals/2026-12-25-clap-hop-actions-v3/review/clap-step.gif"><img src="https://github.com/OrekiDawson/deepy-boy/blob/c194630c62e1261bde4c9eba5b9cdabc76213e96/assets/design/character-proposals/2026-12-25-clap-hop-actions-v3/review/clap-step.gif?raw=true" alt="拍手踏步三秒预演，从双脚平放经抬踵、合掌和落跟返回全掌承重" width="390"></a></p>
+
+**开心蹦跳。** 观察屈膝、腾空和落地的顺序。现有交叉淡化仍有叠影，起跳脚跟与收势还待细修。[腾空定帧](../assets/design/gallery/happy-hop.webp) · [蹦跳预演](https://github.com/OrekiDawson/deepy-boy/blob/c194630c62e1261bde4c9eba5b9cdabc76213e96/assets/design/character-proposals/2026-12-25-clap-hop-actions-v3/review/happy-hop.gif) · [关键姿势校样](https://github.com/OrekiDawson/deepy-boy/blob/c194630c62e1261bde4c9eba5b9cdabc76213e96/assets/design/character-proposals/2026-12-25-clap-hop-actions-v3/review/hop-check.png)
+
+**木火车。** 看食指接触车顶、车轮沿轨往返。此预演沿用原静态场景，家具局部修订后应同步换源。[家具美术基准](FURNITURE-STYLE.md)
+
+<p><a href="https://github.com/OrekiDawson/deepy-boy/blob/93f2325dc67f453177e4ad68ead5392b583ff316/assets/design/character-proposals/2026-12-25-toy-train/push-v1/toy-train-push.gif"><img src="https://github.com/OrekiDawson/deepy-boy/blob/93f2325dc67f453177e4ad68ead5392b583ff316/assets/design/character-proposals/2026-12-25-toy-train/push-v1/toy-train-push.gif?raw=true" alt="食指推动车顶，木火车沿轨道向前并返回的局部预演" width="555"></a></p>
 
 ## 五、四 Agent 协作、Seedream 5.5 Python 生图与美术审阅
 
