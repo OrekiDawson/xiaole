@@ -282,5 +282,7 @@
       ]
     }
   ],
-  "strike_point_note": "Each plate records strike_point_source_px/strike_point_local_px (same point as the plate mask center) used as the silent mallet contact target: the mallet head_lower_contour is aligned to it without rotating the mallet. If a mallet is rotated in a later animation, recompute the contact point from the rotated head outer edge."
+  "strike_point_note": "Each plate records strike_point_source_px/strike_point_local_px (same point as the plate mask center) used as the silent mallet contact target: the mallet head_lower_contour is aligned to it without rotating the mallet. If a mallet is rotated in a later animation, recompute the contact point from the rotated head outer edge.",
+  "status": "historical-old-horizontal-01",
+  "current_asset": "vertical 02b reference-aligned candidate (main 6e666d2); these old-horizontal layers are historical only"
 }

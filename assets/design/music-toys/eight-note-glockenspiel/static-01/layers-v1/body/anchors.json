@@ -40,5 +40,7 @@
     "plates": "../plates/anchors.json",
     "mallets": "../mallets/anchors.json",
     "previs": "../previs/verification.json"
-  }
+  },
+  "status": "historical-old-horizontal-01",
+  "current_asset": "vertical 02b reference-aligned candidate (main 6e666d2); these old-horizontal layers are historical only"
 }
