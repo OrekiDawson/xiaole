@@ -1,9 +1,9 @@
 {
   "asset": "eight-note-glockenspiel",
   "purpose": "technical silent mallet contact/rebound previs; not final character animation and not audio implementation",
-  "source": "../../旧横式01/eight-note-glockenspiel-01.png",
+  "source": "../../彩虹八音琴-旧横式01.png",
   "source_sha256": "2b921cd2be7c837db7b062a56be5022af3b368c82e4c7e7e573d4254745d238f",
-  "body": "../../旧横式01-空琴体修订/eight-note-glockenspiel-empty-body-01.png",
+  "body": "../../彩虹八音琴-旧横式01-空琴体修订.png",
   "body_sha256": "9f320a63b058ffedae8e8df345b33442aa5ae3d07bc715153d9fafc8f50c43de",
   "body_note": "GPT Image clean empty-body candidate 9ba8c5a; the technical previs now uses this clean body/paper/shadow, not the earlier temporary reconstruction. The separate transparent body layer is in ../琴体/.",
   "fps": 24,

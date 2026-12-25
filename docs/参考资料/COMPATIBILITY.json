@@ -62,7 +62,7 @@
   "live2dCompanion": {
     "status": "not-produced",
     "requiredPaths": ["character/character.json", "character/*.model3.json", "character/*.moc3", "character textures", "runtime/"],
-    "designSourceDrafts": "创作归档/旧版像素桌宠矢量稿/ (7 original SVG + ASSET-NOTES.md; CC0-1.0; NOT importable; early drafts, final look is the pixel pet)",
+    "designSourceDrafts": "创作归档/旧版像素桌宠矢量稿/ (7 original SVG + 旧版像素桌宠矢量稿-说明.md; CC0-1.0; NOT importable; early drafts, final look is the pixel pet)",
     "note": "No compiled Live2D model could be produced without Cubism tooling; no .moc3 was fabricated or renamed."
   },
   "appImportVerification": {
