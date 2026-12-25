@@ -13,30 +13,32 @@ from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 FPS = 20
-LOOP_TIME = 2.10
-LOOP_DISTANCE = 48 * math.pi
-BASE_SPEED = 56
-PUSH_END = 0.72
-RECOVER_END = 1.18
-GLIDE_END = 1.85
-PEAK_SPEED = (LOOP_DISTANCE - BASE_SPEED * 0.945) / 1.155
+LOOP_TIME = 3.0
+LOOP_DISTANCE = 144 * math.pi
+BASE_SPEED = 129.5
+PUSH_END = 0.5
+RECOVER_END = 0.9
+GLIDE_END = 2.4
+# Each eased speed segment integrates to the mean of its two endpoints.
+PEAK_SPEED = (LOOP_DISTANCE - BASE_SPEED * 1.6) / 1.4
 LOOP_SPEED = [(0, BASE_SPEED), (PUSH_END, PEAK_SPEED), (RECOVER_END, PEAK_SPEED),
               (GLIDE_END, BASE_SPEED), (LOOP_TIME, BASE_SPEED)]
-FULL_SPEED = [(0, 0), (0.40, 0), (1.32, BASE_SPEED), (2.35, BASE_SPEED),
-              (3.07, PEAK_SPEED), (3.53, PEAK_SPEED), (4.20, BASE_SPEED),
-              (5.25, 0), (6.10, 0)]
+FULL_SPEED = [(0, 0), (PUSH_END, 135), (RECOVER_END, 135), (2.8, 123),
+              (3.4, 0), (4.2, 0)]
 FULL_TIME = FULL_SPEED[-1][0]
 DECK_Y = 10
 DECK_X = (16, 66)
 DECK_WIDTH = 13
-DECK_FOOT_X = 43
+DECK_FOOT_X = 50
 HANDLE_X, HANDLE_Y = 65, 84
-KICK_START_X = 52
+KICK_START_X = 43
 GLIDE_FOOT_X = 30
-GRIP_Z = 10
+FRONT_HALF_TRACK = 6.5
+SOLE_HALF_WIDTH = 3.5
+GRIP_Z = 15
 WHEELS = {
-    "front_left": (67, 6, -10, 6),
-    "front_right": (67, 6, 10, 6),
+    "front_left": (67, 6, -FRONT_HALF_TRACK, 6),
+    "front_right": (67, 6, FRONT_HALF_TRACK, 6),
     "rear": (12, 4, 0, 4),
 }
 THIGH = 38
@@ -85,64 +87,40 @@ def hermite(a, b, va, vb, u, duration):
             + (-2*u**3 + 3*u*u)*b + (u**3 - u*u)*duration*vb)
 
 
-def cycle_foot(t, travelled):
+def kick_foot(t, travelled, looping):
+    keys = LOOP_SPEED if looping else FULL_SPEED
     if t <= PUSH_END:
-        return KICK_START_X - travelled, 0.0, "ground"
+        rise = 48*ease(section(t, 0.16, PUSH_END))
+        return KICK_START_X - travelled, 0.0, 14.0, rise, "ground"
     if t < RECOVER_END:
         u = section(t, PUSH_END, RECOVER_END)
-        push_distance, end_speed = motion(LOOP_SPEED, PUSH_END)
-        return (hermite(KICK_START_X-push_distance, GLIDE_FOOT_X, -end_speed, 0, u, RECOVER_END-PUSH_END),
-                DECK_Y*ease(u) + 7*math.sin(math.pi*u)**2, "air")
+        push_distance, end_speed = motion(keys, PUSH_END)
+        x = hermite(KICK_START_X-push_distance, GLIDE_FOOT_X,
+                    -end_speed, 0, u, RECOVER_END-PUSH_END)
+        y = DECK_Y*ease(u) + 10*math.sin(math.pi*u)**2
+        # Lift the sole above the deck before crossing its near edge.
+        z = 14-11*ease(section(u, 0.35, 1))
+        return x, y, z, 48*(1-ease(u)), "air"
+    if not looping:
+        if t <= 3.4:
+            return GLIDE_FOOT_X, DECK_Y, 3.0, 0.0, "deck"
+        u = section(t, 3.4, 3.72)
+        return GLIDE_FOOT_X+12*ease(u), DECK_Y*(1-ease(u))+8*math.sin(math.pi*u)**2, 3+11*ease(section(u, 0, .60)), 0.0, "ground" if u == 1 else "air"
     if t <= GLIDE_END:
-        return float(GLIDE_FOOT_X), DECK_Y, "deck"
-    u = section(t, GLIDE_END, LOOP_TIME)
+        return GLIDE_FOOT_X, DECK_Y, 3.0, 0.0, "deck"
     if t == LOOP_TIME:
-        return float(KICK_START_X), 0.0, "ground"
-    return (hermite(GLIDE_FOOT_X, KICK_START_X, 0, -BASE_SPEED, u, LOOP_TIME-GLIDE_END),
-            DECK_Y*(1-ease(u)) + 5*math.sin(math.pi*u)**2, "air")
+        return KICK_START_X, 0.0, 14.0, 0.0, "ground"
+    u = section(t, GLIDE_END, LOOP_TIME)
+    x = hermite(GLIDE_FOOT_X, KICK_START_X, 0, -BASE_SPEED, u, LOOP_TIME-GLIDE_END)
+    z = 3+11*ease(section(u, 0, .60))
+    return x, DECK_Y*(1-ease(u))+8*math.sin(math.pi*u)**2, z, 0.0, "air"
 
 
-def sequence_foot(t, travelled):
-    if t <= 1.32:
-        return KICK_START_X - travelled, 0.0, "ground"
-    if t <= 1.80:
-        u = section(t, 1.32, 1.80)
-        last, _ = motion(FULL_SPEED, 1.32)
-        return (hermite(KICK_START_X-last, GLIDE_FOOT_X, -BASE_SPEED, 0, u, 0.48),
-                DECK_Y*ease(u) + 7*math.sin(math.pi*u)**2, "air")
-    if t < 2.35:
-        u = section(t, 1.80, 2.35)
-        return (hermite(GLIDE_FOOT_X, KICK_START_X, 0, -BASE_SPEED, u, 0.55),
-                DECK_Y*(1-ease(u)) + 5*math.sin(math.pi*u)**2, "air")
-    if t <= 4.20:
-        start, _ = motion(FULL_SPEED, 2.35)
-        return cycle_foot(min(GLIDE_END, t-2.35), travelled-start)
-    if t <= 5.25:
-        return float(GLIDE_FOOT_X), DECK_Y, "deck"
-    u = section(t, 5.25, 5.60)
-    return GLIDE_FOOT_X+20*ease(u), DECK_Y*(1-ease(u))+4*math.sin(math.pi*u)**2, "ground" if u == 1 else "air"
-
-
-def lateral_kick(t, looping):
-    if looping:
-        pickup = ease(section(t,PUSH_END,RECOVER_END))
-        extension = ease(section(t,GLIDE_END,LOOP_TIME))
-        return 14 - 11*pickup + 11*extension
-    if t <= 2.35:
-        pickup = ease(section(t,1.32,1.80))
-        extension = ease(section(t,1.80,2.35))
-        return 14 - 11*pickup + 11*extension
-    if t <= 4.20:
-        return lateral_kick(min(GLIDE_END,t-2.35),True)
-    return 3 + 11*ease(section(t,5.25,5.60))
-
-
-LOOP_HIP = [(0,(37,75)), (0.36,(38,70)), (0.72,(35,68)), (1.18,(36,76)),
-            (1.85,(37,75)), (2.10,(37,75))]
-FULL_HIP = [(0,(37,75)), (0.4,(37,75)), (0.88,(37,72)), (1.32,(36,69)),
-            (1.80,(36,75)), (2.35,(37,75)), (2.71,(38,70)), (3.07,(35,68)),
-            (3.53,(36,76)), (4.20,(37,75)), (4.82,(34,73)), (5.25,(36,74)),
-            (5.65,(37,75)), (6.10,(36,76))]
+LOOP_HIP = [(0,(37,72,10)), (.20,(36,66,14)), (.5,(21,55,17)),
+            (.60,(21,56,16)), (.72,(35,68,9)), (.9,(38,75,4)), (2.4,(38,75,3)), (3,(37,72,10))]
+FULL_HIP = [(0,(37,72,10)), (.25,(36,68,13)), (.5,(32,65,15)),
+            (.9,(38,75,4)), (2.8,(38,75,3)), (3.18,(34,70,-4)),
+            (3.4,(34,72,-3)), (3.72,(37,72,0)), (4.08,(39,74,0)), (4.2,(39,74,0))]
 
 
 def solve_joint(start, end, proximal, distal, bend):
@@ -160,17 +138,16 @@ def solve_joint(start, end, proximal, distal, bend):
 
 def pose(t, looping):
     travelled, speed = motion(LOOP_SPEED if looping else FULL_SPEED,t)
-    x, y = interpolate(LOOP_HIP if looping else FULL_HIP,t)
-    kick_x, kick_y, contact = cycle_foot(t,travelled) if looping else sequence_foot(t,travelled)
-    support = section(t,5.58,5.94) if not looping else 0
-    support_x = DECK_FOOT_X - 12*ease(support)
-    support_y = DECK_Y*(1-ease(support)) + 3*math.sin(math.pi*support)**2
+    x, y, lean = interpolate(LOOP_HIP if looping else FULL_HIP,t)
+    kick_x, kick_y, kick_z, heel_angle, contact = kick_foot(t,travelled,looping)
+    support = section(t,3.74,4.08) if not looping else 0
+    support_x = DECK_FOOT_X - 5*ease(support)
+    support_y = DECK_Y*(1-ease(support)) + 8*math.sin(math.pi*support)**2
     support_contact = "ground" if support == 1 else "deck" if support == 0 else "air"
-    support_z = -3 - 9*ease(support)
-    kick_z = lateral_kick(t,looping)
+    support_z = -2.5 - 11.5*ease(section(support, 0, .60))
 
-    shoulder_x = x + 12 + (75-y)*0.22
-    shoulder_y = y + 34 - (75-y)*0.10
+    shoulder_x = x + 34*math.sin(math.radians(lean))
+    shoulder_y = y + 34*math.cos(math.radians(lean))
     head = (shoulder_x+4,shoulder_y+17,0)
     points = {"pelvis": (x,y,0),"shoulders":(shoulder_x,shoulder_y,0),"head":head}
 
@@ -178,7 +155,12 @@ def pose(t, looping):
         ("support",support_z,support_x,support_y),("kick",kick_z,kick_x,kick_y)
     ):
         hip = (x,y,9 if side == "kick" else -7)
-        ankle = (sole_x-3,sole_y+6,z)
+        angle = math.radians(heel_angle) if side == "kick" else 0
+        # Rotate about the forward contact point, preserving the planted toe.
+        ankle = (sole_x+8-11*math.cos(angle)+6*math.sin(angle),
+                 sole_y+11*math.sin(angle)+6*math.cos(angle),z)
+        points[f"{side}_toe"] = (sole_x+8,sole_y,z)
+        points[f"{side}_heel"] = (sole_x+8-16*math.cos(angle),sole_y+16*math.sin(angle),z)
         points[f"{side}_hip"] = hip
         points[f"{side}_knee"] = solve_joint(hip,ankle,THIGH,SHIN,1)
         points[f"{side}_ankle"] = ankle
@@ -190,12 +172,20 @@ def pose(t, looping):
         points[f"{side}_elbow"] = solve_joint(shoulder,grip,UPPER_ARM,FOREARM,-1)
         points[f"{side}_grip"] = grip
 
+    speed_lag = (motion(LOOP_SPEED, (t-.10)%LOOP_TIME)[1] if looping
+                 else motion(FULL_SPEED, max(0,t-.10))[1])
+    lag = max(-1,min(1,(speed-speed_lag)/14))
+    points["hair_tip"] = (head[0]-6-3*lag,head[1]+3,1)
+    points["hem_tip"] = (x-6-2*lag,y-5,2)
+
     wheels = {name:{"center":(cx,r,z),"rotation_deg":math.degrees(travelled/r)}
               for name,(cx,r,z,_) in WHEELS.items()}
     return {
         "time_s": t, "world_x_cm": travelled, "speed_cm_s": speed,
         "ground_scroll_cm": -travelled, "local_points_xyz_cm":points,
         "feet":{"support":support_contact,"kick": contact}, "wheels":wheels,
+        "torso_lean_deg":lean, "expression": "focused" if t <= PUSH_END else
+                  "relaxed" if not looping and t >= 2.8 else "happy",
     }
 
 
@@ -207,6 +197,13 @@ def validate(loop,full):
             for leg in ("support","kick"):
                 sole = p[f"{leg}_sole"]
                 state = frame["feet"][leg]
+                heel, toe = p[f"{leg}_heel"], p[f"{leg}_toe"]
+                if (heel[0] < DECK_X[1] and toe[0] > DECK_X[0]
+                        and abs(sole[2]) < DECK_WIDTH/2 + SOLE_HALF_WIDTH):
+                    assert min(heel[1], toe[1]) >= DECK_Y-1e-8, (leg,frame)
+                if state == "ground":
+                    # Maintain lateral clearance from the near wheel centers.
+                    assert abs(sole[2])-SOLE_HALF_WIDTH > FRONT_HALF_TRACK
                 if state == "ground":
                     x = frame["world_x_cm"] + sole[0]
                     anchor = ground_start.setdefault(leg,(x,sole[2]))
@@ -214,8 +211,9 @@ def validate(loop,full):
                 else:
                     ground_start.pop(leg,None)
                     if state == "deck":
-                        assert DECK_X[0]<sole[0]<DECK_X[1] and abs(sole[1]-DECK_Y)<1e-8, (leg,frame)
-                        assert abs(sole[2])<DECK_WIDTH/2, (leg,frame)
+                        assert DECK_X[0]<=p[f"{leg}_heel"][0] and p[f"{leg}_toe"][0]<=DECK_X[1]
+                        assert abs(sole[1]-DECK_Y)<1e-8, (leg,frame)
+                        assert abs(sole[2])+SOLE_HALF_WIDTH<=DECK_WIDTH/2, (leg,frame)
                     else:
                         assert sole[1]>0, (leg,frame)
                 assert abs(math.dist(p[f"{leg}_hip"],p[f"{leg}_knee"])-THIGH)<1e-8
@@ -231,6 +229,10 @@ def validate(loop,full):
     assert math.isclose(loop[-1]["world_x_cm"],LOOP_DISTANCE,abs_tol=1e-8)
     assert loop[0]["speed_cm_s"] == loop[-1]["speed_cm_s"]
     assert loop[0]["local_points_xyz_cm"] == loop[-1]["local_points_xyz_cm"]
+    assert abs(loop[-1]["wheels"]["front_left"]["rotation_deg"]/360-12)<1e-8
+    assert abs(loop[-1]["wheels"]["rear"]["rotation_deg"]/360-18)<1e-8
+    assert WHEELS["front_right"][2]-WHEELS["front_left"][2]==13
+    assert full[-2]["feet"] == {"support":"ground","kick":"ground"}
     for name, (_,_,_,markers) in WHEELS.items():
         repeats = loop[-1]["wheels"][name]["rotation_deg"]*markers/360
         assert abs(repeats-round(repeats))<1e-8
@@ -281,15 +283,17 @@ def render(frame, camera_follows, scale, size, offset, index=None):
     p=frame["local_points_xyz_cm"]
 
     def foot(name,color):
-        sole = p[f"{name}_sole"]
-        sx,sy,sz = sole
+        sz = p[f"{name}_sole"][2]
         line((p[f"{name}_hip"],p[f"{name}_knee"],p[f"{name}_ankle"]),color,6)
         disk(p[f"{name}_knee"],3.1,"#b9d3d4",outline=INK)
+        heel, toe = p[f"{name}_heel"], p[f"{name}_toe"]
         draw.polygon([project(point) for point in (
-            (sx-8,sy,sz),(sx+9,sy,sz),(sx+8,sy+3,sz),(sx-5,sy+5,sz)
+            heel,toe,(toe[0]-1,toe[1]+3,sz),(heel[0]+2,heel[1]+5,sz)
         )],fill=color,outline=INK)
-        if frame["feet"][name] != "air":
-            line(((sx-4,sy,sz),(sx+5,sy,sz)),TERRACOTTA,1.2)
+        if frame["feet"][name] == "ground":
+            disk(toe,1.1,TERRACOTTA)
+        elif frame["feet"][name] == "deck":
+            line((heel,toe),TERRACOTTA,.8)
 
     wheel("front_left")
     foot("support","#73869a")
@@ -298,8 +302,8 @@ def render(frame, camera_follows, scale, size, offset, index=None):
         (DECK_X[0],-DECK_WIDTH/2),(DECK_X[1],-DECK_WIDTH/2),
         (DECK_X[1],DECK_WIDTH/2),(DECK_X[0],DECK_WIDTH/2),
     )],fill=TEAL)
-    line(((67,19,0),(67,6,10)),TEAL,2.6)
-    line(((67,19,0),(67,6,-10)),TEAL,2.6)
+    line(((67,19,0),(67,6,FRONT_HALF_TRACK)),TEAL,2.6)
+    line(((67,19,0),(67,6,-FRONT_HALF_TRACK)),TEAL,2.6)
     line(((HANDLE_X,HANDLE_Y,-GRIP_Z),(HANDLE_X,HANDLE_Y,GRIP_Z)),INK,2.4)
     wheel("rear")
     wheel("front_right")
@@ -314,6 +318,10 @@ def render(frame, camera_follows, scale, size, offset, index=None):
     line((p["shoulders"],(hx,hy-6,hz)),"#d4bd9d",4.1)
     disk(p["head"],8.5,"#d4bd9d",outline=INK)
     x,y = project(p["head"])
+    line(((hx-5,hy+4,hz),p["hair_tip"]),INK,1.5)
+    line(((p["pelvis"][0]-2,p["pelvis"][1],1),p["hem_tip"]),BLUE,2.0)
+    if frame["expression"] == "happy":
+        draw.arc((x+2*scale,y,x+7*scale,y+4*scale),16,138,fill=INK,width=max(1,round(scale/2)))
     r = 9.7*scale
     draw.pieslice((x-r,y-r-2,x+r,y+r-2),175,360,fill=PALE_TEAL,outline=INK,width=max(1,round(scale)))
     for name in ("kick","support"):
@@ -350,28 +358,34 @@ def rounded(value):
 def rebuild(out):
     loop = [pose(i/FPS,True) for i in range(round(LOOP_TIME*FPS)+1)]
     full = [pose(i/FPS,False) for i in range(round(FULL_TIME*FPS)+1)]
-    validate(loop,full)
+    # Check between display frames as well as at the exported 20 fps samples.
+    validate([pose(i/200,True) for i in range(round(LOOP_TIME*200)+1)],
+             [pose(i/200,False) for i in range(round(FULL_TIME*200)+1)])
     out.mkdir(parents=True,exist_ok=True)
     stage = out/"kick-scooter-in-place.gif"
     travelling = out/"kick-scooter-travel.gif"
     save_gif(stage,[render(frame,True,2.25,(420,490),80) for frame in loop[:-1]],True)
-    save_gif(travelling,[render(frame,False,1.32,(690,285),55) for frame in full[:-1]],False)
+    save_gif(travelling,[render(frame,False,1.12,(790,265),42) for frame in full[:-1]],False)
     key_sheet = out/"kick-scooter-contact-poses.png"
     card_size = (420,370)
     sheet = Image.new("RGB",(card_size[0]*2,card_size[1]*2),PAPER)
-    for i,t in enumerate((2.35,3.05,4.50,5.95)):
+    for i,t in enumerate((0,.45,2.10,4.10)):
         tile = render(full[round(t*FPS)],True,1.85,card_size,86,i+1)
         sheet.paste(tile,((i%2)*card_size[0],(i//2)*card_size[1]))
     sheet.save(key_sheet,compress_level=9)
 
     info = {
-        "study_id":"kick-scooter-motion-study-v1","units":"cm, s, degrees",
+        "study_id":"kick-scooter-motion-study-v2","units":"cm, s, degrees",
         "rider_reference_height_cm":140,
         "space":"x forward, y up, z toward viewer; local root plus world_x_cm",
         "handedness":"support foot stays on the far half; the near kick foot shifts out from the deck before ground contact",
-        "fps":FPS,"deck":{"x":DECK_X,"surface_y":DECK_Y,"width_cm":DECK_WIDTH},
+        "fps":FPS,"deck":{"x":DECK_X,"surface_y":DECK_Y,"width_cm":DECK_WIDTH,"sole_width_cm":2*SOLE_HALF_WIDTH},
         "grips":{"x":HANDLE_X,"y":HANDLE_Y,"z":[-GRIP_Z,GRIP_Z]},
         "structure_reference_commit":"c783640",
+        "front_axle_track_cm":2*FRONT_HALF_TRACK,
+        "phase_seconds":{"push_end":PUSH_END,"recover_end":RECOVER_END,
+                         "loop_glide_end":GLIDE_END,"travel_brake":[2.8,3.4],
+                         "travel_feet_down":[3.72,4.08]},
         "wheels":{name:{"local_center":(x,r,z),"radius_cm":r,"periodic_markers":markers}
                   for name,(x,r,z,markers) in WHEELS.items()},
         "stage_loop":{"seconds":LOOP_TIME,"world_distance_cm":LOOP_DISTANCE,"keys":loop},
@@ -381,6 +395,8 @@ def rebuild(out):
             "zero_world_sliding_during_kick_contact":True,
             "rolling_distance_matches_world_translation":True,
             "deck_contact_in_bounds":True,
+            "sole_clears_deck_during_pickup_and_placement":True,
+            "contact_checked_at_hz":200,
             "grip_and_limb_lengths_fixed":True,
             "loop_pose_velocity_and_wheel_marker_phase_match":True,
             "finish_is_stationary_both_feet_down":True,
@@ -389,7 +405,7 @@ def rebuild(out):
     (out/"kick-scooter-motion.json").write_text(
         json.dumps(rounded(info),ensure_ascii=False,indent=2)+"\n",encoding="utf-8"
     )
-    print(f"Validated {len(loop)} loop samples and {len(full)} travel samples.")
+    print(f"运动检查通过：{len(loop)} 个循环采样、{len(full)} 个完整位移采样；接触按 200 Hz 核对。")
 
 
 if __name__ == "__main__":
