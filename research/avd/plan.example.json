@@ -1,0 +1,31 @@
+{
+  "name": "live2d-avd-smoke-example",
+  "note": "按钮文字按最终验收器 UI 修改；找不到按钮时先看 artifacts/ui-last.xml，或改用 tap_xy。",
+  "steps": [
+    {"wait_text": "小鲸童", "timeout": 30},
+    {"screenshot": "00-loaded"},
+    {"tap_text": "待机", "after": 1.2},
+    {"screenshot": "01-idle"},
+    {"tap_text": "思考", "after": 1.2},
+    {"screenshot": "02-thinking"},
+    {"tap_text": "说话", "after": 1.2},
+    {"screenshot": "03-speaking"},
+    {"tap_text": "表情", "after": 1.0},
+    {"screenshot": "04-expression"},
+    {"tap_text": "动作", "after": 1.0},
+    {"screenshot": "05-action"},
+    {"tap_text": "眨眼", "after": 1.0},
+    {"screenshot": "06-blink"},
+    {"tap_text": "呼吸", "after": 1.0},
+    {"screenshot": "07-breath"},
+    {"tap_text": "口型", "after": 1.0},
+    {"screenshot": "08-mouth"},
+    {"tap_text": "工作", "after": 1.2},
+    {"screenshot": "09-working-if-model-supports"},
+    {"tap_text": "完成", "after": 1.2},
+    {"screenshot": "10-done-if-model-supports"},
+    {"tap_text": "异常", "after": 1.2},
+    {"screenshot": "11-error-if-model-supports"},
+    {"dump": "final"}
+  ]
+}
