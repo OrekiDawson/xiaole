@@ -1,0 +1,600 @@
+{
+  "schema_version": 1,
+  "source": {
+    "id": "CH-PROP-ARK-55-03",
+    "file": "../xiaojingtong-plush-whale-idle-01.png",
+    "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+    "mode": "RGB",
+    "size_wh": [
+      1664,
+      2496
+    ]
+  },
+  "coordinate_system": "full-resolution image pixels; top-left origin; bbox right/bottom exclusive",
+  "alpha_method": "binary exclusive visible pixel assignment",
+  "masks_sha256": "1580647481876d4a589d0b7d7ec42d1f6bfd39422259fa3d9c6f5f2356beb793",
+  "layer_order": "back_to_front",
+  "layers": [
+    {
+      "id": "background",
+      "name": "背景原底可见部分",
+      "file": "layers/background.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        0,
+        0,
+        1664,
+        2496
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 1356691,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 2796653
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "d94b0483d1ac31ed94d152eedb0a3c4915f77ed77a54a8a68d8feb7a17b112d4",
+      "note": "前景之外的原图像素，保留纸纹、地面投影及右下原有标记。前景下留透明洞。原图可作完整静态底。"
+    },
+    {
+      "id": "stool",
+      "name": "木矮凳",
+      "file": "layers/stool.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        581,
+        1612,
+        1347,
+        2182
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 3979188,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 174156
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "e89a6d3990c74429cb948e9ea2ad2cf40a88b99faac429a6913fd455487fed82",
+      "note": "初切。将凳面、凳脚、横撑作为一层，腿间留空，地面投影归背景。"
+    },
+    {
+      "id": "shorts",
+      "name": "藏蓝短裤",
+      "file": "layers/shorts.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        436,
+        1405,
+        1203,
+        1713
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4053834,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 99510
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "c1add71891c5c0fbe2b84aaa38cf33097bad4794672533d2ab40efb6e8d5ac9f",
+      "note": "初切。保留白侧条与露出的裤口，修层时需连同腿部复核。"
+    },
+    {
+      "id": "jacket",
+      "name": "身体与蓝白外套",
+      "file": "layers/jacket.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        679,
+        709,
+        1288,
+        1579
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 3999256,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 154088
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "cee407cdfa5a812b736e8d854265308ccd30deb1199b4cd8d996c2d5aa8acb63",
+      "note": "初切。保留领口、拉链、胸口鲸章和画面右侧可见衣摆。鲸身和手以下仅有可见像素。"
+    },
+    {
+      "id": "sleeve-screen-right",
+      "name": "画面右袖",
+      "file": "layers/sleeve-screen-right.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        992,
+        778,
+        1367,
+        1424
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4023817,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 129527
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "d25999369b8f8b802d5ea1d29396b06a07c4f8aa270455466045a6795f0a5e72",
+      "note": "初切。肩线按蓝白拼色走势，袖口和鲸毛相邻处需精修。"
+    },
+    {
+      "id": "sleeve-screen-left",
+      "name": "画面左袖",
+      "file": "layers/sleeve-screen-left.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        390,
+        807,
+        775,
+        1300
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4094468,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 58876
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "f1e7c0a8e92dc9e135c560f35da36e92774c5d80f927d42c7b086f515efb423b",
+      "note": "初切。肩线按蓝白拼色走势，袖口和鲸毛相邻处需精修。"
+    },
+    {
+      "id": "sock-screen-right",
+      "name": "画面右袜",
+      "file": "layers/sock-screen-right.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        811,
+        1880,
+        968,
+        2072
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4134670,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 18674
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "3da8c66a7bd9c4ad1abc0482c6cded3a6126a912acf4032273d5b178f4ec0029",
+      "note": "初切。鞋内区域取自现有的可见范围。"
+    },
+    {
+      "id": "sock-screen-left",
+      "name": "画面左袜",
+      "file": "layers/sock-screen-left.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        412,
+        1831,
+        557,
+        2013
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4134846,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 18498
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "2edc1f2f23299b3a1d252c497dbc58887654dabfa1c22fe80bd3d1792ba4569a",
+      "note": "初切。鞋内区域取自现有的可见范围。"
+    },
+    {
+      "id": "leg-screen-right",
+      "name": "画面右腿",
+      "file": "layers/leg-screen-right.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        798,
+        1473,
+        1029,
+        1908
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4080038,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 73306
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "d019a49719f3f15fad159505153c8b43a28ca224bc9217aab817c93b0b48f1b6",
+      "note": "初切。保留露出的膝和小腿，袜口与裤口无隐藏延伸。"
+    },
+    {
+      "id": "leg-screen-left",
+      "name": "画面左腿",
+      "file": "layers/leg-screen-left.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        362,
+        1431,
+        615,
+        1852
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4082411,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 70933
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "1de8b5b7392b5f4133fb90251867c8086503a72369d65666d80a91d63a491518",
+      "note": "初切。保留露出的膝和小腿，袜口与裤口无隐藏延伸。"
+    },
+    {
+      "id": "shoe-screen-right",
+      "name": "画面右鞋",
+      "file": "layers/shoe-screen-right.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        646,
+        2015,
+        989,
+        2319
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4079933,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 73411
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "59b524f08177867ae3ae28159542c35a600f0064ba674b8e8a3ffdcdf9312392",
+      "note": "初切。地面投影归背景，鞋与地面交界需精修。"
+    },
+    {
+      "id": "shoe-screen-left",
+      "name": "画面左鞋",
+      "file": "layers/shoe-screen-left.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        199,
+        1957,
+        613,
+        2224
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4081470,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 71874
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "a6c156600b5fc669f0b9aa814af396487252724c07a3ea2a0f73a63228beaa54",
+      "note": "初切。地面投影归背景，鞋与地面交界需精修。"
+    },
+    {
+      "id": "plush-whale",
+      "name": "蓝绿毛绒鲸",
+      "file": "layers/plush-whale.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        480,
+        1105,
+        1232,
+        1467
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4000123,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 153221
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "fa2b1a1bf6557a77b30fdeb04880a0be5a2654526d486970bc2fa01085570c5b",
+      "note": "初切。保留可见绒边、背鳍、胸鳍与双尾鳍。被手与衣袖挡住的部分需要动画美术补完。"
+    },
+    {
+      "id": "hand-screen-right",
+      "name": "画面右手",
+      "file": "layers/hand-screen-right.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        872,
+        1259,
+        1096,
+        1433
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4128776,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 24568
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "584c2c1c06b623f66ce321d229abd094d2bf512f11fec11fc2a425cb97322b3d",
+      "note": "初切。指尖、指缝、浅色绒毛和蓝袖口的接触边缘需精修。"
+    },
+    {
+      "id": "hand-screen-left",
+      "name": "画面左手",
+      "file": "layers/hand-screen-left.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        432,
+        1167,
+        541,
+        1361
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4139071,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 14273
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "2e679aa76e3679944b2629abb1b406ca792c93b9d036f136592d9a6d0fb1e666",
+      "note": "初切。指尖、指缝、浅色绒毛和蓝袖口的接触边缘需精修。"
+    },
+    {
+      "id": "head",
+      "name": "头部与颈",
+      "file": "layers/head.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        622,
+        502,
+        1064,
+        861
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4079288,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 74056
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "24a693eddccaf3866142870d22589a0835a5b12966b4ba288e9321da6e4bf374",
+      "note": "初切。保留眉、嘴、耳朵和可见颈部。发下、眼下以及领口下仅有原图可见像素。"
+    },
+    {
+      "id": "hair",
+      "name": "头发",
+      "file": "layers/hair.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        504,
+        242,
+        1093,
+        715
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4011145,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 142199
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "53bd9e559304ef7879b6ff7c1d3db779558865e0563cc4b7dd9f72bd68230172",
+      "note": "初切。外缘细发丝及发际错层需沿纸纹复查。"
+    },
+    {
+      "id": "eye-screen-right",
+      "name": "画面右眼",
+      "file": "layers/eye-screen-right.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        838,
+        631,
+        917,
+        687
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4150218,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 3126
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "3bedc1bc391cf55ba026829fa47f619f1739c25eecca9052fd730b77adfc67ab",
+      "note": "初切。上睑线、虹膜、眼白为同一块可替换层。需另做闭眼素材。"
+    },
+    {
+      "id": "eye-screen-left",
+      "name": "画面左眼",
+      "file": "layers/eye-screen-left.png",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "bbox_xyxy": [
+        678,
+        670,
+        743,
+        718
+      ],
+      "opacity_percent": 100,
+      "alpha": {
+        "transparent_pixels": 4150949,
+        "partially_transparent_pixels": 0,
+        "opaque_pixels": 2395
+      },
+      "source_id": "CH-PROP-ARK-55-03",
+      "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+      "sha256": "9c8e98cd596451518f110ea890c1b38b9f56945234ef1acc51ca1588af454d2b",
+      "note": "初切。上睑线、虹膜、眼白为同一块可替换层。需另做闭眼素材。"
+    }
+  ],
+  "composite": {
+    "file": "composite.png",
+    "mode": "RGBA",
+    "size_wh": [
+      1664,
+      2496
+    ],
+    "sha256": "3a0feae87c73669a0a4753259d0a59838b443ecd7075396c4c126a3d8033bffd",
+    "rgb_difference_pixels": 0,
+    "opaque_pixels": 4153344
+  }
+}
