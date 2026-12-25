@@ -17,6 +17,9 @@ html, body { background: #0c1a33; }
 .h-name { font-size: 15px; font-weight: 700; color: #bfe9ff; letter-spacing: .5px; }
 .h-hint { margin-top: 2px; font-size: 11px; color: #e9f6ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .h-top-btns { display: flex; gap: 6px; flex: none; }
+.h-compact .h-top { align-self: flex-end; padding: 0; background: none; border: 0; backdrop-filter: none; }
+.h-compact .h-top-text, .h-compact .h-import { display: none; }
+.h-compact .h-top .h-btn { min-height: 44px; }
 .h-panel {
   pointer-events: auto; max-height: 48vh; overflow-y: auto; padding: 10px 10px 16px;
   background: rgba(9, 22, 45, .92); border-top: 1px solid rgba(140, 210, 255, .38);

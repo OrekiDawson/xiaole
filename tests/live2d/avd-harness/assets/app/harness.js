@@ -43,6 +43,8 @@
   function syncControls() {
     const panel = document.getElementById('harness-panel');
     if (panel) for (const button of panel.querySelectorAll('button')) button.disabled = !state.ready;
+    const compact = state.ready && panel?.classList.contains('h-collapsed');
+    document.getElementById('harness')?.classList.toggle('h-compact', !!compact);
   }
 
   function failStage(message) {
@@ -180,10 +182,12 @@
     const importBtn = makeBtn('导入模型 ZIP', () => {
       if (window.AndroidHarness && AndroidHarness.pickZip) { AndroidHarness.pickZip(); report('打开 ZIP 选择器…'); }
       else report('此环境没有 Android 文件选择桥');
-    }, 'h-primary');
+    }, 'h-primary h-import');
     const toggleBtn = makeBtn('收起面板', () => {
       const collapsed = panel.classList.toggle('h-collapsed');
       toggleBtn.textContent = collapsed ? '展开面板' : '收起面板';
+      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      syncControls();
     });
     topBtns.appendChild(importBtn); topBtns.appendChild(toggleBtn);
     top.appendChild(topText); top.appendChild(topBtns);
@@ -192,6 +196,8 @@
     const panel = el('div', 'h-panel h-collapsed'); // 默认收起，先看角色；点“展开面板”
     panel.id = 'harness-panel';
     toggleBtn.textContent = '展开面板';
+    toggleBtn.setAttribute('aria-controls', panel.id);
+    toggleBtn.setAttribute('aria-expanded', 'false');
     const diag = el('div', 'h-diag', '诊断：等待模型 ready…'); diag.id = 'harness-diag';
     panel.appendChild(diag);
 
