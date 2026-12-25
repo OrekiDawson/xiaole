@@ -19,7 +19,7 @@
 | `WARDROBE-SUMMER-CITRUS-01` | 柑橘夏装（身体比例修订候选 02） | [夏装服装参考](wardrobe-summer/wardrobe-summer-reference.png) | 柑橘橙短袖、墨青短裤、灰袜、米白包头凉鞋；无鲸鱼 |
 | `WARDROBE-RAIN-YELLOW-01` | 黄色雨装（身体比例回校候选 04；旧 01–03 保留为历史） | [雨装服装参考](wardrobe-rain/wardrobe-rain-reference.png) | 黄色连帽雨衣（帽落在背后）、深青短裤、深青雨靴；无鲸鱼 |
 | `WARDROBE-WINTER-PINE-01` | 无鲸鱼日常冬装（**目标款式**；现行候选/服装参考仍带鲸鱼徽章，待正常制作局部修订后另立新版本） | [冬装服装参考](wardrobe-winter/wardrobe-winter-reference.png)（现行参考带鲸鱼徽章） | 设计目标：松针绿横向圆润绗缝短款轻羽绒、领口露出酒红针织毛衣与砖红短围巾、棕手套、深蓝直筒裤、白底蓝条纹厚袜、深棕圆头冬鞋；应无鲸鱼胸章或图案。**定性：原始冬装提示词未指定鲸鱼图案，现行参考与 v03 试穿/平铺胸口的鲸鱼徽章属生图从角色参考带入的未清理附带图案，不是已确定的正式设计。** 后续仅在正常制作中做局部清理并实看后另立版本（如 v04）与无鲸鱼参考，保留旧图/记录；在此之前 v03 只能按“含鲸鱼徽章候选”使用并计入≤30%，不得称无鲸鱼参考；不得在其他版本中随机增删徽章 |
-| `WARDROBE-FESTIVAL-STARS-01` | 彩星生日装（身体比例回校候选 06；旧 01–05 保留为历史） | [节日装服装参考](wardrobe-festival/wardrobe-festival-reference.png) | 天蓝短袖衬衫（口袋有彩色星星）、麦芽色背带短裤、米白袜、米白搭扣鞋；无鲸鱼 |
+| `WARDROBE-FESTIVAL-STARS-01` | 彩星生日装（[服装精调候选 08](wardrobe-festival/xiaole-wardrobe-festival-08-tailoring.png)，待实看；06 身体比例回校候选及 07 过程稿保留） | [节日装服装参考](wardrobe-festival/wardrobe-festival-reference.png) | 天蓝短袖衬衫（口袋有彩色星星）、麦芽色背带短裤、米白袜、米白搭扣鞋；无鲸鱼 |
 | `WARDROBE-SCHOOL-SUMMER-01` | 校园夏季校服（正视、侧背试穿候选） | [校园衣柜 v2 款式参考](wardrobe-school/school-uniform-reference-v2.png) | 白色翻领短袖、浅蓝细包边、藏蓝短裤、白袜、浅色运动鞋、红领巾（胸前布结双尖尾、背面宽浅三角）；通用校园设计无校徽，无鲸鱼 |
 | `WARDROBE-SCHOOL-SPRING-AUTUMN-01` | 校园春秋运动校服（正视试穿候选） | [校园衣柜 v2 款式参考](wardrobe-school/school-uniform-reference-v2.png) | 浅蓝白拼袖拉链运动外套、肩袖留白、藏蓝直筒运动长裤、浅色运动鞋与白袜、红领巾；通用校园设计无校徽，蓝白运动夹克同样采用无鲸鱼徽章口径。按整体校园着装独立管理，不以领口、袖口或色差等细节分款；正式款式以 v2 为准，现有正视候选的束口裤脚/蓝色略深属已记录候选偏差，不写回本款设计 |
 | `WARDROBE-SCHOOL-WINTER-01` | 校园冬季校服（款式参考；无试穿） | [校园衣柜 v2 款式参考](wardrobe-school/school-uniform-reference-v2.png) | 藏蓝或灰蓝低立领保暖外套、宽绗线、合身袖口、深色保暖长裤、防滑运动鞋、红领巾结与两尾露在领口外；通用校园设计无校徽 |
@@ -95,3 +95,7 @@
 ### 节日背带装 07 男童化精调候选（2026-12-25，DeepSeek初稿，待复核）
 
 [候选 07](wardrobe-festival/xiaole-wardrobe-festival-07-boyish.png)（[提示词](wardrobe-festival/wardrobe-festival-07-boyish-prompt.txt)、[生成记录](wardrobe-festival/xiaole-wardrobe-festival-07-boyish.json)）以06为edit目标、正式头基准为身份参考做局部服装精调：保留天蓝彩星衬衫（星星贴布/领口/门襟）、脸/发型/站姿/比例/暖纸水粉；背带短裤右栏平铺改为更清晰的双背带、调节扣/夹扣/腰头/口袋结构，短裤略更利落直筒；未添加夸张蝴蝶结/蕾丝/裙摆，保留合规AI标识。DeepSeek实际初审：候选整体仍自然童趣，背带与腰头/裤耳/口袋结构比06清楚、右边平铺与左身一致；但男童化的视觉提升偏克制，仍较像原06的浅色背带短裤（未达明显的男童工装/运动短裤气质），且需放大复核背带扣/肩带接合/裤褶与右侧平铺一致性；故列**待复核精调候选**，不视为最终通过或替换06。 最新配色纠正（2026-12-25）：小乐服装任何部位一律不主动使用粉色，不保留小面积粉色例外；07中的粉色星星须改为橙色、黄色、蓝色、绿色或红色并保持整体配色协调，面料/印花/刺绣/徽章/纽扣/背带等其他装饰同样不得粉色；仅自然肤色与脸颊红晕不受影响，不限制玩具/场景/其他道具。**当前07图仍含粉色星星，列为待修正候选、不通过、不替换06**；由 codex 的 tuozmp『生日装局部精调』继续按本要求处理，不另扩任务。建议后续按默认工作流优先用GPT Image对脸/身体保持、仅背带结构+短裤版型+搭配再作局部精调（或新候选），保留06/07历史，Codex主笔决定展示。
+
+### 彩星生日装服装精调 08
+
+[服装精调候选 08](wardrobe-festival/xiaole-wardrobe-festival-08-tailoring.png)把两条背带分别接到腰头，两边都有调节扣，收顺了裤腿与侧袋的线条。衬衫口袋保留橙红、暖黄及草绿小星星。双栏版式、脸和站姿沿用 06。原图、07 过程稿和[本轮生成及合成记录](wardrobe-festival/xiaole-wardrobe-festival-08-tailoring.json)均可追溯。08 待视觉复核。

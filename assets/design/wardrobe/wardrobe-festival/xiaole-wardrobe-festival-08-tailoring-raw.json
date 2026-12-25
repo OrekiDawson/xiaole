@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T11:30:44.826273+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "httpx",
+    "version": "0.29.0"
+  },
+  "request": {
+    "model": "gpt-image-2",
+    "prompt": "图 1：局部编辑目标。\n图 2：唯一正式角色身份与绘本画风基准。\n图 3：道具结构参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 2 为准；其他图不得改变角色身份。角色实际 11 岁，赤足 145 cm；身体与认知符合 11 岁儿童，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 145 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n这是绘本水粉衣柜稿的局部编辑。图 1 是生日装 06 编辑目标，图 2 是小乐正式身份参考，只用于核对身份，图 3 是原生日装设计，只用于延续蓝衬衫与麦芽卡其背带短裤。输出保持图 1 的横向双栏构图、画幅和画面各部分的位置。\n改动：仅精调左侧穿着的服装区域和右侧对应的衬衫、短裤平铺。将左侧两条卡其背带画成各自从肩部连续垂到前腰头、用各自的扣袢和小纽扣固定的日常吊带，胸前原有的横向细带去掉。两个调节扣低调、位置自然，撑住肩带的走向。右侧平铺画出同款的两条背带及扣法。麦芽卡其短裤做成舒适的男童直筒休闲版型，在原裤脚长度附近给两条裤腿清楚的直线和轻微折边，侧袋和门襟的缝线简洁自然。让两栏的口袋装饰统一为三颗间距自然的小星星，橙红、暖黄、草绿，像男童生日时会穿的俏皮刺绣衬衫。衣着仍明快柔和，节日感来自色彩与星星，保持浅蓝与麦芽卡其的搭配。\n保留：左侧的头发、整张脸和表情、脖子、身体比例、肩和手臂的位置、两只手与腿的轮廓、腿脚姿势、袜子、鞋子、投影；右侧的袜鞋平铺；双栏位置、暖白纸纹、颜料颗粒、水粉用笔和既有 AI 生成标识。不要改变手指、站位、画布裁边和镜头，不加入文字、商标、新角色或道具；不要把人物画得更幼小、更成熟或将衣服改成制服。",
+    "size": "auto",
+    "output_format": "png",
+    "quality": "medium",
+    "n": 1
+  },
+  "references": [
+    {
+      "role": "edit",
+      "filename": "xiaole-wardrobe-festival-06.png",
+      "repo_path": "assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-06.png",
+      "sha256": "53790aee936cf8b25ab7e015064c26683e61aea6e615fbd35a96cc228fed0b36",
+      "bytes": 4817082
+    },
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "prop",
+      "filename": "wardrobe-festival-reference.png",
+      "repo_path": "assets/design/wardrobe/wardrobe-festival/wardrobe-festival-reference.png",
+      "sha256": "55e9e1303769f156ca28124086b22b2774a7666b1fdbf8d993e1b38690f1f680",
+      "bytes": 2526745
+    }
+  ],
+  "output": {
+    "filename": "wardrobe-festival-07-tailoring-raw.png",
+    "bytes": 2018006,
+    "width": 1448,
+    "height": 1086,
+    "sha256": "7492b4e79b81555cea18ce5afee2ed72a839584b08f5cc14cfee8bf1beceeb37"
+  },
+  "provider": "KimiArena",
+  "endpoint": "/images/edits"
+}

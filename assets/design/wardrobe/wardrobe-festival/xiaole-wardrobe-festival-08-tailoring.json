@@ -1,0 +1,37 @@
+{
+  "style_id": "WARDROBE-FESTIVAL-STARS-01",
+  "status": "服装精调候选，待 DeepSeek 实看",
+  "source": {
+    "path": "assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-06.png",
+    "bytes": 4817082,
+    "sha256": "53790aee936cf8b25ab7e015064c26683e61aea6e615fbd35a96cc228fed0b36"
+  },
+  "raw_edit": {
+    "path": "assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-08-tailoring-raw.png",
+    "bytes": 2018006,
+    "sha256": "7492b4e79b81555cea18ce5afee2ed72a839584b08f5cc14cfee8bf1beceeb37"
+  },
+  "generation_receipt": {
+    "path": "assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-08-tailoring-raw.json",
+    "bytes": 3551,
+    "sha256": "0f7a3f6ad471576570f5b7fe816e567e9bc436312a3d68498c1e17e9f9235bbe"
+  },
+  "prompt": {
+    "path": "assets/design/wardrobe/wardrobe-festival/wardrobe-festival-08-tailoring-prompt.txt",
+    "bytes": 1523,
+    "sha256": "0a8b95372f4fdc816b182a89ec22a25e3ae6372f8b37f871a0bf3d28551b8062"
+  },
+  "output": {
+    "path": "assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-08-tailoring.png",
+    "bytes": 4280756,
+    "sha256": "6fb06b2451eb03b0a8a0539092b6bccc01b51777b773c56ffe352241719faf99"
+  },
+  "generation": "现有授权 KimiArena 渠道，GPT Image 2，medium，单次编辑。原始编辑记录保留工具使用的临时名称。",
+  "retouch": "将回图等比放到原幅大小，仅合入左侧服装及右栏衬衫、短裤平铺。局部整理右背带的调节件和口袋前后的遮挡，左侧两条背带分别固定到腰头。",
+  "pixel_checks": {
+    "mask_outside_identical": true,
+    "head_and_face_identical": true,
+    "left_lower_legs_socks_shoes_and_ground_identical": true,
+    "right_socks_shoes_and_ai_mark_identical": true
+  }
+}
