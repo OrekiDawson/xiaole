@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent
-BASE = HERE.parent / "鲸鱼款早期骑乘候选" / "kiddie-ride-d2-r2-candidate-02.png"
+BASE = HERE.parent / "鲸鱼款早期骑乘02.png"
 SIZE = (1952, 2080)
 BASE_SHA256 = "214306a1b22e77836a86283464c8e83a0c4ac2e504ff6ce8dbe0b42f3126d5d0"
 # 从左侧底座前缘沿车头灯与活动车壳下缘描到后罩，再沿底座上沿闭合。

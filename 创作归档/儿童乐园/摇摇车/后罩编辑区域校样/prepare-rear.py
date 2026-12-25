@@ -7,7 +7,7 @@ from PIL import Image, ImageChops, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 EXPERIMENTS = HERE.parent
-BASE = EXPERIMENTS / "鲸鱼款早期骑乘候选" / "kiddie-ride-d2-r2-candidate-02.png"
+BASE = EXPERIMENTS / "鲸鱼款早期骑乘02.png"
 MASKS = EXPERIMENTS / "底盘局部补绘与遮罩" / "masks"
 CROP = (904, 1024, 1928, 1744)
 # 分界从原有绿色叉耳左侧穿过车底空隙，落在前支承右侧的底座平面。

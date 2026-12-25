@@ -281,27 +281,27 @@
     },
     {
       "id": "EXP-D2R2-01",
-      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-r2-candidate-01.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘01.png",
       "bytes": 5469555,
       "sha256": "e8c47d748374dc61fcf216b9653c94148424c06ef1fbf7fbf2dbbc0e6e3b1f26",
       "status": "未通过机械审核的 D2 R2 图生图返修过程稿 01（仅内部对照；不是定稿、身份/结构/发行素材）",
       "note": "Seedream 5.5 三参考图生成（HEAD-ARK55-01 身份、D2旧原图构图、R2结构图），arkruntime 0.30.0。电脑DeepSeek实看：前部可见横轴、服装/头部较贴近，但鞋袜缺失、后上端连接与固定罩关系含糊；有“AI生成”标识。非通过。原始JSON/提示词/README见同目录。",
-      "generation_record": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-r2-candidate-01.json",
-      "prompt_file": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-r2-candidate-01-prompt.txt"
+      "generation_record": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘01.json",
+      "prompt_file": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘01-提示词.txt"
     },
     {
       "id": "EXP-D2R2-02",
-      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-r2-candidate-02.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘02.png",
       "bytes": 5652303,
       "sha256": "214306a1b22e77836a86283464c8e83a0c4ac2e504ff6ce8dbe0b42f3126d5d0",
       "status": "未通过机械审核的 D2 R2 图生图返修过程稿 02（仅内部对照；不是定稿、身份/结构/发行素材）",
       "note": "Seedream 5.5 三参考图生成（同01）。电脑DeepSeek实看：鞋袜/双脚踏板/握轮与活动叉耳更清楚，但前部仍单侧支承、橙色连杆跨出观察窗/罩体开槽不清、内外裙罩重叠间隙无法确认，比例未按140cm复核；有“AI生成”标识。手机DeepSeek看过四张压缩校样。非通过、不发布。原始JSON/提示词/README见同目录。",
-      "generation_record": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-r2-candidate-02.json",
-      "prompt_file": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-r2-candidate-02-prompt.txt"
+      "generation_record": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘02.json",
+      "prompt_file": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘02-提示词.txt"
     },
     {
       "id": "EXP-D2R2-GUIDE-01",
-      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-mechanism-correction-guide.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款底盘补绘对照01.png",
       "bytes": 403738,
       "sha256": "9759d50a793a50cf61ce2f4cbba12d24264c3f7e70b45b1de39014637d079649",
       "status": "D2 底盘补绘对照初版（已被 rev2 取代，仅历史；非候选、非验收、不替换 R2）",
@@ -309,7 +309,7 @@
     },
     {
       "id": "EXP-D2R2-GUIDE-02",
-      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-mechanism-correction-guide-rev2.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款底盘补绘对照02.png",
       "bytes": 460498,
       "sha256": "91c35b88c91372fdef911711cd99acc8fb9164cffa760cf0e39be4f2a278ad4b",
       "status": "D2 底盘局部补绘对照修订版（当前采用；非候选、非验收、不替换 R2）",
@@ -317,9 +317,9 @@
     },
     {
       "id": "EXP-D2R2-REVIEW-MOBILE-01",
-      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款早期骑乘候选/kiddie-ride-d2-kimiarena-mobile-review.md",
-      "bytes": 2406,
-      "sha256": "9d5ab2c447206280e83fa1f24434816804efaf0e532b61e869c9995d3cdd84c9",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款局部编辑手机复核.md",
+      "bytes": 2386,
+      "sha256": "4fbc597f7a8d8c851214e2095a61b163d132194bcf5b077d2f0ab1f2dcc8b9c0",
       "status": "手机侧 KimiArena 单次编辑复核记录（静态机械未通过；与桌面结论一致）",
       "note": "手机Codex复核0eaaf5c的1215×1295编辑样张：接口返回与乘坐动作/外壳PASS，前铰、后驱和防护罩FAIL，角色仍未达定稿要求，身高比例与DSH Go实机NOT RUN；未另发API请求。主分支合并 2465b14，独立分支提交 626c9f6。"
     },
@@ -397,7 +397,7 @@
     },
     {
       "id": "EXP-D2SR-01",
-      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款前铰补绘候选/kiddie-ride-d2-seedream-refine-01.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款前铰补绘01.png",
       "bytes": 5590060,
       "sha256": "80817dbd3af426bfb56d7d3ea0a0f8c665605ba262d1dbcf1bbcc44b6f537e15",
       "status": "D2 Seedream 5.5 局部修正候选01（过程稿；保留性与机械均未通过，不推荐、非定稿）",
@@ -405,7 +405,7 @@
     },
     {
       "id": "EXP-D2SR-02",
-      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款前铰补绘候选/kiddie-ride-d2-seedream-refine-02.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款前铰补绘02.png",
       "bytes": 5514101,
       "sha256": "7b8887fd61d66975056d1da05ad2a8708db68e7d60ac2e6732d420e19c5c9bdd",
       "status": "D2 Seedream 5.5 局部修正候选02（过程稿；只作定位对照，机械未通过、非定稿）",
@@ -605,12 +605,12 @@
     },
     {
       "id": "EXP-GPTIMG-01",
-      "path": "创作归档/儿童乐园/摇摇车/局部编辑接口样张/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
+      "path": "创作归档/儿童乐园/摇摇车/鲸鱼款局部编辑接口样张01.png",
       "bytes": 2070205,
       "sha256": "c541bf6637ef0109857a319b5bb5c53b7f80910e08061576e087ef4521c785e2",
       "status": "KimiArena GPT Image 接口验收样张（单次多参考编辑成功；机械未通过、非定稿、含原AI生成标识、不发布）",
       "note": "以 D2 过程稿02为编辑目标，同时带 HEAD-ARK55-01 正式原画与 R2 结构图；KimiArena gpt-image-2 单次 POST /images/edits，n=1、quality=low、size=auto，HTTP 200，1215×1295 PNG。电脑Codex与听雨均已实看；听雨放大复核：橙杆投影虽落入观察窗轮廓内，但 Q 上端销落在贴窗框的绿色螺钉条板上，02 的窗外绿色活动叉耳与窗内紫色活动内裙均消失，Q 端未通过；前横轴远侧支承、内外护罩活动间隙无法确认，P 偏心距未证，140cm 乘坐尺度未复核；与 HEAD-ARK55-01 对照仍延续 02 的描线平涂偏差。输出 1215×1295、quality=low，仅接口验收样张（像素量约 02 的 38.7%），不充高清底稿；原“AI生成”标识保留。不是机械放行、角色新基准、定稿或发行素材。原始JSON作为真实请求记录保持原样，不再次发真实请求。",
-      "generation_record": "创作归档/儿童乐园/摇摇车/局部编辑接口样张/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.json"
+      "generation_record": "创作归档/儿童乐园/摇摇车/鲸鱼款局部编辑接口样张01.json"
     },
     {
       "id": "EXP-D2MUSIC-LOOP-01",
@@ -862,7 +862,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-PARAMS-01",
-      "path": "创作归档/儿童乐园/蹦床/比例与动作图板/trampoline-motion-params.json",
+      "path": "创作归档/儿童乐园/蹦床/trampoline-motion-params.json",
       "bytes": 1445,
       "sha256": "660530f63b204f2dd72ef9ceb5fdf51a526a1f5103cee64d64f8a37ad545939f",
       "status": "蹦床场景尺寸与动作示意参数 JSON（参考数据）",
@@ -886,7 +886,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-PARAMS-01",
-      "path": "创作归档/儿童乐园/滑板车/比例与动作图板/kick-scooter-motion-params.json",
+      "path": "创作归档/儿童乐园/滑板车/kick-scooter-motion-params.json",
       "bytes": 3096,
       "sha256": "098cbe6540b9a18e699ea9b940d93f280f5aa29c6be0356b8612c112a6f68421",
       "status": "滑板车完整位移与原地循环运动参数 JSON（参考数据）",
@@ -902,7 +902,7 @@
     },
     {
       "id": "BASE-ROCKHORSE-CAROUSEL-PARAMS-01",
-      "path": "创作归档/儿童乐园/摇木马与旋转木马/结构图板/params.json",
+      "path": "创作归档/儿童乐园/摇木马与旋转木马/params.json",
       "bytes": 1038,
       "sha256": "a574c17dc1e8f54bec4bdb21e4e68d9b1b5f1ad09aa5119a3043e23a950e1802",
       "status": "摇木马与旋转木马尺寸、运动与结构区分参数 JSON（参考数据）",
@@ -1094,7 +1094,7 @@
     },
     {
       "id": "CAND-KIDDIERIDE-CAR-EMPTY-01",
-      "path": "创作归档/儿童乐园/摇摇车/汽车款静态稿与座椅配色/kiddie-ride-car-empty-01.png",
+      "path": "创作归档/儿童乐园/摇摇车/汽车款空车-暖红坐垫01.png",
       "bytes": 5303170,
       "sha256": "5e7cf162ab7d905be226fd70ffaae750a4cff6adc5c22fdfa0d7e8b07d2927df",
       "status": "经典卡通汽车摇摇车空车静态候选（暖红坐垫对照稿；无人物无鲸鱼）",
@@ -1506,7 +1506,7 @@
         "prop: RIDE-D2-R2-01"
       ],
       "output": {
-        "path": "创作归档/儿童乐园/摇摇车/局部编辑接口样张/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
+        "path": "创作归档/儿童乐园/摇摇车/鲸鱼款局部编辑接口样张01.png",
         "bytes": 2070205,
         "dimensions": [
           1215,
