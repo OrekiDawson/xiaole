@@ -1,0 +1,2017 @@
+{
+  "schema": "songbook-actions/v2",
+  "title": "小鲸童歌本精修页 · 读谱、抬眼与无声哼唱动作预演",
+  "description": "把 t2ti40 的歌本动作包换到 tjtg75 精修歌本页 b9ecb8c 上复跑：沿用同一组读谱、抬眼与无声哼唱轨道、tmnbs1 嘴型层和 v1.2.0-rc.1 参数；只换书页底图，不改脸、手、服饰与动作数据。",
+  "task": "tqlm1h",
+  "source": {
+    "id": "CH-PROP-ARK-55-02",
+    "file": "../2026-12-25-songbook-page-refine/xiaojingtong-songbook-page-refine-01-full.png",
+    "sha256": "594b8841eb1c45cb36d5b4ac7397377a7e5bab260f56a0fb5814cac329ec17bb",
+    "size_wh": [
+      1664,
+      2496
+    ],
+    "note": "使用 tjtg75 精修页 b9ecb8c（只改书页 (278,976)–(784,1150)）；原候选保留用于看护对照。"
+  },
+  "mouth_layers": {
+    "task": "tmnbs1",
+    "commit": "bbd280ab3d64dfc9622c7fd3cb53c08ef8fd5c81",
+    "manifest": "../2026-12-25-songbook-mouth/manifest.json",
+    "manifest_sha256": "7e8d24c12a580afb62e3fa1a3178d076ece57ceaab3129cc6bf58073b8559345",
+    "half_file": "../2026-12-25-songbook-mouth/mouth-half.png",
+    "half_sha256": "60818cb16fc18d5f31306d4617d9285569a2c345ee6a4fe6007b4773bd21d8d6",
+    "closed_file": "../2026-12-25-songbook-mouth/mouth-closed.png",
+    "closed_sha256": "6f5f79ae916e43586f405a45be82a9257c890ec760a0f8352d7dd698593ce038",
+    "open": "使用原图张口，不叠加替换层。",
+    "preview_thresholds": {
+      "open_min": 0.5,
+      "half_min": 0.2,
+      "note": "嘴型阈值按本次无声预演的口型开合设定；Live2D 绑定以模型实际 ParamMouthOpenY 曲线为准。"
+    },
+    "built_on_source_sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
+    "still_valid_because": "换源只改书页 (278,976)–(784,1150)；该区域不与 tmnbs1 嘴部编辑区 (中心 (678,585)、半径约 (60,50)) 相交，脸部逐像素不变。"
+  },
+  "live2d_core": {
+    "package": "v1.2.0-rc.1",
+    "commit": "f4820865891832237a050684b670006130dc1d14",
+    "existing_parameters": [
+      "ParamAngleZ",
+      "ParamEyeLOpen",
+      "ParamEyeROpen",
+      "ParamAngleX",
+      "ParamAngleY",
+      "ParamBodyAngleX",
+      "ParamBodyAngleY",
+      "ParamBodyAngleZ",
+      "ParamBreath",
+      "ParamEyeBallX",
+      "ParamEyeBallY",
+      "ParamEyeSmile",
+      "ParamMouthOpenY",
+      "ParamMouthForm",
+      "ParamBrowLY",
+      "ParamBrowRY",
+      "ParamBrowLAngle",
+      "ParamBrowRAngle",
+      "ParamWaveArm",
+      "ParamWorkTablet"
+    ],
+    "target_expressions": [
+      "singing_joy",
+      "soft_smile"
+    ],
+    "target_actions": [
+      "hum_soft",
+      "cozy_idle"
+    ],
+    "note": "参数名称与范围沿用 v1.2.0-rc.1 的 20 个核心参数；本包的 2.5D 预演不是 Live2D 绑定。"
+  },
+  "preview": {
+    "size_wh": [
+      520,
+      780
+    ],
+    "fps": 10,
+    "scale_from_fullres": 0.3125,
+    "method": "单张精修歌本页 b9ecb8c + 程序化柔和遮罩的 2.5D 网格变形；嘴部 half/closed 层沿用 tmnbs1 并随 head 总变换叠回。",
+    "notes": [
+      "本包只换精修歌本页底图并复跑 t2ti40 的三条动作；动作轨道、节奏、嘴型层与参数数据不变。",
+      "本包只做无声动作，不含音乐、歌词或真实发声对轨。",
+      "嘴型开合的预览阈值为 open >= 0.5、half >= 0.2、closed < 0.2；口型实际值仍以 ParamMouthOpenY 轨道交付。",
+      "抬眼与读谱的视线由 ParamEyeBallX/Y 交付；预演里只叠加真实嘴型层，不替换眼睛，也不改画角色。",
+      "序列预演按 reading → look_up → singing 连续播放，三个动作的接缝姿态由 poses 校验。",
+      "预演不是 Live2D 绑定、客户端播放或最终审美确认。",
+      "序列预演为 112 帧、11.2 秒：reading 36 帧 → look_up 28 帧 → singing 48 帧，接缝姿态一致。"
+    ]
+  },
+  "pivots": {
+    "waist": [
+      800,
+      1500
+    ],
+    "neck": [
+      750,
+      650
+    ],
+    "chest": [
+      800,
+      1180
+    ]
+  },
+  "masks": {
+    "head": {
+      "kind": "ellipse",
+      "center_xy": [
+        735,
+        410
+      ],
+      "radius_xy": [
+        255,
+        285
+      ],
+      "feather_px": 55
+    },
+    "upper_body": {
+      "kind": "ellipse",
+      "center_xy": [
+        800,
+        1180
+      ],
+      "radius_xy": [
+        430,
+        580
+      ],
+      "feather_px": 80
+    },
+    "book_hands": {
+      "kind": "ellipse",
+      "center_xy": [
+        720,
+        1160
+      ],
+      "radius_xy": [
+        315,
+        175
+      ],
+      "feather_px": 45
+    }
+  },
+  "regions": {
+    "upper_body": {
+      "kind": "leaf",
+      "mask": "upper_body",
+      "parent": null,
+      "pivot": "waist",
+      "note": "躯干、肩与呼吸的主变形区。"
+    },
+    "head": {
+      "kind": "leaf",
+      "mask": "head",
+      "parent": "upper_body",
+      "pivot": "neck",
+      "note": "头与头发，绕颈锚旋转。"
+    },
+    "book_hands": {
+      "kind": "leaf",
+      "mask": "book_hands",
+      "parent": "upper_body",
+      "pivot": "chest",
+      "note": "托书的手与书页，轻微跟随呼吸和手托动作。"
+    }
+  },
+  "parameters": {
+    "ParamAngleZ": {
+      "min": -30,
+      "max": 30,
+      "default": 0
+    },
+    "ParamEyeLOpen": {
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    "ParamEyeROpen": {
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    "ParamAngleX": {
+      "min": -30,
+      "max": 30,
+      "default": 0
+    },
+    "ParamAngleY": {
+      "min": -30,
+      "max": 30,
+      "default": 0
+    },
+    "ParamBodyAngleX": {
+      "min": -10,
+      "max": 10,
+      "default": 0
+    },
+    "ParamBodyAngleY": {
+      "min": -10,
+      "max": 10,
+      "default": 0
+    },
+    "ParamBodyAngleZ": {
+      "min": -10,
+      "max": 10,
+      "default": 0
+    },
+    "ParamBreath": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "ParamEyeBallX": {
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    "ParamEyeBallY": {
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    "ParamEyeSmile": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "ParamMouthOpenY": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "ParamMouthForm": {
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    "ParamBrowLY": {
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    "ParamBrowRY": {
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    "ParamBrowLAngle": {
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    "ParamBrowRAngle": {
+      "min": -1,
+      "max": 1,
+      "default": 0
+    },
+    "ParamWaveArm": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "ParamWorkTablet": {
+      "min": 0,
+      "max": 1,
+      "default": 0
+    }
+  },
+  "poses": {
+    "base": {
+      "upper_body": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate": 0.0,
+        "scale": [
+          1,
+          1
+        ]
+      },
+      "head": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate": 0.0
+      },
+      "book_hands": {
+        "translate": [
+          0,
+          0
+        ],
+        "rotate": 0.0
+      },
+      "ParamAngleX": 0.0,
+      "ParamAngleY": 0.0,
+      "ParamAngleZ": 0.0,
+      "ParamBodyAngleZ": 0.0,
+      "ParamBreath": 0.15,
+      "ParamEyeBallX": 0.0,
+      "ParamEyeBallY": 0.0,
+      "ParamEyeSmile": 0.35,
+      "ParamMouthOpenY": 0.55,
+      "ParamMouthForm": 0.55,
+      "ParamBrowLY": 0.18,
+      "ParamBrowRY": 0.18,
+      "ParamEyeLOpen": 1.0,
+      "ParamEyeROpen": 1.0
+    },
+    "reading_pose": {
+      "upper_body": {
+        "translate": [
+          0,
+          2
+        ],
+        "rotate": 0.5,
+        "scale": [
+          0.998,
+          0.996
+        ]
+      },
+      "head": {
+        "translate": [
+          0,
+          12
+        ],
+        "rotate": 6.5
+      },
+      "book_hands": {
+        "translate": [
+          0,
+          -1
+        ],
+        "rotate": 0.2
+      },
+      "ParamAngleX": 0.0,
+      "ParamAngleY": -6.0,
+      "ParamAngleZ": 1.0,
+      "ParamBodyAngleZ": 0.5,
+      "ParamBreath": 0.35,
+      "ParamEyeBallX": 0.0,
+      "ParamEyeBallY": -0.45,
+      "ParamEyeSmile": 0.15,
+      "ParamMouthOpenY": 0.05,
+      "ParamMouthForm": 0.15,
+      "ParamBrowLY": 0.05,
+      "ParamBrowRY": 0.05,
+      "ParamEyeLOpen": 1.0,
+      "ParamEyeROpen": 1.0
+    }
+  },
+  "actions": [
+    {
+      "id": "reading",
+      "title": "低头读谱",
+      "summary": "从明亮的待机姿势慢慢低头，看向手里的歌本，左右扫过两行，嘴合上，停在读谱姿势。",
+      "duration_s": 3.6,
+      "fps": 10,
+      "loop": false,
+      "preview": true,
+      "preview_file": "review/reading.gif",
+      "key_poses_s": [
+        0.0,
+        0.9,
+        1.8,
+        3.6
+      ],
+      "start_pose": "base",
+      "end_pose": "reading_pose",
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.9,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              3.6,
+              [
+                0,
+                2
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.9,
+              0.5
+            ],
+            [
+              3.6,
+              0.5
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "scale",
+          "keys": [
+            [
+              0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              0.9,
+              [
+                0.998,
+                0.996
+              ]
+            ],
+            [
+              3.6,
+              [
+                0.998,
+                0.996
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.9,
+              [
+                0,
+                12
+              ]
+            ],
+            [
+              3.6,
+              [
+                0,
+                12
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.9,
+              6.5
+            ],
+            [
+              1.4,
+              6.5
+            ],
+            [
+              2.0,
+              7.0
+            ],
+            [
+              2.6,
+              6.5
+            ],
+            [
+              3.6,
+              6.5
+            ]
+          ]
+        },
+        {
+          "target": "book_hands",
+          "property": "translate",
+          "keys": [
+            [
+              0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              0.9,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              3.6,
+              [
+                0,
+                -1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "book_hands",
+          "property": "rotate",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.9,
+              0.2
+            ],
+            [
+              3.6,
+              0.2
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleX",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.9,
+              0
+            ],
+            [
+              1.4,
+              -3.0
+            ],
+            [
+              2.0,
+              3.0
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.9,
+              -6.0
+            ],
+            [
+              3.6,
+              -6.0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.9,
+              1.0
+            ],
+            [
+              1.4,
+              0.6
+            ],
+            [
+              2.0,
+              1.4
+            ],
+            [
+              2.6,
+              1.0
+            ],
+            [
+              3.6,
+              1.0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBodyAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.9,
+              0.5
+            ],
+            [
+              3.6,
+              0.5
+            ]
+          ]
+        },
+        {
+          "target": "ParamBreath",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.15
+            ],
+            [
+              0.9,
+              0.3
+            ],
+            [
+              1.8,
+              0.4
+            ],
+            [
+              2.7,
+              0.3
+            ],
+            [
+              3.6,
+              0.35
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallX",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.9,
+              0
+            ],
+            [
+              1.4,
+              -0.25
+            ],
+            [
+              2.0,
+              0.25
+            ],
+            [
+              2.6,
+              0
+            ],
+            [
+              3.6,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.9,
+              -0.45
+            ],
+            [
+              3.6,
+              -0.45
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.35
+            ],
+            [
+              0.9,
+              0.15
+            ],
+            [
+              3.6,
+              0.15
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthOpenY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.55
+            ],
+            [
+              0.5,
+              0.55
+            ],
+            [
+              0.9,
+              0.05
+            ],
+            [
+              3.6,
+              0.05
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.55
+            ],
+            [
+              0.9,
+              0.15
+            ],
+            [
+              3.6,
+              0.15
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowLY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.18
+            ],
+            [
+              0.9,
+              0.05
+            ],
+            [
+              3.6,
+              0.05
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowRY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.18
+            ],
+            [
+              0.9,
+              0.05
+            ],
+            [
+              3.6,
+              0.05
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              3.6,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              3.6,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look_up",
+      "title": "抬眼",
+      "summary": "从读谱姿势慢慢抬起头，眼睛抬向你要开口的地方，嘴重新张开，回到明亮的待机姿势。",
+      "duration_s": 2.8,
+      "fps": 10,
+      "loop": false,
+      "preview": true,
+      "preview_file": "review/look-up.gif",
+      "key_poses_s": [
+        0.0,
+        0.8,
+        1.4,
+        2.8
+      ],
+      "start_pose": "reading_pose",
+      "end_pose": "base",
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              0.8,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              1.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0,
+              0.5
+            ],
+            [
+              0.8,
+              0.5
+            ],
+            [
+              1.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "scale",
+          "keys": [
+            [
+              0,
+              [
+                0.998,
+                0.996
+              ]
+            ],
+            [
+              0.8,
+              [
+                0.998,
+                0.996
+              ]
+            ],
+            [
+              1.4,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              2.8,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0,
+              [
+                0,
+                12
+              ]
+            ],
+            [
+              0.8,
+              [
+                0,
+                12
+              ]
+            ],
+            [
+              1.4,
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              2.0,
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0,
+              6.5
+            ],
+            [
+              0.8,
+              6.5
+            ],
+            [
+              1.4,
+              -1.2
+            ],
+            [
+              2.0,
+              -1.2
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "book_hands",
+          "property": "translate",
+          "keys": [
+            [
+              0,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              0.8,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              1.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "book_hands",
+          "property": "rotate",
+          "keys": [
+            [
+              0,
+              0.2
+            ],
+            [
+              0.8,
+              0.2
+            ],
+            [
+              1.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleX",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              -6.0
+            ],
+            [
+              0.8,
+              -6.0
+            ],
+            [
+              1.4,
+              2.2
+            ],
+            [
+              2.0,
+              2.2
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              1.0
+            ],
+            [
+              0.8,
+              1.0
+            ],
+            [
+              1.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBodyAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.5
+            ],
+            [
+              0.8,
+              0.5
+            ],
+            [
+              1.4,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBreath",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.35
+            ],
+            [
+              0.8,
+              0.4
+            ],
+            [
+              1.4,
+              0.6
+            ],
+            [
+              2.0,
+              0.4
+            ],
+            [
+              2.8,
+              0.15
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallX",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              -0.45
+            ],
+            [
+              0.8,
+              -0.45
+            ],
+            [
+              1.4,
+              0.2
+            ],
+            [
+              2.0,
+              0.2
+            ],
+            [
+              2.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.15
+            ],
+            [
+              0.8,
+              0.15
+            ],
+            [
+              1.4,
+              0.35
+            ],
+            [
+              2.8,
+              0.35
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthOpenY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.05
+            ],
+            [
+              0.8,
+              0.05
+            ],
+            [
+              1.4,
+              0.55
+            ],
+            [
+              2.8,
+              0.55
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.15
+            ],
+            [
+              0.8,
+              0.15
+            ],
+            [
+              1.4,
+              0.55
+            ],
+            [
+              2.8,
+              0.55
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowLY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.05
+            ],
+            [
+              0.8,
+              0.05
+            ],
+            [
+              1.4,
+              0.18
+            ],
+            [
+              2.8,
+              0.18
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowRY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.05
+            ],
+            [
+              0.8,
+              0.05
+            ],
+            [
+              1.4,
+              0.18
+            ],
+            [
+              2.8,
+              0.18
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              2.8,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              2.8,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "singing",
+      "title": "轻轻哼唱",
+      "summary": "抱着歌本，嘴一张一合地无声哼唱，头跟着轻点，上身和托书的手轻轻摇晃。",
+      "duration_s": 4.8,
+      "fps": 10,
+      "loop": true,
+      "preview": true,
+      "preview_file": "review/singing.gif",
+      "key_poses_s": [
+        0.0,
+        0.9,
+        1.8,
+        3.6
+      ],
+      "start_pose": "base",
+      "end_pose": "base",
+      "tracks": [
+        {
+          "target": "upper_body",
+          "property": "translate",
+          "keys": [
+            [
+              0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              4.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "rotate",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              1.2,
+              0.8
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              3.6,
+              -0.8
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "upper_body",
+          "property": "scale",
+          "keys": [
+            [
+              0,
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              2.4,
+              [
+                1.002,
+                1.004
+              ]
+            ],
+            [
+              4.8,
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "translate",
+          "keys": [
+            [
+              0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.2,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              2.4,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              3.6,
+              [
+                0,
+                -1
+              ]
+            ],
+            [
+              4.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "head",
+          "property": "rotate",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.6,
+              -0.2
+            ],
+            [
+              1.2,
+              1.0
+            ],
+            [
+              1.8,
+              -0.2
+            ],
+            [
+              2.4,
+              0.2
+            ],
+            [
+              3.0,
+              -0.2
+            ],
+            [
+              3.6,
+              1.0
+            ],
+            [
+              4.2,
+              -0.2
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "book_hands",
+          "property": "translate",
+          "keys": [
+            [
+              0,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              1.2,
+              [
+                0,
+                -1.5
+              ]
+            ],
+            [
+              1.8,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              3.6,
+              [
+                0,
+                -1.5
+              ]
+            ],
+            [
+              4.2,
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              4.8,
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "target": "book_hands",
+          "property": "rotate",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              1.2,
+              0.4
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              3.6,
+              0.4
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleX",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              1.2,
+              2.0
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              3.6,
+              -2.0
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              1.2,
+              -1.2
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              3.6,
+              -1.2
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              1.2,
+              2.4
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              3.6,
+              -2.4
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBodyAngleZ",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              1.2,
+              0.8
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              3.6,
+              -0.8
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamBreath",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.15
+            ],
+            [
+              1.2,
+              0.65
+            ],
+            [
+              2.4,
+              0.2
+            ],
+            [
+              3.6,
+              0.7
+            ],
+            [
+              4.8,
+              0.15
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallX",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              1.2,
+              0.1
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              3.6,
+              -0.1
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeBallY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              1.2,
+              0.1
+            ],
+            [
+              2.4,
+              0
+            ],
+            [
+              3.6,
+              0.1
+            ],
+            [
+              4.8,
+              0
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeSmile",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.35
+            ],
+            [
+              1.2,
+              0.5
+            ],
+            [
+              2.4,
+              0.4
+            ],
+            [
+              3.6,
+              0.5
+            ],
+            [
+              4.8,
+              0.35
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthOpenY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.55
+            ],
+            [
+              0.6,
+              0.12
+            ],
+            [
+              1.2,
+              0.58
+            ],
+            [
+              1.8,
+              0.12
+            ],
+            [
+              2.4,
+              0.55
+            ],
+            [
+              3.0,
+              0.12
+            ],
+            [
+              3.6,
+              0.58
+            ],
+            [
+              4.2,
+              0.12
+            ],
+            [
+              4.8,
+              0.55
+            ]
+          ]
+        },
+        {
+          "target": "ParamMouthForm",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.55
+            ],
+            [
+              1.2,
+              0.65
+            ],
+            [
+              2.4,
+              0.55
+            ],
+            [
+              3.6,
+              0.65
+            ],
+            [
+              4.8,
+              0.55
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowLY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.18
+            ],
+            [
+              1.2,
+              0.24
+            ],
+            [
+              2.4,
+              0.18
+            ],
+            [
+              3.6,
+              0.24
+            ],
+            [
+              4.8,
+              0.18
+            ]
+          ]
+        },
+        {
+          "target": "ParamBrowRY",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              0.18
+            ],
+            [
+              1.2,
+              0.24
+            ],
+            [
+              2.4,
+              0.18
+            ],
+            [
+              3.6,
+              0.24
+            ],
+            [
+              4.8,
+              0.18
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeLOpen",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              4.8,
+              1
+            ]
+          ]
+        },
+        {
+          "target": "ParamEyeROpen",
+          "property": "value",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              4.8,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "sequence": {
+    "id": "read_look_sing",
+    "title": "读谱 → 抬眼 → 哼唱",
+    "file": "review/read-look-sing.gif",
+    "actions": [
+      "reading",
+      "look_up",
+      "singing"
+    ],
+    "duration_s": 11.2,
+    "fps": 10,
+    "loop": false,
+    "note": "读谱去掉末帧（0–3.5，共 36 帧）接抬眼；抬眼去掉末帧（0–2.7，共 28 帧）接哼唱循环完整 48 帧（0–4.7）；合计 112 帧、11.2 秒。"
+  },
+  "limitations": [
+    "本包是读谱、抬眼与无声哼唱的可编辑轨道和 2.5D 预演，不是 Live2D 绑定、moc3 或客户端成品。",
+    "嘴部 half/closed 来自 tmnbs1 的局部替换层；预演不改眼睛、头发、服饰、书页和背景，也不做眨眼替换。",
+    "读谱与抬眼的视线只交参数轨道，未在预演里移动瞳孔；正式绑定以 ParamEyeBallX/Y 和眼睑层实现。",
+    "本包使用 b9ecb8c 精修歌本页；精修只改书页 (278,976)–(784,1150)，原候选仍保留作对照，不覆盖来源图。",
+    "未在实体扬声器、DSH Go 客户端或伙伴小屋中验证；未做用户最终审美确认。"
+  ],
+  "revision": {
+    "version": 2,
+    "based_on": "songbook-actions/v1",
+    "changes": [
+      "底图从原候选换成 tjtg75 精修歌本页 b9ecb8c（594b8841…）",
+      "保留 t2ti40 的 reading/look_up/singing 动作与 11.2 秒连续表演",
+      "保留 tmnbs1 的 half/closed 嘴型层；用精修前后差异框复核面部不变",
+      "旧 songbook-actions 目录保留，不覆盖"
+    ]
+  },
+  "refined_page": {
+    "task": "tjtg75",
+    "branch": "art/phone-xiaojingtong-songbook-page",
+    "commit": "b9ecb8c23719860e514dcf1d84fdb8f5278824b8",
+    "file": "../2026-12-25-songbook-page-refine/xiaojingtong-songbook-page-refine-01-full.png",
+    "sha256": "594b8841eb1c45cb36d5b4ac7397377a7e5bab260f56a0fb5814cac329ec17bb",
+    "original_file": "../2026-12-25-seedream55-songbook-candidate-01.png",
+    "original_sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
+    "changed_bbox_xyxy": [
+      278,
+      976,
+      784,
+      1150
+    ],
+    "note": "精修页只改书页音乐标记；脸、头发、双手、衣袖、胸章与背景逐像素保持；tmnbs1 嘴型层仍与原脸对齐。"
+  }
+}
