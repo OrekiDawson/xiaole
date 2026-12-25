@@ -1165,6 +1165,14 @@
       "sha256": "2b921cd2be7c837db7b062a56be5022af3b368c82e4c7e7e573d4254745d238f",
       "status": "音乐玩具首轮独立静态原画候选（待用户确认）",
       "note": "彩虹八音手敲琴 eight-note-glockenspiel：原木梯形底架/共鸣箱、八片不同长度彩虹金属音板由低到高（红橙黄绿青蓝靛紫）、双钉+毡垫振动空间、两根原木琴槌圆彩头；Seedream assets首轮2496×1664，DeepSeek实际实看通过首轮候选，无人物猫文字品牌；未分层/动画/音频验收。规范docs/MUSIC-TOYS.md。"
+    },
+    {
+      "id": "PROP-MELODICA-01",
+      "path": "assets/design/music-toys/melodica/static-01/melodica-01.png",
+      "bytes": 6419087,
+      "sha256": "e943b1b98d48410ec9dc02abb7f09f6565509c8bbd8b36bd1512884f9f722357",
+      "status": "口风琴教学套件首轮静态候选（待用户确认；精确键数/琴盒内长待复核）",
+      "note": "melodica：蓝色男童向教学口风琴、黑白键、短吹嘴、柔性导管+长嘴、蓝灰琴盒、谱架/简谱/练习用品；Seedream assets首轮2496×1664，DeepSeek实际实看候选；疑似37键级需逐键核对，琴盒内长显短待校核；未分层/未人物互动/未音频验收。规范docs/MELODICA.md；小乐为学校口风琴队队员。"
     }
   ],
   "baselines": [
