@@ -914,6 +914,30 @@
       "sha256": "5f358576e068d5f33566d4a7e268843bcf2ca5af11caedb0390d8fc365980f2a",
       "status": "学习与校园生活43个场景及尺度/动作/分工参数 JSON（参考数据）",
       "note": "15,524 B；约11岁/140cm学习认知定位独立于外貌与娱乐兴趣、家具道具尺寸、43个场景、首批五景、动作节奏、Live2D/像素建议、命名与边界。听雨核对JSON可解析；生成脚本 make_learning_life_reference.py（Pillow，py_compile通过）可复算，未覆盖提交输出。仅基准示意，无正式原画/分层/Live2D/像素，正式客户端NOT RUN。"
+    },
+    {
+      "id": "WPARK-CLIMB-STATIC-01-ORIG",
+      "path": "assets/design/whale-park/climbing-frame/static-local-01/original/whale-park-climbing-original.png",
+      "bytes": 6634803,
+      "sha256": "91aa0fbd7a2f8b518c356c0d034f4e33ce054cd98530e3124e36c0652e78e0ef",
+      "status": "小乐攀爬网原画（本地 Seedream 5.5 原图，tkook7 局部修复前）",
+      "note": "1584×2816 RGB PNG，6,634,803 B，SHA-256 91aa0fbd…e78e0ef。原图保留不改；Seedream 原画左脚运动鞋下有多余裸脚/脚趾，已由 GPT Image 局部修复并用羽化 ROI 合成回原高清版。原图生成记录见同目录 original/*.json；不覆盖原图。"
+    },
+    {
+      "id": "WPARK-CLIMB-STATIC-01-RAWGPT",
+      "path": "assets/design/whale-park/climbing-frame/static-local-01/repair/raw-gpt/whale-park-climbing-gpt-raw.png",
+      "bytes": 2363688,
+      "sha256": "1123ccab843284e94fd7a84f75e86cb2828e4385d4e4d53add3e013f56b58d09",
+      "status": "攀爬网原画 GPT Image 局部修复原始输出（非高清终稿）",
+      "note": "941×1672 RGB PNG，2,363,688 B，SHA-256 1123ccab…f56b58d09。KimiArena GPT Image 2 局部编辑原始回图；仅作修复来源/证据，不能直接当高清原画。修复记录见同目录 repair/raw-gpt/*.json。"
+    },
+    {
+      "id": "WPARK-CLIMB-STATIC-01-REFINED",
+      "path": "assets/design/whale-park/climbing-frame/static-local-01/repair/final/whale-park-climbing-refined-1584x2816.png",
+      "bytes": 5862305,
+      "sha256": "e4b9583b89ee9b397647f92608ed0635e9105def1302abdbeed853ed14e70043",
+      "status": "小乐攀爬网原画局部修复高清合成版（tkook7，鞋脚重复问题修复）",
+      "note": "1584×2816 RGB PNG，5,862,305 B，SHA-256 e4b9583b…14e70043。仅把双手、双脚及接触绳四个羽化 ROI 从 GPT 输出放大合成回 Seedream 原图，其他区域保留原图；听雨代为核对、dsh-hpri0 已实际打开原图/raw/终稿审阅：多余裸脚移除、两鞋两脚、鞋底/手部与绳接触、轻微受力形变与角色场景保留（可见范围 PASS；被遮挡手指不下超范围断言）。仍仅为静态修复候选，不是关键姿势/分层/动画；新视觉标志未确认前胸章保留。合成脚本 build_refined_composite.py 在 Windows 重跑得到逐像素一致输出（PNG 字节编码不同，未覆盖提交版）；证据见 evidence/climbing-foot-repair-2026-12-25/。"
     }
   ],
   "baselines": [

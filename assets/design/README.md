@@ -194,6 +194,13 @@
 - **独立复核**：听雨读取 WAV 与 JSON，确认循环 105,840 帧/声道 = 2.400 秒、7.2 秒版 317,520 帧/声道 = 7.200 秒且逐样本等于循环 ×3；循环峰值约 −1.412 dBFS、RMS −14.743 dBFS、无满幅削波，环形写入使首尾连续（验证脚本测得接缝最大阶跃 114 LSB，小于内部最大 5,206 LSB）。Windows 复跑验证器为 24 PASS / 0 FAIL / 2 NOT RUN（平台相关 ALSA null 解码不适用；笔记本原始报告为 ALSA null 解码 PASS，音画预览未生成）；听雨实际打开了 1600×1196 波形/节拍图并检查其与源相位/俯仰图示一致。复跑对报告的改写已还原，保留原分支报告字节。
 - **边界**：只交付音频、逐拍数据、生成/验证脚本、波形图与说明；尚未接入 DSH Go、伙伴包、舞台或 Live2D，也没有实体扬声器听感/审美验收和带声音的音画预览。7.2 秒版只是重复循环对齐源 JSON 的 0–7.2 秒时间网格，启动/减速段并非曲柄相位匀速；不能按源 GIF 的 8.6 秒实际播放时长理解，也不是正式动画成片。
 
+## 小乐攀爬网原画局部修复 01（tkook7，2026-12-25）
+
+- 目录：[assets/design/whale-park/climbing-frame/static-local-01/](whale-park/climbing-frame/static-local-01/README.md)；证据：[evidence/climbing-foot-repair-2026-12-25/](../../evidence/climbing-foot-repair-2026-12-25/README.md)。分支 `art/laptop-climbing-refine-2026-12-25` `e3c2a4e` 经听雨核对合入。
+- 三份原字节均保留：`WPARK-CLIMB-STATIC-01-ORIG` 原图（1584×2816，6,634,803 B，SHA-256 `91aa0fbd…e78e0ef`，Seedream 5.5；原图左脚鞋下有裸脚错误）、`WPARK-CLIMB-STATIC-01-RAWGPT` 局部修复原始输出（941×1672，2,363,688 B，SHA-256 `1123ccab…f56b58d09`，非高清终稿）、`WPARK-CLIMB-STATIC-01-REFINED` 高清合成版（1584×2816，5,862,305 B，SHA-256 `e4b9583b…14e70043`，已登记 manifest）。
+- 修复方式：以原图为编辑目标做 GPT Image 局部修复，仅将双手、双脚及接触绳四个羽化 ROI 合成回原高清图，其他区域保持原图。dsh-hpri0 实际打开原图/raw/终稿并记录：多余裸脚移除、两腿两脚两鞋，鞋底与横绳接触自然，可见范围手指握绳正常、受力绳轻微形变，角色/服装/构图/场景保留；听雨实看最终图及前后对比，未发现额外裸脚，结论采用其可见范围审阅，遮挡处以原记录为限。
+- 复算：用 `build_refined_composite.py` 在 Windows + Pillow 从原图与 raw 重跑，输出与提交终稿逐像素一致（PNG 编码字节大小略异，未覆盖提交版）；`py_compile` 通过。仅静态修复候选，不是关键姿势、分层或动画；未改结构参考、未开展新结构研究、未改新视觉标志（胸章保留）；原始图与 raw 未覆盖。此次“生成图裸脚重复→GPT 局部修复→原高清图 ROI 合成”的经验写入 [docs/METHODOLOGY.md](../../docs/METHODOLOGY.md) 方法 6。
+
 ## 说明
 
 - 已确认的固定基准按确认范围生效（当前 `HEAD-ARK55-01` 锁定整个头部形象，但不代表其他未确认设计通过）；后续动作、道具与绑定须记录所基于的基准版本。新的确认须有用户明确范围。
