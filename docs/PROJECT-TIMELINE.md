@@ -4,6 +4,7 @@
 
 ## 已发布并保留的成果
 
+- **Live2D 伙伴 `v1.2.0-rc.1` 已作为 Pre-release 预发布（2026-12-25，tfwzu8）**：附件 `xiaojingtong-live2d-1.2.0-rc.1.zip`，722,337 B，SHA-256 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`；在 `v1.1.0-rc.1` 的 50 ArtMesh、20 参数与绑定不变的基础上新增 3 个原生表情（`soft_smile`、`drowsy`、`singing_joy`）与 4 个原生动作（`cozy_idle`、`curious_glance`、`sleepy_nod`、`hum_soft`），旧 MOC3、贴图、旧表情与旧动作逐字节保留。离线结构、Cubism Core 与 Android x86_64 单页验收器（1.0.1 与 1.0.2）**PASS**；Windows 正式 DSH Go 2.3.0+12230019 实跑导入与伙伴名单恢复 **PASS**、舞台 Null check **FAIL**（状态联动、动作、表情 NOT RUN）；Android 正式客户端 **NOT RUN**。发布说明 [RELEASE-LIVE2D-v1.2.0-rc.1.md](releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)、资源索引 [assets/live2d/README.md](../assets/live2d/README.md)；旧 `v1.1.0-rc.1` 与像素 `v1.0.0` 原附件、源工程全部保留，不覆盖；正式稳定版未发布。
 - 像素桌宠 `v1.0.0` 已发布并保留原版附件、动画、原画与生成源文件；它是小鲸童第一代像素表现，保留现有下载。
 - Live2D 伙伴 `v1.1.0-rc.1` 已作为预发布候选发布，附件为最终候选 ZIP，保留了各版原画与源工程。候选已完成离线结构检查、Cubism Core 验证与 Android x86_64 单页 AVD 验收；Windows 正式 DSH Go 2.3.0+12230019 已实跑：ZIP 导入、名单手动往返切换与恢复鲸鱼娘 PASS，但导入前鲸鱼娘与导入后小鲸童均报 Null check 加载错误，舞台显示 FAIL、表情动作 NOT RUN；Android 正式客户端仍未实测。仍为预发布而非正式稳定版。
 

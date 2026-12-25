@@ -21,6 +21,7 @@
 
 ## 发布说明
 
+- [Live2D 预发布候选 v1.2.0-rc.1](releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)
 - [Live2D 预发布候选 v1.1.0-rc.1](releases/RELEASE-LIVE2D-v1.1.0-rc.1.md)
 - [像素桌宠 v1.0.0](releases/RELEASE-v1.0.0.md)
 

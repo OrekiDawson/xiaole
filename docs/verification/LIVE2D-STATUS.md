@@ -1,12 +1,14 @@
 # Live2D 主交付状态（小鲸童 · 伙伴小屋）
 
 > 目标更正（2026-12-25）：最终目标是能在 **DSH Go 伙伴小屋** 加载并替换舞台上鲸鱼娘的原创小男孩 Live2D 伙伴。此前发布的 `xiaojingtong.zip` 是**附属像素桌宠**，只能从「设置 → 宠物」导入，不能进入伙伴小屋，不再是主交付目标。
+>
+> **发布状态（2026-12-25，tfwzu8）**：`v1.2.0-rc.1` 已作为 **Pre-release 预发布** 发布，附件 `xiaojingtong-live2d-1.2.0-rc.1.zip`（722,337 B，SHA-256 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`）。发布说明见 [RELEASE-LIVE2D-v1.2.0-rc.1.md](../releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)，资源与版本索引见 [assets/live2d/README.md](../../assets/live2d/README.md)。旧 `v1.1.0-rc.1` 与像素 `v1.0.0` 均保留；正式稳定版尚未发布，Windows 正式舞台仍 FAIL，Android 正式客户端仍 NOT RUN。
 
 ## v1.1.0-rc.1 的正式客户端实跑结论（2026-12-25；已被下方 v1.2 动作/表情候选补充，旧包保留）
 
 **已产出原创小鲸童 Live2D 候选包，档案在 `assets/live2d/`，并已发布预发布候选版 `v1.1.0-rc.1`（非正式稳定版）。** 候选通过离线静态检查、Cubism Core 6.0.1 参数/顶点验证，并在启用 WHPX 的 Android x86_64 AVD 单页面验收器中完成真实加载、渲染、表情、动作和口型测试。**Windows 正式 DSH Go 2.3.0+12230019 已于 2026-12-25 实跑：ZIP 导入成功、小鲸童自动选中，手动往返切换并恢复鲸鱼娘通过，候选保留在列表；但导入前鲸鱼娘与导入后小鲸童均显示「角色加载失败（Null check operator used on a null value），试试重新导入素材包。」，小鲸童重试仍失败，舞台显示 FAIL，表情与动作 NOT RUN。** 因此仍是预发布候选，不是正式稳定版；详见 [Windows 正式客户端验收记录](../../evidence/live2d-windows-2026-12-25/README.md)、`AVD-ACCEPTANCE-2026-12-25.md` 与 `RELEASE-LIVE2D-v1.1.0-rc.1.md`。不会用 SVG、GIF、PNG 序列或像素桌宠包冒充 Live2D。
 
-## 动作与表情扩充候选 v1.2.0-rc.1（2026-12-25，tftok4，听雨直接制作）
+## 动作与表情扩充候选 v1.2.0-rc.1（2026-12-25，tftok4 制作；已发布 Pre-release，tfwzu8）
 
 听雨按新任务书接手 Live2D 核心制作，在 v1.1.0-rc.1 的 Mochi 源工程上以既有 20 个参数新增 **3 个原生表情**（`soft_smile` 柔和微笑、`drowsy` 困倦、`singing_joy` 开心哼唱）与 **4 个原生动作**（`cozy_idle` 自然待机含呼吸/双眨眼/轻摇、`curious_glance` 好奇左右张望、`sleepy_nod` 困倦点头、`hum_soft` 无声哼唱口型与轻摇）。原 50 drawables、20 参数、MOC3、贴图、3 旧表情与 3 旧动作逐字节保留，仅 model3 增加引用。候选 ZIP `assets/live2d/dist/xiaojingtong-live2d-1.2.0-rc.1.zip`，722,337 B、SHA-256 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`；不覆盖旧 v1.1.0-rc.1。证据见 [evidence/live2d-motion-pack-2026-12-25/README.md](../../evidence/live2d-motion-pack-2026-12-25/README.md)、[core-runtime-report.json](../../evidence/live2d-motion-pack-2026-12-25/core-runtime-report.json) 与同目录 AVD 实截图。
 
@@ -15,7 +17,7 @@
 - **PASS（Android x86_64 单页验收器，仅真实 WebView/官方舞台代码）**：在 WHPX AVD（Android14/API34/x86_64, 720×1280, 验收器 1.0.1-avd-harness）清数据后导入最终 ZIP，实际 ready 显示 6 表情/7 动作、50 drawables/20 参数；用验收器 native 按钮触发 `soft_smile`、`drowsy`、`singing_joy` 与 `curious_glance`、`cozy_idle`、`sleepy_nod`、`hum_soft`，日志 status 到 model 表情/native 动作；听雨实看截图确认微笑、半闭困倦、可见张口、转头、困倦点头和哼唱口型/轻摇变化。首轮口型0.22/0.26太小，提高到0.55/0.58后重导重测。`cozy_idle` 的静态截图为眨眼回收中段，未捕到全闭瞬间（Core 曲线有0.06闭眼保持）；不写成全闭实帧已见。测试后关闭 AVD。
 - **Windows 正式客户端复验（tn9m60，2026-12-25）**：同一原生 DSH Go `2.3.0+12230019` 重新导入 v1.2.0-rc.1 ZIP **PASS**，活动伙伴变为「小鲸童 Deepy Boy」；shelf 中同时保留 v1.1.0-rc.1（`617cff…`）与 v1.2.0-rc.1（`6b6d3b…`）两个候选，内置鲸鱼娘仍在。舞台仍显示「角色加载失败（Null check operator used on a null value），试试重新导入素材包。」，点「重试」后同样报错，小鲸童舞台 **FAIL**；状态联动、动作、表情 **NOT RUN**。在「她」页把鲸鱼娘「请她进小屋」后活动包恢复为内置伙伴（名单恢复 **PASS**），她的舞台仍同样报错。证据：[Windows v1.2.0-rc.1 复验记录](../../evidence/live2d-windows-2026-12-25/recheck-v1.2.0/README.md)。
 - **Android 正式客户端仍 NOT RUN**：官方 Android v2.3.3 APK 只含 `arm64-v8a`，当前 x86_64 AVD 安装返回 `INSTALL_FAILED_NO_MATCHING_ABIS`；手机 m9k8v 的 Agent 无 DSH Go 自身界面点按/截图权限，需持 GUI 验收人在真机补跑。本轮用当前 AVD 单页验收器复跑新包，加载、6 表情/7 动作、mood 命令通过，仅属单页测试环境，见 [AVD 复跑记录](../../evidence/live2d-avd-recheck-2026-12-25/README.md)；**不能替代正式客户端**。
-- 边界：无音频文件、真实发声/口型对轨、道具/摇摇车绑定或新分层；审美仍待用户/美术监看确认，不发布正式稳定版或新 Release。
+- 边界：无音频文件、真实发声/口型对轨、道具/摇摇车绑定或新分层；审美仍待用户/美术监看确认。**2026-12-25 已随 tfwzu8 发布 `v1.2.0-rc.1` Pre-release（只发布预发布，不发布正式稳定版）。**
 
 ## 分工（用户 2026-12-25 指定）
 
@@ -24,7 +26,7 @@
 | 疏影（DeepSeek，m9k8v） | 技术研究：伙伴小屋加载/导入机制、格式参数/动作/表情/交互要求、现有工具可行性；同步结论 | 已交官方机制调研；报告在手机 Node 环境实测 Mochi Maker 0.1.1 CLI 可导出一个 1 mesh/0 参数的 `.moc3` 技术试样并被 Cubism Core 6.0.1 加载；**该试样不是角色，也未通过 DSH Go stage** |
 | 流萤（GPT，m9k8v） | 角色设计与美术：完整立绘、适用于 Live2D 的分层素材、统一服装发型配色表情 | ✅ 已交付并归档：原创 SVG 源稿、1600×2200 合成 PNG、RGB8 PSD、50 张同画布透明分层 PNG、`ART-NOTES.md`、`layers.json`、导出/校验脚本与关节/层序说明；tgz SHA-256 `f03a3f72…6676d1`、SVG `2c13f16e…3fca7e`。听雨在 Oreki-Desktop 唯一重建并通过 `verify.cjs`（50 层名称/位置/边界/显隐/像素一致）；已归档到 `source/live2d/character-art/`，供扶摇绑定 |
 | 扶摇（GPT，Oreki-Desktop） | Live2D 模型制作：ArtMesh/变形/参数/动作表情与导出 | ✅ 已交付最终候选 `deepy-boy-live2d-candidate.zip`（716,360 字节，SHA-256 `ca317cea…c8cc`）：50 ArtMesh、20 参数、3 表情、3 独立动作；Mochi 源工程和 rig-01…04 已归档在 `source/live2d/`。Core 6.0.1 自测通过；Windows 正式客户端实跑舞台显示 FAIL（导入/切换 PASS），仍待修复后复验。 |
-| 听雨（DeepSeek，Oreki-Desktop） | 项目协调、整合验收、文档、唯一 GitHub 发布 | ✅ 独立静态检查与 WHPX AVD 单页验收 PASS；已归档候选包、Mochi 工程、源稿与验收记录，并发布预发布候选 `v1.1.0-rc.1`。已归档 Windows 正式客户端实跑证据：导入/名单切换 PASS、舞台显示 FAIL；Android 正式客户端仍 NOT RUN；正式稳定版尚未发布。 |
+| 听雨（DeepSeek，Oreki-Desktop） | 项目协调、整合验收、文档、唯一 GitHub 发布 | ✅ 独立静态检查与 WHPX AVD 单页验收 PASS；已归档候选包、Mochi 工程、源稿与验收记录，发布预发布候选 `v1.1.0-rc.1` 与 `v1.2.0-rc.1`（均 Pre-release）。已归档 Windows 正式客户端实跑证据：导入/名单切换 PASS、v1.2.0 舞台仍 FAIL；Android 正式客户端仍 NOT RUN；正式稳定版尚未发布。 |
 
 ## 官方要求（事实基线）
 
@@ -75,5 +77,6 @@ Android 单页面验收器（用户 2026-12-25 调整方案）：扶摇实现最
 2. 扶摇基于官方要求和已核实的第三方工具链完成绑定/导出（或明确无法在可用工具下完成的阻塞点）；疏影提供工具与格式研究支持。
 3. 听雨汇总候选包、核对结构/哈希，协调在 Oreki-Desktop 的 DSH Go 伙伴小屋或手机端实机验收（必要时请用户前置窗口/手动导入）。
 4. ✅ 预发布候选 `v1.1.0-rc.1` 已发布并归档候选包、Mochi 工程、分层源稿、说明与验收记录（见 `RELEASE-LIVE2D-v1.1.0-rc.1.md`）。Windows 正式客户端实跑已完成 ZIP 导入、名单切换与恢复鲸鱼娘，但舞台显示 FAIL（鲸鱼娘同样报错），表情、动作与触摸仍 NOT RUN；下一步先定位 Windows 舞台初始化/空值错误并复验显示，再补 Android 正式客户端实测；取得舞台通过证据前不发布正式稳定版。
+5. ✅（2026-12-25，tfwzu8）已整合 `v1.2.0-rc.1` 的模型、动作/表情资源、状态映射边界与正式端证据，发布 Pre-release、校验说明、兼容与回滚说明；Windows 2.3.0+12230019 复验导入/名单恢复 PASS、舞台仍 FAIL，Android 正式客户端 NOT RUN。资源索引见 [assets/live2d/README.md](../../assets/live2d/README.md)，发布说明见 [RELEASE-LIVE2D-v1.2.0-rc.1.md](../releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)。
 
 操作级验收口径（免联网、真实可触发项、失败 detail、各层级 NOT RUN）见 [`LIVE2D-ACCEPTANCE.md`](LIVE2D-ACCEPTANCE.md)。

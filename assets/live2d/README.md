@@ -1,44 +1,97 @@
 # assets/live2d —— Live2D 主交付目录
 
-**动作/表情扩充候选 `v1.2.0-rc.1`（2026-12-25）**：在原 `v1.1.0-rc.1` 模型与 50 层绑定不变的基础上，新增 3 个原生表情（`soft_smile` 柔和微笑、`drowsy` 困倦、`singing_joy` 开心哼唱）与 4 个原生动作（`cozy_idle` 自然待机、`curious_glance` 好奇张望、`sleepy_nod` 困倦点头、`hum_soft` 无声哼唱）。新 ZIP 722,337 B、SHA-256 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`，在 `dist/xiaojingtong-live2d-1.2.0-rc.1.zip`；解包资源在 `packages/xiaojingtong-live2d-1.2.0-rc.1/`，Mochi 源在 `source/live2d/mochi-project-1.2/`，命令在 `source/live2d/rig/motion-pack-01-commands.json`。离线结构、Cubism Core、复用官方舞台代码的 Android x86_64 单页验收器实测新增动作/表情可见；**正式 DSH Go 客户端（Windows/Android）对 v1.2.0-rc.1 NOT RUN，Windows 对 v1.1.0-rc.1 的舞台 Null check 问题仍须另卡复验**。证据：[evidence/live2d-motion-pack-2026-12-25/README.md](../../evidence/live2d-motion-pack-2026-12-25/README.md)。旧 `v1.1.0-rc.1` 预发布包、ZIP 与源工程保留不动。
+**当前预发布：`v1.2.0-rc.1`（2026-12-25）**。这是动作与表情扩充候选：在早期 `v1.1.0-rc.1` 的模型与 50 层绑定不变的基础上，新增 3 个原生表情与 4 个原生动作。它仍是早期蓝白连帽衫绑定底稿，**不是新版水粉绘本角色的外观定稿，也不是正式稳定版**。
 
-当前已有原创小鲸童 Live2D 候选包，并已通过离线静态检查、Cubism Core 6.0.1 参数/顶点验证及 Android x86_64 单页面验收器实测。**Windows 正式 DSH Go 2.3.0+12230019 已于 2026-12-25 实跑：ZIP 导入、名单手动往返切换与恢复鲸鱼娘通过；但导入前鲸鱼娘与导入后小鲸童均报 Null check 加载错误，舞台显示 FAIL，表情/动作 NOT RUN。** 因此当前仍为预发布候选 `v1.1.0-rc.1`，不是正式稳定版。附属像素桌宠在 `assets/pixel/`，与这里分开。
+- 预发布附件：[xiaojingtong-live2d-1.2.0-rc.1.zip](dist/xiaojingtong-live2d-1.2.0-rc.1.zip)（GitHub Release 同名附件），**722,337 字节**，SHA-256 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`。
+- 发布说明：[RELEASE-LIVE2D-v1.2.0-rc.1.md](../../docs/releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)；Release 页面：<https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.2.0-rc.1>。
+- 当前正式客户端实跑：Windows 2.3.0+12230019 导入/名单恢复 PASS、舞台 Null check FAIL（状态联动、动作、表情 NOT RUN）；Android 正式客户端 NOT RUN；Android x86_64 单页验收器 PASS（仅测试环境）。详见下方[正式端证据](#正式端证据与结论)。
+
+## 版本、校验与保留关系
+
+| 版本 | 状态 | 包内文件 | 大小 | SHA-256 | 说明 |
+| --- | --- | --- | ---: | --- | --- |
+| **`v1.2.0-rc.1`** | **Pre-release 预发布（2026-12-25）** | 18 | 722,337 B | `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8` | 新增 3 原生表情 + 4 原生动作；旧 MOC3/贴图/绑定未改 |
+| `v1.1.0-rc.1` | Pre-release 预发布（保留，旧附件不覆盖） | 11 | 716,360 B | `ca317cea0da0881fee0721a4e404d7301c52326e69365bb68f4e57a4fd34c8cc` | 首份 Live2D 候选；已有 Release `v1.1.0-rc.1` |
+| 像素桌宠 `v1.0.0` | 正式发行（保留，不在本目录） | — | — | 见 [RELEASE-v1.0.0.md](../../docs/releases/RELEASE-v1.0.0.md) | 独立发布，附属像素版本；未被本次覆盖 |
+
+旧 `v1.1.0-rc.1` 的 Release 附件、ZIP、解包资源和 Mochi 源工程均保持原样。`v1.2.0-rc.1` 使用新的 tag 与 Release 页，正式稳定版尚未发布。
 
 ## 当前内容
 
 ```text
 assets/live2d/
-├─ README.md（本说明）
+├─ README.md（本说明：版本、资源与状态索引）
 ├─ packages/
-│  ├─ xiaojingtong-live2d-1.1.0-rc.1/character/  既有候选解包资源
-│  └─ xiaojingtong-live2d-1.2.0-rc.1/character/  新增动作/表情候选解包资源
+│  ├─ xiaojingtong-live2d-1.1.0-rc.1/character/  旧预发布解包资源（保留）
+│  └─ xiaojingtong-live2d-1.2.0-rc.1/character/  本次预发布解包资源
 └─ dist/
-   ├─ xiaojingtong-live2d-1.1.0-rc.1.zip  既有可导入伙伴候选包（保留）
-   └─ xiaojingtong-live2d-1.2.0-rc.1.zip  动作/表情扩充候选包（最新）
+   ├─ xiaojingtong-live2d-1.1.0-rc.1.zip  旧预发布附件（保留）
+   └─ xiaojingtong-live2d-1.2.0-rc.1.zip  本次预发布附件（最新）
 ```
 
-本目录只放 Live2D 的美术成品、运行资源与发布包。可编辑源工程统一在仓库的 `source/live2d/`：`character-art/` 保存原画、分层、PSD 与导出脚本，`mochi-project/` 保存 v1.1.0 的 Mochi Maker 源工程，`mochi-project-1.2/` 保存动作/表情扩充候选的源工程，`rig/` 保存绑定命令、动作包命令与记录。离线结构检查在 `tests/live2d/pack_check.py`，动作/表情的 Core 与参数采样脚本在 `tests/live2d/motion_pack_check.cjs`，Android 单页验收器在 `tests/live2d/avd-harness/`。
+可编辑源工程统一在仓库 `source/live2d/`：`character-art/` 保存原画、分层、PSD 与导出脚本；`mochi-project/` 保存 v1.1.0 的 Mochi Maker 源工程；`mochi-project-1.2/` 保存扩充候选源工程；`rig/` 保存绑定命令、`motion-pack-01-commands.json` 与记录。离线检查在 `tests/live2d/`，单页验收器源码在 `tests/live2d/avd-harness/`。
 
-- 候选包（与工作目录 `deepy-boy-live2d-candidate.zip` 字节相同）：716,360 字节，SHA-256 `ca317cea0da0881fee0721a4e404d7301c52326e69365bb68f4e57a4fd34c8cc`。
-- 包内共 11 个文件：`character.json`、`deepy-boy.model3.json`、`deepy-boy.moc3`（MOC3 v6）、`deepy-boy.cdi3.json`、`deepy-boy.4096/texture_00.png`（4096×1024）、3 个 `expressions/*.exp3.json`、3 个 `motions/*.motion3.json`。**没有 `runtime/`、PSD、工程或脚本。**
-- 模型规模：50 个 ArtMesh、20 个参数（18 个伙伴小屋标准参数，加 `ParamWaveArm` 与 `ParamWorkTablet`）、3 个表情（`cheerful`、`bashful`、`puzzled`）、3 个独立动作（`wave_hello`、`work_focus`、`stretch`）。
-- 源工程使用 Mochi Maker 0.1.1（上游提交 `3974fe221d6fcbd8036bf67a31a929ef62e05431`），以 `rig-01-commands.json` 至 `rig-04-commands.json` 依次构建；原始美术未改。工具本体不放入本目录，仅记录来源与使用提交。
-- **v1.2.0-rc.1 动作/表情扩充候选**：18 个 `character/` 文件（722,337 B），含共 6 个表情（新增 `soft_smile`、`drowsy`、`singing_joy`）与 7 条动作（新增 `cozy_idle`、`curious_glance`、`sleepy_nod`、`hum_soft`）；模型规模仍是 50 ArtMesh/20 参数。由 `motion-pack-01-commands.json` 在 v1.1.0 基线工程上生成，已在 AVD 单页验收器实测，正式 DSH Go 客户端未验；详见上方证据链接。
+### v1.2.0-rc.1 包内容
+
+- 18 个 `character/` 文件：`character.json`、`deepy-boy.model3.json`、`deepy-boy.moc3`（MOC3 v6）、`deepy-boy.cdi3.json`、`deepy-boy.4096/texture_00.png`（4096×1024）、6 个 `expressions/*.exp3.json`、7 个 `motions/*.motion3.json`。**没有 `runtime/`、PSD、工程或脚本。**
+- 模型规模：50 个 ArtMesh、20 个参数（18 个伙伴小屋标准参数，加作者参数 `ParamWaveArm` 与 `ParamWorkTablet`）。
+- 原 v1.1.0 的 MOC3、贴图、cdi3、`character.json`、3 个旧表情与 3 条旧动作逐字节保留；只修改 `deepy-boy.model3.json` 引用并新增 3 个 `.exp3.json` 与 4 个 `.motion3.json`。
+- 源由 `motion-pack-01-commands.json` 在 v1.1.0 基线工程的 Mochi Maker 0.1.1 上生成；源码、源工程与依赖说明均在 `source/live2d/`，工具本体不入库。
+
+## 可用模型、动作与状态映射
+
+### 模型自带表情（6）
+
+- 旧：`cheerful`（开心）、`bashful`（害羞）、`puzzled`（困惑）。
+- 新：`soft_smile`（柔和收敛的微笑）、`drowsy`（困倦半闭眼）、`singing_joy`（开心张口，无声）。
+
+### 模型自带动作（7）
+
+- 旧：`wave_hello`、`work_focus`、`stretch`。
+- 新：`cozy_idle`（7.2 秒循环自然待机，含呼吸、轻摇、两次主动眨眼）、`curious_glance`（4.2 秒好奇左右张望）、`sleepy_nod`（5.6 秒困倦点头）、`hum_soft`（6.4 秒循环无声哼唱口型与轻摇）。
+
+### 宿主映射与触发边界
+
+- `character.json` 的宿主情绪映射只含旧三项：`happy → cheerful`、`shy → bashful`、`confused → puzzled`；宿主动作只配置 `wave`（`ParamWaveArm` 曲线）。
+- **新增 3 个表情与 4 个动作是模型自带资源，不会随宿主情绪或工作状态自动播放**。它们在支持该界面的客户端「动作和表情 → 试一下」逐条试播，或由明确配置的 AI 标记触发；单页验收器通过 native 按钮触发，不能当作宿主自动联动。Windows 正式客户端因舞台 FAIL，正式端试播 NOT RUN。
+- 伙伴小屋的 `idle / listening / thinking / speaking / sleeping` 等 mood 由舞台标准参数和 `stage.js` 驱动，不是本包新增资源。单页验收器向舞台发过这些 mood 命令并有日志/截图回应；正式客户端的自动状态联动未实测。
+- `work_focus` 只是可试播动作，不代表宿主工作状态会自动触发；`wave` 是作者配置的动作曲线，不是宿主状态。
+- 无音频文件、真实歌声/口型对轨、道具或摇摇车绑定、新分层；新版绘本水粉外观与完整动画不在本候选内。
+
+## 正式端证据与结论
+
+| 环境 | 结果 | 证据 |
+| --- | --- | --- |
+| 离线结构 `tests/live2d/pack_check.py` | **PASS**：18 文件、6 表情/7 动作、MOC3 v6、4096×1024 贴图、无 runtime | `tests/live2d/pack_check.py`；Release 说明 |
+| Cubism Core 6.0.1 离线 `tests/live2d/motion_pack_check.cjs` | **PASS**：50 drawables/20 参数；新旧 7 动作/6 表情非零位移，采样不越界、循环闭合 | [evidence/live2d-motion-pack-2026-12-25](../../evidence/live2d-motion-pack-2026-12-25/README.md) |
+| Android x86_64 单页验收器（非正式客户端） | **PASS（仅单页）**：1.0.1 与 1.0.2 均实跑；清数据冷启动导入 18 文件/864,394 B，ready 6 表情/7 动作、50 drawables/20 参数；实看新 3 表情、4 动作与 mood 命令响应；后期 `quality` 降至 0.5，`cozy_idle` 未捕全闭 | [motion-pack 证据](../../evidence/live2d-motion-pack-2026-12-25/README.md)、[tn9m60 AVD 复跑](../../evidence/live2d-avd-recheck-2026-12-25/README.md)、[取景/触摸预验](../../evidence/live2d-mobile-layout-2026-12-25/README.md) |
+| Windows 正式 DSH Go `2.3.0+12230019` | 导入与伙伴名单恢复 **PASS**（活动伙伴变为本候选，v1.1.0 与 v1.2.0 均在列表，切回鲸鱼娘恢复选中）；舞台显示 **FAIL**（`Null check operator used on a null value`，重试同错）；状态联动/动作/表情 **NOT RUN** | [Windows v1.2.0 复验](../../evidence/live2d-windows-2026-12-25/recheck-v1.2.0/README.md)；首次 v1.1.0 实跑见[上级记录](../../evidence/live2d-windows-2026-12-25/README.md) |
+| Android 正式客户端 / 实体手机 | **NOT RUN**。官方 v2.3.3 APK 仅 `arm64-v8a`，当前 x86_64 AVD 安装返回 `INSTALL_FAILED_NO_MATCHING_ABIS`；m9k8v 手机 Agent 无点按/截图 DSH Go 自身界面的权限，需持 GUI 真机验收人 | [LIVE2D-STATUS](../../docs/verification/LIVE2D-STATUS.md)、[LIVE2D-ACCEPTANCE](../../docs/verification/LIVE2D-ACCEPTANCE.md) |
+
+Windows 的 Null check 在导入前内置鲸鱼娘就存在，不是本候选引起的；上游 `v2.3.3` 与当前 `main` 的 Windows 插件注册仍无 WebView 平台实现，舞台仍直接构造 `WebViewController`。在官方提供含 Windows WebView（或后备舞台）的构建之前，换模型包不会消除它。本候选保持 Pre-release；不发布稳定版。
 
 ## 导入方式
 
-使用 DSH Go **伙伴小屋 → 更多 → 伙伴 → 添加伙伴 → 导入素材包**，选择 `dist/xiaojingtong-live2d-1.1.0-rc.1.zip`。不是「设置 → 宠物」——那里只用于附属像素桌宠。
+使用 DSH Go **伙伴小屋 → 更多 → 伙伴 → 添加伙伴 → 导入素材包**，选择 `dist/xiaojingtong-live2d-1.2.0-rc.1.zip`。不是「设置 → 宠物」——那里只用于附属像素桌宠。若只想离线验收，可先在「更多 → 适配这个模型」关闭「导入新模型时自动适配」，不要点 AI 适配。
 
-正式客户端已有一轮 Windows 实跑：导入与名单往返切换 PASS、舞台显示 FAIL（鲸鱼娘同样报错），表情/动作 NOT RUN；详见 [Windows 验收记录](../../evidence/live2d-windows-2026-12-25/README.md)。Android 单页面验收只证明模型在该测试环境中可以加载和响应，不能代替正式 DSH Go 客户端验收。验收记录见 `docs/verification/AVD-ACCEPTANCE-2026-12-25.md`、`evidence/live2d-avd-2026-12-25/` 和 [`RELEASE-LIVE2D-v1.1.0-rc.1.md`](../../docs/releases/RELEASE-LIVE2D-v1.1.0-rc.1.md)；其余状态与口径见 [Live2D 状态说明](../../docs/verification/LIVE2D-STATUS.md)。
+Windows 正式客户端当前可导入并切换伙伴，但舞台报错，见上；完整手工验收清单与口径见 [LIVE2D-ACCEPTANCE.md](../../docs/verification/LIVE2D-ACCEPTANCE.md)。
+
+## 回滚与保留
+
+- 需要恢复原伙伴：在「她 → 伙伴」选择内置鲸鱼娘并点「请她进小屋」；Windows v1.2.0 复验后已实测恢复选中为鲸鱼娘，旧候选与原始伙伴均保留。
+- 需要退回旧候选：使用保留的 `v1.1.0-rc.1` 附件重新导入，或在伙伴列表中选择旧条目（本次仅实测切回内置鲸鱼娘，未单独复跑把旧 Deepy 条目设为活动）。
+- 不要手工删除 DSH Go 数据目录或覆盖用户现有素材；列表中的「从手机上移除」入口本次未实跑。若需在客户端卸载后再试，请先确认已保留 ZIP 与源工程。
+- 旧 Release 附件、旧预发布包、源工程、分层与历史截图全部保留，不覆盖。
 
 ## 边界与校验
 
-- ZIP 只含 `character/` 运行资源；DSH Go 固定内置 Cubism Web Framework 5-r.5 + Core 6.0.1，自带 `runtime/` 哈希不一致会被拒收，因此不随包提供运行库。
-- 不复制或修改内置鲸娘模型；不使用第三方样例或静态图片冒充小鲸童。`work_focus` 是独立模型动作，不代表宿主工作状态会自动触发；`ParamWaveArm`/`ParamWorkTablet` 是作者参数。
-- 发布前运行：`python tests/live2d/pack_check.py assets/live2d/dist/xiaojingtong-live2d-1.1.0-rc.1.zip`（离线结构/引用/贴图/moc3 头版本检查；不等于 Core 或客户端验收）。
+- ZIP 只含 `character/` 运行资源；目标客户端的官方内置 Cubism Web Framework 5-r.5 + Core 6.0.1 由 App 提供，自带 `runtime/` 哈希不一致会被拒收，因此不随包提供运行库。
+- 不复制或修改内置鲸娘模型；不使用第三方样例或静态图片冒充小鲸童。`work_focus` 与新增 native 动作不会被宿主状态自动触发（见上）。
+- 校验命令：`python tests/live2d/pack_check.py assets/live2d/dist/xiaojingtong-live2d-1.2.0-rc.1.zip`（静态结构/引用/贴图/moc3 头版本；不等于 Core 或客户端验收）。
 - 许可：包内 `character.json` 标注项目授权内私有测试，不授权公开再分发；美术与源工程为项目原创成果。Mochi Maker 及其他上游工具有各自许可证，未复制进包内。
 
 ## 尚未完成
 
-- Windows 正式 DSH Go 2.3.0+12230019：ZIP 导入、名单切换与恢复鲸鱼娘 PASS；舞台显示 FAIL（导入前鲸鱼娘与导入后小鲸童均报 Null check 错误），表情、动作、触摸分区、动作表情试播、取景 NOT RUN。
-- Android 正式客户端、实体手机（Android 16 / arm64）验收、SAF 文件选择器交互、逐动作视觉定量：未测；详见预发布说明。
+- Windows 正式 DSH Go 2.3.0+12230019：导入与名单恢复 PASS；舞台显示 FAIL（内置鲸鱼娘同样报错），状态联动、动作、表情、触摸分区、取景试播 NOT RUN。需上游 Windows 舞台修复后复验。
+- Android 正式客户端/实体手机（Android 16 / arm64）导入、舞台显示、触摸、联动与恢复原伙伴 NOT RUN；Android x86_64 单页结果不代替正式客户端。逐动作视觉定量、长时间待机与性能未测。
+- 新版水粉绘本角色外观、新分层、真实声音/口型对轨、摇摇车/道具绑定未进入本候选；详见 [RELEASE-LIVE2D-v1.2.0-rc.1.md](../../docs/releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)。

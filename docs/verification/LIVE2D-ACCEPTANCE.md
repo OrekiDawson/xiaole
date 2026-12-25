@@ -70,7 +70,7 @@
 | Windows 正式客户端（2.3.0+12230019） | **导入、名单切换及恢复 PASS；舞台显示 FAIL** | 已用 v1.2.0-rc.1 复验（`tn9m60`）：活动伙伴变为「小鲸童 Deepy Boy」，v1.1.0 与 v1.2.0 两候选均在 shelf；内置鲸鱼娘及小鲸童舞台仍报空值错误，重试同样失败；正式舞台的状态联动、动作与表情均 NOT RUN。切回鲸鱼娘后活动包恢复 PASS，但其舞台仍同错。[Windows 复验证据](../../evidence/live2d-windows-2026-12-25/recheck-v1.2.0/README.md) |
 | 实体 Android 正式客户端 | **NOT RUN（v1.2.0）** | 竖屏取景、触摸、切换、资源表现和恢复原伙伴待实跑；按 [移动端适配](#7-移动端适配) 逐项记录。官方 v2.3.3 APK 仅 `arm64-v8a`，当前 x86_64 AVD 安装返回 `INSTALL_FAILED_NO_MATCHING_ABIS`；m9k8v 手机 Agent 无 DSH Go 自身界面 GUI 权限，需持 GUI 的真机验收人。 |
 | AVD 单页验收器（当前 1.0.2-avd-harness；`tn9m60` 复跑） | **PASS（仅单页测试）** | 清数据冷启动导入 18 文件/864,394 B，ready 4,412 ms、6 表情/7 动作、50 drawables/20 参数；听雨实看新 3 表情、4 动作与 mood 命令响应。后期自适应 `quality` 降至 0.5（软件渲染），`cozy_idle` 仅捕到眼睑回收中段、未捕全闭。见 [AVD 复跑记录](../../evidence/live2d-avd-recheck-2026-12-25/README.md)。不替代正式客户端。 |
-| 发布 | **未新建 Release/Tag** | 仅新候选包/源/证据归档在 master；不更改 v1.1.0-rc.1 预发布资产，不写正式稳定版。 |
+| 发布 | **已发布 Pre-release `v1.2.0-rc.1`** | 2026-12-25（tfwzu8）：附件 `xiaojingtong-live2d-1.2.0-rc.1.zip` 722,337 B、SHA-256 `973a4247…17c8c8`；旧 `v1.1.0-rc.1` 与像素 `v1.0.0` 保留，不覆盖；正式稳定版未发布。见 [RELEASE-LIVE2D-v1.2.0-rc.1.md](../releases/RELEASE-LIVE2D-v1.2.0-rc.1.md) 与 [assets/live2d/README.md](../../assets/live2d/README.md)。 |
 
 边界：无音频文件、真实歌声或口型音轨同步、道具/摇摇车绑定或新增分层；审美仍待用户确认。新增动作都是模型自带资源，在「试一下」/native 按钮下显示，不假设宿主自动循环。
 
