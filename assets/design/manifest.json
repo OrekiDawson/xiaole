@@ -1179,8 +1179,16 @@
       "path": "assets/design/tech-toys/hybrid-game-console/static-01/hybrid-game-console-01.png",
       "bytes": 6045050,
       "sha256": "f34626052ebbe288b7ae5682db8159254a1278e375469ab1f3238e737230ce3c",
-      "status": "小乐长期个人混合游戏主机首轮套件静态候选（待用户确认；非动画/运行验证）",
-      "note": "hybrid-game-console：原创蓝绿/暖橙男童向宽屏主机+左右可拆手柄（摇杆/方向/功能/肩键）、背支架、电视底座、握把、电源+编织线、收纳包；右上同一机背视图，右下橙单手柄；原创卡丁车屏幕无商业IP/品牌；Seedream assets首轮2496×1664，DeepSeek实际实看候选；未分层/未动画/未运行验证。规范docs/HYBRID-GAME-CONSOLE.md；三模式共用同一台。"
+      "status": "历史首轮彩配色/厚圆造型稿：不符合2026-12-25现行全黑、8英寸16:9有效区约17.7×10cm、含手柄约27×11.5cm修长设定；不采用为现状/展示/互动基准，需重制全黑修长候选",
+      "note": "首轮Seedream蓝绿/暖橙配色套件稿，仅保留历史。用户现行：机身/左右手柄/底座整体黑色；8英寸16:9屏幕有效区约17.7×10cm；含手柄约27×11.5cm；现代修长横向大屏原创造型，不短小厚重不缩屏不宽大双柄；三模式同一设计尺寸；尺寸为道具设计参考允许透视美术调整。原图未改；新全黑候选待制。"
+    },
+    {
+      "id": "PROP-HYBRID-GAME-CONSOLE-02",
+      "path": "assets/design/tech-toys/hybrid-game-console/static-02-black/hybrid-game-console-02-black.png",
+      "bytes": 5661687,
+      "sha256": "2c865889440314be77cb926fea57e7675c84b04c1dbdde32ab783244c5b559cc",
+      "status": "现行全黑8英寸修长外观首轮候选（DeepSeek实看：主机主体成立；握把似鼠标/底座过小待局部精修；待用户确认）",
+      "note": "全黑修长混合主机修订首稿：机身+左右手柄+包/充电/底座/握把大体黑色；薄边大屏屏占主体、双柄窄，优于旧01；原创卡丁车屏幕无品牌；问题：下中握把像鼠标无滑轨、右下TV底座过小不像能容纳27cm主机、支架细节未现；不视为定稿。规范docs/HYBRID-GAME-CONSOLE.md；旧01历史不采用。"
     }
   ],
   "baselines": [
