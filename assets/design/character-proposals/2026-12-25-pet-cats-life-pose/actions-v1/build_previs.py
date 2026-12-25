@@ -125,7 +125,7 @@ def make_frames(base: Image.Image, spec: dict) -> list[Image.Image]:
         if "tail" in spec:
             t = spec["tail"]
             m, _ = polyline_band(x, y, t["points"], t.get("sigma_px", 24.0), t.get("fade_from", 0.28))
-            # 尾尖左右轻摆；相位略滞后于呼吸，避免机械同步。
+            # 尾尖左右轻摆；相位与呼吸略错开，避免机械同步。
             dx += t["amount"] * np.sin(phase - t.get("phase_lag", 0.6)) * m
         frames.append(Image.fromarray(bilinear_remap(img, dx, dy)))
     return frames
