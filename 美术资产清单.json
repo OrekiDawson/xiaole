@@ -1014,7 +1014,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-ORIG",
-      "path": "创作归档/儿童乐园/攀爬网/playground-climbing-original.png",
+      "path": "source/儿童乐园/攀爬网局部合成/playground-climbing-original.png",
       "bytes": 6634803,
       "sha256": "91aa0fbd7a2f8b518c356c0d034f4e33ce054cd98530e3124e36c0652e78e0ef",
       "status": "小乐攀爬网原画（本地 Seedream 5.5 原图，tkook7 局部修复前）",
@@ -1022,7 +1022,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-RAWGPT",
-      "path": "创作归档/儿童乐园/攀爬网/playground-climbing-gpt-raw.png",
+      "path": "source/儿童乐园/攀爬网局部合成/playground-climbing-gpt-raw.png",
       "bytes": 2363688,
       "sha256": "1123ccab843284e94fd7a84f75e86cb2828e4385d4e4d53add3e013f56b58d09",
       "status": "攀爬网原画 GPT Image 局部修复原始输出（非高清终稿）",

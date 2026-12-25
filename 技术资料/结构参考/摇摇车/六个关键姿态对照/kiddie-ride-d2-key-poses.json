@@ -1,0 +1,429 @@
+{
+  "canvas_panel": [
+    520,
+    282
+  ],
+  "coordinate_space": "panel_svg_units",
+  "pivot": [
+    294,
+    182
+  ],
+  "fixed_coin_slot": [
+    222,
+    189
+  ],
+  "fixed_start_button": [
+    252,
+    191
+  ],
+  "vehicle_grip": [
+    [
+      305,
+      127
+    ],
+    [
+      322,
+      119
+    ]
+  ],
+  "vehicle_footrest": [
+    [
+      347,
+      171
+    ],
+    [
+      365,
+      171
+    ]
+  ],
+  "vehicle_seat": [
+    386,
+    145
+  ],
+  "poses": [
+    {
+      "name": "投币",
+      "description": "站在底座外，指尖把硬币送进固定投币口",
+      "crank_phase_deg": 30,
+      "body_rotation_svg_deg": -1.2667624967967959,
+      "body_follows_vehicle": false,
+      "lamps_on": false,
+      "head": [
+        152,
+        116
+      ],
+      "shoulders": [
+        165,
+        137
+      ],
+      "pelvis": [
+        158,
+        174
+      ],
+      "elbows_and_hands": [
+        [
+          [
+            160,
+            158
+          ],
+          [
+            155,
+            175
+          ]
+        ],
+        [
+          [
+            186,
+            172
+          ],
+          [
+            222,
+            189
+          ]
+        ]
+      ],
+      "knees_and_feet": [
+        [
+          [
+            146,
+            196
+          ],
+          [
+            140,
+            224
+          ]
+        ],
+        [
+          [
+            174,
+            196
+          ],
+          [
+            183,
+            224
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "启动",
+      "description": "手按底座按钮，双脚仍落地，曲柄保持静止",
+      "crank_phase_deg": 30,
+      "body_rotation_svg_deg": -1.2667624967967959,
+      "body_follows_vehicle": false,
+      "lamps_on": false,
+      "head": [
+        191,
+        129
+      ],
+      "shoulders": [
+        199,
+        150
+      ],
+      "pelvis": [
+        181,
+        182
+      ],
+      "elbows_and_hands": [
+        [
+          [
+            180,
+            172
+          ],
+          [
+            178,
+            184
+          ]
+        ],
+        [
+          [
+            219,
+            176
+          ],
+          [
+            252,
+            191
+          ]
+        ]
+      ],
+      "knees_and_feet": [
+        [
+          [
+            167,
+            207
+          ],
+          [
+            162,
+            224
+          ]
+        ],
+        [
+          [
+            191,
+            201
+          ],
+          [
+            199,
+            224
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "坐稳",
+      "description": "确认双手握轮、双脚踩踏板，再进入运动段",
+      "crank_phase_deg": 30,
+      "body_rotation_svg_deg": -1.2667624967967959,
+      "body_follows_vehicle": true,
+      "lamps_on": true,
+      "head": [
+        352,
+        79
+      ],
+      "shoulders": [
+        356,
+        104
+      ],
+      "pelvis": [
+        386,
+        145
+      ],
+      "elbows_and_hands": [
+        [
+          [
+            333,
+            116
+          ],
+          [
+            305,
+            127
+          ]
+        ],
+        [
+          [
+            335,
+            108
+          ],
+          [
+            322,
+            119
+          ]
+        ]
+      ],
+      "knees_and_feet": [
+        [
+          [
+            361,
+            145
+          ],
+          [
+            347,
+            171
+          ]
+        ],
+        [
+          [
+            372,
+            151
+          ],
+          [
+            365,
+            171
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "摇摆",
+      "description": "座椅、握轮点与踏板随车身一起俯仰",
+      "crank_phase_deg": 210,
+      "body_rotation_svg_deg": 1.721548944657459,
+      "body_follows_vehicle": true,
+      "lamps_on": true,
+      "head": [
+        352,
+        79
+      ],
+      "shoulders": [
+        356,
+        104
+      ],
+      "pelvis": [
+        386,
+        145
+      ],
+      "elbows_and_hands": [
+        [
+          [
+            333,
+            116
+          ],
+          [
+            305,
+            127
+          ]
+        ],
+        [
+          [
+            335,
+            108
+          ],
+          [
+            322,
+            119
+          ]
+        ]
+      ],
+      "knees_and_feet": [
+        [
+          [
+            361,
+            145
+          ],
+          [
+            347,
+            171
+          ]
+        ],
+        [
+          [
+            372,
+            151
+          ],
+          [
+            365,
+            171
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "停稳",
+      "description": "曲柄回到起始相位，双手暂留在方向盘",
+      "crank_phase_deg": 30,
+      "body_rotation_svg_deg": -1.2667624967967959,
+      "body_follows_vehicle": true,
+      "lamps_on": false,
+      "head": [
+        352,
+        79
+      ],
+      "shoulders": [
+        356,
+        104
+      ],
+      "pelvis": [
+        386,
+        145
+      ],
+      "elbows_and_hands": [
+        [
+          [
+            333,
+            116
+          ],
+          [
+            305,
+            127
+          ]
+        ],
+        [
+          [
+            335,
+            108
+          ],
+          [
+            322,
+            119
+          ]
+        ]
+      ],
+      "knees_and_feet": [
+        [
+          [
+            361,
+            145
+          ],
+          [
+            347,
+            171
+          ]
+        ],
+        [
+          [
+            372,
+            151
+          ],
+          [
+            365,
+            171
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "离开",
+      "description": "停稳后下车，双脚落地，再回头挥手",
+      "crank_phase_deg": 30,
+      "body_rotation_svg_deg": -1.2667624967967959,
+      "body_follows_vehicle": false,
+      "lamps_on": false,
+      "head": [
+        167,
+        115
+      ],
+      "shoulders": [
+        154,
+        139
+      ],
+      "pelvis": [
+        142,
+        178
+      ],
+      "elbows_and_hands": [
+        [
+          [
+            132,
+            159
+          ],
+          [
+            123,
+            182
+          ]
+        ],
+        [
+          [
+            170,
+            136
+          ],
+          [
+            191,
+            119
+          ]
+        ]
+      ],
+      "knees_and_feet": [
+        [
+          [
+            126,
+            199
+          ],
+          [
+            106,
+            224
+          ]
+        ],
+        [
+          [
+            156,
+            201
+          ],
+          [
+            163,
+            224
+          ]
+        ]
+      ]
+    }
+  ]
+}
