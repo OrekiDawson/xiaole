@@ -838,7 +838,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-SCALE-01",
-      "path": "assets/design/baselines/trampoline/trampoline-scale-reference.png",
+      "path": "assets/design/儿童乐园/蹦床比例与部件.png",
       "bytes": 101998,
       "sha256": "2a22e694853f16c5f9767a6942d8b077137bc47118cc0b5b3f887c8e84b0c0a6",
       "status": "蹦床场景比例与部件基准参考图（DeepSeek示意，不是最终美术稿）",
@@ -846,7 +846,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-GUIDE-01",
-      "path": "assets/design/baselines/trampoline/trampoline-motion-guide.gif",
+      "path": "assets/design/儿童乐园/蹦床连续弹跳示意.gif",
       "bytes": 153345,
       "sha256": "41bd900d35e2414b0df1c2819c00d5ebab22b5add15dc4910a23ec94b8cd5bfa",
       "status": "蹦床连续弹跳动作示意 GIF（DeepSeek基准，不是最终动画）",
@@ -854,7 +854,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-PHASES-01",
-      "path": "assets/design/baselines/trampoline/trampoline-motion-phases.png",
+      "path": "assets/design/儿童乐园/蹦床六相位.png",
       "bytes": 58787,
       "sha256": "5c271169d8e379a71f0fb807d2253c641fa7d584946d01b4d22f71fe30307312",
       "status": "蹦床六相位关键姿势示意图（0.00/0.12/0.22/0.49/0.62/0.86s，示意）",
@@ -862,7 +862,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-PARAMS-01",
-      "path": "assets/design/baselines/trampoline/trampoline-motion-params.json",
+      "path": "assets/design/制作归档/儿童乐园/蹦床/比例与动作图板/trampoline-motion-params.json",
       "bytes": 1445,
       "sha256": "660530f63b204f2dd72ef9ceb5fdf51a526a1f5103cee64d64f8a37ad545939f",
       "status": "蹦床场景尺寸与动作示意参数 JSON（参考数据）",
@@ -870,7 +870,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-SCALE-01",
-      "path": "assets/design/baselines/kick-scooter/kick-scooter-scale-reference.png",
+      "path": "assets/design/儿童乐园/滑板车比例与部件.png",
       "bytes": 102949,
       "sha256": "35a045703b45f6bf7a4502fa0c9a89617184644d99605dc8083a9ad91a9ca2c8",
       "status": "滑板车场景比例与部件基准参考图（DeepSeek示意，不是最终美术稿）",
@@ -878,7 +878,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-PHASES-01",
-      "path": "assets/design/baselines/kick-scooter/kick-scooter-motion-phases.png",
+      "path": "assets/design/儿童乐园/滑板车六相位.png",
       "bytes": 45320,
       "sha256": "806fa7b9858090b7f780d1eead7143be0ac354719b4efda78d407a2be3931d39",
       "status": "滑板车六相位动作示意图（蹬地推进/蹬地末/收脚/滑行/减速/停车，示意）",
@@ -886,7 +886,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-PARAMS-01",
-      "path": "assets/design/baselines/kick-scooter/kick-scooter-motion-params.json",
+      "path": "assets/design/制作归档/儿童乐园/滑板车/比例与动作图板/kick-scooter-motion-params.json",
       "bytes": 3096,
       "sha256": "098cbe6540b9a18e699ea9b940d93f280f5aa29c6be0356b8612c112a6f68421",
       "status": "滑板车完整位移与原地循环运动参数 JSON（参考数据）",
@@ -894,7 +894,7 @@
     },
     {
       "id": "BASE-ROCKHORSE-CAROUSEL-REF-01",
-      "path": "assets/design/baselines/rocking-horse-carousel/rocking-horse-carousel-reference.png",
+      "path": "assets/design/儿童乐园/摇木马与旋转木马结构.png",
       "bytes": 117670,
       "sha256": "bb9f4a09c1d25904d93706ec1a4891eaf5a84c7adb62728ea9c23e1922e970f5",
       "status": "摇木马与旋转木马结构/比例基准参考图（DeepSeek示意，非定稿美术）",
@@ -902,7 +902,7 @@
     },
     {
       "id": "BASE-ROCKHORSE-CAROUSEL-PARAMS-01",
-      "path": "assets/design/baselines/rocking-horse-carousel/params.json",
+      "path": "assets/design/制作归档/儿童乐园/摇木马与旋转木马/结构图板/params.json",
       "bytes": 1038,
       "sha256": "a574c17dc1e8f54bec4bdb21e4e68d9b1b5f1ad09aa5119a3043e23a950e1802",
       "status": "摇木马与旋转木马尺寸、运动与结构区分参数 JSON（参考数据）",
@@ -910,7 +910,7 @@
     },
     {
       "id": "BASE-RCCAR-TRANSFORMING-TOY-REF-01",
-      "path": "assets/design/baselines/rc-car-transforming-toy/rc-car-transforming-toy-reference.png",
+      "path": "assets/design/玩具与游戏/遥控车与变形玩具结构.png",
       "bytes": 134468,
       "sha256": "430afd953578c38afa0c90e12e208c5d643685dea3ac80aa47599f4e0e185782",
       "status": "遥控车与变形玩具结构/比例基准参考图（DeepSeek示意，非定稿美术）",
@@ -918,7 +918,7 @@
     },
     {
       "id": "BASE-RCCAR-TRANSFORMING-TOY-PARAMS-01",
-      "path": "assets/design/baselines/rc-car-transforming-toy/params.json",
+      "path": "assets/design/制作归档/玩具与游戏/遥控车与变形玩具/结构图板/params.json",
       "bytes": 1164,
       "sha256": "61c32e925057eb39b1c5589e65be87eda8b3681efb49bfd976ab76c390639f48",
       "status": "遥控车与变形玩具尺寸、动作与变形约束参数 JSON（参考数据）",
@@ -926,7 +926,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-SCALE-01",
-      "path": "assets/design/baselines/digital-play/digital-play-scale-reference.png",
+      "path": "assets/design/数字娱乐/数字娱乐设备比例.png",
       "bytes": 156299,
       "sha256": "b44a04f98e68f60930fb8ee5f87a3a3de1b0124ed9424b1d3f009387776458d2",
       "status": "数字娱乐设备与140cm角色同尺度基准参考图（DeepSeek示意，非定稿美术）",
@@ -934,7 +934,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-SETUP-01",
-      "path": "assets/design/baselines/digital-play/digital-play-setup-reference.png",
+      "path": "assets/design/数字娱乐/数字娱乐桌椅与屏幕布置.png",
       "bytes": 226477,
       "sha256": "afc893529886e3b1197484d623f3786e4b081d65ae2a9953042bb6e3ac3270f2",
       "status": "数字娱乐四组布置尺度示意（手机/平板支架/电脑桌椅/电视主机，侧视；电脑38/60～64较高变体已于2026-12-25登记生效）",
@@ -942,7 +942,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-UI-01",
-      "path": "assets/design/baselines/digital-play/digital-play-screen-ui-sheet.png",
+      "path": "assets/design/数字娱乐/原创游戏界面参考.png",
       "bytes": 235253,
       "sha256": "4116075973152312c7b4aca127df701735a3ba0cba64239c3797edab24298551",
       "status": "原创屏幕界面方向示意（鲸鱼泡泡/小鲸鱼画板/积木小屋/彩带节拍）",
@@ -950,7 +950,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-PARAMS-01",
-      "path": "assets/design/baselines/digital-play/digital-play-params.json",
+      "path": "assets/design/制作归档/数字娱乐/设备与屏幕图板/digital-play-params.json",
       "bytes": 22141,
       "sha256": "ecb039e5f2ab207ed9970b53b7b59ea76e2ab0971cb0b1198aece6015baca5b4",
       "status": "数字娱乐设备尺寸、场景、原创界面与动作节奏参数 JSON（参考数据；已同步电脑桌椅变体登记生效）",

@@ -66,13 +66,13 @@
 
 ### 蹦床场景比例与动作基准（2026-12-25，dsh-hpri0 制作，听雨审阅合入）
 
-- 分支 `art/laptop-trampoline-baseline` `343603a` 经听雨核对后以 `--no-ff` 合入 master `86993d9`（基于 `cec99c3`）。规范初稿：[蹦床.md](../../docs/蹦床.md)；参考目录与文件说明：[trampoline/README.md](baselines/trampoline/README.md)。
+- 分支 `art/laptop-trampoline-baseline` `343603a` 经听雨核对后以 `--no-ff` 合入 master `86993d9`（基于 `cec99c3`）。规范初稿：[蹦床.md](../../docs/蹦床.md)；参考目录与文件说明：[trampoline/README.md](儿童乐园/蹦床比例与动作参考.md)。
 - manifest 登记 4 项：`BASE-TRAMPOLINE-SCALE-01` 比例与部件参考、`BASE-TRAMPOLINE-GUIDE-01` 连续弹跳示意 GIF、`BASE-TRAMPOLINE-PHASES-01` 六相位图、`BASE-TRAMPOLINE-PARAMS-01` 参数 JSON。听雨实际打开比例参考与六相位图，核对 GIF 560×620、24 帧×50 ms=1200 ms 循环、20 fps；`make_trampoline_reference.py` `py_compile` 通过（字体不可用时回退 Pillow 默认字体，Windows 重生成的文字外观会与提交不同，故未覆盖提交输出）。
 - **当前状态与关系**：这里只有 DeepSeek 的比例/动作示意与制作规范初稿，**不是最终美术稿、关键帧、分层或循环动画**。手机 Codex `tvxgcp`（绘本原画与关键姿势）与笔记本 Codex `tdojo8`（人物/围网/护垫/可变形跳布分层、接触锚点与循环）尚未交付；DeepSeek `tymtvl` 负责审美与运动审阅，Live2D 竖屏与像素简化待后续。旧资产与其他制作全部保留，未被本基准替代；GPT 正式资产交付并验收后再逐项登记并写明版本关系。
 
 ### 滑板车场景比例、装备与运动基准（2026-12-25，dsh-hpri0 制作，听雨审阅合入）
 
-- 分支 `art/laptop-kick-scooter-baseline` `c783640` 经听雨核对后以 `--no-ff` 合入 master `7f300db`（基于 `ec3d795`）。规范初稿：[滑板车.md](../../docs/滑板车.md)；参考目录与说明：[kick-scooter/README.md](baselines/kick-scooter/README.md)。
+- 分支 `art/laptop-kick-scooter-baseline` `c783640` 经听雨核对后以 `--no-ff` 合入 master `7f300db`（基于 `ec3d795`）。规范初稿：[滑板车.md](../../docs/滑板车.md)；参考目录与说明：[kick-scooter/README.md](儿童乐园/滑板车比例与动作参考.md)。
 - manifest 登记 3 项：`BASE-KICKSCOOTER-SCALE-01` 比例与部件参考、`BASE-KICKSCOOTER-PHASES-01` 六相位示意、`BASE-KICKSCOOTER-PARAMS-01` 运动参数 JSON。听雨实际打开比例参考与六相位图，核对前双轮后单轮三轮脚蹬车、140 cm 站姿、车把/踏板/轮径标注与六个相位；`make_kick_scooter_reference.py` `py_compile` 通过（字体不可用时回退默认字体，Windows 重生成文字外观会与提交不同，未覆盖提交输出）。
 - **审阅备注**：比例参考与相位图是侧面平涂示意，人物腿部/护具线条较粗、下肢连接读图不够自然，**不能作为最终美术或关节/护具结构依据**；几何尺寸与运动参数可作后续原画、运动校样与分层的约束。正式美术仍须按 HEAD-ARK55-01 与水粉规范由 GPT 完成。
 - **当前状态与关系**：只有 DeepSeek 比例/相位示意与规范初稿，**不是最终原画、关键帧、分层、运动校样或循环动画**。手机 Codex `ty9ukt`（绘本原画与关键姿势）与笔记本 Codex `tll1t9`（接触运动校样）尚未交付，审阅卡 `tgmqnn` 待前置完成；Live2D 竖屏原地循环与像素简化未验证。旧资产全部保留、未被本基准替代；正式资产交付并验收后再逐项登记并写明版本关系。
@@ -85,7 +85,7 @@
 
 ### 现代儿童数字娱乐设备、环境与原创界面基准（2026-12-25，dsh 制作，听雨审阅合入）
 
-- 分支 `docs/phone-digital-play-baseline` `12b4822`（含合入 master `4702559` 的 merge `31563b5`）经听雨核对后以 `--no-ff` 合入 master `a018e8c`（基于 `4702559`）。规范：[数字娱乐.md](../../docs/数字娱乐.md)；参考目录说明：[digital-play/README.md](baselines/digital-play/README.md)。CHARACTER 第九节活动库、PHASE-TWO-BOARD、PROJECT-TIMELINE 与 docs/README 的数字娱乐占位已换成实际入口；AGENTS.md 未改。
+- 分支 `docs/phone-digital-play-baseline` `12b4822`（含合入 master `4702559` 的 merge `31563b5`）经听雨核对后以 `--no-ff` 合入 master `a018e8c`（基于 `4702559`）。规范：[数字娱乐.md](../../docs/数字娱乐.md)；参考目录说明：[digital-play/README.md](数字娱乐/设备与屏幕参考.md)。CHARACTER 第九节活动库、PHASE-TWO-BOARD、PROJECT-TIMELINE 与 docs/README 的数字娱乐占位已换成实际入口；AGENTS.md 未改。
 - manifest 登记 4 项：`BASE-DIGITALPLAY-SCALE-01` 设备同尺度参考、`BASE-DIGITALPLAY-SETUP-01` 四组布置、`BASE-DIGITALPLAY-UI-01` 原创屏幕界面方向、`BASE-DIGITALPLAY-PARAMS-01` 参数 JSON。听雨实际打开三张 1800×1250 PNG，核对设备种类/比例、布置标注与原创界面方向；`make_digital_play_reference.py` `py_compile` 通过（字体缺失时回退默认字体，未覆盖提交输出），参数 JSON 可解析。
 - **桌椅尺度已登记生效**：电脑椅面 38 cm／桌面 60～64 cm（建议 62）／桌下净空 50～55 cm／座深约 30～32 的“较高尺寸变体”，已由家具规范维护者 `dsh-hpri0` 于 2026-12-25 在 [道具与家具.md](../../docs/道具与家具.md) 登记生效（分支 `docs/computer-furniture-variant` `8f31293` 合入 `0b077b1`）。数字娱乐.md、digital-play-params.json、SETUP 图登记与数字娱乐 README 的“待确认/不生效”标注均已同步为已生效；现有 30/55 矮玩桌继续有效、不替换，只在电脑/学习桌坐姿场景使用较高变体，不混用。
 - **当前状态与关系**：只有 DeepSeek 基准示意与规范，**不含正式原画、关键姿势、分层、动作、Live2D 模型或像素素材**；首批原画卡 `tvnumq`（codex）与 `tyvy3e`（codex-2）已建、未交付。正式客户端 NOT RUN；旧资产不覆盖，正式资产交付并验收后再逐项登记版本关系。
