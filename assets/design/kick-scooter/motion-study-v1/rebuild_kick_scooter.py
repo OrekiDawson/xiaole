@@ -26,14 +26,17 @@ FULL_SPEED = [(0, 0), (0.40, 0), (1.32, BASE_SPEED), (2.35, BASE_SPEED),
               (3.07, PEAK_SPEED), (3.53, PEAK_SPEED), (4.20, BASE_SPEED),
               (5.25, 0), (6.10, 0)]
 FULL_TIME = FULL_SPEED[-1][0]
-DECK_Y = 11.5
-DECK_X = (17, 74)
-DECK_FOOT_X = 55
-HANDLE_X, HANDLE_Y = 82, 91
+DECK_Y = 10
+DECK_X = (16, 66)
+DECK_FOOT_X = 43
+HANDLE_X, HANDLE_Y = 65, 84
+KICK_START_X = 52
+GLIDE_FOOT_X = 30
+GRIP_Z = 10
 WHEELS = {
-    "front_left": (84, 10, -10, 5),
-    "front_right": (84, 10, 10, 5),
-    "rear": (12, 8, 0, 4),
+    "front_left": (67, 6, -10, 6),
+    "front_right": (67, 6, 10, 6),
+    "rear": (12, 4, 0, 4),
 }
 THIGH = 38
 SHIN = 35
@@ -83,48 +86,48 @@ def hermite(a, b, va, vb, u, duration):
 
 def cycle_foot(t, travelled):
     if t <= PUSH_END:
-        return 64 - travelled, 0.0, "ground"
+        return KICK_START_X - travelled, 0.0, "ground"
     if t < RECOVER_END:
         u = section(t, PUSH_END, RECOVER_END)
         push_distance, end_speed = motion(LOOP_SPEED, PUSH_END)
-        return (hermite(64-push_distance, 42, -end_speed, 0, u, RECOVER_END-PUSH_END),
+        return (hermite(KICK_START_X-push_distance, GLIDE_FOOT_X, -end_speed, 0, u, RECOVER_END-PUSH_END),
                 DECK_Y*ease(u) + 7*math.sin(math.pi*u)**2, "air")
     if t <= GLIDE_END:
-        return 42.0, DECK_Y, "deck"
+        return float(GLIDE_FOOT_X), DECK_Y, "deck"
     u = section(t, GLIDE_END, LOOP_TIME)
     if t == LOOP_TIME:
-        return 64.0, 0.0, "ground"
-    return (hermite(42, 64, 0, -BASE_SPEED, u, LOOP_TIME-GLIDE_END),
+        return float(KICK_START_X), 0.0, "ground"
+    return (hermite(GLIDE_FOOT_X, KICK_START_X, 0, -BASE_SPEED, u, LOOP_TIME-GLIDE_END),
             DECK_Y*(1-ease(u)) + 5*math.sin(math.pi*u)**2, "air")
 
 
 def sequence_foot(t, travelled):
     if t <= 1.32:
-        return 64 - travelled, 0.0, "ground"
+        return KICK_START_X - travelled, 0.0, "ground"
     if t <= 1.80:
         u = section(t, 1.32, 1.80)
         last, _ = motion(FULL_SPEED, 1.32)
-        return (hermite(64-last, 42, -BASE_SPEED, 0, u, 0.48),
+        return (hermite(KICK_START_X-last, GLIDE_FOOT_X, -BASE_SPEED, 0, u, 0.48),
                 DECK_Y*ease(u) + 7*math.sin(math.pi*u)**2, "air")
     if t < 2.35:
         u = section(t, 1.80, 2.35)
-        return (hermite(42, 64, 0, -BASE_SPEED, u, 0.55),
+        return (hermite(GLIDE_FOOT_X, KICK_START_X, 0, -BASE_SPEED, u, 0.55),
                 DECK_Y*(1-ease(u)) + 5*math.sin(math.pi*u)**2, "air")
     if t <= 4.20:
         start, _ = motion(FULL_SPEED, 2.35)
         return cycle_foot(min(GLIDE_END, t-2.35), travelled-start)
     if t <= 5.25:
-        return 42.0, DECK_Y, "deck"
+        return float(GLIDE_FOOT_X), DECK_Y, "deck"
     u = section(t, 5.25, 5.60)
-    return 42+20*ease(u), DECK_Y*(1-ease(u))+4*math.sin(math.pi*u)**2, "ground" if u == 1 else "air"
+    return GLIDE_FOOT_X+20*ease(u), DECK_Y*(1-ease(u))+4*math.sin(math.pi*u)**2, "ground" if u == 1 else "air"
 
 
-LOOP_HIP = [(0,(49,75)), (0.36,(50,70)), (0.72,(47,68)), (1.18,(48,76)),
-            (1.85,(49,75)), (2.10,(49,75))]
-FULL_HIP = [(0,(49,75)), (0.4,(49,75)), (0.88,(49,72)), (1.32,(48,69)),
-            (1.80,(48,75)), (2.35,(49,75)), (2.71,(50,70)), (3.07,(47,68)),
-            (3.53,(48,76)), (4.20,(49,75)), (4.82,(46,73)), (5.25,(48,74)),
-            (5.65,(49,75)), (6.10,(48,76))]
+LOOP_HIP = [(0,(37,75)), (0.36,(38,70)), (0.72,(35,68)), (1.18,(36,76)),
+            (1.85,(37,75)), (2.10,(37,75))]
+FULL_HIP = [(0,(37,75)), (0.4,(37,75)), (0.88,(37,72)), (1.32,(36,69)),
+            (1.80,(36,75)), (2.35,(37,75)), (2.71,(38,70)), (3.07,(35,68)),
+            (3.53,(36,76)), (4.20,(37,75)), (4.82,(34,73)), (5.25,(36,74)),
+            (5.65,(37,75)), (6.10,(36,76))]
 
 
 def solve_joint(start, end, proximal, distal, bend):
@@ -155,15 +158,15 @@ def pose(t, looping):
     points = {"pelvis": (x,y,0),"shoulders":(shoulder_x,shoulder_y,0),"head":head}
 
     for side, z, sole_x, sole_y in (
-        ("support",-7,support_x,support_y),("kick",9,kick_x,kick_y)
+        ("support",-7,support_x,support_y),("kick",14,kick_x,kick_y)
     ):
-        hip = (x,y,z)
+        hip = (x,y,9 if side == "kick" else z)
         ankle = (sole_x-3,sole_y+6,z)
         points[f"{side}_hip"] = hip
         points[f"{side}_knee"] = solve_joint(hip,ankle,THIGH,SHIN,1)
         points[f"{side}_ankle"] = ankle
         points[f"{side}_sole"] = (sole_x,sole_y,z)
-    for side, z in (("left",-12),("right",12)):
+    for side, z in (("left",-GRIP_Z),("right",GRIP_Z)):
         shoulder = (shoulder_x,shoulder_y,z*0.68)
         grip = (HANDLE_X,HANDLE_Y,z)
         points[f"{side}_shoulder"] = shoulder
@@ -189,8 +192,8 @@ def validate(loop,full):
                 state = frame["feet"][leg]
                 if state == "ground":
                     x = frame["world_x_cm"] + sole[0]
-                    anchor = ground_start.setdefault(leg,x)
-                    assert abs(x-anchor)<1e-8 and abs(sole[1])<1e-8, (leg,frame)
+                    anchor = ground_start.setdefault(leg,(x,sole[2]))
+                    assert abs(x-anchor[0])<1e-8 and abs(sole[1])<1e-8 and sole[2]==anchor[1], (leg,frame)
                 else:
                     ground_start.pop(leg,None)
                     if state == "deck":
@@ -199,7 +202,7 @@ def validate(loop,full):
                         assert sole[1]>0, (leg,frame)
                 assert abs(math.dist(p[f"{leg}_hip"],p[f"{leg}_knee"])-THIGH)<1e-8
                 assert abs(math.dist(p[f"{leg}_knee"],p[f"{leg}_ankle"])-SHIN)<1e-8
-            for side, z in (("left",-12),("right",12)):
+            for side, z in (("left",-GRIP_Z),("right",GRIP_Z)):
                 assert p[f"{side}_grip"] == (HANDLE_X,HANDLE_Y,z)
                 assert abs(math.dist(p[f"{side}_shoulder"],p[f"{side}_elbow"])-UPPER_ARM)<1e-8
                 assert abs(math.dist(p[f"{side}_elbow"],p[f"{side}_grip"])-FOREARM)<1e-8
@@ -272,10 +275,10 @@ def render(frame, camera_follows, scale, size, offset, index=None):
 
     wheel("front_left")
     foot("support","#73869a")
-    line(((12,10,0),(20,DECK_Y,0),(70,DECK_Y,0),(81,17,0),(84,30,0),(82,HANDLE_Y,0)),TEAL,3.7)
-    line(((84,29,0),(84,10,10)),TEAL,2.6)
-    line(((84,29,0),(84,10,-10)),TEAL,2.6)
-    line(((HANDLE_X,HANDLE_Y,-12),(HANDLE_X,HANDLE_Y,12)),INK,2.4)
+    line(((12,6,0),(DECK_X[0],DECK_Y,0),(DECK_X[1],DECK_Y,0),(67,16,0),(67,24,0),(HANDLE_X,HANDLE_Y,0)),TEAL,3.7)
+    line(((67,19,0),(67,6,10)),TEAL,2.6)
+    line(((67,19,0),(67,6,-10)),TEAL,2.6)
+    line(((HANDLE_X,HANDLE_Y,-GRIP_Z),(HANDLE_X,HANDLE_Y,GRIP_Z)),INK,2.4)
     wheel("rear")
     wheel("front_right")
     foot("kick",BLUE)
@@ -343,9 +346,10 @@ def rebuild(out):
         "study_id":"kick-scooter-motion-study-v1","units":"cm, s, degrees",
         "rider_reference_height_cm":140,
         "space":"x forward, y up, z toward viewer; local root plus world_x_cm",
-        "handedness":"screen side only; support leg stays rear in depth during riding",
+        "handedness":"support foot is on the far side; kick foot travels 14 cm toward viewer outside the rear wheel plane",
         "fps":FPS,"deck":{"x":DECK_X,"surface_y":DECK_Y},
-        "grips":{"x":HANDLE_X,"y":HANDLE_Y,"z":[-12,12]},
+        "grips":{"x":HANDLE_X,"y":HANDLE_Y,"z":[-GRIP_Z,GRIP_Z]},
+        "structure_reference_commit":"c783640",
         "wheels":{name:{"local_center":(x,r,z),"radius_cm":r,"periodic_markers":markers}
                   for name,(x,r,z,markers) in WHEELS.items()},
         "stage_loop":{"seconds":LOOP_TIME,"world_distance_cm":LOOP_DISTANCE,"keys":loop},
