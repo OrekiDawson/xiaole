@@ -10,6 +10,8 @@
 
 ## 2026-12-25 主要决定与路线变化
 
+**赤足身高由140厘米调整为145厘米（2026-12-25 用户明确）**：小乐赤足身高正式改为**145厘米**；实际年龄约10～11岁、面部视觉年龄约7～8岁、服饰审美5～7岁、娱乐兴趣当代中国5岁左右儿童、头身比以正在进行的正式测量结果为准。身高调整不代表改变头身比、提高面部年龄或成熟化服装，不简单拉伸已有图片。后续角色原画、服装试穿、Live2D、像素桌宠及绘本场景统一采用145厘米设定；家具、玩具、摇摇车、滑板车及其他涉及人体尺度的道具后续按145厘米设计适配，已有资产结合正常制作逐步调整，不因5厘米变化全面重绘或重新研究。CHARACTER、ART-STYLE、HIVE-TASKBOOK与FURNITURE-STYLE、DIGITAL-PLAY、LEARNING-LIFE等详细规范的现行参数同步为145厘米；历史140厘米记录、既有140厘米参考图/参数/生成文件保留为历史，后续重出再更新。未修改已完成图片，未扩充 AGENTS.md。
+
 - **固定头身比与正式全身比例基准（2026-12-25 用户明确）**：以正式全身原画 `HEAD-ARK55-01` 为唯一身体比例基准；在 1664×2496 原图实测：主发团顶（不含小呆毛）y≈220、下颏底 y≈645、近鞋底 y≈2390 px；头长≈425 px、投影总高≈2170 px（含鞋），头身比≈5.11（约5.1头身）。新增派生标注参考 `assets/design/baselines/HEAD-ARK55-01/body-proportion-reference.png` 与测量 JSON（原图不改，不作为生图身份替代）。后续所有服装试穿/角色原画/绘本场景/Live2D 保持统一基础人体比例，服饰童趣不低龄化；像素可按显示尺寸简化但同版本统一；雨装、生日装优先修正，其余逐步改善，不做全量审计。同步写入 CHARACTER §二、ART-STYLE §一/§十三、HIVE-TASKBOOK §五与基准 README；不扩充 AGENTS.md。
 - **小乐品牌命名统一迁移（2026-12-25，用户明确，台式机DeepSeek执行）**：像素桌宠目录 `assets/pixel/xiaojingtong-pet/` → `assets/pixel/xiaole-pet/`，并由既有 22 张像素图重封装 Xiaole 品牌新包 `dist/xiaole.zip`（id `xiaole`、显示名小乐 Xiaole；图集逐字节不变，旧 v1.0.0 包/预览/报告保留）。新增 Live2D 品牌重封装候选 `assets/live2d/dist/xiaole-live2d-1.2.0-rc.1.zip`（只改 character.json name/source；内部 `deepy-boy.*` 按宿主兼容保留，旧包与旧 tag 原样）；抱鲸鱼现行稿改为 `xiaole-plush-whale-idle-01.png/.json`，乐园现行攀爬稿改为 `playground-climbing-*`。同步构建/校验脚本、素材清单、文档链接与证据引用；原始基准参考、历史记录/发行包/旧分支名保留，未重新生成或重绘美术。详见 [NAMING.md](NAMING.md) 第六节。
 - **小乐儿童乐园命名迁移（2026-12-25，用户明确）**：资产目录 `assets/design/playground/` 与规范 `docs/PLAYGROUND.md` 已由 `playground`／`PLAYGROUND` 统一替换旧目录名与旧规范文件名；同步更新根 README、素材与展示清单、文档链接、脚本路径引用、manifest 与证据链接。中文统一「小乐儿童乐园」，英文统一 Xiaole Playground；保留历史素材、鲸鱼造型设施、历史生成记录、旧分支名与 Git 历史，不因改名重新生成或重绘素材；随后在品牌命名统一迁移中把现行攀爬稿文件名也改为 `playground-climbing-*`，仅原始生成记录内部的旧输入/输出文件名保留原样。

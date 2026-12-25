@@ -21,7 +21,7 @@
 ### 结构与尺度
 
 - 暖色实木小马，圆润可爱的马头、鬃毛和尾巴，彩色马鞍/缰绳和小鲸鱼或星星装饰；木纹柔和、边缘圆润，不用写实金属件或塑料亮面。
-- 按 140 cm 角色取较大的儿童尺寸（示意 cm）：马背座高约 **58**，扶手高约 **88**，马头最高约 **105**，马体长约 **120**，最大宽约 **36**；摇板弧长约 **130**、弧半径约 **120**、前端翘起圆头。普通产品（座高 45、最大骑乘身高 120）偏小，本场景按 140 cm 孩子适当放大。
+- 按 145 cm 角色取较大的儿童尺寸（示意 cm）：马背座高约 **58**，扶手高约 **88**，马头最高约 **105**，马体长约 **120**，最大宽约 **36**；摇板弧长约 **130**、弧半径约 **120**、前端翘起圆头。普通产品（座高 45、最大骑乘身高 120）偏小，本场景按 145 cm 孩子适当放大。
 - 两条平行弧形摇板与地面始终接触；踏板/脚踏在马腹两侧，孩子双脚有支撑；扶手在马头后方、孩子双手自然握住；孩子跨坐，身体重心在摇板弧面前后转移。
 - 木马与摇板的连接、马腿与摇板的支撑必须合理；摇板落地时不得插入地面、悬空或跳起。
 
@@ -60,7 +60,7 @@
 
 ## 五、资料与边界
 
-- 摇木马产品示例：某儿童摇木马尺寸长 77、高 75、座高 45 cm，建议骑乘身高 85～120 cm（说明常见商品偏小，本场景按 140 cm 角色加大）。[Aga4Kids rocking horse](https://m.alza.cz/EN/toys/aga4kids-rocking-horse-dark-brown-v2-d7913206.htm)
+- 摇木马产品示例：某儿童摇木马尺寸长 77、高 75、座高 45 cm，建议骑乘身高 85～120 cm（说明常见商品偏小，本场景按 145 cm 角色加大）。[Aga4Kids rocking horse](https://m.alza.cz/EN/toys/aga4kids-rocking-horse-dark-brown-v2-d7913206.htm)
 - 旋转木马产品示例：6 座小转马直径约 3.3 m、高约 2.8 m（[Tradechina 儿童旋转木马](https://www.tradechina.com/Hot-Style-kids-center-park-amusement-car-merry-go_240860097.html)）；4 m 直径游乐转马转速约 5 rpm（[Zamperla Merry Go Round 4m](https://www.zamperla.com/product/merry-go-round-4m)）。
 - 旋转木马上下机械：[US1121748](https://patentimages.storage.googleapis.com/46/6b/d5/ac3b1e91590985/US1121748.pdf) 描述立杆/马体经曲柄上下运动；[US5303603](https://patentimages.storage.googleapis.com/90/1f/61/11ea372f308f91/US5303603.pdf) 描述木马由旋转曲柄悬挂上下；[US1230998](https://patentimages.storage.googleapis.com/38/d2/9a/6ec5db096dda35/US1230998.pdf) 描述旋转木马的上下与前后动作机构。
 - 当前状态：DeepSeek 本规范与 [结构/比例参考](../assets/design/baselines/rocking-horse-carousel/README.md) 已交付；`tbs8n5` 原画、关键姿势、分层与循环动画未交付，审阅待交付后执行；实体旋转木马速度和幅度仍需实际设施复核。所有数值为创作示意，不是制造或安全认证。
