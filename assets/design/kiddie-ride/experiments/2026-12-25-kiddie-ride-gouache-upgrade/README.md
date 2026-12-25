@@ -14,3 +14,7 @@ Seedream 5.5 先以四张参考返回一张 1664×2496 PNG。前铰、人物和�
 ## 新版画幅的接触点
 
 [接触标定图](kiddie-ride-gouache-contacts.png)与[逐帧坐标](kiddie-ride-gouache-contacts.json)按新版 1664×2496 画幅重标，不借用旧 D2 的像素位置。投币口、启动键和前轴固定，双手、脚踏和座点沿 R2 数据投影。用前轴、盘心、偏心销和叉耳处读点拟合，四点读图残差最高约 4.35 像素。远侧鞋受遮挡，座点为读图估计。连续 73 帧的首尾与稳定摇摆段均闭合，供绑定时再按分层遮挡修正。可用[标定脚本](calibrate-kiddie-ride-gouache.py)复跑。
+
+## 车尾运动极位
+
+[车底极位对照](review/kiddie-ride-gouache-drive-extremes.png)把 R2 的最低、原画参考和最高三个相位投到同一张车底图。[轴销坐标](kiddie-ride-gouache-drive.json)提供固定盘心 O，以及偏心销 P 和叉耳销 Q 的 73 帧位置，供同一画源分层后同步。三处底图均为原画参考相位，线条表示轴销的投影位置。罩、裙、销与连杆的遮挡及间隙需在实际分层后看完整循环。
