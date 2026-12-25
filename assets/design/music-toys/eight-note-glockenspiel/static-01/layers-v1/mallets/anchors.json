@@ -1,0 +1,132 @@
+{
+  "asset": "eight-note-glockenspiel",
+  "source": "../../eight-note-glockenspiel-01.png",
+  "source_size_px": [
+    2496,
+    1664
+  ],
+  "source_sha256": "2b921cd2be7c837db7b062a56be5022af3b368c82e4c7e7e573d4254745d238f",
+  "coordinates": "Top-left origin, x right, y down. Crop boxes are left/top inclusive, right/bottom exclusive.",
+  "mallets": [
+    {
+      "id": "mallet-01-red",
+      "file": "eight-note-glockenspiel-mallet-01-red.png",
+      "sha256": "f8ef44dc9fb8e808f7b265a8f242a1fffbfeb65a0f9258b6ad24f31ea027f602",
+      "source_crop_ltrb_px": [
+        1392,
+        1155,
+        2119,
+        1492
+      ],
+      "size_px": [
+        727,
+        337
+      ],
+      "anchors_source_px": {
+        "head_center": [
+          1481,
+          1244
+        ],
+        "head_lower_contour": [
+          1481,
+          1312
+        ],
+        "grip_pivot": [
+          1994,
+          1419
+        ],
+        "shaft_neck": [
+          1550,
+          1266
+        ],
+        "shaft_end": [
+          2084,
+          1450
+        ]
+      },
+      "anchors_local_px": {
+        "head_center": [
+          89,
+          89
+        ],
+        "head_lower_contour": [
+          89,
+          157
+        ],
+        "grip_pivot": [
+          602,
+          264
+        ],
+        "shaft_neck": [
+          158,
+          111
+        ],
+        "shaft_end": [
+          692,
+          295
+        ]
+      },
+      "shaft_axis_neck_to_end_angle_deg": 19.0
+    },
+    {
+      "id": "mallet-02-teal",
+      "file": "eight-note-glockenspiel-mallet-02-teal.png",
+      "sha256": "914f6cf63d218d937b868a5d883d9fcb6a5be1da4d2725c00a6997b8675b03e5",
+      "source_crop_ltrb_px": [
+        1595,
+        1078,
+        2283,
+        1431
+      ],
+      "size_px": [
+        688,
+        353
+      ],
+      "anchors_source_px": {
+        "head_center": [
+          1683,
+          1164
+        ],
+        "head_lower_contour": [
+          1683,
+          1228
+        ],
+        "grip_pivot": [
+          2157,
+          1353
+        ],
+        "shaft_neck": [
+          1746,
+          1186
+        ],
+        "shaft_end": [
+          2245,
+          1389
+        ]
+      },
+      "anchors_local_px": {
+        "head_center": [
+          88,
+          86
+        ],
+        "head_lower_contour": [
+          88,
+          150
+        ],
+        "grip_pivot": [
+          562,
+          275
+        ],
+        "shaft_neck": [
+          151,
+          108
+        ],
+        "shaft_end": [
+          650,
+          311
+        ]
+      },
+      "shaft_axis_neck_to_end_angle_deg": 22.1
+    }
+  ]
+}
