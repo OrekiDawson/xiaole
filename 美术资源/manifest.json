@@ -4,7 +4,7 @@
   "assets": [
     {
       "id": "WARDROBE-SCHOOL-REFERENCE-V2",
-      "path": "美术资源/衣柜/校园校服款式-02.png",
+      "path": "技术资料/结构参考/衣柜/校园校服款式-02.png",
       "bytes": 132484,
       "sha256": "f16fc1327d1ad4723a0e0d2b0bc87602d406af7a19929d5800f262c7cd3b5510",
       "status": "现行款式参考",
@@ -51,7 +51,7 @@
     },
     {
       "id": "STUDY-READING-PAGE-LIFT-01",
-      "path": "美术资源/学习与校园/翻阅绘本-抬页预演.webp",
+      "path": "动画/动画校样/学习与校园/翻阅绘本-抬页预演.webp",
       "bytes": 427916,
       "sha256": "12c8d68515c396b1514eb82e05b801415b8416677709458a5079f3646cc03423",
       "status": "可见分层与抬页校样，待独立审阅",
@@ -61,12 +61,12 @@
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-OPTICS-LOOP-01",
-      "path": "美术资源/学习与校园/放大镜看叶脉-镜片预演.webp",
+      "path": "动画/动画校样/学习与校园/放大镜看叶脉-镜片预演.webp",
       "bytes": 861690,
       "sha256": "073fbb3538d9b7efdd6758b0e1db9856985b15a7fd5887dac34db08b65daa25f",
       "status": "局部分层与无声校样，待独立审阅",
       "note": "握镜手和叶柄位置保持固定，镜圈倾转与镜内叶脉取样同步。72 帧、3 秒。六层中位合成逐像素还原原画。",
-      "source": "美术资源/学习与校园/放大镜看叶脉-坐姿参考.png",
+      "source": "技术资料/结构参考/学习与校园/放大镜看叶脉-坐姿参考.png",
       "verification": "创作归档/学习与校园/study-science-magnifier/layers-v1/exports/verification.json"
     },
     {
@@ -82,7 +82,7 @@
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-01",
-      "path": "美术资源/学习与校园/放大镜看叶脉-坐姿参考.png",
+      "path": "技术资料/结构参考/学习与校园/放大镜看叶脉-坐姿参考.png",
       "bytes": 5230771,
       "sha256": "c0edfcf3e487146c25ba84ef0fec341995aaa3739b7176da08c665c1c3e3f54c",
       "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
@@ -702,7 +702,7 @@
     },
     {
       "id": "BASE-BGPROP-BACKGROUND-01",
-      "path": "美术资源/场景与家具/暖纸与背景参考.webp",
+      "path": "技术资料/结构参考/场景与家具/暖纸与背景参考.webp",
       "bytes": 138846,
       "sha256": "2ff0eeb751b4450d3db6e7879e1418f90cc18e7a930b6f339a44792efced85dc",
       "status": "场景背景纸面制作基准参考图（暖米白目标；非修订定稿）",
@@ -710,7 +710,7 @@
     },
     {
       "id": "BASE-BGPROP-FURNITURE-01",
-      "path": "美术资源/场景与家具/木色与家具参考.webp",
+      "path": "技术资料/结构参考/场景与家具/木色与家具参考.webp",
       "bytes": 115354,
       "sha256": "908f1f9a2b12eecc66a562ad73dea411cbc594196a0a05d036dbf4040db3f236",
       "status": "道具与家具木材与造型制作基准参考图（非修订定稿）",
@@ -838,7 +838,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-SCALE-01",
-      "path": "美术资源/儿童乐园/蹦床比例与部件.png",
+      "path": "技术资料/结构参考/儿童乐园/蹦床比例与部件.png",
       "bytes": 101998,
       "sha256": "2a22e694853f16c5f9767a6942d8b077137bc47118cc0b5b3f887c8e84b0c0a6",
       "status": "蹦床场景比例与部件基准参考图（DeepSeek示意，不是最终美术稿）",
@@ -846,7 +846,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-GUIDE-01",
-      "path": "美术资源/儿童乐园/蹦床连续弹跳示意.gif",
+      "path": "技术资料/结构参考/儿童乐园/蹦床连续弹跳示意.gif",
       "bytes": 153345,
       "sha256": "41bd900d35e2414b0df1c2819c00d5ebab22b5add15dc4910a23ec94b8cd5bfa",
       "status": "蹦床连续弹跳动作示意 GIF（DeepSeek基准，不是最终动画）",
@@ -854,7 +854,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-PHASES-01",
-      "path": "美术资源/儿童乐园/蹦床六相位.png",
+      "path": "技术资料/结构参考/儿童乐园/蹦床六相位.png",
       "bytes": 58787,
       "sha256": "5c271169d8e379a71f0fb807d2253c641fa7d584946d01b4d22f71fe30307312",
       "status": "蹦床六相位关键姿势示意图（0.00/0.12/0.22/0.49/0.62/0.86s，示意）",
@@ -870,7 +870,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-SCALE-01",
-      "path": "美术资源/儿童乐园/滑板车比例与部件.png",
+      "path": "技术资料/结构参考/儿童乐园/滑板车比例与部件.png",
       "bytes": 102949,
       "sha256": "35a045703b45f6bf7a4502fa0c9a89617184644d99605dc8083a9ad91a9ca2c8",
       "status": "滑板车场景比例与部件基准参考图（DeepSeek示意，不是最终美术稿）",
@@ -878,7 +878,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-PHASES-01",
-      "path": "美术资源/儿童乐园/滑板车六相位.png",
+      "path": "技术资料/结构参考/儿童乐园/滑板车六相位.png",
       "bytes": 45320,
       "sha256": "806fa7b9858090b7f780d1eead7143be0ac354719b4efda78d407a2be3931d39",
       "status": "滑板车六相位动作示意图（蹬地推进/蹬地末/收脚/滑行/减速/停车，示意）",
@@ -894,7 +894,7 @@
     },
     {
       "id": "BASE-ROCKHORSE-CAROUSEL-REF-01",
-      "path": "美术资源/儿童乐园/摇木马与旋转木马结构.png",
+      "path": "技术资料/结构参考/儿童乐园/摇木马与旋转木马结构.png",
       "bytes": 117670,
       "sha256": "bb9f4a09c1d25904d93706ec1a4891eaf5a84c7adb62728ea9c23e1922e970f5",
       "status": "摇木马与旋转木马结构/比例基准参考图（DeepSeek示意，非定稿美术）",
@@ -910,7 +910,7 @@
     },
     {
       "id": "BASE-RCCAR-TRANSFORMING-TOY-REF-01",
-      "path": "美术资源/玩具与游戏/遥控车与变形玩具结构.png",
+      "path": "技术资料/结构参考/玩具与游戏/遥控车与变形玩具结构.png",
       "bytes": 134468,
       "sha256": "430afd953578c38afa0c90e12e208c5d643685dea3ac80aa47599f4e0e185782",
       "status": "遥控车与变形玩具结构/比例基准参考图（DeepSeek示意，非定稿美术）",
@@ -926,7 +926,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-SCALE-01",
-      "path": "美术资源/数字娱乐/数字娱乐设备比例.png",
+      "path": "技术资料/结构参考/数字娱乐/数字娱乐设备比例.png",
       "bytes": 156299,
       "sha256": "b44a04f98e68f60930fb8ee5f87a3a3de1b0124ed9424b1d3f009387776458d2",
       "status": "数字娱乐设备与140cm角色同尺度基准参考图（DeepSeek示意，非定稿美术）",
@@ -934,7 +934,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-SETUP-01",
-      "path": "美术资源/数字娱乐/数字娱乐桌椅与屏幕布置.png",
+      "path": "技术资料/结构参考/数字娱乐/数字娱乐桌椅与屏幕布置.png",
       "bytes": 226477,
       "sha256": "afc893529886e3b1197484d623f3786e4b081d65ae2a9953042bb6e3ac3270f2",
       "status": "数字娱乐四组布置尺度示意（手机/平板支架/电脑桌椅/电视主机，侧视；电脑38/60～64较高变体已于2026-12-25登记生效）",
@@ -942,7 +942,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-UI-01",
-      "path": "美术资源/数字娱乐/原创游戏界面参考.png",
+      "path": "技术资料/结构参考/数字娱乐/原创游戏界面参考.png",
       "bytes": 235253,
       "sha256": "4116075973152312c7b4aca127df701735a3ba0cba64239c3797edab24298551",
       "status": "原创屏幕界面方向示意（鲸鱼泡泡/小鲸鱼画板/积木小屋/彩带节拍）",
@@ -990,7 +990,7 @@
     },
     {
       "id": "BASE-LEARNINGLIFE-REF-01",
-      "path": "美术资源/学习与校园/学习角与用品参考.png",
+      "path": "技术资料/结构参考/学习与校园/学习角与用品参考.png",
       "bytes": 323973,
       "sha256": "48be7d38f61264fbf5ac2817a87ddfb07e863a7d6c5dd8d5965be7d021262ac9",
       "status": "学习与校园生活基准参考图（DeepSeek示意，非定稿美术/非教材课程标准）",
@@ -1128,7 +1128,7 @@
     },
     {
       "id": "BASE-BODYPROP-ARK55-01",
-      "path": "美术资源/角色原画/小乐全身比例标注.png",
+      "path": "技术资料/结构参考/角色原画/小乐全身比例标注.png",
       "bytes": 5070286,
       "sha256": "2954e0b8a2046b8069256ec483f5bcc3dfb72a246b3acfdd8934636e1c4aeac9",
       "status": "正式全身比例基准的测量标注派生参考（基于 HEAD-ARK55-01 正式全身原画；非新原画，原图不替代；图面140cm为历史标注）",
