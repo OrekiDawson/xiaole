@@ -491,6 +491,30 @@
       "note": "L 1432×580，听雨按新版 compose-chassis-refine.py 的 masks(..., repair_front_seam=True) 重算与文件逐字节一致；同目录粉红预览 1,159,993 B/SHA303264af…0419。仅用于局部合成与复验，不是新回图/通过稿。"
     },
     {
+      "id": "EXP-D2MOTION-GIF-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-motion-study/review/kiddie-ride-d2-motion-study.gif",
+      "bytes": 98552,
+      "sha256": "b274ef999708ab97d1c2de2ea15398b10c0ce8f6debc61e0dc755d56e8f82132",
+      "status": "D2 无声运动校样 GIF（简化R2几何的联动参考；非正式动画、未入Live2D、未验客户端）",
+      "note": "460×375、73帧、loop=0；脚本采样7.2s@10fps（启动→稳定→减速），首尾各额外停留0.75s，GIF总时长8.6s。电脑Codex分支 art/desktop-kiddie-ride-motion-study 提交83664b4，听雨核对后合入 master 7ad1f21。听雨从GIF解码关键帧拼临时审阅板并实看，启动/循环/减速中车架与骑乘线框同步俯仰，P绕O、Q随车架、连杆连通。独立核验：frames=73；P–Q杆长最大误差4.44e-15；握轮/脚踏/座位到A的距离每帧恒定（最大偏差4.44e-16），左右握轮/脚踏间距恒定；frame0=frame72、frame24=frame48（P/Q/pitch差≤3.2e-15），pitch范围约−2.997°..+2.997°；稳定段每帧匀速+15°；GIF首尾画面相同。听雨复跑脚本，GIF/PNG/JSON与归档逐字节一致。局限：简化R2侧视机构、速度是预演取值非实测，线框骑手/锚点是绑定示意比例，不是正式角色素材、分层、Live2D绑定、客户端或实体验收；勿当最终动画/成品。"
+    },
+    {
+      "id": "EXP-D2MOTION-SHEET-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-motion-study/review/kiddie-ride-d2-motion-study.png",
+      "bytes": 8854,
+      "sha256": "52a9cc0fda4e65e08e7c16aa9a9f4adeec88d5dc0a4e5118ee191915218c50ec",
+      "status": "D2 运动校样三相位对照图（参考，非成品）",
+      "note": "460×1125，三幅相位对照显示车架/骑乘线框俯仰、Q和杆随动；听雨实际打开。脚本复跑与归档逐字节一致。仅作运动设计/绑定参考，不是完成动画或Live2D成品。"
+    },
+    {
+      "id": "EXP-D2MOTION-FRAMES-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-motion-study/review/kiddie-ride-d2-motion-study.json",
+      "bytes": 62556,
+      "sha256": "db7ea3242459deab575b04cab8368b087be7a149fd324d3fdd828c7ff432987d",
+      "status": "D2 运动校样逐帧坐标与绑定锚点数据（参考；非模型绑定或客户端动作）",
+      "note": "JSON含fps10、steady_period_s2.4、stages_s[0,2.4,4.8,7.2]、fixed_A/O、rod_length1.14、contact_locations_body_local（左右握轮、左右脚踏、座位）和73帧的t/phase_deg/body_pitch_deg/P/Q/contacts。听雨独立计算杆长/锚点距离/首尾与稳定段闭合/相位增量并复核；脚本复跑JSON逐字节一致。锚点为示意比例，当前伙伴候选未加入动作，正式客户端未验证。"
+    },
+    {
       "id": "EXP-GPTIMG-01",
       "path": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
       "bytes": 2070205,
