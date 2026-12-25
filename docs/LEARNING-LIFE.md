@@ -210,7 +210,7 @@
 
 ## 九、学习场景的取景、动作与像素化
 
-竖幅 1664×2496 为默认母版。下面的取景和分层用于学习画稿与动作预演，给未来独立 App 留下可编辑素材。DSH Go 伙伴本阶段只交站立场景。
+竖幅 1664×2496 为默认母版。下面的取景和分层用于学习画稿与动作预演，给未来独立 App 留下可编辑素材。学习画面以书桌上的事情和小乐当下的姿势决定构图。
 
 - 画竖幅校样时检查主体取景。家庭书桌/阅读场景保证脸、双手、书或平板、台灯或台灯灯头在竖屏内可读；桌子两侧可裁，但不裁掉脸、手和主要道具。校园宽场景（教室、图书馆、操场）保留横幅母版并另做竖幅重构图或选择人物+课桌/书本的局部；其他同学只作背景。
 - 安全区至少保留顶部 8%、底部 12%；按舞台等比缩放，不拉伸人物和设备。屏幕/书页内容独立贴图/面片，便于替换；猫咪可单独图层或隐藏。分层参考：背景/纸面、地面影、家具（桌/椅/台灯）、书本/纸张/平板、人物头发/脸/表情、上身、手臂/手、握笔/触控笔、衣服和胸章、猫、屏幕/页内容、局部光。手和笔/屏幕不合并成不可替换贴图。
@@ -221,7 +221,7 @@
 
 ### 10.1 建议优先级
 
-1. **对齐学习基准**。按[角色设定](CHARACTER.md)的认知水平挑选场景，核心 Live2D、移动端适配和正式客户端验收按现有安排推进。
+1. **对齐学习基准**。按[角色设定](CHARACTER.md)的认知水平挑选场景，这阶段先交完整画面与关键姿势。
 2. **首批五类（用户明确优先）**：
    - `study-homework`：书桌、台灯、练习本、铅笔，专注写作业→完成微笑；最能代表 11 岁小学生日常。
    - `study-reading`：纸书/电子教材、托书、翻页、视线移动。
@@ -230,7 +230,7 @@
    - `study-music-score` / `study-music-keyboard`：读谱/视唱、电子琴/钢琴练习；保留低龄儿歌审美。
 3. **低成本复用批次**：`study-calligraphy`、`study-geometry`、`study-english`、`study-notes`、`study-thinking`/`study-eureka`、`study-science-microscope`、`study-globe`、`study-art`、`study-origami`、`digital-study-tablet`、`digital-study-stylus`、`digital-study-video`、`digital-study-dictionary`、`school-raise-hand`、`school-exercises`、`school-library`。
 4. **后续**：`study-science-experiment`、`study-solar-system`、`study-craft`、`study-electronics`、`study-coding`、`study-choir`、`study-music-class`、`digital-study-research`、`digital-study-online`、`digital-study-ai`、`school-commute`、`school-classroom`、`school-blackboard`、`school-recess`、`school-pe`、`school-music`、`school-art`、`school-science`、`school-home`。大型校园场景可先做局部或代表循环，保留完整素材需求。
-5. 与现有任务协调：既有摇摇车、蹦床、滑板车、旋转木马、音乐/歌本/童声合唱、毛绒鲸鱼、数字娱乐、拍皮球、儿童乐园等任务继续按原卡推进；本规范不重复建立相同场景。音乐学习如需使用既有歌本/童声合唱资产，直接复用并在卡中注明；数字学习复用 `DIGITAL-PLAY.md` 的平板/电脑/触控笔素材，不重复造设备。伙伴场景与正式客户端验收按[制作规范](PRODUCTION.md)推进。
+5. 与现有任务协调：既有摇摇车、蹦床、滑板车、旋转木马、音乐/歌本/童声合唱、毛绒鲸鱼、数字娱乐、拍皮球、儿童乐园等任务继续按原卡推进；本规范不重复建立相同场景。音乐学习如需使用既有歌本/童声合唱资产，直接复用并在卡中注明；数字学习复用 `DIGITAL-PLAY.md` 的平板/电脑/触控笔素材，不重复造设备。按[制作规范](PRODUCTION.md)实看原画，分层和动作预演按画面需要安排。
 
 ### 10.2 分工与交稿
 
