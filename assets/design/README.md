@@ -48,6 +48,13 @@
 - **修订未执行（NOT RUN）与原图保留**：`tivvlu`（codex-2）负责搭积木、木火车桌椅；`tlkjny`（codex-2）负责歌本、好奇、拨浪鼓、搭积木、木火车的背景及拨浪鼓圆凳换型。修订图尚未产生，本登记不把对照图、掩膜或参考图写成修订图。待修订图验收后再登记新资产并写明替代关系；在此之前旧底稿继续现行，原图全部保留不动。
 - **预计替换关系（尚未生效）**：搭积木 `d9f020e`（`art/phone-wooden-blocks-static`）与木火车 `83e0b7f`（`art/phone-toy-train-static`）的木色、纹理与凳子修订副本拟命名 `xiaojingtong-wooden-blocks-01-wood.png`、`xiaojingtong-toy-train-01-wood.png`；搭积木、木火车、歌本、好奇、拨浪鼓的暖米白背景与拨浪鼓圆凳换型完成后，逐张新增修订资产并标注被替代的旧图。下游 `t6sac7`、`ty5cn7` 及歌本动作、预演等按修订底稿重出，旧版作为历史保留。
 
+### 摇摇车 R3 摆幅对照与制作规范草案（2026-12-25，dsh-hpri0 制作，听雨审阅合入）
+
+- 分支 `art/laptop-ride-swing-r3` 提交 `1886bd2`（含 `6195914`）经听雨核对后以 `--no-ff` 合入 master `8d48174`（基于 `fe053f3`）。规范草案：[KIDDIE-RIDE.md](../../docs/KIDDIE-RIDE.md)；实验与真实摆幅资料：[R3 摆幅对照](kiddie-ride/experiments/2026-12-25-ride-swing-r3/README.md)、[真实摆幅参考](kiddie-ride/experiments/2026-12-25-ride-swing-r3/real-ride-amplitude.md)。
+- manifest 登记 6 项：`EXP-R3SWING-08-GIF`、`EXP-R3SWING-10-GIF`、`EXP-R3SWING-12-GIF`、`EXP-R3SWING-COMPARE-GIF`、`EXP-R3SWING-COMPARE-PNG`、`EXP-R3SWING-PARAMS-01`。听雨核对四张 GIF 与对照 PNG 的尺寸、帧数/时长并实际打开极位对照图；`ride-swing-r3-params.json` 在 Windows 临时使用本机中文字体后复算，JSON 结构与数值与提交一致（原脚本字体路径为 Linux，Windows 原生直接运行会找不到字体；分支脚本与提交的 GIF/PNG 未改动）。
+- **版本与替代关系**：R2 ±3° 的结构图、三视图、极位、接触与动作资料全部保留为历史参考，不再作为新版动画的幅度依据；R3 是摆幅放大的新结构候选——±8° 首推、±10° 备选、±12° 不推荐按现有机构族使用。最终幅度待用户看完整动态预览确认；确认前不冻结正式动画，R2 与三档 R3 都保留。确认后只保留对应版本为现行 R3，其余候选保留并登记替代关系；水粉稿、车底、分层、Live2D 动作与像素素材须按确认后的 R3 参数统一重新对齐（NOT RUN，待确认后交对应负责人）。
+- **验证边界**：单档 GIF 为 420×380、总时长 8.6 秒（首尾停留、10 fps）；对照 GIF 1308×426、25 帧×100 ms=2.5 秒，仅稳定段循环；对照 PNG 1308×1294 为三档的“车尾最低/中立/车尾最高”九格静帧。三档机构检查基于 R2 简化几何的 1440 相位采样，不是制造图、全零件碰撞或安全认证。真实投币摇摇车运行视频逐帧测量 **NOT RUN**，网页二手资料只作幅度与节奏参考；推荐幅度仍待用户观看动态预览后确认。
+
 ## 历史探索归档
 
 早期本地 z-image 的七张有参考价值的候选原图及对应提示词已按原字节归档到 [explorations/local-zimage-2026-12-25/](explorations/local-zimage-2026-12-25/README.md)，在 manifest 中以 `EXP-LZ-*` 登记。它们仅作历史追溯，不是当前角色身份参考、也不是 Seedream 5.5 图生图输出；不再用于后续生图。

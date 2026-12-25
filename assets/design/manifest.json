@@ -698,6 +698,54 @@
       "sha256": "05878f5d90f7c26a1bddc6bfda36ad267ff7d2e3aac10801f9b295a7ae4fdbdf",
       "status": "搭积木与木火车木材取样色和纹理对比测量数据（参考）",
       "note": "2026-12-25 t1iofk 交付；听雨核对 JSON 可解析；与 tools/wood/measure_wood_patches.py 配套，记录各取样块均值 RGB、HSV 与 grain_sd。是检查证据，不是修订图。"
+    },
+    {
+      "id": "EXP-R3SWING-08-GIF",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-8.gif",
+      "bytes": 267618,
+      "sha256": "53450aafadaff4812c784ad73cef2a28597ef66d6f19825836e2cb5e03565126",
+      "status": "摇摇车 R3 ±8° 完整动态预览 GIF（机构示意候选，首推幅度；待用户动态预览确认）",
+      "note": "129KB级与420×380、73帧、总时长8600ms（首尾各750ms+中间100ms@10fps）、循环0。每帧由偏心轮相位重解 P、Q 与车身俯仰；固定底座/O/护罩不动。R2 的±3°与全部历史资料保留；本 GIF 是机构与示意骨架预览，不是成品动画、水粉稿或制造/安全认证。"
+    },
+    {
+      "id": "EXP-R3SWING-10-GIF",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-10.gif",
+      "bytes": 281551,
+      "sha256": "ddd6aab7dbe03d9bbdbc5c6c60c256f2d28f5583ab5bd80b7c5aef8277509bad",
+      "status": "摇摇车 R3 ±10° 完整动态预览 GIF（备选幅度候选；待用户确认）",
+      "note": "420×380、73帧、总时长8600ms（首尾各750ms+中间100ms@10fps）、循环0。最小传动角约41.8°、内裙横向余量0.046、底座需向下加厚；需同步改内裙/底座/观察窗遮挡，是备选不是既定幅度。"
+    },
+    {
+      "id": "EXP-R3SWING-12-GIF",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-12.gif",
+      "bytes": 295469,
+      "sha256": "3a69ea964ca7b722a0c88b688d982c072c5aedd1c19cbd00be3cf8334d833cf3",
+      "status": "摇摇车 R3 ±12° 完整动态预览 GIF（不推荐按现有机构族使用）",
+      "note": "420×380、72个已编码帧、总时长8600ms；首帧因相同起始帧合并显示850ms，中间100ms@10fps。最小传动角26.9°、内裙横向超出固定外罩净开口0.059；不推荐按当前机构族使用。若需±12°须另版重设计，仍保留作对照证据。"
+    },
+    {
+      "id": "EXP-R3SWING-COMPARE-GIF",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-compare.gif",
+      "bytes": 249161,
+      "sha256": "d659518810e181a3d6f57ed34721cf232b026a75f6d265476828babd70f86c2a",
+      "status": "摇摇车 R3 ±8°/±10°/±12° 并排动态对照 GIF（稳定段2.4s循环）",
+      "note": "1308×426、25帧×100ms=2500ms循环；同一稳定周期内三档并排，仅用于幅度观感比较，不包含启停段；各单档完整预览另存。"
+    },
+    {
+      "id": "EXP-R3SWING-COMPARE-PNG",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-compare.png",
+      "bytes": 64247,
+      "sha256": "65f3ccc7548a5deed34d23c46d1607fdec303ce1504e105e3241ba3620bec34c",
+      "status": "摇摇车 R3 三档极位对照图（车尾最低/中立/最高，9格静帧）",
+      "note": "1308×1294 PNG；展示三档R3在稳定段的极位与中立姿态，静态极位不等同整周动态通过；听雨实际打开核对三档存在、标注与档位对应。"
+    },
+    {
+      "id": "EXP-R3SWING-PARAMS-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/ride-swing-r3-params.json",
+      "bytes": 7628,
+      "sha256": "407f92c696cb17c66a267c68cdd053b4683110c38b3284e0e75d351cc58fe1fd",
+      "status": "摇摇车 R3 三档候选参数与1440相位整周检查 JSON（参考数据）",
+      "note": "7628 B；含R2基准参数与R3-8/10/12的 R、ROD、lift、内裙、井底、底座底面、传动角与整周检查结果。听雨在Windows用本机中文字体临时替换脚本字体路径复算，JSON结构与数值与提交一致（1e-9内/JSON结构完全一致）；原始生成环境为Oreki-Laptop。仍为R2简化几何，不是制造或安全认证。"
     }
   ],
   "baselines": [
