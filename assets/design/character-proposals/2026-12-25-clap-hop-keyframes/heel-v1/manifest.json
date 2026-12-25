@@ -1,0 +1,38 @@
+{
+  "source": "../frames/clap-recovery.png",
+  "source_sha256": "fd79d569dc687fe94aaf8c2969d85efc176ab2196aea3cdd8d0553cf829b2590",
+  "patch": "clap-recovery-heel-patch.png",
+  "patch_sha256": "dc97813570d7c1cdce820a2be2a8221f361ddf7b151ff761e7521846330ae76d",
+  "preview": "clap-recovery-heel-check.png",
+  "preview_sha256": "96b1525c0a8f2129a370a8046810e92a87f79bfc64eb1ac96e6d862c966f46ef",
+  "canvas_wh": [
+    1248,
+    1664
+  ],
+  "origin_xy": [
+    0,
+    0
+  ],
+  "patch_bbox_xyxy": [
+    629,
+    1156,
+    987,
+    1565
+  ],
+  "authorized_crop_xyxy": [
+    611,
+    1130,
+    1065,
+    1584
+  ],
+  "shoe_rotation_clockwise_deg": 51,
+  "target_ankle_xy": [
+    838.42,
+    1438.83
+  ],
+  "sole_near_floor_x_range": [
+    695,
+    839
+  ],
+  "floor_y": 1549
+}
