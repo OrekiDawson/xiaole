@@ -16,7 +16,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_PLAN = HERE / "action-plan.json"
@@ -617,6 +617,52 @@ def main() -> None:
         "预演 GIF 文件集合与计划一致",
         actual_gifs == expected_gif_files,
         f"实际 {sorted(actual_gifs)}",
+    )
+
+    seam_details = []
+    seam_ok = False
+    try:
+        sys.dont_write_bytecode = True
+        sys.path.insert(0, str(HERE))
+        import generate_plush_whale_actions as generator
+
+        seam_masks = generator.build_masks(
+            plan, manifest, args.layers_dir, PREVIEW_SIZE, 8.0
+        )
+        _blink, _digest, seam_eye_layers = generator.load_blink(
+            plan, args.blink_dir, source_sha, manifest_sha, PREVIEW_SIZE
+        )
+        with Image.open(args.source) as image:
+            seam_source = image.convert("RGB").resize(
+                PREVIEW_SIZE, Image.Resampling.LANCZOS
+            )
+        seam_renderer = generator.Renderer(
+            plan,
+            seam_source,
+            seam_masks,
+            PREVIEW_SIZE,
+            eye_layers=seam_eye_layers,
+        )
+        seam_ok = True
+        for action in preview_actions:
+            if not action["loop"]:
+                continue
+            first = seam_renderer.render(action, 0.0)
+            latest = seam_renderer.render(action, action["duration_s"])
+            difference = ImageChops.difference(first, latest)
+            identical = difference.getbbox() is None
+            seam_details.append(
+                f"{action['id']}: t=0 与 t={action['duration_s']:.1f}s "
+                f"{'逐像素一致' if identical else '存在差异'}"
+            )
+            seam_ok = seam_ok and identical
+    except Exception as error:  # noqa: BLE001
+        seam_ok = False
+        seam_details.append(f"自检异常：{error}")
+    check(
+        "循环动作首尾帧逐像素一致（安静呼吸、抚摸玩偶）",
+        seam_ok and len(seam_details) == 2,
+        "；".join(seam_details) if seam_details else "没有循环动作自检",
     )
 
     key_poses = args.review / "key-poses.png"

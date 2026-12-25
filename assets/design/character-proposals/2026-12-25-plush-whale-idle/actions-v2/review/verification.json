@@ -321,6 +321,11 @@
       "detail": "实际 ['head-smile.gif', 'hug-tight.gif', 'idle-breath.gif', 'pet-whale.gif', 'sleepy.gif']"
     },
     {
+      "name": "循环动作首尾帧逐像素一致（安静呼吸、抚摸玩偶）",
+      "status": "PASS",
+      "detail": "idle_breath: t=0 与 t=4.8s 逐像素一致；pet_whale: t=0 与 t=3.6s 逐像素一致"
+    },
+    {
       "name": "关键姿势图为 1044×2226 RGB PNG",
       "status": "PASS",
       "detail": "1044×2226 RGB"
@@ -337,7 +342,7 @@
     }
   ],
   "summary": {
-    "pass": 35,
+    "pass": 36,
     "fail": 0
   },
   "limitations": [
