@@ -1,8 +1,6 @@
 # 状态映射：DSH Go 宠物状态 / 事件 → 小乐动画
 
-> 以下是原版像素桌宠 v1.0.0 的实际状态与动画映射，不代表新版已经实现。新版以[角色设定](../CHARACTER.md)为准：先审阅小乐与专属摇摇车的完整静态方案，由用户确认后再制作。摇摇车互动动画是像素桌宠和 Live2D 新版的必交内容，应接入各自实际支持的入口，并保留既有工作状态与触摸交互；其他童趣动作可按需选择。这些设计不增加新的 DSH Go 系统状态，也不代表已接入声音播放。原版映射不变。
-
-依据：DSH Go `v2.3.3` 官方 `docs/pets/README.md`（§5 状态与事件、§3.4 可选字段）与本机内置 `assets/pets/whale-girl/pack.json`、`deepy-whale/pack.json` 的字段惯例；实际绑定写入 `assets/pixel/xiaole-pet/dist/xiaojingtong/pack.json`。
+> 以下是原版像素桌宠 v1.0.0 的实际状态与动画映射。新版像素桌宠按[角色设定](../CHARACTER.md)独立制作，摇摇车可以沿用[道具分册](../KIDDIE-RIDE.md)的设计，在真实支持的入口表现。新版 Live2D 当前仅交 DSH Go 自然站立伙伴，见[制作分册](../PRODUCTION.md)。原版映射继续保留，动作记录不新增系统状态，也不代表已播放声音。
 
 > 说明：本文件旧稿曾误用 DSH TUI 的内部状态名（waiting/responding/celebrate 等）。DSH TUI 是另一套项目，其内部皮肤接口不是 DSH Go 宠物导入格式；**下列 DSH Go 状态名为准**。
 

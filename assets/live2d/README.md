@@ -1,10 +1,12 @@
-# assets/live2d —— Live2D 主交付目录
+# 小乐 Live2D 交付与候选归档
+
+本期面向 DSH Go 的新版目标是自然站立伙伴，见[任务书](../../任务书.md)及[验收清单](../../docs/verification/LIVE2D-ACCEPTANCE.md)。本页下方是旧版与过渡包的实测、兼容和回退记录。
 
 **历史预发布候选 `v1.2.0-rc.1`（2026-12-25）**。这是动作与表情扩充候选：在早期 `v1.1.0-rc.1` 的模型与 50 层绑定不变的基础上，新增 3 个原生表情与 4 个原生动作。它仍是早期蓝白连帽衫绑定底稿，**不是新版水粉绘本角色的外观定稿，也不是正式稳定版**。
 
 - 仓库归档包 `dist/xiaojingtong-live2d-1.2.0-rc.1.zip`，**722,337 字节**，SHA-256 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`。
 - 发布说明：[RELEASE-LIVE2D-v1.2.0-rc.1.md](../../docs/releases/RELEASE-LIVE2D-v1.2.0-rc.1.md)。两版历史预发布的 GitHub Release 与 Tag 均已删除。
-- 当前正式客户端实跑：Windows 2.3.0+12230019 导入/名单恢复 PASS、舞台 Null check FAIL（状态联动、动作、表情 NOT RUN）；Android 正式客户端 NOT RUN；Android x86_64 单页验收器 PASS（仅测试环境）。详见下方[正式端证据](#正式端证据与结论)。
+- 旧候选正式客户端实跑：Windows 2.3.0+12230019 导入/名单恢复 PASS、舞台 Null check FAIL（状态联动、动作、表情 NOT RUN）；Android 正式客户端 NOT RUN；Android x86_64 单页验收器 PASS（仅测试环境）。详见下方[正式端证据](#正式端证据与结论)。
 
 ## Xiaole 品牌重封装候选（2026-12-25）
 
