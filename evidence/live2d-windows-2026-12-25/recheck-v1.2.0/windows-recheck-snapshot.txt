@@ -1,0 +1,38 @@
+﻿DSH Go Windows 正式客户端 v1.2.0-rc.1 复验快照
+记录时间(本机): 2026-12-25 12:52:21 +08:00
+OS: Microsoft Windows 11 专业工作站版 | Version 10.0.26300 | Build 26300
+--- 安装 ---
+dsh_go.exe 299008 B | FileVersion 2.3.0+12230019 | ProductVersion 2.3.0+12230019 | SHA-256 e75c06fdc6b8536b605cb166b46202bb64edc54404c91bedac7b31c6539e44e6
+app.so 73646984 B | SHA-256 a4fcd21810f4dd1bbb1684dc2d9d03a5f70a1fc09ebab31f8273db1d043d790f
+stage.js 113358 B | SHA-256 b71f6ef415d782bce6890431e05ce70b21be85cb96b4c8b9fd01ebd3847dd793
+安装目录插件 DLL 列表:
+  concrt140.dll 324208 B
+  connectivity_plus_plugin.dll 102912 B
+  file_selector_windows_plugin.dll 111616 B
+  flutter_secure_storage_windows_plugin.dll 159744 B
+  flutter_webrtc_plugin.dll 547328 B
+  flutter_windows.dll 21274112 B
+  libwebrtc.dll 20530688 B
+  msvcp140.dll 557728 B
+  msvcp140_1.dll 35952 B
+  msvcp140_2.dll 280200 B
+  msvcp140_atomic_wait.dll 50304 B
+  msvcp140_codecvt_ids.dll 31872 B
+  onnxruntime.dll 17799168 B
+  screen_retriever_windows_plugin.dll 119296 B
+  share_plus_plugin.dll 134656 B
+  sherpa-onnx-c-api.dll 4605952 B
+  sqlite3.dll 1731072 B
+  tray_manager_plugin.dll 107520 B
+  url_launcher_windows_plugin.dll 98304 B
+  vcruntime140.dll 124544 B
+  vcruntime140_1.dll 49792 B
+  window_manager_plugin.dll 130048 B
+--- 复验后伙伴状态 ---
+active pack: 鲸鱼娘 | character.json SHA-256 2c94b0b3eabdf6fb38d37ee88368556c727537bda47b446edddbb1c4ad696bcd
+shelf:
+  617cff1683db770ba3076ee5463c3802 | 小鲸童 Deepy Boy | model3 1084 B SHA-256 5617604dbaeb143788685edbc7a219dbc73b34c072d978251276bf04e1efbea5 | expressions[cheerful,bashful,puzzled] | motions[wave_hello,work_focus,stretch]
+  6b6d3bfca2d628d176f296e599b15cfd | 小鲸童 Deepy Boy | model3 1786 B SHA-256 1a05672c785794656b1e937e6286a54d3dc62db745b7e2c6f6611a6df8b4d5f0 | expressions[cheerful,bashful,puzzled,soft_smile,drowsy,singing_joy] | motions[wave_hello,work_focus,stretch,cozy_idle,curious_glance,sleepy_nod,hum_soft]
+--- 候选 ZIP（本地校验） ---
+C:\Users\Oreki\dsh-go-work\workspace\deepy-boy-companion\assets\live2d\dist\xiaojingtong-live2d-1.2.0-rc.1.zip
+722337 B | SHA-256 973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8

@@ -21,3 +21,7 @@
 - [v2.3.0 Windows 插件注册](https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.0/app/windows/flutter/generated_plugin_registrant.cc)
 
 整体结果为 Windows 正式客户端验收未通过。ZIP 导入及伙伴名单切换通过，舞台渲染失败。预发布候选保持原样。此前 Android AVD 单页结果继续独立记录。
+
+## 后续：v1.2.0-rc.1 复验（2026-12-25，听雨）
+
+同一原生 DSH Go `2.3.0+12230019` 又实跑了动作与表情扩充候选 `xiaojingtong-live2d-1.2.0-rc.1.zip`（722,337 B，SHA-256 `973a4247…17c8c8`）：导入 PASS，活动伙伴变为「小鲸童 Deepy Boy」，v1.1.0-rc.1 与 v1.2.0-rc.1 两个候选保留在 shelf；舞台仍报 `Null check operator used on a null value`，点「重试」仍是同一错误，状态联动、动作、表情 NOT RUN；切回鲸鱼娘后活动包恢复为内置伙伴，但她的舞台同样仍报错。完整证据与原始窗口可访问性文本见 [recheck-v1.2.0/README.md](recheck-v1.2.0/README.md)。

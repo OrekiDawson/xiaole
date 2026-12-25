@@ -1,0 +1,38 @@
+- [42/132412] Window "DSH Go" patterns=["Transform", "Window"]
+  - [42/131656] Other "FLUTTERVIEW"
+    - [42/131656/4/0/0/0/0/0/0/0] Text "小"
+    - [42/131656/4/0/0/0/0/0/0/1] Text "完整"
+    - [42/131656/4/0/0/0/0/0/0/2] Other "小鲸童 Deepy Boy"
+    - [42/131656/4/0/0/0/0/0/0/3] Text "你们的关系 初识"
+    - [42/131656/4/0/0/0/0/0/0/4/0] Button "蜂巢指挥台" patterns=["Invoke"]
+    - [42/131656/4/0/0/0/0/0/0/4/1] Button "她的声音" patterns=["Invoke"]
+    - [42/131656/4/0/0/0/0/0/0/4/2] Button "她的设定" patterns=["Invoke"]
+    - [42/131656/4/0/0/0/0/0/0/5] Other "伙伴"
+      - [42/131656/4/0/0/0/0/0/0/5/0] Other "小\n小鲸童 Deepy Boy\n正在小屋里"
+        - [42/131656/4/0/0/0/0/0/0/5/0/0] Button "更多" patterns=["Invoke"]
+      - [42/131656/4/0/0/0/0/0/0/5/1] Other "鲸\n鲸鱼娘\nMao绒绒家园"
+        - [42/131656/4/0/0/0/0/0/0/5/1/0] Button "更多" patterns=["Invoke"]
+      - [42/131656/4/0/0/0/0/0/0/5/2] Other "小\n小鲸童 Deepy Boy\n流萤（美术）、扶摇（Live2D 绑定）"
+        - [42/131656/4/0/0/0/0/0/0/5/2/0] Button "更多" patterns=["Invoke"]
+      - [42/131656/4/0/0/0/0/0/0/5/3] Text "添加伙伴"
+    - [42/131656/4/0/0/0/0/0/0/6] Other "陪伴"
+      - [42/131656/4/0/0/0/0/0/0/6/0] Text "小屋外观\n氛围渐变"
+      - [42/131656/4/0/0/0/0/0/0/6/1] Text "她多主动\n偶尔"
+      - [42/131656/4/0/0/0/0/0/0/6/2] Text "她会提起什么"
+      - [42/131656/4/0/0/0/0/0/0/6/3] Text "默认找谁帮忙\n登录好的都找"
+    - [42/131656/4/0/0/0/0/0/0/7] Other "她"
+      - [42/131656/4/0/0/0/0/0/0/7/0] Text "动作和表情"
+      - [42/131656/4/0/0/0/0/0/0/7/1] Text "适配这个模型"
+      - [42/131656/4/0/0/0/0/0/0/7/2] Text "创意工坊"
+    - [42/131656/4/0/0/0/0/1] Button "返回. 返回" patterns=["Invoke"]
+    - [42/131656/4/0/0/0/0/2/0] Button "小屋" patterns=["Invoke"]
+    - [42/131656/4/0/0/0/0/2/1] Button "记忆" patterns=["Invoke"]
+    - [42/131656/4/0/0/0/0/2/2] Button "交代" patterns=["Invoke"]
+    - [42/131656/4/0/0/0/0/2/3] Button "门廊" patterns=["Invoke"]
+    - [42/131656/4/0/0/0/0/2/4] Button focused "她" patterns=["Invoke"]
+  - [4/132412/0] Other "DSH Go" automationId="TitleBar"
+    - [1/132412/131122] MenuBar "系统菜单栏" automationId="SystemMenuBar"
+      - [1/132412/131122/0] MenuItem expanded=false "系统" automationId="Item 1" patterns=["ExpandCollapse"]
+    - [4/132412/0/2] Button "最小化" automationId="Minimize" patterns=["Invoke"]
+    - [4/132412/0/3] Button "最大化" automationId="Maximize" patterns=["Invoke"]
+    - [4/132412/0/5] Button "关闭" automationId="Close" patterns=["Invoke"]
