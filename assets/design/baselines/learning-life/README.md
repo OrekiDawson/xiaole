@@ -1,6 +1,6 @@
 # 小鲸童学习与校园生活基准示意
 
-本目录配合 [学习与校园生活场景规范](../../../../docs/LEARNING-LIFE.md) 使用，记录小乐 11 岁时的学习与校园场景、首批五景、学习桌椅与用品尺度及道具方向。
+本目录配合 [学习与校园生活场景规范](../../../../docs/学习与校园.md) 使用，记录小乐 11 岁时的学习与校园场景、首批五景、学习桌椅与用品尺度及道具方向。
 
 **这是基准示意，不是定稿美术、教材内容、课程标准、动作绑定数据或可发布素材。** 图中的人物只作比例示意，不替代 `HEAD-ARK55-01` 正式原画；学习用品和屏幕内容正式制作时须原创或获得授权。
 
@@ -21,7 +21,7 @@
 
 ## 与其他文档的关系
 
-- 规范正文：[docs/LEARNING-LIFE.md](../../../../docs/LEARNING-LIFE.md)。
+- 规范正文：[docs/学习与校园.md](../../../../docs/学习与校园.md)。
 - 角色学习能力/认知定位见 [CHARACTER.md](../../../../docs/CHARACTER.md) 的“学习能力与认知水平”；儿童乐园主题见 [PLAYGROUND.md](../../../../docs/PLAYGROUND.md)，与本学习场景规范分开推进。学习场景数字设备复用 [DIGITAL-PLAY.md](../../../../docs/DIGITAL-PLAY.md) 的平板、触控笔、电脑、键盘、鼠标与耳机素材；家具/背景遵守 FURNITURE-STYLE 与 ART-STYLE；猫咪使用布丁（`pudding`）、曲奇（`cookie`）既有资产。
 - 首批原画任务与审阅卡以共享房间看板和 [二期看板](../../../../docs/PHASE-TWO-BOARD.md) 为准：写作业与数学 `tsu3qq`（codex）、阅读与科学观察 `tm1mpp`（codex-2）、音乐学习 `teados`（codex-27y7d），审阅 `t0q9pb`（dsh-hpri0）。本目录的资产登记/版本关系已由主分支负责人登记：`BASE-LEARNINGLIFE-REF-01`（基准 PNG，323,973 B，SHA-256 `48be7d38…262ac9`）与 `BASE-LEARNINGLIFE-PARAMS-01`（参数 JSON，15,524 B，SHA-256 `5f358576…980f2a`），详见 `assets/design/README.md` 与 `manifest.json`。
 - 当前不含正式原画、关键姿势、分层、动作、Live2D 模型、像素素材或正式客户端验收。

@@ -44,7 +44,7 @@
   </a>
 </p>
 
-[学习与校园生活](docs/LEARNING-LIFE.md) · [阅读、叶脉插画候选与动作校样](assets/design/character-proposals/2026-12-25-study-reading-science/README.md)
+[学习与校园生活](docs/学习与校园.md) · [阅读、叶脉插画候选与动作校样](assets/design/character-proposals/2026-12-25-study-reading-science/README.md)
 
 ## 小乐儿童乐园
 
@@ -97,7 +97,7 @@
   </a>
 </p>
 
-[布丁和曲奇的生活姿态](docs/PET-CATS.md) · [猫窝与星星毛毯](assets/design/pet-props/sleeping-nest-v1/README.md) · [两只猫的动作预演](assets/design/character-proposals/2026-12-25-pet-cats-life-pose/actions-v1/README.md)
+[布丁和曲奇的生活姿态](docs/布丁和曲奇.md) · [猫窝与星星毛毯](assets/design/pet-props/sleeping-nest-v1/README.md) · [两只猫的动作预演](assets/design/character-proposals/2026-12-25-pet-cats-life-pose/actions-v1/README.md)
 
 <details>
 <summary>看看布丁睡觉时的呼吸</summary>
@@ -122,7 +122,7 @@
   </a>
 </p>
 
-[童趣活动与玩具](docs/PLAY-ACTIVITIES.md) · [童年生活](docs/CHILDHOOD-LIFE.md)
+[童趣活动与玩具](docs/PLAY-ACTIVITIES.md) · [童年生活](docs/童年生活.md)
 
 童年的故事也可以从两只猫出发。[《小桔宝带着小狸花去游乐园！》](https://www.bilibili.com/video/BV1y7Hd69EDQ)为猫咪出游的构图、光线和故事节奏提供了创意参考。
 
