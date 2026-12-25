@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T01:26:46.709229+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "httpx",
+    "version": "0.29.0"
+  },
+  "request": {
+    "model": "gpt-image-2",
+    "prompt": "图 1：局部编辑目标。\n图 2：唯一正式角色身份与绘本画风基准。\n图 3：道具结构参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 2 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n改动：只增强图 1 歌本页面上的音乐标记。在图 1 左右两页的浅米色书页上，补画清晰但克制的儿童歌本五线谱与几枚深棕色/黑色音符（可含高音谱号和简单小节线，不要歌词、文字、签名或页码），让约 90dp 缩小时仍能读成“小鲸童在捧着歌本唱歌”；保持原有书页纸色、纸纹、透视、书脊和书页厚度。图 1 的两只手、手指、袖口、蓝色外套、胸章、书本边缘、书页外的背景一律不重画；图 3 是同一张完整候选，只用于核对颜色、笔触和上下文；图 2 只核对正式角色身份与绘本笔触，不改变图 1 的手和书。图 1 以外的区域保持原样，不新增文字、贴纸、水印、舞台灯光或多余物件。\n\n保留：图 1 的两只手及手指形状、袖口、蓝色外套、胸章、打开歌本的轮廓、书脊、书页厚度、页边与原有浅色纸纹；图 2 的小鲸童身份、发型、五官、蓝白运动服、胸章和绘本水彩笔触；图 3 中的同一角色、服装、姿势、浅中性背景和整体构图。不重画角色，不改脸、发型、服装或手的位置；不把书页画成整齐的现代乐谱排版，不做成人歌手舞台化，不做整图重生成。",
+    "size": "auto",
+    "output_format": "png",
+    "quality": "high",
+    "n": 1
+  },
+  "references": [
+    {
+      "role": "edit",
+      "filename": "xiaojingtong-songbook-book-crop.png",
+      "repo_path": "assets/design/character-proposals/2026-12-25-songbook-page-refine/inputs/xiaojingtong-songbook-book-crop.png",
+      "sha256": "b0335864545ef279fc47c8ecad64e1e025297246f251bdf75db14436b53d4250",
+      "bytes": 639638
+    },
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "prop",
+      "filename": "2026-12-25-seedream55-songbook-candidate-01.png",
+      "repo_path": "assets/design/character-proposals/2026-12-25-seedream55-songbook-candidate-01.png",
+      "sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
+      "bytes": 5525305
+    }
+  ],
+  "output": {
+    "filename": "xiaojingtong-songbook-page-refine-01.png",
+    "bytes": 2554372,
+    "width": 1512,
+    "height": 1040,
+    "sha256": "46617ccf2e0450ccc34c8a69f9f7431ce0c6d5a6618f0029b9252e207a5b2113"
+  },
+  "provider": "KimiArena",
+  "endpoint": "/images/edits"
+}

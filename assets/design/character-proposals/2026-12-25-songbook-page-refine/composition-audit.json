@@ -1,0 +1,29 @@
+{
+  "source_full": "2026-12-25-seedream55-songbook-candidate-01.png",
+  "source_full_sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
+  "raw_edit": "xiaojingtong-songbook-page-refine-01.png",
+  "raw_edit_sha256": "46617ccf2e0450ccc34c8a69f9f7431ce0c6d5a6618f0029b9252e207a5b2113",
+  "raw_json_sha256": "ef68b38caf19ceac60cbf0c3e9762d6445ce10c36fc1021abbe10a4d785d88d4",
+  "composite_full": "xiaojingtong-songbook-page-refine-01-full.png",
+  "composite_full_sha256": "594b8841eb1c45cb36d5b4ac7397377a7e5bab260f56a0fb5814cac329ec17bb",
+  "composite_full_bytes": 4680571,
+  "crop_box": [
+    240,
+    880,
+    880,
+    1320
+  ],
+  "changed_bbox_in_full": [
+    278,
+    976,
+    784,
+    1150
+  ],
+  "mask_bbox_in_crop": [
+    36,
+    94,
+    545,
+    272
+  ],
+  "note": "Only changed pixels inside the open-book page polygon, excluding original skin/hands, were pasted. Character, hands, sleeves, badge, background and the rest of the full image are unchanged."
+}
