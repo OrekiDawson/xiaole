@@ -5,7 +5,7 @@
   "created": "2026-12-25",
   "method": "确定性局部纵向比例回校：保留头部像素块不变并整体下移；仅对躯干/上腿区间做纵向重采样回收总高；靴鞋与落地阴影保持原像素；右栏平铺不动；非 Seedream 重绘、非整图拉伸。",
   "source_candidate": {
-    "path": "assets/design/wardrobe/wardrobe-rain/xiaole-wardrobe-rain-03.png",
+    "path": "assets/design/制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-03.png",
     "sha256": "10e541be96e65925eb55d7079c25290619727ccf4831fb11da04cc5734dee24a"
   },
   "parameters": {

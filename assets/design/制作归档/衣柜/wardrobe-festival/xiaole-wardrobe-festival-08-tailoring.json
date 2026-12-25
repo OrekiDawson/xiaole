@@ -2,22 +2,22 @@
   "style_id": "WARDROBE-FESTIVAL-STARS-01",
   "status": "服装精调静态候选，台式机 DeepSeek 实看通过，可用于首页展示",
   "source": {
-    "path": "assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-06.png",
+    "path": "assets/design/制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-06.png",
     "bytes": 4817082,
     "sha256": "53790aee936cf8b25ab7e015064c26683e61aea6e615fbd35a96cc228fed0b36"
   },
   "raw_edit": {
-    "path": "assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-08-tailoring-raw.png",
+    "path": "assets/design/制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-08-tailoring-raw.png",
     "bytes": 2018006,
     "sha256": "7492b4e79b81555cea18ce5afee2ed72a839584b08f5cc14cfee8bf1beceeb37"
   },
   "generation_receipt": {
-    "path": "assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-08-tailoring-raw.json",
+    "path": "assets/design/制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-08-tailoring-raw.json",
     "bytes": 3551,
     "sha256": "0f7a3f6ad471576570f5b7fe816e567e9bc436312a3d68498c1e17e9f9235bbe"
   },
   "prompt": {
-    "path": "assets/design/wardrobe/wardrobe-festival/wardrobe-festival-08-tailoring-prompt.txt",
+    "path": "assets/design/制作归档/衣柜/wardrobe-festival/wardrobe-festival-08-tailoring-prompt.txt",
     "bytes": 1523,
     "sha256": "0a8b95372f4fdc816b182a89ec22a25e3ae6372f8b37f871a0bf3d28551b8062"
   },

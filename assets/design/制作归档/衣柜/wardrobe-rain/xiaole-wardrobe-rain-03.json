@@ -5,23 +5,23 @@
   "created": "2026-12-25",
   "method": "Seedream 5.5 character reference edit: HEAD-ARK55-01 as identity/full-body-proportion reference; original outfit art as edit target. Raw edit candidate kept separately; final revision uses raw left panel and restores original right flat-lay panel.",
   "source_original": {
-    "path": "assets/design/wardrobe/wardrobe-rain/xiaole-wardrobe-rain-01.png",
+    "path": "assets/design/制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-01.png",
     "bytes": 5505732,
     "sha256": "d34c5a87b0ca3ea5f5cd95109c5b1672f0d8c8c3f4d7dd910fec372d6551c9a8"
   },
   "prompt": {
-    "path": "assets/design/wardrobe/wardrobe-rain/wardrobe-rain-02-proportion-prompt.txt",
+    "path": "assets/design/制作归档/衣柜/wardrobe-rain/wardrobe-rain-02-proportion-prompt.txt",
     "sha256": "fba315ff7fc3db953bdf8c219764f1362ad20b061b2c7ef860bfac5e5444b530"
   },
   "raw_generation": {
-    "path": "assets/design/wardrobe/wardrobe-rain/xiaole-wardrobe-rain-02-proportion.png",
+    "path": "assets/design/制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-02-proportion.png",
     "bytes": 5332568,
     "sha256": "37b114168aa5f776875adc9af6dbf244da3164a3588951305b1f6a751c2fce36",
-    "record": "assets/design/wardrobe/wardrobe-rain/xiaole-wardrobe-rain-02-proportion.json",
+    "record": "assets/design/制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-02-proportion.json",
     "record_sha256": "49d6445998c1ba99486b6b4b95863d790ae87234549050a027cf78b4d9828bb6"
   },
   "final_composite": {
-    "path": "assets/design/wardrobe/wardrobe-rain/xiaole-wardrobe-rain-03.png",
+    "path": "assets/design/制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-03.png",
     "width": 2368,
     "height": 1776,
     "bytes": 4695394,

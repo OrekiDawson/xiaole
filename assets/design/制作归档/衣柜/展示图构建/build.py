@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-DESIGN = HERE.parent.parent
+DESIGN = HERE.parents[2]
 
 
 def main():

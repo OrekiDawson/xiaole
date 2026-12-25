@@ -2,7 +2,7 @@
   "display_width_px": 960,
   "images": {
     "柑橘夏装-首版": {
-      "source": "wardrobe/wardrobe-summer/xiaole-wardrobe-summer-01.png",
+      "source": "制作归档/衣柜/wardrobe-summer/xiaole-wardrobe-summer-01.png",
       "crop_xyxy": [
         55,
         18,
@@ -20,7 +20,7 @@
       ]
     },
     "彩星生日装-06": {
-      "source": "wardrobe/wardrobe-festival/xiaole-wardrobe-festival-06.png",
+      "source": "制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-06.png",
       "crop_xyxy": [
         40,
         18,

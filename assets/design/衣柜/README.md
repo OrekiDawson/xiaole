@@ -38,12 +38,12 @@
 | 款式编号 | manifest 登记（如已登记） | 生成记录 / 来源 |
 | --- | --- | --- |
 | `WARDROBE-SPORT-CLASSIC-01` | `CH-PROP-ARK-55-01`（人物+旧经典服混合基准；含历史鲸鱼徽章，非新版无鲸鱼服装参考） | [HEAD-ARK55-01 基准说明](../baselines/HEAD-ARK55-01/README.md)；独立无鲸鱼服装参考待后续正常制作补建 |
-| `WARDROBE-SUMMER-CITRUS-01` | 未单列（待补登记） | [原画生成记录](../wardrobe/wardrobe-summer/xiaole-wardrobe-summer-01.json) · [比例修订记录](../wardrobe/wardrobe-summer/xiaole-wardrobe-summer-02-proportion.json) |
-| `WARDROBE-RAIN-YELLOW-01` | 未单列（待补登记） | [01](../wardrobe/wardrobe-rain/xiaole-wardrobe-rain-01.json) · [02 比例原始回图](../wardrobe/wardrobe-rain/xiaole-wardrobe-rain-02-proportion.json) · [03 比例修订合成记录](../wardrobe/wardrobe-rain/xiaole-wardrobe-rain-03.json) · [04 比例回校记录](../wardrobe/wardrobe-rain/xiaole-wardrobe-rain-04.json) |
-| `WARDROBE-WINTER-PINE-01` | 未单列（待补登记） | [01](../wardrobe/wardrobe-winter/xiaole-wardrobe-winter-01.json) · [02](../wardrobe/wardrobe-winter/xiaole-wardrobe-winter-02.json) · [03](../wardrobe/wardrobe-winter/xiaole-wardrobe-winter-03.json) |
-| `WARDROBE-FESTIVAL-STARS-01` | 未单列（待补登记） | [01](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-01.json) · [02](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-02.json) · [03](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-03.json) · [04 比例原始回图](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-04-proportion.json) · [05 比例修订合成记录](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-05.json) · [06 比例回校记录](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-06.json) |
-| `WARDROBE-SCHOOL-SUMMER-01` | 参考 `WARDROBE-SCHOOL-REFERENCE-V2`；图像 `WARDROBE-SCHOOL-SUMMER-FRONT-01`、`WARDROBE-SCHOOL-SUMMER-BACK-03` | [正视记录](../wardrobe/wardrobe-school/xiaole-school-summer-try-on-01.json) · [侧背首稿](../wardrobe/wardrobe-school/xiaole-school-summer-back-try-on-01.json) · [补绘记录](../wardrobe/wardrobe-school/xiaole-school-summer-back-try-on-02.json) |
-| `WARDROBE-SCHOOL-SPRING-AUTUMN-01` | 参考 `WARDROBE-SCHOOL-REFERENCE-V2`；图像 `WARDROBE-SCHOOL-SPRING-AUTUMN-FRONT-01` | [正视试穿记录](../wardrobe/wardrobe-school/xiaole-school-spring-autumn-try-on-01.json) |
+| `WARDROBE-SUMMER-CITRUS-01` | 未单列（待补登记） | [原画生成记录](../制作归档/衣柜/wardrobe-summer/xiaole-wardrobe-summer-01.json) · [比例修订记录](../制作归档/衣柜/wardrobe-summer/xiaole-wardrobe-summer-02-proportion.json) |
+| `WARDROBE-RAIN-YELLOW-01` | 未单列（待补登记） | [01](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-01.json) · [02 比例原始回图](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-02-proportion.json) · [03 比例修订合成记录](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-03.json) · [04 比例回校记录](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-04.json) |
+| `WARDROBE-WINTER-PINE-01` | 未单列（待补登记） | [01](../制作归档/衣柜/wardrobe-winter/xiaole-wardrobe-winter-01.json) · [02](../制作归档/衣柜/wardrobe-winter/xiaole-wardrobe-winter-02.json) · [03](../制作归档/衣柜/wardrobe-winter/xiaole-wardrobe-winter-03.json) |
+| `WARDROBE-FESTIVAL-STARS-01` | 未单列（待补登记） | [01](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-01.json) · [02](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-02.json) · [03](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-03.json) · [04 比例原始回图](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-04-proportion.json) · [05 比例修订合成记录](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-05.json) · [06 比例回校记录](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-06.json) |
+| `WARDROBE-SCHOOL-SUMMER-01` | 参考 `WARDROBE-SCHOOL-REFERENCE-V2`；图像 `WARDROBE-SCHOOL-SUMMER-FRONT-01`、`WARDROBE-SCHOOL-SUMMER-BACK-03` | [正视记录](../制作归档/衣柜/wardrobe-school/xiaole-school-summer-try-on-01.json) · [侧背首稿](../制作归档/衣柜/wardrobe-school/xiaole-school-summer-back-try-on-01.json) · [补绘记录](../制作归档/衣柜/wardrobe-school/xiaole-school-summer-back-try-on-02.json) |
+| `WARDROBE-SCHOOL-SPRING-AUTUMN-01` | 参考 `WARDROBE-SCHOOL-REFERENCE-V2`；图像 `WARDROBE-SCHOOL-SPRING-AUTUMN-FRONT-01` | [正视试穿记录](../制作归档/衣柜/wardrobe-school/xiaole-school-spring-autumn-try-on-01.json) |
 | `WARDROBE-SCHOOL-WINTER-01` | 仅款式参考 `WARDROBE-SCHOOL-REFERENCE-V2` | 无试穿/服装生成记录 |
 | `WARDROBE-SCHOOL-ACTIVITY-01` | 仅款式参考 `WARDROBE-SCHOOL-REFERENCE-V2` | 无试穿/服装生成记录 |
 
@@ -54,22 +54,22 @@
 
 
 ## 三、首批候选与来源记录
-四套服装均用 Seedream 5.5 携带正式角色参考 HEAD-ARK55-01 生成。原图左栏试穿、右栏服装平铺。各目录保留原图、提示词、生成记录以及从右栏直接裁出的独立服装参考，裁图保留原纸面。冬装和生日装另存鞋脚修订候选。
+四套服装均用 Seedream 5.5 携带正式角色参考 HEAD-ARK55-01 生成。原图左栏试穿、右栏服装平铺。原始回图、提示词、生成记录与分层工程见[衣柜制作归档](../制作归档/衣柜/)，现行平铺图和试穿候选在本衣柜主题目录取用。平铺裁图保留原纸面。冬装和生日装另存鞋脚修订候选。
 
 | 款式 | 服装参考 | 试穿实看 |
 | --- | --- | --- |
-| 夏装 | [柑橘短袖、墨青短裤、包头凉鞋](柑橘夏装平铺.png) | [比例修订候选 02](柑橘夏装-02.png)对照正式全身原画，局部调整上身、肩线与腿段。头脸、柑橘图案和右栏平铺沿用原画像素。[原图](../wardrobe/wardrobe-summer/xiaole-wardrobe-summer-01.png)及[旧姿势的试穿分层](../wardrobe/wardrobe-summer/worn-layers-v1/README.md)随档保留。 |
-| 雨装 | [黄色连帽雨衣、深青雨靴](黄色雨装平铺.png) | [原图](../wardrobe/wardrobe-rain/xiaole-wardrobe-rain-01.png)的衣着与两只雨靴通过视觉复核，保留为候选。 |
-| 冬装 | [松针绿外套、砖红围巾、手套和冬鞋](松针绿冬装平铺.png) | [原图](../wardrobe/wardrobe-winter/xiaole-wardrobe-winter-01.png)两只试穿鞋只画出鞋口。[修订候选](../wardrobe/wardrobe-winter/xiaole-wardrobe-winter-02.png)用右栏相同款式补齐双鞋，并修整鞋口及落地阴影。 |
-| 生日装 | [彩星短衬衫、麦芽色背带短裤](彩星生日装平铺.png) | [原图](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-01.png)缺一只试穿鞋。[修订候选](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-02.png)补齐画面左侧的米白搭扣鞋，保留原有另一只鞋。 |
+| 夏装 | [柑橘短袖、墨青短裤、包头凉鞋](柑橘夏装平铺.png) | [比例修订候选 02](柑橘夏装-02.png)对照正式全身原画，局部调整上身、肩线与腿段。头脸、柑橘图案和右栏平铺沿用原画像素。[原图](../制作归档/衣柜/wardrobe-summer/xiaole-wardrobe-summer-01.png)及[旧姿势的试穿分层](../制作归档/衣柜/wardrobe-summer/worn-layers-v1/README.md)随档保留。 |
+| 雨装 | [黄色连帽雨衣、深青雨靴](黄色雨装平铺.png) | [原图](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-01.png)的衣着与两只雨靴通过视觉复核，保留为候选。 |
+| 冬装 | [松针绿外套、砖红围巾、手套和冬鞋](松针绿冬装平铺.png) | [原图](../制作归档/衣柜/wardrobe-winter/xiaole-wardrobe-winter-01.png)两只试穿鞋只画出鞋口。[修订候选](../制作归档/衣柜/wardrobe-winter/xiaole-wardrobe-winter-02.png)用右栏相同款式补齐双鞋，并修整鞋口及落地阴影。 |
+| 生日装 | [彩星短衬衫、麦芽色背带短裤](彩星生日装平铺.png) | [原图](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-01.png)缺一只试穿鞋。[修订候选](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-02.png)补齐画面左侧的米白搭扣鞋，保留原有另一只鞋。 |
 
 冬装和生日装各附一张带透明度的局部补片及一份 JSON 记录。按记录中的像素坐标叠回原图，可逐像素复现修订稿。已核对两张图的尺寸和修改边界，人物其余部分及右栏平铺保持原始像素。四套仍为静态候选。透明服装层、换装和宿主验收待做。
 
-夏装平铺已拆出四项透明素材。 [柑橘短袖](../wardrobe/wardrobe-summer/flat-lay-parts/shirt.png)、[墨青短裤](../wardrobe/wardrobe-summer/flat-lay-parts/shorts.png)、[灰袜](../wardrobe/wardrobe-summer/flat-lay-parts/socks.png)和[包头凉鞋](../wardrobe/wardrobe-summer/flat-lay-parts/sandals.png)均保留原图笔触。[来源及定位记录](../wardrobe/wardrobe-summer/flat-lay-parts/parts.json)列出了各部件的源图坐标和文件哈希。
+夏装平铺已拆出四项透明素材。 [柑橘短袖](../制作归档/衣柜/wardrobe-summer/flat-lay-parts/shirt.png)、[墨青短裤](../制作归档/衣柜/wardrobe-summer/flat-lay-parts/shorts.png)、[灰袜](../制作归档/衣柜/wardrobe-summer/flat-lay-parts/socks.png)和[包头凉鞋](../制作归档/衣柜/wardrobe-summer/flat-lay-parts/sandals.png)均保留原图笔触。[来源及定位记录](../制作归档/衣柜/wardrobe-summer/flat-lay-parts/parts.json)列出了各部件的源图坐标和文件哈希。
 
-根据视觉复核，[冬装修订 03](松针绿冬装-03.png)处理靴底残留的肤色边缘并压低右靴口亮部，[生日装修订 03](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-03.png)延续鞋口内的袜面并清理鞋跟暖边。两款均保留 02 版及新补片，仍以静态候选归档。
+根据视觉复核，[冬装修订 03](松针绿冬装-03.png)处理靴底残留的肤色边缘并压低右靴口亮部，[生日装修订 03](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-03.png)延续鞋口内的袜面并清理鞋跟暖边。两款均保留 02 版及新补片，仍以静态候选归档。
 
-**雨装与生日装的身体比例回校（2026-12-25，保鞋型小幅回收；最新候选 04／06）**：dsh-2 独立实看03/05后确认身体年龄、结构、服装与右栏保留均通过；但按正式全身可见点口径粗测约5.3–5.4头身，略瘦长。根据 Codex 按固定约5.1原画轮廓复核的要求，对03/05做小幅局部回校，分别生成 [雨装回校候选 04](黄色雨装-04.png) 与 [生日装回校候选 06](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-06.png)，旧03/05及此前全部版本保留为回退候选；本轮回校未使用现有试穿图作身体比例基准，目标仅来自正式全身原画的测量口径，标准全身比例参考仍待用户确认锁定。
+**雨装与生日装的身体比例回校（2026-12-25，保鞋型小幅回收；最新候选 04／06）**：dsh-2 独立实看03/05后确认身体年龄、结构、服装与右栏保留均通过；但按正式全身可见点口径粗测约5.3–5.4头身，略瘦长。根据 Codex 按固定约5.1原画轮廓复核的要求，对03/05做小幅局部回校，分别生成 [雨装回校候选 04](黄色雨装-04.png) 与 [生日装回校候选 06](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-06.png)，旧03/05及此前全部版本保留为回退候选；本轮回校未使用现有试穿图作身体比例基准，目标仅来自正式全身原画的测量口径，标准全身比例参考仍待用户确认锁定。
 
 - 方式：保留03/05头部像素块原样并整体下移（雨装 +88 px、生日装 +84 px）；只对躯干至上腿区间的像素做纵向轻微重采样以收回总高（雨装 970→882 px，约0.909；生日装 992→908 px，约0.915）；靴鞋、落地阴影及其下纸面保持原像素位置不动；右栏平铺、面板纸面与原画风不动。不是整图拉伸、不是重新生成脸或服装。
 - 实看：两张新稿的头脸/发型、眉眼表情与肩宽保持03/05；躯干略收、腿段从偏瘦长回到更接近约5.1头身；雨衣扣位/口袋/黄雨衣、深青短裤、雨靴、彩星蓝衬衫、麦芽色背带裤、白袜白鞋与水粉纸面保持设计；靴鞋原地落地，无新增撕边、重影、错指或脚部裁切。
@@ -77,8 +77,8 @@
 
 **前一轮：雨装与生日装的身体比例修订（2026-12-25，DeepSeek 实看并修订候选；03/05现保留为回校前候选）**：对照 `HEAD-ARK55-01` 正式全身比例，原雨装 01 与生日装 03 左侧试穿人物整体偏矮、腿部与躯干偏短，视觉身体年龄偏低。
 
-- 雨装：[修订候选 03](../wardrobe/wardrobe-rain/xiaole-wardrobe-rain-03.png)（[合成与来源记录](../wardrobe/wardrobe-rain/xiaole-wardrobe-rain-03.json)）。保持图1正式角色基准及原图2，以 Seedream 5.5 对左侧人物做比例局部编辑：[原始回图 02](../wardrobe/wardrobe-rain/xiaole-wardrobe-rain-02-proportion.png)（[生成记录](../wardrobe/wardrobe-rain/xiaole-wardrobe-rain-02-proportion.json)、[提示词](../wardrobe/wardrobe-rain/wardrobe-rain-02-proportion-prompt.txt)）；最终 03 采用原始回图的左栏，右栏平铺由原 01 逐像素取回，纸面接缝窄幅过渡。实看：左侧肩宽略展，躯干与腿段拉长，整体更接近约10～11岁设定；黑短发、小呆毛与童稚面容保留为同一角色，黄色雨衣、深青短裤、雨靴、水彩纸面及原有站姿未改设计，右侧平铺保持原 01。仍为静态候选，待用户确认；旧 01 保留，不覆盖。
-- 生日装：[修订候选 05](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-05.png)（[合成与来源记录](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-05.json)）；[原始回图 04](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-04-proportion.png)（[生成记录](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-04-proportion.json)、[提示词](../wardrobe/wardrobe-festival/wardrobe-festival-04-proportion-prompt.txt)）保留。实看：左侧躯干与腿段加长、肩宽略展，整体身体年龄感提升，头脸/发型仍为同一小乐，彩星蓝衬衫、麦芽色背带裤、米白袜鞋及水粉纸面保持设计，右侧平铺由原 03 逐像素取回；仍为静态候选，待用户确认，旧 01–03 不覆盖。
+- 雨装：[修订候选 03](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-03.png)（[合成与来源记录](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-03.json)）。保持图1正式角色基准及原图2，以 Seedream 5.5 对左侧人物做比例局部编辑：[原始回图 02](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-02-proportion.png)（[生成记录](../制作归档/衣柜/wardrobe-rain/xiaole-wardrobe-rain-02-proportion.json)、[提示词](../制作归档/衣柜/wardrobe-rain/wardrobe-rain-02-proportion-prompt.txt)）；最终 03 采用原始回图的左栏，右栏平铺由原 01 逐像素取回，纸面接缝窄幅过渡。实看：左侧肩宽略展，躯干与腿段拉长，整体更接近约10～11岁设定；黑短发、小呆毛与童稚面容保留为同一角色，黄色雨衣、深青短裤、雨靴、水彩纸面及原有站姿未改设计，右侧平铺保持原 01。仍为静态候选，待用户确认；旧 01 保留，不覆盖。
+- 生日装：[修订候选 05](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-05.png)（[合成与来源记录](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-05.json)）；[原始回图 04](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-04-proportion.png)（[生成记录](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-04-proportion.json)、[提示词](../制作归档/衣柜/wardrobe-festival/wardrobe-festival-04-proportion-prompt.txt)）保留。实看：左侧躯干与腿段加长、肩宽略展，整体身体年龄感提升，头脸/发型仍为同一小乐，彩星蓝衬衫、麦芽色背带裤、米白袜鞋及水粉纸面保持设计，右侧平铺由原 03 逐像素取回；仍为静态候选，待用户确认，旧 01–03 不覆盖。
 - 两版均未使用简单纵向拉伸整图；右侧平铺与原图逐像素一致（仅纸面接缝 x=1178–1189 有窄幅过渡）。
 
 [校园衣柜](校园衣柜.md)收录四款少先队员服装参考和夏季校服的正视、侧背试穿候选。
@@ -91,13 +91,13 @@
 
 ### 节日背带装 06 精调方向（候选待精调/审阅）
 
-[wardrobe-festival-06](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-06.png) 现有背带短裤/彩星衬衫仍可保留主题与浅色系，但按男童节日装原则精调：背带宽度/长度自然、调节扣与夹扣结构清楚并搭过肩、有真实受力不悬浮；短裤按男童工装/运动短裤的清晰腰头、裤耳、口袋与适度宽松直筒版型，不紧身/不女孩裙裤化；装饰搭配更克制统一、带童趣节日感；保留彩星蓝衬衫设计可优化层次、保留已确认面容/发型、姿势、构图、水粉画风与合规AI标识。采用已有原画后续局部精调优先GPT Image（亦有授权工具可择），另存新版本不覆盖06/旧稿，左右平铺同款一致，完成交实际看图审阅。不机械限色或图案，不批量重绘。
+[wardrobe-festival-06](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-06.png) 现有背带短裤/彩星衬衫仍可保留主题与浅色系，但按男童节日装原则精调：背带宽度/长度自然、调节扣与夹扣结构清楚并搭过肩、有真实受力不悬浮；短裤按男童工装/运动短裤的清晰腰头、裤耳、口袋与适度宽松直筒版型，不紧身/不女孩裙裤化；装饰搭配更克制统一、带童趣节日感；保留彩星蓝衬衫设计可优化层次、保留已确认面容/发型、姿势、构图、水粉画风与合规AI标识。采用已有原画后续局部精调优先GPT Image（亦有授权工具可择），另存新版本不覆盖06/旧稿，左右平铺同款一致，完成交实际看图审阅。不机械限色或图案，不批量重绘。
 
 
 ### 节日背带装 07 男童化精调候选（2026-12-25，DeepSeek初稿，待复核）
 
-[候选 07](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-07-boyish.png)（[提示词](../wardrobe/wardrobe-festival/wardrobe-festival-07-boyish-prompt.txt)、[生成记录](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-07-boyish.json)）以06为edit目标、正式头基准为身份参考做局部服装精调：保留天蓝彩星衬衫（星星贴布/领口/门襟）、脸/发型/站姿/比例/暖纸水粉；背带短裤右栏平铺改为更清晰的双背带、调节扣/夹扣/腰头/口袋结构，短裤略更利落直筒；未添加夸张蝴蝶结/蕾丝/裙摆，保留合规AI标识。DeepSeek实际初审：候选整体仍自然童趣，背带与腰头/裤耳/口袋结构比06清楚、右边平铺与左身一致；但男童化的视觉提升偏克制，仍较像原06的浅色背带短裤（未达明显的男童工装/运动短裤气质），且需放大复核背带扣/肩带接合/裤褶与右侧平铺一致性；故列**待复核精调候选**，不视为最终通过或替换06。 最新配色纠正（2026-12-25）：小乐服装任何部位一律不主动使用粉色，不保留小面积粉色例外；07中的粉色星星须改为橙色、黄色、蓝色、绿色或红色并保持整体配色协调，面料/印花/刺绣/徽章/纽扣/背带等其他装饰同样不得粉色；仅自然肤色与脸颊红晕不受影响，不限制玩具/场景/其他道具。**当前07图仍含粉色星星，列为待修正候选、不通过、不替换06**；由 codex 的 tuozmp『生日装局部精调』继续按本要求处理，不另扩任务。建议后续按默认工作流优先用GPT Image对脸/身体保持、仅背带结构+短裤版型+搭配再作局部精调（或新候选），保留06/07历史，Codex主笔决定展示。
+[候选 07](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-07-boyish.png)（[提示词](../制作归档/衣柜/wardrobe-festival/wardrobe-festival-07-boyish-prompt.txt)、[生成记录](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-07-boyish.json)）以06为edit目标、正式头基准为身份参考做局部服装精调：保留天蓝彩星衬衫（星星贴布/领口/门襟）、脸/发型/站姿/比例/暖纸水粉；背带短裤右栏平铺改为更清晰的双背带、调节扣/夹扣/腰头/口袋结构，短裤略更利落直筒；未添加夸张蝴蝶结/蕾丝/裙摆，保留合规AI标识。DeepSeek实际初审：候选整体仍自然童趣，背带与腰头/裤耳/口袋结构比06清楚、右边平铺与左身一致；但男童化的视觉提升偏克制，仍较像原06的浅色背带短裤（未达明显的男童工装/运动短裤气质），且需放大复核背带扣/肩带接合/裤褶与右侧平铺一致性；故列**待复核精调候选**，不视为最终通过或替换06。 最新配色纠正（2026-12-25）：小乐服装任何部位一律不主动使用粉色，不保留小面积粉色例外；07中的粉色星星须改为橙色、黄色、蓝色、绿色或红色并保持整体配色协调，面料/印花/刺绣/徽章/纽扣/背带等其他装饰同样不得粉色；仅自然肤色与脸颊红晕不受影响，不限制玩具/场景/其他道具。**当前07图仍含粉色星星，列为待修正候选、不通过、不替换06**；由 codex 的 tuozmp『生日装局部精调』继续按本要求处理，不另扩任务。建议后续按默认工作流优先用GPT Image对脸/身体保持、仅背带结构+短裤版型+搭配再作局部精调（或新候选），保留06/07历史，Codex主笔决定展示。
 
 ### 彩星生日装服装精调 08
 
-[服装精调候选 08](彩星生日装-08.png)把两条背带分别接到腰头，两边都有调节扣，收顺了裤腿与侧袋的线条。衬衫口袋保留橙红、暖黄及草绿小星星。双栏版式、脸和站姿沿用 06。原图、07 过程稿和[本轮生成及合成记录](../wardrobe/wardrobe-festival/xiaole-wardrobe-festival-08-tailoring.json)均可追溯。DeepSeek 实看确认背带扣、腰头、短裤和左右平铺一致，衣着未见粉色。黄星在穿着图被背带遮住大半。08 用于首页展示，仍为静态候选。
+[服装精调候选 08](彩星生日装-08.png)把两条背带分别接到腰头，两边都有调节扣，收顺了裤腿与侧袋的线条。衬衫口袋保留橙红、暖黄及草绿小星星。双栏版式、脸和站姿沿用 06。原图、07 过程稿和[本轮生成及合成记录](../制作归档/衣柜/wardrobe-festival/xiaole-wardrobe-festival-08-tailoring.json)均可追溯。DeepSeek 实看确认背带扣、腰头、短裤和左右平铺一致，衣着未见粉色。黄星在穿着图被背带遮住大半。08 用于首页展示，仍为静态候选。
