@@ -45,6 +45,10 @@ R3 当前余量（相对 R2）：R3-8 传动角 53.8°、平台净距 0.05、重
 
 ## 四、动态预览与验收
 
+<p><a href="../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-8.gif"><img src="../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-8.gif" alt="R3-8 摇摇车机构校样，从静止启动、以约 ±8 度稳定摇摆，再减速停稳" width="620"></a></p>
+
+**R3-8 整周期工程预演。** 先沿着偏心销和连杆看车身如何启动和停稳，再核对外罩与内裙的重叠、骑乘锚点和车身的相对位置。点图查看完整预演。另有 [±10°](../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-10.gif)、[±12°](../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-12.gif) 和[三档稳定段对照](../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-compare.gif)。
+
 - 预览节拍与 R2 一致：启动 0～2.4 s、稳定匀速 2.4～4.8 s（2.4 s 一圈）、减速停稳 4.8～7.2 s；10 帧/秒，首尾各停留 0.75 s。稳定段可单独循环。
 - 每帧必须从偏心轮相位重新解出 P、Q、车身俯仰；固定底座、O 轴、护罩不动，车身、内裙、Q 叉耳随动。不得用“整车绕 A 旋转 + 固定底座贴图”冒充。
 - 验收以完整动态预览为准：看最低、最高、过中线和启停过渡，检查连杆脱开、穿模、前后罩干涉、Q 叉耳越程、内裙露缝、车身平台碰罩；必要时加 0.25× 慢放。静态极限图通过只说明极位不碰，不代表整周成立。

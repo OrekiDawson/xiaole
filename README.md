@@ -76,11 +76,11 @@
 
 ### 绘本里的小鲸童
 
-**[下载 v1.1.0-rc.1 预发布试用包](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.1.0-rc.1/xiaojingtong-live2d-1.1.0-rc.1.zip)**
+**[下载 v1.2.0-rc.1 预发布试用包](https://github.com/OrekiDawson/deepy-boy/releases/download/v1.2.0-rc.1/xiaojingtong-live2d-1.2.0-rc.1.zip)**
 
-在 DSH Go 打开「更多 → 伙伴 → 添加伙伴 → 导入素材包」，选择下载好的 ZIP。这是已发布的早期 Live2D 模型。上面的新版水粉场景仍在制作，暂未装入试用包。
+在 DSH Go 打开「更多 → 伙伴 → 添加伙伴 → 导入素材包」，选择下载好的 ZIP。这版沿用早期模型，加入了张望、困倦点头和无声哼唱等动作。上面的水粉场景还在制作。[上一版试用包 v1.1.0-rc.1](https://github.com/OrekiDawson/deepy-boy/releases/tag/v1.1.0-rc.1)
 
-[v1.2.0-rc.1 工作候选包](assets/live2d/dist/xiaojingtong-live2d-1.2.0-rc.1.zip)在早期模型上增加了待机、张望、困倦和无声哼唱等动作，已在独立测试环境试播，尚未发布为 Release。Windows 正式客户端已验证早期包的导入与切换，舞台显示仍有兼容性问题。Android 正式客户端尚待验收。[版本状态与兼容性](docs/verification/LIVE2D-STATUS.md)
+两版试用包在 Windows 正式客户端上都能导入和切换角色，舞台暂时无法加载。Android 模拟器里的独立测试舞台已试过竖屏取景和点按，实体手机的正式客户端尚待验收。[版本状态与兼容性](docs/verification/LIVE2D-STATUS.md)
 
 ### 口袋里的小鲸童
 
