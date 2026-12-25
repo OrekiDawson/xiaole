@@ -12,7 +12,7 @@
 - 固定部分：底座、前横轴 A 的左右两个固定轴承座、后部偏心盘轴 O、电机与减速箱、固定外罩、投币器与按钮。
 - 活动部分：绕 A 轴俯仰的车身、随车身运动的 Q 双叉耳和紫色活动内裙、座椅、方向盘、脚踏。
 - 传动：曲柄销 P 位于偏心盘上，连杆 P–Q 保持定长，Q 销由随车身的双叉耳抱持；O、A 固定，P 绕 O 整圈旋转，车身只能绕 A 摆动，不能把车身单独旋转冒充传动。
-- `R2` 是已审阅的示意结构基准（俯仰 ±3°，偏心半径 0.23、连杆 1.14、杠杆 A–Q 4.4）。**R2 保留为历史参考**，不再作为新版动画的幅度依据；`R3` 是摆幅放大的新结构候选，最终幅度确认前不冻结正式动画。
+- `R2` 是已审阅的示意结构基准（俯仰 ±3°，偏心半径 0.23、连杆 1.14、杠杆 A–Q 4.4）。**R2 保留为历史参考**，不再作为新版动画的幅度依据；鲸鱼款现行结构采用用户确认的 **R3-10（±10°）**。
 
 ## 二、摆幅候选
 
@@ -21,17 +21,17 @@
 | 版本 | 摆幅 | 偏心半径 R | 连杆 ROD | 车身抬高 lift | 内裙下沿（车身坐标） | 曲柄井下沿 | 底座底面 | 最小传动角 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R2（历史） | ±3° | 0.230 | 1.140 | 0 | -0.52 | 上表面 0.56 | 0.15 | 77.7° |
-| R3-8（首推） | ±8° | 0.612 | 1.141 | 0.272 | -0.932 | 0.323 | 0.15 | 53.8° |
-| R3-10（备选） | ±10° | 0.762 | 1.144 | 0.471 | -1.317 | 0.173 | 0.113 | 41.8° |
+| R3-8（保留对照） | ±8° | 0.612 | 1.141 | 0.272 | -0.932 | 0.323 | 0.15 | 53.8° |
+| R3-10（鲸鱼款现行） | ±10° | 0.762 | 1.144 | 0.471 | -1.317 | 0.173 | 0.113 | 41.8° |
 | R3-12（不推荐） | ±12° | 0.906 | 1.151 | 0.674 | -1.707 | 0.029 | 0 | 26.9° |
 
 示意比例，不是制造尺寸。完整参数和逐项检查见实验目录的 `ride-swing-r3-params.json`。
 
-- **推荐 R3-8**：偏心行程从 0.46 增到 1.22（约 2.7 倍），最小传动角 53.8°，内裙下沿 1.52 仍在偏心盘顶 1.33 以上，底座不需要加厚，内裙横向余量 0.133。
-- **R3-10 备选**：最小传动角 41.8° 接近常用下限，内裙下沿 1.33 与偏心盘顶齐平，观察窗里的偏心盘在极位附近开始被内裙遮住；底座底面需下移约 0.04，内裙横向余量只有 0.046。
+- **R3-8 对照**：偏心行程从 0.46 增到 1.22（约 2.7 倍），最小传动角 53.8°，内裙下沿 1.52 仍在偏心盘顶 1.33 以上，底座不需要加厚，内裙横向余量 0.133。
+- **R3-10 现行**：最小传动角 41.8° 接近常用下限，内裙下沿 1.33 与偏心盘顶齐平，观察窗里的偏心盘在极位附近开始被内裙遮住；底座底面需下移约 0.04，内裙横向余量只有 0.046。
 - **R3-12 不推荐**：最小传动角只有 26.9°，内裙横向超出固定外罩净开口 0.059，底座底面已到地面，车身抬高 0.67，内裙大幅遮住偏心盘。若要 ±12°，必须重新设计护罩、内裙或缩短传动杠杆，另立版本。
 
-**最终幅度以用户在完整动态预览中确认的版本为准。** 确认后只保留对应版本为现行 R3，其余版本作为候选保留。
+**用户于 2026-12-25 确认鲸鱼款采用 ±10°。** 活动车身按 R3-10 抬高，固定底座加厚并加深曲柄井。±8° 与 ±12° 保留为对照，汽车款按自身车壳与结构核算。
 
 ## 三、整周检查（不是只看静态极位）
 
@@ -48,9 +48,9 @@ R3 当前余量（相对 R2）：R3-8 传动角 53.8°、平台净距 0.05、重
 
 ## 四、动态预览与验收
 
-<p><a href="../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-8.gif"><img src="../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-8.gif" alt="R3-8 摇摇车机构校样，从静止启动、以约 ±8 度稳定摇摆，再减速停稳" width="620"></a></p>
+<p><a href="../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-10.gif"><img src="../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-10.gif" alt="R3-10 摇摇车机构校样，从静止启动、以约 ±10 度稳定摇摆，再减速停稳" width="620"></a></p>
 
-**R3-8 整周期工程预演。** 先沿着偏心销和连杆看车身如何启动和停稳，再核对外罩与内裙的重叠、骑乘锚点和车身的相对位置。点图查看完整预演。另有 [±10°](../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-10.gif)、[±12°](../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-12.gif) 和[三档稳定段对照](../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-compare.gif)。
+**R3-10 整周期工程预演。** 先沿着偏心销和连杆看车身如何启动和停稳，再核对外罩与内裙的重叠、骑乘锚点和车身的相对位置。点图查看完整预演。另有 [±8°](../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-8.gif)、[±12°](../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-12.gif) 和[三档稳定段对照](../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/review/ride-swing-r3-compare.gif)。
 
 - 预览节拍与 R2 一致：启动 0～2.4 s、稳定匀速 2.4～4.8 s（2.4 s 一圈）、减速停稳 4.8～7.2 s；10 帧/秒，首尾各停留 0.75 s。稳定段可单独循环。
 - 每帧必须从偏心轮相位重新解出 P、Q、车身俯仰；固定底座、O 轴、护罩不动，车身、内裙、Q 叉耳随动。不得用“整车绕 A 旋转 + 固定底座贴图”冒充。
@@ -93,7 +93,7 @@ R3 当前余量（相对 R2）：R3-8 传动角 53.8°、平台净距 0.05、重
 
 <p><a href="https://github.com/OrekiDawson/xiaole/blob/5263787bfbe4d4ec915b69548dfccf2ca3d0d768/assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-gouache-upgrade/review/kiddie-ride-gouache-ride-01-full.png"><img src="https://github.com/OrekiDawson/xiaole/blob/5263787bfbe4d4ec915b69548dfccf2ca3d0d768/assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-gouache-upgrade/review/kiddie-ride-gouache-ride-01-full.png?raw=true" alt="小乐坐在青绿色鲸鱼摇摇车上，双手握方向盘，双脚落在踏板位置" width="500"></a></p>
 
-**经看图复核的分层画源候选。** 可用来对照座面、握盘和脚踏。制作分层时，固定罩前缘要盖住连杆与内裙，并补齐手后的轮缘、远侧腿脚、透明罩背板和车架下方的遮挡层。正式动作采用动态审阅确认后的 R3 参数。[分层画源交付说明](https://github.com/OrekiDawson/xiaole/blob/5263787bfbe4d4ec915b69548dfccf2ca3d0d768/assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-gouache-upgrade/README.md) · [R2 结构多视角与历史 ±3° 预览](../assets/design/kiddie-ride/experiments/2026-12-25-d2-motion-study/README.md)
+**经看图复核的分层画源候选。** 可用来对照座面、握盘和脚踏。制作分层时，固定罩前缘要盖住连杆与内裙，并补齐手后的轮缘、远侧腿脚、透明罩背板和车架下方的遮挡层。正式动作采用 R3-10 参数。[水粉图层装配校样](../assets/design/kiddie-ride/production-sync/r3-10/README.md)内含现阶段源稿与检查项。[分层画源交付说明](https://github.com/OrekiDawson/xiaole/blob/5263787bfbe4d4ec915b69548dfccf2ca3d0d768/assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-gouache-upgrade/README.md) · [R2 结构多视角与历史 ±3° 预览](../assets/design/kiddie-ride/experiments/2026-12-25-d2-motion-study/README.md)
 
 ## 九、完整互动与机制边界
 
@@ -125,7 +125,7 @@ R3 当前余量（相对 R2）：R3-8 传动角 53.8°、平台净距 0.05、重
 | 真实摆幅资料检索 | 已完成二手资料检索；真实运行视频逐帧测量 NOT RUN |
 | R3 ±8°/±10°/±12° 机构参数与整周检查 | 已完成示意几何检查（见实验目录） |
 | 三档动态预览与对照 | 已产出 GIF/PNG |
-| 推荐幅度确认与规范锁定 | 待用户确认；当前首推 R3-8 |
+| 推荐幅度确认与规范锁定 | 已确认鲸鱼款 R3-10（±10°）。车身、乘员和完整互动继续制作。 |
 | 水粉稿、车底、分层、Live2D 动作与像素素材按 R3 更新 | NOT RUN，待幅度确认后交对应负责人 |
 | 实体摇摇车或固定机位视频摆幅复核 | NOT RUN |
 
