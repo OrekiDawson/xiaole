@@ -1,8 +1,8 @@
 {
   "display_width_px": 960,
   "images": {
-    "summer": {
-      "source": "wardrobe-summer/xiaole-wardrobe-summer-01.png",
+    "柑橘夏装-首版": {
+      "source": "wardrobe/wardrobe-summer/xiaole-wardrobe-summer-01.png",
       "crop_xyxy": [
         55,
         18,
@@ -10,8 +10,8 @@
         1749
       ]
     },
-    "rain": {
-      "source": "wardrobe-rain/xiaole-wardrobe-rain-04.png",
+    "黄色雨装-04": {
+      "source": "衣柜/黄色雨装-04.png",
       "crop_xyxy": [
         50,
         10,
@@ -19,8 +19,8 @@
         1749
       ]
     },
-    "birthday": {
-      "source": "wardrobe-festival/xiaole-wardrobe-festival-06.png",
+    "彩星生日装-06": {
+      "source": "wardrobe/wardrobe-festival/xiaole-wardrobe-festival-06.png",
       "crop_xyxy": [
         40,
         18,
@@ -28,8 +28,8 @@
         1749
       ]
     },
-    "birthday-tailoring": {
-      "source": "wardrobe-festival/xiaole-wardrobe-festival-08-tailoring.png",
+    "彩星生日装-08": {
+      "source": "衣柜/彩星生日装-08.png",
       "crop_xyxy": [
         40,
         18,
@@ -37,8 +37,8 @@
         1749
       ]
     },
-    "school-summer-front": {
-      "source": "wardrobe-school/xiaole-school-summer-try-on-01.png",
+    "夏季校服正视-01": {
+      "source": "wardrobe/wardrobe-school/xiaole-school-summer-try-on-01.png",
       "crop_xyxy": [
         0,
         0,
@@ -46,8 +46,8 @@
         2496
       ]
     },
-    "school-summer-back": {
-      "source": "wardrobe-school/xiaole-school-summer-back-try-on-03.png",
+    "夏季校服侧背-03": {
+      "source": "衣柜/夏季校服侧背-03.png",
       "crop_xyxy": [
         0,
         0,
@@ -55,8 +55,8 @@
         2496
       ]
     },
-    "summer-proportion": {
-      "source": "wardrobe-summer/xiaole-wardrobe-summer-02-proportion.png",
+    "柑橘夏装-02": {
+      "source": "衣柜/柑橘夏装-02.png",
       "crop_xyxy": [
         55,
         18,

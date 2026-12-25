@@ -7,18 +7,18 @@ from pathlib import Path
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-WARDROBE = HERE.parent.parent / "wardrobe"
+DESIGN = HERE.parent.parent
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=HERE)
+    parser.add_argument("--output", type=Path, default=DESIGN / "衣柜")
     output = parser.parse_args().output
     output.mkdir(parents=True, exist_ok=True)
     settings = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
     width = settings["display_width_px"]
     for name, record in settings["images"].items():
-        with Image.open(WARDROBE / record["source"]) as source:
+        with Image.open(DESIGN / record["source"]) as source:
             left, top, right, bottom = record["crop_xyxy"]
             if not (0 <= left < right <= source.width and 0 <= top < bottom <= source.height):
                 raise ValueError(f"Crop exceeds the source canvas: {name}")

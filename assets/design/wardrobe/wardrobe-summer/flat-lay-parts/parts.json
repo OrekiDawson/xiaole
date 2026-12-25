@@ -1,6 +1,6 @@
 {
   "source": {
-    "file": "../wardrobe-summer-reference.png",
+    "file": "../../../衣柜/柑橘夏装平铺.png",
     "sha256": "e0df766f677b1956368bae3b48e1db3fd2308fc1954eb7d2ea40520724de3d68"
   },
   "method": "沿原图服装边缘建立透明蒙版，保留可见区域的原始颜色。坐标以服装平铺参考图左上角为原点。",

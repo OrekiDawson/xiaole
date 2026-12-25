@@ -1,8 +1,8 @@
 # 小乐（Xiaole）
 
 <p align="center">
-  <a href="assets/design/wardrobe/wardrobe-summer/xiaole-wardrobe-summer-02-proportion.png">
-    <img src="assets/design/gallery/wardrobe/summer-proportion.webp" width="500" alt="小乐穿柑橘橙短袖、墨青短裤和包头凉鞋站在暖米白纸面上">
+  <a href="assets/design/衣柜/柑橘夏装-02.png">
+    <img src="assets/design/衣柜/柑橘夏装-02.webp" width="500" alt="小乐穿柑橘橙短袖、墨青短裤和包头凉鞋站在暖米白纸面上">
   </a>
 </p>
 
@@ -19,14 +19,14 @@
 夏季校服的白色短袖有一圈浅蓝袖边。小乐把红领巾理平，胸前垂着两条尖尾，转过身还能看到贴在肩背上的红色三角。
 
 <p align="center">
-  <a href="assets/design/wardrobe/wardrobe-school/xiaole-school-summer-back-try-on-03.png">
-    <img src="assets/design/gallery/wardrobe/school-summer-back.webp" width="470" alt="小乐夏季校服侧背试穿，肩背可见红领巾三角布面">
+  <a href="assets/design/衣柜/夏季校服侧背-03.png">
+    <img src="assets/design/衣柜/夏季校服侧背-03.webp" width="470" alt="小乐夏季校服侧背试穿，肩背可见红领巾三角布面">
   </a>
 </p>
 
 <p align="center">
   <a href="assets/design/wardrobe/wardrobe-school/xiaole-school-spring-autumn-try-on-01.png">
-    <img src="assets/design/gallery/school-spring-autumn.webp" width="210" alt="春秋校服正视候选，红领巾在蓝色运动夹克的衣领下系起">
+    <img src="assets/design/衣柜/春秋校服正视-01.webp" width="210" alt="春秋校服正视候选，红领巾在蓝色运动夹克的衣领下系起">
   </a>
 </p>
 
@@ -71,15 +71,15 @@
 晴天穿橙色短袖和包头凉鞋。下雨了，小乐从衣柜里拿出黄色雨衣，把裤脚理一理，再套上深青色雨靴。生日那天，他挑了件有彩色星星的短衬衫，配一条麦芽色背带短裤。
 
 <p align="center">
-  <a href="assets/design/wardrobe/wardrobe-rain/xiaole-wardrobe-rain-04.png">
-    <img src="assets/design/gallery/wardrobe/rain.webp" width="150" alt="小乐穿黄色连帽雨衣和深青色雨靴">
+  <a href="assets/design/衣柜/黄色雨装-04.png">
+    <img src="assets/design/衣柜/黄色雨装-04.webp" width="150" alt="小乐穿黄色连帽雨衣和深青色雨靴">
   </a>
-  <a href="assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-08-tailoring.png">
-    <img src="assets/design/gallery/wardrobe/birthday-tailoring.webp" width="150" alt="小乐穿彩色星星短衬衫和麦芽色背带短裤">
+  <a href="assets/design/衣柜/彩星生日装-08.png">
+    <img src="assets/design/衣柜/彩星生日装-08.webp" width="150" alt="小乐穿彩色星星短衬衫和麦芽色背带短裤">
   </a>
 </p>
 
-[查看衣柜原画与服装平铺](assets/design/wardrobe/README.md)
+[查看衣柜原画与服装平铺](assets/design/衣柜/README.md)
 
 ## 布丁和曲奇
 

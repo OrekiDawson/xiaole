@@ -4,7 +4,7 @@
   "assets": [
     {
       "id": "WARDROBE-SCHOOL-REFERENCE-V2",
-      "path": "assets/design/wardrobe/wardrobe-school/school-uniform-reference-v2.png",
+      "path": "assets/design/衣柜/校园校服款式-02.png",
       "bytes": 132484,
       "sha256": "f16fc1327d1ad4723a0e0d2b0bc87602d406af7a19929d5800f262c7cd3b5510",
       "status": "现行款式参考",
@@ -22,7 +22,7 @@
     },
     {
       "id": "WARDROBE-SCHOOL-SUMMER-BACK-03",
-      "path": "assets/design/wardrobe/wardrobe-school/xiaole-school-summer-back-try-on-03.png",
+      "path": "assets/design/衣柜/夏季校服侧背-03.png",
       "bytes": 4412751,
       "sha256": "b505b68bc0ffd2014785b2949727b59b9375c4d9ee02443c4985ba03ccec4de5",
       "status": "夏装侧背合成候选；用户已确认其身高观感为跨视角参考",
