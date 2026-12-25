@@ -55,7 +55,9 @@
 | 离线结构（`tests/live2d/pack_check.py`） | **PASS** | 新 ZIP 722,337 B、SHA-256 `973a4247…17c8c8`；18 个 character 文件、6 表情/7 动作、MOC3 v6、4096×1024 贴图、无 runtime。 |
 | Cubism Core 6.0.1 离线（`tests/live2d/motion_pack_check.cjs`） | **PASS** | 50 drawables/20 参数；7 个新动作/表情均非零顶点位移，7 动作全时长按 fps 采样不越界，两个循环首尾参数差 0；旧资源仍有效。非 GPU/正式客户端。 |
 | Android x86_64 单页验收器（复用官方舞台代码） | **PASS（仅新增 native 动作/表情）** | WHPX AVD/Android14/x86_64；导入最终 ZIP 后 ready 列 6 表情/7 动作（50 drawables、20 参数）；听雨实看并记录 `soft_smile`、`drowsy`、`singing_joy`、`curious_glance`、`cozy_idle`、`sleepy_nod`、`hum_soft` 的真实触发/可见变化。`cozy_idle` 全闭眼瞬间只有 Core 曲线与回收中段截图，未写全闭实帧；口型太小已修订重测。 |
-| DSH Go 正式客户端（Windows/Android） | **NOT RUN（v1.2.0）** | 未把新 ZIP 导入正式客户端；v1.1.0 的 Windows 舞台 Null check FAIL 未复验解决（`tn9m60`）。Android 正式客户端亦未测。AVD 单页 PASS 不代替正式客户端。 |
+| DSH Go 正式客户端 · Windows（2.3.0+12230019，v1.2.0-rc.1） | **FAIL（导入/名单恢复 PASS；舞台 FAIL）** | 2026-12-25 实跑（`tn9m60`）：导入新 ZIP PASS，活动伙伴为「小鲸童 Deepy Boy」，v1.1.0 与 v1.2.0 两候选均在 shelf；舞台仍报「角色加载失败（Null check operator used on a null value）」，重试同样失败；状态联动、动作、表情 NOT RUN；切回鲸鱼娘后活动包恢复 PASS，但其舞台仍报同错。证据：[Windows v1.2.0 复验](../../evidence/live2d-windows-2026-12-25/recheck-v1.2.0/README.md)。 |
+| DSH Go 正式客户端 · Android | **NOT RUN** | 官方 v2.3.3 APK 仅 `arm64-v8a`，当前 x86_64 AVD 安装返回 `INSTALL_FAILED_NO_MATCHING_ABIS`；m9k8v 手机 Agent 无 DSH Go 自身界面 GUI 权限，需持 GUI 的真机验收人。 |
+| AVD 单页验收器（当前 1.0.2-avd-harness；`tn9m60` 复跑） | **PASS（仅单页测试）** | 清数据冷启动导入 18 文件/864,394 B，ready 4,412 ms、6 表情/7 动作、50 drawables/20 参数；听雨实看新 3 表情、4 动作与 mood 命令响应。后期自适应 `quality` 降至 0.5（软件渲染），`cozy_idle` 仅捕到眼睑回收中段、未捕全闭。见 [AVD 复跑记录](../../evidence/live2d-avd-recheck-2026-12-25/README.md)。不替代正式客户端。 |
 | 发布 | **未新建 Release/Tag** | 仅新候选包/源/证据归档在 master；不更改 v1.1.0-rc.1 预发布资产，不写正式稳定版。 |
 
 边界：无音频文件、真实歌声或口型音轨同步、道具/摇摇车绑定或新增分层；审美仍待用户确认。新增动作都是模型自带资源，在「试一下」/native 按钮下显示，不假设宿主自动循环。

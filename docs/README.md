@@ -24,6 +24,8 @@
 - [Live2D 验收口径与操作清单](verification/LIVE2D-ACCEPTANCE.md)
 - [Android x86_64 单页验收报告](verification/AVD-ACCEPTANCE-2026-12-25.md)
 - [Windows 正式 DSH Go 实机验收记录（2026-12-25）](../evidence/live2d-windows-2026-12-25/README.md)
+- [Windows 正式客户端 v1.2.0-rc.1 复验记录（2026-12-25）](../evidence/live2d-windows-2026-12-25/recheck-v1.2.0/README.md)
+- [AVD 单页验收器 v1.2.0-rc.1 复跑记录（2026-12-25）](../evidence/live2d-avd-recheck-2026-12-25/README.md)
 - [DSH Go Windows 舞台空值错误只读定位（2026-12-25）](verification/WINDOWS-STAGE-NULLCHECK-2026-12-25.md)
 - [Oreki-Laptop 接入 DSH Go 蜂巢记录（2026-12-25）](verification/UBUNTU-LAPTOP-HIVE-2026-12-25.md)
 - [像素桌宠验收记录](verification/VERIFICATION.md)

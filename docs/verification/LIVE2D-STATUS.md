@@ -13,7 +13,9 @@
 - **PASS（离线结构）**：`tests/live2d/pack_check.py` 对 v1.2.0-rc.1 ZIP：18 文件、6 表情/7 动作、MOC3 v6、4096×1024 贴图、无自带 runtime。
 - **PASS（Cubism Core 6.0.1 离线）**：`tests/live2d/motion_pack_check.cjs` 读取 MOC3；50 drawables/20 参数，7 动作全时长 30fps 采样与 6 表情均不越界、顶点位移非零，新动作闭环 0。Core 数值不是 GPU/客户端验收。
 - **PASS（Android x86_64 单页验收器，仅真实 WebView/官方舞台代码）**：在 WHPX AVD（Android14/API34/x86_64, 720×1280, 验收器 1.0.1-avd-harness）清数据后导入最终 ZIP，实际 ready 显示 6 表情/7 动作、50 drawables/20 参数；用验收器 native 按钮触发 `soft_smile`、`drowsy`、`singing_joy` 与 `curious_glance`、`cozy_idle`、`sleepy_nod`、`hum_soft`，日志 status 到 model 表情/native 动作；听雨实看截图确认微笑、半闭困倦、可见张口、转头、困倦点头和哼唱口型/轻摇变化。首轮口型0.22/0.26太小，提高到0.55/0.58后重导重测。`cozy_idle` 的静态截图为眨眼回收中段，未捕到全闭瞬间（Core 曲线有0.06闭眼保持）；不写成全闭实帧已见。测试后关闭 AVD。
-- **NOT RUN（正式客户端）**：v1.2.0-rc.1 未在 Windows/Android 正式 DSH Go 重新导入。此前 v1.1.0-rc.1 的 Windows 实跑仍为舞台 Null check FAIL（内置鲸鱼娘同错），问题待 `tn9m60` 复验；AVD 单页 PASS 不能替代正式客户端通过。无音频文件、真实发声/口型对轨、道具/摇摇车绑定或新分层；审美仍待用户/美术监看确认，不发布正式稳定版或新 Release。
+- **Windows 正式客户端复验（tn9m60，2026-12-25）**：同一原生 DSH Go `2.3.0+12230019` 重新导入 v1.2.0-rc.1 ZIP **PASS**，活动伙伴变为「小鲸童 Deepy Boy」；shelf 中同时保留 v1.1.0-rc.1（`617cff…`）与 v1.2.0-rc.1（`6b6d3b…`）两个候选，内置鲸鱼娘仍在。舞台仍显示「角色加载失败（Null check operator used on a null value），试试重新导入素材包。」，点「重试」后同样报错，小鲸童舞台 **FAIL**；状态联动、动作、表情 **NOT RUN**。在「她」页把鲸鱼娘「请她进小屋」后活动包恢复为内置伙伴（名单恢复 **PASS**），她的舞台仍同样报错。证据：[Windows v1.2.0-rc.1 复验记录](../../evidence/live2d-windows-2026-12-25/recheck-v1.2.0/README.md)。
+- **Android 正式客户端仍 NOT RUN**：官方 Android v2.3.3 APK 只含 `arm64-v8a`，当前 x86_64 AVD 安装返回 `INSTALL_FAILED_NO_MATCHING_ABIS`；手机 m9k8v 的 Agent 无 DSH Go 自身界面点按/截图权限，需持 GUI 验收人在真机补跑。本轮用当前 AVD 单页验收器复跑新包，加载、6 表情/7 动作、mood 命令通过，仅属单页测试环境，见 [AVD 复跑记录](../../evidence/live2d-avd-recheck-2026-12-25/README.md)；**不能替代正式客户端**。
+- 边界：无音频文件、真实发声/口型对轨、道具/摇摇车绑定或新分层；审美仍待用户/美术监看确认，不发布正式稳定版或新 Release。
 
 ## 分工（用户 2026-12-25 指定）
 

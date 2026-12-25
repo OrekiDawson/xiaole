@@ -1,0 +1,6 @@
+﻿Android SDK built for x86_64
+14
+34
+x86_64
+Physical size: 720x1280
+Physical density: 320
