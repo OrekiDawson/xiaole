@@ -990,7 +990,7 @@
     },
     {
       "id": "BASE-LEARNINGLIFE-REF-01",
-      "path": "assets/design/baselines/learning-life/learning-life-reference.png",
+      "path": "assets/design/学习与校园/学习角与用品参考.png",
       "bytes": 323973,
       "sha256": "48be7d38f61264fbf5ac2817a87ddfb07e863a7d6c5dd8d5965be7d021262ac9",
       "status": "学习与校园生活基准参考图（DeepSeek示意，非定稿美术/非教材课程标准）",
@@ -998,7 +998,7 @@
     },
     {
       "id": "BASE-LEARNINGLIFE-PARAMS-01",
-      "path": "assets/design/baselines/learning-life/learning-life-params.json",
+      "path": "assets/design/制作归档/学习与校园/图板生成/learning-life-params.json",
       "bytes": 15544,
       "sha256": "2745d940f71ad95915262358382488d8847ba2f2aed60fc77e082c3ec9f108b7",
       "status": "学习与校园生活43个场景及尺度/动作/分工参数 JSON（参考数据）",

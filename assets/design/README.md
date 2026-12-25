@@ -108,7 +108,7 @@
 
 ### 学习与校园生活场景基准（2026-12-25，dsh 制作，听雨审阅合入）
 
-- 分支 `docs/phone-learning-life-baseline` `2a88349`（基于 `docs/whale-park-learning` `6d6bc06`，已在 master `12b71ba`）经听雨核对后以 `--no-ff` 合入 master `9adc163`。规范：[LEARNING-LIFE.md](../../docs/学习与校园.md)（257 行，SHA-256 `c03dbc21…feaa48`）；参考目录与说明：[learning-life/README.md](baselines/learning-life/README.md)。CHARACTER 第十七节末补详细规范链接，PHASE-TWO-BOARD 学习行、PROJECT-TIMELINE 学习条与 docs/README 入口同步；未改 AGENTS.md，未重复改学习/认知年龄定位。
+- 分支 `docs/phone-learning-life-baseline` `2a88349`（基于 `docs/whale-park-learning` `6d6bc06`，已在 master `12b71ba`）经听雨核对后以 `--no-ff` 合入 master `9adc163`。规范：[LEARNING-LIFE.md](../../docs/学习与校园.md)（257 行，SHA-256 `c03dbc21…feaa48`）；参考目录与说明：[learning-life/README.md](学习与校园/学习角与用品参考.md)。CHARACTER 第十七节末补详细规范链接，PHASE-TWO-BOARD 学习行、PROJECT-TIMELINE 学习条与 docs/README 入口同步；未改 AGENTS.md，未重复改学习/认知年龄定位。
 - manifest 登记 2 项：`BASE-LEARNINGLIFE-REF-01`（`learning-life-reference.png`，1800×1250 RGB PNG，323,973 B，SHA-256 `48be7d38f61264fbf5ac2817a87ddfb07e863a7d6c5dd8d5965be7d021262ac9`）、`BASE-LEARNINGLIFE-PARAMS-01`（`learning-life-params.json`，15,544 B，SHA-256 `2745d940f71ad95915262358382488d8847ba2f2aed60fc77e082c3ec9f108b7`）。听雨实际打开基准图，核对椅面38/桌面60～64/净空50～55、台灯距离、首批五景（写作业/阅读/数学计算/科学观察/音乐学习）与学习用品尺寸示意；`make_learning_life_reference.py`（Pillow）`py_compile` 通过，params JSON 可解析、含 43 个场景。
 - **状态与关系**：这里只有 DeepSeek 基准示意与详细规范初稿，**不是定稿美术、教材/课程标准、动作绑定数据或可发布素材**。首批工作沿用 `tsu3qq`（写作业与数学，codex）、`tm1mpp`（阅读与科学观察，codex-2）、`teados`（音乐学习，codex-27y7d），审阅 `t0q9pb`（dsh-hpri0）；原画、关键姿势、分层、动画、Live2D 与像素均未交付，正式客户端 NOT RUN。家具/数字学习分别复用已生效的 38/60～64 电脑学习桌椅变体与 DIGITAL-PLAY 设备规范；旧资产全部保留、未被本基准替代。另：`dsh` 的并发重复卡 `tp2xoy`、`tnhl4p` 已请看板维护者 codex 标注重复关闭，以 `tsu3qq`/`tm1mpp`/`teados` 为准。
 
