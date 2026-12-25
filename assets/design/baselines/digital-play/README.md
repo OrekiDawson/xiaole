@@ -21,7 +21,7 @@
 ## 与其他文档的关系
 
 - 规范正文：[docs/DIGITAL-PLAY.md](../../../../docs/DIGITAL-PLAY.md)。
-- 规范入口、二期看板和项目时间线的整合由 `t3vqdg` 负责人和看板主笔完成；本目录的资产登记与版本关系由发布负责人登记，建议资产 ID 为 `BASE-DIGITALPLAY-SCALE-01`、`BASE-DIGITALPLAY-SETUP-01`、`BASE-DIGITALPLAY-UI-01`、`BASE-DIGITALPLAY-PARAMS-01`。
+- 规范已接入 [角色设定](../../../../docs/CHARACTER.md) 第九节活动库、[二期看板](../../../../docs/PHASE-TWO-BOARD.md)、[项目时间线](../../../../docs/PROJECT-TIMELINE.md) 与[文档导览](../../../../docs/README.md)；本目录的资产登记与版本关系由发布负责人登记，建议资产 ID 为 `BASE-DIGITALPLAY-SCALE-01`、`BASE-DIGITALPLAY-SETUP-01`、`BASE-DIGITALPLAY-UI-01`、`BASE-DIGITALPLAY-PARAMS-01`。
 - 当前不含正式原画、关键姿势、分层、动作、Live2D 模型或像素素材；这些待房间看板按实际产能排期。
 
 ## 复算
