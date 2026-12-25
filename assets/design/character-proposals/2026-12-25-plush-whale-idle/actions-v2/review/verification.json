@@ -10,7 +10,7 @@
     {
       "name": "原画存在且 SHA-256 与动作计划一致",
       "status": "PASS",
-      "detail": "文件 /home/oreki/dsh-go-work/workspace/xiaole-plush-motion/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png，SHA-256 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
+      "detail": "文件 xiaojingtong-plush-whale-idle-01.png，SHA-256 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
     },
     {
       "name": "原画尺寸与动作计划一致",
@@ -20,7 +20,7 @@
     {
       "name": "layers-v1 清单存在且 SHA-256 与动作计划一致",
       "status": "PASS",
-      "detail": "文件 /home/oreki/dsh-go-work/workspace/xiaole-plush-motion/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json，SHA-256 51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9"
+      "detail": "文件 layers-v1/manifest.json，SHA-256 51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9"
     },
     {
       "name": "分层清单声明 back_to_front 且来源原画一致",
@@ -35,7 +35,7 @@
     {
       "name": "blink-v1 清单存在且 SHA-256 与动作计划一致",
       "status": "PASS",
-      "detail": "文件 /home/oreki/dsh-go-work/workspace/xiaole-plush-motion/assets/design/character-proposals/2026-12-25-plush-whale-idle/blink-v1/manifest.json，SHA-256 66641d177fa0e7e97e0f90f0403c29e0ab8e0a7b58841bea820f3b95a183c3ec"
+      "detail": "文件 blink-v1/manifest.json，SHA-256 66641d177fa0e7e97e0f90f0403c29e0ab8e0a7b58841bea820f3b95a183c3ec"
     },
     {
       "name": "blink-v1 继承同一原画与 layers-v1 清单",
@@ -50,7 +50,7 @@
     {
       "name": "petting-underlay-v1 清单存在且 SHA-256 与动作计划一致",
       "status": "PASS",
-      "detail": "文件 /home/oreki/dsh-go-work/workspace/xiaole-plush-motion/assets/design/character-proposals/2026-12-25-plush-whale-idle/petting-underlay-v1/manifest.json，SHA-256 55a95c3bdb8181cf0574f4d20124b35470532b4136f730ef8d0b57548a84fd3b"
+      "detail": "文件 petting-underlay-v1/manifest.json，SHA-256 55a95c3bdb8181cf0574f4d20124b35470532b4136f730ef8d0b57548a84fd3b"
     },
     {
       "name": "抚摸补底与动作右手文件哈希一致",
@@ -90,7 +90,7 @@
     {
       "name": "存在生成报告 render-report.json",
       "status": "PASS",
-      "detail": "文件 /home/oreki/dsh-go-work/workspace/xiaole-plush-motion/assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v2/review/render-report.json"
+      "detail": "文件 render-report.json"
     },
     {
       "name": "生成报告记录的计划/原画/清单哈希与当前一致",
@@ -103,7 +103,7 @@
       "detail": "[{\"action\": \"pet_whale\", \"t\": 0.0, \"identical\": true, \"diff_bbox\": null}, {\"action\": \"sleepy\", \"t\": 6.0, \"identical\": true, \"diff_bbox\": null}]"
     },
     {
-      "name": "GIF 尺寸、时长、帧数、运动与报告中的眼睑/右手计数一致",
+      "name": "GIF 尺寸、播放方式、时长、帧数与报告中的眼睑/右手计数一致",
       "status": "PASS",
       "detail": ""
     },
@@ -120,7 +120,7 @@
     {
       "name": "README 已写入",
       "status": "PASS",
-      "detail": "文件 /home/oreki/dsh-go-work/workspace/xiaole-plush-motion/assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v2/README.md，字节数 5358"
+      "detail": "文件 README.md，字节数 5410"
     }
   ]
 }

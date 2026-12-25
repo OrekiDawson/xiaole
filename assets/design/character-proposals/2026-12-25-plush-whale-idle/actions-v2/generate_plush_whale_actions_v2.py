@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from collections import deque
 from pathlib import Path
 
@@ -577,6 +578,9 @@ class Renderer:
 
 
 def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
+    if os.name == "nt":
+        windows_fonts = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
+        return ImageFont.truetype(windows_fonts / ("msyhbd.ttc" if bold else "msyh.ttc"), size)
     path = FONT_BOLD if bold else FONT_REGULAR
     try:
         return ImageFont.truetype(path, size, index=2)
@@ -664,8 +668,8 @@ def render_action(
         save_all=True,
         append_images=quantized[1:],
         duration=round(1000 / fps),
-        loop=0,
         optimize=True,
+        **({"loop": 0} if action["loop"] else {}),
     )
     summary = {
         "id": action["id"],

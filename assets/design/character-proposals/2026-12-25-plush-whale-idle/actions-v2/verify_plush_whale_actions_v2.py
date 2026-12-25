@@ -208,7 +208,7 @@ def main() -> None:
         args.review.mkdir(parents=True, exist_ok=True)
         verification_path = args.review / "verification.json"
         verification_path.write_text(
-            json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
         )
         if not args.skip_checksums:
             lines = []
@@ -219,7 +219,9 @@ def main() -> None:
                     failed.append({"name": "校验清单文件存在", "status": "FAIL", "detail": str(path)})
                     continue
                 lines.append(f"{sha256_file(path)}  {relative}")
-            (HERE / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
+            (HERE / "SHA256SUMS").write_text(
+                "\n".join(lines) + "\n", encoding="utf-8", newline="\n"
+            )
         print(json.dumps(report["summary"], ensure_ascii=False))
         if report["verdict"] != "PASS":
             for entry in failed:
@@ -231,7 +233,7 @@ def main() -> None:
     check(
         "原画存在且 SHA-256 与动作计划一致",
         args.source.exists() and source_sha == plan["source_art"]["sha256"],
-        f"文件 {args.source}，SHA-256 {source_sha}",
+        f"文件 {args.source.name}，SHA-256 {source_sha}",
     )
     with Image.open(args.source) as image:
         source = image.convert("RGB")
@@ -250,7 +252,7 @@ def main() -> None:
         layers_manifest_path.exists()
         and layers_manifest_sha == plan["layer_interface"]["manifest_sha256"]
         and layers_manifest_sha == plan["layer_preview"]["layers_manifest_sha256"],
-        f"文件 {layers_manifest_path}，SHA-256 {layers_manifest_sha}",
+        f"文件 layers-v1/{layers_manifest_path.name}，SHA-256 {layers_manifest_sha}",
     )
     check(
         "分层清单声明 back_to_front 且来源原画一致",
@@ -277,7 +279,7 @@ def main() -> None:
         "blink-v1 清单存在且 SHA-256 与动作计划一致",
         blink_manifest_path.exists()
         and blink_manifest_sha == plan["layer_preview"]["blink_manifest_sha256"],
-        f"文件 {blink_manifest_path}，SHA-256 {blink_manifest_sha}",
+        f"文件 blink-v1/{blink_manifest_path.name}，SHA-256 {blink_manifest_sha}",
     )
     check(
         "blink-v1 继承同一原画与 layers-v1 清单",
@@ -308,7 +310,7 @@ def main() -> None:
         "petting-underlay-v1 清单存在且 SHA-256 与动作计划一致",
         underlay_manifest_path.exists()
         and underlay_manifest_sha == plan["layer_preview"]["underlay_manifest_sha256"],
-        f"文件 {underlay_manifest_path}，SHA-256 {underlay_manifest_sha}",
+        f"文件 petting-underlay-v1/{underlay_manifest_path.name}，SHA-256 {underlay_manifest_sha}",
     )
     underlay_bad = []
     for key in ("underlay", "motion_hand"):
@@ -421,7 +423,7 @@ def main() -> None:
 
     report_path = args.review / "render-report.json"
     report = load_json(report_path) if report_path.exists() else {}
-    check("存在生成报告 render-report.json", report_path.exists(), f"文件 {report_path}")
+    check("存在生成报告 render-report.json", report_path.exists(), f"文件 {report_path.name}")
     if report:
         check(
             "生成报告记录的计划/原画/清单哈希与当前一致",
@@ -472,8 +474,11 @@ def main() -> None:
         stats = gif_stats(gif_path)
         if list(stats["size"]) != list(PREVIEW_SIZE):
             summary_checks.append(f"{action['id']}:尺寸={stats['size']}")
-        if stats["loop"] != 0:
-            summary_checks.append(f"{action['id']}:loop={stats['loop']}")
+        expected_gif_loop = 0 if action["loop"] else None
+        if stats["loop"] != expected_gif_loop:
+            summary_checks.append(
+                f"{action['id']}:loop={stats['loop']}/{expected_gif_loop}"
+            )
         expected_duration = round(len(expected_times) * 1000 / int(action["fps"]))
         if stats["duration_ms"] != expected_duration:
             summary_checks.append(
@@ -493,7 +498,7 @@ def main() -> None:
         if action["id"] == "pet_whale" and stats["identical_ends"] is True:
             summary_checks.append("pet_whale:首尾帧不应完全相同")
     check(
-        "GIF 尺寸、时长、帧数、运动与报告中的眼睑/右手计数一致",
+        "GIF 尺寸、播放方式、时长、帧数与报告中的眼睑/右手计数一致",
         not summary_checks,
         "; ".join(summary_checks[:10]),
     )
@@ -533,7 +538,7 @@ def main() -> None:
     check(
         "README 已写入",
         readme_path.exists() and readme_path.stat().st_size > 500,
-        f"文件 {readme_path}，字节数 {readme_path.stat().st_size if readme_path.exists() else 0}",
+        f"文件 {readme_path.name}，字节数 {readme_path.stat().st_size if readme_path.exists() else 0}",
     )
 
     for action in plan["actions"]:
