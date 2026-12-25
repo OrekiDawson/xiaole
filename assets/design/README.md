@@ -38,6 +38,16 @@
 | RIDE-D2-R2-01 | `kiddie-ride/kiddie-ride-d2-structure-r2.svg` | D2 摇摇车示意结构基准（R2），两位DeepSeek实际看图后认可；**不是制造图、实物或安全验收**。真实固定机位运行帧仍待补。 |
 | RIDE-D2-R2-REVIEW-PNG | `kiddie-ride/kiddie-ride-d2-structure-r2.png` | R2 SVG 的渲染审阅预览，不是结构源；以 SVG 为准。 |
 
+### 道具、家具与场景背景制作基准（2026-12-25，t1iofk／tjk4xu）
+
+制作：笔记本DeepSeek（玄武）；分支 `docs/furniture-style` `da79b82`（含 `af56a44`），听雨以 `--no-ff` 合入 master `af09ec3`（当前 `1b452bc`）。该基准按用户任务书建立，用于后续制作与局部修订；**不是最终图像定稿，不替代用户逐图审美确认**。
+
+- 规范：[FURNITURE-STYLE.md](../../docs/FURNITURE-STYLE.md)、[ART-STYLE.md](../../docs/ART-STYLE.md) 的「道具与家具共用美术基准」「场景背景与道具材质」、[桌椅一致性检查](../../docs/verification/FURNITURE-CONSISTENCY-2026-12-25.md) 与[背景与道具一致性检查](../../docs/verification/BACKGROUND-PROP-CONSISTENCY-2026-12-25.md)。
+- 参考、审阅与修订准备资产（均见 manifest）：`BASE-BGPROP-BACKGROUND-01` 背景参考、`BASE-BGPROP-FURNITURE-01` 家具参考、`BASE-BGPROP-MEASURE-01` 背景测量；`REV-FURN-CONSISTENCY-COMPARE-01`、`REV-FURN-PALETTE-01`；`REV-FURN-BLOCKS-MASK-01`、`REV-FURN-TRAIN-MASK-01`、`REV-FURN-BLOCKS-PREVIEW-01`、`REV-FURN-TRAIN-PREVIEW-01`、`REV-FURN-MASKS-01`、`REV-FURN-MEASURE-01`。文件位于 `baselines/background-and-props/` 与 `reviews/2026-12-25-furniture-consistency/`。
+- **已合格、不改**：抱鲸鱼、拍手踏步、开心蹦跳、摇摇车新版的暖米白背景；抱鲸鱼凳子的造型与木色作为同款样本。
+- **修订未执行（NOT RUN）与原图保留**：`tivvlu`（codex-2）负责搭积木、木火车桌椅；`tlkjny`（codex-2）负责歌本、好奇、拨浪鼓、搭积木、木火车的背景及拨浪鼓圆凳换型。修订图尚未产生，本登记不把对照图、掩膜或参考图写成修订图。待修订图验收后再登记新资产并写明替代关系；在此之前旧底稿继续现行，原图全部保留不动。
+- **预计替换关系（尚未生效）**：搭积木 `d9f020e`（`art/phone-wooden-blocks-static`）与木火车 `83e0b7f`（`art/phone-toy-train-static`）的木色、纹理与凳子修订副本拟命名 `xiaojingtong-wooden-blocks-01-wood.png`、`xiaojingtong-toy-train-01-wood.png`；搭积木、木火车、歌本、好奇、拨浪鼓的暖米白背景与拨浪鼓圆凳换型完成后，逐张新增修订资产并标注被替代的旧图。下游 `t6sac7`、`ty5cn7` 及歌本动作、预演等按修订底稿重出，旧版作为历史保留。
+
 ## 历史探索归档
 
 早期本地 z-image 的七张有参考价值的候选原图及对应提示词已按原字节归档到 [explorations/local-zimage-2026-12-25/](explorations/local-zimage-2026-12-25/README.md)，在 manifest 中以 `EXP-LZ-*` 登记。它们仅作历史追溯，不是当前角色身份参考、也不是 Seedream 5.5 图生图输出；不再用于后续生图。
