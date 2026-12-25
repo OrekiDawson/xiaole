@@ -22,5 +22,5 @@
 ## 三、边界与未确认项
 
 - `docs/` 现行规范与 `AGENTS.md` 的品牌迁移已由 `dsh-hpri0` 的分支 `docs/xiaole-brand`（`9096222`）完成，并于 2026-12-25 经 `--no-ff` 合入 master（合并提交 `4d29daf`；自动合并无冲突，根 README 未被该分支改动）。该分支更新了现行角色名、仓库 URL、ART-STYLE 独立视觉标志规则与 WHALE-PARK 小乐儿童乐园主题扩展；历史发布/验收/归档及时间线旧记录保留原名，AGENTS 仍为 52 行、未扩充。根 `README.md` 的品牌重组由 GPT 主笔 codex（`tiij0o`）继续，尚未合入；本卡不并行修改根 README 或文档正文。
-- 旧显示名、旧角色 ID、旧文件名和旧 URL 的保留是**兼容策略**，不是继续使用旧品牌作现行名称；新版素材包、新安装名称及技术标识在宿主兼容性研究（`thyn73`）与新版素材完成后再切换。
-- 本卡仅做源码级核对，未在桌面或手机 DSH Go 中执行新包安装、卸载或旧已安装角色的运行态迁移测试；`dsh` 的 `thyn73` 宿主兼容性研究作为并行补充，尚待其最终回执。未改 DSH Go 核心，未启动独立应用，未重新设计角色或替换任何鲸鱼胸章。
+- 旧显示名、旧角色 ID、旧文件名和旧 URL 的保留是**兼容策略**，不是继续使用旧品牌作现行名称；新版素材包、新安装名称及技术标识按 [宿主兼容性说明](../research/xiaole-brand-host-compat.md) 的分阶段建议执行：像素新包用 `id: xiaole`、`name: 小乐 Xiaole`（旧 `user-xiaojingtong` 与旧包不动），Live2D 新包改 `character.json` 的 `name`/`source` 为新仓库，内部 `deepy-boy.*` 文件名先保留；待新版素材完成后再切换。
+- 本卡做源码级核对；`dsh` 的 `thyn73` 研究 [xiaole-brand-host-compat.md](../research/xiaole-brand-host-compat.md)（分支 `research/phone-xiaole-host-compat` tip `fa49564`，SHA-256 `490c4944cefd3a24d691578421d460c3609f48e319fdf932d7f67791bd6aa708`）已合入，双方结论一致。仍未有真实新 xiaole 包，因此新包安装及新旧角色切换为 NOT RUN；未改 DSH Go 核心，未启动独立应用，未重新设计角色或替换任何鲸鱼胸章。
