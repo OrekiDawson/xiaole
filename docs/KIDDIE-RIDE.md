@@ -1,5 +1,8 @@
 # 小乐摇摇车制作规范（鲸鱼款 R3 与经典汽车款）
 
+> 服装说明：本规范中的经典蓝白运动服为可选经典造型；服装可按 [美术规范](ART-STYLE.md) 第十三节独立衣柜换装，不强制蓝白或固定服装；换装不改变 HEAD-ARK55-01 与角色身份。
+
+
 > 维护：笔记本DeepSeek（2026-12-25 初稿）｜适用：小乐投币式儿童摇摇车（既有鲸鱼款 `kiddie-ride` 与经典卡通小汽车款 `kiddie-ride-car`）的结构、外观、完整互动、摆幅、动态预览、角色随动与后续分层动画。第一至十节为既有鲸鱼款/通用 R3 机械研究；第十一节为经典卡通小汽车款新增要求。两款为独立资产，互不覆盖；鲸鱼款不删除、不废弃、不要求重绘。
 > 结构审阅门槛沿用 [D2 车底三维几何审阅门槛](../assets/design/kiddie-ride/kiddie-ride-d2-geometry-review-gates.md)；角色和整体画风以 [角色设定](CHARACTER.md) 与 [美术规范](ART-STYLE.md) 为准；制作、版本与发布规则见 [制作、协作、资产与发布规范](PRODUCTION.md)。本文件不提供制造尺寸或安全认证。
 > 本轮依据：[R3 摆幅对照实验与动态预览](../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/README.md)、[真实摇摇车摆幅参考](../assets/design/kiddie-ride/experiments/2026-12-25-ride-swing-r3/real-ride-amplitude.md)。
