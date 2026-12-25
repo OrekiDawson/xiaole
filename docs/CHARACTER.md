@@ -216,6 +216,7 @@
 - 参考真实国产儿童玩具和游乐设施，保持合理的设备比例、机械结构、运动方式及安全防护。由 Seedream 5.5 负责探索及批量创作，GPT Image 负责必要精修与一致性调整，DeepSeek 负责实际审美把关；手机 Codex 继续担任 README 主笔；发布与时间线由主分支负责人统筹。
 - 长期方向记录在本规范及二期看板，具体任务进入房间看板；非必要不新增文档，不扩充 AGENTS.md。
 - 新场景的详细规范：[摇木马与旋转木马](ROCKING-HORSE-CAROUSEL.md)（`rocking-horse`、`carousel`）、[遥控车与变形玩具](RC-CAR-TRANSFORMING-TOY.md)（`rc-car`、`transforming-toy`）。摇木马、旋转木马和投币摇摇车的机械结构与运动方式必须明确区分。
+- 拍皮球（`bouncing-ball`）的详细规范见 [BOUNCING-BALL.md](BOUNCING-BALL.md)：皮球 Ø18～22 cm（取 20）的软橡胶彩色弹力球，非专业篮球；手—球—地面接触、触地压缩/回弹、单手与左右交替、数数、缓慢前移、偶尔失手追球并双手捡起；猫（布丁、曲奇）可旁观或追缓慢滚球，球不直接撞击猫。
 
 ### 校园与日常生活
 

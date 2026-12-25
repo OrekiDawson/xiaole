@@ -1,0 +1,155 @@
+{
+  "ball": {
+    "diameter_cm": 20,
+    "diameter_range_cm": [
+      18,
+      22
+    ],
+    "radius_cm": 10,
+    "material": "软橡胶弹力皮球",
+    "colors": [
+      "蓝",
+      "黄",
+      "橙",
+      "白"
+    ],
+    "motif": "原创小鲸鱼/水泡",
+    "not": "专业篮球"
+  },
+  "physics": {
+    "restitution": 0.88,
+    "restitution_range": [
+      0.85,
+      0.9
+    ],
+    "hand_contact_center_cm": 62,
+    "hand_contact_range_cm": [
+      55,
+      75
+    ],
+    "floor_center_cm": 10,
+    "push_speed_m_s": 1.7,
+    "push_speed_range_m_s": [
+      1.5,
+      2.0
+    ],
+    "floor_compression_cm": [
+      1.2,
+      1.8
+    ],
+    "hand_compression_cm": [
+      0.4,
+      0.8
+    ],
+    "floor_contact_s": [
+      0.04,
+      0.07
+    ],
+    "hand_contact_s": [
+      0.05,
+      0.08
+    ],
+    "bounce_cycle_s": [
+      0.75,
+      1.0
+    ],
+    "trajectory": "手离球后自由落体+落地压缩+回弹；回弹最高点为下一次手触球位置；空中不得凭空转向",
+    "roll_rule": "滚动转角=滚动距离/半径；滚动减速自然"
+  },
+  "loop": {
+    "seconds": 3.6,
+    "bounces": 4,
+    "hands": [
+      "右",
+      "左",
+      "右",
+      "左"
+    ],
+    "ball_center_cm": 62,
+    "walking": false
+  },
+  "full_timeline": {
+    "seconds": [
+      10,
+      12
+    ],
+    "phases": [
+      {
+        "t": [
+          0.0,
+          1.0
+        ],
+        "name": "双手抱球准备"
+      },
+      {
+        "t": [
+          1.0,
+          4.6
+        ],
+        "name": "连续单手拍球并换手、数数"
+      },
+      {
+        "t": [
+          4.6,
+          7.0
+        ],
+        "name": "左右手交替 + 缓慢前移"
+      },
+      {
+        "t": [
+          7.0,
+          7.5
+        ],
+        "name": "回弹偏低/偏侧，没接住"
+      },
+      {
+        "t": [
+          7.5,
+          9.0
+        ],
+        "name": "小步追滚动球并弯腰捡起"
+      },
+      {
+        "t": [
+          9.0,
+          10.0
+        ],
+        "name": "抱球站稳、笑、重新开始"
+      }
+    ]
+  },
+  "child": {
+    "height_cm": 140,
+    "stance_cm": [
+      30,
+      35
+    ],
+    "knees": "微屈随节奏",
+    "gaze": "头/眼跟随球，落地和顶点滞后 1～2 帧",
+    "count": "无声嘴型/数字气泡；不虚构声音；仅宿主支持且原创/授权时可播放"
+  },
+  "cats": {
+    "allowed": "旁观、追缓慢滚动球、轻拨",
+    "forbidden": "球直接撞击猫；强迫猫配合；猫直立/穿衣/说话",
+    "names": [
+      "布丁/Pudding (pudding)",
+      "曲奇/Cookie (cookie)"
+    ],
+    "no_cat_variant": true
+  },
+  "naming": {
+    "ball_activity": "bouncing-ball",
+    "cat_assets": [
+      "pudding",
+      "cookie"
+    ]
+  },
+  "delivery": {
+    "separate_ball": true,
+    "character_layers": true,
+    "key_poses": true,
+    "source_animation": true,
+    "live2d": "竖屏原地拍球循环；完整位移另存",
+    "pixel": "6～8 帧简化循环，球 2～3 px 压缩"
+  }
+}
