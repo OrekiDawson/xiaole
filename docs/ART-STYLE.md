@@ -80,6 +80,15 @@ Live2D 采用锁定的绘本水粉原画，确立小鲸童的主形象。新版�
 
 ![小鲸童家具与木材参考](../assets/design/baselines/background-and-props/furniture-reference.webp)
 
+### 蹦床场景
+
+- 小鲸童的圆形儿童蹦床按 [蹦床场景制作规范](TRAMPOLINE.md) 制作：5 ft（约 152 cm）圆床、跳布面高约 45 cm、围网高约 180 cm（行业标准 150～180 cm 的上限）、6 条支撑腿、24～36 个弹簧藏在加厚护垫下；角色 140 cm，35 cm 弹跳时头顶约 218 cm，仍在 225 cm 的围网顶以下。围网不能低于 150 cm，不把网面画成实心挡板。
+- 造型用蓝白或青绿配色，米白护垫配蓝滚边，跳布青绿，可加 1～2 处小鲸鱼尾/鲸鱼纹装饰；沿用暖米白纸面背景和水粉质感，避免塑料反光与金属写实高光。
+- 连续弹跳至少包含蓄力下沉、蹬伸回弹、离床上升、最高点张臂、下落、落床屈膝缓冲；跳布必须真实下沉/回弹并与双脚接触，不能整体平移代替蹦床动画；头发和衣摆有滞后，不翻腾、不倒立、不跳出围网。建议 1.2 s 循环、35 cm 弹跳、10 cm 跳布下沉，最终以完整动态预演验收。
+- 参考图：[比例与部件](../assets/design/baselines/trampoline/trampoline-scale-reference.png)、[动作示意 GIF](../assets/design/baselines/trampoline/trampoline-motion-guide.gif)、[六相位对照](../assets/design/baselines/trampoline/trampoline-motion-phases.png)；分层、移动端竖屏与像素简化方案同样见 TRAMPOLINE.md。
+
+![小鲸童蹦床比例参考（正面，含 140 cm 角色与 152 cm 圆床）](../assets/design/baselines/trampoline/trampoline-scale-reference.png)
+
 ## 六、审美确认与执行
 
 - 当前原画已经获得用户认可，**不重新开启角色形象评审**；继续推进实际制作，无需再次等待角色形象确认。

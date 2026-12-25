@@ -16,6 +16,7 @@
 - [道具与家具美术基准](FURNITURE-STYLE.md)：桌椅与木制道具共用的木材色板、笔触、木纹、边缘、光影和儿童家具套件。
 - [背景与家具参考图](../assets/design/baselines/background-and-props/README.md)：暖米白纸面背景、家具造型和木材色板的实际参考图与测量方法。
 - [摇摇车制作规范](KIDDIE-RIDE.md)：结构组成、R2 到 R3 的摆动幅度候选、整周间隙检查、动态预览和小鲸童乘坐随动。
+- [蹦床场景制作规范](TRAMPOLINE.md)：圆形儿童蹦床的尺寸、部件、配色、连续弹跳动作、分层与 Live2D/像素简化要求。
 - [仓库命名规范](NAMING.md)：摇摇车统一英文名 Kiddie Ride、文件与程序命名、禁用术语及本次已落实的更名。
 - [跨设备文件传输与协作](COLLABORATION-TRANSFER.md)：传输方式优先级、Base64 备用规范、原始资产保护及已验证的传输案例。
 - [项目时间线](PROJECT-TIMELINE.md)：重要决定、路线变化、成果与当前阻塞。

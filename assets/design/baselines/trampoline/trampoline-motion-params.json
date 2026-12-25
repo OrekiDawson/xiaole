@@ -1,0 +1,63 @@
+{
+  "units": "cm",
+  "trampoline": {
+    "shape": "round",
+    "nominal_size": "5 ft / 152 cm",
+    "diameter_cm": 152,
+    "mat_diameter_cm": 110,
+    "mat_height_cm": 45.0,
+    "padding_ring_width_cm": 18,
+    "legs": 6,
+    "springs": "24–36，藏在弹簧护垫下",
+    "safety_net_height_cm": 180.0,
+    "total_height_cm": 225.0,
+    "net_poles": 6,
+    "zipper_door": true
+  },
+  "child": {
+    "height_cm": 140.0,
+    "apex_head_top_cm": 218.0
+  },
+  "motion": {
+    "loop_s": 1.2,
+    "trough_s": 0.0,
+    "liftoff_s": 0.22,
+    "flight_s": 0.534,
+    "apex_s": 0.487,
+    "touchdown_s": 0.754,
+    "next_trough_s": 1.2,
+    "jump_height_cm": 35.0,
+    "mat_sag_cm": 10.0,
+    "mat_elastic_overshoot_cm": 4.0,
+    "phases": [
+      {
+        "t": 0.0,
+        "name": "屈膝蓄力，跳布下沉到最低"
+      },
+      {
+        "t": 0.22,
+        "name": "蹬伸回弹，双脚离开跳布"
+      },
+      {
+        "t": 0.487,
+        "name": "最高点，双臂轻轻张开"
+      },
+      {
+        "t": 0.754,
+        "name": "下落触碰跳布"
+      },
+      {
+        "t": 1.2,
+        "name": "屈膝缓冲到最低，接下一次弹跳"
+      }
+    ],
+    "hair_lag_cm_per_cm_s": 0.012,
+    "hem_lag_cm_per_cm_s": 0.008,
+    "arm_angle_deg": {
+      "trough": 15,
+      "apex": 80,
+      "touchdown": 55
+    }
+  },
+  "notes": "示意参数，不是最终美术、制造或安全认证；资产英文名 trampoline。"
+}
