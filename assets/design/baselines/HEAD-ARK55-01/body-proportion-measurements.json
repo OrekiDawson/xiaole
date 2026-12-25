@@ -23,10 +23,13 @@
     "landmark_uncertainty_px": "±5 px (visual landmark read on 1664×2496 original)"
   },
   "fixed_character_settings": {
-    "barefoot_height_cm": 140,
-    "actual_age": "10–11岁",
+    "barefoot_height_cm": 145,
+    "actual_age": "11岁",
     "face_visual_age": "7–8岁",
-    "clothing_taste_age": "5–7岁"
+    "clothing_taste_age": "5–7岁",
+    "entertainment_interest_age": "主要参考当代中国5岁左右儿童",
+    "cognitive_language_learning_social": "符合11岁儿童"
   },
-  "status": "正式身体比例基准的测量标注参考（2026-12-25 用户明确）；原始正式全身原画是唯一比例基准，不由 Agent 重新决定比例"
+  "status": "正式身体比例基准的测量标注参考（2026-12-25 用户明确）；原始正式全身原画是唯一比例基准，不由 Agent 重新决定比例",
+  "historical_annotation_note": "标注参考PNG制作时的caption与旧设置记录为140 cm/10–11岁；现行正式设定为145 cm/11岁，身高变化不影响头身比读数；原标注图保留为历史派生参考，详见当前基准说明。"
 }
