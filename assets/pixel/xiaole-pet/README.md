@@ -45,7 +45,7 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 | 状态宠物 / 像素桌宠 | 设置 → 宠物 → 选择器最后一格「导入」 | schema 1 的 `pack.json` + 平铺 PNG 图集 ZIP | ✅ **本包就是它** |
 | 完整伙伴（伙伴小屋 Live2D） | 伙伴小屋 → 导入素材包 | `.model3.json` + `.moc3` + 纹理/运行时的 Live2D ZIP | ❌ 本机没有 Cubism 建模/导出工具，不能伪造，本包**不能**导入伙伴小屋 |
 
-同理，`archive/full-state-vectors/` 里的 7 张 SVG 是**原创设定设计源稿**，不是可导入的 Live2D 伙伴；本机的实际可安装项以这个 `xiaole.zip` 为准。
+同理，`assets/design/制作归档/旧版像素桌宠矢量稿/` 里的 7 张 SVG 是**原创设定设计源稿**，不是可导入的 Live2D 伙伴；本机的实际可安装项以这个 `xiaole.zip` 为准。
 另：DSH TUI 的 `companion.skin` 只是 TUI 内部皮肤（deepy / whaleGirl / whale 三选一），与 DSH Go 宠物包不是一套机制。
 
 本任务**没有**修改 DSH Go 源码、没有改动任何默认宠物、没有改动任何 Agent 配置或模型设置。原有的 Deepy 小鲸鱼、鲸娘、小粉鱼都原样保留；导入新 ID 的宠物包只是新增一个可选项，随时可以切回鲸娘。
@@ -257,7 +257,7 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 
 - **听雨没有在 DSH Go 客户端内实际点击导入**：本机桌面自动化对 DSH Go 的访问审批超时未获授权，因此不声称已在 App 内看到角色显示、动画运行或真实状态切换。请勿把上面的门禁通过写成「App 内实测通过」。
 - 建议扶摇/验收方在 DSH Go 2.3.x 实测并记录：导入成功提示、选择器出现「小乐 Xiaole」、待机眨眼与待机小剧场、切回鲸娘仍可用、发消息触发 `thinking/working/attention`、子代理触发 `juggling` 分级、长按菜单与点击/三连点/拖动反应、三档大小。
-- 伙伴小屋 Live2D 版未完成（无 `.moc3` 制作条件），`archive/full-state-vectors/` 的 SVG 只作为设计源稿。
+- 伙伴小屋 Live2D 版未完成（无 `.moc3` 制作条件），`assets/design/制作归档/旧版像素桌宠矢量稿/` 的 SVG 只作为设计源稿。
 
 ---
 
@@ -291,7 +291,7 @@ tests/pixel/
 └─ review_report.py、dump_meta.py  度量导出小工具
 
 docs/参考资料/dsh-go-pet/        官方机制调研摘录（仅参考，不进入 ZIP）
-archive/full-state-vectors/       早期七状态矢量设计源稿（不是可导入伙伴）
+assets/design/制作归档/旧版像素桌宠矢量稿/       早期七状态矢量设计源稿（不是可导入伙伴）
 ```
 
 `dist/SHA256SUMS.txt` 保留为 `v1.0.0` 发布时的历史哈希快照；其中脚本路径与哈希对应当时的 `tools/` 布局。本次只迁移目录并适配路径，ZIP 与图集原字节未改。
@@ -316,4 +316,4 @@ python tools\pixel\poster.py
 
 ## 8. 给整合方（扶摇 / codex-2）的一句话交接
 
-可安装物是 [`dist/xiaole.zip`](dist/xiaole.zip)，SHA-256 `3eeda5c4e57167dc99785a6e56078bcb29926b0887f1f92df3f0e6392937e77e`；源目录 [`dist/xiaole/`](dist/xiaole)；已在 DSH Go 自带 `pet_pack_check.py --compat-reactions` 得到 `PASS`，并用独立回放验证 22 段 226 帧与源渲染逐像素一致。真实 App 内导入/状态切换请在验收记录里单列，不可写成已实测；`archive/full-state-vectors/` 的 SVG 只能标为设计源稿，不是可导入伙伴。该包保存在仓库内，供内部构建与验收。
+可安装物是 [`dist/xiaole.zip`](dist/xiaole.zip)，SHA-256 `3eeda5c4e57167dc99785a6e56078bcb29926b0887f1f92df3f0e6392937e77e`；源目录 [`dist/xiaole/`](dist/xiaole)；已在 DSH Go 自带 `pet_pack_check.py --compat-reactions` 得到 `PASS`，并用独立回放验证 22 段 226 帧与源渲染逐像素一致。真实 App 内导入/状态切换请在验收记录里单列，不可写成已实测；`assets/design/制作归档/旧版像素桌宠矢量稿/` 的 SVG 只能标为设计源稿，不是可导入伙伴。该包保存在仓库内，供内部构建与验收。
