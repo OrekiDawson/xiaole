@@ -1,0 +1,123 @@
+{
+  "schema": "songbook-mouth/v1",
+  "task": "tmnbs1",
+  "for_task": "t2ti40",
+  "source": {
+    "file": "2026-12-25-seedream55-songbook-candidate-01.png",
+    "sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
+    "size_wh": [
+      1664,
+      2496
+    ],
+    "note": "CH-PROP-ARK-55-02 歌本候选；原图张口直接作为 open。"
+  },
+  "mouth": {
+    "anchor_xy": [
+      678,
+      590
+    ],
+    "open_bbox_xyxy": [
+      646,
+      558,
+      712,
+      614
+    ],
+    "cover_ellipse": {
+      "center_xy": [
+        678,
+        590
+      ],
+      "radius_xy": [
+        34,
+        25
+      ]
+    }
+  },
+  "edit": {
+    "center_xy": [
+      678,
+      585
+    ],
+    "radius_xy": [
+      60,
+      50
+    ],
+    "feather_px": 8.0,
+    "bbox_xyxy": [
+      618,
+      535,
+      739,
+      636
+    ],
+    "note": "全幅局部层只在这里有内容；层 alpha 羽化可略超出该 bbox。"
+  },
+  "states": {
+    "open": {
+      "kind": "source",
+      "file": "2026-12-25-seedream55-songbook-candidate-01.png",
+      "sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
+      "note": "不叠加任何替换层，直接使用原图。"
+    },
+    "half": {
+      "file": "mouth-half.png",
+      "mode": "RGBA",
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "origin_xy": [
+        0,
+        0
+      ],
+      "alpha_bbox_xyxy": [
+        598,
+        515,
+        758,
+        655
+      ],
+      "sha256": "60818cb16fc18d5f31306d4617d9285569a2c345ee6a4fe6007b4773bd21d8d6",
+      "note": "由原图嘴部椭圆压窄后覆盖在推补皮肤上，保留原画笔触。"
+    },
+    "closed": {
+      "file": "mouth-closed.png",
+      "mode": "RGBA",
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "origin_xy": [
+        0,
+        0
+      ],
+      "alpha_bbox_xyxy": [
+        598,
+        515,
+        758,
+        655
+      ],
+      "sha256": "6f5f79ae916e43586f405a45be82a9257c890ec760a0f8352d7dd698593ce038",
+      "note": "推补皮肤覆盖原张口，再画闭口弧线。"
+    }
+  },
+  "preview": {
+    "file": "review/mouth-preview.png",
+    "size_wh": [
+      1524,
+      656
+    ],
+    "sha256": "028b84a806352338f6670ce82ddab6d2b9cbe78019ba06b81d33f04ffb3bdb97"
+  },
+  "integration": {
+    "open": "张嘴时用原图，不叠加替换层。",
+    "half": "整幅叠加 mouth-half.png。",
+    "closed": "整幅叠加 mouth-closed.png。",
+    "parameter_suggestion": "ParamMouthOpenY 或等价的自定嘴型参数；本包只交局部层，不绑定 Live2D。",
+    "refined_songbook": "tjtg75 只精修书页区域，面部与本层不重叠；精修图合入后用同一编辑区复核对位。"
+  },
+  "limitations": [
+    "只补嘴部，不是完整面部、眼部或服饰分层。",
+    "原型是绘本质感；公开正面校样以放大局部展示，不能替代 Live2D 绑定和实际播放验收。",
+    "未调用付费服务；由 Pillow 在本地基于原图附近皮肤颜色与纹理重建。",
+    "未并入 master，未登记 manifest 或时间线；面部与精修歌本页的对位待 t2ti40 复核。"
+  ]
+}

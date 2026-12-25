@@ -1,0 +1,149 @@
+{
+  "schema": "songbook-mouth-verification/v1",
+  "source": {
+    "file": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-seedream55-songbook-candidate-01.png",
+    "sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
+    "size_wh": [
+      1664,
+      2496
+    ]
+  },
+  "manifest": {
+    "file": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-songbook-mouth/manifest.json",
+    "sha256": "7e8d24c12a580afb62e3fa1a3178d076ece57ceaab3129cc6bf58073b8559345"
+  },
+  "states": {
+    "open": {
+      "kind": "source",
+      "file": "2026-12-25-seedream55-songbook-candidate-01.png"
+    },
+    "half": {
+      "file": "mouth-half.png",
+      "sha256": "60818cb16fc18d5f31306d4617d9285569a2c345ee6a4fe6007b4773bd21d8d6",
+      "alpha_bbox_xyxy": [
+        598,
+        515,
+        758,
+        655
+      ]
+    },
+    "closed": {
+      "file": "mouth-closed.png",
+      "sha256": "6f5f79ae916e43586f405a45be82a9257c890ec760a0f8352d7dd698593ce038",
+      "alpha_bbox_xyxy": [
+        598,
+        515,
+        758,
+        655
+      ]
+    }
+  },
+  "edit": {
+    "center_xy": [
+      678,
+      585
+    ],
+    "radius_xy": [
+      60,
+      50
+    ],
+    "feather_px": 8.0,
+    "bbox_xyxy": [
+      618,
+      535,
+      739,
+      636
+    ],
+    "note": "全幅局部层只在这里有内容；层 alpha 羽化可略超出该 bbox。"
+  },
+  "preview": {
+    "file": "review/mouth-preview.png",
+    "size_wh": [
+      1524,
+      656
+    ],
+    "sha256": "028b84a806352338f6670ce82ddab6d2b9cbe78019ba06b81d33f04ffb3bdb97"
+  },
+  "checks": [
+    {
+      "name": "原画底稿存在且 SHA-256 与重建脚本、清单一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-seedream55-songbook-candidate-01.png，SHA-256 21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7"
+    },
+    {
+      "name": "原画尺寸为 1664×2496",
+      "status": "PASS",
+      "detail": "实际 (1664, 2496)"
+    },
+    {
+      "name": "清单存在、schema 与来源尺寸完整",
+      "status": "PASS",
+      "detail": "schema=songbook-mouth/v1，文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-songbook-mouth/manifest.json"
+    },
+    {
+      "name": "half 替换层为 1664×2496 RGBA",
+      "status": "PASS",
+      "detail": "1664×2496 RGBA；mouth-half.png"
+    },
+    {
+      "name": "half 层 alpha 只在嘴部附近且 bbox 与清单一致",
+      "status": "PASS",
+      "detail": "alpha bbox=[598, 515, 758, 655]，清单=[598, 515, 758, 655]，允许范围=(588, 505, 768, 665)"
+    },
+    {
+      "name": "closed 替换层为 1664×2496 RGBA",
+      "status": "PASS",
+      "detail": "1664×2496 RGBA；mouth-closed.png"
+    },
+    {
+      "name": "closed 层 alpha 只在嘴部附近且 bbox 与清单一致",
+      "status": "PASS",
+      "detail": "alpha bbox=[598, 515, 758, 655]，清单=[598, 515, 758, 655]，允许范围=(588, 505, 768, 665)"
+    },
+    {
+      "name": "half 与 closed 文件哈希与清单一致",
+      "status": "PASS",
+      "detail": "half: 相符；closed: 相符"
+    },
+    {
+      "name": "合成后只有嘴部编辑椭圆内的像素发生变化",
+      "status": "PASS",
+      "detail": "half: 差异 bbox=(618, 535, 739, 636)，编辑 bbox=(618, 535, 739, 636)；closed: 差异 bbox=(618, 535, 739, 636)，编辑 bbox=(618, 535, 739, 636)"
+    },
+    {
+      "name": "眼、头发、书页、双脚与地面保持原样",
+      "status": "PASS",
+      "detail": "均已保持"
+    },
+    {
+      "name": "half/closed 层覆盖原张口区域（覆盖椭圆内 alpha ≥ 250）",
+      "status": "PASS",
+      "detail": "half: 覆盖椭圆内最小 alpha=254；closed: 覆盖椭圆内最小 alpha=254"
+    },
+    {
+      "name": "嘴型开合递减：open 张口 > half 半闭 > closed 闭合",
+      "status": "PASS",
+      "detail": "覆盖椭圆内暗红像素（R-G > 60 且 G < 110 且 B < 90）：open 1732，half 756，closed 2（共 2671 像素）"
+    },
+    {
+      "name": "开/半/闭校样为 1524×656 RGB 且哈希与清单一致",
+      "status": "PASS",
+      "detail": "1524×656 RGB，哈希 相符"
+    },
+    {
+      "name": "README 写清嘴型层、使用方式、验证与限制",
+      "status": "PASS",
+      "detail": "README 存在"
+    }
+  ],
+  "summary": {
+    "pass": 14,
+    "fail": 0
+  },
+  "limitations": [
+    "本包只补歌本候选的嘴部局部，不是 Live2D 绑定、客户端或完整分层。",
+    "half/closed 是本地重建的局部层；眼睛、头发、书页与背景未改，但绑定后的遮挡与表情联动仍需在 t2ti40 与正式模型里验证。",
+    "tjtg75 精修歌本只改书页区域；精修图合入后需要用同一编辑区复核面部对位。",
+    "未并入 master，未登记 manifest 或时间线。"
+  ]
+}
