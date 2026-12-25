@@ -387,6 +387,46 @@
       "note": "1024×720 RGB，由候选02裁片叠加粉色遮罩。听雨与手机DeepSeek均实际打开；可见只覆盖后部，不是通过稿。配套脚本 prepare-rear.py 1,846 B SHA 19542322…85142、短提示词 964 B SHA bee22fef…34352；均随分支归档。没有第二次 KimiArena 回图。"
     },
     {
+      "id": "EXP-D2CR-ENVELOPE-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/inputs/kiddie-ride-d2-chassis-refine-envelope.png",
+      "bytes": 6377,
+      "sha256": "ec2c731185dfc5f3ba382c8d4e58596028232d3a0328c0751adb899201d5406b",
+      "status": "D2 新范围（前A+后驱动舱）局部精修全幅允许区二值图（准备稿，未发新请求、非候选/通过稿）",
+      "note": "1952×2080 L，非零 bbox (460,1213)–(1829,1655)。电脑Codex分支 art/desktop-kiddie-ride-d2-chassis-refine 提交 a4de5b5，听雨核对并合入 master 7616c1a。听雨独立重算：以正式回图套准合成稿（SHA-256 85471e0c…5e43a）为底，旧允许区∩前(449–961×1200–1640)/后(992–1850×1196–1659)两个矩形，并加前端可达多边形，再 MinFilter5+Blur1.4 得alpha；重建的envelope/mask/preview与提交逐字节一致。此稿修正旧rear-layout只含车尾与候选02底图的两项问题：正面已纳入前A两座、轴、绿套筒/吊架及邻近底座，后面纳入Q叉耳上部、紫裙、远窗与驱动舱。保护区域独立检查：脸/头部、尾鳍、鞋袜、前灯、投币/按钮/扬声器/灯面板均0允许像素。只是局部编辑前准备稿，不等于新回图、通过、定稿；仍待实际回图与区外/接缝复验。"
+    },
+    {
+      "id": "EXP-D2CR-TARGET-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/inputs/kiddie-ride-d2-chassis-refine-target.png",
+      "bytes": 1227802,
+      "sha256": "4aa773b98a06e84f14d7477cf78940ac249e786abdbfa532c668a14b9fb85f24",
+      "status": "D2 新范围局部编辑的 1432×580 裁片（准备稿；从前A+后驱动舱所在正式回图合成稿裁出，非新回图）",
+      "note": "RGBA 1432×580，自正式GPT回图1952×2080套准合成稿（SHA 85471e0c…5e43a）的(448,1096)–(1880,1676)裁出；听雨独立逐像素比对一致（SHA见上）。裁片含前A与后驱动舱两处编辑区及必要邻近区域，保留鞋袜、车头灯、车身上缘及底座控制面板等锚点。仅作待发局部编辑的输入；无新回图，不通过、非定稿。"
+    },
+    {
+      "id": "EXP-D2CR-MASK-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/inputs/kiddie-ride-d2-chassis-refine-mask.png",
+      "bytes": 6429,
+      "sha256": "5c97632837b70c4250f3f596216fd5c21e702f5f04b05dff0d499a25eee8e800",
+      "status": "D2 新范围局部编辑的软边合成alpha（1432×580，准备稿）",
+      "note": "L 1432×580，对应全幅envelope裁切，听雨按 prepare 脚本重算与给文件一致。前A区域约10.6万允许像素、Q叉耳顶部约3.16万、紫裙约6.31万、远侧舱区约19.3万被允许；脸/头/尾/鞋袜/前灯/控制面板0允许。与旧rear-layout只修车尾不同，本遮罩将前A两固定座/贯穿轴/两处绿套筒及后Q/罩顶净开/紫裙/远侧舱一并纳入；听雨已复核允许按此范围发一次新局部编辑。仍只是准备稿，非通过稿。"
+    },
+    {
+      "id": "EXP-D2CR-PREVIEW-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/inputs/kiddie-ride-d2-chassis-refine-mask-preview.png",
+      "bytes": 1161621,
+      "sha256": "ae8277f77d7d46de1f9bafe4777a85ff283c5a43dca009df6f2b06700745832d",
+      "status": "D2 新范围遮罩的1432×580粉色叠加预览（准备稿，非生成结果）",
+      "note": "听雨实际打开并放大前A/Q/内裙：粉色允许区覆盖A两座/横轴/绿套筒/吊架、后Q双耳与橙杆上段/偏心盘/紫内裙/远侧驱动窗，边界不再截失左前座或Q上端；鞋袜/头灯/车身上缘/控制面板保持未着色。独立重算预览与提交字节一致。"
+    },
+    {
+      "id": "EXP-D2CR-FULL-PREVIEW-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/inputs/kiddie-ride-d2-chassis-refine-full-mask-preview.png",
+      "bytes": 921638,
+      "sha256": "f3a043e7d29a30e6c17899de2b4ba1739a346faa139b6ddef4625453c222f320",
+      "status": "D2 新范围遮罩全幅缩略预览（751×800，审阅用，不是最终画幅）",
+      "note": "显示正式回图整幅上两块粉色允许区仅位于车底前A与后驱动舱；脸部、衣服、尾鳍与背景标识均未覆盖。缩略图只作审阅，最终合成画幅为1952×2080；无新回图。"
+    },
+    {
       "id": "EXP-GPTIMG-01",
       "path": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
       "bytes": 2070205,
