@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T05:44:30.951119+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "httpx",
+    "version": "0.29.0"
+  },
+  "request": {
+    "model": "gpt-image-2",
+    "prompt": "图 1：局部编辑目标。\n图 2：唯一正式角色身份与绘本画风基准。\n图 3：道具结构参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 2 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n改动：在图 1 原位精修木桌与可见椅靠背。桌面受光蜜木色约 #E8C496，桌腿和围板约 #D4A677，背光约 #B48561。只留零到两条淡宽木纹，减少深勾线，降低写实感。保留桌面四条直方腿及全部既有家具轮廓。\n保留：全幅位置、原始长宽比、留白与构图。保留小鲸童、脸、手、服装、袜鞋和所有玩具、投影接触点及角落生成标记。家具上已有的物品保持原位。参考图只提供笔触和木材。不要增添物件、边框、文字或标识。",
+    "size": "auto",
+    "output_format": "png",
+    "quality": "high",
+    "n": 1
+  },
+  "references": [
+    {
+      "role": "edit",
+      "filename": "blocks.png",
+      "repo_path": "tmp/furniture-paper/blocks.png",
+      "sha256": "1524eb0653e465fbabf1889f8042f6c1214eee21195cd63299dbe1bbb8f0e104",
+      "bytes": 5557747
+    },
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "prop",
+      "filename": "furniture-reference.png",
+      "repo_path": "tmp/furniture-paper/furniture-reference.png",
+      "sha256": "2c2c177cd066c02e2bf3867f3aa80871e08b5d071929d24e9fae57e37edc5e02",
+      "bytes": 694668
+    }
+  ],
+  "output": {
+    "filename": "furniture-20261225-blocks-01.png",
+    "bytes": 1951015,
+    "width": 1448,
+    "height": 1086,
+    "sha256": "c1ef6b90af07ad5ac923575c663e40bee0c8748695df3fd513c737c10a4d0a07"
+  },
+  "provider": "KimiArena",
+  "endpoint": "/images/edits"
+}

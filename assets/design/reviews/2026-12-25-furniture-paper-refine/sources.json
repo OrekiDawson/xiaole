@@ -1,0 +1,72 @@
+{
+  "blocks": {
+    "commit": "d9f020e19cca7c0524636a81c83a9d4a3c0a7afe",
+    "source": "assets/design/character-proposals/2026-12-25-wooden-blocks/xiaojingtong-wooden-blocks-01.png",
+    "candidate": "assets/design/character-proposals/2026-12-25-wooden-blocks/xiaojingtong-wooden-blocks-01-wood.png",
+    "source_sha256": "1524eb0653e465fbabf1889f8042f6c1214eee21195cd63299dbe1bbb8f0e104",
+    "output_sha256": "e3195dfcd90e59f8f2649076dec6220720e059f62438d37d2d677308673d5075",
+    "protected_pixels": 1271763,
+    "changed_protected_pixels": 0,
+    "changed_pixels": 2933722,
+    "canvas": [
+      2368,
+      1776
+    ]
+  },
+  "train": {
+    "commit": "83e0b7fb1369fb9399cea091ca6ac23389070d2d",
+    "source": "assets/design/character-proposals/2026-12-25-toy-train/xiaojingtong-toy-train-01.png",
+    "candidate": "assets/design/character-proposals/2026-12-25-toy-train/xiaojingtong-toy-train-01-wood.png",
+    "source_sha256": "96b6279e0ab826dcee82966244265ebf218e49db78eb80a1ed7588ce15377425",
+    "output_sha256": "343154c82bf86161e696d22ce75e52541f4af93f2b646e0ee9d80e40a50b63c1",
+    "protected_pixels": 1727172,
+    "changed_protected_pixels": 0,
+    "changed_pixels": 2478301,
+    "canvas": [
+      2368,
+      1776
+    ]
+  },
+  "songbook": {
+    "commit": "56f4ea8dd9f1699f187de26d83ad10f45fb086d3",
+    "source": "assets/design/character-proposals/2026-12-25-seedream55-songbook-candidate-01.png",
+    "candidate": "assets/design/character-proposals/2026-12-25-seedream55-songbook-candidate-01-paper.png",
+    "source_sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
+    "output_sha256": "7f101150355f40087e35bf839fedd47562a141f0c3f4a538338ce457f17e963b",
+    "protected_pixels": 1154945,
+    "changed_protected_pixels": 0,
+    "changed_pixels": 2998387,
+    "canvas": [
+      1664,
+      2496
+    ]
+  },
+  "curious": {
+    "commit": "cff3355b1ff06f165aef853411aaf4eac45a5635",
+    "source": "assets/design/character-proposals/2026-12-25-curious-explore/xiaojingtong-curious-explore-01.png",
+    "candidate": "assets/design/character-proposals/2026-12-25-curious-explore/xiaojingtong-curious-explore-01-paper.png",
+    "source_sha256": "b34c17d6f93fabd4904ab486dc57543d57b83915294ed75b97b561a85e5217da",
+    "output_sha256": "2b5478fae4f069dacbe723a6fb83bf2ce3549bf906950e6ae6bb0dae556ebe79",
+    "protected_pixels": 1203249,
+    "changed_protected_pixels": 0,
+    "changed_pixels": 2950095,
+    "canvas": [
+      1664,
+      2496
+    ]
+  },
+  "rattle": {
+    "commit": "22a4bf75d1b6c7687304cb219ea902c67dc482b8",
+    "source": "assets/design/character-proposals/2026-12-25-rattle-toys/shoes-edit/xiaojingtong-rattle-toys-shoes-01.png",
+    "candidate": "assets/design/character-proposals/2026-12-25-rattle-toys/shoes-edit/xiaojingtong-rattle-toys-shoes-01-paper.png",
+    "source_sha256": "6749416bd6fae2eab15af5d98b0e1052125f9f4154cb990d3c5039c9bf1c23a9",
+    "output_sha256": "66eb7640ca0d0e2d03fb0abecfa6e8bc25ab3991356418f83c0fe0532915d2c4",
+    "protected_pixels": 1661533,
+    "changed_protected_pixels": 0,
+    "changed_pixels": 2491811,
+    "canvas": [
+      1664,
+      2496
+    ]
+  }
+}
