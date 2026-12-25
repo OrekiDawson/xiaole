@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T07:12:29.127570+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：道具结构参考。\n图 3：姿态与构图参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n改动：绘制小乐在室内儿童乐园练习攀爬网的独立单幅插画。画面为竖构图、同一三分之四机位，镜头略高于孩子肩线，从右后方看见半侧脸和完整的设施。小乐在低位向网倾身，左掌抓画面左侧 140 厘米横绳与竖绳交点，右掌抓右侧上一格，左脚踩 56 厘米横绳，右脚留在 28 厘米横绳，手指环住绳子、鞋底贴绳受力，视线看向下一抓点，神情又专注又开心。使用温暖、柔和的儿童绘本水粉画风，背景暖米白纸面，软影在地垫下面自然扩散。横绳略受力但张紧。设施主要由约 184 厘米高、140 厘米宽的略倾斜攀爬网，薄荷青软包前侧立柱、低饱和蓝色后支架、暖黄色粗织带、完整无高台的上横梁与厚软垫组成。可有少量圆润的海洋主题饰片；人和设施都完整入画，顶部和软垫边缘留白，手机竖屏裁切后仍看清两手两脚。不要猫、路人、品牌标志、文字、倒立、跳下或额外高台。\n保留：身份只按输入第一张 HEAD-ARK55-01。保持黑色短发、发际、脸型、自然五官、现有童稚感及 140 厘米整体身体尺度，保留蓝白运动服、胸前现行徽章、深蓝短裤、条纹袜和蓝白鞋。prop 图只用于固定支架、织带和缓冲垫形状，pose 图只用于机位与手脚位置；将示意中的简化人物完全替换成原画质感。若附生活原画，仅参考其水粉纸纹、阴影与色温，保持真实短发与服饰笔触，不沿用参考图的道具和动作。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "prop",
+      "filename": "whale-park-climbing-frame-prop.png",
+      "sha256": "69e517f36531d8a526bd976dfbb9a004ccc7f649ccb3ab0193950f37555cd5f9",
+      "bytes": 14307
+    },
+    {
+      "role": "pose",
+      "filename": "whale-park-climbing-frame-pose.png",
+      "sha256": "bd30735e3f8868a41de33ffca00ed7870e3a4d7be25f82adfbb09921f7b17680",
+      "bytes": 14957
+    }
+  ],
+  "output": {
+    "filename": "whale-park-climbing-static-local01.png",
+    "bytes": 6634803,
+    "width": 1584,
+    "height": 2816,
+    "sha256": "91aa0fbd7a2f8b518c356c0d034f4e33ce054cd98530e3124e36c0652e78e0ef"
+  }
+}
