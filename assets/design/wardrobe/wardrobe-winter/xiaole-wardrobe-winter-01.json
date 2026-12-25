@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T07:27:07.655002+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n绘本水粉服装款式图，供小乐独立衣柜设计使用。画幅横向，两栏之间有大块干净的画纸。\n改动：给图 1 的小乐穿这一套原创设计。冬装。松针绿短款哑光轻羽绒服，有圆润横向绗缝，领口露出酒红针织毛衣及砖红短围巾，配小号暖棕五指手套、深蓝直筒裤、厚袜及深棕圆头软底冬鞋。不戴帽。\n保留：图 1 是角色身份基准 HEAD-ARK55-01。保留黑色短发及小呆毛、脸型、五官位置、身材比例、实际约10～11岁和140厘米身高。暖米白纸面、自然水粉笔触、柔和接地阴影。人物显得舒适自在。\n左半画一位小乐自然站立的正面偏四分之三全身试穿图，头发到鞋底全部完整，身体重心均衡。右半只画同一套衣服的独立正面款式参考，将上装、下装和鞋袜分别平铺，版型、颜色、图案及鞋面与左栏一致。右栏没有人体或模特，没有文字、品牌、边框、衣架或其他道具。两栏不相互重叠，边缘留足空白。按中国儿童日常服装自然处理剪裁和材质。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    }
+  ],
+  "output": {
+    "filename": "xiaole-wardrobe-winter-01.png",
+    "bytes": 5707397,
+    "width": 1664,
+    "height": 2496,
+    "sha256": "ebd0b0b1cb5ba266c9355c5a5bd0a7f2f8141390153e1a1e1d3fb244c094ff4c"
+  }
+}
