@@ -212,7 +212,7 @@
 - 制作规范与基准示意：`docs/DIGITAL-PLAY.md`、`assets/design/baselines/digital-play/`（本文件配图、参数 JSON 和生成脚本）。
 - 可独立复用的设备素材：`assets/design/props/digital-play/<device>/`。设备英文名使用 `smartphone`、`tablet`、`stylus`、`tablet-stand`、`desktop-computer`、`keyboard`、`mouse`、`headphones`、`game-console`、`gamepad`、`handheld-console`、`tv`。
 - 场景原画、关键姿势、分层与动作：`assets/design/digital-play/<scene-code>/`。场景代码按第三节，如 `phone-casual-game`、`tablet-stylus-doodle`、`desktop-build-game`、`console-controller-tv`。公开设计稿和源工程使用同样的小写短横线命名。
-- 动作源工程：如果后续有可编辑动作时间轴或 Live2D 参数工程，放入 `source/digital-play/<scene-code>/`；保留 JSON、关键帧、图层和可复算脚本。最终交付时记录版本、日期、依赖和替换关系。
+- 动作源工程：如果后续有可编辑动作时间轴，放入 `source/digital-play/<scene-code>/`；保留 JSON、关键帧、图层和可复算脚本。最终交付时记录版本、日期、依赖和替换关系。
 - 设备素材和屏幕内容分别命名：`smartphone-body.png`、`smartphone-screen-casual-game.png`、`gamepad-body.png`、`gamepad-screen-tv-rhythm.png` 等；不把屏幕内容写进设备文件名的主体层。
 
 ### 7.2 设备复用与分层
@@ -229,7 +229,7 @@
 
 - 至少记录：手机中心/屏幕法线/左右握持点/两侧拇指接触点/距眼距离；平板中心/支架铰点/底座/触控笔尖/握笔点；显示器中心与下沿/键盘 home row/鼠标掌心/桌面与椅面/眼睛位置；手柄握把/摇杆/扳机/掌机两端、电视中心与视距。
 - 锚点放在 `digital-play-params.json` 或同场景的 `*-anchors.json`，注明单位和坐标系；不得只留在提示词里。
-- 动作节奏、循环时长、拇指/笔/摇杆运动幅度、屏幕动画时长等参数同样写入 JSON，方便 Live2D 和像素阶段复用。
+- 动作节奏、循环时长、拇指/笔/摇杆运动幅度、屏幕动画时长等参数同样写入 JSON，方便绘本动画、像素桌宠和未来独立 App 复用。
 
 ### 7.4 源工程与版本
 
