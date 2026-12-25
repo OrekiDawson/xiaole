@@ -1,0 +1,56 @@
+{
+  "generator": "generate_plush_whale_actions_v2.py",
+  "plan_sha256": "2b38526831373f8eae765a2af8fbead6900d4379a2ca9aac786b721bd50ce02e",
+  "source_sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+  "layers_manifest_sha256": "51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9",
+  "blink_manifest_sha256": "66641d177fa0e7e97e0f90f0403c29e0ab8e0a7b58841bea820f3b95a183c3ec",
+  "underlay_manifest_sha256": "55a95c3bdb8181cf0574f4d20124b35470532b4136f730ef8d0b57548a84fd3b",
+  "rest_checks": [
+    {
+      "action": "pet_whale",
+      "t": 0.0,
+      "identical": true,
+      "diff_bbox": null
+    },
+    {
+      "action": "sleepy",
+      "t": 6.0,
+      "identical": true,
+      "diff_bbox": null
+    }
+  ],
+  "actions": [
+    {
+      "id": "pet_whale",
+      "file": "review/pet-whale-v2.gif",
+      "rendered_frames": 36,
+      "fps": 10,
+      "eye_states": {
+        "open": 70,
+        "closed": 2
+      },
+      "hand_modes": {
+        "original": 2,
+        "underlay": 34
+      },
+      "gif_frames": 36,
+      "duration_ms": 3600
+    },
+    {
+      "id": "sleepy",
+      "file": "review/sleepy-v2.gif",
+      "rendered_frames": 61,
+      "fps": 10,
+      "eye_states": {
+        "open": 48,
+        "half": 20,
+        "closed": 54
+      },
+      "hand_modes": {
+        "original": 61
+      },
+      "gif_frames": 51,
+      "duration_ms": 6100
+    }
+  ]
+}
