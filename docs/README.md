@@ -2,6 +2,10 @@
 
 这里放小鲸童的设定、决定、验收与发布说明。想先看看这个孩子和他的小车，请回到仓库首页 [README](../README.md)。
 
+[![绘本里的小鲸童坐在木凳上，怀里抱着毛绒鲸鱼](../assets/design/character-proposals/2026-12-25-plush-whale-idle/review/plush-whale-full.webp)](../assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png)
+
+抱鲸鱼是现行绘本画风的场景参考。点图可看高清原画。
+
 ## 项目约定
 
 - [项目长期规则](../AGENTS.md)记录统一角色定位、README 主笔和日常更新流程。
