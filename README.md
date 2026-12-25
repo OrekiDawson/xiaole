@@ -74,8 +74,8 @@
   <a href="assets/design/wardrobe/wardrobe-rain/xiaole-wardrobe-rain-04.png">
     <img src="assets/design/gallery/wardrobe/rain.webp" width="150" alt="小乐穿黄色连帽雨衣和深青色雨靴">
   </a>
-  <a href="assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-06.png">
-    <img src="assets/design/gallery/wardrobe/birthday.webp" width="150" alt="小乐穿彩色星星短衬衫和麦芽色背带短裤">
+  <a href="assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-08-tailoring.png">
+    <img src="assets/design/gallery/wardrobe/birthday-tailoring.webp" width="150" alt="小乐穿彩色星星短衬衫和麦芽色背带短裤">
   </a>
 </p>
 

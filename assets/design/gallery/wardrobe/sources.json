@@ -28,6 +28,15 @@
         1749
       ]
     },
+    "birthday-tailoring": {
+      "source": "wardrobe-festival/xiaole-wardrobe-festival-08-tailoring.png",
+      "crop_xyxy": [
+        40,
+        18,
+        1140,
+        1749
+      ]
+    },
     "school-summer-front": {
       "source": "wardrobe-school/xiaole-school-summer-try-on-01.png",
       "crop_xyxy": [

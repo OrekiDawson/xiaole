@@ -1,6 +1,6 @@
 {
   "style_id": "WARDROBE-FESTIVAL-STARS-01",
-  "status": "服装精调候选，待 DeepSeek 实看",
+  "status": "服装精调静态候选，台式机 DeepSeek 实看通过，可用于首页展示",
   "source": {
     "path": "assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-06.png",
     "bytes": 4817082,
@@ -33,5 +33,6 @@
     "head_and_face_identical": true,
     "left_lower_legs_socks_shoes_and_ground_identical": true,
     "right_socks_shoes_and_ai_mark_identical": true
-  }
+  },
+  "visual_review": "已实看全幅并放大背带、腰扣、口袋与平铺。服装无粉，肩带与腰扣连接连贯，试穿与平铺的平腰头、侧袋、门襟及翻边一致。黄星在穿着图被背带遮住大半。"
 }
