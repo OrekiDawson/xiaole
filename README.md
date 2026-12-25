@@ -97,7 +97,7 @@
   </a>
 </p>
 
-[布丁和曲奇的生活姿态](docs/布丁和曲奇.md) · [猫窝与星星毛毯](assets/design/pet-props/sleeping-nest-v1/README.md) · [两只猫的动作预演](assets/design/character-proposals/2026-12-25-pet-cats-life-pose/actions-v1/README.md)
+[布丁和曲奇的生活姿态](docs/布丁和曲奇.md) · [猫窝与星星毛毯](assets/design/布丁和曲奇/猫窝与星星毛毯.md) · [两只猫的动作预演](assets/design/character-proposals/2026-12-25-pet-cats-life-pose/actions-v1/README.md)
 
 <details>
 <summary>看看布丁睡觉时的呼吸</summary>

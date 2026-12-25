@@ -31,7 +31,7 @@
     },
     {
       "id": "PET-PROP-LOW-BED-01",
-      "path": "assets/design/pet-props/sleeping-nest-v1/exports/low-cat-bed.png",
+      "path": "assets/design/布丁和曲奇/浅口猫窝.png",
       "bytes": 303880,
       "sha256": "3f89ad8c8b8238e50801467fe44b579ae11eccfd6668d827653a920d7223c088",
       "status": "透明生活道具候选",
@@ -41,7 +41,7 @@
     },
     {
       "id": "PET-PROP-STAR-BLANKET-01",
-      "path": "assets/design/pet-props/sleeping-nest-v1/exports/star-blanket.png",
+      "path": "assets/design/布丁和曲奇/星星毛毯.png",
       "bytes": 343165,
       "sha256": "9842bcb0e93d71430d71d88e8d538d1b4b8d4590a07c398199062b9d935a082a",
       "status": "透明生活道具候选",
