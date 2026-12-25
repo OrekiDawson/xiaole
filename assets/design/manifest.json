@@ -101,7 +101,7 @@
     },
     {
       "id": "CH-PROP-C2-REVIEW-01",
-      "path": "assets/design/reviews/2026-12-25-c2-d-review-board.webp",
+      "path": "assets/design/制作归档/评审记录/2026-12-25-c2-d-review-board.webp",
       "bytes": 22780,
       "sha256": "2a8df118a9884dd669f4852cdfb0473b6762354a6e03d3616d182b540a8b596a",
       "status": "审阅副本（C2 绘本方向候选；非正式基准）",
@@ -109,7 +109,7 @@
     },
     {
       "id": "CH-PROP-D2-REVIEW-01",
-      "path": "assets/design/reviews/2026-12-25-d2-cel-review.webp",
+      "path": "assets/design/制作归档/评审记录/2026-12-25-d2-cel-review.webp",
       "bytes": 18868,
       "sha256": "13e9d1c20c5339b6e388ddea6314cda0eaf2fb57ba7f25247839abcec273101d",
       "status": "已被替代（D2 旧稿；角色美术/配色保留作重修参考）",
@@ -209,59 +209,59 @@
     },
     {
       "id": "EXP-LZ-A-01",
-      "path": "assets/design/explorations/local-zimage-2026-12-25/A-storybook.png",
+      "path": "assets/design/制作归档/探索稿/local-zimage-2026-12-25/A-storybook.png",
       "bytes": 1114976,
       "sha256": "fc5536d445fa96f73fc70240a5e39c9ac34718eaf1cd8625922b037ceb9cc399",
       "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
-      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/A-storybook.txt（1418 B，SHA-256 933fa153ba2573cb76a2d7ce4f86dccd32a7496c6f423b32be4137c8b98ce415）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/制作归档/探索稿/local-zimage-2026-12-25/A-storybook.txt（1418 B，SHA-256 933fa153ba2573cb76a2d7ce4f86dccd32a7496c6f423b32be4137c8b98ce415）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
     },
     {
       "id": "EXP-LZ-B-01",
-      "path": "assets/design/explorations/local-zimage-2026-12-25/B-animation.png",
+      "path": "assets/design/制作归档/探索稿/local-zimage-2026-12-25/B-animation.png",
       "bytes": 948406,
       "sha256": "2228a6191760bb9af2658e1ccf9a58fbb4079595899e94ae750447a68e116c9a",
       "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
-      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/B-animation.txt（1285 B，SHA-256 a0b15b3f8254ec6b1bdec8d9fefaa7fca428bc8f7c5ec0f5dccf195584723233）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/制作归档/探索稿/local-zimage-2026-12-25/B-animation.txt（1285 B，SHA-256 a0b15b3f8254ec6b1bdec8d9fefaa7fca428bc8f7c5ec0f5dccf195584723233）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
     },
     {
       "id": "EXP-LZ-R-01",
-      "path": "assets/design/explorations/local-zimage-2026-12-25/R-whale-ride.png",
+      "path": "assets/design/制作归档/探索稿/local-zimage-2026-12-25/R-whale-ride.png",
       "bytes": 1076125,
       "sha256": "c1f5a72f7ae211e586c5c3009f90ebb0a2ffb98c92137db85bf1fe4fc7251724",
       "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
-      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/R-whale-ride.txt（1452 B，SHA-256 6db6a3409703f8a4dd51887d1d6d7f750023abd01fb321e74592be61d83472f4）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/制作归档/探索稿/local-zimage-2026-12-25/R-whale-ride.txt（1452 B，SHA-256 6db6a3409703f8a4dd51887d1d6d7f750023abd01fb321e74592be61d83472f4）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
     },
     {
       "id": "EXP-LZ-A2-01",
-      "path": "assets/design/explorations/local-zimage-2026-12-25/A2-storybook.png",
+      "path": "assets/design/制作归档/探索稿/local-zimage-2026-12-25/A2-storybook.png",
       "bytes": 1207708,
       "sha256": "0e824712bc8360c1c946d2f782d8d2d455c4ba46d0479135a97983919485c9c0",
       "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
-      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/A2-storybook.txt（1363 B，SHA-256 d45e0fdf6f5a6dd08194dcabd9fcefff418b99db5ae2c2335b2620fe3a9ba4d0）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/制作归档/探索稿/local-zimage-2026-12-25/A2-storybook.txt（1363 B，SHA-256 d45e0fdf6f5a6dd08194dcabd9fcefff418b99db5ae2c2335b2620fe3a9ba4d0）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
     },
     {
       "id": "EXP-LZ-B2-01",
-      "path": "assets/design/explorations/local-zimage-2026-12-25/B2-headphones.png",
+      "path": "assets/design/制作归档/探索稿/local-zimage-2026-12-25/B2-headphones.png",
       "bytes": 981652,
       "sha256": "f32ac602b1ec9cfb6b0dc3317bdd6c12ace2a8026dc9cf945135f1a62361ece7",
       "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
-      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/B2-headphones.txt（1200 B，SHA-256 fe3674246f58b77b65e0749e6c17efc273fef78957d7a6d2e78a9dddc1bcb439）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/制作归档/探索稿/local-zimage-2026-12-25/B2-headphones.txt（1200 B，SHA-256 fe3674246f58b77b65e0749e6c17efc273fef78957d7a6d2e78a9dddc1bcb439）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
     },
     {
       "id": "EXP-LZ-C-01",
-      "path": "assets/design/explorations/local-zimage-2026-12-25/C-schoolyard.png",
+      "path": "assets/design/制作归档/探索稿/local-zimage-2026-12-25/C-schoolyard.png",
       "bytes": 1327180,
       "sha256": "814a205d76280f0e363b658ca0e716bbc6d59ecf6dc63dfafa3570b885e49250",
       "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
-      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/C-schoolyard.txt（1487 B，SHA-256 8aa9ce2c56f37212f94b6d7ada629be87a364412a98724733315aa6835d54b62）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/制作归档/探索稿/local-zimage-2026-12-25/C-schoolyard.txt（1487 B，SHA-256 8aa9ce2c56f37212f94b6d7ada629be87a364412a98724733315aa6835d54b62）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
     },
     {
       "id": "EXP-LZ-D-01",
-      "path": "assets/design/explorations/local-zimage-2026-12-25/D-whale-train-cel-v1.png",
+      "path": "assets/design/制作归档/探索稿/local-zimage-2026-12-25/D-whale-train-cel-v1.png",
       "bytes": 971068,
       "sha256": "ecd148e80e197186fd0a8d5044553ba8df120edf95a57def7805c8204c053ac9",
       "status": "早期探索候选（历史；已被正式 Seedream 5.5 美术基准 HEAD-ARK55-01 与最新规范替代；不作当前身份参考）",
-      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/explorations/local-zimage-2026-12-25/D-whale-train-cel-v1.txt（2301 B，SHA-256 52b1332bbeb0a59976dc3387526dee14666ef06961131f5a26dbd050f4290776）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
+      "note": "早期本地 z-image 探索稿，非 Seedream 5.5 图生图输出；未作为当前制作身份基准。对应原始提示词：assets/design/制作归档/探索稿/local-zimage-2026-12-25/D-whale-train-cel-v1.txt（2301 B，SHA-256 52b1332bbeb0a59976dc3387526dee14666ef06961131f5a26dbd050f4290776）。原模型版本与精确参数未随文件留存，待原负责人补充，不虚构。"
     },
     {
       "id": "CH-PROP-C2-ORIGINAL-01",
@@ -726,7 +726,7 @@
     },
     {
       "id": "REV-FURN-CONSISTENCY-COMPARE-01",
-      "path": "assets/design/reviews/2026-12-25-furniture-consistency/wood-consistency-compare.webp",
+      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/wood-consistency-compare.webp",
       "bytes": 191732,
       "sha256": "a42479e1bd9f272c004f8c075f9f447647939f36e98e6f6f84e5bf44e533a64f",
       "status": "搭积木与木火车桌椅材质对照审阅图（检查证据，非修订图）",
@@ -734,7 +734,7 @@
     },
     {
       "id": "REV-FURN-PALETTE-01",
-      "path": "assets/design/reviews/2026-12-25-furniture-consistency/wood-palette.webp",
+      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/wood-palette.webp",
       "bytes": 42674,
       "sha256": "06b4b00b13bf7a549b438e8e28599146574129b5d25f34512cfa2348a622e81f",
       "status": "道具与家具共用木材色板色卡（检查证据）",
@@ -742,7 +742,7 @@
     },
     {
       "id": "REV-FURN-BLOCKS-MASK-01",
-      "path": "assets/design/reviews/2026-12-25-furniture-consistency/blocks-furniture-mask.png",
+      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/blocks-furniture-mask.png",
       "bytes": 8872,
       "sha256": "05b6b213f9966bfa0319afcebfb09d3df1876545f759db8a3912b9a0c80d083f",
       "status": "搭积木家具局部编辑允许/保护掩膜（白色允许，2368×1776 L；非修订图）",
@@ -750,7 +750,7 @@
     },
     {
       "id": "REV-FURN-TRAIN-MASK-01",
-      "path": "assets/design/reviews/2026-12-25-furniture-consistency/train-furniture-mask.png",
+      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/train-furniture-mask.png",
       "bytes": 9342,
       "sha256": "92b909bd46ef83328f8b8d0f66a26c0ecf9bf8c1bd1229f4edfe52fe51b49d99",
       "status": "木火车家具局部编辑允许/保护掩膜（白色允许，2368×1776 L；非修订图）",
@@ -758,7 +758,7 @@
     },
     {
       "id": "REV-FURN-BLOCKS-PREVIEW-01",
-      "path": "assets/design/reviews/2026-12-25-furniture-consistency/blocks-mask-preview.webp",
+      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/blocks-mask-preview.webp",
       "bytes": 252400,
       "sha256": "41cf7e781e3836c1791039a3cf86a46f0c5b63af1c78f333323e49e68ec99280",
       "status": "搭积木家具掩膜叠加预览（绿色允许、红色多边形保护；检查证据）",
@@ -766,7 +766,7 @@
     },
     {
       "id": "REV-FURN-TRAIN-PREVIEW-01",
-      "path": "assets/design/reviews/2026-12-25-furniture-consistency/train-mask-preview.webp",
+      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/train-mask-preview.webp",
       "bytes": 306542,
       "sha256": "d9a35b360f06dc874df6f09a47aa44426d7d0b0dff73dad159a27fc44f637c67",
       "status": "木火车家具掩膜叠加预览（绿色允许、红色多边形保护；检查证据）",
@@ -774,7 +774,7 @@
     },
     {
       "id": "REV-FURN-MASKS-01",
-      "path": "assets/design/reviews/2026-12-25-furniture-consistency/masks.json",
+      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/masks.json",
       "bytes": 7705,
       "sha256": "fbdb03259f06918d3f03570ee5b90d4d88ba0709841482000907be9b5db90a5f",
       "status": "搭积木与木火车家具局部编辑多边形与道具层保护清单（参考数据）",
@@ -782,7 +782,7 @@
     },
     {
       "id": "REV-FURN-MEASURE-01",
-      "path": "assets/design/reviews/2026-12-25-furniture-consistency/wood-measurements.json",
+      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/wood-measurements.json",
       "bytes": 2337,
       "sha256": "05878f5d90f7c26a1bddc6bfda36ad267ff7d2e3aac10801f9b295a7ae4fdbdf",
       "status": "搭积木与木火车木材取样色和纹理对比测量数据（参考）",
