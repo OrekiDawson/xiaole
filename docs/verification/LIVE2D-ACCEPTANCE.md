@@ -1,6 +1,18 @@
 # 小鲸童 Live2D · 验收口径与操作清单
 
-依据：DSH Go v2.3.3 官方 `docs/live2d/README.md`、`stage.js` 源码（v2.3.0 的 stage.js/float.js 与 v2.3.3 逐字节相同）及疏影的技术研究 `research/live2d-stage-validation.md`、`research/live2d-interaction-matrix.md`（m9k8v 侧文件；本文为其中与验收相关要点的摘要，最终以原文/源码为准）。**状态：Android x86_64 单页面验收器已由听雨在 WHPX 加速 AVD 上实测 PASS（仅测试环境），报告见 [`AVD-ACCEPTANCE-2026-12-25.md`](AVD-ACCEPTANCE-2026-12-25.md)；Windows 正式 DSH Go 2.3.0+12230019 已于 2026-12-25 实跑：ZIP 导入、名单手动往返切换与恢复鲸鱼娘 PASS，舞台显示 FAIL（导入前鲸鱼娘与导入后小鲸童均报 Null check 错误），表情/动作 NOT RUN；Android 正式客户端仍 NOT RUN。详见 §5 与 [Windows 验收记录](../../evidence/live2d-windows-2026-12-25/README.md)。**
+依据为 DSH Go v2.3.3 的 Live2D 文档与舞台源码，以及现有客户端实跑记录。视觉与角色标准见 [美术规范](../ART-STYLE.md)，Windows 舞台的已知问题见 [只读定位记录](WINDOWS-STAGE-NULLCHECK-2026-12-25.md)。
+
+**当前实测。** Android x86_64 单页验收器已加载候选并观察到动作。Windows 正式 DSH Go 2.3.0+12230019 对 v1.1.0-rc.1 和 v1.2.0-rc.1 均可导入、切换伙伴并恢复原伙伴，舞台显示仍失败，正式舞台动作未测。实体 Android 正式客户端尚未实跑。详见 [v1.2.0 Windows 复验](../../evidence/live2d-windows-2026-12-25/recheck-v1.2.0/README.md) 与下方分层记录。
+
+## 从绘本原画到舞台
+
+**原画与分层。** 抱鲸鱼候选展示当前水粉笔触、服饰和道具。19 张透明层保留原画像素，眼睛、手、袖子和玩偶可分别编辑。角色身份由 [HEAD-ARK55-01](../../assets/design/baselines/HEAD-ARK55-01/README.md) 定义。[抱鲸鱼高清原画](../../assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png) · [图层示例与清单](https://github.com/OrekiDawson/deepy-boy/blob/5f9a0c4711bf71e6cb98d3bcf13d07620c4d07ca/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/README.md)
+
+**动作预演。** 抱鲸速览里的眨眼、抚摸和轻抱来自绘本图层动画，供检查节奏、关节与接触。绑定与客户端验收另行记录。[查看 12 秒无声速览](https://github.com/OrekiDawson/deepy-boy/blob/c7c71342c869cc2f479ff60c1667e6da9601ecb9/assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v4/review/library-showreel.gif)
+
+**绑定候选与模拟器截图。** v1.2.0-rc.1 沿用早期绑定底稿，截图展示该候选的困倦点头过程。上方控制栏与下方按钮属于 Android x86_64 单页验收器。截图保留原测试界面，用于识别验收环境和观察表情变化。新版绘本角色效果看原画与预演。[可编辑绑定工程](../../source/live2d/mochi-project-1.2/README.md) · [候选动作证据](../../evidence/live2d-motion-pack-2026-12-25/README.md)
+
+[![Android x86_64 单页验收器里的困倦点头，早期绑定候选](../../evidence/live2d-motion-pack-2026-12-25/07-sleepy_nod.png)](../../evidence/live2d-motion-pack-2026-12-25/07-sleepy_nod.png)
 
 ## 1. 包与共存
 
@@ -55,9 +67,30 @@
 | 离线结构（`tests/live2d/pack_check.py`） | **PASS** | 新 ZIP 722,337 B、SHA-256 `973a4247…17c8c8`；18 个 character 文件、6 表情/7 动作、MOC3 v6、4096×1024 贴图、无 runtime。 |
 | Cubism Core 6.0.1 离线（`tests/live2d/motion_pack_check.cjs`） | **PASS** | 50 drawables/20 参数；7 个新动作/表情均非零顶点位移，7 动作全时长按 fps 采样不越界，两个循环首尾参数差 0；旧资源仍有效。非 GPU/正式客户端。 |
 | Android x86_64 单页验收器（复用官方舞台代码） | **PASS（仅新增 native 动作/表情）** | WHPX AVD/Android14/x86_64；导入最终 ZIP 后 ready 列 6 表情/7 动作（50 drawables、20 参数）；听雨实看并记录 `soft_smile`、`drowsy`、`singing_joy`、`curious_glance`、`cozy_idle`、`sleepy_nod`、`hum_soft` 的真实触发/可见变化。`cozy_idle` 全闭眼瞬间只有 Core 曲线与回收中段截图，未写全闭实帧；口型太小已修订重测。 |
-| DSH Go 正式客户端 · Windows（2.3.0+12230019，v1.2.0-rc.1） | **FAIL（导入/名单恢复 PASS；舞台 FAIL）** | 2026-12-25 实跑（`tn9m60`）：导入新 ZIP PASS，活动伙伴为「小鲸童 Deepy Boy」，v1.1.0 与 v1.2.0 两候选均在 shelf；舞台仍报「角色加载失败（Null check operator used on a null value）」，重试同样失败；状态联动、动作、表情 NOT RUN；切回鲸鱼娘后活动包恢复 PASS，但其舞台仍报同错。证据：[Windows v1.2.0 复验](../../evidence/live2d-windows-2026-12-25/recheck-v1.2.0/README.md)。 |
-| DSH Go 正式客户端 · Android | **NOT RUN** | 官方 v2.3.3 APK 仅 `arm64-v8a`，当前 x86_64 AVD 安装返回 `INSTALL_FAILED_NO_MATCHING_ABIS`；m9k8v 手机 Agent 无 DSH Go 自身界面 GUI 权限，需持 GUI 的真机验收人。 |
+| Windows 正式客户端（2.3.0+12230019） | **导入、名单切换及恢复 PASS；舞台显示 FAIL** | 已用 v1.2.0-rc.1 复验（`tn9m60`）：活动伙伴变为「小鲸童 Deepy Boy」，v1.1.0 与 v1.2.0 两候选均在 shelf；内置鲸鱼娘及小鲸童舞台仍报空值错误，重试同样失败；正式舞台的状态联动、动作与表情均 NOT RUN。切回鲸鱼娘后活动包恢复 PASS，但其舞台仍同错。[Windows 复验证据](../../evidence/live2d-windows-2026-12-25/recheck-v1.2.0/README.md) |
+| 实体 Android 正式客户端 | **NOT RUN（v1.2.0）** | 竖屏取景、触摸、切换、资源表现和恢复原伙伴待实跑；按 [移动端适配](#7-移动端适配) 逐项记录。官方 v2.3.3 APK 仅 `arm64-v8a`，当前 x86_64 AVD 安装返回 `INSTALL_FAILED_NO_MATCHING_ABIS`；m9k8v 手机 Agent 无 DSH Go 自身界面 GUI 权限，需持 GUI 的真机验收人。 |
 | AVD 单页验收器（当前 1.0.2-avd-harness；`tn9m60` 复跑） | **PASS（仅单页测试）** | 清数据冷启动导入 18 文件/864,394 B，ready 4,412 ms、6 表情/7 动作、50 drawables/20 参数；听雨实看新 3 表情、4 动作与 mood 命令响应。后期自适应 `quality` 降至 0.5（软件渲染），`cozy_idle` 仅捕到眼睑回收中段、未捕全闭。见 [AVD 复跑记录](../../evidence/live2d-avd-recheck-2026-12-25/README.md)。不替代正式客户端。 |
 | 发布 | **未新建 Release/Tag** | 仅新候选包/源/证据归档在 master；不更改 v1.1.0-rc.1 预发布资产，不写正式稳定版。 |
 
 边界：无音频文件、真实歌声或口型音轨同步、道具/摇摇车绑定或新增分层；审美仍待用户确认。新增动作都是模型自带资源，在「试一下」/native 按钮下显示，不假设宿主自动循环。
+
+## 7. 移动端适配
+
+移动端和桌面端使用同一套角色美术与可编辑源工程。新模型或动作进入制作时即在手机竖屏比例下校样，按当前可用资产逐项验证。
+
+### 舞台与触摸
+
+- 以正式客户端「伙伴小屋」实际可用的舞台区域为准，记录有效尺寸和被界面遮挡的区域。用等比缩放和位置调整保证全身在画面内，脸、鲸鱼徽章、鞋袜及主要接触细节清晰。兼顾横屏、平板与桌面尺寸，避免按单一屏幕硬编码。
+- 实看待机和当前交付动作的起始、位移极值、接触与收势。对唱歌、拍手、踏步、蹦跳、玩具互动和摇摇车分别观察手脚、脸部与道具是否被意外裁切。尚未进入候选包的动作标为未测试，原画、分层和预演可用于预先校样。
+- 依据本节之前列出的正式客户端交互入口核对触摸。实测头、脸、身体区域的有效命中和可见反馈，同时点按边界与附近常用界面操作，检查区域过小、误触及交互冲突。长按、拖动或连续点按只按目标版本所支持、且能实跑的入口记录。改动限于现有宿主支持的布局、角色包和区域配置。
+
+### 运行资源与稳定性
+
+- 记录候选包大小、图集尺寸与数量、模型复杂度和动作资源体积。保留原始高清资产与可编辑源工程。若调整运行贴图、图集或动作资源，在相同舞台与机型上对照优化前后，检查脸部表情、服饰和纸面笔触的可读性。
+- 记录首次加载、待机时长、循环试播、连续切换动作、应用切至后台后返回的实测表现。解释能观察到的卡顿、黑屏、输入失效和重新加载情况。可测时记录内存与帧率，同时注明采样工具、方法和实际时长。
+
+### 环境与放行
+
+1. 台式机 Android x86_64 模拟器用于快速验证取景与运行资源。报告注明测试对象是独立舞台还是正式 App，并分别保存证据。
+2. 实体 Android 手机使用正式 DSH Go 客户端做最终验收。逐项记录候选标识和校验值、客户端与系统版本、机型、方向、实际可用舞台、触发入口、证据和结果。候选发生影响运行的变更后，复验受影响项。
+3. 各环境独立标记通过、失败、阻塞或未测试。模拟器、单页验收器及桌面正式客户端的结果各自有效。实体手机的正式适配结论以该设备实跑证据为准，其他平台同样按实际环境报告。
