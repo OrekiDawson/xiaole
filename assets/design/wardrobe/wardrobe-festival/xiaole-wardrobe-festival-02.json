@@ -1,0 +1,29 @@
+{
+  "method": "local-raster-composite",
+  "base": {
+    "file": "xiaole-wardrobe-festival-01.png",
+    "sha256": "6bbf4088f824d690a3cc14fbecd803f5ee03a3bbb77826809abd9a1e8ae807d1"
+  },
+  "reference_region": "同张原图右栏的平铺鞋款",
+  "overlay": {
+    "file": "xiaole-wardrobe-festival-02-shoe-patch.png",
+    "sha256": "22faa1bb3d199ef2877f745c3e34fd0df2d531b533fb72c3239c968495bcec37",
+    "offset_xy": [
+      336,
+      1424
+    ]
+  },
+  "output": {
+    "file": "xiaole-wardrobe-festival-02.png",
+    "sha256": "ecaf8d759f523dac93969f304c9ad2515bfa0fc82d2b9502ba33e6cf852cb14e",
+    "width": 2368,
+    "height": 1776
+  },
+  "actual_change_box_xyxy": [
+    336,
+    1425,
+    581,
+    1635
+  ],
+  "status": "待审阅的静态候选"
+}

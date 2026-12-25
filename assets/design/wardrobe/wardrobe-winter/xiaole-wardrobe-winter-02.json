@@ -1,0 +1,29 @@
+{
+  "method": "local-raster-composite",
+  "base": {
+    "file": "xiaole-wardrobe-winter-01.png",
+    "sha256": "ebd0b0b1cb5ba266c9355c5a5bd0a7f2f8141390153e1a1e1d3fb244c094ff4c"
+  },
+  "reference_region": "同张原图右栏的平铺鞋款",
+  "overlay": {
+    "file": "xiaole-wardrobe-winter-02-shoe-patch.png",
+    "sha256": "db03f540f46892a5e2dd4ef23217ad5cb170e409c0d285b05316cd976bfdd70e",
+    "offset_xy": [
+      89,
+      1986
+    ]
+  },
+  "output": {
+    "file": "xiaole-wardrobe-winter-02.png",
+    "sha256": "156ade9d3a1cc1fea7949fff5758ac77ebf1b39b8ca0a3663a3159a5f7d80cad",
+    "width": 1664,
+    "height": 2496
+  },
+  "actual_change_box_xyxy": [
+    89,
+    1986,
+    655,
+    2288
+  ],
+  "status": "待审阅的静态候选"
+}
