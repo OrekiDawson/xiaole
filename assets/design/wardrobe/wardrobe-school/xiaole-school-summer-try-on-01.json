@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T08:07:42.546112+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：道具结构参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n改动：只把参考图一中原创绘本角色小乐的蓝白运动夹克换成参考图二第一栏的夏季校服。白色短袖翻领上衣，袖口窄浅蓝包边，藏蓝及膝短裤，白短袜，两只完整的浅色运动鞋。小乐两脚自然站稳，双手自然垂下，全身正面略侧，脚底留足暖米白纸面。校服不带文字、图标或校徽。红领巾采用柔软红色三角布，沿长边折成较窄的边，置于白色翻领下，从颈侧在胸前交叠成一个小而紧实的绕结，下方只垂两条各有一个尖角的布尾，长短略有差别，布尾互不交叉；上端连续伸向肩后，后侧三角留在背部。结周围有顺着收束方向的短褶皱。按参考图二底部的形制画，四栏参考只用于选第一款与核对红领巾结构，交付单幅全身试穿角色，不复现图表、不加文字、不复制其他三套服装。\n保留：以参考图一的 HEAD-ARK55-01 为唯一角色身份基准，保留发型、头型、眼鼻口耳、年龄观感和原有头身比例，实际年龄 10～11 岁、赤足 140 cm，面部视觉约 7～8 岁。沿用同样的暖米白纸纹、柔和水粉明暗和自然前景光，保留两手两脚、鞋底的自然接触阴影及童趣表情。避免将红领巾画成领带、横向蝴蝶结或厚围巾。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "prop",
+      "filename": "school-uniform-reference.png",
+      "repo_path": "assets/design/wardrobe/wardrobe-school/school-uniform-reference.png",
+      "sha256": "786da6df3b796efedf94f3fe10990b74b6ce8d9691d1eb6db879ec00f030c44a",
+      "bytes": 132458
+    }
+  ],
+  "output": {
+    "filename": "xiaole-school-summer-try-on-01.png",
+    "bytes": 5391214,
+    "width": 1664,
+    "height": 2496,
+    "sha256": "a439c0dfb6215bf2b9341b5c7c497a8947856ddf605d525c8f4a141317d46ff3"
+  }
+}
