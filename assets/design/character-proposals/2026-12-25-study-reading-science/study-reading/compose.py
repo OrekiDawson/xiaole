@@ -30,5 +30,5 @@ for begin in range(0,h,80):
  shade[begin:begin+80] += np.clip(strip[:min(80,h-begin)],-8,8)[...,None]
 patch=Image.fromarray(np.uint8(np.rint(np.clip(shade,0,255))))
 out=im.copy(); out.paste(patch,box[:2],mask)
-out.save(output_dir / 'study-reading-01-clean-wall.png',icc_profile=icc)
+out.save(output_dir / '翻阅绘本.png',icc_profile=icc)
 full_mask=Image.new('L',im.size);full_mask.paste(mask,box[:2]);full_mask.save(output_dir / 'study-reading-01-wall-mask.png')

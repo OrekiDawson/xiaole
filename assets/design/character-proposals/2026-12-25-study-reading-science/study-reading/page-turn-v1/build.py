@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageSequence
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parent / "study-reading-01-clean-wall.png"
+SOURCE = HERE.parents[3] / "学习与校园" / "翻阅绘本.png"
 
 
 def mask_from_path(size, path):

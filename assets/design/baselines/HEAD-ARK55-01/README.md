@@ -35,7 +35,7 @@
 
 [夏季校服侧背 03](../../wardrobe/wardrobe-school/xiaole-school-summer-back-try-on-03.png)经用户确认，是跨视角校对视觉身高的重要参考。对照肩到骨盆的舒展程度、腿段以及负重脚的接地，正式头身比沿用上面的原画实测。
 
-[放大镜观察树叶 optics](../../character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png)经用户确认，是坐姿与桌椅尺度的正式视觉参考。对照肩宽、躯干、大腿与小腿比例、桌椅尺度及人与家具关系；侧背 03 主要对照站姿、整体身高、躯干与四肢。考虑坐姿、透视、衣物与鞋子的影响，不直接以任一场景原画的二维像素比作为最终头身比；正式头身比沿用本页原画的实测结果。展示使用[无胸徽版 02](../../character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-02-plain-chest.png)，坐姿比例参考沿用用户认可的 01 原图。
+[放大镜观察树叶 optics](../../character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png)经用户确认，是坐姿与桌椅尺度的正式视觉参考。对照肩宽、躯干、大腿与小腿比例、桌椅尺度及人与家具关系；侧背 03 主要对照站姿、整体身高、躯干与四肢。考虑坐姿、透视、衣物与鞋子的影响，不直接以任一场景原画的二维像素比作为最终头身比；正式头身比沿用本页原画的实测结果。展示使用[无胸徽版 02](../../学习与校园/放大镜看叶脉.png)，坐姿比例参考沿用用户认可的 01 原图。
 
 [秋季校服正视 try-on 01](../../wardrobe/wardrobe-school/xiaole-school-spring-autumn-try-on-01.png)经用户认可，是第三张重要比例参考：主要校对正面站姿、整体头身比、肩宽、躯干、上下肢长度及自然立姿；与侧背03、optics分别校正侧背轮廓/坐姿/家具尺度，综合使用而不依赖单张。用户主观观感视觉身高约142厘米，与正式145厘米较近；142厘米仅是主观观感、不作新身高参数。正式仍为11岁、赤足145厘米；优先保留该图自然比例、童稚面容与服装效果，不为微小差异刻意拉长；头身比及其他参数以正式测量及最终确认为准。
 
