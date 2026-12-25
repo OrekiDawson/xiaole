@@ -1,0 +1,77 @@
+{
+  "asset_id": "PLUSH-BEAR-01",
+  "source": {
+    "repo_path": "assets/design/plush-toys/plush-bear-01/plush-bear-01.png",
+    "sha256": "29be217e661de9e926a8bb9d4ae8abd9d5a8c9671dea725f0a3da0beb75131b5",
+    "bytes": 6080497
+  },
+  "output": {
+    "repo_path": "assets/design/plush-toys/plush-bear-01/cutout-v1/plush-bear-01-rgba.png",
+    "sha256": "c73b03cc60783c342e0abf0647af04ea93435b0109f40a9f697b867b9e8f4dfc",
+    "bytes": 2753951,
+    "size_px": [
+      1429,
+      1574
+    ],
+    "mode": "RGBA",
+    "visible_bbox_xyxy": [
+      24,
+      24,
+      1405,
+      1550
+    ]
+  },
+  "contact_preview": {
+    "repo_path": "assets/design/plush-toys/plush-bear-01/cutout-v1/reading-bedtime-contacts.webp",
+    "sha256": "b31c54a769be8baa4df832c7b9b67169a728c6f6a553173aac8cd321ee93f931",
+    "bytes": 80150
+  },
+  "contacts": {
+    "source_crop_xyxy": [
+      279,
+      264,
+      1708,
+      1838
+    ],
+    "reading_source_xy": {
+      "side_of_belly": [
+        1455,
+        1480
+      ],
+      "lower_support": [
+        873,
+        1597
+      ]
+    },
+    "sleep_source_xy": {
+      "cheek_contact": [
+        1409,
+        749
+      ],
+      "blanket_edge": [
+        [
+          624,
+          1490
+        ],
+        [
+          885,
+          1456
+        ],
+        [
+          1130,
+          1436
+        ],
+        [
+          1470,
+          1458
+        ]
+      ],
+      "resting_side": [
+        1420,
+        1606
+      ]
+    }
+  },
+  "coordinates": "接触点采用 2048×2048 原画坐标。用于透明 PNG 时，x 减 279、y 减 264。建议坐高取现行规范 30～36 cm 范围，按场景做最后匹配。",
+  "method": "沿可见外轮廓引导分离，细绒边按原图近邻的前景和纸色估计透明度。脚掌边沿接地线收束，纸面和投影分离。主体完全不透明处保留原画像素，原 PNG 及生成记录仍用原件。"
+}
