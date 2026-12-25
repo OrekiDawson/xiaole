@@ -1,0 +1,25 @@
+{
+  "display_width_px": 960,
+  "images": {
+    "summer": {
+      "source": "wardrobe-summer/xiaole-wardrobe-summer-01.png",
+      "crop_xyxy": [55, 18, 1145, 1749]
+    },
+    "rain": {
+      "source": "wardrobe-rain/xiaole-wardrobe-rain-01.png",
+      "crop_xyxy": [50, 10, 1150, 1749]
+    },
+    "birthday": {
+      "source": "wardrobe-festival/xiaole-wardrobe-festival-03.png",
+      "crop_xyxy": [40, 18, 1140, 1749]
+    },
+    "school-summer-front": {
+      "source": "wardrobe-school/xiaole-school-summer-try-on-01.png",
+      "crop_xyxy": [0, 0, 1664, 2496]
+    },
+    "school-summer-back": {
+      "source": "wardrobe-school/xiaole-school-summer-back-try-on-03.png",
+      "crop_xyxy": [0, 0, 1664, 2496]
+    }
+  }
+}
