@@ -17,7 +17,7 @@ class KimiArenaTest(unittest.TestCase):
         self.prompt = "改动：修正护罩。\n保留：角色和车身。"
         ride = self.root / "创作归档/摇摇车"
         self.refs = [("edit", ride / "kiddie-ride-d2-original.png"),
-                     ("prop", ride / "kiddie-ride-d2-structure-r2.png")]
+                     ("prop", self.root / "技术资料/结构参考/摇摇车/kiddie-ride-d2-structure-r2.png")]
         self.endpoint = "https://kimiarena.com/v1/images/edits"
 
     def test_ark_default(self):

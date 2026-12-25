@@ -9,7 +9,7 @@ import runpy
 from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
-GEOMETRY = HERE.parent / "R2结构与关节校核"
+GEOMETRY = HERE.parents[2] / "技术资料/结构参考/摇摇车/R2结构与关节校核"
 R2 = runpy.run_path(str(GEOMETRY / "kiddie-ride-d2-perspective.py"))
 SOLVE, BODY = R2["R2"]["solve"], R2["R2"]["body"]
 A, O = R2["R2"]["A"], R2["R2"]["O"]

@@ -4,7 +4,7 @@
 
 - [原始回图](kiddie-ride-d2-gpt-image-local-01.png)保留原字节，[实际生成记录](kiddie-ride-d2-gpt-image-local-01.json)按 UTF-8 和 LF 归档。输入为 [Seedream 候选 02](../鲸鱼款早期骑乘02.png)、[正式角色原画 HEAD-ARK55-01](../../../角色原画/小乐全身正式原画.png)、[复合结构参考](../底盘局部补绘与遮罩/d2-edit-geometry-reference.png)。另见[提示词](../底盘局部补绘与遮罩/prompt.txt)及[离线预检记录](../底盘局部补绘与遮罩/offline-preflight.json)。
 - [全身](composite-review/d2-full.png)、[脸部](composite-review/d2-face.png)、[90dp 等效 1×](composite-review/d2-90dp-1x.png)及[车底特写](composite-review/d2-chassis.png)为试合成校样。按相同画框比例用 Lanczos 缩放至候选 02 的 1952×2080，再用[既有遮罩和脚本](../底盘局部补绘与遮罩/README.md)合成。允许范围外四通道逐像素一致；原始回图像素数少于候选 02，插值用于套框和检查。
-- 放大对照采用 [R2 几何审阅门槛](../底盘几何审阅要求.md)、[六视图与极位](../R2结构与关节校核/kiddie-ride-d2-perspective-review.png)和[关节与远侧舱剖示](../R2结构与关节校核/kiddie-ride-d2-joint-detail.png)。
+- 放大对照采用 [R2 几何审阅门槛](../../../技术资料/结构参考/摇摇车/底盘几何审阅要求.md)、[六视图与极位](../../../技术资料/结构参考/摇摇车/R2结构与关节校核/kiddie-ride-d2-perspective-review.png)和[关节与远侧舱剖示](../../../技术资料/结构参考/摇摇车/R2结构与关节校核/kiddie-ride-d2-joint-detail.png)。
 
 | 检查项 | 结果 | 实际所见 |
 | --- | --- | --- |

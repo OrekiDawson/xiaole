@@ -18,7 +18,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
-MASK_JSON = ROOT / "创作归档/生活场景/搭积木与木火车的桌椅木色/masks.json"
+MASK_JSON = ROOT / "技术资料/制作验证/搭积木与木火车的桌椅木色/masks.json"
 BASE_SIZE = (2368, 1776)
 
 

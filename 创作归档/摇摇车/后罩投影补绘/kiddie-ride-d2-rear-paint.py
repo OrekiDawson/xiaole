@@ -5,7 +5,7 @@ from pathlib import Path
 import runpy
 
 HERE = Path(__file__).resolve().parent
-R2 = runpy.run_path(str(HERE.parent / "R2结构与关节校核" / "kiddie-ride-d2-r2-geometry.py"))
+R2 = runpy.run_path(str(HERE.parents[2] / "技术资料/结构参考/摇摇车/R2结构与关节校核" / "kiddie-ride-d2-r2-geometry.py"))
 P, Q, ANGLE = R2["solve"](radians(30))
 O, A = R2["O"], R2["A"]
 

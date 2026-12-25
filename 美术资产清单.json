@@ -3,6 +3,14 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "CH-PROP-RIDE-WHALE-GOUACHE-01",
+      "path": "摇摇车/小乐坐鲸鱼摇摇车-水粉候选01.png",
+      "bytes": 5765738,
+      "sha256": "23edac0183a2e2c04d813808c32cf3426b983bd5826ceaeb3e592939d4cf0469",
+      "status": "鲸鱼款水粉骑乘候选，已实看可作分层画源，待正式定稿",
+      "note": "原字节取自 5263787bfbe4d4ec915b69548dfccf2ca3d0d768 的局部合成全幅，源画、提示词、生成记录及复算见 source/摇摇车/鲸鱼款分层画源/README.md。"
+    },
+    {
       "id": "WARDROBE-SCHOOL-REFERENCE-V2",
       "path": "技术资料/结构参考/衣柜/校园校服款式-02.png",
       "bytes": 132484,
@@ -117,7 +125,7 @@
     },
     {
       "id": "RIDE-D2-R2-01",
-      "path": "创作归档/摇摇车/kiddie-ride-d2-structure-r2.svg",
+      "path": "技术资料/结构参考/摇摇车/kiddie-ride-d2-structure-r2.svg",
       "bytes": 47459,
       "sha256": "e664f9ef2843410a010f96b59b3a02cf2572467cdf6ec3ed5a492e14d7c7bffe",
       "status": "示意结构基准（通过两位DeepSeek示意审阅；非制造图、非实物/安全验收）",
@@ -125,7 +133,7 @@
     },
     {
       "id": "RIDE-D2-R2-REVIEW-PNG",
-      "path": "创作归档/摇摇车/kiddie-ride-d2-structure-r2.png",
+      "path": "技术资料/结构参考/摇摇车/kiddie-ride-d2-structure-r2.png",
       "bytes": 239532,
       "sha256": "ad20d79c52233a2789c808e511b59cc50ae055c237b71a86e59252d7f23cd6a4",
       "status": "R2 的渲染审阅预览（派生文件，非结构源）",
@@ -265,7 +273,7 @@
     },
     {
       "id": "CH-PROP-C2-ORIGINAL-01",
-      "path": "创作归档/摇摇车/kiddie-ride-c2-original.png",
+      "path": "摇摇车/海蓝鲸鱼摇摇车-C2候选.png",
       "bytes": 2547474,
       "sha256": "4451097eea14162fbed6d4355da37741b8feaeacd0f229e43f77b9c382c68f6d",
       "status": "C2 海蓝绘本方向原始高清候选（保留，未作为当前正式身份基准）",
@@ -309,7 +317,7 @@
     },
     {
       "id": "EXP-D2R2-GUIDE-02",
-      "path": "创作归档/摇摇车/鲸鱼款底盘补绘对照02.png",
+      "path": "技术资料/结构参考/摇摇车/鲸鱼款底盘补绘对照02.png",
       "bytes": 460498,
       "sha256": "91c35b88c91372fdef911711cd99acc8fb9164cffa760cf0e39be4f2a278ad4b",
       "status": "D2 底盘局部补绘对照修订版（当前采用；非候选、非验收、不替换 R2）",
@@ -318,14 +326,14 @@
     {
       "id": "EXP-D2R2-REVIEW-MOBILE-01",
       "path": "创作归档/摇摇车/鲸鱼款局部编辑手机复核.md",
-      "bytes": 2386,
-      "sha256": "4fbc597f7a8d8c851214e2095a61b163d132194bcf5b077d2f0ab1f2dcc8b9c0",
+      "bytes": 2470,
+      "sha256": "02c22ecf8a3a335c0844a6249584dffa84b8fefba1bcc8ad8fa4a2c7cf2138f0",
       "status": "手机侧 KimiArena 单次编辑复核记录（静态机械未通过；与桌面结论一致）",
       "note": "手机Codex复核0eaaf5c的1215×1295编辑样张：接口返回与乘坐动作/外壳PASS，前铰、后驱和防护罩FAIL，角色仍未达定稿要求，身高比例与DSH Go实机NOT RUN；未另发API请求。主分支合并 2465b14，独立分支提交 626c9f6。"
     },
     {
       "id": "EXP-D2GEOM-REF-01",
-      "path": "创作归档/摇摇车/R2结构与关节校核/kiddie-ride-d2-perspective-reference.png",
+      "path": "技术资料/结构参考/摇摇车/R2结构与关节校核/kiddie-ride-d2-perspective-reference.png",
       "bytes": 9010,
       "sha256": "e193713b008adabbfcbafd99e8a667e05047ba48cbb6712e38cf32dbb93b95e8",
       "status": "D2 车底三维透视参考（近似候选02机位，850×370；几何参考，非成品、非放行）",
@@ -333,7 +341,7 @@
     },
     {
       "id": "EXP-D2GEOM-REVIEW-01",
-      "path": "创作归档/摇摇车/R2结构与关节校核/kiddie-ride-d2-perspective-review.png",
+      "path": "技术资料/结构参考/摇摇车/R2结构与关节校核/kiddie-ride-d2-perspective-review.png",
       "bytes": 72291,
       "sha256": "75bb1611bd96eaef4affb7e35d659f6dcea198613b0ef8e130cc25f0e61fe064",
       "status": "D2 车底透视与整周运动几何审阅校样（六视图；通过几何参考审阅，非成品）",
@@ -341,7 +349,7 @@
     },
     {
       "id": "EXP-D2GEOM-JOINT-01",
-      "path": "创作归档/摇摇车/R2结构与关节校核/kiddie-ride-d2-joint-detail.png",
+      "path": "技术资料/结构参考/摇摇车/R2结构与关节校核/kiddie-ride-d2-joint-detail.png",
       "bytes": 94727,
       "sha256": "686af729e5019d725b822b64621669578db95283ab2fc1fe2e18ae4fe527bbbf",
       "status": "D2 车底局部放大剖示（Q 双叉耳与远侧驱动舱；补充几何参考，非成品）",
@@ -718,7 +726,7 @@
     },
     {
       "id": "BASE-BGPROP-MEASURE-01",
-      "path": "创作归档/生活场景/暖米白背景取样.json",
+      "path": "技术资料/制作验证/暖米白背景取样.json",
       "bytes": 17918,
       "sha256": "b4853e8c6bc2272cd36d581615361c7cd27c9e676c2fe7e077c215b1be014f8b",
       "status": "场景背景四角取样与纸面测量原始数据（参考）",
@@ -726,7 +734,7 @@
     },
     {
       "id": "REV-FURN-CONSISTENCY-COMPARE-01",
-      "path": "创作归档/生活场景/搭积木与木火车的桌椅木色/wood-consistency-compare.webp",
+      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/wood-consistency-compare.webp",
       "bytes": 191732,
       "sha256": "a42479e1bd9f272c004f8c075f9f447647939f36e98e6f6f84e5bf44e533a64f",
       "status": "搭积木与木火车桌椅材质对照审阅图（检查证据，非修订图）",
@@ -734,7 +742,7 @@
     },
     {
       "id": "REV-FURN-PALETTE-01",
-      "path": "创作归档/生活场景/搭积木与木火车的桌椅木色/wood-palette.webp",
+      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/wood-palette.webp",
       "bytes": 42674,
       "sha256": "06b4b00b13bf7a549b438e8e28599146574129b5d25f34512cfa2348a622e81f",
       "status": "道具与家具共用木材色板色卡（检查证据）",
@@ -742,7 +750,7 @@
     },
     {
       "id": "REV-FURN-BLOCKS-MASK-01",
-      "path": "创作归档/生活场景/搭积木与木火车的桌椅木色/blocks-furniture-mask.png",
+      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/blocks-furniture-mask.png",
       "bytes": 8872,
       "sha256": "05b6b213f9966bfa0319afcebfb09d3df1876545f759db8a3912b9a0c80d083f",
       "status": "搭积木家具局部编辑允许/保护掩膜（白色允许，2368×1776 L；非修订图）",
@@ -750,7 +758,7 @@
     },
     {
       "id": "REV-FURN-TRAIN-MASK-01",
-      "path": "创作归档/生活场景/搭积木与木火车的桌椅木色/train-furniture-mask.png",
+      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/train-furniture-mask.png",
       "bytes": 9342,
       "sha256": "92b909bd46ef83328f8b8d0f66a26c0ecf9bf8c1bd1229f4edfe52fe51b49d99",
       "status": "木火车家具局部编辑允许/保护掩膜（白色允许，2368×1776 L；非修订图）",
@@ -758,7 +766,7 @@
     },
     {
       "id": "REV-FURN-BLOCKS-PREVIEW-01",
-      "path": "创作归档/生活场景/搭积木与木火车的桌椅木色/blocks-mask-preview.webp",
+      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/blocks-mask-preview.webp",
       "bytes": 252400,
       "sha256": "41cf7e781e3836c1791039a3cf86a46f0c5b63af1c78f333323e49e68ec99280",
       "status": "搭积木家具掩膜叠加预览（绿色允许、红色多边形保护；检查证据）",
@@ -766,7 +774,7 @@
     },
     {
       "id": "REV-FURN-TRAIN-PREVIEW-01",
-      "path": "创作归档/生活场景/搭积木与木火车的桌椅木色/train-mask-preview.webp",
+      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/train-mask-preview.webp",
       "bytes": 306542,
       "sha256": "d9a35b360f06dc874df6f09a47aa44426d7d0b0dff73dad159a27fc44f637c67",
       "status": "木火车家具掩膜叠加预览（绿色允许、红色多边形保护；检查证据）",
@@ -774,7 +782,7 @@
     },
     {
       "id": "REV-FURN-MASKS-01",
-      "path": "创作归档/生活场景/搭积木与木火车的桌椅木色/masks.json",
+      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/masks.json",
       "bytes": 7705,
       "sha256": "fbdb03259f06918d3f03570ee5b90d4d88ba0709841482000907be9b5db90a5f",
       "status": "搭积木与木火车家具局部编辑多边形与道具层保护清单（参考数据）",
@@ -782,7 +790,7 @@
     },
     {
       "id": "REV-FURN-MEASURE-01",
-      "path": "创作归档/生活场景/搭积木与木火车的桌椅木色/wood-measurements.json",
+      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/wood-measurements.json",
       "bytes": 2337,
       "sha256": "05878f5d90f7c26a1bddc6bfda36ad267ff7d2e3aac10801f9b295a7ae4fdbdf",
       "status": "搭积木与木火车木材取样色和纹理对比测量数据（参考）",
@@ -790,7 +798,7 @@
     },
     {
       "id": "EXP-R3SWING-08-GIF",
-      "path": "创作归档/摇摇车/R3三档摆幅对照/review/ride-swing-r3-8.gif",
+      "path": "技术资料/结构参考/摇摇车/R3三档摆幅对照/review/ride-swing-r3-8.gif",
       "bytes": 267618,
       "sha256": "53450aafadaff4812c784ad73cef2a28597ef66d6f19825836e2cb5e03565126",
       "status": "摇摇车 R3 ±8° 完整动态预览 GIF（机构示意候选，首推幅度；待用户动态预览确认）",
@@ -798,7 +806,7 @@
     },
     {
       "id": "EXP-R3SWING-10-GIF",
-      "path": "创作归档/摇摇车/R3三档摆幅对照/review/ride-swing-r3-10.gif",
+      "path": "技术资料/结构参考/摇摇车/R3三档摆幅对照/review/ride-swing-r3-10.gif",
       "bytes": 281551,
       "sha256": "ddd6aab7dbe03d9bbdbc5c6c60c256f2d28f5583ab5bd80b7c5aef8277509bad",
       "status": "摇摇车 R3 ±10° 完整动态预览 GIF（备选幅度候选；待用户确认）",
@@ -806,7 +814,7 @@
     },
     {
       "id": "EXP-R3SWING-12-GIF",
-      "path": "创作归档/摇摇车/R3三档摆幅对照/review/ride-swing-r3-12.gif",
+      "path": "技术资料/结构参考/摇摇车/R3三档摆幅对照/review/ride-swing-r3-12.gif",
       "bytes": 295469,
       "sha256": "3a69ea964ca7b722a0c88b688d982c072c5aedd1c19cbd00be3cf8334d833cf3",
       "status": "摇摇车 R3 ±12° 完整动态预览 GIF（不推荐按现有机构族使用）",
@@ -814,7 +822,7 @@
     },
     {
       "id": "EXP-R3SWING-COMPARE-GIF",
-      "path": "创作归档/摇摇车/R3三档摆幅对照/review/ride-swing-r3-compare.gif",
+      "path": "技术资料/结构参考/摇摇车/R3三档摆幅对照/review/ride-swing-r3-compare.gif",
       "bytes": 249161,
       "sha256": "d659518810e181a3d6f57ed34721cf232b026a75f6d265476828babd70f86c2a",
       "status": "摇摇车 R3 ±8°/±10°/±12° 并排动态对照 GIF（稳定段2.4s循环）",
@@ -822,7 +830,7 @@
     },
     {
       "id": "EXP-R3SWING-COMPARE-PNG",
-      "path": "创作归档/摇摇车/R3三档摆幅对照/review/ride-swing-r3-compare.png",
+      "path": "技术资料/结构参考/摇摇车/R3三档摆幅对照/review/ride-swing-r3-compare.png",
       "bytes": 64247,
       "sha256": "65f3ccc7548a5deed34d23c46d1607fdec303ce1504e105e3241ba3620bec34c",
       "status": "摇摇车 R3 三档极位对照图（车尾最低/中立/最高，9格静帧）",
@@ -830,7 +838,7 @@
     },
     {
       "id": "EXP-R3SWING-PARAMS-01",
-      "path": "创作归档/摇摇车/R3三档摆幅对照/ride-swing-r3-params.json",
+      "path": "技术资料/结构参考/摇摇车/R3三档摆幅对照/ride-swing-r3-params.json",
       "bytes": 7628,
       "sha256": "407f92c696cb17c66a267c68cdd053b4683110c38b3284e0e75d351cc58fe1fd",
       "status": "摇摇车 R3 三档候选参数与1440相位整周检查 JSON（参考数据）",
@@ -862,7 +870,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-PARAMS-01",
-      "path": "创作归档/儿童乐园/蹦床/trampoline-motion-params.json",
+      "path": "技术资料/结构参考/儿童乐园/蹦床图板复算/trampoline-motion-params.json",
       "bytes": 1445,
       "sha256": "660530f63b204f2dd72ef9ceb5fdf51a526a1f5103cee64d64f8a37ad545939f",
       "status": "蹦床场景尺寸与动作示意参数 JSON（参考数据）",
@@ -886,7 +894,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-PARAMS-01",
-      "path": "创作归档/儿童乐园/滑板车/kick-scooter-motion-params.json",
+      "path": "技术资料/结构参考/儿童乐园/滑板车图板复算/kick-scooter-motion-params.json",
       "bytes": 3096,
       "sha256": "098cbe6540b9a18e699ea9b940d93f280f5aa29c6be0356b8612c112a6f68421",
       "status": "滑板车完整位移与原地循环运动参数 JSON（参考数据）",
@@ -902,7 +910,7 @@
     },
     {
       "id": "BASE-ROCKHORSE-CAROUSEL-PARAMS-01",
-      "path": "创作归档/儿童乐园/摇木马与旋转木马/params.json",
+      "path": "技术资料/结构参考/儿童乐园/摇木马与旋转木马图板复算/params.json",
       "bytes": 1038,
       "sha256": "a574c17dc1e8f54bec4bdb21e4e68d9b1b5f1ad09aa5119a3043e23a950e1802",
       "status": "摇木马与旋转木马尺寸、运动与结构区分参数 JSON（参考数据）",
@@ -1136,7 +1144,7 @@
     },
     {
       "id": "BASE-BODYPROP-MEASURE-01",
-      "path": "创作归档/角色与体态/正式全身比例测量.json",
+      "path": "技术资料/结构参考/正式全身比例测量.json",
       "bytes": 1777,
       "sha256": "5b41255e30136e75c9eb3114b198c3c2d421da5f993b08172dbd2483adcc1c9f",
       "status": "正式全身比例基准测量记录（正式原画像素坐标、口径、头身比与说明；现行角色设定11岁/145cm）",
