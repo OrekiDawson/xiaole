@@ -914,6 +914,46 @@
       "sha256": "5f358576e068d5f33566d4a7e268843bcf2ca5af11caedb0390d8fc365980f2a",
       "status": "学习与校园生活43个场景及尺度/动作/分工参数 JSON（参考数据）",
       "note": "15,524 B；约11岁/140cm学习认知定位独立于外貌与娱乐兴趣、家具道具尺寸、43个场景、首批五景、动作节奏、Live2D/像素建议、命名与边界。听雨核对JSON可解析；生成脚本 make_learning_life_reference.py（Pillow，py_compile通过）可复算，未覆盖提交输出。仅基准示意，无正式原画/分层/Live2D/像素，正式客户端NOT RUN。"
+    },
+    {
+      "id": "CH-TRAMPOLINE-SCENE-01",
+      "path": "assets/design/character-proposals/2026-12-25-trampoline/xiaojingtong-trampoline-01.png",
+      "bytes": 6155613,
+      "sha256": "9e5ed1430763d57d8f678221abe37fd3cc83309b619d8c63319ed31b414b6d11",
+      "status": "蹦床绘本候选 01 · 完整场景（待独立审阅）",
+      "note": "1664×2496 PNG。以 HEAD-ARK55-01 与蹦床比例图作参考。原图旁保留生成记录，画面对应的接触与运动说明见同目录 README。"
+    },
+    {
+      "id": "CH-TRAMPOLINE-CROUCH-01",
+      "path": "assets/design/character-proposals/2026-12-25-trampoline/xiaojingtong-trampoline-01-crouch.png",
+      "bytes": 5863807,
+      "sha256": "4ec9bca37e950751861bcdf76197c05989d37b01b8883db6c4e91fb0541973b6",
+      "status": "蹦床绘本候选 01 · 屈膝下沉（待独立审阅）",
+      "note": "1664×2496 PNG。以 HEAD-ARK55-01 与蹦床比例图作参考。原图旁保留生成记录，画面对应的接触与运动说明见同目录 README。"
+    },
+    {
+      "id": "CH-TRAMPOLINE-TAKEOFF-01",
+      "path": "assets/design/character-proposals/2026-12-25-trampoline/xiaojingtong-trampoline-01-takeoff.png",
+      "bytes": 5862214,
+      "sha256": "1f80b5b5622a6f7bdd48fe9375548fa4341a5f45e7e2375bd39face7f8674c53",
+      "status": "蹦床绘本候选 01 · 蹬伸离床（待独立审阅）",
+      "note": "1664×2496 PNG。以 HEAD-ARK55-01 与蹦床比例图作参考。原图旁保留生成记录，画面对应的接触与运动说明见同目录 README。"
+    },
+    {
+      "id": "CH-TRAMPOLINE-APEX-01",
+      "path": "assets/design/character-proposals/2026-12-25-trampoline/xiaojingtong-trampoline-01-apex.png",
+      "bytes": 5827642,
+      "sha256": "869e3fd398e1fb4bb3f41dd96b54438bc0532870a06c13fbc6d5db274b587d3b",
+      "status": "蹦床绘本候选 01 · 腾空顶点（待独立审阅）",
+      "note": "1664×2496 PNG。以 HEAD-ARK55-01 与蹦床比例图作参考。原图旁保留生成记录，画面对应的接触与运动说明见同目录 README。"
+    },
+    {
+      "id": "CH-TRAMPOLINE-LANDING-01",
+      "path": "assets/design/character-proposals/2026-12-25-trampoline/xiaojingtong-trampoline-01-landing.png",
+      "bytes": 5939014,
+      "sha256": "e19f5a5553d3058fd7e24b756bccab33fcf7384541c499877f8e81a5913ecde7",
+      "status": "蹦床绘本候选 01 · 落床缓冲（待独立审阅）",
+      "note": "1664×2496 PNG。以 HEAD-ARK55-01 与蹦床比例图作参考。原图旁保留生成记录，画面对应的接触与运动说明见同目录 README。"
     }
   ],
   "baselines": [

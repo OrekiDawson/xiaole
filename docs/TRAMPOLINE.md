@@ -83,6 +83,7 @@
 - 保留原图、提示词、参考图、生成记录、分层源、预览 GIF 和哈希；旧版本不覆盖。未通过审阅的候选标明“候选/未通过”，不进入正式展示。
 - 交付顺序与责任：手机 Codex `tvxgcp` 先出绘本原画和关键姿势；DeepSeek 实看并检查审美/运动/比例；通过后笔记本 Codex `tdojo8` 做分层、接触锚点、跳布形变和循环；Live2D/像素按成熟度另立或接续。README 展示图由手机 Codex 主笔决定，发布由主分支负责人统筹。
 - 当前 DeepSeek 参考：[比例与部件参考](../assets/design/baselines/trampoline/trampoline-scale-reference.png)、[动作示意 GIF](../assets/design/baselines/trampoline/trampoline-motion-guide.gif)、[六相位对照](../assets/design/baselines/trampoline/trampoline-motion-phases.png)、[动作参数 JSON](../assets/design/baselines/trampoline/trampoline-motion-params.json)。这些是 DeepSeek 的动作/比例示意，不是最终美术稿，也不替代 GPT 的原画与关键帧。
+- 绘本制作候选见[原画与四张定帧](../assets/design/character-proposals/2026-12-25-trampoline/README.md)，随图保留生成记录及审阅对照，供分层和接触校样取样。
 
 ## 八、资料依据与边界
 

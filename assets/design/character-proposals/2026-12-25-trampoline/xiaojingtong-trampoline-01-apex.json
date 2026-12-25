@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T06:33:19.375327+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：道具结构参考。\n图 3：局部编辑目标。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n单张竖版儿童绘本，编辑蹦床成图中的人物跳高位置。保留完整构图和原始机位，HEAD-ARK55-01 仍是唯一人物身份基准，工程图仅供结构参考。\n改动：这是 0.49 秒跳跃顶点，孩子身体和鞋相对于暖纸面的蹦床成图整体向画面上方约 115 像素（全高 2496 像素），保持同一空间站位，不放大人物。让两只鞋在顶点与青绿跳布之间留出一眼可见、约 35 厘米、约一只小腿长的空气间隙；鞋子和袜子始终相连。头顶仍低于蹦床顶环，双臂向外微张，双膝轻收，脚不过度往后勾，轻轻张嘴笑。手指和衣摆用现有柔和笔触，脚下柔影仍留在青绿布面，不能随人物一起升空。跳布中心已回到接近水平。画面仅一个孩子、一个蹦床。\n保留：底稿的全部固定外框、浅色前网和后网、立柱、顶环、拉链门、蓝边米白护垫、小鲸尾、所有可见支脚、软投影和暖米白水粉纸面。保留小鲸童像正式原画的黑发呆毛、脸型五官、蓝白运动服、鲸鱼胸章、深蓝短裤、条纹袜与运动鞋。小鲸童脸和两只鞋都看得清。保持同机位、比例、留白与 1664×2496，不添加字、其他道具和人物。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "prop",
+      "filename": "trampoline-scale-reference.png",
+      "repo_path": "assets/design/baselines/trampoline/trampoline-scale-reference.png",
+      "sha256": "2a22e694853f16c5f9767a6942d8b077137bc47118cc0b5b3f887c8e84b0c0a6",
+      "bytes": 101998
+    },
+    {
+      "role": "edit",
+      "filename": "xiaojingtong-trampoline-01.png",
+      "repo_path": "tmp/seedream/xiaojingtong-trampoline-01.png",
+      "sha256": "9e5ed1430763d57d8f678221abe37fd3cc83309b619d8c63319ed31b414b6d11",
+      "bytes": 6155613
+    }
+  ],
+  "output": {
+    "filename": "xiaojingtong-trampoline-01-apex.png",
+    "bytes": 5827642,
+    "width": 1664,
+    "height": 2496,
+    "sha256": "869e3fd398e1fb4bb3f41dd96b54438bc0532870a06c13fbc6d5db274b587d3b"
+  }
+}

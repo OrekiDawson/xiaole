@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T06:27:35.347659+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：道具结构参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n为小鲸童的绘本画一张单幅竖版水粉插画。第 1 张图是唯一人物身份和衣着依据，第 2 张图只供蹦床的结构和相对尺度参考，忽略示意的人脸、文字、尺寸箭头和线条风格。\n改动：把图 1 的场景换成一张室内圆形儿童蹦床。画孩子在中间欢快弹到最高点的一刹。双臂自然张开略低于肩，手肘放松，双膝稍弯且双脚接近同高。两只鞋穿在脚上，与袜口连贯，鞋底与平衡后的跳布之间看得见一小段空隙，约 35 厘米的轻跳。孩子身高 140 厘米，蹦床外径约 152 厘米，跳布离地约 45 厘米，围网自床面起约 180 厘米，头顶仍留在顶环下。用固定三分之四正视机位，床体居中，完整画出顶部软包圆环、圆形米白护垫和蓝滚边、青绿跳布、六条支撑腿、六根围网立柱及一侧拉链门。弹簧都在护垫下。后网清楚，前网轻浅、半透明，门拉链与前侧立柱避开脸和双脚。护垫正前方只加一个小鲸鱼尾纹。孩子、鞋、顶环和所有落地支脚四周留白。用暖米白纸面底色 #F1E8DC、均匀柔光、冷灰蓝软影、细纸纹和温柔的水粉叠色。单画面，不画边框、字、标尺和分镜格，不加旁人、家具和其他玩具。\n保留：图 1 小鲸童原有黑短发和小呆毛、圆润脸颊、眉眼与鼻嘴比例、140 厘米的自然体态、蓝白运动夹克、鲸鱼徽章、深蓝短裤、条纹袜与蓝白运动鞋。服装下摆和呆毛轻轻随动，神情自然开心；不放大头眼、不换脸、不换衣。整幅保持原创儿童绘本水粉质感，护垫与金属架用柔边色块，小面积短笔触表现磨砂织物，避免塑料反光。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "prop",
+      "filename": "trampoline-scale-reference.png",
+      "repo_path": "assets/design/baselines/trampoline/trampoline-scale-reference.png",
+      "sha256": "2a22e694853f16c5f9767a6942d8b077137bc47118cc0b5b3f887c8e84b0c0a6",
+      "bytes": 101998
+    }
+  ],
+  "output": {
+    "filename": "xiaojingtong-trampoline-01.png",
+    "bytes": 6155613,
+    "width": 1664,
+    "height": 2496,
+    "sha256": "9e5ed1430763d57d8f678221abe37fd3cc83309b619d8c63319ed31b414b6d11"
+  }
+}

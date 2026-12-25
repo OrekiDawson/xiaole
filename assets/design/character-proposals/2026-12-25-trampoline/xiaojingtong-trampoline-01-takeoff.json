@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T06:31:05.749856+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "arkruntime",
+    "version": "0.30.0"
+  },
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "prompt": "图 1：唯一正式角色身份与绘本画风基准。\n图 2：道具结构参考。\n图 3：局部编辑目标。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 1 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n给同一幅儿童绘本水粉场景制作一张接续姿势定帧。只输出和参考图中完成图完全同机位、同画幅（1664×2496）的单张全幅成图。人物身份只参考 HEAD-ARK55-01。以暖纸面蹦床成图为编辑底稿，设备示意图只供比例核对。用底稿原有的笔触和明暗。\n改动：约 0.22 秒，刚蹬伸离开跳布。保持床中央、原朝向和原透视。腿由屈转伸，双膝略弯而非锁死，身体比蓄力直，手臂刚摆到身体两侧偏前，手肘自然微弯。两鞋的鞋底与布面只有一小条可见间隙（刚离床，明显小于原图跳至最高点的距离），两个脚尖均朝前。跳布中心刚回到基本水平，落影留在脚下，嘴角轻轻上扬。\n保留：原图纸面、所有固定蹦床部件、顶环、六根立柱、外围护垫、鲸尾装饰、拉链、网线的前后遮挡、支撑腿、地面影、机位和全幅构图。只改中央人物、跳布中心和人物落影。保持小鲸童黑短发小呆毛、脸颊、眉眼、自然头身、蓝白运动夹克、鲸鱼胸章、深蓝短裤、条纹袜、蓝白运动鞋。两只鞋一直穿在脚上，围网前线淡、避开脸和脚。避免空翻、越出围网、鞋袜错位、两帧同画或任何文字。",
+    "size": "2K",
+    "response_format": "b64_json",
+    "output_format": "png"
+  },
+  "references": [
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "prop",
+      "filename": "trampoline-scale-reference.png",
+      "repo_path": "assets/design/baselines/trampoline/trampoline-scale-reference.png",
+      "sha256": "2a22e694853f16c5f9767a6942d8b077137bc47118cc0b5b3f887c8e84b0c0a6",
+      "bytes": 101998
+    },
+    {
+      "role": "edit",
+      "filename": "xiaojingtong-trampoline-01.png",
+      "repo_path": "tmp/seedream/xiaojingtong-trampoline-01.png",
+      "sha256": "9e5ed1430763d57d8f678221abe37fd3cc83309b619d8c63319ed31b414b6d11",
+      "bytes": 6155613
+    }
+  ],
+  "output": {
+    "filename": "xiaojingtong-trampoline-01-takeoff.png",
+    "bytes": 5862214,
+    "width": 1664,
+    "height": 2496,
+    "sha256": "1f80b5b5622a6f7bdd48fe9375548fa4341a5f45e7e2375bd39face7f8674c53"
+  }
+}
