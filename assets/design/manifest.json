@@ -427,6 +427,70 @@
       "note": "显示正式回图整幅上两块粉色允许区仅位于车底前A与后驱动舱；脸部、衣服、尾鳍与背景标识均未覆盖。缩略图只作审阅，最终合成画幅为1952×2080；无新回图。"
     },
     {
+      "id": "EXP-D2CR-RAW-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/kiddie-ride-d2-chassis-refine-01.png",
+      "bytes": 2580125,
+      "sha256": "a4f824d7295aa45725cae633e139a6a933f458f6260edbb263ca60946c25b5fb",
+      "status": "D2 第二次前后分区正式 GPT Image 2 原始回图（1971×798 裁片；中间候选，静态机械未通过、非定稿）",
+      "note": "1971×798 RGB PNG，2,580,125 B，SHA-256 见上。实际请求记录 3,358 B、SHA-256 f19e729978fbb4e90d815473dc995308640af1f16897b540b18d6c24405c9cf8，created_at_utc 2026-12-25T00:48:10Z；KimiArena /images/edits、gpt-image-2、quality=high、size=auto、n=1、PNG；三参考为 edit=prep target（4aa773b9…5f24）、identity=HEAD-ARK55-01（1c9c83ee…7beeb）、prop=d2-edit-geometry-reference（de7e9e19…d1062），实际JSON prompt 含归档提示词正文（444字符，外层有参考用途说明共630字符）。听雨实际打开原图并放大前A、Q、盘/轴、齿轮箱、紫裙：前A由近水平改为远左上/近右下的斜向排布，一根银轴贯穿两座且两端露出，两只绿色套筒各自接绿色吊架，前A画法有实质改善（仍待与后部O/P/Q共用透视方向核对）；Q双耳与销更清楚但橙杆仍跨固定窗框左缘；橙杆端销与盘面另一圆点分离，O/P谁是盘心/偏心仍不能由轴与盘同时证实；电机、减速箱仍完整显露于近侧观察窗内，远壁收口与座圈未证；紫裙仍与窗框叠压/无清楚净开口与间隙。合成接缝与保护区另见 EXP-D2CR-COMPOSITE-01。原图只作候选对照，静态机械不通过、非定稿或正式发布稿；本轮第二次正式请求已用，停止同构图重复生成。电脑Codex分支 art/desktop-kiddie-ride-d2-chassis-refine 提交 bd9e03f，听雨合入 master f679c70。"
+    },
+    {
+      "id": "EXP-D2CR-ALIGNED-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/kiddie-ride-d2-chassis-refine-01-aligned.png",
+      "bytes": 1464063,
+      "sha256": "2933d038948ff754082af24bca1a59c5da2ba604c73e58089147539b03066cf6",
+      "status": "D2 第二次回图的套框裁片（1432×580 RGBA；派生套准文件，不是原始回图）",
+      "note": "由 raw 1971×798 Lanczos 等比缩放至原裁片1432×580，alpha全255；听雨独立比对与 raw.resize((1432,580), LANCZOS) 逐像素一致。放大原图已归档，不允许将套框降采样稿冒充原始回图；无新增生成。"
+    },
+    {
+      "id": "EXP-D2CR-COMPOSITE-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/review/kiddie-ride-d2-chassis-refine-full.png",
+      "bytes": 5578328,
+      "sha256": "17d041b935f55282d499a5b8a977d4fd169ffe0e5ed15ca30b1892ce39f5f6fc",
+      "status": "D2 第二次回图的局部合成校样全幅（1952×2080 RGBA，保护区保持；仍为中间候选，静态未通过、非定稿）",
+      "note": "1952×2080 RGBA，alpha全255。以正式第一次回图的1952×2080套准合成稿（SHA 85471e0c…5e43a）为底，将 aligned 裁片用新版 compose-chassis-refine.py（新增--repair-front-seam）按CROP(448,1096)贴回。听雨独立重算新 envelope/mask：envelope 414,856允许像素，保护区3,645,304像素对底图RGBA四通道零差异；新增窄条修复 rect(958,1341,995,1640)带来8,976允许像素，全部落在旧版全幅允许区 envelope 内；独立重建合成稿与提交full逐像素一致。接缝窄条在特写可见连续性改善，脸仍是候选02原裁切（SHA24bdb3e3…176594）。视觉结论：前A（斜轴/两座/两套筒/两吊架）有实质改善；后Q/P/远侧舱座圈/紫裙净空未证且橙杆跨窗框，整图静态机械不通过、不能作高清定稿或发布；停止同构图重复生成。配套车底特写/脸/90dp见 EXP-D2CR-CHASSIS-01、...-FACE-01、...-90DP-01，接缝遮罩见 ...-SEAM-ENVELOPE-01/MASK-01。分支 bd9e03f，合并 f679c70。"
+    },
+    {
+      "id": "EXP-D2CR-CHASSIS-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/review/kiddie-ride-d2-chassis-refine-chassis.png",
+      "bytes": 1360315,
+      "sha256": "2078c516d6a1a0ab7f7779db02e0841b08e93bbe7bf2e75bf7e8ea8fc5c11636",
+      "status": "D2 第二次回图合成稿的车底特写（1432×580；审阅校样，非通过稿）",
+      "note": "听雨实际打开并放大：前A两固定座沿景深斜向、一根贯穿横轴两端露出、两处绿色活动套筒与两吊架清晰，是本轮最实质的改进；Q双耳和销端更清楚但橙杆仍压/跨过固定窗框左缘；O/P仍无法同时证实盘心与偏心销；电机/减速箱仍在近窗内、远壁座圈/收口未证；紫裙仍像叠在窗框内的装饰片，净开口/间隙未证。车壳下缘/底座局部仍可见笔触差异。只作候选对照，静态不通过。"
+    },
+    {
+      "id": "EXP-D2CR-FACE-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/review/kiddie-ride-d2-chassis-refine-face.png",
+      "bytes": 262018,
+      "sha256": "24bdb3e393b5fbb3fa2bb3ec34a052e82340858128ec37820663a6624b176594",
+      "status": "D2 第二次回图合成稿的脸部校样（位于保护区，与候选02原裁切逐字节一致）",
+      "note": "420×410 RGBA；脸部未在本轮允许区内，合成后保持候选02既有头部。只能说明角色脸部未被改动，不能据此宣称头部笔触/画风已对齐 HEAD-ARK55-01，也不是新脸稿。"
+    },
+    {
+      "id": "EXP-D2CR-90DP-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/review/kiddie-ride-d2-chassis-refine-90dp-1x.png",
+      "bytes": 16733,
+      "sha256": "c8db9c68f8f8bc1c741119daf48a58f9b3d9a11f29b415239998e8607038491c",
+      "status": "D2 第二次回图合成稿的90dp等效缩放校样（非客户端实机）",
+      "note": "90×90 RGBA；仅观察小尺寸轮廓/配色可辨性，不能替代 DSH Go 正式客户端验收，也不掩盖全幅机械未通过。"
+    },
+    {
+      "id": "EXP-D2CR-SEAM-ENVELOPE-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/seam-mask/kiddie-ride-d2-chassis-refine-envelope.png",
+      "bytes": 6378,
+      "sha256": "45f739fbbb5312ea211b6d6f1e80535984c6de38576c919045780f8765e2e405",
+      "status": "D2 第二次回图合成用全幅允许区（含旧允许区内的前支承窄条接缝修补；派生遮罩）",
+      "note": "1952×2080 L。相对发图前 prep envelope 仅新增 rect(958,1341,995,1640) 与旧允许区的交集（8,976个新允许像素，全部在旧 envelope 内）；听雨重算与文件逐字节一致，并核对面积414,856允许、3,645,304保护像素RGBA不变。修补针对回图近侧支承跨过原两块遮罩之间窄缝；只在本轮旧允许区内，不改角色/保护对象。虽然保护计数通过，不意味着机械或美术通过。"
+    },
+    {
+      "id": "EXP-D2CR-SEAM-MASK-01",
+      "path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-chassis-refine/seam-mask/kiddie-ride-d2-chassis-refine-mask.png",
+      "bytes": 6406,
+      "sha256": "2a8baf47ed6f2f62592f75a4c6957d420ba20f3c776e3d13e7484c6aca08248c",
+      "status": "D2 第二次回图合成用软边alpha遮罩（1432×580，含前端窄条修补）",
+      "note": "L 1432×580，听雨按新版 compose-chassis-refine.py 的 masks(..., repair_front_seam=True) 重算与文件逐字节一致；同目录粉红预览 1,159,993 B/SHA303264af…0419。仅用于局部合成与复验，不是新回图/通过稿。"
+    },
+    {
       "id": "EXP-GPTIMG-01",
       "path": "assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/kiddie-ride-d2-kimiarena-gpt-image-edit-probe-01.png",
       "bytes": 2070205,
