@@ -101,7 +101,7 @@
     },
     {
       "id": "CH-PROP-C2-REVIEW-01",
-      "path": "assets/design/制作归档/评审记录/2026-12-25-c2-d-review-board.webp",
+      "path": "assets/design/制作归档/儿童乐园/摇摇车/C2与D旧稿拼版.webp",
       "bytes": 22780,
       "sha256": "2a8df118a9884dd669f4852cdfb0473b6762354a6e03d3616d182b540a8b596a",
       "status": "审阅副本（C2 绘本方向候选；非正式基准）",
@@ -109,7 +109,7 @@
     },
     {
       "id": "CH-PROP-D2-REVIEW-01",
-      "path": "assets/design/制作归档/评审记录/2026-12-25-d2-cel-review.webp",
+      "path": "assets/design/制作归档/儿童乐园/摇摇车/D2旧稿审阅.webp",
       "bytes": 18868,
       "sha256": "13e9d1c20c5339b6e388ddea6314cda0eaf2fb57ba7f25247839abcec273101d",
       "status": "已被替代（D2 旧稿；角色美术/配色保留作重修参考）",
@@ -718,7 +718,7 @@
     },
     {
       "id": "BASE-BGPROP-MEASURE-01",
-      "path": "assets/design/制作归档/生活场景/background-measurements.json",
+      "path": "assets/design/制作归档/生活场景/暖米白背景取样.json",
       "bytes": 17918,
       "sha256": "b4853e8c6bc2272cd36d581615361c7cd27c9e676c2fe7e077c215b1be014f8b",
       "status": "场景背景四角取样与纸面测量原始数据（参考）",
@@ -726,7 +726,7 @@
     },
     {
       "id": "REV-FURN-CONSISTENCY-COMPARE-01",
-      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/wood-consistency-compare.webp",
+      "path": "assets/design/制作归档/生活场景/搭积木与木火车的桌椅木色/wood-consistency-compare.webp",
       "bytes": 191732,
       "sha256": "a42479e1bd9f272c004f8c075f9f447647939f36e98e6f6f84e5bf44e533a64f",
       "status": "搭积木与木火车桌椅材质对照审阅图（检查证据，非修订图）",
@@ -734,7 +734,7 @@
     },
     {
       "id": "REV-FURN-PALETTE-01",
-      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/wood-palette.webp",
+      "path": "assets/design/制作归档/生活场景/搭积木与木火车的桌椅木色/wood-palette.webp",
       "bytes": 42674,
       "sha256": "06b4b00b13bf7a549b438e8e28599146574129b5d25f34512cfa2348a622e81f",
       "status": "道具与家具共用木材色板色卡（检查证据）",
@@ -742,7 +742,7 @@
     },
     {
       "id": "REV-FURN-BLOCKS-MASK-01",
-      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/blocks-furniture-mask.png",
+      "path": "assets/design/制作归档/生活场景/搭积木与木火车的桌椅木色/blocks-furniture-mask.png",
       "bytes": 8872,
       "sha256": "05b6b213f9966bfa0319afcebfb09d3df1876545f759db8a3912b9a0c80d083f",
       "status": "搭积木家具局部编辑允许/保护掩膜（白色允许，2368×1776 L；非修订图）",
@@ -750,7 +750,7 @@
     },
     {
       "id": "REV-FURN-TRAIN-MASK-01",
-      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/train-furniture-mask.png",
+      "path": "assets/design/制作归档/生活场景/搭积木与木火车的桌椅木色/train-furniture-mask.png",
       "bytes": 9342,
       "sha256": "92b909bd46ef83328f8b8d0f66a26c0ecf9bf8c1bd1229f4edfe52fe51b49d99",
       "status": "木火车家具局部编辑允许/保护掩膜（白色允许，2368×1776 L；非修订图）",
@@ -758,7 +758,7 @@
     },
     {
       "id": "REV-FURN-BLOCKS-PREVIEW-01",
-      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/blocks-mask-preview.webp",
+      "path": "assets/design/制作归档/生活场景/搭积木与木火车的桌椅木色/blocks-mask-preview.webp",
       "bytes": 252400,
       "sha256": "41cf7e781e3836c1791039a3cf86a46f0c5b63af1c78f333323e49e68ec99280",
       "status": "搭积木家具掩膜叠加预览（绿色允许、红色多边形保护；检查证据）",
@@ -766,7 +766,7 @@
     },
     {
       "id": "REV-FURN-TRAIN-PREVIEW-01",
-      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/train-mask-preview.webp",
+      "path": "assets/design/制作归档/生活场景/搭积木与木火车的桌椅木色/train-mask-preview.webp",
       "bytes": 306542,
       "sha256": "d9a35b360f06dc874df6f09a47aa44426d7d0b0dff73dad159a27fc44f637c67",
       "status": "木火车家具掩膜叠加预览（绿色允许、红色多边形保护；检查证据）",
@@ -774,7 +774,7 @@
     },
     {
       "id": "REV-FURN-MASKS-01",
-      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/masks.json",
+      "path": "assets/design/制作归档/生活场景/搭积木与木火车的桌椅木色/masks.json",
       "bytes": 7705,
       "sha256": "fbdb03259f06918d3f03570ee5b90d4d88ba0709841482000907be9b5db90a5f",
       "status": "搭积木与木火车家具局部编辑多边形与道具层保护清单（参考数据）",
@@ -782,7 +782,7 @@
     },
     {
       "id": "REV-FURN-MEASURE-01",
-      "path": "assets/design/制作归档/评审记录/2026-12-25-furniture-consistency/wood-measurements.json",
+      "path": "assets/design/制作归档/生活场景/搭积木与木火车的桌椅木色/wood-measurements.json",
       "bytes": 2337,
       "sha256": "05878f5d90f7c26a1bddc6bfda36ad267ff7d2e3aac10801f9b295a7ae4fdbdf",
       "status": "搭积木与木火车木材取样色和纹理对比测量数据（参考）",
@@ -1123,7 +1123,7 @@
       "sha256": "ecca8cd4fd14b1566c000e2e5b2df4a779b345a5e642cae4b71013765bc3a568",
       "status": "标准全身比例正站候选；已实看，待用户确认",
       "source": "assets/design/角色原画/小乐全身正式原画.png",
-      "generation_record": "assets/design/制作归档/角色与体态/人体比例/xiaole-standard-body-candidate-01.json",
+      "generation_record": "assets/design/制作归档/角色与体态/xiaole-standard-body-candidate-01.json",
       "note": "Seedream 5.5 单图参考编辑，1664×2496。候选投影约 5.0 头身，正式原画约 5.1。保留 AI 生成标识。"
     },
     {
@@ -1136,7 +1136,7 @@
     },
     {
       "id": "BASE-BODYPROP-MEASURE-01",
-      "path": "assets/design/制作归档/角色与体态/body-proportion-measurements.json",
+      "path": "assets/design/制作归档/角色与体态/正式全身比例测量.json",
       "bytes": 1777,
       "sha256": "5b41255e30136e75c9eb3114b198c3c2d421da5f993b08172dbd2483adcc1c9f",
       "status": "正式全身比例基准测量记录（正式原画像素坐标、口径、头身比与说明；现行角色设定11岁/145cm）",
@@ -1160,7 +1160,7 @@
     },
     {
       "id": "CH-PROP-BODYSTANDARD-01",
-      "path": "assets/design/制作归档/角色与体态/人体比例/turnaround-v1/xiaole-standard-turnaround-01.png",
+      "path": "assets/design/制作归档/角色与体态/xiaole-standard-turnaround-01.png",
       "bytes": 5529714,
       "sha256": "6f9b59e00bf6743a0e2078b632818c43e20ee2014dd0a35cfc492556ce0e2274",
       "status": "未通过过程稿：四视角约4.3头身、视角尺度不一致、上衣遮髋；不得作标准比例/动作/服装基准，需回校",
