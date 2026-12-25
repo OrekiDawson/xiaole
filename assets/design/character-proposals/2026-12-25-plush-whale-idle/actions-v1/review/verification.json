@@ -1,0 +1,301 @@
+{
+  "schema": "plush-whale-actions-verification/v1",
+  "source_art": {
+    "file": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png",
+    "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+    "size_wh": [
+      1664,
+      2496
+    ]
+  },
+  "layer_interface": {
+    "manifest": "/home/oreki/dsh-go-work/workspace/deepy-boy-plush-layers/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json",
+    "manifest_sha256": "51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9",
+    "layer_count": 19,
+    "source_commit": "5f9a0c4711bf71e6cb98d3bcf13d07620c4d07ca"
+  },
+  "actions": {
+    "idle_breath": {
+      "duration_s": 4.8,
+      "loop": true,
+      "preview": true,
+      "preview_file": "review/idle-breath.gif",
+      "deferred_tracks": [],
+      "track_count": 19
+    },
+    "pet_whale": {
+      "duration_s": 3.6,
+      "loop": true,
+      "preview": true,
+      "preview_file": "review/pet-whale.gif",
+      "deferred_tracks": [
+        "sleeve-screen-right.rotate",
+        "hand-screen-right.translate",
+        "hand-screen-right.rotate",
+        "hand-screen-left.translate",
+        "hand-screen-left.rotate"
+      ],
+      "track_count": 21
+    },
+    "head_smile": {
+      "duration_s": 2.8,
+      "loop": false,
+      "preview": true,
+      "preview_file": "review/head-smile.gif",
+      "deferred_tracks": [],
+      "track_count": 16
+    },
+    "hug_tight": {
+      "duration_s": 2.8,
+      "loop": false,
+      "preview": true,
+      "preview_file": "review/hug-tight.gif",
+      "deferred_tracks": [
+        "sleeve-screen-left.rotate",
+        "sleeve-screen-left.translate",
+        "sleeve-screen-right.rotate",
+        "sleeve-screen-right.translate",
+        "hand-screen-left.rotate",
+        "hand-screen-left.translate",
+        "hand-screen-right.rotate",
+        "hand-screen-right.translate"
+      ],
+      "track_count": 24
+    },
+    "wave": {
+      "duration_s": 2.6,
+      "loop": false,
+      "preview": false,
+      "preview_file": null,
+      "deferred_tracks": [],
+      "track_count": 18
+    },
+    "sleepy": {
+      "duration_s": 6.0,
+      "loop": false,
+      "preview": true,
+      "preview_file": "review/sleepy.gif",
+      "deferred_tracks": [],
+      "track_count": 21
+    }
+  },
+  "gifs": {
+    "idle-breath.gif": {
+      "frames": 48,
+      "total_ms": 4800,
+      "frame_ms": [
+        100
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    },
+    "pet-whale.gif": {
+      "frames": 36,
+      "total_ms": 3600,
+      "frame_ms": [
+        100
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    },
+    "head-smile.gif": {
+      "frames": 17,
+      "total_ms": 2900,
+      "frame_ms": [
+        100,
+        300,
+        1100
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    },
+    "hug-tight.gif": {
+      "frames": 18,
+      "total_ms": 2900,
+      "frame_ms": [
+        100,
+        500,
+        800
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    },
+    "sleepy.gif": {
+      "frames": 51,
+      "total_ms": 6100,
+      "frame_ms": [
+        100,
+        1100
+      ],
+      "size": [
+        520,
+        780
+      ],
+      "loop": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "原画存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png，SHA-256 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
+    },
+    {
+      "name": "原画尺寸与动作计划一致",
+      "status": "PASS",
+      "detail": "实际 [1664, 2496]，计划 [1664, 2496]"
+    },
+    {
+      "name": "分层清单存在且 SHA-256 与动作计划一致",
+      "status": "PASS",
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-plush-layers/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json，SHA-256 51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9"
+    },
+    {
+      "name": "分层清单来源与动作计划一致",
+      "status": "PASS",
+      "detail": "清单 source.sha256 = 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
+    },
+    {
+      "name": "分层清单声明 back_to_front 顺序",
+      "status": "PASS",
+      "detail": "layer_order = back_to_front"
+    },
+    {
+      "name": "分层清单中的 19 张 RGBA 层文件与清单哈希一致",
+      "status": "PASS",
+      "detail": "层数 19；异常 无"
+    },
+    {
+      "name": "九个锚点都在全幅原画坐标范围内",
+      "status": "PASS",
+      "detail": "锚点 9 个；越界 无"
+    },
+    {
+      "name": "区域父级、pivot 与分层引用合法",
+      "status": "PASS",
+      "detail": "异常 无"
+    },
+    {
+      "name": "区域父级链无环且叶区域都能追到 upper_body",
+      "status": "PASS",
+      "detail": "upper_body 的直接子级 ['jacket', 'sleeve-screen-left', 'sleeve-screen-right', 'hand-screen-left', 'hand-screen-right', 'whale', 'head', 'hair']"
+    },
+    {
+      "name": "动作 id 唯一",
+      "status": "PASS",
+      "detail": "动作 ['idle_breath', 'pet_whale', 'head_smile', 'hug_tight', 'wave', 'sleepy']"
+    },
+    {
+      "name": "六个动作的时长、帧率与循环声明完整",
+      "status": "PASS",
+      "detail": "idle_breath 4.8s 循环；pet_whale 3.6s 循环；head_smile 2.8s 单次；hug_tight 2.8s 单次；wave 2.6s 单次；sleepy 6.0s 单次"
+    },
+    {
+      "name": "所有轨道 target、首尾时间、首尾值、参数范围与循环闭合合法",
+      "status": "PASS",
+      "detail": "轨道异常 无"
+    },
+    {
+      "name": "循环与单次动作的所有轨道首尾姿态都回到起点",
+      "status": "PASS",
+      "detail": "全部 6 个动作按轨道回环；单次动作可自然停止"
+    },
+    {
+      "name": "预演保守限制：预览旋转不超过 8°、位移不超过 24 px、缩放落在 0.95–1.05",
+      "status": "PASS",
+      "detail": "最大旋转 5.2°，最大位移 20.0 px，缩放范围 0.9850–1.0120"
+    },
+    {
+      "name": "需要遮挡补绘的手/袖相对轨道已标记 preview=false",
+      "status": "PASS",
+      "detail": "pet_whale 延后 5 条；hug_tight 延后 8 条"
+    },
+    {
+      "name": "六个动作均有可预演或可绑定的身体/表情轨道",
+      "status": "PASS",
+      "detail": "最少轨道数 16"
+    },
+    {
+      "name": "预演动作与预期一致",
+      "status": "PASS",
+      "detail": "实际 ['idle_breath', 'pet_whale', 'head_smile', 'hug_tight', 'sleepy']"
+    },
+    {
+      "name": "挥手动作只交参数轨道，不声称有 GIF",
+      "status": "PASS",
+      "detail": "preview=False，preview_file=None"
+    },
+    {
+      "name": "预演规格为 520×780、10 fps、由 1664×2496 原画按 0.3125 缩放",
+      "status": "PASS",
+      "detail": "size=[520, 780]，fps=10，scale=0.3125"
+    },
+    {
+      "name": "预演 GIF 规格与总时长：idle-breath.gif",
+      "status": "PASS",
+      "detail": "520×780，总时长 4800 ms（应为 4800 ms），帧时长 [100]，loop=0"
+    },
+    {
+      "name": "预演 GIF 规格与总时长：pet-whale.gif",
+      "status": "PASS",
+      "detail": "520×780，总时长 3600 ms（应为 3600 ms），帧时长 [100]，loop=0"
+    },
+    {
+      "name": "预演 GIF 规格与总时长：head-smile.gif",
+      "status": "PASS",
+      "detail": "520×780，总时长 2900 ms（应为 2900 ms），帧时长 [100, 300, 1100]，loop=0"
+    },
+    {
+      "name": "预演 GIF 规格与总时长：hug-tight.gif",
+      "status": "PASS",
+      "detail": "520×780，总时长 2900 ms（应为 2900 ms），帧时长 [100, 500, 800]，loop=0"
+    },
+    {
+      "name": "预演 GIF 规格与总时长：sleepy.gif",
+      "status": "PASS",
+      "detail": "520×780，总时长 6100 ms（应为 6100 ms），帧时长 [100, 1100]，loop=0"
+    },
+    {
+      "name": "预演 GIF 文件集合与计划一致",
+      "status": "PASS",
+      "detail": "实际 ['head-smile.gif', 'hug-tight.gif', 'idle-breath.gif', 'pet-whale.gif', 'sleepy.gif']"
+    },
+    {
+      "name": "关键姿势图为 1044×2226 RGB PNG",
+      "status": "PASS",
+      "detail": "1044×2226 RGB"
+    },
+    {
+      "name": "锚点图为 1400×1120 RGB PNG",
+      "status": "PASS",
+      "detail": "1400×1120 RGB"
+    },
+    {
+      "name": "README 存在并写清动作、延迟预演与限制",
+      "status": "PASS",
+      "detail": "README 存在"
+    }
+  ],
+  "summary": {
+    "pass": 28,
+    "fail": 0
+  },
+  "limitations": [
+    "预演是单张原画加分层软遮罩的 2.5D 网格研究，不是 Live2D 绑定、moc3 或客户端成品。",
+    "预演不含眨眼、嘴型与视线变化；这些以参数轨道交付，需在正式绑定中实现。",
+    "抚摸玩偶与轻轻抱紧的手/袖相对位移、以及挥手的大角度抬臂，因遮挡补绘和手臂分节未完成，未进入风格化预演 GIF。",
+    "预演没有实体扬声器、DSH Go 客户端或伙伴小屋内的播放验收。"
+  ]
+}
