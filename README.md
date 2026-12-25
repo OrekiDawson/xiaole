@@ -59,12 +59,12 @@
 小鲸童一眼就认出了这辆摇摇车。它有鲸鱼的笑脸，也有火车头的小灯。他坐进去，脚踩在踏板上，双手握住方向盘，等小车轻轻摇起来。
 
 <p align="center">
-  <a href="https://github.com/OrekiDawson/deepy-boy/blob/d9668bb77c35a6d29c65ef0491b50bc8f79e948a/assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-paint/gouache-finish/kiddie-ride-d2-gouache-full.png">
-    <img src="assets/design/gallery/kiddie-ride.webp" width="620" alt="小鲸童握着方向盘，坐在青绿色鲸鱼火车造型的摇摇车里">
+  <a href="https://github.com/OrekiDawson/deepy-boy/blob/5263787bfbe4d4ec915b69548dfccf2ca3d0d768/assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-gouache-upgrade/review/kiddie-ride-gouache-ride-01-full.png">
+    <img src="assets/design/gallery/kiddie-ride-gouache.webp" width="620" alt="小鲸童握着方向盘，坐在青绿色鲸鱼火车造型的摇摇车里">
   </a>
 </p>
 
-这页是摇摇车的早期水粉构图。[新版骑乘画源与预演](docs/CHARACTER.md#水粉骑乘稿与结构参考)
+这页是新版骑乘静态稿。点图可看完整原稿，车身的摇摆还在试。[骑乘画源与预演](docs/CHARACTER.md#水粉骑乘稿与结构参考)
 
 ## 布丁和曲奇
 
