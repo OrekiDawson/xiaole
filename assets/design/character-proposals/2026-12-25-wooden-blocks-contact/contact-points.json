@@ -1,0 +1,412 @@
+{
+  "schema": 1,
+  "asset": "CH-PROP-WOODEN-BLOCKS-CONTACT",
+  "title": "小鲸童搭积木桥：拱块放稳前／放稳后手与积木接触点",
+  "source": {
+    "name": "xiaojingtong-wooden-blocks-01.png",
+    "path": "assets/design/character-proposals/2026-12-25-wooden-blocks/xiaojingtong-wooden-blocks-01.png",
+    "sha256": "1524eb0653e465fbabf1889f8042f6c1214eee21195cd63299dbe1bbb8f0e104",
+    "width": 2368,
+    "height": 1776
+  },
+  "coordinate_system": "像素坐标；原点在左上角，x 向右、y 向下。",
+  "generated_by": "compose_wooden_blocks_contact.py（图层合成，非整图重生成）",
+  "group_shift": {
+    "dy": -30,
+    "description": "放稳前把拱块、左手和左袖口圈一起上移 30 px。"
+  },
+  "states": {
+    "before": {
+      "image": "xiaojingtong-wooden-blocks-contact-before.png",
+      "description": "拱块两只脚都悬在桥墩顶面上方 30 px；左手仍按住拱块，右手仍扶右桥墩。",
+      "contacts": {
+        "left_hand_arch": {
+          "id": "L",
+          "pair": "左手—拱块顶面",
+          "kind": "手指指腹—木块面接触",
+          "points": [
+            [
+              865,
+              798
+            ],
+            [
+              900,
+              803
+            ],
+            [
+              930,
+              794
+            ],
+            [
+              955,
+              761
+            ],
+            [
+              985,
+              722
+            ]
+          ],
+          "note": "与放稳后同一手—块相对接触，随拱块整体上移 30 px。"
+        },
+        "right_hand_pillar": {
+          "id": "R",
+          "pair": "右手—右桥墩外侧",
+          "kind": "手指指腹—青绿方墩面接触",
+          "points": [
+            [
+              1284.7,
+              934.2
+            ],
+            [
+              1308.2,
+              954.4
+            ],
+            [
+              1299.0,
+              976.1
+            ],
+            [
+              1305.2,
+              1027.6
+            ]
+          ],
+          "note": "右手未动，仍扶住右桥墩外侧。"
+        },
+        "gaps": [
+          {
+            "id": "GL",
+            "pair": "拱块左脚—左桥墩顶面",
+            "gap_px": 30,
+            "samples": [
+              {
+                "arch_point": [
+                  871,
+                  882.5
+                ],
+                "pillar_point": [
+                  871,
+                  912.5
+                ],
+                "gap_px": 30
+              },
+              {
+                "arch_point": [
+                  902,
+                  889.5
+                ],
+                "pillar_point": [
+                  902,
+                  919.5
+                ],
+                "gap_px": 30
+              },
+              {
+                "arch_point": [
+                  932,
+                  892.5
+                ],
+                "pillar_point": [
+                  932,
+                  922.5
+                ],
+                "gap_px": 30
+              },
+              {
+                "arch_point": [
+                  962,
+                  892.0
+                ],
+                "pillar_point": [
+                  962,
+                  922.0
+                ],
+                "gap_px": 30
+              },
+              {
+                "arch_point": [
+                  993,
+                  883.0
+                ],
+                "pillar_point": [
+                  993,
+                  913.0
+                ],
+                "gap_px": 30
+              }
+            ]
+          },
+          {
+            "id": "GR",
+            "pair": "拱块右脚—右桥墩顶面",
+            "gap_px": 30,
+            "samples": [
+              {
+                "arch_point": [
+                  1139,
+                  900.5
+                ],
+                "pillar_point": [
+                  1139,
+                  930.5
+                ],
+                "gap_px": 30
+              },
+              {
+                "arch_point": [
+                  1174,
+                  905.5
+                ],
+                "pillar_point": [
+                  1174,
+                  935.5
+                ],
+                "gap_px": 30
+              },
+              {
+                "arch_point": [
+                  1208,
+                  908.5
+                ],
+                "pillar_point": [
+                  1208,
+                  938.5
+                ],
+                "gap_px": 30
+              },
+              {
+                "arch_point": [
+                  1242,
+                  899.5
+                ],
+                "pillar_point": [
+                  1242,
+                  929.5
+                ],
+                "gap_px": 30
+              },
+              {
+                "arch_point": [
+                  1277,
+                  884.5
+                ],
+                "pillar_point": [
+                  1277,
+                  914.5
+                ],
+                "gap_px": 30
+              }
+            ]
+          }
+        ],
+        "block_table": {
+          "id": "T",
+          "pair": "桥墩—桌面",
+          "kind": "木块底面—桌面接触",
+          "left_pillar": [
+            [
+              809,
+              1116
+            ],
+            [
+              909,
+              1130
+            ],
+            [
+              1009,
+              1101
+            ]
+          ],
+          "right_pillar": [
+            [
+              1133,
+              1143
+            ],
+            [
+              1234,
+              1158
+            ],
+            [
+              1335,
+              1125
+            ]
+          ],
+          "note": "桥墩未动，底座锚点与放稳后相同。"
+        }
+      },
+      "non_contact": {
+        "right_hand_arch": {
+          "mask_min_distance_px": 33.6,
+          "note": "右手未接触拱块；掩膜间最小像素间距，含描边/阴影。"
+        },
+        "left_hand_pillar": {
+          "mask_min_distance_px": 102.0
+        }
+      }
+    },
+    "after": {
+      "image": "xiaojingtong-wooden-blocks-contact-after.png",
+      "description": "拱块两端落在左右桥墩顶面；左手仍压住拱块，右手仍扶右桥墩。原图逐字节保留。",
+      "contacts": {
+        "left_hand_arch": {
+          "id": "L",
+          "pair": "左手—拱块顶面",
+          "kind": "手指指腹—木块面接触",
+          "points": [
+            [
+              865,
+              828
+            ],
+            [
+              900,
+              833
+            ],
+            [
+              930,
+              824
+            ],
+            [
+              955,
+              791
+            ],
+            [
+              985,
+              752
+            ]
+          ],
+          "note": "沿左手与拱块的接触边界取 5 个指腹接触点；原图两只手都未离手。"
+        },
+        "right_hand_pillar": {
+          "id": "R",
+          "pair": "右手—右桥墩外侧",
+          "kind": "手指指腹—青绿方墩面接触",
+          "points": [
+            [
+              1284.7,
+              934.2
+            ],
+            [
+              1308.2,
+              954.4
+            ],
+            [
+              1299.0,
+              976.1
+            ],
+            [
+              1305.2,
+              1027.6
+            ]
+          ],
+          "note": "右手四指指腹与右桥墩外侧的 4 个接触块中心。"
+        },
+        "arch_left_pillar": {
+          "id": "FL",
+          "pair": "拱块左脚—左桥墩顶面",
+          "kind": "木块—木块面接触",
+          "points": [
+            [
+              871,
+              912.5
+            ],
+            [
+              902,
+              919.5
+            ],
+            [
+              932,
+              922.5
+            ],
+            [
+              962,
+              922.0
+            ],
+            [
+              993,
+              913.0
+            ]
+          ],
+          "x_range": [
+            871,
+            993
+          ],
+          "note": "拱足底边与桥墩顶面间距 ≤ 8 px 的接触段；坐标取两者中点。"
+        },
+        "arch_right_pillar": {
+          "id": "FR",
+          "pair": "拱块右脚—右桥墩顶面",
+          "kind": "木块—木块面接触",
+          "points": [
+            [
+              1139,
+              930.5
+            ],
+            [
+              1174,
+              935.5
+            ],
+            [
+              1208,
+              938.5
+            ],
+            [
+              1242,
+              929.5
+            ],
+            [
+              1277,
+              914.5
+            ]
+          ],
+          "x_range": [
+            1139,
+            1277
+          ],
+          "note": "拱足底边与桥墩顶面间距 ≤ 8 px 的接触段；坐标取两者中点。"
+        },
+        "block_table": {
+          "id": "T",
+          "pair": "桥墩—桌面",
+          "kind": "木块底面—桌面接触",
+          "left_pillar": [
+            [
+              809,
+              1116
+            ],
+            [
+              909,
+              1130
+            ],
+            [
+              1009,
+              1101
+            ]
+          ],
+          "right_pillar": [
+            [
+              1133,
+              1143
+            ],
+            [
+              1234,
+              1158
+            ],
+            [
+              1335,
+              1125
+            ]
+          ],
+          "note": "桥墩底座外轮廓取样点，作为桌面接触锚。"
+        }
+      },
+      "non_contact": {
+        "right_hand_arch": {
+          "mask_min_distance_px": 12.6,
+          "note": "右手未接触拱块。"
+        },
+        "left_hand_pillar": {
+          "mask_min_distance_px": 72.1
+        }
+      }
+    }
+  }
+}
