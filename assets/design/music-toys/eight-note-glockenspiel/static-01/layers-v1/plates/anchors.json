@@ -1,0 +1,221 @@
+{
+  "asset": "eight-note-glockenspiel",
+  "source": "../../eight-note-glockenspiel-01.png",
+  "source_size_px": [
+    2496,
+    1664
+  ],
+  "source_sha256": "2b921cd2be7c837db7b062a56be5022af3b368c82e4c7e7e573d4254745d238f",
+  "coordinates": "Top-left origin, x right, y down. Crop boxes left/top inclusive, right/bottom exclusive; 20px transparent padding included around the plate silhouette.",
+  "note": "Plates are ordered player-facing left to right, low to high. Colors are rainbow; plate lengths decrease from 01 to 08. Future C4-C5 mapping is a recorded proposal only; no audio or tuning is implemented.",
+  "plates": [
+    {
+      "id": "plate-01",
+      "order": 1,
+      "color": "red",
+      "note": "C4",
+      "file": "eight-note-glockenspiel-plate-01-red.png",
+      "source_crop_ltrb_px": [
+        445,
+        495,
+        882,
+        903
+      ],
+      "size_px": [
+        437,
+        408
+      ],
+      "center_source_px": [
+        662.43,
+        699.24
+      ],
+      "center_local_px": [
+        217.43,
+        204.24
+      ],
+      "sha256": "448b99cff490d6c3c3b8fae2801e429971758044a65e0d778368a8219a5deeca"
+    },
+    {
+      "id": "plate-02",
+      "order": 2,
+      "color": "orange",
+      "note": "D4",
+      "file": "eight-note-glockenspiel-plate-02-orange.png",
+      "source_crop_ltrb_px": [
+        610,
+        476,
+        1039,
+        861
+      ],
+      "size_px": [
+        429,
+        385
+      ],
+      "center_source_px": [
+        823.25,
+        668.86
+      ],
+      "center_local_px": [
+        213.25,
+        192.86
+      ],
+      "sha256": "ca27d92a9924c84017ad7a0241dcb6a48d515d9d07b96429a0d642bbe80a8861"
+    },
+    {
+      "id": "plate-03",
+      "order": 3,
+      "color": "yellow",
+      "note": "E4",
+      "file": "eight-note-glockenspiel-plate-03-yellow.png",
+      "source_crop_ltrb_px": [
+        773,
+        455,
+        1204,
+        818
+      ],
+      "size_px": [
+        431,
+        363
+      ],
+      "center_source_px": [
+        988.11,
+        637.29
+      ],
+      "center_local_px": [
+        215.11,
+        182.29
+      ],
+      "sha256": "df54f3e72ae7d83f7484b5adf198f42d782781e9db4c3c04727561e6adf4f879"
+    },
+    {
+      "id": "plate-04",
+      "order": 4,
+      "color": "green",
+      "note": "F4",
+      "file": "eight-note-glockenspiel-plate-04-green.png",
+      "source_crop_ltrb_px": [
+        943,
+        431,
+        1377,
+        772
+      ],
+      "size_px": [
+        434,
+        341
+      ],
+      "center_source_px": [
+        1156.52,
+        602.3
+      ],
+      "center_local_px": [
+        213.52,
+        171.3
+      ],
+      "sha256": "9563d69b2ede3e024808dea3ec2bbde3c0511ae3913b52736bc7d7e8778b6d3d"
+    },
+    {
+      "id": "plate-05",
+      "order": 5,
+      "color": "teal",
+      "note": "G4",
+      "file": "eight-note-glockenspiel-plate-05-teal.png",
+      "source_crop_ltrb_px": [
+        1115,
+        407,
+        1545,
+        729
+      ],
+      "size_px": [
+        430,
+        322
+      ],
+      "center_source_px": [
+        1329.56,
+        568.83
+      ],
+      "center_local_px": [
+        214.56,
+        161.83
+      ],
+      "sha256": "8970f8ccffec5977ade7c3254cd4383016170b3e2bbec812fe8385cf18ecefa3"
+    },
+    {
+      "id": "plate-06",
+      "order": 6,
+      "color": "blue",
+      "note": "A4",
+      "file": "eight-note-glockenspiel-plate-06-blue.png",
+      "source_crop_ltrb_px": [
+        1282,
+        387,
+        1706,
+        689
+      ],
+      "size_px": [
+        424,
+        302
+      ],
+      "center_source_px": [
+        1495.11,
+        537.62
+      ],
+      "center_local_px": [
+        213.11,
+        150.62
+      ],
+      "sha256": "9e655f3d70b0b04c6358dc610444633e1248b81af47e2875ec624bf71f17f2d0"
+    },
+    {
+      "id": "plate-07",
+      "order": 7,
+      "color": "indigo",
+      "note": "B4",
+      "file": "eight-note-glockenspiel-plate-07-indigo.png",
+      "source_crop_ltrb_px": [
+        1442,
+        366,
+        1862,
+        651
+      ],
+      "size_px": [
+        420,
+        285
+      ],
+      "center_source_px": [
+        1652.53,
+        508.83
+      ],
+      "center_local_px": [
+        210.53,
+        142.83
+      ],
+      "sha256": "183113207fde36dd761facc34a13659319ceb2947e2e30aa3b93d3519672e639"
+    },
+    {
+      "id": "plate-08",
+      "order": 8,
+      "color": "purple",
+      "note": "C5",
+      "file": "eight-note-glockenspiel-plate-08-purple.png",
+      "source_crop_ltrb_px": [
+        1644,
+        348,
+        2011,
+        614
+      ],
+      "size_px": [
+        367,
+        266
+      ],
+      "center_source_px": [
+        1816.54,
+        486.71
+      ],
+      "center_local_px": [
+        172.54,
+        138.71
+      ],
+      "sha256": "850b0b35f5c008ed0b27cff14d891db13b74c2cdc7c87be9e6ca4c9f8367bb84"
+    }
+  ]
+}
