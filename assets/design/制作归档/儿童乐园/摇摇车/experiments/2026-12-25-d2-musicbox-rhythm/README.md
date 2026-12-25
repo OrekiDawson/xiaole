@@ -19,7 +19,7 @@
 
 ## 来源与运动依据
 
-- 源运动校样：`assets/design/kiddie-ride/experiments/2026-12-25-d2-motion-study/review/kiddie-ride-d2-motion-study.json`
+- 源运动校样：`assets/design/制作归档/儿童乐园/摇摇车/experiments/2026-12-25-d2-motion-study/review/kiddie-ride-d2-motion-study.json`
 - 源文件 SHA-256：`db7ea3242459deab575b04cab8368b087be7a149fd324d3fdd828c7ff432987d`
 - 源校样：73 帧、10 fps、7.2 秒；稳定循环段 2.4–4.8 秒，4.8–2.4 = 2.4 秒一圈。
 - 帧 24（2.4 秒）与帧 48（4.8 秒）的 P、Q、五个接触点与车体俯仰一致；稳定段每帧相位 +15°，24 帧正好 360°。

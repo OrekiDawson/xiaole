@@ -64,7 +64,7 @@
 
 侧面的小面板上有投币口和按钮，空座舱里能看清蓝色坐垫和脚台。
 
-这是经典汽车摇摇车的骑乘候选。摇摆机构与动作仍待验证。[查看空车和骑乘的制作记录](assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/README.md) · [儿童乐园设计](docs/儿童乐园.md)
+这是经典汽车摇摇车的骑乘候选。摇摆机构与动作仍待验证。[查看空车和骑乘的制作记录](assets/design/制作归档/儿童乐园/摇摇车/experiments/2026-12-25-kiddie-ride-car/README.md) · [儿童乐园设计](docs/儿童乐园.md)
 
 ## 雨天和生日穿什么
 

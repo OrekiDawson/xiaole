@@ -39,4 +39,4 @@ $arkScript = 'tools/seedream/ark_image.py'
 
 默认只离线检查。仅在确认本进程由现有 KimiArena 渠道启动时，才同时加 `--execute` 和 `--use-active-kimiarena-channel`。脚本复用进程已有渠道凭据，不读取凭据库、不改对话配置、不跳转、不自动重试、不换供应商。若提交后失败，留存本地 `.attempt` 防同名重发；先核对本次请求是否出图或计量，再决定下一步。
 
-离线测试在 `tests/seedream/test_kimiarena.py`（4 项 PASS）；电脑Codex另完成一次实际 `POST /images/edits` 验收（`gpt-image-2`、`n=1`、`quality=low`、`size=auto`，同时带 HEAD-ARK55-01、R2 与 D2-02），HTTP 200 返回 1215×1295 PNG，原始 PNG/JSON/说明归档于 `assets/design/kiddie-ride/experiments/kimiarena-gpt-image-edit-probe/`。该样张仅证明接口可用，机械未通过、不是定稿或发行素材；没有再次发真实请求。
+离线测试在 `tests/seedream/test_kimiarena.py`（4 项 PASS）；电脑Codex另完成一次实际 `POST /images/edits` 验收（`gpt-image-2`、`n=1`、`quality=low`、`size=auto`，同时带 HEAD-ARK55-01、R2 与 D2-02），HTTP 200 返回 1215×1295 PNG，原始 PNG/JSON/说明归档于 `assets/design/制作归档/儿童乐园/摇摇车/experiments/kimiarena-gpt-image-edit-probe/`。该样张仅证明接口可用，机械未通过、不是定稿或发行素材；没有再次发真实请求。
