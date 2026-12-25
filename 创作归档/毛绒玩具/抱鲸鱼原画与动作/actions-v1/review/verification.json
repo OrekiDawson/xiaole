@@ -1,7 +1,7 @@
 {
   "schema": "plush-whale-actions-verification/v1",
   "source_art": {
-    "file": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/美术资源/character-proposals/2026-12-25-plush-whale-idle/xiaole-plush-whale-idle-01.png",
+    "file": "/home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaole-plush-whale-idle-01.png",
     "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
     "size_wh": [
       1664,
@@ -9,7 +9,7 @@
     ]
   },
   "layer_interface": {
-    "manifest": "/home/oreki/dsh-go-work/workspace/deepy-boy-plush-layers/美术资源/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json",
+    "manifest": "/home/oreki/dsh-go-work/workspace/deepy-boy-plush-layers/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json",
     "manifest_sha256": "51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9",
     "layer_count": 19,
     "source_commit": "5f9a0c4711bf71e6cb98d3bcf13d07620c4d07ca"
@@ -150,7 +150,7 @@
     {
       "name": "原画存在且 SHA-256 与动作计划一致",
       "status": "PASS",
-      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/美术资源/character-proposals/2026-12-25-plush-whale-idle/xiaole-plush-whale-idle-01.png，SHA-256 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-ride-rhythm/assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaole-plush-whale-idle-01.png，SHA-256 827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
     },
     {
       "name": "原画尺寸与动作计划一致",
@@ -160,7 +160,7 @@
     {
       "name": "分层清单存在且 SHA-256 与动作计划一致",
       "status": "PASS",
-      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-plush-layers/美术资源/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json，SHA-256 51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9"
+      "detail": "文件 /home/oreki/dsh-go-work/workspace/deepy-boy-plush-layers/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json，SHA-256 51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9"
     },
     {
       "name": "分层清单来源与动作计划一致",

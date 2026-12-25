@@ -4,7 +4,7 @@
   "description": "以 CH-PROP-ARK-55-03 抱鲸鱼待机原画为唯一底稿，为坐着抱毛绒鲸的安静陪伴场景设计第一组童趣动作。动作只定义关键帧与绑定参数，不重绘角色，不复制或改写生产分层。",
   "source_art": {
     "id": "CH-PROP-ARK-55-03",
-    "file": "美术资源/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png",
+    "file": "assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png",
     "size_wh": [1664, 2496],
     "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
   },
@@ -12,7 +12,7 @@
     "source_task": "t1oui6",
     "source_branch": "art/laptop-plush-whale-layers-v1",
     "source_commit": "5f9a0c4711bf71e6cb98d3bcf13d07620c4d07ca",
-    "manifest": "美术资源/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json",
+    "manifest": "assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/manifest.json",
     "manifest_sha256": "51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9",
     "coordinate_system": "full-resolution image pixels; top-left origin; screen-left/right mean viewer's left/right",
     "layer_order": "back_to_front",
