@@ -22,17 +22,17 @@
 
 | 图片 | 规格 | 实看与状态 |
 | --- | --- | --- |
-| `assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-riding-01.png` | 1728×2400，5,383,521 B | **骑乘静态候选（保留原图不变）**。暖米白纸面水粉；珊瑚红圆车壳、暖黄保险杠、圆灯、蓝色方向盘与厚靠背、蓝色坐垫，深蓝底座接地；小乐坐在车内，双手分别搭住方向盘、双膝自然弯曲、近脚压在灰色脚台。小乐穿经典蓝白运动外套，**胸口有小鲸鱼徽章（服装含鲸鱼，出镜请计入≤30%）**。罩壳、轮饰为静态外观，机构摆幅/连续运动未据此验收。与空车 02 组成可交用户确认的静态定稿候选。 |
-| `assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-empty-02-seat-blue.png` | 1728×2400，5,141,661 B | **空车静态定稿候选（蓝色坐垫统一版，优先用此稿）**。只把座舱横向坐垫与靠背内芯从暖红改成与骑乘稿一致的柔和灰蓝/石青蓝水彩色，其余红黄车体、轮组、深蓝底座、踏板、投币口/按钮/扬声孔与暖米白纸面保持；无人物、**无鲸鱼元素**。实看：蓝色坐垫/靠背内芯与骑乘稿一致、水彩纹理成立；右下有一处淡水印；与空车 01 约 14.5% 像素有细微重绘差异（非逐像素局部替换）。未分层/未验证动画机构，待用户确认。 |
-| `assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-empty-01.png` | 1728×2400，5,303,170 B | 空车 01 原始候选，暖红坐垫，保留作**对照稿与原生成记录**；如作汽车款主图请优先用空车 02。 |
+| `assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-riding-01.png` | 1728×2400，5,383,521 B | **骑乘静态候选（保留原图不变）。dsh-2 已独立实看：双手握方向盘、脚踏台、车壳与底座结构完整，可作静态展示候选。** 暖米白纸面水粉；珊瑚红圆车壳、暖黄保险杠、圆灯、蓝色方向盘与厚靠背、蓝色坐垫，深蓝底座接地；小乐坐在车内，双膝自然弯曲、近脚压在灰色脚台。小乐穿经典蓝白运动外套，**胸口有小鲸鱼徽章（服装含鲸鱼，出镜请计入≤30%）**。罩壳、轮饰为静态外观，机构摆幅/连续运动未据此验收。与空车 02 组成可交用户确认的静态定稿候选。 |
+| `assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-empty-02-seat-blue.png` | 1728×2400，5,141,661 B | **空车静态定稿候选（蓝色坐垫统一版，优先用此稿）**。只把座舱横向坐垫与靠背内芯从暖红改成与骑乘稿一致的柔和灰蓝/石青蓝水彩色，其余红黄车体、轮组、深蓝底座、踏板、投币口/按钮/扬声孔与暖米白纸面保持；无人物、**无鲸鱼元素**。台式机 DeepSeek 实看：蓝色坐垫/靠背内芯与骑乘稿一致、水彩纹理成立；右下有一处淡水印；与空车 01 约 14.5% 像素有细微重绘差异（非逐像素局部替换）。它是 dsh-2 复核的空车 01 的蓝色坐垫统一版（车体/轮组/底座保持）；未分层/未验证动画机构，待用户确认。 |
+| `assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-empty-01.png` | 1728×2400，5,303,170 B | 空车 01 原始候选，暖红坐垫；dsh-2 独立实看车体/底座结构完整，可作严格无鲸鱼备选。保留作**暖红坐垫对照稿与原生成记录**；座垫统一版请用空车 02。 |
 | `assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-review.webp` | 174,924 B | 原始 01 稿（含暖红坐垫空车）的骑乘、空车与接触细节总览，仅作审阅索引，不是高清主图，也不代表空车 02 的蓝色坐垫。 |
 
-## 三、其他生活场景（已有高清候选，但服装带鲸鱼徽章，列为辅图）
+## 三、其他生活场景（独立实看通过候选；服装带鲸鱼徽章，列为辅图）
 
 | 场景 | 高清图片 | 规格 | 审阅状态与提示 |
 | --- | --- | --- | --- |
-| 阅读与自然观察 | `assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01-clean-wall.png` | 1664×2496，4,927,101 B | `STUDY-READING-01` 静态候选；原登记“待独立实看”。暖色书房、翻页与双手关系完整、双脚落地；**蓝白运动服胸口有鲸鱼徽章**，且是坐姿场景。适合“学习生活”辅图，不能当无鲸鱼封面。 |
-| 科学观察（放大镜看叶脉） | `assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png` | 1664×2496，5,230,771 B | `STUDY-SCIENCE-MAGNIFIER-01` 静态候选；原登记“待独立实看”。握镜、叶片与观察本关系可读；**胸口同样有鲸鱼徽章**。适合学习生活辅图，计入鲸鱼服装出镜比例。 |
+| 阅读与自然观察 | `assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01-clean-wall.png` | 1664×2496，4,927,101 B | `STUDY-READING-01` 静态候选；**dsh-2 独立实看通过（2026-12-25，候选，待主笔确认是否使用）**：翻页与双手关系、书本/桌面、双脚鞋袜和暖色书房均成立，角色外貌一致，未见阻断问题。**蓝白运动服胸口有鲸鱼徽章且清晰可见**，计入含鲸鱼服装出镜，不能当无鲸鱼封面/主图，适合“学习生活”辅图。 |
+| 科学观察（放大镜看叶脉） | `assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png` | 1664×2496，5,230,771 B | `STUDY-SCIENCE-MAGNIFIER-01` 静态候选；**dsh-2 独立实看通过（2026-12-25，候选，待主笔确认是否使用）**：握镜姿势、镜片对叶面、另一手压观察本、双脚落地均自然，未见阻断问题。**胸口同样有鲸鱼徽章**，计入含鲸鱼服装出镜比例，适合作学习生活辅图。 |
 | 攀爬网 | `assets/design/whale-park/climbing-frame/static-local-01/repair/final/whale-park-climbing-refined-1584x2816.png` | 1584×2816，5,862,305 B | 局部修复高清合成候选（鞋脚重复问题修复稿），生活游乐活动辅图；**蓝白外套胸口有鲸鱼徽章**；虽路径有“whale-park”，画面主体为儿童攀爬网与人物，不含鲸鱼玩偶/鲸鱼摇摇车。 |
 
 当前 main 的旧图库 `assets/design/gallery/` 中 `plush-whale.webp`（抱鲸鱼）、`kiddie-ride-gouache.webp`（鲸鱼火车摇摇车）以及蓝白经典服胸带鲸鱼徽章的 `songbook.webp`、`clap-step.webp`、`happy-hop.webp`、`toy-train.webp`、`curious.webp` 继续作为历史与可选展示保留；README 若以“非鲸鱼独立品牌”为主线，建议这些不再占封面与连续主位，只作普通怀旧玩具/经典服装的少量出现，并按含鲸鱼服装≤30% 控制服装出镜。鲸鱼玩偶/鲸鱼摇摇车是独立道具，不计入服装比例，但也不宜集中出现。

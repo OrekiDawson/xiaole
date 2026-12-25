@@ -74,8 +74,8 @@
       "path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01-clean-wall.png",
       "bytes": 4927101,
       "sha256": "15fadeca98c49ea33aeb286090f3021c8e8364c9461ad6c4987a08d8e21300fb",
-      "status": "静态候选，待独立实看",
-      "note": "Seedream 5.5 图生图，局部清理墙面。",
+      "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
+      "note": "Seedream 5.5 图生图，局部清理墙面。 2026-12-25 dsh-2独立实看：翻页与双手关系、书本/桌面、双脚鞋袜和暖色书房均成立，角色外貌一致，未见阻断问题；胸口蓝白运动服鲸鱼徽章清晰可见，计入含鲸鱼服装出镜，不能当无鲸鱼封面/主图，适合学习生活辅图。",
       "generation_record": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01.json",
       "source": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01.png",
       "verification": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/verification.json"
@@ -85,8 +85,8 @@
       "path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png",
       "bytes": 5230771,
       "sha256": "c0edfcf3e487146c25ba84ef0fec341995aaa3739b7176da08c665c1c3e3f54c",
-      "status": "静态候选，待独立实看",
-      "note": "Seedream 5.5 图生图，GPT Image 2 局部精修握柄和镜片。",
+      "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
+      "note": "Seedream 5.5 图生图，GPT Image 2 局部精修握柄和镜片。 2026-12-25 dsh-2独立实看：握镜姿势、镜片对叶面、另一手压观察本、双脚落地自然，未见阻断问题；胸口同样有鲸鱼徽章，计入鲸鱼服装出镜比例，适合学习生活辅图。",
       "generation_record": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-optics-edit-01.json",
       "source": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01.png",
       "verification": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/verification.json"
@@ -1082,7 +1082,7 @@
       "bytes": 5383521,
       "sha256": "dc044f1a3cbda6735718e9face0dac4d88299491cfdf794f07e058b4cb26fe6a",
       "status": "经典卡通汽车摇摇车骑乘静态候选（待用户确认；非分层/非动画验收）",
-      "note": "1728×2400 PNG，5,383,521 B；来自旧分支 art/phone-kiddie-ride-car 的 91f7205（原提交“交付小乐的汽车摇摇车骑乘与空车静态稿”），本轮原样摘入 main，原提示词/生成记录/SHA256SUMS 保留同目录。暖米白纸面水粉；珊瑚红圆车壳、暖黄保险杠、圆灯、蓝色方向盘与厚靠背、深蓝固定底座。小乐坐姿双手握方向盘、近脚踏脚台；经典蓝白运动服胸口含小鲸鱼徽章，展示时计入鲸鱼图案服装出镜比例。仅静态外观，机构摆幅/连续运动未据此验收；与空车稿坐垫配色不一致。"
+      "note": "1728×2400 PNG，5,383,521 B；来自旧分支 art/phone-kiddie-ride-car 的 91f7205（原提交“交付小乐的汽车摇摇车骑乘与空车静态稿”），本轮原样摘入 main，原提示词/生成记录/SHA256SUMS 保留同目录。暖米白纸面水粉；珊瑚红圆车壳、暖黄保险杠、圆灯、蓝色方向盘与厚靠背、深蓝固定底座。小乐坐姿双手握方向盘、近脚踏脚台；经典蓝白运动服胸口含小鲸鱼徽章，展示时计入鲸鱼图案服装出镜比例。仅静态外观，机构摆幅/连续运动未据此验收；与空车稿坐垫配色不一致。 2026-12-25 dsh-2独立实看：双手握方向盘、脚踏台、车壳与底座结构完整，可作静态展示候选；胸章鲸鱼计入含鲸鱼服装≤30%。"
     },
     {
       "id": "CAND-KIDDIERIDE-CAR-EMPTY-01",
@@ -1090,7 +1090,7 @@
       "bytes": 5303170,
       "sha256": "5e7cf162ab7d905be226fd70ffaae750a4cff6adc5c22fdfa0d7e8b07d2927df",
       "status": "经典卡通汽车摇摇车空车静态候选（暖红坐垫对照稿；无人物无鲸鱼）",
-      "note": "1728×2400 PNG，5,303,170 B；同目录同来源 91f7205。珊瑚红圆车壳、暖黄保险杠、圆灯、蓝色方向盘与厚靠背、深蓝底座接地；无人物、无鲸鱼元素，适合作“经典汽车摇摇车”独立图或骑乘图配套。坐垫暖红色与骑乘稿蓝色不一致，正式分层前需统一座舱配色与透视；仅静态候选。 2026-12-25 后续：空车02已统一为蓝色坐垫（CAND-KIDDIERIDE-CAR-EMPTY-02），本稿保留为暖红坐垫对照与原生成记录。"
+      "note": "1728×2400 PNG，5,303,170 B；同目录同来源 91f7205。珊瑚红圆车壳、暖黄保险杠、圆灯、蓝色方向盘与厚靠背、深蓝底座接地；无人物、无鲸鱼元素，适合作“经典汽车摇摇车”独立图或骑乘图配套。坐垫暖红色与骑乘稿蓝色不一致，正式分层前需统一座舱配色与透视；仅静态候选。 2026-12-25 后续：空车02已统一为蓝色坐垫（CAND-KIDDIERIDE-CAR-EMPTY-02），本稿保留为暖红坐垫对照与原生成记录。 2026-12-25 dsh-2独立实看：车体/底座结构完整，暖红坐垫空车可作严格无鲸鱼备选；保留为对照稿与原生成记录。"
     },
     {
       "id": "CAND-KIDDIERIDE-CAR-EMPTY-02",
