@@ -94,7 +94,7 @@
 
 - 用户追加两张现实生活姿态照，按原字节归档于 [baselines/pet-cats/reference/](baselines/pet-cats/reference/README.md)：`pudding-sleeping-20261225.jpg`（883,007 B，SHA-256 `a9326a9c…f646cd`）与 `cookie-chair-resting-20261225.jpg`（764,061 B，SHA-256 `c03ecdd3…bae6d1`），均 2560×1920 JPG。仅内部设计参考，不直接用于 README 展示。
 - 用 Seedream 5.5 将新照与既有 `pudding-prototype-01.jpg` / `cookie-prototype-01.jpg` 做参考，生成三张独立猫咪水粉候选，归档于 [character-proposals/2026-12-25-pet-cats-life-pose/](character-proposals/2026-12-25-pet-cats-life-pose/README.md)：布丁 `xiaole-pudding-sleeping-02.png` 首选（前爪遮住眼睛，尾巴卷向前爪附近略外露），`xiaole-pudding-sleeping-01.png` 备选（睡脸可见但前爪未遮眼）；曲奇 `xiaole-cookie-chair-resting-01.png` 首选（前腿前伸、尾巴垂落、双眼近乎闭合，右下角有淡“AI生成”水印）。三张均 2368×1776 PNG，附实际提示词与同名生成记录。
-- **状态与边界**：三张均为候选原画，**待用户最终确认，不是正式定稿、未分层、未绑定，也未进入动画或发布**；新参考照片与候选已登记 manifest（`BASE-PETCAT-REF-PUDDING-SLEEPING-01`、`BASE-PETCAT-REF-COOKIE-CHAIR-RESTING-01`、`CAND-PET-PUDDING-SLEEPING-01/02`、`CAND-PET-COOKIE-CHAIR-RESTING-01`）；[docs/PET-CATS.md](../../docs/PET-CATS.md) 已新增生活姿态参考与候选路径说明。不扩充 AGENTS.md，不重开基础角色设计。
+- **状态与边界**：现有四张（布丁两稿、曲奇两稿：首稿闭眼变体与眼区半眯修正待复核稿）均为候选原画，**待用户最终确认，不是正式定稿、未分层、未绑定，也未进入动画或发布**；新参考照片与候选已登记 manifest（`BASE-PETCAT-REF-PUDDING-SLEEPING-01`、`BASE-PETCAT-REF-COOKIE-CHAIR-RESTING-01`、`CAND-PET-PUDDING-SLEEPING-01/02`、`CAND-PET-COOKIE-CHAIR-RESTING-01/02`）；[docs/PET-CATS.md](../../docs/PET-CATS.md) 已新增生活姿态参考与候选路径说明。不扩充 AGENTS.md，不重开基础角色设计。
 
 ### 学习与校园生活场景基准（2026-12-25，dsh 制作，听雨审阅合入）
 
