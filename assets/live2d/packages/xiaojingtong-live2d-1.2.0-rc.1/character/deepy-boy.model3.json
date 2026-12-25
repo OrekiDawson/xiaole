@@ -1,0 +1,90 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "deepy-boy.moc3",
+    "Textures": [
+      "deepy-boy.4096/texture_00.png"
+    ],
+    "DisplayInfo": "deepy-boy.cdi3.json",
+    "Expressions": [
+      {
+        "Name": "cheerful",
+        "File": "expressions/cheerful.exp3.json"
+      },
+      {
+        "Name": "bashful",
+        "File": "expressions/bashful.exp3.json"
+      },
+      {
+        "Name": "puzzled",
+        "File": "expressions/puzzled.exp3.json"
+      },
+      {
+        "Name": "soft_smile",
+        "File": "expressions/soft_smile.exp3.json"
+      },
+      {
+        "Name": "drowsy",
+        "File": "expressions/drowsy.exp3.json"
+      },
+      {
+        "Name": "singing_joy",
+        "File": "expressions/singing_joy.exp3.json"
+      }
+    ],
+    "Motions": {
+      "wave_hello": [
+        {
+          "File": "motions/wave_hello.motion3.json"
+        }
+      ],
+      "work_focus": [
+        {
+          "File": "motions/work_focus.motion3.json"
+        }
+      ],
+      "stretch": [
+        {
+          "File": "motions/stretch.motion3.json"
+        }
+      ],
+      "cozy_idle": [
+        {
+          "File": "motions/cozy_idle.motion3.json"
+        }
+      ],
+      "curious_glance": [
+        {
+          "File": "motions/curious_glance.motion3.json"
+        }
+      ],
+      "sleepy_nod": [
+        {
+          "File": "motions/sleepy_nod.motion3.json"
+        }
+      ],
+      "hum_soft": [
+        {
+          "File": "motions/hum_soft.motion3.json"
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    }
+  ]
+}

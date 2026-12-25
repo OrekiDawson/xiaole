@@ -1,0 +1,57 @@
+{
+  "kind": "rotation",
+  "uid": "rot_0105",
+  "exportId": "Rotation_Head",
+  "name": "Rotation_Head",
+  "part": null,
+  "parent": "rot_0122",
+  "enabled": true,
+  "baseAngle": 0,
+  "rig": {
+    "bindings": [
+      {
+        "parameter": "param_0102",
+        "keys": [-30, 0, 30]
+      }
+    ],
+    "keyforms": [
+      {
+        "authored": true,
+        "angle": -10,
+        "originX": 0,
+        "originY": -587.00006,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      },
+      {
+        "authored": true,
+        "angle": 0,
+        "originX": 0,
+        "originY": -587.00006,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      },
+      {
+        "authored": true,
+        "angle": 10,
+        "originX": 0,
+        "originY": -587.00006,
+        "scale": 1,
+        "mirrorX": false,
+        "mirrorY": false,
+        "opacity": 1,
+        "multiply": [1, 1, 1],
+        "screen": [0, 0, 0]
+      }
+    ]
+  },
+  "blendShapes": []
+}

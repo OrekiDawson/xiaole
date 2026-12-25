@@ -1,0 +1,514 @@
+{
+  "check": "Mochi v1.2.0-rc.1 motion pack — Cubism Core model + exported motion/expression data",
+  "coreVersion": "6.0.1",
+  "mocBytes": 133440,
+  "mocSha256": "f9b023842f516443843824d608ae5e951d7a10d6f825ed7a4e0fab84db39ac73",
+  "parameterCount": 20,
+  "drawableCount": 50,
+  "expressionCount": 6,
+  "motionCount": 7,
+  "newExpressionNames": [
+    "soft_smile",
+    "drowsy",
+    "singing_joy"
+  ],
+  "newMotionNames": [
+    "cozy_idle",
+    "curious_glance",
+    "sleepy_nod",
+    "hum_soft"
+  ],
+  "expressions": [
+    {
+      "name": "cheerful",
+      "isNew": false,
+      "file": "expressions/cheerful.exp3.json",
+      "parameters": [
+        "ParamMouthForm",
+        "ParamEyeSmile",
+        "ParamBrowLY",
+        "ParamBrowRY"
+      ],
+      "maxVertexDisplacement": 0.004626,
+      "affectedDrawables": 8,
+      "mostMovedDrawable": "ArtMesh_39_mouth_inner",
+      "fadeInTime": 0.22,
+      "fadeOutTime": 0.28
+    },
+    {
+      "name": "bashful",
+      "isNew": false,
+      "file": "expressions/bashful.exp3.json",
+      "parameters": [
+        "ParamMouthForm",
+        "ParamEyeSmile",
+        "ParamBrowLY"
+      ],
+      "maxVertexDisplacement": 0.002686,
+      "affectedDrawables": 7,
+      "mostMovedDrawable": "ArtMesh_39_mouth_inner",
+      "fadeInTime": 0.22,
+      "fadeOutTime": 0.28
+    },
+    {
+      "name": "puzzled",
+      "isNew": false,
+      "file": "expressions/puzzled.exp3.json",
+      "parameters": [
+        "ParamMouthForm",
+        "ParamBrowLY",
+        "ParamBrowRY",
+        "ParamBrowRAngle"
+      ],
+      "maxVertexDisplacement": 0.0054,
+      "affectedDrawables": 6,
+      "mostMovedDrawable": "ArtMesh_28_L_brow",
+      "fadeInTime": 0.22,
+      "fadeOutTime": 0.28
+    },
+    {
+      "name": "soft_smile",
+      "isNew": true,
+      "file": "expressions/soft_smile.exp3.json",
+      "parameters": [
+        "ParamMouthForm",
+        "ParamEyeSmile",
+        "ParamBrowLY",
+        "ParamBrowRY"
+      ],
+      "maxVertexDisplacement": 0.003332,
+      "affectedDrawables": 8,
+      "mostMovedDrawable": "ArtMesh_39_mouth_inner",
+      "fadeInTime": 0.35,
+      "fadeOutTime": 0.45
+    },
+    {
+      "name": "drowsy",
+      "isNew": true,
+      "file": "expressions/drowsy.exp3.json",
+      "parameters": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen",
+        "ParamEyeSmile",
+        "ParamBrowLY",
+        "ParamBrowRY",
+        "ParamMouthForm"
+      ],
+      "maxVertexDisplacement": 0.015588,
+      "affectedDrawables": 10,
+      "mostMovedDrawable": "ArtMesh_36_L_upper_lid",
+      "fadeInTime": 0.45,
+      "fadeOutTime": 0.55
+    },
+    {
+      "name": "singing_joy",
+      "isNew": true,
+      "file": "expressions/singing_joy.exp3.json",
+      "parameters": [
+        "ParamMouthForm",
+        "ParamMouthOpenY",
+        "ParamEyeSmile",
+        "ParamBrowLY",
+        "ParamBrowRY"
+      ],
+      "maxVertexDisplacement": 0.008068,
+      "affectedDrawables": 8,
+      "mostMovedDrawable": "ArtMesh_42_lower_lip",
+      "fadeInTime": 0.3,
+      "fadeOutTime": 0.35
+    }
+  ],
+  "motions": [
+    {
+      "name": "wave_hello",
+      "isNew": false,
+      "file": "motions/wave_hello.motion3.json",
+      "duration": 2.1,
+      "fps": 30,
+      "loop": false,
+      "curveCount": 1,
+      "parameterIds": [
+        "ParamWaveArm"
+      ],
+      "parameterRanges": {
+        "ParamWaveArm": [
+          0,
+          1
+        ]
+      },
+      "sampleCount": 64,
+      "maxVertexDisplacement": 0.241119,
+      "peakTime": 1,
+      "affectedDrawablesAtPeak": 3,
+      "mostMovedDrawable": "ArtMesh_14_L_hand",
+      "allSamplesInRange": true,
+      "loopClosureMaxDelta": null
+    },
+    {
+      "name": "work_focus",
+      "isNew": false,
+      "file": "motions/work_focus.motion3.json",
+      "duration": 2.5,
+      "fps": 30,
+      "loop": false,
+      "curveCount": 4,
+      "parameterIds": [
+        "ParamAngleY",
+        "ParamAngleZ",
+        "ParamBrowLY",
+        "ParamWorkTablet"
+      ],
+      "parameterRanges": {
+        "ParamAngleY": [
+          -17,
+          7
+        ],
+        "ParamAngleZ": [
+          -11.935065,
+          0
+        ],
+        "ParamBrowLY": [
+          0,
+          0.45
+        ],
+        "ParamWorkTablet": [
+          0,
+          1
+        ]
+      },
+      "sampleCount": 76,
+      "maxVertexDisplacement": 0.152745,
+      "peakTime": 0.5667,
+      "affectedDrawablesAtPeak": 33,
+      "mostMovedDrawable": "ArtMesh_14_L_hand",
+      "allSamplesInRange": true,
+      "loopClosureMaxDelta": null
+    },
+    {
+      "name": "stretch",
+      "isNew": false,
+      "file": "motions/stretch.motion3.json",
+      "duration": 2.1,
+      "fps": 30,
+      "loop": false,
+      "curveCount": 3,
+      "parameterIds": [
+        "ParamAngleY",
+        "ParamMouthOpenY",
+        "ParamBodyAngleZ"
+      ],
+      "parameterRanges": {
+        "ParamAngleY": [
+          0,
+          13
+        ],
+        "ParamMouthOpenY": [
+          0,
+          0.8
+        ],
+        "ParamBodyAngleZ": [
+          -5.818182,
+          6.847826
+        ]
+      },
+      "sampleCount": 64,
+      "maxVertexDisplacement": 0.030149,
+      "peakTime": 1.2,
+      "affectedDrawablesAtPeak": 44,
+      "mostMovedDrawable": "ArtMesh_46_ahoge",
+      "allSamplesInRange": true,
+      "loopClosureMaxDelta": null
+    },
+    {
+      "name": "cozy_idle",
+      "isNew": true,
+      "file": "motions/cozy_idle.motion3.json",
+      "duration": 7.2,
+      "fps": 30,
+      "loop": true,
+      "curveCount": 11,
+      "parameterIds": [
+        "ParamBreath",
+        "ParamBodyAngleZ",
+        "ParamAngleZ",
+        "ParamAngleX",
+        "ParamAngleY",
+        "ParamBodyAngleY",
+        "ParamEyeBallX",
+        "ParamMouthForm",
+        "ParamEyeSmile",
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ],
+      "parameterRanges": {
+        "ParamBreath": [
+          0.04,
+          0.94
+        ],
+        "ParamBodyAngleZ": [
+          -1.2,
+          1.2
+        ],
+        "ParamAngleZ": [
+          -1.25,
+          1.35
+        ],
+        "ParamAngleX": [
+          -1.8,
+          1.8
+        ],
+        "ParamAngleY": [
+          -0.9,
+          1.2
+        ],
+        "ParamBodyAngleY": [
+          -0.45,
+          0.45
+        ],
+        "ParamEyeBallX": [
+          -0.04,
+          0.06
+        ],
+        "ParamMouthForm": [
+          0.1,
+          0.24
+        ],
+        "ParamEyeSmile": [
+          0.08,
+          0.16
+        ],
+        "ParamEyeLOpen": [
+          0.06,
+          1
+        ],
+        "ParamEyeROpen": [
+          0.06,
+          1
+        ]
+      },
+      "sampleCount": 217,
+      "maxVertexDisplacement": 0.025617,
+      "peakTime": 5.2,
+      "affectedDrawablesAtPeak": 44,
+      "mostMovedDrawable": "ArtMesh_35_R_upper_lid",
+      "allSamplesInRange": true,
+      "loopClosureMaxDelta": 0
+    },
+    {
+      "name": "curious_glance",
+      "isNew": true,
+      "file": "motions/curious_glance.motion3.json",
+      "duration": 4.2,
+      "fps": 30,
+      "loop": false,
+      "curveCount": 10,
+      "parameterIds": [
+        "ParamAngleX",
+        "ParamAngleY",
+        "ParamAngleZ",
+        "ParamBodyAngleX",
+        "ParamEyeBallX",
+        "ParamEyeBallY",
+        "ParamBrowLY",
+        "ParamBrowRY",
+        "ParamMouthOpenY",
+        "ParamMouthForm"
+      ],
+      "parameterRanges": {
+        "ParamAngleX": [
+          -12,
+          10.5
+        ],
+        "ParamAngleY": [
+          0,
+          3.198866
+        ],
+        "ParamAngleZ": [
+          -4,
+          3
+        ],
+        "ParamBodyAngleX": [
+          -1.499989,
+          1.299869
+        ],
+        "ParamEyeBallX": [
+          -0.42,
+          0.4
+        ],
+        "ParamEyeBallY": [
+          0,
+          0.179977
+        ],
+        "ParamBrowLY": [
+          0,
+          0.38
+        ],
+        "ParamBrowRY": [
+          0,
+          0.3
+        ],
+        "ParamMouthOpenY": [
+          0,
+          0.18
+        ],
+        "ParamMouthForm": [
+          0.08,
+          0.2
+        ]
+      },
+      "sampleCount": 127,
+      "maxVertexDisplacement": 0.019788,
+      "peakTime": 0.9667,
+      "affectedDrawablesAtPeak": 44,
+      "mostMovedDrawable": "ArtMesh_24_face_base",
+      "allSamplesInRange": true,
+      "loopClosureMaxDelta": null
+    },
+    {
+      "name": "sleepy_nod",
+      "isNew": true,
+      "file": "motions/sleepy_nod.motion3.json",
+      "duration": 5.6,
+      "fps": 30,
+      "loop": false,
+      "curveCount": 12,
+      "parameterIds": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen",
+        "ParamAngleY",
+        "ParamAngleZ",
+        "ParamAngleX",
+        "ParamBodyAngleY",
+        "ParamBodyAngleZ",
+        "ParamMouthOpenY",
+        "ParamMouthForm",
+        "ParamBrowLY",
+        "ParamBrowRY",
+        "ParamBreath"
+      ],
+      "parameterRanges": {
+        "ParamEyeLOpen": [
+          0.220194,
+          1
+        ],
+        "ParamEyeROpen": [
+          0.220194,
+          1
+        ],
+        "ParamAngleY": [
+          -11.999704,
+          4.490507
+        ],
+        "ParamAngleZ": [
+          -1.595885,
+          5.2
+        ],
+        "ParamAngleX": [
+          -1.8,
+          1.4
+        ],
+        "ParamBodyAngleY": [
+          -2.6,
+          1.995614
+        ],
+        "ParamBodyAngleZ": [
+          -1.796087,
+          1.8
+        ],
+        "ParamMouthOpenY": [
+          0.02,
+          0.379746
+        ],
+        "ParamMouthForm": [
+          -0.04,
+          0.12
+        ],
+        "ParamBrowLY": [
+          -0.27,
+          0.05
+        ],
+        "ParamBrowRY": [
+          -0.27,
+          0.05
+        ],
+        "ParamBreath": [
+          0.05,
+          0.86
+        ]
+      },
+      "sampleCount": 169,
+      "maxVertexDisplacement": 0.029293,
+      "peakTime": 2.3333,
+      "affectedDrawablesAtPeak": 44,
+      "mostMovedDrawable": "ArtMesh_36_L_upper_lid",
+      "allSamplesInRange": true,
+      "loopClosureMaxDelta": null
+    },
+    {
+      "name": "hum_soft",
+      "isNew": true,
+      "file": "motions/hum_soft.motion3.json",
+      "duration": 6.4,
+      "fps": 30,
+      "loop": true,
+      "curveCount": 9,
+      "parameterIds": [
+        "ParamBodyAngleZ",
+        "ParamAngleZ",
+        "ParamAngleX",
+        "ParamBreath",
+        "ParamMouthOpenY",
+        "ParamMouthForm",
+        "ParamEyeSmile",
+        "ParamBrowLY",
+        "ParamBrowRY"
+      ],
+      "parameterRanges": {
+        "ParamBodyAngleZ": [
+          -1.5,
+          1.5
+        ],
+        "ParamAngleZ": [
+          -3,
+          3
+        ],
+        "ParamAngleX": [
+          -2.6,
+          2.6
+        ],
+        "ParamBreath": [
+          0.06,
+          0.86
+        ],
+        "ParamMouthOpenY": [
+          0.08,
+          0.58
+        ],
+        "ParamMouthForm": [
+          0.48,
+          0.64
+        ],
+        "ParamEyeSmile": [
+          0.45,
+          0.57
+        ],
+        "ParamBrowLY": [
+          0.16,
+          0.24
+        ],
+        "ParamBrowRY": [
+          0.16,
+          0.24
+        ]
+      },
+      "sampleCount": 193,
+      "maxVertexDisplacement": 0.008107,
+      "peakTime": 2.5,
+      "affectedDrawablesAtPeak": 44,
+      "mostMovedDrawable": "ArtMesh_42_lower_lip",
+      "allSamplesInRange": true,
+      "loopClosureMaxDelta": 0
+    }
+  ],
+  "boundary": "Offline Core + JSON sampling only. Not GPU rendering, not WebView/DSH Go stage, not a final aesthetic acceptance."
+}

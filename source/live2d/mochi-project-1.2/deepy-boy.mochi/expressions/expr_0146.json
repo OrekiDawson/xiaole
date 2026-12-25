@@ -1,0 +1,39 @@
+{
+  "kind": "expression",
+  "uid": "expr_0146",
+  "name": "drowsy",
+  "fadeIn": 0.45,
+  "fadeOut": 0.55,
+  "entries": [
+    {
+      "parameter": "param_0103",
+      "value": 0.42,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0104",
+      "value": 0.42,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0114",
+      "value": 0.17,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0117",
+      "value": -0.24,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0118",
+      "value": -0.24,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0116",
+      "value": 0.12,
+      "blend": "Overwrite"
+    }
+  ]
+}

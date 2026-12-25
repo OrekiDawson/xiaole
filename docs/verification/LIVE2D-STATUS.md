@@ -2,9 +2,18 @@
 
 > 目标更正（2026-12-25）：最终目标是能在 **DSH Go 伙伴小屋** 加载并替换舞台上鲸鱼娘的原创小男孩 Live2D 伙伴。此前发布的 `xiaojingtong.zip` 是**附属像素桌宠**，只能从「设置 → 宠物」导入，不能进入伙伴小屋，不再是主交付目标。
 
-## 当前结论（截至 2026-12-25）
+## v1.1.0-rc.1 的正式客户端实跑结论（2026-12-25；已被下方 v1.2 动作/表情候选补充，旧包保留）
 
 **已产出原创小鲸童 Live2D 候选包，档案在 `assets/live2d/`，并已发布预发布候选版 `v1.1.0-rc.1`（非正式稳定版）。** 候选通过离线静态检查、Cubism Core 6.0.1 参数/顶点验证，并在启用 WHPX 的 Android x86_64 AVD 单页面验收器中完成真实加载、渲染、表情、动作和口型测试。**Windows 正式 DSH Go 2.3.0+12230019 已于 2026-12-25 实跑：ZIP 导入成功、小鲸童自动选中，手动往返切换并恢复鲸鱼娘通过，候选保留在列表；但导入前鲸鱼娘与导入后小鲸童均显示「角色加载失败（Null check operator used on a null value），试试重新导入素材包。」，小鲸童重试仍失败，舞台显示 FAIL，表情与动作 NOT RUN。** 因此仍是预发布候选，不是正式稳定版；详见 [Windows 正式客户端验收记录](../../evidence/live2d-windows-2026-12-25/README.md)、`AVD-ACCEPTANCE-2026-12-25.md` 与 `RELEASE-LIVE2D-v1.1.0-rc.1.md`。不会用 SVG、GIF、PNG 序列或像素桌宠包冒充 Live2D。
+
+## 动作与表情扩充候选 v1.2.0-rc.1（2026-12-25，tftok4，听雨直接制作）
+
+听雨按新任务书接手 Live2D 核心制作，在 v1.1.0-rc.1 的 Mochi 源工程上以既有 20 个参数新增 **3 个原生表情**（`soft_smile` 柔和微笑、`drowsy` 困倦、`singing_joy` 开心哼唱）与 **4 个原生动作**（`cozy_idle` 自然待机含呼吸/双眨眼/轻摇、`curious_glance` 好奇左右张望、`sleepy_nod` 困倦点头、`hum_soft` 无声哼唱口型与轻摇）。原 50 drawables、20 参数、MOC3、贴图、3 旧表情与 3 旧动作逐字节保留，仅 model3 增加引用。候选 ZIP `assets/live2d/dist/xiaojingtong-live2d-1.2.0-rc.1.zip`，722,337 B、SHA-256 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`；不覆盖旧 v1.1.0-rc.1。证据见 [evidence/live2d-motion-pack-2026-12-25/README.md](../../evidence/live2d-motion-pack-2026-12-25/README.md)、[core-runtime-report.json](../../evidence/live2d-motion-pack-2026-12-25/core-runtime-report.json) 与同目录 AVD 实截图。
+
+- **PASS（离线结构）**：`tests/live2d/pack_check.py` 对 v1.2.0-rc.1 ZIP：18 文件、6 表情/7 动作、MOC3 v6、4096×1024 贴图、无自带 runtime。
+- **PASS（Cubism Core 6.0.1 离线）**：`tests/live2d/motion_pack_check.cjs` 读取 MOC3；50 drawables/20 参数，7 动作全时长 30fps 采样与 6 表情均不越界、顶点位移非零，新动作闭环 0。Core 数值不是 GPU/客户端验收。
+- **PASS（Android x86_64 单页验收器，仅真实 WebView/官方舞台代码）**：在 WHPX AVD（Android14/API34/x86_64, 720×1280, 验收器 1.0.1-avd-harness）清数据后导入最终 ZIP，实际 ready 显示 6 表情/7 动作、50 drawables/20 参数；用验收器 native 按钮触发 `soft_smile`、`drowsy`、`singing_joy` 与 `curious_glance`、`cozy_idle`、`sleepy_nod`、`hum_soft`，日志 status 到 model 表情/native 动作；听雨实看截图确认微笑、半闭困倦、可见张口、转头、困倦点头和哼唱口型/轻摇变化。首轮口型0.22/0.26太小，提高到0.55/0.58后重导重测。`cozy_idle` 的静态截图为眨眼回收中段，未捕到全闭瞬间（Core 曲线有0.06闭眼保持）；不写成全闭实帧已见。测试后关闭 AVD。
+- **NOT RUN（正式客户端）**：v1.2.0-rc.1 未在 Windows/Android 正式 DSH Go 重新导入。此前 v1.1.0-rc.1 的 Windows 实跑仍为舞台 Null check FAIL（内置鲸鱼娘同错），问题待 `tn9m60` 复验；AVD 单页 PASS 不能替代正式客户端通过。无音频文件、真实发声/口型对轨、道具/摇摇车绑定或新分层；审美仍待用户/美术监看确认，不发布正式稳定版或新 Release。
 
 ## 分工（用户 2026-12-25 指定）
 
