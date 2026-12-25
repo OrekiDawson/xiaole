@@ -12,7 +12,7 @@
 | [原画生成记录](original/playground-climbing-original.json) | 模型、提示词、参考图角色/哈希、输出尺寸与 SHA-256 |
 | [GPT 局部修复原始输出](repair/raw-gpt/playground-climbing-gpt-raw.png) | KimiArena GPT Image 2 局部编辑，quality=high，941×1672，SHA-256 `1123ccab843284e94fd7a84f75e86cb2828e4385d4e4d53add3e013f56b58d09` |
 | [GPT 修复记录](repair/raw-gpt/playground-climbing-gpt-raw.json) | 修复提示词、参考与输出记录 |
-| [高清修复版](../../../儿童乐园/攀爬网-01.png) | 仅将四个局部修复区合成回原画后的版本，1584×2816，SHA-256 `e4b9583b89ee9b397647f92608ed0635e9105def1302abdbeed853ed14e70043` |
+| [高清修复版](../../../../../儿童乐园/攀爬网-01.png) | 仅将四个局部修复区合成回原画后的版本，1584×2816，SHA-256 `e4b9583b89ee9b397647f92608ed0635e9105def1302abdbeed853ed14e70043` |
 | [合成脚本](build_refined_composite.py) | 可复算：将 GPT 输出按羽化 ROI 合成回原画；不重新生成整张 |
 | [编辑区域](edit-regions.json) | 四个归一化区域、羽化半径、圆角半径 |
 
@@ -38,7 +38,7 @@
 
 ## DeepSeek 实际看图审阅
 
-审阅对象为[高清修复版](../../../儿童乐园/攀爬网-01.png)及[修复原始输出](repair/raw-gpt/playground-climbing-gpt-raw.png)，并对照[原画](original/playground-climbing-original.png)；局部对比见 [evidence 审阅证据](../../../../../evidence/climbing-foot-repair-2026-12-25/README.md)。
+审阅对象为[高清修复版](../../../../../儿童乐园/攀爬网-01.png)及[修复原始输出](repair/raw-gpt/playground-climbing-gpt-raw.png)，并对照[原画](original/playground-climbing-original.png)；局部对比见 [evidence 审阅证据](../../../../../../../evidence/climbing-foot-repair-2026-12-25/README.md)。
 
 | 检查项 | 结果 | 实际画面依据 |
 | --- | --- | --- |
@@ -57,4 +57,4 @@
 - 未修改结构参考或开展结构研究；原画参考来自 `art/laptop-whale-park-climbing` `d49a552`。
 - 新视觉标志尚未确认；胸章维持现状，后续统一调整，不在此轮处理。
 
-本次“生成图多出裸脚/重复脚、GPT 局部修复 + 原高清图局部合成”的经验已记录在 [docs/创作方法论.md](../../../../../docs/创作方法论.md)。
+本次“生成图多出裸脚/重复脚、GPT 局部修复 + 原高清图局部合成”的经验已记录在 [docs/创作方法论.md](../../../../../../../docs/创作方法论.md)。
