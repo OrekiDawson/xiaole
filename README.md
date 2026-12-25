@@ -126,4 +126,4 @@
 
 童年的故事也可以从两只猫出发。[《小桔宝带着小狸花去游乐园！》](https://www.bilibili.com/video/BV1y7Hd69EDQ)为猫咪出游的构图、光线和故事节奏提供了创意参考。
 
-[作品与素材索引](assets/design/README.md) · [项目文档](docs/README.md) · [原创内容许可（CC BY-NC-SA 4.0）](LICENSE) · [代码许可（MIT）](LICENSE-CODE)
+[作品与素材索引](assets/design/README.md) · [项目文档](docs/README.md) · [任务书](任务书.md) · [原创内容许可（CC BY-NC-SA 4.0）](LICENSE) · [代码许可（MIT）](LICENSE-CODE)
