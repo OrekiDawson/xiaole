@@ -898,6 +898,22 @@
       "sha256": "d876c9ac61636603343c30192e6dd06a4b22c71f1d4c597abb6cd2441cd9000b",
       "status": "曲奇（小狸花原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
       "note": "2560×1920 JPG，606,754 B。来源：用户消息 1504.m9k8v.ofgx 附件 f91ad5，原附件名 scaled_1000115943.jpg，手机 RoomFiles 原字节归档、未改图未裁切。听雨实际打开：狸花纹短毛猫卧在椅上、身下垫黑衣物；对应曲奇的现实原型。仅作原型参考，不据此宣布花纹/脸型/性格定稿。"
+    },
+    {
+      "id": "BASE-LEARNINGLIFE-REF-01",
+      "path": "assets/design/baselines/learning-life/learning-life-reference.png",
+      "bytes": 323973,
+      "sha256": "48be7d38f61264fbf5ac2817a87ddfb07e863a7d6c5dd8d5965be7d021262ac9",
+      "status": "学习与校园生活基准参考图（DeepSeek示意，非定稿美术/非教材课程标准）",
+      "note": "1800×1250 RGB PNG，323,973 B。听雨实际打开：家庭学习角侧视（椅面38、桌面60～64、净空50～55、台灯距桌30～40、暖光），首批五景（写作业/阅读/数学计算/科学观察/音乐学习），学习用品尺度（课本、书包、地球仪、台灯、铅笔直尺、显微镜、水彩蜡笔画纸、乐谱键盘）；猫软垫陪伴示意。仅基准示意，人物只作比例示意，不替代HEAD-ARK55-01，不是正式原画/分层/动画/教材。"
+    },
+    {
+      "id": "BASE-LEARNINGLIFE-PARAMS-01",
+      "path": "assets/design/baselines/learning-life/learning-life-params.json",
+      "bytes": 15524,
+      "sha256": "5f358576e068d5f33566d4a7e268843bcf2ca5af11caedb0390d8fc365980f2a",
+      "status": "学习与校园生活43个场景及尺度/动作/分工参数 JSON（参考数据）",
+      "note": "15,524 B；约11岁/140cm学习认知定位独立于外貌与娱乐兴趣、家具道具尺寸、43个场景、首批五景、动作节奏、Live2D/像素建议、命名与边界。听雨核对JSON可解析；生成脚本 make_learning_life_reference.py（Pillow，py_compile通过）可复算，未覆盖提交输出。仅基准示意，无正式原画/分层/Live2D/像素，正式客户端NOT RUN。"
     }
   ],
   "baselines": [

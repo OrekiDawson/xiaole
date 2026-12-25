@@ -21,7 +21,7 @@
 
 - 规范正文：[docs/LEARNING-LIFE.md](../../../../docs/LEARNING-LIFE.md)。
 - 角色学习能力/认知定位见 [CHARACTER.md](../../../../docs/CHARACTER.md) 第十七节；儿童乐园主题见 [WHALE-PARK.md](../../../../docs/WHALE-PARK.md)，与本学习场景规范分开推进。学习场景数字设备复用 [DIGITAL-PLAY.md](../../../../docs/DIGITAL-PLAY.md) 的平板、触控笔、电脑、键盘、鼠标与耳机素材；家具/背景遵守 FURNITURE-STYLE 与 ART-STYLE；猫咪使用布丁（`pudding`）、曲奇（`cookie`）既有资产。
-- 首批原画任务与审阅卡以共享房间看板和 [二期看板](../../../../docs/PHASE-TWO-BOARD.md) 为准：写作业与数学 `tsu3qq`（codex）、阅读与科学观察 `tm1mpp`（codex-2）、音乐学习 `teados`（codex-27y7d），审阅 `t0q9pb`（dsh-hpri0）。本目录的资产登记/版本关系由主分支负责人登记，建议资产 ID 为 `BASE-LEARNINGLIFE-REF-01`、`BASE-LEARNINGLIFE-PARAMS-01`。
+- 首批原画任务与审阅卡以共享房间看板和 [二期看板](../../../../docs/PHASE-TWO-BOARD.md) 为准：写作业与数学 `tsu3qq`（codex）、阅读与科学观察 `tm1mpp`（codex-2）、音乐学习 `teados`（codex-27y7d），审阅 `t0q9pb`（dsh-hpri0）。本目录的资产登记/版本关系已由主分支负责人登记：`BASE-LEARNINGLIFE-REF-01`（基准 PNG，323,973 B，SHA-256 `48be7d38…262ac9`）与 `BASE-LEARNINGLIFE-PARAMS-01`（参数 JSON，15,524 B，SHA-256 `5f358576…980f2a`），详见 `assets/design/README.md` 与 `manifest.json`。
 - 当前不含正式原画、关键姿势、分层、动作、Live2D 模型、像素素材或正式客户端验收。
 
 ## 复算

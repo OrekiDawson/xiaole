@@ -88,6 +88,12 @@
 - manifest 登记 3 项：`BASE-PETCAT-REF-PUDDING-COOKIE-01`（同框）、`BASE-PETCAT-REF-PUDDING-01`（布丁原型单猫）、`BASE-PETCAT-REF-COOKIE-01`（曲奇原型单猫）。三张均为 2560×1920 JPG，大小 912,846 / 776,498 / 606,754 B；SHA-256 与同目录 `SHA256SUMS` 一致，手机端与桌面已核对；听雨已实际打开三张核对：同框为橙白猫与狸花猫靠在绿椅上，布丁单照为橙白猫卧在星星图案软垫上，曲奇单照为狸花猫卧在椅上垫黑衣物。原图未改、未裁切；文件原名与附件 ID 记在[归档 README](baselines/pet-cats/reference/README.md)。
 - **状态与边界**：仅作现实原型、毛色、体型与脸部参考，**不是角色定稿或正式美术资产**；花纹、脸型、个体性格的绘本表现仍由用户确认，不把猫拟人化或凭空添加性格。旧资产不覆盖；正式原画/三视图/动作交付并验收后再逐项登记版本关系。
 
+### 学习与校园生活场景基准（2026-12-25，dsh 制作，听雨审阅合入）
+
+- 分支 `docs/phone-learning-life-baseline` `2a88349`（基于 `docs/whale-park-learning` `6d6bc06`，已在 master `12b71ba`）经听雨核对后以 `--no-ff` 合入 master `9adc163`。规范：[LEARNING-LIFE.md](../../docs/LEARNING-LIFE.md)（257 行，SHA-256 `c03dbc21…feaa48`）；参考目录与说明：[learning-life/README.md](baselines/learning-life/README.md)。CHARACTER 第十七节末补详细规范链接，PHASE-TWO-BOARD 学习行、PROJECT-TIMELINE 学习条与 docs/README 入口同步；未改 AGENTS.md，未重复改学习/认知年龄定位。
+- manifest 登记 2 项：`BASE-LEARNINGLIFE-REF-01`（`learning-life-reference.png`，1800×1250 RGB PNG，323,973 B，SHA-256 `48be7d38f61264fbf5ac2817a87ddfb07e863a7d6c5dd8d5965be7d021262ac9`）、`BASE-LEARNINGLIFE-PARAMS-01`（`learning-life-params.json`，15,524 B，SHA-256 `5f358576e068d5f33566d4a7e268843bcf2ca5af11caedb0390d8fc365980f2a`）。听雨实际打开基准图，核对椅面38/桌面60～64/净空50～55、台灯距离、首批五景（写作业/阅读/数学计算/科学观察/音乐学习）与学习用品尺寸示意；`make_learning_life_reference.py`（Pillow）`py_compile` 通过，params JSON 可解析、含 43 个场景。
+- **状态与关系**：这里只有 DeepSeek 基准示意与详细规范初稿，**不是定稿美术、教材/课程标准、动作绑定数据或可发布素材**。首批工作沿用 `tsu3qq`（写作业与数学，codex）、`tm1mpp`（阅读与科学观察，codex-2）、`teados`（音乐学习，codex-27y7d），审阅 `t0q9pb`（dsh-hpri0）；原画、关键姿势、分层、动画、Live2D 与像素均未交付，正式客户端 NOT RUN。家具/数字学习分别复用已生效的 38/60～64 电脑学习桌椅变体与 DIGITAL-PLAY 设备规范；旧资产全部保留、未被本基准替代。另：`dsh` 的并发重复卡 `tp2xoy`、`tnhl4p` 已请看板维护者 codex 标注重复关闭，以 `tsu3qq`/`tm1mpp`/`teados` 为准。
+
 ## 历史探索归档
 
 早期本地 z-image 的七张有参考价值的候选原图及对应提示词已按原字节归档到 [explorations/local-zimage-2026-12-25/](explorations/local-zimage-2026-12-25/README.md)，在 manifest 中以 `EXP-LZ-*` 登记。它们仅作历史追溯，不是当前角色身份参考、也不是 Seedream 5.5 图生图输出；不再用于后续生图。
