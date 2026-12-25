@@ -62,11 +62,35 @@
 
 ## 放学以后
 
-上科学课时，小乐喜欢把放大镜凑近一点，顺着叶子找那些细细的纹路。回到家，他想给布丁和曲奇搭一个纸箱小屋。布丁是橙白色的小公猫，曲奇身上有狸花纹。小乐读书或者画画的时候，它们可以自己挑个舒服的角落。这两只猫的绘本形象正在设计。
+上科学课时，小乐喜欢把放大镜凑近一点，顺着叶子找那些细细的纹路。回到家，他想给布丁和曲奇搭一个纸箱小屋。布丁是橙白色的小公猫，曲奇身上有狸花纹。小乐读书或者画画的时候，它们可以自己挑个舒服的角落。这两只猫已经有了新的水粉原画候选。
 
 玩累了，小乐会把毛绒鲸鱼抱回膝上，摸摸它短短的鳍，慢慢打起盹来。[无声动作预演](https://github.com/OrekiDawson/xiaole/blob/c7c71342c869cc2f479ff60c1667e6da9601ecb9/assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v4/review/library-showreel.gif)里已经能看到眨眼、抚摸和困倦点头。把这些画面做成水粉 Live2D 伙伴，仍在制作中。
 
 [学习与校园生活](docs/LEARNING-LIFE.md) · [布丁和曲奇](docs/PET-CATS.md) · [童年生活](docs/CHILDHOOD-LIFE.md)
+
+## 布丁和曲奇
+
+布丁把自己团在星星毛毯里，拿前爪遮住眼睛。曲奇找到了舒服的电脑椅，伸长前腿，眯着眼睛歇一会儿。
+
+<p align="center">
+  <a href="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png"><img src="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png" width="620" alt="布丁在星星毛毯上遮眼睡觉"></a>
+</p>
+
+<p align="center">
+  <a href="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png"><img src="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png" width="620" alt="曲奇在青绿色电脑椅上休息"></a>
+</p>
+
+这两张水粉画取材于现实中的小桔宝和小狸花，仍是待确认的原画候选。以后，它们也会有自己的小动作：慢慢眨眼、伸懒腰、蹭蹭头，或者在小乐唱歌时睡上一觉。
+
+[猫咪角色与生活姿态](docs/PET-CATS.md) · [原画候选](assets/design/character-proposals/2026-12-25-pet-cats-life-pose/README.md)
+
+## 把绘本拍成小电影
+
+早晨的窗光，午后的游乐园，夕阳下的彩虹滑梯，夜里亮起来的灯串。玩累了，就回到暖暖的小屋，让布丁和曲奇找个地方睡觉。
+
+[《小桔宝带着小狸花去游乐园！》](https://www.bilibili.com/video/BV1y7Hd69EDQ) 是以两只现实猫咪为原型制作的 AI 创意短片，也为小乐世界提供了分镜、光线和故事节奏的灵感。它不是小乐的正式动画，也不是真实猫咪活动录像。
+
+小乐不只属于屏幕角落。未来还可以用同一个小乐形象讲更多故事：唱儿歌、去游乐园、过节日，或者只是和两只猫度过平常的一天。现在积累的原画、服装、道具和动作，将成为绘本、动画短片及儿歌影像的素材。完整的小乐动画短片尚未制作完成。
 
 ## 下载
 
