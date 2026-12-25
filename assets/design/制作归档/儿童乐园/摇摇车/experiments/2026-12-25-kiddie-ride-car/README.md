@@ -15,7 +15,7 @@
 
 ## 来源与文件
 
-骑乘图用 Seedream 5.5 按 [HEAD-ARK55-01](../../../../../baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png) 图生图，并以[原有鲸鱼款构图](../../../../../gallery/kiddie-ride-gouache.webp)作姿态和底座层次参考。空车图在骑乘候选上局部补绘座舱。两张原图均为 1728×2400 PNG，留存原始生成字节和工具附带标记。旧的鲸鱼款仍可在乐园作为另一台独立摇摇车使用。
+骑乘图用 Seedream 5.5 按 [HEAD-ARK55-01](../../../../../baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png) 图生图，并以[原有鲸鱼款构图](../../../../旧展图/kiddie-ride-gouache.webp)作姿态和底座层次参考。空车图在骑乘候选上局部补绘座舱。两张原图均为 1728×2400 PNG，留存原始生成字节和工具附带标记。旧的鲸鱼款仍可在乐园作为另一台独立摇摇车使用。
 
 [骑乘提示词](kiddie-ride-car-riding-01-prompt.txt) · [骑乘生成记录](kiddie-ride-car-riding-01.json) · [空车提示词](kiddie-ride-car-empty-01-prompt.txt) · [空车生成记录](kiddie-ride-car-empty-01.json) · [校验清单](SHA256SUMS) · [摇摇车规范](../../../../../../../docs/摇摇车.md)
 

@@ -37,7 +37,7 @@
       "status": "透明生活道具候选",
       "note": "布丁睡姿照中的米色浅口窝。含独立卧面，组合前后遮挡层见道具目录。",
       "source": "assets/design/baselines/pet-cats/reference/pudding-sleeping-20261225.jpg",
-      "verification": "assets/design/pet-props/sleeping-nest-v1/exports/layout.json"
+      "verification": "assets/design/制作归档/布丁和曲奇/猫窝与星星毛毯/exports/layout.json"
     },
     {
       "id": "PET-PROP-STAR-BLANKET-01",
@@ -47,7 +47,7 @@
       "status": "透明生活道具候选",
       "note": "布丁睡姿照中的灰蓝星纹毯。可独立摆放，和猫窝共用画布坐标。",
       "source": "assets/design/baselines/pet-cats/reference/pudding-sleeping-20261225.jpg",
-      "verification": "assets/design/pet-props/sleeping-nest-v1/exports/layout.json"
+      "verification": "assets/design/制作归档/布丁和曲奇/猫窝与星星毛毯/exports/layout.json"
     },
     {
       "id": "STUDY-READING-PAGE-LIFT-01",
@@ -133,11 +133,11 @@
     },
     {
       "id": "CH-PROP-ARK-55-02",
-      "path": "assets/design/character-proposals/2026-12-25-seedream55-songbook-candidate-01.png",
+      "path": "assets/design/学习与校园/小乐捧歌本-01.png",
       "bytes": 5525305,
       "sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
       "status": "静态候选（双端实际看图认可：电脑DeepSeek看高清PNG；手机DeepSeek看压缩WebP校样；未定稿、不发布；不批量动画）",
-      "note": "Seedream 5.5 单张参考编辑，基于 HEAD-ARK55-01 原始高清原画；1664×2496。电脑DeepSeek实看高清PNG；手机DeepSeek实际打开全身和细节压缩WebP校样（非高清原PNG）。双方认可头部一致性、歌唱神态、双手托书与胸章可读；均指出缩小后歌谱识别偏弱，记为下一版道具细节改进、不阻塞本张静态候选，不改头部或原画。无需重出。提示词：assets/design/character-proposals/2026-12-25-seedream55-songbook-prompt.txt（1241 B，SHA-256 81c7f4eb0602ad31f3981c886fba55a525e38adc5fc7f2b129acd93682804198）。",
+      "note": "Seedream 5.5 单张参考编辑，基于 HEAD-ARK55-01 原始高清原画；1664×2496。电脑DeepSeek实看高清PNG；手机DeepSeek实际打开全身和细节压缩WebP校样（非高清原PNG）。双方认可头部一致性、歌唱神态、双手托书与胸章可读；均指出缩小后歌谱识别偏弱，记为下一版道具细节改进、不阻塞本张静态候选，不改头部或原画。无需重出。提示词：assets/design/制作归档/学习与校园/2026-12-25-seedream55-songbook-prompt.txt（1241 B，SHA-256 81c7f4eb0602ad31f3981c886fba55a525e38adc5fc7f2b129acd93682804198）。",
       "generation": {
         "mode": "单张参考图编辑（图生图）",
         "model": "doubao-seedream-5-5-261028",
@@ -148,7 +148,7 @@
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
-        "prompt_file": "assets/design/character-proposals/2026-12-25-seedream55-songbook-prompt.txt",
+        "prompt_file": "assets/design/制作归档/学习与校园/2026-12-25-seedream55-songbook-prompt.txt",
         "dimensions": [
           1664,
           2496
@@ -183,7 +183,7 @@
     },
     {
       "id": "CH-PROP-ARK-55-03",
-      "path": "assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaole-plush-whale-idle-01.png",
+      "path": "assets/design/制作归档/毛绒玩具/抱鲸鱼原画与动作/xiaojingtong-plush-whale-idle-01.png",
       "bytes": 5476634,
       "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
       "status": "抱鲸鱼待机静态推荐候选（电脑DeepSeek实看推荐保留；待用户最终审美确认；未定稿，未做分层、绑定、动画或客户端试播）",
@@ -203,8 +203,8 @@
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
-        "prompt_file": "assets/design/character-proposals/2026-12-25-plush-whale-idle/plush-whale-prompt.txt",
-        "record_file": "assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaole-plush-whale-idle-01.json"
+        "prompt_file": "assets/design/制作归档/毛绒玩具/抱鲸鱼原画与动作/plush-whale-prompt.txt",
+        "record_file": "assets/design/制作归档/毛绒玩具/抱鲸鱼原画与动作/xiaojingtong-plush-whale-idle-01.json"
       }
     },
     {
@@ -1054,7 +1054,7 @@
     },
     {
       "id": "CAND-PET-PUDDING-SLEEPING-01",
-      "path": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-01.png",
+      "path": "assets/design/制作归档/布丁和曲奇/生活原画与动作/xiaole-pudding-sleeping-01.png",
       "bytes": 5799102,
       "sha256": "bdaa3e9fba4e8f4016452e77d1c9ac92c87fdbed88b113ac8d5c50132c044796",
       "status": "布丁睡姿 Seedream 独立原画备选候选（睡脸可见、前爪未遮眼；非定稿）",
@@ -1070,7 +1070,7 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-01",
-      "path": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-01.png",
+      "path": "assets/design/制作归档/布丁和曲奇/生活原画与动作/xiaole-cookie-chair-resting-01.png",
       "bytes": 6102202,
       "sha256": "0500a70306f64014256599fe6ad19eb555617cfebc22267723291d91d65d334c",
       "status": "曲奇椅上休息 Seedream 独立原画闭眼休息备选（-02半眯首选；待用户确认，非定稿）",
@@ -1078,7 +1078,7 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-02",
-      "path": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png",
+      "path": "assets/design/制作归档/布丁和曲奇/生活原画与动作/xiaole-cookie-chair-resting-02.png",
       "bytes": 5872370,
       "sha256": "18e108548e3bf38c3fe65502d5a1b3938208aeb79e82d0d4ea335d3b9fca2ed5",
       "status": "曲奇椅上休息 Seedream 独立原画半眯首选候选（已独立复核；眼神略严肃；待用户确认，非定稿）",
@@ -1118,12 +1118,12 @@
     },
     {
       "id": "CAND-STANDARD-BODY-01",
-      "path": "assets/design/character-proposals/2026-12-25-standard-body/xiaole-standard-body-candidate-01.png",
+      "path": "assets/design/制作归档/角色与体态/人体比例/xiaole-standard-body-candidate-01.png",
       "bytes": 5202473,
       "sha256": "ecca8cd4fd14b1566c000e2e5b2df4a779b345a5e642cae4b71013765bc3a568",
       "status": "标准全身比例正站候选；已实看，待用户确认",
       "source": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
-      "generation_record": "assets/design/character-proposals/2026-12-25-standard-body/xiaole-standard-body-candidate-01.json",
+      "generation_record": "assets/design/制作归档/角色与体态/人体比例/xiaole-standard-body-candidate-01.json",
       "note": "Seedream 5.5 单图参考编辑，1664×2496。候选投影约 5.0 头身，正式原画约 5.1。保留 AI 生成标识。"
     },
     {
@@ -1160,7 +1160,7 @@
     },
     {
       "id": "CH-PROP-BODYSTANDARD-01",
-      "path": "assets/design/character-proposals/2026-12-25-standard-body/turnaround-v1/xiaole-standard-turnaround-01.png",
+      "path": "assets/design/制作归档/角色与体态/人体比例/turnaround-v1/xiaole-standard-turnaround-01.png",
       "bytes": 5529714,
       "sha256": "6f9b59e00bf6743a0e2078b632818c43e20ee2014dd0a35cfc492556ce0e2274",
       "status": "未通过过程稿：四视角约4.3头身、视角尺度不一致、上衣遮髋；不得作标准比例/动作/服装基准，需回校",

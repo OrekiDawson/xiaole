@@ -114,7 +114,7 @@
 
 ## 更多童年故事
 
-小乐还喜欢木头小火车、积木和儿歌。玩累了，他会抱着毛绒鲸鱼坐一会儿，眼皮一点点沉下去。[抱鲸鱼的无声动作预演记录](assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v2/README.md)已经能看到眨眼、抚摸和困倦点头。绘本短片还在积累原画与动作素材。
+小乐还喜欢木头小火车、积木和儿歌。玩累了，他会抱着毛绒鲸鱼坐一会儿，眼皮一点点沉下去。[抱鲸鱼的无声动作预演记录](assets/design/制作归档/毛绒玩具/抱鲸鱼原画与动作/actions-v2/README.md)已经能看到眨眼、抚摸和困倦点头。绘本短片还在积累原画与动作素材。
 
 <p align="center">
   <a href="assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png">
