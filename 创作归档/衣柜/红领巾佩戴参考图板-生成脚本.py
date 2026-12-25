@@ -2,7 +2,7 @@
 """绘制小乐少先队校服红领巾佩戴技术参考图。
 
 本图为自绘技术示意，不复制官方图片、不使用真实学校校徽或校服品牌。
-官方依据见同目录 README.md。
+官方依据见仓库技术资料/结构参考/衣柜/红领巾佩戴参考.md。
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
-OUTPUT = HERE / "red-scarf-wearing-reference.png"
+OUTPUT = HERE / "红领巾佩戴参考-复算校样.png"
 
 WIDTH, HEIGHT = 1800, 1320
 SCALE = 2
