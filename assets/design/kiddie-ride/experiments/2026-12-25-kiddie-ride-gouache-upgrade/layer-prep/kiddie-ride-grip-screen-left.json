@@ -1,0 +1,21 @@
+{
+  "canvas": [
+    1664,
+    2496
+  ],
+  "coordinate_space": "full_image_px",
+  "source_sha256": "23edac0183a2e2c04d813808c32cf3426b983bd5826ceaeb3e592939d4cf0469",
+  "bounds_px": [
+    575,
+    730,
+    698,
+    836
+  ],
+  "grip_anchor_px": [
+    652,
+    777
+  ],
+  "drawn_above": [
+    "steering_wheel"
+  ]
+}

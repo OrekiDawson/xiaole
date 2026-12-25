@@ -3,14 +3,14 @@
     1664,
     2496
   ],
+  "coordinate_space": "full_image_px",
+  "source_sha256": "23edac0183a2e2c04d813808c32cf3426b983bd5826ceaeb3e592939d4cf0469",
   "bounds_px": [
     970,
     1605,
     1518,
     1706
   ],
-  "source_sha256": "23edac0183a2e2c04d813808c32cf3426b983bd5826ceaeb3e592939d4cf0469",
-  "coordinate_space": "full_image_px",
   "parent": "fixed_base",
   "drawn_above": [
     "drive_rod",
