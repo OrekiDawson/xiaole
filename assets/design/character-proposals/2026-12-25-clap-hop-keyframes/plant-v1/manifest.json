@@ -1,0 +1,194 @@
+{
+  "source": {
+    "file": "../frames/clap-recovery.png",
+    "sha256": "fd79d569dc687fe94aaf8c2969d85efc176ab2196aea3cdd8d0553cf829b2590"
+  },
+  "heel_reference": {
+    "file": "../heel-v1/clap-recovery-heel-patch.png",
+    "sha256": "dc97813570d7c1cdce820a2be2a8221f361ddf7b151ff761e7521846330ae76d"
+  },
+  "replacement": {
+    "file": "clap-recovery-plant-patch.png",
+    "sha256": "c7bcc9618f9fb33b0743780fccbb8d8399fbd061148203cdf528aeb0b6379b83",
+    "mode": "RGBA",
+    "origin_xy": [
+      0,
+      0
+    ],
+    "size_wh": [
+      1248,
+      1664
+    ],
+    "bbox_xyxy": [
+      629,
+      1156,
+      987,
+      1569
+    ]
+  },
+  "canvas_wh": [
+    1248,
+    1664
+  ],
+  "pose_id": "clap_recovery_foot_plant",
+  "target_sequence": [
+    "clap_recovery_toe_tap",
+    "clap_recovery_heel_down",
+    "clap_recovery_foot_plant",
+    "neutral_foot_hold"
+  ],
+  "layers": [
+    {
+      "file": "screen-left-shoe.png",
+      "sha256": "4f4b420d26418ab2d809708da8c74b1b368abc22787c0b4491ecf8d27c16f375",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1248,
+        1664
+      ],
+      "bbox_xyxy": [
+        335,
+        1392,
+        604,
+        1556
+      ]
+    },
+    {
+      "file": "screen-right-reveal.png",
+      "sha256": "ad78426536f537aa5b5e521199fbbd1c9792f766952890bbce06818a098293ea",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1248,
+        1664
+      ],
+      "bbox_xyxy": [
+        629,
+        1130,
+        987,
+        1565
+      ]
+    },
+    {
+      "file": "screen-right-contact-shadow.png",
+      "sha256": "be5d0be896cbd0210827d97c251670d9c5bc7efdfc99ac310e12e56af6374c9d",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1248,
+        1664
+      ],
+      "bbox_xyxy": [
+        718,
+        1533,
+        907,
+        1569
+      ]
+    },
+    {
+      "file": "screen-right-lower-leg.png",
+      "sha256": "d6a28fe447fbbb9563b0fc7d506898602dd7d67bcc4bab9cabbb11a53fb6bd9b",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1248,
+        1664
+      ],
+      "bbox_xyxy": [
+        647,
+        1136,
+        873,
+        1499
+      ]
+    },
+    {
+      "file": "screen-right-shoe.png",
+      "sha256": "70efc101b30aadc97779bc183b06f15fa9c63725cd8c3d9d2117b7569054d43d",
+      "mode": "RGBA",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        1248,
+        1664
+      ],
+      "bbox_xyxy": [
+        647,
+        1390,
+        903,
+        1554
+      ]
+    }
+  ],
+  "screen_right_assembly": [
+    "screen-right-reveal.png",
+    "screen-right-contact-shadow.png",
+    "screen-right-lower-leg.png",
+    "screen-right-shoe.png"
+  ],
+  "screen_right_group_alpha": {
+    "file": "screen-right-hem-mask.png",
+    "sha256": "54881b006f8f402dfaac53ba39ea761f0c78eef75966b8bb0fa1c01aa3a8d379"
+  },
+  "anchors_xy": {
+    "screen_left": {
+      "ankle": [
+        527,
+        1401
+      ],
+      "forefoot": [
+        419,
+        1555
+      ],
+      "heel": [
+        529,
+        1541
+      ]
+    },
+    "screen_right": {
+      "ankle": [
+        852.26,
+        1442.38
+      ],
+      "forefoot": [
+        747,
+        1548
+      ],
+      "heel": [
+        825,
+        1546
+      ]
+    }
+  },
+  "screen_right_sole_angle_clockwise_degrees": 59,
+  "screen_right_floor_y": 1549,
+  "screen_right_heel_horizontal_match_x": 840.581,
+  "authorized_patch_bbox_xyxy": [
+    611,
+    1130,
+    1065,
+    1584
+  ],
+  "preview": {
+    "file": "clap-recovery-plant-check.png",
+    "sha256": "a54d3fe8b5075515d0d7c9e2e5cfe85705d96fb1722f7d2616cfa500fe853a36"
+  },
+  "validation": {
+    "pose_opaque": true,
+    "screen_right_forefoot_to_heel_ground_row_delta_px": 2
+  }
+}
