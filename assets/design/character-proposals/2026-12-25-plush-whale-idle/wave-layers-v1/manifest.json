@@ -1,0 +1,324 @@
+{
+  "schema": "plush-whale-wave-layers/v1",
+  "task": "t1f9na",
+  "title": "小鲸童抱鲸鱼 · 挥手遮挡补层与右袖分节",
+  "source": {
+    "art_id": "CH-PROP-ARK-55-03",
+    "image": "xiaojingtong-plush-whale-idle-01.png",
+    "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
+    "layers_manifest_sha256": "51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9",
+    "petting_underlay_manifest_sha256": "55a95c3bdb8181cf0574f4d20124b35470532b4136f730ef8d0b57548a84fd3b",
+    "petting_underlay_sha256": "1a7ecf172c9b7e560d87b9f61bb614340848f7c7e6b34207bfcb948c21407b2b",
+    "action_plan": "../actions-v4/action-plan.json",
+    "action_plan_sha256": "da223bff24e15cafaf049654d4574b82887cc2ec46d3a4788e8961daef6960a7",
+    "action": "wave",
+    "wave_action": {
+      "duration_s": 2.6,
+      "sleeve_rotate_keys": [
+        [
+          0.0,
+          0
+        ],
+        [
+          0.7,
+          -38
+        ],
+        [
+          1.1,
+          -42
+        ],
+        [
+          1.5,
+          -36
+        ],
+        [
+          1.9,
+          -42
+        ],
+        [
+          2.2,
+          -20
+        ],
+        [
+          2.6,
+          0
+        ]
+      ],
+      "hand_rotate_keys": [
+        [
+          0.0,
+          0
+        ],
+        [
+          0.7,
+          -8
+        ],
+        [
+          1.0,
+          10
+        ],
+        [
+          1.3,
+          -10
+        ],
+        [
+          1.6,
+          10
+        ],
+        [
+          1.9,
+          -8
+        ],
+        [
+          2.2,
+          0
+        ],
+        [
+          2.6,
+          0
+        ]
+      ],
+      "param_wave_arm_keys": [
+        [
+          0.0,
+          0
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1.9,
+          1
+        ],
+        [
+          2.4,
+          0
+        ],
+        [
+          2.6,
+          0
+        ]
+      ]
+    },
+    "source_pivots": {
+      "shoulder_screen_right": [
+        1110,
+        830
+      ],
+      "wrist_screen_right": [
+        1020,
+        1300
+      ]
+    }
+  },
+  "layers": [
+    {
+      "file": "sleeve-screen-right-upper.png",
+      "mode": "RGBA",
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "origin_xy": [
+        0,
+        0
+      ],
+      "bbox_xyxy": [
+        992,
+        778,
+        1360,
+        1204
+      ],
+      "sha256": "cc5dedb0eac9f536428d3bfce062056dca08133e01033eeb8e2922dd98075342",
+      "role": "右袖上臂/肩段，肩部为肩锚；alpha 在肘部与前臂重叠。"
+    },
+    {
+      "file": "sleeve-screen-right-forearm.png",
+      "mode": "RGBA",
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "origin_xy": [
+        0,
+        0
+      ],
+      "bbox_xyxy": [
+        1046,
+        1111,
+        1367,
+        1424
+      ],
+      "sha256": "8639671c8fc271d1bd66a8ae636a334c2793e3e14598f9de01fb60339bb9d77b",
+      "role": "右袖前臂/袖口段，肘部为肘锚，手腕仍接原手层。"
+    },
+    {
+      "file": "wave-sleeve-underlay.png",
+      "mode": "RGBA",
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "origin_xy": [
+        0,
+        0
+      ],
+      "bbox_xyxy": [
+        992,
+        778,
+        1367,
+        1424
+      ],
+      "sha256": "460612c80cca8599d57d8a00e4830c7469bbf0047264ec2323afb42483cf90fc",
+      "role": "右袖旧位置的遮挡补层：补外套侧与纸背景；在右袖原位置下、画面右袖拆分层的下方显示，静止时被右袖完整盖住。"
+    },
+    {
+      "file": "wave-whale-underlay.png",
+      "mode": "RGBA",
+      "size_wh": [
+        1664,
+        2496
+      ],
+      "origin_xy": [
+        0,
+        0
+      ],
+      "bbox_xyxy": [
+        841,
+        1231,
+        1097,
+        1453
+      ],
+      "sha256": "6f4eacb25eb1ccfa0238fc8adf499120fa4126705efaf1be966852ae6c2c6850",
+      "role": "画面右手的鲸背补层：填鲸身/手洞与手边皮肤阴影，显示时位于 plush-whale 之上、hand-screen-right 之下；静止时隐藏。"
+    }
+  ],
+  "split": {
+    "replaces_layer": "sleeve-screen-right",
+    "upper": "sleeve-screen-right-upper.png",
+    "forearm": "sleeve-screen-right-forearm.png",
+    "shoulder_pivot_xy": [
+      1110,
+      830
+    ],
+    "elbow_pivot_xy": [
+      1215,
+      1154
+    ],
+    "wrist_pivot_xy": [
+      1020,
+      1300
+    ],
+    "split_line": "y = 1150 + 0.20 * (x - 1200)",
+    "overlap_px": 22,
+    "alpha_rule": "重叠区两层各取 1 - sqrt(1 - a/255)，因此 1-(1-a1)(1-a2)=a，静止合成与原 sleeve 完全一致。",
+    "suggested_parents": {
+      "sleeve-screen-right-upper": {
+        "parent": "upper_body",
+        "pivot": "shoulder_screen_right"
+      },
+      "sleeve-screen-right-forearm": {
+        "parent": "sleeve-screen-right-upper",
+        "pivot": "elbow_screen_right"
+      },
+      "hand-screen-right": {
+        "parent": "sleeve-screen-right-forearm",
+        "pivot": "wrist_screen_right"
+      }
+    }
+  },
+  "insertion": {
+    "layer_order_suggested": [
+      "background",
+      "stool",
+      "shorts",
+      "jacket",
+      "wave-sleeve-underlay.png",
+      "sleeve-screen-right-upper.png",
+      "sleeve-screen-right-forearm.png",
+      "sleeve-screen-left",
+      "sock-screen-right",
+      "sock-screen-left",
+      "leg-screen-right",
+      "leg-screen-left",
+      "shoe-screen-right",
+      "shoe-screen-left",
+      "plush-whale",
+      "wave-whale-underlay.png",
+      "hand-screen-right",
+      "hand-screen-left",
+      "head",
+      "hair",
+      "eye-screen-right",
+      "eye-screen-left"
+    ],
+    "remove_or_replace": "sleeve-screen-right 由 upper + forearm 取代；原 sleeve 文件保留在 layers-v1，不修改。",
+    "sleeve_underlay_show": "静止和挥手时可显示；静止时被右袖完整覆盖，合成逐像素还原原图。",
+    "whale_underlay_show": "仅当画面右手离开鲸背时显示；静止时隐藏，以原手层盖住手洞并保持原图逐像素一致。"
+  },
+  "test_poses": {
+    "whole_sleeve_extreme": {
+      "upper_rotate_deg": -42,
+      "forearm_rotate_deg": -42,
+      "hand_rotate_deg": 10
+    },
+    "bent_extreme": {
+      "upper_rotate_deg": -10,
+      "forearm_rotate_deg": -50,
+      "hand_rotate_deg": 10
+    }
+  },
+  "coverage": {
+    "sleeve_footprint_px": 129527,
+    "hand_footprint_px": 24568,
+    "rest_rgb_diff_bbox": null,
+    "rest_alpha_diff_bbox": null,
+    "whole_extreme_alpha_extrema": [
+      255,
+      255
+    ],
+    "bent_extreme_alpha_extrema": [
+      255,
+      255
+    ],
+    "sleeve_underlay_crop_xyxy": [
+      984,
+      770,
+      1375,
+      1432
+    ],
+    "whale_underlay_crop_xyxy": [
+      825,
+      1215,
+      1140,
+      1479
+    ]
+  },
+  "checks": {
+    "review/old-new-compare.png": {
+      "file": "review/old-new-compare.png",
+      "sha256": "7825ec203182847350f2472d718988d1dcaca0e1eb0514e8f2110b8ea6201043"
+    },
+    "review/layer-cards.png": {
+      "file": "review/layer-cards.png",
+      "sha256": "f40b24bbaec82bf9cfb96bba3266f0e94c35d2c78676f97ddbe54001755ed7f6"
+    },
+    "review/extreme-whole-42.png": {
+      "file": "review/extreme-whole-42.png",
+      "sha256": "a96ced6ced3b154a40b7e636e9497d9be00e1b6de551bbd68a335192f9d9e757"
+    },
+    "review/extreme-bent.png": {
+      "file": "review/extreme-bent.png",
+      "sha256": "156918d1711e5aa9e6b3c71320ec0dafdfe4c5607a356d91d1e0767d1ccf9b54"
+    }
+  },
+  "limitations": [
+    "补层只解决画面右袖与画面右手的遮挡；左袖、左手与其它部位未改。",
+    "右袖上臂/前臂拆分只在本题的仿射极位中验证；现有 actions-v2/v4 的 wave 仍使用原整袖层，正式动作需把 sleeve 轨道拆到 upper/forearm 后再复跑。",
+    "外套侧、背景与鲸背的被遮挡面由邻近可见颜色/纹理推补；大幅整袖抬起下，补绘形状与笔触仍有推补痕迹，不能当最终美术。",
+    "鲸背补层是手离开时显示的动作补层；静止时隐藏。若在静止时强制显示，会盖住原鲸背纹理，不应这样集成。",
+    "没有新生成挥手 GIF；没有接 Live2D 绑定或客户端验收。"
+  ],
+  "generated_by": "rebuild_wave_layers.py"
+}
