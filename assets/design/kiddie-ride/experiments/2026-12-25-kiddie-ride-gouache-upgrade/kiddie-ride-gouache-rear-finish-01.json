@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-12-25T04:35:18.385204+00:00",
+  "scope": "character",
+  "sdk": {
+    "name": "httpx",
+    "version": "0.29.0"
+  },
+  "request": {
+    "model": "gpt-image-2",
+    "prompt": "图 1：局部编辑目标。\n图 2：唯一正式角色身份与绘本画风基准。\n图 3：道具结构参考。\n图 4：姿态与构图参考。\n小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 2 为准；其他图不得改变角色身份。角色实际约 10～11 岁，赤足 140 cm；身体接近 10 岁中国男孩，面部观感约 7～8 岁，服饰约 5～7 岁童趣审美并按 140 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。\n\n改动：只编辑图 1 的车尾局部并返回同一机位、同一裁片。去掉低位观察窗后边多出来的高盒和第二圈上沿。高罩撤掉后露出原背景的暖米色水粉纸面，沿用原底座的青绿平面和阴影。车尾只留一个固定的开顶罩，近侧玻璃窗和已有下沿画在原位置，顶部不加盖。将窗内远侧壁画成单层不透明罩壁，传动轴从远壁的低位座圈进入观察腔，电机和减速箱收在壁后。不要露出第二个箱体，也不要让远侧壁接到活动车身上。\n\n保留：图 1 的画幅、裁切、光向、色温、边界像素、上方车壳、绿色叉耳、紫色活动内裙、窗框及底座外边。窗框和玻璃仍位于橙杆近侧；橙色连杆下端接黄色偏心盘盘缘内的偏心销 P，盘心 O 独立可见。杆上端夹在绿色双耳 Q 中，让销贯穿双耳。紫色内裙与绿色横梁共同从车架下方延伸，与固定罩留出可见缝隙。图 2 是角色原画，只供画风一致性校准；图 3 决定机构，图 4 只看单外罩和远侧座圈的遮挡逻辑。保留原水粉笔触、纸纹、金属与窗口的哑光质地。不添加标注、文字、人物及装饰，不把透明窗换成整块实板。",
+    "size": "auto",
+    "output_format": "png",
+    "quality": "high",
+    "n": 1
+  },
+  "references": [
+    {
+      "role": "edit",
+      "filename": "kiddie-ride-gouache-rear-target.png",
+      "repo_path": "assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-gouache-upgrade/kiddie-ride-gouache-rear-target.png",
+      "sha256": "e1f5705d4a1dfc864b204dbaa57130ecf6cbf8cbef95e48e8360cdddf9f87d51",
+      "bytes": 471547
+    },
+    {
+      "role": "identity",
+      "filename": "seedream55-xiaojingtong-proof.png",
+      "repo_path": "assets/design/baselines/HEAD-ARK55-01/seedream55-xiaojingtong-proof.png",
+      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "bytes": 5639781,
+      "asset_id": "CH-PROP-ARK-55-01",
+      "baseline_id": "HEAD-ARK55-01"
+    },
+    {
+      "role": "prop",
+      "filename": "kiddie-ride-d2-structure-r2.png",
+      "repo_path": "assets/design/kiddie-ride/kiddie-ride-d2-structure-r2.png",
+      "sha256": "ad20d79c52233a2789c808e511b59cc50ae055c237b71a86e59252d7f23cd6a4",
+      "bytes": 239532
+    },
+    {
+      "role": "pose",
+      "filename": "kiddie-ride-d2-rear-paint-chassis.png",
+      "repo_path": "assets/design/kiddie-ride/experiments/2026-12-25-d2-rear-paint/closed-bay/review/kiddie-ride-d2-rear-paint-chassis.png",
+      "sha256": "8b4f0d1f76ed9de71d4c0f1128aefc85ecbab53245a6ba4e9750566addbd890c",
+      "bytes": 1228045
+    }
+  ],
+  "output": {
+    "filename": "kiddie-ride-gouache-rear-finish-01.png",
+    "bytes": 2570671,
+    "width": 1385,
+    "height": 1136,
+    "sha256": "b3fbe8c7f4a8f11db46b46caef6cce2b071915cae311067d9b8d71c7bed05287"
+  },
+  "provider": "KimiArena",
+  "endpoint": "/images/edits"
+}

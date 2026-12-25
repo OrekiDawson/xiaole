@@ -1,0 +1,12 @@
+# 绘本水粉版摇摇车 · 乘坐场景 01
+
+新版乘坐场景以 HEAD-ARK55-01 为唯一人物依据，抱毛绒鲸鱼原画只作笔触参考，旧 D2 提供构图与车壳线索，R2 保留为机构基准。新稿以暖纸色表现背景，车体保留青绿鲸鱼轮廓、波纹、尾鳍、投币器、圆按钮、扬声器和灯。孩子双手握同一方向盘，两只运动鞋落在同一脚踏区，远侧鞋部分被车壳和近脚遮挡。
+
+- [全幅候选](review/kiddie-ride-gouache-ride-01-full.png)、[脸部](review/kiddie-ride-gouache-ride-01-face.png)、[90dp](review/kiddie-ride-gouache-ride-01-90dp-1x.png)、[车底](review/kiddie-ride-gouache-ride-01-chassis.png)
+- [Seedream 原始回图](kiddie-ride-gouache-ride-01.png)、[提示词](kiddie-ride-gouache-ride-prompt.txt)及[实际记录](kiddie-ride-gouache-ride-01.json)
+- [GPT Image 2 车尾裁片](kiddie-ride-gouache-rear-finish-01.png)、[编辑目标](kiddie-ride-gouache-rear-target.png)、[提示词](kiddie-ride-gouache-rear-prompt.txt)及[实际记录](kiddie-ride-gouache-rear-finish-01.json)
+- [素材版本关系](kiddie-ride-version-map.md)、[局部合成脚本](compose-kiddie-ride-gouache.py)、[合成允许区](review/kiddie-ride-gouache-ride-01-rear-envelope.png)
+
+Seedream 5.5 先以四张参考返回一张 1664×2496 PNG。前铰、人物和车壳保留。车尾多出一层不必要的高围壁，所以再用 GPT Image 2 高质量参数只修车尾，得到 1385×1136 的原始回图。回图按构图套准到 640×525 的编辑裁片，合成回 Seedream 全幅。允许区外 3,882,614 个像素 RGBA 一致，脸部裁片逐像素相同。两次实际请求的 PNG 和记录分别保存，原图右下角的生成标识保留。
+
+车底目前可辨前铰的双支座、贯穿轴和双套筒。后部可读单一开顶罩、驱动座圈、独立的盘心与偏心销、连杆和绿色双耳。活动内裙由横梁接至车架。全周间隙仍沿用 R2 的示意几何与极位复核。本版为新版静态候选，待独立结构与美术复核后接续关键帧、分层、同步动作和像素素材。
