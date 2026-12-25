@@ -22,6 +22,7 @@
 - [Android x86_64 单页验收报告](verification/AVD-ACCEPTANCE-2026-12-25.md)
 - [Windows 正式 DSH Go 实机验收记录（2026-12-25）](../evidence/live2d-windows-2026-12-25/README.md)
 - [DSH Go Windows 舞台空值错误只读定位（2026-12-25）](verification/WINDOWS-STAGE-NULLCHECK-2026-12-25.md)
+- [Oreki-Laptop 接入 DSH Go 蜂巢记录（2026-12-25）](verification/UBUNTU-LAPTOP-HIVE-2026-12-25.md)
 - [像素桌宠验收记录](verification/VERIFICATION.md)
 - [像素桌宠验收清单](verification/CHECKLIST.md)
 - [v1.0.0 素材清单与历史哈希](verification/ASSET-MANIFEST.md)
