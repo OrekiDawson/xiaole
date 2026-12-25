@@ -1,12 +1,12 @@
 """以 R2 机构位置绘制 D2 后罩，输出与前一版裁片对齐的 SVG。"""
 
+import argparse
 from math import cos, radians, sin, tau
 from pathlib import Path
 import runpy
 
 HERE = Path(__file__).resolve().parent
 R2 = runpy.run_path(str(HERE.parent / "2026-12-25-d2-geometry" / "kiddie-ride-d2-r2-geometry.py"))
-P, Q, ANGLE = R2["solve"](radians(30))
 O, A = R2["O"], R2["A"]
 
 # 画幅为已归档第二轮车底特写。横向轴取两座端面的连线方向。
@@ -44,10 +44,6 @@ def box(x, y, z, colors, transform=lambda *p: p):
             poly((e, g, h, f), colors[2]), poly((a, e, f, b), colors[3])]
 
 
-def body(*point):
-    return R2["body"](*point, ANGLE)
-
-
 def rounded_window(x0, x1, y, z0, z1):
     r = .12
     path = (f"M{xy((x0 + r, y, z0))} L{xy((x1 - r, y, z0))} "
@@ -59,7 +55,12 @@ def rounded_window(x0, x1, y, z0, z1):
         f'<path d="{path}" fill="none" stroke="#9ebeb9" stroke-width="5"/>')
 
 
-def main():
+def draw_rear(phase):
+    P, Q, angle = R2["solve"](phase)
+
+    def body(*point):
+        return R2["body"](*point, angle)
+
     art = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1432" height="580" viewBox="0 0 1432 580">
 <defs>
  <linearGradient id="sky" x1="0" y1="0" x2=".95" y2=".9"><stop stop-color="#a9d3d4"/><stop offset=".56" stop-color="#b9dddd"/><stop offset="1" stop-color="#abd3d3"/></linearGradient>
@@ -151,8 +152,15 @@ def main():
             art.append(disc((x, near - .013, z), near - .013, .025,
                             "#b3c5bc", "#416872", 2))
     art.append("</g></svg>")
-    (HERE / "kiddie-ride-d2-rear-paint.svg").write_text(
-        chr(10).join(art) + chr(10), encoding="utf-8", newline=chr(10))
+    return chr(10).join(art) + chr(10)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--phase", type=float, default=30, help="曲柄相位，单位为度")
+    parser.add_argument("--output", type=Path, default=HERE / "kiddie-ride-d2-rear-paint.svg")
+    args = parser.parse_args()
+    args.output.write_text(draw_rear(radians(args.phase)), encoding="utf-8", newline=chr(10))
 
 
 if __name__ == "__main__":
