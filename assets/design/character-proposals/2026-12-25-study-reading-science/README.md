@@ -16,4 +16,4 @@
 
 ## 接续制作
 
-各目录包含原始 PNG、提示词、真实生成记录、合成掩膜和 90 像素宽缩略图。翻页与叶脉观察均为单帧关键姿态，阅读翻页仍需拆出手部和书页。科学观察已交[握柄、镜片和叶片局部分层与试播](study-science-magnifier/layers-v1/README.md)。两张候选交 DeepSeek 实看，Live2D 与像素版本待后续制作。
+各目录包含原始 PNG、提示词、真实生成记录、合成掩膜和 90 像素宽缩略图。阅读已交[书页和双手分层、抬页校样](study-reading/page-turn-v1/README.md)。科学观察已交[握柄、镜片和叶片局部分层与试播](study-science-magnifier/layers-v1/README.md)。两张候选交 DeepSeek 实看，Live2D 与像素版本待后续制作。

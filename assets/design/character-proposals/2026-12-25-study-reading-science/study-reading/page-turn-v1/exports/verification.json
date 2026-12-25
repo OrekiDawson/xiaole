@@ -1,0 +1,29 @@
+{
+  "source": "study-reading-01-clean-wall.png",
+  "source_sha256": "15fadeca98c49ea33aeb286090f3021c8e8364c9461ad6c4987a08d8e21300fb",
+  "canvas": [
+    1664,
+    2496
+  ],
+  "layer_origin": [
+    385,
+    1020
+  ],
+  "layer_size": [
+    960,
+    395
+  ],
+  "neutral_composite_exact": true,
+  "fixed_hand_unchanged": true,
+  "outside_swept_patch_unchanged": true,
+  "page_and_finger_share_pinch_displacement": true,
+  "hinge_endpoints_fixed": true,
+  "max_changed_pixels_per_frame": 53869,
+  "sample_frames": 84,
+  "peak_lift_px": [
+    7,
+    -15
+  ],
+  "encoded_frames": 17,
+  "encoded_duration_ms": 3500
+}

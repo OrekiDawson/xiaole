@@ -3,6 +3,16 @@
   "repository": "OrekiDawson/deepy-boy",
   "assets": [
     {
+      "id": "STUDY-READING-PAGE-LIFT-01",
+      "path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/page-turn-v1/exports/page-lift.webp",
+      "bytes": 427916,
+      "sha256": "12c8d68515c396b1514eb82e05b801415b8416677709458a5079f3646cc03423",
+      "status": "可见分层与抬页校样，待独立审阅",
+      "note": "纸页与捏页手共用接触点，书脊固定，压书手保持原位。3.5 秒无声循环。",
+      "source": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01-clean-wall.png",
+      "verification": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/page-turn-v1/exports/verification.json"
+    },
+    {
       "id": "STUDY-SCIENCE-MAGNIFIER-OPTICS-LOOP-01",
       "path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/layers-v1/exports/optics-loop.webp",
       "bytes": 861690,
