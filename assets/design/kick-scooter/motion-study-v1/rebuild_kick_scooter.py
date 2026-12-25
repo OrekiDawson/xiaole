@@ -28,6 +28,7 @@ FULL_SPEED = [(0, 0), (0.40, 0), (1.32, BASE_SPEED), (2.35, BASE_SPEED),
 FULL_TIME = FULL_SPEED[-1][0]
 DECK_Y = 10
 DECK_X = (16, 66)
+DECK_WIDTH = 13
 DECK_FOOT_X = 43
 HANDLE_X, HANDLE_Y = 65, 84
 KICK_START_X = 52
@@ -122,6 +123,20 @@ def sequence_foot(t, travelled):
     return GLIDE_FOOT_X+20*ease(u), DECK_Y*(1-ease(u))+4*math.sin(math.pi*u)**2, "ground" if u == 1 else "air"
 
 
+def lateral_kick(t, looping):
+    if looping:
+        pickup = ease(section(t,PUSH_END,RECOVER_END))
+        extension = ease(section(t,GLIDE_END,LOOP_TIME))
+        return 14 - 11*pickup + 11*extension
+    if t <= 2.35:
+        pickup = ease(section(t,1.32,1.80))
+        extension = ease(section(t,1.80,2.35))
+        return 14 - 11*pickup + 11*extension
+    if t <= 4.20:
+        return lateral_kick(min(GLIDE_END,t-2.35),True)
+    return 3 + 11*ease(section(t,5.25,5.60))
+
+
 LOOP_HIP = [(0,(37,75)), (0.36,(38,70)), (0.72,(35,68)), (1.18,(36,76)),
             (1.85,(37,75)), (2.10,(37,75))]
 FULL_HIP = [(0,(37,75)), (0.4,(37,75)), (0.88,(37,72)), (1.32,(36,69)),
@@ -151,6 +166,8 @@ def pose(t, looping):
     support_x = DECK_FOOT_X - 12*ease(support)
     support_y = DECK_Y*(1-ease(support)) + 3*math.sin(math.pi*support)**2
     support_contact = "ground" if support == 1 else "deck" if support == 0 else "air"
+    support_z = -3 - 9*ease(support)
+    kick_z = lateral_kick(t,looping)
 
     shoulder_x = x + 12 + (75-y)*0.22
     shoulder_y = y + 34 - (75-y)*0.10
@@ -158,9 +175,9 @@ def pose(t, looping):
     points = {"pelvis": (x,y,0),"shoulders":(shoulder_x,shoulder_y,0),"head":head}
 
     for side, z, sole_x, sole_y in (
-        ("support",-7,support_x,support_y),("kick",14,kick_x,kick_y)
+        ("support",support_z,support_x,support_y),("kick",kick_z,kick_x,kick_y)
     ):
-        hip = (x,y,9 if side == "kick" else z)
+        hip = (x,y,9 if side == "kick" else -7)
         ankle = (sole_x-3,sole_y+6,z)
         points[f"{side}_hip"] = hip
         points[f"{side}_knee"] = solve_joint(hip,ankle,THIGH,SHIN,1)
@@ -198,6 +215,7 @@ def validate(loop,full):
                     ground_start.pop(leg,None)
                     if state == "deck":
                         assert DECK_X[0]<sole[0]<DECK_X[1] and abs(sole[1]-DECK_Y)<1e-8, (leg,frame)
+                        assert abs(sole[2])<DECK_WIDTH/2, (leg,frame)
                     else:
                         assert sole[1]>0, (leg,frame)
                 assert abs(math.dist(p[f"{leg}_hip"],p[f"{leg}_knee"])-THIGH)<1e-8
@@ -276,6 +294,10 @@ def render(frame, camera_follows, scale, size, offset, index=None):
     wheel("front_left")
     foot("support","#73869a")
     line(((12,6,0),(DECK_X[0],DECK_Y,0),(DECK_X[1],DECK_Y,0),(67,16,0),(67,24,0),(HANDLE_X,HANDLE_Y,0)),TEAL,3.7)
+    draw.polygon([project((x,DECK_Y,z)) for x,z in (
+        (DECK_X[0],-DECK_WIDTH/2),(DECK_X[1],-DECK_WIDTH/2),
+        (DECK_X[1],DECK_WIDTH/2),(DECK_X[0],DECK_WIDTH/2),
+    )],fill=TEAL)
     line(((67,19,0),(67,6,10)),TEAL,2.6)
     line(((67,19,0),(67,6,-10)),TEAL,2.6)
     line(((HANDLE_X,HANDLE_Y,-GRIP_Z),(HANDLE_X,HANDLE_Y,GRIP_Z)),INK,2.4)
@@ -346,8 +368,8 @@ def rebuild(out):
         "study_id":"kick-scooter-motion-study-v1","units":"cm, s, degrees",
         "rider_reference_height_cm":140,
         "space":"x forward, y up, z toward viewer; local root plus world_x_cm",
-        "handedness":"support foot is on the far side; kick foot travels 14 cm toward viewer outside the rear wheel plane",
-        "fps":FPS,"deck":{"x":DECK_X,"surface_y":DECK_Y},
+        "handedness":"support foot stays on the far half; the near kick foot shifts out from the deck before ground contact",
+        "fps":FPS,"deck":{"x":DECK_X,"surface_y":DECK_Y,"width_cm":DECK_WIDTH},
         "grips":{"x":HANDLE_X,"y":HANDLE_Y,"z":[-GRIP_Z,GRIP_Z]},
         "structure_reference_commit":"c783640",
         "wheels":{name:{"local_center":(x,r,z),"radius_cm":r,"periodic_markers":markers}
