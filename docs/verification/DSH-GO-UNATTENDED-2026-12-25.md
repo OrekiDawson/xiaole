@@ -48,3 +48,7 @@
 关闭观察端可减少维持会话的人工操作，后台运行与跨房间续轮是不同能力。此轮只启动并停止隔离 host，未部署定时器、轮询唤醒脚本或生产主机自启动配置。
 
 相关依据见 [v2.3.3 主机启动与后台运行](https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/runtime/agent-host/README.md)、[v2.3.3 主机重启及席位恢复](https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/docs/design/agent-hive.md#L174-L180)和 [v2.3.3 断线处理](https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/runtime/agent-host/lib/agents/rooms.js#L935-L963)。
+
+## 上游跟踪
+
+已按功能建议模板向 DSH Go 提交房间级无人值守模式申请，编号 **#4384**。建议保留普通模式的现有保护，在用户主动授权后提供可调唤醒额度、最长运行时间、断线恢复、停止条件和状态说明。提交前核对了既有的续作、成员预算及工作流讨论。上游处理状态以 Issue 为准。[公开功能建议](https://github.com/ccch1mneyyy/dsh-Go/issues/4384)
