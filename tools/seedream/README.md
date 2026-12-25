@@ -29,7 +29,7 @@ $arkScript = 'tools/seedream/ark_image.py'
 
 ## 正式仓库归档
 
-- 脚本：`tools/seedream/ark_image.py`（合并 KimiArena GPT Image 支持后的 SHA-256 `0c83cb9a1f073f70f262dcf749d0f48012f7d5445ffdb50eed74f8ee3a1ae60d`）。
+- 脚本：`tools/seedream/ark_image.py`（合并 KimiArena GPT Image 支持后的 SHA-256 `b643c112f1af2d290caaffa9e58ba8e2ae936ac669286b7a8570749c1493a3b8`）。
 - 离线测试：`tests/seedream/test_ark_image.py`。
 - 六项 Seedream 离线测试已通过；正式 `HEAD-ARK55-01` 高清原 PNG、D2 压缩校样、R2 结构图三图离线预检通过；`arkruntime` 0.30.0 的参数签名核对通过。**Seedream 多参考真实出图仍为 NOT RUN**，没有调用或产生费用。
 

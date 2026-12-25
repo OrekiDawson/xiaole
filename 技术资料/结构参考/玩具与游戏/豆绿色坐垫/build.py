@@ -183,7 +183,7 @@ def main():
     parser.add_argument('--font', default=DEFAULT_FONT)
     parser.add_argument('--output', type=Path, default=HERE / 'exports')
     args = parser.parse_args()
-    design = args.root / '美术资源'
+    design = args.root
     source = design / '布丁和曲奇/布丁午睡-02.png'
     bear = design / '毛绒玩具/小熊透明道具.png'
     args.output.mkdir(parents=True, exist_ok=True)

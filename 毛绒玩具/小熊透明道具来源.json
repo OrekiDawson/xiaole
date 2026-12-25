@@ -1,12 +1,12 @@
 {
   "asset_id": "PLUSH-BEAR-01",
   "source": {
-    "repo_path": "美术资源/毛绒玩具/小熊原画01.png",
+    "repo_path": "毛绒玩具/小熊原画01.png",
     "sha256": "29be217e661de9e926a8bb9d4ae8abd9d5a8c9671dea725f0a3da0beb75131b5",
     "bytes": 6080497
   },
   "output": {
-    "repo_path": "美术资源/毛绒玩具/小熊透明道具.png",
+    "repo_path": "毛绒玩具/小熊透明道具.png",
     "sha256": "c73b03cc60783c342e0abf0647af04ea93435b0109f40a9f697b867b9e8f4dfc",
     "bytes": 2753951,
     "size_px": [
@@ -22,7 +22,7 @@
     ]
   },
   "contact_preview": {
-    "repo_path": "美术资源/毛绒玩具/小熊抱读与入睡校样.webp",
+    "repo_path": "毛绒玩具/小熊抱读与入睡校样.webp",
     "sha256": "b31c54a769be8baa4df832c7b9b67169a728c6f6a553173aac8cd321ee93f931",
     "bytes": 80150
   },

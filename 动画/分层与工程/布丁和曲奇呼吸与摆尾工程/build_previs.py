@@ -15,7 +15,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-PET_DIR = REPO / "美术资源/布丁和曲奇"
+PET_DIR = REPO / "布丁和曲奇"
 
 SOURCES = {
     "pudding": PET_DIR / "布丁午睡-02.png",

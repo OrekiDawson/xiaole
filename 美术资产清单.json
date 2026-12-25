@@ -13,7 +13,7 @@
     },
     {
       "id": "WARDROBE-SCHOOL-SUMMER-FRONT-01",
-      "path": "美术资源/衣柜/夏季校服正视-01.png",
+      "path": "衣柜/夏季校服正视-01.png",
       "bytes": 5391214,
       "sha256": "a439c0dfb6215bf2b9341b5c7c497a8947856ddf605d525c8f4a141317d46ff3",
       "status": "夏装正视候选",
@@ -22,7 +22,7 @@
     },
     {
       "id": "WARDROBE-SCHOOL-SUMMER-BACK-03",
-      "path": "美术资源/衣柜/夏季校服侧背-03.png",
+      "path": "衣柜/夏季校服侧背-03.png",
       "bytes": 4412751,
       "sha256": "b505b68bc0ffd2014785b2949727b59b9375c4d9ee02443c4985ba03ccec4de5",
       "status": "夏装侧背合成候选；用户已确认其身高观感为跨视角参考",
@@ -31,7 +31,7 @@
     },
     {
       "id": "PET-PROP-LOW-BED-01",
-      "path": "美术资源/布丁和曲奇/浅口猫窝.png",
+      "path": "布丁和曲奇/浅口猫窝.png",
       "bytes": 303880,
       "sha256": "3f89ad8c8b8238e50801467fe44b579ae11eccfd6668d827653a920d7223c088",
       "status": "透明生活道具候选",
@@ -41,7 +41,7 @@
     },
     {
       "id": "PET-PROP-STAR-BLANKET-01",
-      "path": "美术资源/布丁和曲奇/星星毛毯.png",
+      "path": "布丁和曲奇/星星毛毯.png",
       "bytes": 343165,
       "sha256": "9842bcb0e93d71430d71d88e8d538d1b4b8d4590a07c398199062b9d935a082a",
       "status": "透明生活道具候选",
@@ -56,7 +56,7 @@
       "sha256": "12c8d68515c396b1514eb82e05b801415b8416677709458a5079f3646cc03423",
       "status": "可见分层与抬页校样，待独立审阅",
       "note": "纸页与捏页手共用接触点，书脊固定，压书手保持原位。3.5 秒无声循环。",
-      "source": "美术资源/学习与校园/翻阅绘本.png",
+      "source": "学习与校园/翻阅绘本.png",
       "verification": "动画/分层与工程/翻阅绘本书页分层工程/exports/verification.json"
     },
     {
@@ -71,7 +71,7 @@
     },
     {
       "id": "STUDY-READING-01",
-      "path": "美术资源/学习与校园/翻阅绘本.png",
+      "path": "学习与校园/翻阅绘本.png",
       "bytes": 4927101,
       "sha256": "15fadeca98c49ea33aeb286090f3021c8e8364c9461ad6c4987a08d8e21300fb",
       "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
@@ -93,7 +93,7 @@
     },
     {
       "id": "CH-PROP-ARK-55-01",
-      "path": "美术资源/角色原画/小乐全身正式原画.png",
+      "path": "角色原画/小乐全身正式原画.png",
       "bytes": 5639781,
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "status": "原始高清原画；用户已确认的正式美术基准原画；整个头部形象正式确定为头部美术基准 HEAD-ARK55-01；其他未确认设计继续推进",
@@ -133,7 +133,7 @@
     },
     {
       "id": "CH-PROP-ARK-55-02",
-      "path": "美术资源/音乐与乐器/小乐捧歌本-01.png",
+      "path": "音乐与乐器/小乐捧歌本-01.png",
       "bytes": 5525305,
       "sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
       "status": "静态候选（双端实际看图认可：电脑DeepSeek看高清PNG；手机DeepSeek看压缩WebP校样；未定稿、不发布；不批量动画）",
@@ -144,7 +144,7 @@
         "reference_images": [
           {
             "asset_id": "CH-PROP-ARK-55-01",
-            "path": "美术资源/角色原画/小乐全身正式原画.png",
+            "path": "角色原画/小乐全身正式原画.png",
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
@@ -199,7 +199,7 @@
         "reference_images": [
           {
             "asset_id": "CH-PROP-ARK-55-01",
-            "path": "美术资源/角色原画/小乐全身正式原画.png",
+            "path": "角色原画/小乐全身正式原画.png",
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
@@ -958,7 +958,7 @@
     },
     {
       "id": "BASE-HEAD-DETAIL-01",
-      "path": "美术资源/角色原画/小乐表情特写.webp",
+      "path": "角色原画/小乐表情特写.webp",
       "bytes": 45810,
       "sha256": "0dcf54ac6fbbaaf0a8f51a3c2741d8a48d4ec696dc66fbe8d85543f858de8ef5",
       "status": "HEAD-ARK55-01 正式全身原画的文档派生面部裁切（528×512 RGB WebP；非新基准、非新生成稿、非定稿）",
@@ -1022,7 +1022,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-REFINED",
-      "path": "美术资源/儿童乐园/攀爬网-01.png",
+      "path": "儿童乐园/攀爬网-01.png",
       "bytes": 5862305,
       "sha256": "e4b9583b89ee9b397647f92608ed0635e9105def1302abdbeed853ed14e70043",
       "status": "小乐攀爬网原画局部修复高清合成版（tkook7，鞋脚重复问题修复）",
@@ -1046,7 +1046,7 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-03",
-      "path": "美术资源/布丁和曲奇/曲奇在椅上休息-03.png",
+      "path": "布丁和曲奇/曲奇在椅上休息-03.png",
       "bytes": 2430631,
       "sha256": "11753089e3657c81fad653e62bc7831b92a5dacce4b423508ccc21456386e0e7",
       "status": "曲奇放松表情精调候选（README 当前展示，待用户确认）",
@@ -1054,7 +1054,7 @@
     },
     {
       "id": "CAND-PET-PUDDING-SLEEPING-01",
-      "path": "美术资源/布丁和曲奇/布丁午睡·睡脸可见.png",
+      "path": "布丁和曲奇/布丁午睡·睡脸可见.png",
       "bytes": 5799102,
       "sha256": "bdaa3e9fba4e8f4016452e77d1c9ac92c87fdbed88b113ac8d5c50132c044796",
       "status": "布丁睡姿 Seedream 独立原画备选候选（睡脸可见、前爪未遮眼；非定稿）",
@@ -1062,7 +1062,7 @@
     },
     {
       "id": "CAND-PET-PUDDING-SLEEPING-02",
-      "path": "美术资源/布丁和曲奇/布丁午睡-02.png",
+      "path": "布丁和曲奇/布丁午睡-02.png",
       "bytes": 5580404,
       "sha256": "3ca2a818c7c6c07ad7af78976f3d63122e0bb99c07129d2978f815bffc258958",
       "status": "布丁睡姿 Seedream 独立原画首选候选（前爪遮住眼睛；待用户确认，非定稿）",
@@ -1070,7 +1070,7 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-01",
-      "path": "美术资源/布丁和曲奇/曲奇椅上小憩·闭眼.png",
+      "path": "布丁和曲奇/曲奇椅上小憩·闭眼.png",
       "bytes": 6102202,
       "sha256": "0500a70306f64014256599fe6ad19eb555617cfebc22267723291d91d65d334c",
       "status": "曲奇椅上休息 Seedream 独立原画闭眼休息备选（-02半眯首选；待用户确认，非定稿）",
@@ -1078,7 +1078,7 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-02",
-      "path": "美术资源/布丁和曲奇/曲奇椅上小憩·半眯.png",
+      "path": "布丁和曲奇/曲奇椅上小憩·半眯.png",
       "bytes": 5872370,
       "sha256": "18e108548e3bf38c3fe65502d5a1b3938208aeb79e82d0d4ea335d3b9fca2ed5",
       "status": "曲奇椅上休息 Seedream 独立原画半眯首选候选（已独立复核；眼神略严肃；待用户确认，非定稿）",
@@ -1086,7 +1086,7 @@
     },
     {
       "id": "CAND-KIDDIERIDE-CAR-RIDING-01",
-      "path": "美术资源/儿童乐园/小乐坐汽车摇摇车-01.png",
+      "path": "儿童乐园/小乐坐汽车摇摇车-01.png",
       "bytes": 5383521,
       "sha256": "dc044f1a3cbda6735718e9face0dac4d88299491cfdf794f07e058b4cb26fe6a",
       "status": "经典卡通汽车摇摇车骑乘静态候选（待用户确认；非分层/非动画验收）",
@@ -1102,7 +1102,7 @@
     },
     {
       "id": "CAND-KIDDIERIDE-CAR-EMPTY-02",
-      "path": "美术资源/儿童乐园/汽车摇摇车空座-02.png",
+      "path": "儿童乐园/汽车摇摇车空座-02.png",
       "bytes": 5141661,
       "sha256": "21135b70663eb20e6b6b9f8f0eee6798a587552f77074a073174e6d15d96a971",
       "status": "经典卡通汽车摇摇车空车静态展示候选（蓝色坐垫统一版；无人物无鲸鱼；待用户确认，非定稿）",
@@ -1110,7 +1110,7 @@
     },
     {
       "id": "WARDROBE-SCHOOL-SPRING-AUTUMN-FRONT-01",
-      "path": "美术资源/衣柜/春秋校服正视-01.png",
+      "path": "衣柜/春秋校服正视-01.png",
       "bytes": 5358886,
       "sha256": "bfd3b0f4bb70d468e7d6f7765463bf85a05d311943b27d3856452cf39a8f131d",
       "status": "春秋校服正视试穿静态候选（tivevy，台式机DeepSeek生成并实看；待用户确认，非定稿）",
@@ -1118,11 +1118,11 @@
     },
     {
       "id": "CAND-STANDARD-BODY-01",
-      "path": "美术资源/角色原画/小乐自然正站候选-01.png",
+      "path": "角色原画/小乐自然正站候选-01.png",
       "bytes": 5202473,
       "sha256": "ecca8cd4fd14b1566c000e2e5b2df4a779b345a5e642cae4b71013765bc3a568",
       "status": "标准全身比例正站候选；已实看，待用户确认",
-      "source": "美术资源/角色原画/小乐全身正式原画.png",
+      "source": "角色原画/小乐全身正式原画.png",
       "generation_record": "创作归档/角色与体态/xiaole-standard-body-candidate-01.json",
       "note": "Seedream 5.5 单图参考编辑，1664×2496。候选投影约 5.0 头身，正式原画约 5.1。保留 AI 生成标识。"
     },
@@ -1144,7 +1144,7 @@
     },
     {
       "id": "PLUSH-BEAR-01",
-      "path": "美术资源/毛绒玩具/小熊原画01.png",
+      "path": "毛绒玩具/小熊原画01.png",
       "bytes": 6080497,
       "sha256": "29be217e661de9e926a8bb9d4ae8abd9d5a8c9671dea725f0a3da0beb75131b5",
       "status": "毛绒玩具首批独立静态原画候选（待用户确认）",
@@ -1152,7 +1152,7 @@
     },
     {
       "id": "PLUSH-BUNNY-01",
-      "path": "美术资源/毛绒玩具/垂耳兔原画01.png",
+      "path": "毛绒玩具/垂耳兔原画01.png",
       "bytes": 5553154,
       "sha256": "49714395becf32e0d0eb9f060edb2f32e5c7a8c9b084e478af79afd1bac5d709",
       "status": "毛绒玩具首批独立静态原画候选（待用户确认）",
@@ -1184,7 +1184,7 @@
     },
     {
       "id": "PROP-MELODICA-01",
-      "path": "美术资源/音乐与乐器/口风琴-01.png",
+      "path": "音乐与乐器/口风琴-01.png",
       "bytes": 6419087,
       "sha256": "e943b1b98d48410ec9dc02abb7f09f6565509c8bbd8b36bd1512884f9f722357",
       "status": "首轮静态稿不通过待局部精修：键床仅约12黑键/非标准2+3组序，非32/37键；琴盒内长不足；仅其余散件材质/造型通过，不作合格资产或指法依据",
@@ -1200,7 +1200,7 @@
     },
     {
       "id": "PROP-HYBRID-GAME-CONSOLE-02",
-      "path": "美术资源/玩具与游戏/混合游戏主机-黑色候选02.png",
+      "path": "玩具与游戏/混合游戏主机-黑色候选02.png",
       "bytes": 5661687,
       "sha256": "2c865889440314be77cb926fea57e7675c84b04c1dbdde32ab783244c5b559cc",
       "status": "现行全黑8英寸修长外观首轮候选（DeepSeek实看：主机主体成立；握把似鼠标/底座过小待局部精修；待用户确认）",
@@ -1208,7 +1208,7 @@
     },
     {
       "id": "PROP-GLOCKENSPIEL-02",
-      "path": "美术资源/音乐玩具/彩虹八音琴-02b.png",
+      "path": "音乐玩具/彩虹八音琴-02b.png",
       "bytes": 5962528,
       "sha256": "322e8fd19e59647ec70574c8b9908ca5b20270c29e3f58d09567e45905264234",
       "status": "用户附件对齐竖式八音琴首轮候选（DeepSeek+dsh-2独立实看通过：8板彩虹上短下长/16圆木钉/两槌各一红头成立；顶梁小圆孔可选观察非阻断；待用户确认，旧横式层/预演历史）",
@@ -1260,7 +1260,7 @@
         "Live2D分层、模型绑定及像素桌宠制作"
       ],
       "original_asset": {
-        "path": "美术资源/角色原画/小乐全身正式原画.png",
+        "path": "角色原画/小乐全身正式原画.png",
         "bytes": 5639781,
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
         "dimensions": [
@@ -1339,7 +1339,7 @@
     "mode": "Seedream 5.5 图生图、参考图编辑、多参考图生成；结束以纯文生图为主的角色探索阶段",
     "identity_reference": {
       "asset_id": "CH-PROP-ARK-55-01",
-      "path": "美术资源/角色原画/小乐全身正式原画.png",
+      "path": "角色原画/小乐全身正式原画.png",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "role": "唯一正式角色身份基准"
     },
@@ -1407,7 +1407,7 @@
       "carousel"
     ],
     "chinese_name": "摇摇车",
-    "record": "docs/仓库命名规范.md；本次已把 美术资源/rocking-ride 更名为 美术资源/kiddie-ride，结构文件改为 kiddie-ride-d2-structure-r2.svg/.png，保留结构 ID RIDE-D2-R2-01 与历史提交/Release。"
+    "record": "docs/仓库命名规范.md；本次已把 rocking-ride 更名为 kiddie-ride，结构文件改为 kiddie-ride-d2-structure-r2.svg/.png，保留结构 ID RIDE-D2-R2-01 与历史提交/Release。"
   },
   "seedream_tooling_2026_12_25": {
     "status": "tzuzml 完成；已归档到正式仓库",

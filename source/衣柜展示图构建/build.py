@@ -8,7 +8,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-DESIGN = REPO / "美术资源"
+DESIGN = REPO
 
 
 def main():
