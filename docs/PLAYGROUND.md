@@ -73,8 +73,9 @@
 
 ## 五、命名、看板与当前状态
 
-- 目录、规范与现行攀爬稿文件名已统一为 `playground`：`playground-climbing-original.png`、`playground-climbing-gpt-raw.png`、`playground-climbing-refined-1584x2816.png`（及其配对 JSON 记录）；仅原始生成记录内部的旧输入/输出文件名、历史资产标识与旧 Git 分支名保留 `whale-park` 字样，不改写历史记录，也不删除相关素材。未来子主题与新资产统一使用 Xiaole Playground／`playground` 命名语境，可在制作卡另定标识，不强制鲸鱼主题或新标志。已存在的 `trampoline`、`kiddie-ride`、`kiddie-ride-car`、`carousel`、`rocking-horse` 等沿用/按命名规范；布丁/曲奇沿用 `pudding`/`cookie`，单独素材。
-首批画直滑梯、秋千、球池、弹簧马和攀爬设施，[攀爬静态精调候选](../assets/design/playground/climbing-frame/static-local-01/repair/final/playground-climbing-refined-1584x2816.png)可用来对照手脚落点。按设施交静态场景和结构参考，经 DeepSeek 实看画面、尺度、接触与机械运动，现阶段先把这些静态画面画好，关键姿势与其余素材按绘本创作需要积累，动态校样、动画分层和像素简化另行安排。蹦床、两款摇摇车、旋转木马和摇木马按各自分册与看板接续，核心任务优先，避免重复开卡。现行目录为 `assets/design/playground/`，历史素材内容与生成记录原样保留，迁移目录无需重绘。当前阶段积累创作资产；设施尺度、结构与安全内容是美术示意。
+- [儿童乐园现行原画目录](../assets/design/儿童乐园/)用中文主题名。攀爬候选的原始生成图和局部修复记录仍可从[制作记录](../assets/design/playground/climbing-frame/static-local-01/README.md)查到。旧输入输出名、资产标识 `WPARK-*` 和历史分支保留；子主题可另定短名，不必带鲸鱼图案或新标志。`trampoline`、`kiddie-ride`、`kiddie-ride-car`、`carousel`、`rocking-horse`、`pudding` 和 `cookie` 等技术标识按[命名规范](NAMING.md)保留。
+
+首批画直滑梯、秋千、球池、弹簧马和攀爬设施，[攀爬静态精调候选](../assets/design/儿童乐园/攀爬网-01.png)可用来对照手脚落点。按设施交静态场景和结构参考，经 DeepSeek 实看画面、尺度、接触与机械运动，现阶段先把这些静态画面画好，关键姿势与其余素材按绘本创作需要积累，动态校样、动画分层和像素简化另行安排。蹦床、两款摇摇车、旋转木马和摇木马按各自分册与看板接续，核心任务优先，避免重复开卡。历史素材内容与生成记录原样保留。当前阶段积累创作资产；设施尺度、结构与安全内容是美术示意。
 
 ## 六、玩具与设施多样性原则（2026-12-25 用户明确）
 
