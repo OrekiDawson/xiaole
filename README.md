@@ -1,96 +1,104 @@
 # 小乐（Xiaole）
 
 <p align="center">
-  <a href="assets/design/character-proposals/2026-12-25-plush-whale-idle/xiaojingtong-plush-whale-idle-01.png">
-    <img src="assets/design/gallery/plush-whale.webp" width="540" alt="小乐坐在木凳上，把蓝绿色的毛绒鲸鱼抱在膝上">
+  <a href="assets/design/wardrobe/wardrobe-summer/xiaole-wardrobe-summer-01.png">
+    <img src="assets/design/gallery/wardrobe/summer.webp" width="500" alt="小乐穿柑橘橙短袖、墨青短裤和包头凉鞋站在暖米白纸面上">
   </a>
 </p>
 
-“我叫小乐。坐这儿吧，我把歌本往你那边挪一点。”
+“我叫小乐。你来得正好，我在叶子上发现了好多细细的线。”
 
-小乐是个喜欢唱歌的小学生。放学回来，他常常还穿着蓝白运动服，鞋口露出两截条纹袜。桌上有一截木轨，椅子边有一只毛绒鲸鱼。他遇到新鲜的东西，总想凑近看一眼。要是你今天想安安静静地坐会儿，他也很乐意陪你。
+小乐是个喜欢唱歌的小学生。他会蹲下来看看纸飞机落在哪里，也会把放大镜凑到叶子边，顺着叶脉一路找下去。回到家，他常把故事书摊开，让布丁和曲奇自己挑个舒服的角落。
 
-小乐是一个原创绘本角色。柔和的水粉笔触留着纸面的细纹，点开下面的插画就能看高清原图。小乐的两种伙伴形态面向 DSH Go，一种是伙伴小屋里的 Live2D，一种是陪在屏幕角落的像素桌宠。
+小乐是一个原创儿童绘本角色。插画用柔和的水粉笔触和暖色纸面画出他的衣柜、学校和游乐园。下方是正在制作的静态原画候选，点图可看高清。你也可以下载早期的 Live2D 伙伴和像素桌宠。
 
 [下载与验收](#下载) · [角色设定](docs/CHARACTER.md) · [项目文档](docs/README.md)
 
-## 唱到熟悉的地方
+## 小乐的衣柜
 
-小乐捧着歌本，眼睛顺着一行一行往下读。唱到记熟的那句，他就抬起头。鞋尖点一下，双手合一下，唱得高兴了还会蹦起来，两只鞋底都离开地面。
+晴天穿橙色短袖和包头凉鞋。下雨了，小乐从衣柜里拿出黄色雨衣，把裤脚理一理，再套上深青色雨靴。生日那天，他挑了件有彩色星星的短衬衫，配一条麦芽色背带短裤。
 
 <p align="center">
-  <a href="https://github.com/OrekiDawson/xiaole/blob/b9ecb8c23719860e514dcf1d84fdb8f5278824b8/assets/design/character-proposals/2026-12-25-songbook-page-refine/xiaojingtong-songbook-page-refine-01-full.png">
-    <img src="assets/design/gallery/songbook.webp" width="510" alt="小乐穿着蓝白运动服，站着捧读歌本">
+  <a href="assets/design/wardrobe/wardrobe-rain/xiaole-wardrobe-rain-01.png">
+    <img src="assets/design/gallery/wardrobe/rain.webp" width="480" alt="小乐穿黄色连帽雨衣和深青色雨靴">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/OrekiDawson/xiaole/blob/05474b91c361540f4a47b80fe5a6aed24342d75c/assets/design/character-proposals/2026-12-25-clap-step/xiaojingtong-clap-step-01.png">
-    <img src="assets/design/gallery/clap-step.webp" width="490" alt="小乐双手相向，一只脚的鞋尖轻点地面">
+  <a href="assets/design/wardrobe/wardrobe-festival/xiaole-wardrobe-festival-03.png">
+    <img src="assets/design/gallery/wardrobe/birthday.webp" width="480" alt="小乐穿彩色星星短衬衫和麦芽色背带短裤">
+  </a>
+</p>
+
+[查看衣柜原画与服装平铺](assets/design/wardrobe/README.md)
+
+## 系好红领巾去上学
+
+夏季校服的白色短袖有一圈浅蓝袖边。小乐把红领巾理平，胸前垂着两条尖尾，转过身还能看到贴在肩背上的红色三角。
+
+<p align="center">
+  <a href="assets/design/wardrobe/wardrobe-school/xiaole-school-summer-try-on-01.png">
+    <img src="assets/design/gallery/wardrobe/school-summer-front.webp" width="470" alt="小乐夏季校服正视试穿，白色短袖搭配红领巾与深色短裤">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/OrekiDawson/xiaole/blob/9e18b6e2ffad98fffbbef62d6765008e3013b6e0/assets/design/character-proposals/2026-12-25-happy-hop/xiaojingtong-happy-hop-01.png">
-    <img src="assets/design/gallery/happy-hop.webp" width="490" alt="小乐屈膝跳起，两只鞋下方留着柔和的影子">
+  <a href="assets/design/wardrobe/wardrobe-school/xiaole-school-summer-back-try-on-03.png">
+    <img src="assets/design/gallery/wardrobe/school-summer-back.webp" width="470" alt="小乐夏季校服侧背试穿，肩背可见红领巾三角布面">
   </a>
 </p>
 
-## 小乐的玩具屋
-
-木头小火车拐弯时，小乐把手指放轻了些，看车轮怎么顺着弯轨走。在这里，积木可以搭桥，彩色皮球可以抱出去拍，游戏手柄也有自己的位置。碰上喜欢的玩具，他可以坐下来玩很久。
-
-<p align="center">
-  <a href="https://github.com/OrekiDawson/xiaole/blob/83e0b7fb1369fb9399cea091ca6ac23389070d2d/assets/design/character-proposals/2026-12-25-toy-train/xiaojingtong-toy-train-01.png">
-    <img src="assets/design/gallery/toy-train.webp" width="740" alt="小乐坐在木凳上，伸手推木轨里的小火车">
-  </a>
-</p>
-
-[童趣活动与玩具](docs/PLAY-ACTIVITIES.md) · [数字娱乐设计](docs/DIGITAL-PLAY.md)
+[查看校园衣柜和其他款式](assets/design/wardrobe/wardrobe-school/README.md)
 
 ## 小乐儿童乐园
 
-这辆摇摇车的车头是一条笑眯眯的鲸鱼，还有一盏火车头的小灯。小乐坐进去，双脚踩稳踏板，两只手正好握住方向盘。他还想去玩蹦床、滑梯和海洋球池，各样东西玩起来都有不同的乐趣。
+红色小汽车有圆圆的车灯和一个蓝色方向盘。小乐坐进去，弯着膝盖，双手搭上方向盘，一只鞋露在车门边。也许下一次来玩，他会先去滑一趟滑梯，再绕回来找这辆小车。
 
 <p align="center">
-  <a href="https://github.com/OrekiDawson/xiaole/blob/5263787bfbe4d4ec915b69548dfccf2ca3d0d768/assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-gouache-upgrade/review/kiddie-ride-gouache-ride-01-full.png">
-    <img src="assets/design/gallery/kiddie-ride-gouache.webp" width="620" alt="小乐坐在青绿色鲸鱼火车造型的摇摇车里，双手握住方向盘">
+  <a href="assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-riding-01.png">
+    <img src="assets/design/gallery/kiddie-ride-car-riding.webp" width="570" alt="小乐坐在红黄汽车摇摇车里，双手搭在蓝色方向盘上">
   </a>
 </p>
 
-图里是水粉骑乘画稿，小车的摇摆还在调试。[摇摇车制作记录](docs/KIDDIE-RIDE.md) · [儿童乐园设计](docs/PLAYGROUND.md)
+这是经典汽车摇摇车的骑乘候选。摇摆机构与动作仍待验证。[查看同款空车与制作记录](assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/README.md) · [儿童乐园设计](docs/PLAYGROUND.md)
 
-## 放学以后
+## 看看叶子里的小路
 
-上科学课时，小乐喜欢把放大镜凑近一点，顺着叶子找那些细细的纹路。回到家，他想给布丁和曲奇搭一个纸箱小屋。布丁是橙白色的小公猫，曲奇身上有狸花纹。小乐读书或者画画的时候，它们可以自己挑个舒服的角落。这两只猫已经有了新的水粉原画候选。
+台灯边摊着观察本。小乐一手按住书页，一手把放大镜往叶子上方挪了挪。“这条粗的线旁边，还有好几条细一点的。”他想把看到的样子画下来。
 
-玩累了，小乐会把毛绒鲸鱼抱回膝上，摸摸它短短的鳍，慢慢打起盹来。[无声动作预演](https://github.com/OrekiDawson/xiaole/blob/c7c71342c869cc2f479ff60c1667e6da9601ecb9/assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v4/review/library-showreel.gif)里已经能看到眨眼、抚摸和困倦点头。把这些画面做成水粉 Live2D 伙伴，仍在制作中。
+<p align="center">
+  <a href="assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png">
+    <img src="assets/design/gallery/study-leaf.webp" width="540" alt="小乐坐在木桌前，用放大镜观察叶脉，一手按住观察本">
+  </a>
+</p>
 
-[学习与校园生活](docs/LEARNING-LIFE.md) · [布丁和曲奇](docs/PET-CATS.md) · [童年生活](docs/CHILDHOOD-LIFE.md)
+[学习与校园生活](docs/LEARNING-LIFE.md) · [阅读、叶脉原画与动作校样](assets/design/character-proposals/2026-12-25-study-reading-science/README.md)
 
 ## 布丁和曲奇
 
-布丁把自己团在星星毛毯里，拿前爪遮住眼睛。曲奇找到了舒服的电脑椅，伸长前腿，眯着眼睛歇一会儿。
+布丁在星星毛毯上团成一团，前爪恰好遮住眼睛。曲奇占了电脑椅，伸长前腿，尾巴垂到椅沿外，眯着眼睛歇一会儿。小乐回来看见了，就坐到旁边，把书翻得轻一点。
 
 <p align="center">
-  <a href="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png"><img src="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png" width="620" alt="布丁在星星毛毯上遮眼睡觉"></a>
+  <a href="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png">
+    <img src="assets/design/gallery/pudding-sleeping.webp" width="600" alt="橙白猫布丁在星星毛毯上蜷睡，前爪遮住眼睛">
+  </a>
 </p>
 
 <p align="center">
-  <a href="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png"><img src="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png" width="620" alt="曲奇在青绿色电脑椅上休息"></a>
+  <a href="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png">
+    <img src="assets/design/gallery/cookie-resting.webp" width="600" alt="狸花猫曲奇在青绿色电脑椅上侧卧，前腿向前伸展">
+  </a>
 </p>
 
-这两张水粉画取材于现实中的小桔宝和小狸花，仍是待确认的原画候选。以后，它们也会有自己的小动作：慢慢眨眼、伸懒腰、蹭蹭头，或者在小乐唱歌时睡上一觉。
+[布丁和曲奇的生活姿态](docs/PET-CATS.md) · [猫窝与星星毛毯](assets/design/pet-props/sleeping-nest-v1/README.md) · [两只猫的动作预演](assets/design/character-proposals/2026-12-25-pet-cats-life-pose/actions-v1/README.md)
 
-[猫咪角色与生活姿态](docs/PET-CATS.md) · [原画候选](assets/design/character-proposals/2026-12-25-pet-cats-life-pose/README.md)
+## 更多童年故事
 
-## 把绘本拍成小电影
+小乐还喜欢木头小火车、积木和儿歌。玩累了，他会抱着毛绒鲸鱼坐一会儿，眼皮一点点沉下去。[抱鲸鱼的无声动作预演](assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v2/README.md)已经能看到眨眼、抚摸和困倦点头。绘本短片还在积累原画与动作素材。
 
-早晨的窗光，午后的游乐园，夕阳下的彩虹滑梯，夜里亮起来的灯串。玩累了，就回到暖暖的小屋，让布丁和曲奇找个地方睡觉。
+[童趣活动与玩具](docs/PLAY-ACTIVITIES.md) · [童年生活](docs/CHILDHOOD-LIFE.md)
 
-[《小桔宝带着小狸花去游乐园！》](https://www.bilibili.com/video/BV1y7Hd69EDQ) 是以两只现实猫咪为原型制作的 AI 创意短片，也为小乐世界提供了分镜、光线和故事节奏的灵感。它不是小乐的正式动画，也不是真实猫咪活动录像。
-
-小乐不只属于屏幕角落。未来还可以用同一个小乐形象讲更多故事：唱儿歌、去游乐园、过节日，或者只是和两只猫度过平常的一天。现在积累的原画、服装、道具和动作，将成为绘本、动画短片及儿歌影像的素材。完整的小乐动画短片尚未制作完成。
+童年的故事也可以从两只猫出发。[《小桔宝带着小狸花去游乐园！》](https://www.bilibili.com/video/BV1y7Hd69EDQ)为猫咪出游的构图、光线和故事节奏提供了创意参考。
 
 ## 下载
 
