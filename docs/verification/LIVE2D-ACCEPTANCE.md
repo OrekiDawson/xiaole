@@ -45,3 +45,17 @@
 | 发布到独立 Live2D Release | **已发布预发布 `v1.1.0-rc.1`（非稳定版）** | 候选包与源工程已发布为 Pre-release；Windows 舞台 FAIL 未解决前不升正式稳定版，不覆盖附属像素 Release |
 
 **任何一层通过都不能替代另一层；未实测不写 PASS。**
+
+## 6. v1.2.0-rc.1 动作/表情扩充候选（2026-12-25，tftok4）
+
+此候选只在 v1.1.0-rc.1 既有模型/绑定上增加 3 个原生表情与 4 个原生动作（见 `evidence/live2d-motion-pack-2026-12-25/README.md`）；旧候选资产与发布不覆盖。
+
+| 层级 | 状态 | 说明 |
+| --- | --- | --- |
+| 离线结构（`tests/live2d/pack_check.py`） | **PASS** | 新 ZIP 722,337 B、SHA-256 `973a4247…17c8c8`；18 个 character 文件、6 表情/7 动作、MOC3 v6、4096×1024 贴图、无 runtime。 |
+| Cubism Core 6.0.1 离线（`tests/live2d/motion_pack_check.cjs`） | **PASS** | 50 drawables/20 参数；7 个新动作/表情均非零顶点位移，7 动作全时长按 fps 采样不越界，两个循环首尾参数差 0；旧资源仍有效。非 GPU/正式客户端。 |
+| Android x86_64 单页验收器（复用官方舞台代码） | **PASS（仅新增 native 动作/表情）** | WHPX AVD/Android14/x86_64；导入最终 ZIP 后 ready 列 6 表情/7 动作（50 drawables、20 参数）；听雨实看并记录 `soft_smile`、`drowsy`、`singing_joy`、`curious_glance`、`cozy_idle`、`sleepy_nod`、`hum_soft` 的真实触发/可见变化。`cozy_idle` 全闭眼瞬间只有 Core 曲线与回收中段截图，未写全闭实帧；口型太小已修订重测。 |
+| DSH Go 正式客户端（Windows/Android） | **NOT RUN（v1.2.0）** | 未把新 ZIP 导入正式客户端；v1.1.0 的 Windows 舞台 Null check FAIL 未复验解决（`tn9m60`）。Android 正式客户端亦未测。AVD 单页 PASS 不代替正式客户端。 |
+| 发布 | **未新建 Release/Tag** | 仅新候选包/源/证据归档在 master；不更改 v1.1.0-rc.1 预发布资产，不写正式稳定版。 |
+
+边界：无音频文件、真实歌声或口型音轨同步、道具/摇摇车绑定或新增分层；审美仍待用户确认。新增动作都是模型自带资源，在「试一下」/native 按钮下显示，不假设宿主自动循环。

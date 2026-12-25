@@ -1,0 +1,29 @@
+{
+  "kind": "expression",
+  "uid": "expr_0132",
+  "name": "cheerful",
+  "fadeIn": 0.22,
+  "fadeOut": 0.28,
+  "entries": [
+    {
+      "parameter": "param_0116",
+      "value": 0.86,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0114",
+      "value": 0.8,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0117",
+      "value": 0.34,
+      "blend": "Overwrite"
+    },
+    {
+      "parameter": "param_0118",
+      "value": 0.34,
+      "blend": "Overwrite"
+    }
+  ]
+}
