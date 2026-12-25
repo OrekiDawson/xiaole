@@ -1,0 +1,48 @@
+{
+  "rc-car": {
+    "body_length_cm": 32,
+    "body_width_cm": 18,
+    "body_height_cm": 16,
+    "wheel_diameter_cm": 9,
+    "wheelbase_cm": 22,
+    "controller_cm": [
+      14,
+      9,
+      4
+    ],
+    "story_s": [
+      5,
+      7
+    ],
+    "motion": "启动→前进→转弯→绕积木障碍→停稳",
+    "wheel_rule": "车轮转角=累计位移/半径；前轮转角与转向弧线一致",
+    "child_posture": "可坐地垫、蹲地或站立；双手握遥控器、拇指操作、视线随车"
+  },
+  "transforming-toy": {
+    "modes": [
+      "小汽车",
+      "小火车",
+      "鲸鱼机器人"
+    ],
+    "car_size_cm": [
+      20,
+      10,
+      12
+    ],
+    "robot_height_cm": [
+      20,
+      22
+    ],
+    "wheel_diameter_cm": 4.5,
+    "parts": "中心躯干、头/顶板、前/后板、4 轮组、尾鳍、侧板/手臂、卡扣",
+    "sequence": [
+      "翻头板/烟囱",
+      "转车头/车尾",
+      "展开轮组与侧板",
+      "翻起尾鳍",
+      "卡扣拼合",
+      "完成并逆放"
+    ],
+    "constraints": "同一批部件守恒；转轴/折叠/卡扣可解释；不用整体渐变或部件凭空出现/消失"
+  }
+}

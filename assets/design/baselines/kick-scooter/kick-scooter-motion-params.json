@@ -1,0 +1,112 @@
+{
+  "units": "cm",
+  "naming": "kick-scooter",
+  "scooter": {
+    "type": "三轮脚蹬儿童滑板车（前双轮、后单轮）",
+    "handlebar_height_cm": 84.0,
+    "handlebar_width_cm": 30,
+    "handlebar_adjust_range_cm": [
+      67,
+      94
+    ],
+    "deck_top_height_cm": 10.0,
+    "deck_length_cm": 50.0,
+    "deck_width_cm": 13,
+    "front_wheel_diameter_cm": 12,
+    "front_wheel_count": 2,
+    "rear_wheel_diameter_cm": 8,
+    "rear_wheel_count": 1,
+    "wheelbase_cm": 55.0,
+    "overall_length_cm": 82,
+    "rear_brake": "后挡泥板式刹车",
+    "light_up_wheels": "柔和青白光环，随速度变亮，不快速闪烁"
+  },
+  "child": {
+    "height_cm": 140.0,
+    "outfit": "蓝白运动服、深蓝短裤、条纹袜、蓝白运动鞋",
+    "gear": "蓝白/青绿童趣头盔（保留脸和刘海）、护肘、护膝、护腕"
+  },
+  "motion_full": {
+    "duration_s": 4.2,
+    "phases": [
+      {
+        "t": 0.0,
+        "name": "双手握把，一脚在踏板，一脚落地准备"
+      },
+      {
+        "t": 0.5,
+        "name": "蹬地结束，蹬地脚开始离地"
+      },
+      {
+        "t": 0.9,
+        "name": "蹬地脚收回踏板，开始滑行"
+      },
+      {
+        "t": 2.8,
+        "name": "滑行末，准备减速"
+      },
+      {
+        "t": 3.4,
+        "name": "减速至低速，膝弯、重心略后"
+      },
+      {
+        "t": 4.2,
+        "name": "双脚落地停车，跨站持把"
+      }
+    ],
+    "wheel_rule": "车轮转角 = 累计位移 / 车轮半径；地面位移与车轮弧长一致，不打滑",
+    "push_foot": "接触期固定在地面接触点；相对车身后移量与地面滚过距离相同"
+  },
+  "motion_in_place_loop": {
+    "duration_s": 3.0,
+    "phases": [
+      {
+        "t": 0.0,
+        "name": "蹬地接触开始"
+      },
+      {
+        "t": 0.5,
+        "name": "蹬地脚离地"
+      },
+      {
+        "t": 0.9,
+        "name": "收回踏板，滑行"
+      },
+      {
+        "t": 2.4,
+        "name": "滑行结束，准备下一次蹬地"
+      },
+      {
+        "t": 3.0,
+        "name": "蹬地脚回到身后地面接触点，循环"
+      }
+    ],
+    "ground_travel_cm": 452.4,
+    "front_wheel_turns": 12,
+    "rear_wheel_turns": 18,
+    "average_speed_m_s": 1.508,
+    "speed_variation_m_s": 0.25,
+    "note": "车体保持在舞台中心；地面纹理或视差层随位移滚动，车轮按累计位移转动；宿主不能移动地面时用可接受的简化并保持轮转、蹬地与重心一致。"
+  },
+  "body": {
+    "lean_deg": {
+      "push": 10,
+      "recover": 6,
+      "glide": 3,
+      "brake": -4,
+      "stop": 0
+    },
+    "knee": "蹬地支撑腿明显屈膝，滑行微屈，减速和停车再屈膝",
+    "hair_hem_lag_cm": [
+      3,
+      2
+    ],
+    "expressions": {
+      "push": "专注",
+      "glide": "开心",
+      "brake": "轻松",
+      "stop": "放松微笑"
+    }
+  },
+  "notes": "示意参数，不是最终美术或制造/安全认证；全位移与原地循环同源，正式动画由 GPT 成员实现并经 DeepSeek 实看复核。"
+}
