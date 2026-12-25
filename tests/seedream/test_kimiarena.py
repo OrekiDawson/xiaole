@@ -15,7 +15,7 @@ class KimiArenaTest(unittest.TestCase):
     def setUp(self):
         self.root = image.project_root()
         self.prompt = "改动：修正护罩。\n保留：角色和车身。"
-        ride = self.root / "创作归档/儿童乐园/摇摇车"
+        ride = self.root / "创作归档/摇摇车"
         self.refs = [("edit", ride / "kiddie-ride-d2-original.png"),
                      ("prop", ride / "kiddie-ride-d2-structure-r2.png")]
         self.endpoint = "https://kimiarena.com/v1/images/edits"
