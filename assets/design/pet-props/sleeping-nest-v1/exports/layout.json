@@ -1,0 +1,57 @@
+{
+  "canvas_px": [
+    1120,
+    740
+  ],
+  "reference_photo_sha256": "a9326a9cae455d9092491860e79a02ec74e97ab6e85a2125e96eff17fab646cd",
+  "paint_material_source_sha256": "3ca2a818c7c6c07ad7af78976f3d63122e0bb99c07129d2978f815bffc258958",
+  "cat_support_polygon": [
+    [
+      292,
+      398
+    ],
+    [
+      383,
+      332
+    ],
+    [
+      706,
+      324
+    ],
+    [
+      867,
+      382
+    ],
+    [
+      768,
+      498
+    ],
+    [
+      418,
+      518
+    ]
+  ],
+  "floor_contact": [
+    579,
+    654
+  ],
+  "suggested_bed_design_cm": [
+    58,
+    45,
+    14
+  ],
+  "suggested_blanket_design_cm": [
+    68,
+    54
+  ],
+  "export_order": [
+    "low-cat-bed.png",
+    "star-blanket.png"
+  ],
+  "composite_order": [
+    "nest-behind-cat.png",
+    "independent-cat",
+    "nest-in-front-of-cat.png"
+  ],
+  "split_composite_pixel_exact": true
+}

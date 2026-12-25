@@ -3,6 +3,26 @@
   "repository": "OrekiDawson/deepy-boy",
   "assets": [
     {
+      "id": "PET-PROP-LOW-BED-01",
+      "path": "assets/design/pet-props/sleeping-nest-v1/exports/low-cat-bed.png",
+      "bytes": 303880,
+      "sha256": "3f89ad8c8b8238e50801467fe44b579ae11eccfd6668d827653a920d7223c088",
+      "status": "透明生活道具候选",
+      "note": "布丁睡姿照中的米色浅口窝。含独立卧面，组合前后遮挡层见道具目录。",
+      "source": "assets/design/baselines/pet-cats/reference/pudding-sleeping-20261225.jpg",
+      "verification": "assets/design/pet-props/sleeping-nest-v1/exports/layout.json"
+    },
+    {
+      "id": "PET-PROP-STAR-BLANKET-01",
+      "path": "assets/design/pet-props/sleeping-nest-v1/exports/star-blanket.png",
+      "bytes": 343165,
+      "sha256": "9842bcb0e93d71430d71d88e8d538d1b4b8d4590a07c398199062b9d935a082a",
+      "status": "透明生活道具候选",
+      "note": "布丁睡姿照中的灰蓝星纹毯。可独立摆放，和猫窝共用画布坐标。",
+      "source": "assets/design/baselines/pet-cats/reference/pudding-sleeping-20261225.jpg",
+      "verification": "assets/design/pet-props/sleeping-nest-v1/exports/layout.json"
+    },
+    {
       "id": "STUDY-READING-PAGE-LIFT-01",
       "path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/page-turn-v1/exports/page-lift.webp",
       "bytes": 427916,

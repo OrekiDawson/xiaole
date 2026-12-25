@@ -84,6 +84,10 @@
 - **桌椅尺度已登记生效**：电脑椅面 38 cm／桌面 60～64 cm（建议 62）／桌下净空 50～55 cm／座深约 30～32 的“较高尺寸变体”，已由家具规范维护者 `dsh-hpri0` 于 2026-12-25 在 [FURNITURE-STYLE.md](../../docs/FURNITURE-STYLE.md) 登记生效（分支 `docs/computer-furniture-variant` `8f31293` 合入 `0b077b1`）。DIGITAL-PLAY.md、digital-play-params.json、SETUP 图登记与数字娱乐 README 的“待确认/不生效”标注均已同步为已生效；现有 30/55 矮玩桌继续有效、不替换，只在电脑/学习桌坐姿场景使用较高变体，不混用。
 - **当前状态与关系**：只有 DeepSeek 基准示意与规范，**不含正式原画、关键姿势、分层、动作、Live2D 模型或像素素材**；首批原画卡 `tvnumq`（codex）与 `tyvy3e`（codex-2）已建、未交付。正式客户端 NOT RUN；旧资产不覆盖，正式资产交付并验收后再逐项登记版本关系。
 
+### 猫窝和星星毛毯
+
+- [独立生活道具](pet-props/sleeping-nest-v1/README.md)取材于布丁睡姿照，含浅口猫窝、灰蓝星纹毯、供卧猫合成的前后遮挡层以及支撑坐标。
+
 ### 常驻宠物猫布丁/曲奇现实原型参考照片（2026-12-25，用户提供，手机DeepSeek原字节归档，听雨核对）
 
 - 分支 `art/phone-pet-cat-reference` `ba26ef5` 经听雨核对后以 `--no-ff` 合入 master `4f484f1`。三张原始 JPG 位于 [baselines/pet-cats/reference/](baselines/pet-cats/reference/README.md)，来自用户消息 `1504.m9k8v.ofgx` 的手机附件（用户正式定名：**布丁 Pudding** 以现实小桔宝为原型，橙白短毛公猫；**曲奇 Cookie** 以现实小狸花为原型，狸花短毛公猫；英文资产标识 `pudding`、`cookie`）。
