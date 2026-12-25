@@ -874,6 +874,30 @@
       "sha256": "0dcf54ac6fbbaaf0a8f51a3c2741d8a48d4ec696dc66fbe8d85543f858de8ef5",
       "status": "HEAD-ARK55-01 正式全身原画的文档派生面部裁切（528×512 RGB WebP；非新基准、非新生成稿、非定稿）",
       "note": "从正式原画 seedream55-xiaojingtong-proof.png 裁切，仅供 CHARACTER.md/ART-STYLE 图文示例；点图仍指向原图。听雨实际打开核对为正式头部小呆毛/短发/圆润脸颊/微笑的局部；不替代 HEAD-ARK55-01，也未作为新角色参考。源基准仍 CH-PROP-ARK-55-01 / HEAD-ARK55-01。"
+    },
+    {
+      "id": "BASE-PETCAT-REF-PUDDING-COOKIE-01",
+      "path": "assets/design/baselines/pet-cats/reference/pudding-cookie-prototype-01.jpg",
+      "bytes": 912846,
+      "sha256": "9f5a98ddcaf3612b2c9c510d6c12b410a9337fa86d6491839f76cee87a6ce3fe",
+      "status": "布丁与曲奇现实原型同框参考照片（用户提供；非角色定稿/非正式美术）",
+      "note": "2560×1920 JPG，912,846 B。来源：用户消息 1504.m9k8v.ofgx 附件 ftwb4s，原附件名 scaled_1000116065.jpg，手机 RoomFiles 原字节归档、未改图未裁切。听雨实际打开：橙白猫与狸花猫靠在绿椅上；对应布丁/小桔宝与曲奇/小狸花现实原型。只作毛色、体型、脸部参考；角色定稿与个体性格仍待用户确认。"
+    },
+    {
+      "id": "BASE-PETCAT-REF-PUDDING-01",
+      "path": "assets/design/baselines/pet-cats/reference/pudding-prototype-01.jpg",
+      "bytes": 776498,
+      "sha256": "3a832fd8a87398787626750536cb617d701d2fc9587fc2c4f349d62250669b57",
+      "status": "布丁（小桔宝原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
+      "note": "2560×1920 JPG，776,498 B。来源：用户消息 1504.m9k8v.ofgx 附件 fw8izf，原附件名 scaled_1000115942.jpg，手机 RoomFiles 原字节归档、未改图未裁切。听雨实际打开：橙白短毛猫卧在星星图案软垫上；对应布丁的现实原型。仅作原型参考，不据此宣布花纹/脸型/性格定稿。"
+    },
+    {
+      "id": "BASE-PETCAT-REF-COOKIE-01",
+      "path": "assets/design/baselines/pet-cats/reference/cookie-prototype-01.jpg",
+      "bytes": 606754,
+      "sha256": "d876c9ac61636603343c30192e6dd06a4b22c71f1d4c597abb6cd2441cd9000b",
+      "status": "曲奇（小狸花原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
+      "note": "2560×1920 JPG，606,754 B。来源：用户消息 1504.m9k8v.ofgx 附件 f91ad5，原附件名 scaled_1000115943.jpg，手机 RoomFiles 原字节归档、未改图未裁切。听雨实际打开：狸花纹短毛猫卧在椅上、身下垫黑衣物；对应曲奇的现实原型。仅作原型参考，不据此宣布花纹/脸型/性格定稿。"
     }
   ],
   "baselines": [
