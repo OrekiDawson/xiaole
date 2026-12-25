@@ -17,5 +17,5 @@ outline=((327,903),(367,878),(395,849),(460,822),(525,812),(580,805),(624,802),(
 ImageDraw.Draw(mask).polygon(outline,fill=255)
 mask=mask.filter(ImageFilter.GaussianBlur(7))
 result=Image.composite(edit,base,mask)
-result.save(output_dir / 'study-science-magnifier-01-optics.png',icc_profile=icc)
+result.save(output_dir / '放大镜看叶脉-坐姿参考.png',icc_profile=icc)
 mask.save(output_dir / 'study-science-magnifier-01-optics-mask.png')

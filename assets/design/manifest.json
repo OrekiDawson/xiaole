@@ -51,23 +51,23 @@
     },
     {
       "id": "STUDY-READING-PAGE-LIFT-01",
-      "path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/page-turn-v1/exports/page-lift.webp",
+      "path": "assets/design/学习与校园/翻阅绘本-抬页预演.webp",
       "bytes": 427916,
       "sha256": "12c8d68515c396b1514eb82e05b801415b8416677709458a5079f3646cc03423",
       "status": "可见分层与抬页校样，待独立审阅",
       "note": "纸页与捏页手共用接触点，书脊固定，压书手保持原位。3.5 秒无声循环。",
       "source": "assets/design/学习与校园/翻阅绘本.png",
-      "verification": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/page-turn-v1/exports/verification.json"
+      "verification": "assets/design/制作归档/学习与校园/study-reading/page-turn-v1/exports/verification.json"
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-OPTICS-LOOP-01",
-      "path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/layers-v1/exports/optics-loop.webp",
+      "path": "assets/design/学习与校园/放大镜看叶脉-镜片预演.webp",
       "bytes": 861690,
       "sha256": "073fbb3538d9b7efdd6758b0e1db9856985b15a7fd5887dac34db08b65daa25f",
       "status": "局部分层与无声校样，待独立审阅",
       "note": "握镜手和叶柄位置保持固定，镜圈倾转与镜内叶脉取样同步。72 帧、3 秒。六层中位合成逐像素还原原画。",
-      "source": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png",
-      "verification": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/layers-v1/exports/verification.json"
+      "source": "assets/design/学习与校园/放大镜看叶脉-坐姿参考.png",
+      "verification": "assets/design/制作归档/学习与校园/study-science-magnifier/layers-v1/exports/verification.json"
     },
     {
       "id": "STUDY-READING-01",
@@ -76,20 +76,20 @@
       "sha256": "15fadeca98c49ea33aeb286090f3021c8e8364c9461ad6c4987a08d8e21300fb",
       "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
       "note": "Seedream 5.5 图生图，局部清理墙面。 2026-12-25 dsh-2独立实看：翻页与双手关系、书本/桌面、双脚鞋袜和暖色书房均成立，角色外貌一致，未见阻断问题；胸口蓝白运动服鲸鱼徽章清晰可见，计入含鲸鱼服装出镜，不能当无鲸鱼封面/主图，适合学习生活辅图。",
-      "generation_record": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01.json",
-      "source": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/study-reading-01.png",
-      "verification": "assets/design/character-proposals/2026-12-25-study-reading-science/study-reading/verification.json"
+      "generation_record": "assets/design/制作归档/学习与校园/study-reading/study-reading-01.json",
+      "source": "assets/design/制作归档/学习与校园/study-reading/study-reading-01.png",
+      "verification": "assets/design/制作归档/学习与校园/study-reading/verification.json"
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-01",
-      "path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png",
+      "path": "assets/design/学习与校园/放大镜看叶脉-坐姿参考.png",
       "bytes": 5230771,
       "sha256": "c0edfcf3e487146c25ba84ef0fec341995aaa3739b7176da08c665c1c3e3f54c",
       "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
       "note": "Seedream 5.5 图生图，GPT Image 2 局部精修握柄和镜片。 2026-12-25 dsh-2独立实看：握镜姿势、镜片对叶面、另一手压观察本、双脚落地自然，未见阻断问题；胸口同样有鲸鱼徽章，计入鲸鱼服装出镜比例，适合学习生活辅图。",
-      "generation_record": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-optics-edit-01.json",
-      "source": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01.png",
-      "verification": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/verification.json"
+      "generation_record": "assets/design/制作归档/学习与校园/study-science-magnifier/study-science-optics-edit-01.json",
+      "source": "assets/design/制作归档/学习与校园/study-science-magnifier/study-science-magnifier-01.png",
+      "verification": "assets/design/制作归档/学习与校园/study-science-magnifier/verification.json"
     },
     {
       "id": "CH-PROP-ARK-55-01",

@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageSequence
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parent / "study-science-magnifier-01-optics.png"
+SOURCE = HERE.parents[3] / "学习与校园" / "放大镜看叶脉-坐姿参考.png"
 
 
 def read_trace():

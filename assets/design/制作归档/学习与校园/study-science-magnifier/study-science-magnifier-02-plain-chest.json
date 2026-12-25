@@ -1,6 +1,6 @@
 {
   "source": {
-    "repo_path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-01-optics.png",
+    "repo_path": "assets/design/学习与校园/放大镜看叶脉-坐姿参考.png",
     "bytes": 5230771,
     "sha256": "c0edfcf3e487146c25ba84ef0fec341995aaa3739b7176da08c665c1c3e3f54c"
   },
@@ -14,7 +14,7 @@
     ]
   },
   "mask": {
-    "repo_path": "assets/design/character-proposals/2026-12-25-study-reading-science/study-science-magnifier/study-science-magnifier-02-plain-chest-mask.png",
+    "repo_path": "assets/design/制作归档/学习与校园/study-science-magnifier/study-science-magnifier-02-plain-chest-mask.png",
     "bytes": 2683,
     "sha256": "b37112e9e85c1f1726d907af05bdf68af3b510f6ca746cfcb3038b17fd1e6280",
     "crop_xyxy": [

@@ -44,7 +44,7 @@
   </a>
 </p>
 
-[学习与校园生活](docs/学习与校园.md) · [阅读、叶脉插画候选与动作校样](assets/design/character-proposals/2026-12-25-study-reading-science/README.md)
+[学习与校园生活](docs/学习与校园.md) · [阅读、叶脉插画候选与动作校样](assets/design/学习与校园/README.md)
 
 ## 小乐儿童乐园
 
