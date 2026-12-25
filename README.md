@@ -119,4 +119,4 @@ Windows 正式客户端已验证导入和切换伙伴，舞台加载仍失败，
 
 </details>
 
-[作品与素材索引](assets/design/README.md) · [项目文档](docs/README.md) · [许可](LICENSE)
+[作品与素材索引](assets/design/README.md) · [项目文档](docs/README.md) · [原创内容许可（CC BY-NC-SA 4.0）](LICENSE) · [代码许可（MIT）](LICENSE-CODE)
