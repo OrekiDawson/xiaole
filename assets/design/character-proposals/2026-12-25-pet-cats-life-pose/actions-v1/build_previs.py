@@ -18,7 +18,7 @@ PET_DIR = HERE.parent
 REPO = HERE.parents[4]
 
 SOURCES = {
-    "pudding": PET_DIR / "xiaole-pudding-sleeping-02.png",
+    "pudding": REPO / "assets/design/布丁和曲奇/布丁午睡-02.png",
     "cookie": PET_DIR / "xiaole-cookie-chair-resting-02.png",
 }
 

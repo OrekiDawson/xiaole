@@ -12,7 +12,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 HERE = Path(__file__).resolve().parent
 DESIGN = HERE.parent.parent
 PHOTO = DESIGN / "baselines/pet-cats/reference/pudding-sleeping-20261225.jpg"
-ART = DESIGN / "character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png"
+ART = DESIGN / "布丁和曲奇/布丁午睡-02.png"
 SIZE = (1120, 740)
 
 BED = [

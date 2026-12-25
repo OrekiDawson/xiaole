@@ -51,14 +51,14 @@
 红色小汽车有圆圆的车灯和一个蓝色方向盘。小乐坐进去，弯着膝盖，双手搭上方向盘，一只鞋露在车门边。也许下一次来玩，他会先去滑一趟滑梯，再绕回来找这辆小车。
 
 <p align="center">
-  <a href="assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-riding-01.png">
-    <img src="assets/design/gallery/kiddie-ride-car-riding.webp" width="570" alt="小乐坐在红黄汽车摇摇车里，双手搭在蓝色方向盘上">
+  <a href="assets/design/儿童乐园/小乐坐汽车摇摇车-01.png">
+    <img src="assets/design/儿童乐园/小乐坐汽车摇摇车-01.webp" width="570" alt="小乐坐在红黄汽车摇摇车里，双手搭在蓝色方向盘上">
   </a>
 </p>
 
 <p align="center">
-  <a href="assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-empty-02-seat-blue.png">
-    <img src="assets/design/gallery/kiddie-ride-car-empty.webp" width="235" alt="小汽车空座舱内的蓝色坐垫、方向盘和脚台">
+  <a href="assets/design/儿童乐园/汽车摇摇车空座-02.png">
+    <img src="assets/design/儿童乐园/汽车摇摇车空座-02.webp" width="235" alt="小汽车空座舱内的蓝色坐垫、方向盘和脚台">
   </a>
 </p>
 
@@ -86,14 +86,14 @@
 布丁在星星毛毯上团成一团，前爪恰好遮住眼睛。曲奇占了电脑椅，伸长前腿，尾巴垂到椅沿外，眯着眼睛歇一会儿。小乐回来看见了，就坐到旁边，把书翻得轻一点。
 
 <p align="center">
-  <a href="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png">
-    <img src="assets/design/gallery/pudding-sleeping.webp" width="600" alt="橙白猫布丁在星星毛毯上蜷睡，前爪遮住眼睛">
+  <a href="assets/design/布丁和曲奇/布丁午睡-02.png">
+    <img src="assets/design/布丁和曲奇/布丁午睡-02.webp" width="600" alt="橙白猫布丁在星星毛毯上蜷睡，前爪遮住眼睛">
   </a>
 </p>
 
 <p align="center">
-  <a href="assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-03.png">
-    <img src="assets/design/gallery/cookie-resting.webp" width="600" alt="狸花猫曲奇在青绿色电脑椅上侧卧，前腿向前伸展">
+  <a href="assets/design/布丁和曲奇/曲奇在椅上休息-03.png">
+    <img src="assets/design/布丁和曲奇/曲奇在椅上休息-03.webp" width="600" alt="狸花猫曲奇在青绿色电脑椅上侧卧，前腿向前伸展">
   </a>
 </p>
 

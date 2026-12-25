@@ -1046,7 +1046,7 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-03",
-      "path": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-03.png",
+      "path": "assets/design/布丁和曲奇/曲奇在椅上休息-03.png",
       "bytes": 2430631,
       "sha256": "11753089e3657c81fad653e62bc7831b92a5dacce4b423508ccc21456386e0e7",
       "status": "曲奇放松表情精调候选（README 当前展示，待用户确认）",
@@ -1062,7 +1062,7 @@
     },
     {
       "id": "CAND-PET-PUDDING-SLEEPING-02",
-      "path": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png",
+      "path": "assets/design/布丁和曲奇/布丁午睡-02.png",
       "bytes": 5580404,
       "sha256": "3ca2a818c7c6c07ad7af78976f3d63122e0bb99c07129d2978f815bffc258958",
       "status": "布丁睡姿 Seedream 独立原画首选候选（前爪遮住眼睛；待用户确认，非定稿）",
@@ -1086,7 +1086,7 @@
     },
     {
       "id": "CAND-KIDDIERIDE-CAR-RIDING-01",
-      "path": "assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-riding-01.png",
+      "path": "assets/design/儿童乐园/小乐坐汽车摇摇车-01.png",
       "bytes": 5383521,
       "sha256": "dc044f1a3cbda6735718e9face0dac4d88299491cfdf794f07e058b4cb26fe6a",
       "status": "经典卡通汽车摇摇车骑乘静态候选（待用户确认；非分层/非动画验收）",
@@ -1102,7 +1102,7 @@
     },
     {
       "id": "CAND-KIDDIERIDE-CAR-EMPTY-02",
-      "path": "assets/design/kiddie-ride/experiments/2026-12-25-kiddie-ride-car/kiddie-ride-car-empty-02-seat-blue.png",
+      "path": "assets/design/儿童乐园/汽车摇摇车空座-02.png",
       "bytes": 5141661,
       "sha256": "21135b70663eb20e6b6b9f8f0eee6798a587552f77074a073174e6d15d96a971",
       "status": "经典卡通汽车摇摇车空车静态展示候选（蓝色坐垫统一版；无人物无鲸鱼；待用户确认，非定稿）",

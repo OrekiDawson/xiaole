@@ -101,7 +101,7 @@
 ### 布丁与曲奇新增生活姿态参考与独立原画候选（2026-12-25，台式机 DeepSeek）
 
 - 用户追加两张现实生活姿态照，按原字节归档于 [baselines/pet-cats/reference/](baselines/pet-cats/reference/README.md)：`pudding-sleeping-20261225.jpg`（883,007 B，SHA-256 `a9326a9c…f646cd`）与 `cookie-chair-resting-20261225.jpg`（764,061 B，SHA-256 `c03ecdd3…bae6d1`），均 2560×1920 JPG。仅内部设计参考，不直接用于 README 展示。
-- 用 Seedream 5.5 将新照与既有 `pudding-prototype-01.jpg` / `cookie-prototype-01.jpg` 做参考，先出三张独立猫咪水粉候选，再按独立审阅意见对曲奇做一次眼区半眯修正，共四张，归档于 [character-proposals/2026-12-25-pet-cats-life-pose/](character-proposals/2026-12-25-pet-cats-life-pose/README.md)：布丁 `xiaole-pudding-sleeping-02.png` 首选（前爪遮住眼睛，尾巴卷向前爪附近略外露），`xiaole-pudding-sleeping-01.png` 备选（睡脸可见但前爪未遮眼）；曲奇 `xiaole-cookie-chair-resting-02.png` 半眯首选候选（已独立复核，眼神略严肃；右下有两重淡色“AI 生成”标识，展示时保留依法要求的标识及相关元数据），`xiaole-cookie-chair-resting-01.png` 为闭眼休息备选（右下角一处淡“AI生成”水印）。四张均 2368×1776 PNG，附实际提示词与同名生成记录。
+- 用 Seedream 5.5 将新照与既有 `pudding-prototype-01.jpg` / `cookie-prototype-01.jpg` 做参考，先出三张独立猫咪水粉候选，再按独立审阅意见对曲奇做一次眼区半眯修正，共四张，归档于 [character-proposals/2026-12-25-pet-cats-life-pose/](character-proposals/2026-12-25-pet-cats-life-pose/README.md)：布丁[午睡候选 02](布丁和曲奇/布丁午睡-02.png)首选（前爪遮住眼睛，尾巴卷向前爪附近略外露），`xiaole-pudding-sleeping-01.png` 备选（睡脸可见但前爪未遮眼）；曲奇 `xiaole-cookie-chair-resting-02.png` 半眯首选候选（已独立复核，眼神略严肃；右下有两重淡色“AI 生成”标识，展示时保留依法要求的标识及相关元数据），`xiaole-cookie-chair-resting-01.png` 为闭眼休息备选（右下角一处淡“AI生成”水印）。四张均 2368×1776 PNG，附实际提示词与同名生成记录。
 - **状态与边界**：现有四张（布丁两稿、曲奇两稿：半眯首选与闭眼休息备选）均为候选原画，**待用户最终确认，不是正式定稿、未分层、未绑定，也未进入动画或发布**；新参考照片与候选已登记 manifest（`BASE-PETCAT-REF-PUDDING-SLEEPING-01`、`BASE-PETCAT-REF-COOKIE-CHAIR-RESTING-01`、`CAND-PET-PUDDING-SLEEPING-01/02`、`CAND-PET-COOKIE-CHAIR-RESTING-01/02`）；[docs/布丁和曲奇.md](../../docs/布丁和曲奇.md) 已新增生活姿态参考与候选路径说明。不扩充 AGENTS.md，不重开基础角色设计。
 
 ### 学习与校园生活场景基准（2026-12-25，dsh 制作，听雨审阅合入）
@@ -113,7 +113,7 @@
 ### 汽车摇摇车静态候选汇入与 README 展示素材清单（2026-12-25，台式机 DeepSeek）
 
 - 旧分支 `art/phone-kiddie-ride-car` 的提交 `91f7205` 原样摘入 main：目录 `kiddie-ride/experiments/2026-12-25-kiddie-ride-car/` 原有骑乘稿、空车 01 两张 1728×2400 PNG，以及总览 `kiddie-ride-car-review.webp`、提示词、生成记录与 `SHA256SUMS`；manifest 登记 `CAND-KIDDIERIDE-CAR-RIDING-01`、`CAND-KIDDIERIDE-CAR-EMPTY-01`。骑乘稿小乐穿经典蓝白服装、胸前有鲸鱼徽章（计入含鲸鱼服装≤30%）；空车稿无人物无鲸鱼。
-- **2026-12-25 `tjkasv` 座舱坐垫统一：** 新增 `kiddie-ride-car-empty-02-seat-blue.png`（1728×2400，5,141,661 B；manifest `CAND-KIDDIERIDE-CAR-EMPTY-02`）及提示词、Seedream 生成记录：只把空车横向坐垫与靠背内芯从暖红改成与骑乘稿一致的柔和灰蓝/石青蓝水彩色，其余车体、轮组、深蓝底座、踏板、投币口/按钮/扬声孔和暖米白纸面保持，无人物无鲸鱼；右下留一处淡水印。空车 01 保留为暖红坐垫对照稿。可交用户确认的静态展示候选为骑乘 01（原图不变）+ 空车 02（均非定稿）；dsh-2 已独立实看空车 02：坐垫蓝与骑乘 01 更一致，车体/方向盘/轮饰/固定底座与暖纸背景保留，无人物无鲸鱼、无新增遮挡，列为蓝色坐垫统一版静态展示候选。两稿均未分层、未动画/机构验收，待用户确认后再排后续。
+- **2026-12-25 `tjkasv` 座舱坐垫统一：** 新增[汽车摇摇车空座 02](儿童乐园/汽车摇摇车空座-02.png)（1728×2400，5,141,661 B；manifest `CAND-KIDDIERIDE-CAR-EMPTY-02`）及提示词、Seedream 生成记录：只把空车横向坐垫与靠背内芯从暖红改成与骑乘稿一致的柔和灰蓝/石青蓝水彩色，其余车体、轮组、深蓝底座、踏板、投币口/按钮/扬声孔和暖米白纸面保持，无人物无鲸鱼；右下留一处淡水印。空车 01 保留为暖红坐垫对照稿。可交用户确认的静态展示候选为骑乘 01（原图不变）+ 空车 02（均非定稿）；dsh-2 已独立实看空车 02：坐垫蓝与骑乘 01 更一致，车体/方向盘/轮饰/固定底座与暖纸背景保留，无人物无鲸鱼、无新增遮挡，列为蓝色坐垫统一版静态展示候选。两稿均未分层、未动画/机构验收，待用户确认后再排后续。
 - 非鲸鱼 README 展示备选与审阅状态汇总见 [docs/首页选图清单.md](../../docs/首页选图清单.md)（供指定 GPT 主笔选题；不修改根 README 正文与最终选图）。
 
 ## 历史探索归档

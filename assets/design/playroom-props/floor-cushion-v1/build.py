@@ -184,7 +184,7 @@ def main():
     parser.add_argument('--output', type=Path, default=HERE / 'exports')
     args = parser.parse_args()
     design = args.root / 'assets/design'
-    source = design / 'character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png'
+    source = design / '布丁和曲奇/布丁午睡-02.png'
     bear = design / '毛绒玩具/小熊透明道具.png'
     args.output.mkdir(parents=True, exist_ok=True)
     x, y = np.meshgrid(np.arange(SIZE[0]), np.arange(SIZE[1]))
