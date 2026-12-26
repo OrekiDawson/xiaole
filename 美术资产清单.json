@@ -3,6 +3,33 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "SCHOOL-ART-DRAW-01",
+      "path": "学习与校园/窗边的盆栽-彩铅写生-01.png",
+      "bytes": 6165239,
+      "sha256": "e06f5eba084d7f9357ac8323e5ec344bbce1e506b19666dcf93f44a22d483a61",
+      "status": "双审通过的静态原画候选",
+      "source": "source/学习与校园/学校绘画课/school-art-draw-01.json",
+      "note": "右手握绿彩铅给盆栽叶片上色，左手压纸。"
+    },
+    {
+      "id": "SCHOOL-ART-VIEW-02",
+      "path": "学习与校园/窗边的盆栽-停笔看画-02.png",
+      "bytes": 5449244,
+      "sha256": "2241aaca21ba86c6e1bcfc7d721999d11b3662c4163b3b741977e38a240e71e6",
+      "status": "双审通过的静态原画候选",
+      "source": "source/学习与校园/学校绘画课/school-art-view-01.json",
+      "note": "彩铅平放在桌上，视线落在已上色的盆栽画。"
+    },
+    {
+      "id": "SCHOOL-ART-DETAIL-01",
+      "path": "学习与校园/窗边的盆栽-姿势与画具校样-01.webp",
+      "bytes": 2558432,
+      "sha256": "efe869478cb3662619d6a9b4eb8966f55b1dea2839100c98986bb25daf951571",
+      "status": "双审核对的局部校样",
+      "source": "source/学习与校园/学校绘画课/README.md",
+      "note": "两幅候选的原像素局部，核对落笔、扶纸、停笔和画具。"
+    },
+    {
       "id": "SCHOOL-GLOBE-SCENE-01",
       "path": "学习与校园/地球仪的两面-01.png",
       "bytes": 5158227,
