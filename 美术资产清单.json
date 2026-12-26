@@ -3,6 +3,33 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "SCENE-STUDY-HOMEWORK-01",
+      "path": "学习与校园/书桌作业-01.png",
+      "bytes": 5284886,
+      "sha256": "4898ebd931ab9ac41d201e6598e4f6fe2fea6b41ebcaa226a62c858e853e209c",
+      "status": "静态制作已实看",
+      "source": "创作归档/学习与校园/书桌作业与订正/写作业原始回图.png",
+      "note": "复用高款学习桌椅、柑橘夏装、普通场景尺度。右手落笔、左手压纸。原图仅局部合成鞋袜与纸页。"
+    },
+    {
+      "id": "POSE-STUDY-NOTES-01",
+      "path": "学习与校园/整理笔记-01.png",
+      "bytes": 2763377,
+      "sha256": "6381c61571aa9f3c75409ae5d9c3c9f3050b3a85c615cb430e2ace436eb89403",
+      "status": "静态制作已实看",
+      "source": "创作归档/学习与校园/书桌作业与订正/关键姿势双幅原始回图.png",
+      "note": "整理笔记关键姿势。左手食指沿行定位，右手持铅笔。从双幅左栏裁切。"
+    },
+    {
+      "id": "POSE-STUDY-CORRECTION-01",
+      "path": "学习与校园/擦改订正-01.png",
+      "bytes": 2755696,
+      "sha256": "e107cdd49dc77cc00036291c72794691f036740de0c8bcf4a4402526025e2bc5",
+      "status": "静态制作已实看",
+      "source": "创作归档/学习与校园/书桌作业与订正/关键姿势双幅原始回图.png",
+      "note": "擦改订正关键姿势。右手捏橡皮并接触纸张，左手压住纸面。从双幅右栏裁切。"
+    },
+    {
       "id": "STUDY-READING-TEXTBOOK-02",
       "path": "学习与校园/窗边默读课文-02.png",
       "bytes": 5970859,
