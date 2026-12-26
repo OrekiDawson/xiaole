@@ -3,6 +3,24 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WARDROBE-STAGE-CHOIR-01",
+      "path": "衣柜/童声合唱演出装-01.png",
+      "bytes": 5430156,
+      "sha256": "6da299e98f9132487963f697003748346c1aa56a030375a190baedd6d4ba4099",
+      "status": "正式服装参考（已制作验收）",
+      "source": "创作归档/衣柜/童声合唱演出装/生成记录.json",
+      "note": "原始全身试穿与同款平铺，包含浅湖蓝短袖、暖黄 V 领边深靛马甲、麦色长裤、米白袜和棕便鞋，供童声合唱与小舞台。"
+    },
+    {
+      "id": "W16-CHOIR-STAGE-LAYOUT-01",
+      "path": "衣柜/童声合唱演出装平铺-01.png",
+      "bytes": 2448940,
+      "sha256": "2befa7d736cc222103ab688156d3bc16745196fc0f02e958fb7533e8fce31a87",
+      "status": "正式服装参考（已制作验收）",
+      "source": "衣柜/童声合唱演出装-01.png",
+      "note": "与试穿图 01 右栏逐像素一致，保留原生成标识。"
+    },
+    {
       "id": "WARDROBE-SCHOOL-ACTIVITY-01",
       "path": "衣柜/校园活动装试穿与平铺-02.png",
       "bytes": 5425244,
