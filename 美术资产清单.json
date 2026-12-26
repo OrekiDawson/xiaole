@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WARDROBE-SCHOOL-ACTIVITY-01",
+      "path": "衣柜/校园活动装试穿与平铺-02.png",
+      "bytes": 5425244,
+      "sha256": "bd23ba7680cbcbe88fae53f5f0e5c847c9d2fa5c7857bb0194ea8e39733d545d",
+      "status": "正式服装参考（已制作验收）",
+      "generation_record": "创作归档/衣柜/校园活动装试穿/生成记录.json",
+      "note": "W10 全身试穿与同款平铺。素白长袖翻领衬衫、藏蓝直筒长裤、素白袜、浅灰白系带运动鞋和红领巾，供升旗、少先队活动与儿童节表演复用。"
+    },
+    {
       "id": "WARDROBE-SPORT-CLASSIC-01",
       "path": "衣柜/经典蓝白运动装-01.png",
       "bytes": 5028852,
