@@ -16,7 +16,7 @@ permissions: {}
 
 jobs:
   build:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.sender.login != 'github-actions[bot]' && github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: write
     strategy:
@@ -106,7 +106,7 @@ jobs:
 
   candidate:
     needs: build
-    if: always() && !cancelled() && github.event.pull_request.head.ref == 'tool/xiaole-image-cli' && github.event.pull_request.head.repo.full_name == github.repository
+    if: always() && !cancelled() && github.event.sender.login != 'github-actions[bot]' && github.event.pull_request.head.ref == 'tool/xiaole-image-cli' && github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: write
     runs-on: ubuntu-latest
