@@ -3,6 +3,24 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "STUDY-READING-TEXTBOOK-02",
+      "path": "学习与校园/窗边默读课文-02.png",
+      "bytes": 5970859,
+      "sha256": "b7da9f0ebd53f9b627ad466a2397a64f12dc68ca0255a482a63cf260a0ccc2de",
+      "status": "静态候选（已实看）",
+      "generation_record": "创作归档/学习与校园/课文与图书馆阅读/窗边默读课文-02生成记录.json",
+      "note": "普通生活与成长场景。全幅与局部已实看。小乐穿净胸蓝白运动装，指腹沿页读，另一手压页，跨页完整。"
+    },
+    {
+      "id": "SCHOOL-LIBRARY-READING-01",
+      "path": "学习与校园/图书馆翻阅课外书-01.png",
+      "bytes": 5695360,
+      "sha256": "8dbc6675eac1081842c518905a376ad82596d75bc0d49984acc088a32c1ef052",
+      "status": "静态候选（已实看）",
+      "generation_record": "创作归档/学习与校园/课文与图书馆阅读/图书馆翻阅课外书-01生成记录.json",
+      "note": "普通生活与成长场景。全幅与局部已实看。学校图书馆横幅，留存一手压页、一手捏页抬起的代表姿势。"
+    },
+    {
       "id": "WARDROBE-STAGE-CHOIR-01",
       "path": "衣柜/童声合唱演出装-01.png",
       "bytes": 5430156,
