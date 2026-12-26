@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "R08-CAST-02",
+      "path": "角色原画/固定同学01-参考-02.png",
+      "bytes": 5552554,
+      "sha256": "8aa25bcc401e8bffc144dcf67d5f0fc0180ce13c25a4dadc2eec02ee63847eae",
+      "status": "双审通过的现行参考",
+      "source": "source/角色原画/固定同学01/生成记录-02.json",
+      "note": "首位固定同学，全身正面及四分之三侧脸。源自《课桌前背诵古诗》03 左侧同学的发型与脸型。"
+    },
+    {
       "id": "SCHOOL-MICROSCOPE-02",
       "path": "学习与校园/课桌前用显微镜-02.png",
       "bytes": 5652700,
