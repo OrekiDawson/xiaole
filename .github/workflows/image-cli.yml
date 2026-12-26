@@ -1,0 +1,194 @@
+name: 生图工具临时构建
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'tools/image-cli/**'
+      - '!tools/image-cli/bin/**'
+      - '.github/workflows/image-cli.yml'
+
+concurrency:
+  group: image-cli-pr-${{ github.event.pull_request.number }}-${{ github.event.sender.login == 'github-actions[bot]' && 'candidate-event' || 'source' }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  build:
+    if: github.event.sender.login != 'github-actions[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            file: xiaole-image
+          - runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            file: xiaole-image.exe
+    runs-on: ${{ matrix.runner }}
+    env:
+      HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+      TARGET: ${{ matrix.target }}
+      EXECUTABLE: ${{ matrix.file }}
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      CARGO_PROFILE_RELEASE_STRIP: symbols
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/image-cli/
+            /角色原画/小乐全身正式原画.png
+            /技术资料/结构参考/衣柜/校园校服款式-02.png
+            /衣柜/松针绿冬装-04.png
+            /衣柜/README.md
+            /衣柜/校园衣柜.md
+            /美术资产清单.json
+            /任务书.md
+            /docs/制作规范.md
+            /docs/美术规范.md
+            /docs/角色设定.md
+            /docs/学习与校园.md
+            /docs/广播体操.md
+            /docs/数字娱乐.md
+      - name: 编译并执行离线测试
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install stable --profile minimal --component rustfmt --no-self-update
+          rustup target add --toolchain stable "$TARGET"
+          cd tools/image-cli
+          cargo +stable fmt --check
+          cargo +stable metadata --locked --format-version 1 --filter-platform "$TARGET" > "$RUNNER_TEMP/xiaole-cargo-metadata.json"
+          python - "$RUNNER_TEMP/xiaole-cargo-metadata.json" <<'PYCODE'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as source:
+              metadata = json.load(source)
+          reqwest = {package["id"] for package in metadata["packages"] if package["name"] == "reqwest"}
+          assert any(node["id"] in reqwest and "socks" in node["features"] for node in metadata["resolve"]["nodes"])
+          print("锁定依赖解析通过，reqwest SOCKS 特性已启用。")
+          PYCODE
+          git diff --exit-code -- Cargo.lock
+          cargo +stable test --locked --target "$TARGET"
+          cargo +stable build --locked --release --target "$TARGET"
+          "target/$TARGET/release/$EXECUTABLE" --version
+          python tests/verify_release.py "target/$TARGET/release/$EXECUTABLE"
+      - name: 通过 Git 暂存本平台的已测二进制
+        if: github.event.pull_request.head.ref == 'tool/xiaole-image-cli'
+        shell: bash
+        run: |
+          set -euo pipefail
+          folder="tools/image-cli/bin/$TARGET"
+          mkdir -p "$folder"
+          cp "tools/image-cli/target/$TARGET/release/$EXECUTABLE" "$folder/$EXECUTABLE"
+          sha256sum "$folder/$EXECUTABLE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$folder/$EXECUTABLE"
+          git update-index --chmod=+x -- "$folder/$EXECUTABLE"
+          if ! git diff --cached --quiet; then
+            git commit -m "暂存 $TARGET 生图工具" -m "源码 $SOURCE_SHA；Actions Run $GITHUB_RUN_ID"
+          fi
+          live_head=$(git ls-remote --heads origin "refs/heads/$HEAD_BRANCH" | cut -f1)
+          if [[ "$live_head" != "$SOURCE_SHA" ]]; then
+            printf '源码 %s 已过期，跳过暂存。\n' "$SOURCE_SHA"
+            exit 0
+          fi
+          git push origin "HEAD:refs/heads/ci/image-cli-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$TARGET"
+
+  candidate:
+    needs: build
+    if: needs.build.result == 'success' && github.event.sender.login != 'github-actions[bot]' && github.event.pull_request.head.ref == 'tool/xiaole-image-cli' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    outputs:
+      delivered: ${{ steps.publish.outputs.delivered }}
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: tools/image-cli
+      - name: 将两个经过测试的文件提交到同一候选
+        id: publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          live_head=$(git ls-remote --heads origin "refs/heads/$HEAD_BRANCH" | cut -f1)
+          if [[ "$live_head" != "$SOURCE_SHA" ]]; then
+            printf '源码 %s 已过期，未交付候选。\n' "$SOURCE_SHA"
+            exit 1
+          fi
+          for platform in x86_64-unknown-linux-gnu x86_64-pc-windows-msvc; do
+            staged_ref=
+            for ((attempt=GITHUB_RUN_ATTEMPT; attempt>=1; attempt--)); do
+              ref="refs/heads/ci/image-cli-$GITHUB_RUN_ID-$attempt-$platform"
+              if [[ -n "$(git ls-remote --heads origin "$ref")" ]]; then
+                staged_ref=$ref
+                break
+              fi
+            done
+            [[ -n "$staged_ref" ]] || { printf '找不到本次运行的 %s 暂存文件。\n' "$platform"; exit 1; }
+            git fetch origin "$staged_ref"
+            if [[ "$(git rev-parse FETCH_HEAD)" != "$SOURCE_SHA" ]]; then
+              [[ "$(git rev-parse FETCH_HEAD^)" == "$SOURCE_SHA" ]]
+              file=xiaole-image
+              if [[ "$platform" == *-msvc ]]; then file=xiaole-image.exe; fi
+              [[ "$(git diff-tree --no-commit-id --name-only -r FETCH_HEAD)" == "tools/image-cli/bin/$platform/$file" ]]
+            fi
+            git restore --source=FETCH_HEAD --staged --worktree -- "tools/image-cli/bin/$platform"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m "交付供实机验收的 Windows 和 Linux 生图工具" -m "源码 $SOURCE_SHA；Actions Run $GITHUB_RUN_ID"
+            live_head=$(git ls-remote --heads origin "refs/heads/$HEAD_BRANCH" | cut -f1)
+            if [[ "$live_head" != "$SOURCE_SHA" ]]; then
+              printf '源码 %s 已过期，未推送候选。\n' "$SOURCE_SHA"
+              exit 1
+            fi
+            git push origin "HEAD:refs/heads/$HEAD_BRANCH"
+          else
+            [[ "$(git ls-remote --heads origin "refs/heads/$HEAD_BRANCH" | cut -f1)" == "$SOURCE_SHA" ]]
+          fi
+          printf '候选提交 %s\n' "$(git rev-parse HEAD)"
+          sha256sum tools/image-cli/bin/*/xiaole-image*
+          printf 'delivered=true\n' >> "$GITHUB_OUTPUT"
+
+  cleanup:
+    needs: [build, candidate]
+    if: always() && !cancelled() && github.event.sender.login != 'github-actions[bot]' && github.event.pull_request.head.ref == 'tool/xiaole-image-cli' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    env:
+      DELIVERED: ${{ needs.candidate.outputs.delivered }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: tools/image-cli
+      - name: 清理已交付和已替代运行的暂存分支
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-remote --heads origin 'refs/heads/ci/image-cli-*' > "$RUNNER_TEMP/xiaole-image-refs"
+          while read -r _object ref; do
+            if [[ "$ref" =~ ^refs/heads/ci/image-cli-([0-9]+)-[0-9]+-x86_64-(pc-windows-msvc|unknown-linux-gnu)$ ]]; then
+              run_id="${BASH_REMATCH[1]}"
+              if (( run_id < GITHUB_RUN_ID )) || { (( run_id == GITHUB_RUN_ID )) && [[ "$DELIVERED" == true ]]; }; then
+                git push origin --delete "$ref"
+              fi
+            fi
+          done < "$RUNNER_TEMP/xiaole-image-refs"

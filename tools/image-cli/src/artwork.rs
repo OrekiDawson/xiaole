@@ -1,0 +1,511 @@
+use std::collections::{HashMap, HashSet};
+use std::fs::{self, File, OpenOptions};
+use std::io::{Read, Write};
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+
+use anyhow::{Context, Result, bail, ensure};
+use base64::{Engine as _, engine::general_purpose::STANDARD};
+use chrono::Utc;
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use tempfile::NamedTempFile;
+
+use crate::cache::{Cache, digest as sha256};
+use crate::prompt::Templates;
+use crate::provider::{Encoding, RequestSpec};
+use crate::{Scope, Task};
+
+const BASELINE_PATH: &str = "角色原画/小乐全身正式原画.png";
+const BASELINE_SHA256: &str = "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb";
+const MAX_REFERENCES: usize = 4;
+const MAX_REFERENCE_BYTES: u64 = 10 * 1024 * 1024;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Role {
+    Identity,
+    Edit,
+    Prop,
+    Device,
+    Pose,
+    Wardrobe,
+    Cast,
+}
+
+impl Role {
+    pub fn labels(self) -> (&'static str, &'static str) {
+        match self {
+            Self::Identity => ("identity", "唯一正式角色身份与绘本画风基准"),
+            Self::Edit => ("edit", "局部编辑目标"),
+            Self::Prop => ("prop", "道具结构参考"),
+            Self::Device => ("device", "真实设备参考"),
+            Self::Pose => ("pose", "姿态与构图参考"),
+            Self::Wardrobe => ("wardrobe", "服装款式与配色参考"),
+            Self::Cast => ("cast", "固定配角正式参考"),
+        }
+    }
+}
+
+pub struct Reference {
+    pub role: Role,
+    path: PathBuf,
+    asset: Option<Asset>,
+}
+
+#[derive(Deserialize, Serialize)]
+struct Asset {
+    id: String,
+    path: PathBuf,
+    sha256: String,
+    #[serde(default)]
+    status: String,
+}
+
+#[derive(Deserialize)]
+struct Manifest {
+    assets: Vec<Asset>,
+}
+
+#[derive(Clone)]
+struct ReferenceBytes {
+    bytes: Arc<[u8]>,
+    digest: String,
+    mime: &'static str,
+}
+
+#[derive(Default)]
+pub struct ReferenceSnapshots(HashMap<PathBuf, ReferenceBytes>);
+
+impl ReferenceSnapshots {
+    fn read(&mut self, path: &Path) -> Result<ReferenceBytes> {
+        if let Some(snapshot) = self.0.get(path) {
+            return Ok(snapshot.clone());
+        }
+        let mut bytes = Vec::new();
+        File::open(path)
+            .context("无法读取参考图。")?
+            .take(MAX_REFERENCE_BYTES + 1)
+            .read_to_end(&mut bytes)?;
+        ensure!(
+            bytes.len() as u64 <= MAX_REFERENCE_BYTES,
+            "参考图超过 10 MiB。"
+        );
+        let mime = if bytes.starts_with(b"\x89PNG\r\n\x1a\n") {
+            "image/png"
+        } else if bytes.starts_with(b"\xff\xd8\xff") {
+            "image/jpeg"
+        } else if bytes.starts_with(b"RIFF") && bytes.get(8..12) == Some(b"WEBP") {
+            "image/webp"
+        } else {
+            bail!("参考图必须是 PNG、JPEG 或 WebP。");
+        };
+        let snapshot = ReferenceBytes {
+            digest: sha256(&bytes),
+            bytes: bytes.into(),
+            mime,
+        };
+        self.0.insert(path.to_path_buf(), snapshot.clone());
+        Ok(snapshot)
+    }
+}
+
+impl Reference {
+    pub fn parse(spec: &str, inputs: &Path) -> Result<Self> {
+        let (role, path) = spec.split_once('=').context("参考图格式应为 用途=路径。")?;
+        let role = match role {
+            "edit" => Role::Edit,
+            "prop" => Role::Prop,
+            "device" => Role::Device,
+            "pose" => Role::Pose,
+            "wardrobe" => Role::Wardrobe,
+            "cast" => Role::Cast,
+            _ => bail!("参考图用途应为 edit、prop、device、pose、wardrobe 或 cast。"),
+        };
+        ensure!(!path.is_empty(), "参考图路径为空。");
+        Ok(Self {
+            role,
+            path: inputs.join(path),
+            asset: None,
+        })
+    }
+
+    pub fn wardrobe(root: &Path, style: &str, cache: &Cache) -> Result<Self> {
+        let registry = fs::read(root.join("tools/image-cli/wardrobe.json"))
+            .context("无法读取正式衣柜编号登记。")?;
+        let manifest =
+            fs::read(root.join("美术资产清单.json")).context("无法读取美术资产清单。")?;
+        let key = sha256(&serde_json::to_vec(&(
+            "wardrobe-index-v2",
+            style,
+            sha256(&registry),
+            sha256(&manifest),
+        ))?);
+        let asset = if let Some(asset) = cache
+            .read("index", &key)
+            .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+        {
+            asset
+        } else {
+            let styles: std::collections::HashMap<String, String> =
+                serde_json::from_slice(&registry).context("正式衣柜编号登记无效。")?;
+            let alias = styles.get(style);
+            let id = alias.map(String::as_str).unwrap_or(style);
+            let data: Manifest = serde_json::from_slice(&manifest).context("美术资产清单无效。")?;
+            let mut assets = data.assets.into_iter().filter(|asset| asset.id == id);
+            let asset = assets
+                .next()
+                .context("该款式尚无可调用的正式衣柜参考，请查衣柜登记。")?;
+            ensure!(assets.next().is_none(), "衣柜参考资产编号重复。");
+            ensure!(
+                alias.is_some()
+                    || (id.starts_with("WARDROBE-")
+                        && asset.status == "正式服装参考（已制作验收）"),
+                "衣柜款式尚未通过制作验收。"
+            );
+            cache.memo("index", &key, &serde_json::to_vec(&asset)?);
+            asset
+        };
+        ensure!(
+            asset
+                .path
+                .components()
+                .all(|part| matches!(part, std::path::Component::Normal(_))),
+            "衣柜参考须使用仓库内路径。"
+        );
+        Ok(Self {
+            role: Role::Wardrobe,
+            path: root.join(&asset.path),
+            asset: Some(asset),
+        })
+    }
+
+    fn read(
+        &self,
+        root: &Path,
+        cache: &Cache,
+        snapshots: &mut ReferenceSnapshots,
+        base64: bool,
+    ) -> Result<ReferenceImage> {
+        let path = self.path.canonicalize().context("无法打开参考图。")?;
+        let ReferenceBytes {
+            bytes,
+            digest,
+            mime,
+        } = snapshots.read(&path)?;
+        let name = path
+            .file_name()
+            .context("参考图缺少文件名。")?
+            .to_string_lossy()
+            .into_owned();
+        let mut record = json!({ "role": self.role.labels().0, "filename": name,
+            "sha256": digest, "bytes": bytes.len() });
+        if let Ok(relative) = path.strip_prefix(root) {
+            let segments: Vec<_> = relative.iter().map(|part| part.to_string_lossy()).collect();
+            record["repo_path"] = json!(segments.join("/"));
+        }
+        if let Some(asset) = &self.asset {
+            ensure!(
+                path.starts_with(root) && digest == asset.sha256,
+                "衣柜参考图与资产清单校验值不符。"
+            );
+            record["asset_id"] = json!(asset.id);
+        }
+        if self.role == Role::Identity {
+            ensure!(
+                digest == BASELINE_SHA256,
+                "正式原画 HEAD-ARK55-01 校验值不符。"
+            );
+            record["asset_id"] = json!("CH-PROP-ARK-55-01");
+            record["baseline_id"] = json!("HEAD-ARK55-01");
+        } else {
+            ensure!(
+                digest != BASELINE_SHA256,
+                "正式角色原画应由角色模式自动加入。"
+            );
+        }
+        if self.role == Role::Identity {
+            let key = sha256(&serde_json::to_vec(&(BASELINE_PATH, BASELINE_SHA256))?);
+            if cache.read("index", &key).is_none() {
+                cache.memo("index", &key, &serde_json::to_vec(&record)?);
+            }
+        }
+        let data_url = if base64 {
+            if let Some(value) = cache
+                .read("reference", &digest)
+                .and_then(|bytes| String::from_utf8(bytes).ok())
+            {
+                value
+            } else {
+                let value = format!("data:{mime};base64,{}", STANDARD.encode(&bytes));
+                cache.memo("reference", &digest, value.as_bytes());
+                value
+            }
+        } else {
+            String::new()
+        };
+        Ok(ReferenceImage {
+            data_url,
+            bytes,
+            name,
+            mime,
+            digest,
+            record,
+        })
+    }
+}
+
+pub struct ReferenceImage {
+    pub data_url: String,
+    pub bytes: Arc<[u8]>,
+    pub name: String,
+    pub mime: &'static str,
+    digest: String,
+    record: Value,
+}
+
+pub struct Prepared {
+    scope: Scope,
+    pub spec: RequestSpec,
+    pub prompt: String,
+    pub references: Vec<ReferenceImage>,
+    pub cache_key: String,
+    template_version: String,
+}
+
+impl Prepared {
+    pub fn fields(&self) -> Value {
+        let mut fields = self.spec.fields.clone();
+        fields["prompt"] = json!(self.prompt);
+        fields
+    }
+}
+
+fn has_instruction(prompt: &str, label: &str) -> bool {
+    prompt.lines().any(|line| {
+        line.trim_start()
+            .strip_prefix(label)
+            .and_then(|line| line.trim_start().strip_prefix(['：', ':']))
+            .is_some_and(|value| !value.trim().is_empty())
+    })
+}
+
+pub fn prepare(
+    root: &Path,
+    task: &Task,
+    spec: RequestSpec,
+    text: &str,
+    mut references: Vec<Reference>,
+    templates: &Templates,
+    cache: &Cache,
+    snapshots: &mut ReferenceSnapshots,
+) -> Result<Prepared> {
+    let text = text.trim_start_matches('\u{feff}').trim();
+    let character = task.scope == Scope::Character;
+    ensure!(!text.is_empty(), "提示词不能为空。");
+    ensure!(
+        references.len() + usize::from(character) <= MAX_REFERENCES,
+        "每次最多四张参考图，含角色正式原画。"
+    );
+    let edits = references
+        .iter()
+        .filter(|reference| reference.role == Role::Edit)
+        .count();
+    ensure!(edits <= 1, "每次只允许指定一张编辑目标。");
+    if spec.provider == "kimiarena"
+        && matches!(spec.encoding, Encoding::Multipart { .. })
+        && character
+    {
+        ensure!(
+            references
+                .iter()
+                .any(|item| matches!(item.role, Role::Prop | Role::Wardrobe)),
+            "历史 KimiArena 角色精修须同时提交道具或服装设计参考。"
+        );
+    }
+    if character || edits > 0 {
+        ensure!(
+            has_instruction(text, "改动") && has_instruction(text, "保留"),
+            "角色及编辑任务的提示词须写明‘改动：…’和‘保留：…’。"
+        );
+    }
+    if character {
+        let path = root.join(BASELINE_PATH);
+        ensure!(path.is_file(), "缺少正式原画 HEAD-ARK55-01。");
+        references.insert(
+            0,
+            Reference {
+                role: Role::Identity,
+                path,
+                asset: None,
+            },
+        );
+    }
+    let base64 = !matches!(spec.encoding, Encoding::Multipart { .. });
+    if !base64 {
+        references.sort_by_key(|reference| reference.role != Role::Edit);
+    }
+    let prompt = templates.compose(task, text, &references, Some(cache))?;
+    let references = references
+        .iter()
+        .map(|reference| reference.read(root, cache, snapshots, base64))
+        .collect::<Result<Vec<_>>>()?;
+    let mut seen = HashSet::new();
+    ensure!(
+        references
+            .iter()
+            .all(|reference| seen.insert(&reference.digest)),
+        "参考图内容重复。"
+    );
+    let encoding = match &spec.encoding {
+        Encoding::Ark => "ark",
+        Encoding::Json { reference_field } => reference_field.as_deref().unwrap_or("json"),
+        Encoding::Multipart { image_field } => *image_field,
+    };
+    let inputs: Vec<_> = references
+        .iter()
+        .map(|reference| &reference.digest)
+        .collect();
+    let cache_key = sha256(&serde_json::to_vec(&json!([
+        "request-v1",
+        spec.provider,
+        spec.endpoint.as_str(),
+        encoding,
+        spec.fields,
+        prompt,
+        inputs,
+        templates.version
+    ]))?);
+    Ok(Prepared {
+        scope: task.scope,
+        spec,
+        prompt,
+        references,
+        cache_key,
+        template_version: templates.version.clone(),
+    })
+}
+
+pub fn png_dimensions(data: &[u8]) -> Result<(u32, u32)> {
+    ensure!(
+        data.len() >= 33
+            && data.starts_with(b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR")
+            && data.ends_with(b"\0\0\0\0IEND\xaeB\x60\x82"),
+        "服务未返回完整的 PNG。"
+    );
+    let width = u32::from_be_bytes(data[16..20].try_into()?);
+    let height = u32::from_be_bytes(data[20..24].try_into()?);
+    ensure!(
+        (1..=8192).contains(&width) && (1..=8192).contains(&height),
+        "返回的 PNG 尺寸无效。"
+    );
+    Ok((width, height))
+}
+
+pub struct Output {
+    dir: PathBuf,
+    pub name: String,
+}
+
+impl Output {
+    pub fn new(dir: &Path, name: &str) -> Result<Self> {
+        let first = name
+            .as_bytes()
+            .first()
+            .is_some_and(u8::is_ascii_alphanumeric);
+        ensure!(
+            first
+                && name.len() <= 64
+                && name
+                    .bytes()
+                    .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_')),
+            "输出名须以字母或数字开头，至多 64 位，只用字母、数字、短横线和下划线。"
+        );
+        let uppercase = name.to_ascii_uppercase();
+        let windows_device = matches!(uppercase.as_str(), "CON" | "PRN" | "AUX" | "NUL")
+            || (uppercase.len() == 4
+                && (uppercase.starts_with("COM") || uppercase.starts_with("LPT"))
+                && matches!(uppercase.as_bytes()[3], b'1'..=b'9'));
+        ensure!(!windows_device, "输出名为 Windows 保留设备名。");
+        Ok(Self {
+            dir: dir.to_path_buf(),
+            name: name.into(),
+        })
+    }
+
+    pub fn path(&self, ext: &str) -> PathBuf {
+        self.dir.join(format!("{}.{ext}", self.name))
+    }
+
+    pub fn check_unused(&self) -> Result<()> {
+        for ext in ["png", "json", "attempt"] {
+            match fs::symlink_metadata(self.path(ext)) {
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => (),
+                Err(error) => return Err(error.into()),
+                Ok(_) => bail!("同名图片、记录或待核实请求已存在（{}）。", self.name),
+            }
+        }
+        Ok(())
+    }
+
+    pub fn submit(
+        &self,
+        job: &Prepared,
+        generate: impl FnOnce() -> Result<(Vec<u8>, bool)>,
+    ) -> Result<()> {
+        fs::create_dir_all(&self.dir)?;
+        self.check_unused()?;
+        let attempt = self.path("attempt");
+        // 在发起请求前原子占用文件名。中断或计量结果不明时保留记录。
+        let mut marker = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&attempt)
+            .context("无法独占同名生成请求。")?;
+        writeln!(
+            marker,
+            "准备提交 {}。如未生成完整交付，请先核对服务回执。",
+            job.spec.model
+        )?;
+        marker.sync_all()?;
+        drop(marker);
+        let (bytes, cache_hit) = generate()?;
+        let (width, height) = png_dimensions(&bytes)?;
+        let record = json!({
+            "schema": 1,
+            "created_at_utc": Utc::now().to_rfc3339(),
+            "scope": job.scope.label(),
+            "sdk": { "name": "xiaole-image", "version": env!("CARGO_PKG_VERSION") },
+            "provider": job.spec.provider,
+            "endpoint": job.spec.endpoint.path(),
+            "cache": {"key": job.cache_key, "hit": cache_hit, "template_version": job.template_version},
+            "request": job.fields(),
+            "references": job.references.iter().map(|reference| &reference.record).collect::<Vec<_>>(),
+            "output": { "filename": format!("{}.png", self.name), "bytes": bytes.len(),
+                "width": width, "height": height, "sha256": sha256(&bytes) }
+        });
+        let mut image = NamedTempFile::new_in(&self.dir)?;
+        image.write_all(&bytes)?;
+        image.as_file().sync_all()?;
+        let mut receipt = NamedTempFile::new_in(&self.dir)?;
+        serde_json::to_writer_pretty(&mut receipt, &record)?;
+        writeln!(receipt)?;
+        receipt.as_file().sync_all()?;
+        receipt
+            .persist_noclobber(self.path("json"))
+            .context("无法保存生成记录。")?;
+        image
+            .persist_noclobber(self.path("png"))
+            .context("无法保存生成原图。")?;
+        fs::remove_file(attempt)?;
+        let status = if cache_hit {
+            "缓存命中，已复用"
+        } else {
+            "已保存"
+        };
+        println!(
+            "{status} {width}×{height} PNG 与生成记录 · {}",
+            self.path("png").display()
+        );
+        Ok(())
+    }
+}

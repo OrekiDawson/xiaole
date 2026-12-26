@@ -1,0 +1,84 @@
+命令与预检
+  generate 生成，edit 编辑，refine 精修，batch 预检或批量执行，cache 管理本机缓存。
+  --help、-h 和无参数显示本说明。Windows 还可用 /h。
+  generate、edit、refine、batch、cache 及其子命令可各加 --help。
+  默认仅预检。--print-prompt 输出完整提示词和图号说明。--execute 才会复用结果或计量调用。
+  --no-cache 与 --execute 一起使用，显式生成新候选。该选项仍检查进行中和待核实的同键请求。
+
+单项必填与参考图
+  每项须有 --prompt UTF-8文本、--name 新名称和 --scope character|assets。
+  名称以字母或数字开头，最多 64 位，仅用英文字母、数字、短横线及下划线。
+  character 另需 --scene children|ordinary。独立素材省略 --scene 和 --visual-height。
+  角色或含编辑目标的提示词应各有一行非空的「改动：…」和「保留：…」。
+  --reference 用途=路径 可重复。edit 为编辑目标，最多一张。edit、refine 必须提供该用途。
+  prop 是道具结构图，device 是设备图，pose 是动作或构图图，wardrobe 是服装图，cast 是固定配角图。
+  每次最多四张参考图，每张不超过 10 MiB，格式为 PNG、JPEG 或 WebP。模型可以有更低的上限。
+  character 自动校验 HEAD-ARK55-01，不接受另传此原画或重复图。方舟身份图在前，兼容编辑的编辑目标在前。
+  --wardrobe-id WARDROBE-SCHOOL-SPRING-AUTUMN-01 自动取正式款式参考并核对哈希，与 wardrobe= 互斥。
+  款式优先查美术资产清单中的正式编号。tools/image-cli/wardrobe.json 补充编号别名。未验收的款式先走衣柜制作流程。
+  兼容模型只有声明支持对应参考图能力才可用。历史 KimiArena 角色精修另外须提交 prop= 或服装参考。
+
+条件及优先级
+  --scene children 注入约 140 厘米，ordinary 注入 145～150 厘米。--visual-height 正整数以厘米覆盖该默认值。
+  实际 11 岁、标准赤足 145 厘米、正式容貌与身份固定。尺度按构图灵活表达，不固定头身比。
+  --creation 可选 illustration、pose-reference、wardrobe-reference（角色），或 asset、prop-sheet、background-plate（独立素材）。
+  --season 可选 spring、summer、autumn、winter，--location 填单行文字。
+  --time-of-day 可选 morning、day、evening、night；--shot 可选 close-up、medium、full-body、wide。
+  --expression 可选 neutral、focused、serious、joyful、curious、tired。
+  --activity 可重复，选 study、toy-play、gymnastics、military-training、military-break、watch-photo、watch-call、watch-pair。
+  体操用 pose= 提供标准示范截图，正文写节次、拍位和左右。按春秋运动校服表现。
+  正式军训与军训休息择一，正式军训禁笑。手表通话和碰一碰请选择儿童场景。
+  --accessory 可重复，选 watch-worn、watch-removed 或 red-scarf。手表使用与摘下互斥，省略时按情境保留固定款。
+  --cast 可选 fixed、extras、mixed；--fixed-character 可重复登记同学或家人。cast= 需固定配角条件。
+  --background 可选 environment、paper、transparent。透明只是提示词，交付时须核对实际像素。
+  --edit-mode local 为有 edit= 时的默认值，global-adjustment 仅调整明确指定的全幅属性。
+  各条件可独立组合。明确的服装和画面要求优先于季节性建议。未填的可选条件沿用本轮任务正文。
+  batch JSON 是任务数组。action 为 generate、edit 或 refine，路径相对清单。单值字段名用下划线，
+  多值字段名为 references、activities、accessories 和 fixed_characters。各项可填 provider、model 和 network。
+
+渠道、模型和凭据
+  未配置默认渠道时，generate 和 edit 用 ark（也可写 seedream），refine 用本机历史 kimiarena 入口。
+  方舟默认直连且不继承代理环境，使用 ARK_API_KEY（Windows 也读取用户环境设置）。
+  OpenAI 兼容渠道默认读取本机代理。--network direct|proxy 临时覆盖。代理模式检查 HTTPS_PROXY、
+  ALL_PROXY、HTTP_PROXY 及其小写形式，Windows 可取系统静态代理。缺少代理配置会报错。
+  --config 可指定本机 JSON，默认系统配置目录下的 xiaole-image/providers.json。示例中的地址仅为占位。
+  API Key 放在本机授权环境中，确认当前进程能继承。配置仅写环境变量名称，例如 MY_IMAGE_API_KEY。
+  历史 kimiarena 读取本机宿主渠道地址和 KIMIARENA_API_KEY，可改用 --use-active-kimiarena-channel 读取
+  DSH_TUI_CODEX_CHANNEL_TOKEN。它与 --use-kimiarena-env 互斥，对自定义 Provider 使用配置的 key_env。
+  例：
+  {
+    "default_provider": "studio", "default_model": "paint",
+    "providers": {
+      "studio": {
+        "base_url": "https://images.example.invalid/v1", "key_env": "MY_IMAGE_API_KEY",
+        "network": "proxy", "default_model": "paint", "models": {
+          "paint": {"id": "model-generation-id", "generate": true,
+                    "sizes": ["1024x1024"], "default_size": "1024x1024", "response_format": "b64_json"},
+          "detail": {"id": "model-edit-id", "edit": true, "max_references": 4, "image_field": "array",
+                     "qualities": ["low", "high"], "default_quality": "low", "send_png_format": true}
+        }
+      }
+    }
+  }
+  --provider studio --model detail 临时覆盖。优先级为 CLI、批量条目、配置默认值；切换 Provider 后选该 Provider 默认模型。
+  base_url 用 HTTPS，回环测试允许 HTTP。末尾加 /images/generations 或 /images/edits。
+  generate、edit 默认 false，max_references 默认 0。使用编辑接口时配置 image_field 为 single（image）或 array（image[]）。
+  支持生成时带图的兼容扩展可设 generate_reference_field，其值为接受数据 URL 的 JSON 字段名。
+  sizes、qualities 声明可选值，default_size、default_quality 可省略。response_format 可设 b64_json 或 url，
+  send_png_format 默认 false。服务须返回一张 PNG，可通过 Base64 或结果地址返回。
+  --size 和 --quality 按所选能力提交。方舟尺寸为 2K（默认）或 3K，方舟无 quality。
+  缺模型、渠道、代理或能力时直接报错。修改本机配置或外部 UTF-8 提示词模板无需重新编译。
+
+常用命令
+  PowerShell（仓库根目录）
+    & '.\tools\image-cli\bin\x86_64-pc-windows-msvc\xiaole-image.exe' --print-prompt generate --scope character --scene ordinary --prompt '.\task.txt' --name example
+    & '.\tools\image-cli\bin\x86_64-pc-windows-msvc\xiaole-image.exe' --provider studio --model detail --execute refine --scope assets --prompt '.\edit.txt' --name example-edit --reference 'edit=.\target.png'
+  Bash（仓库根目录）
+    ./tools/image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image --print-prompt generate --scope character --scene children --activity toy-play --prompt ./task.txt --name example
+    ./tools/image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image --provider studio --model detail --execute refine --scope assets --prompt ./edit.txt --name example-edit --reference edit=./target.png
+
+结果、错误及缓存
+  --repo 显式指定仓库。--output 覆盖默认目录 tmp/seedream。交付同名 PNG 和 JSON，记录请求、参考及校验值。
+  同名产物须改用新名称。超时、中断或结果不明时，先核对服务回执和计量，再处理本机待核实记录及对应的 .attempt。
+  缓存默认在系统用户缓存目录下的 xiaole-image，使用 --cache-dir 指向本机独立目录。
+  cache status 查看数量与空间，cache list 查看键，cache clean 清理安全数据；保留输出文件和待核实状态。
