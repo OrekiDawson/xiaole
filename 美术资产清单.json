@@ -3,6 +3,60 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WARDROBE-SPORT-CLASSIC-01",
+      "path": "衣柜/经典蓝白运动装-01.png",
+      "bytes": 5028852,
+      "sha256": "7954a769eac5c1d01f2637856c319d4c23c700dde9beaaac32964c84c834f467",
+      "status": "正式服装参考（已制作验收）",
+      "source": "创作归档/衣柜/经典蓝白运动装/经典蓝白运动装原始回图.png",
+      "note": "净色胸口版全身试穿及同款平铺。仅补绘原始回图右栏短裤两道白色裤脚横边，保留侧白边、人物与原生成标识。"
+    },
+    {
+      "id": "W17-CLASSIC-SPORT-LAYOUT-01",
+      "path": "衣柜/经典蓝白运动装平铺-01.png",
+      "bytes": 2562294,
+      "sha256": "267d24dfd0af42763a4fc563bda1832120fe6aa148ea93426eae7ac52f251bda",
+      "status": "正式服装参考（已制作验收）",
+      "source": "衣柜/经典蓝白运动装-01.png",
+      "note": "与 01 右栏像素一致的独立平铺。"
+    },
+    {
+      "id": "W17-CLASSIC-SPORT-JACKET-01",
+      "path": "衣柜/经典蓝白运动装夹克-01.png",
+      "bytes": 887835,
+      "sha256": "2465e9420e4f491c86e07ac3402c3fada2dca3fc87d23600d29995319716ed81",
+      "status": "正式服装参考（已制作验收）",
+      "source": "衣柜/经典蓝白运动装-01.png",
+      "note": "中蓝立领、白肩袖、米白拉链、深蓝罗纹。"
+    },
+    {
+      "id": "W17-CLASSIC-SPORT-SHORTS-01",
+      "path": "衣柜/经典蓝白运动装短裤-01.png",
+      "bytes": 359014,
+      "sha256": "f8d0306f41cc5cb7322c03d8509d80de1107cf7991cd1306576f7437b4490991",
+      "status": "正式服装参考（已制作验收）",
+      "source": "衣柜/经典蓝白运动装-01.png",
+      "note": "深蓝短裤，两侧白边。"
+    },
+    {
+      "id": "W17-CLASSIC-SPORT-SOCKS-01",
+      "path": "衣柜/经典蓝白运动装条纹白袜-01.png",
+      "bytes": 191516,
+      "sha256": "0f5def7602c47023466153442974e348cf603869dd38d4c3c33bb0f2025cba14",
+      "status": "正式服装参考（已制作验收）",
+      "source": "衣柜/经典蓝白运动装-01.png",
+      "note": "双蓝条罗纹白袜。"
+    },
+    {
+      "id": "W17-CLASSIC-SPORT-SHOES-01",
+      "path": "衣柜/经典蓝白运动装蓝白运动鞋-01.png",
+      "bytes": 531245,
+      "sha256": "ee62e57ba8e3ff8d66a944d035f041057f098e9c35778f05d26f0caabe344524",
+      "status": "正式服装参考（已制作验收）",
+      "source": "衣柜/经典蓝白运动装-01.png",
+      "note": "蓝白系带运动鞋，保留裁切范围内的原生成标识。"
+    },
+    {
       "id": "WARDROBE-WINTER-PINE-01",
       "path": "衣柜/松针绿冬装-04.png",
       "bytes": 5119803,
