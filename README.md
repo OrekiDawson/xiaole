@@ -69,8 +69,8 @@
 下雨天有黄色雨衣，生日有星星衬衫，冬天还有暖暖的绿色外套。小乐不用每天穿同一件衣服，每个季节都有自己的颜色。
 
 <p align="center">
-  <a href="衣柜/黄色雨装-05.png"><img src="衣柜/黄色雨装-05.webp" width="220" alt="黄色雨装"></a>
-  <a href="衣柜/彩星生日装-08.png"><img src="衣柜/彩星生日装-08.webp" width="220" alt="彩星生日装"></a>
+  <a href="衣柜/黄色雨装-06.png"><img src="衣柜/黄色雨装-06.webp" width="220" alt="黄色雨装"></a>
+  <a href="衣柜/彩星生日装-09.png"><img src="衣柜/彩星生日装-09.webp" width="220" alt="彩星生日装"></a>
   <a href="衣柜/松针绿冬装-04.png"><img src="衣柜/松针绿冬装-04.png" width="220" alt="松针绿冬装无胸章试穿与平铺"></a>
 </p>
 
