@@ -54,6 +54,28 @@ Linux 在已加载 `.bashrc` 的 Bash 中执行同一脚本。
 
 Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局代理环境。GPT Image 使用另一个 HTTP 客户端，默认经本机已经配置的代理。API 请求、参考图随请求上传和结果下载都使用该渠道的同一客户端。工具不保存代理地址或凭据。排障时可用 `--network direct` 明确直连，或用 `--network proxy` 明确使用本机代理。没有可用代理时，代理模式在发送请求前提示检查配置。
 
+## 统一 Rust 工具的提示词与中文帮助
+
+同步仓库后运行 `xiaole-image --help` 查看完整简体中文说明、参数和两平台示例。`-h` 与无参数运行显示同一说明，Windows 也接受 `/h`。`generate`、`edit`、`refine` 和 `batch` 各有独立帮助。帮助无需读取仓库或凭据。离线预检为默认行为，`--print-prompt` 输出预检后实际交给渠道的完整提示词，`--execute` 才发起计费请求，二者互斥。
+
+提示词正文写具体构图、动作、情绪、用色和本轮需要修改或保留的内容。Rust 按显式条件组合仓库内 [UTF-8 模板](../image-cli/prompts/)，不从正文关键词推断参数。角色任务及含编辑目标的任务需要写出非空的「改动」和「保留」。未指定的非必要条件留给任务正文；模板文件改字无需重新编译。
+
+| 条件 | CLI 选项 | 批量 JSON 字段 | 取值与组合 |
+| --- | --- | --- | --- |
+| 范围与模式 | `--scope` 和子命令 | `scope`、`action` | `character` 加入并校验 HEAD-ARK55-01，`assets` 用于独立素材。子命令 `generate`、`edit`、`refine`。 |
+| 场景及视觉身高 | `--scene`、`--visual-height` | `scene`、`visual_height` | 角色必选 `children`（约 140 厘米）或 `ordinary`（145～150 厘米）。可显式指定正整数厘米值，替换默认观感。实际仍为 11 岁、标准赤足 145 厘米，沿用正式角色和面容。独立素材省略两项。场景由 Agent 按[任务书](../../任务书.md#两种场景同一个小乐)选定。 |
+| 创作类型 | `--creation` | `creation` | 角色可选 `illustration`、`pose-reference`、`wardrobe-reference`；独立素材可选 `asset`、`prop-sheet`、`background-plate`。省略时只保留范围规则。 |
+| 季节、地点、时段 | `--season`、`--location`、`--time-of-day` | `season`、`location`、`time_of_day` | 四季可选 `spring/summer/autumn/winter`，地点填具体地点，时段可选 `morning/day/evening/night`。季节和时段影响光线，季节也影响环境及服装适宜性，已选衣柜款和本轮明确要求优先。 |
+| 正式服装 | `--wardrobe-id` | `wardrobe_id` | 稳定款式编号从 [可调用衣柜登记](../image-cli/wardrobe.json)映射至[资产清单](../../美术资产清单.json)的现行参考图，自动加载并校验哈希。未接入的款式不冒充已验收参考。单次无编号可显式提交 `wardrobe=`，二者择一；无编号或参考时按任务正文所指复用合规格服装。新服装先登记，用 `wardrobe-reference` 制作。 |
+| 人物活动 | `--activity` 可重复 | `activities` 数组 | `study/toy-play/gymnastics/military-training/military-break/watch-photo/watch-call/watch-pair`。体操用 `pose=` 指定标准示范截图并在正文写明拍位；正式军训与自由休息择一。手表通话与碰一碰使用儿童场景。 |
+| 表情、景别 | `--expression`、`--shot` | `expression`、`shot` | 表情 `neutral/focused/serious/joyful/curious/tired`，景别 `close-up/medium/full-body/wide`。具体眼神、口型、机位仍在正文写。正式军训禁笑，不能同时选 `joyful`。 |
+| 配饰、固定人物 | `--accessory`、`--fixed-character` 可重复，`--cast` | `accessories`、`fixed_characters` 数组，`cast` | 配饰为 `watch-worn/watch-removed/red-scarf`。使用手表时不能同时取下。配角可选 `fixed/extras/mixed`，可列固定人物名称并用 `cast=` 补充正式参考。 |
+| 背景和编辑范围 | `--background`、`--edit-mode` | `background`、`edit_mode` | 背景可选 `environment/paper/transparent`。透明选项只影响提示词，成图仍需检查 alpha。编辑默认 `local`，也可显式选 `global-adjustment` 统一处理明确要求的全幅色光或笔触。未经指定的内容保留。 |
+
+参考图最多四张，含身份和自动加载的衣柜图。Seedream 原画在前，GPT Image 的编辑目标在前。角色的 GPT Image 编辑仍需一份具体的设计依据（`prop=` 或衣柜参考）。批量 JSON 是任务数组，表中字段写在每项顶层，路径相对清单目录。未知字段报错，防止参数拼写错误被忽略。
+
+临时 CI 离线测试两种场景尺度、视觉身高覆盖、独立素材隔离、正式校服与体操条件、精修保留范围及冲突校验。在两个平台运行实际构建产物，导出完整提示词和中文帮助随构建产物上传，作为 PR 审查证据。
+
 ## 统一 Rust 工具的构建、验收与交付
 
 Codex 在 PR 修改源码。Rust 的依赖解析、编译和自动化测试全由临时 GitHub Actions 执行。Windows 使用 windows-latest 自带的 MSVC 构建 `x86_64-pc-windows-msvc`，Linux 使用 ubuntu-latest 构建 `x86_64-unknown-linux-gnu`。两位 Codex 下载同一 Actions Run 中各自平台的产物，在实体电脑上验证版本、离线预检与必要的渠道操作。Kody 在 PR 独立审阅源码及实测证据。
