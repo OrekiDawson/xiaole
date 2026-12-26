@@ -133,6 +133,13 @@ def main():
         props = ["generate", "--scope", "assets", "--prompt", prompt]
         asset = run([*baseline, "--print-prompt", *props, "--name", "asset", "--creation", "prop-sheet"], cwd, display=True)
         assert "不设计小乐的容貌" in asset and "145 厘米" not in asset and "科学计算器" in asset
+        generic = run([*baseline, "--print-prompt", *props, "--name", "generic-asset", "--creation", "asset"], cwd, display=True)
+        assert "一幅可独立使用的素材" in generic and "不设计小乐的容貌" in generic
+        assert "文件或目录不存在" in run([*baseline, "generate", "--scope", "assets", "--prompt", "missing.txt", "--name", "missing"], cwd, success=False)
+        assert "指定路径是目录" in run([*baseline, "generate", "--scope", "assets", "--prompt", cwd, "--name", "directory"], cwd, success=False)
+        invalid = cwd / "invalid.txt"
+        invalid.write_bytes(bytes([255, 254]))
+        assert "文件内容或编码无效" in run([*baseline, "generate", "--scope", "assets", "--prompt", invalid, "--name", "encoding"], cwd, success=False)
         manifest = cwd / "tasks.json"
         manifest.write_text(json.dumps([{"action": "generate", "scope": "assets", "prompt": "task.txt", "name": "plate", "creation": "background-plate"},
             {"action": "refine", "scope": "character", "scene": "ordinary", "prompt": "task.txt", "name": "repair",

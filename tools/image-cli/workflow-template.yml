@@ -8,6 +8,10 @@ on:
       - '!tools/image-cli/bin/**'
       - '.github/workflows/image-cli.yml'
 
+concurrency:
+  group: image-cli-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 permissions: {}
 
 jobs:
@@ -77,12 +81,14 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- "$folder/$EXECUTABLE"
           git update-index --chmod=+x -- "$folder/$EXECUTABLE"
-          git commit -m "暂存 $TARGET 生图工具" -m "源码 $SOURCE_SHA；Actions Run $GITHUB_RUN_ID"
+          if ! git diff --cached --quiet; then
+            git commit -m "暂存 $TARGET 生图工具" -m "源码 $SOURCE_SHA；Actions Run $GITHUB_RUN_ID"
+          fi
           git push origin "HEAD:refs/heads/ci/image-cli-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$TARGET"
 
   candidate:
     needs: build
-    if: github.event.pull_request.head.ref == 'tool/xiaole-image-cli' && github.event.pull_request.head.repo.full_name == github.repository
+    if: always() && !cancelled() && github.event.pull_request.head.ref == 'tool/xiaole-image-cli' && github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -95,20 +101,41 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           sparse-checkout: tools/image-cli
       - name: 将两个经过测试的文件提交到同一候选
+        if: needs.build.result == 'success'
         shell: bash
         run: |
           set -euo pipefail
           prefix="refs/heads/ci/image-cli-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           for platform in x86_64-unknown-linux-gnu x86_64-pc-windows-msvc; do
             git fetch origin "$prefix-$platform"
-            [[ "$(git rev-parse FETCH_HEAD^)" == "$SOURCE_SHA" ]]
-            [[ "$(git diff-tree --no-commit-id --name-only -r FETCH_HEAD)" == "tools/image-cli/bin/$platform/"* ]]
+            if [[ "$(git rev-parse FETCH_HEAD)" != "$SOURCE_SHA" ]]; then
+              [[ "$(git rev-parse FETCH_HEAD^)" == "$SOURCE_SHA" ]]
+              file=xiaole-image
+              if [[ "$platform" == *-msvc ]]; then file=xiaole-image.exe; fi
+              [[ "$(git diff-tree --no-commit-id --name-only -r FETCH_HEAD)" == "tools/image-cli/bin/$platform/$file" ]]
+            fi
             git restore --source=FETCH_HEAD --staged --worktree -- "tools/image-cli/bin/$platform"
           done
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "交付供实机验收的 Windows 和 Linux 生图工具" -m "源码 $SOURCE_SHA；Actions Run $GITHUB_RUN_ID"
-          git push origin "HEAD:refs/heads/$HEAD_BRANCH"
+          if ! git diff --cached --quiet; then
+            git commit -m "交付供实机验收的 Windows 和 Linux 生图工具" -m "源码 $SOURCE_SHA；Actions Run $GITHUB_RUN_ID"
+            git push origin "HEAD:refs/heads/$HEAD_BRANCH"
+          else
+            [[ "$(git ls-remote --heads origin "refs/heads/$HEAD_BRANCH" | cut -f1)" == "$SOURCE_SHA" ]]
+          fi
           printf '候选提交 %s\n' "$(git rev-parse HEAD)"
           sha256sum tools/image-cli/bin/*/xiaole-image*
-          git push origin --delete "$prefix-x86_64-unknown-linux-gnu" "$prefix-x86_64-pc-windows-msvc"
+      - name: 清理本轮及已替代运行的暂存分支
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-remote --heads origin 'refs/heads/ci/image-cli-*' > "$RUNNER_TEMP/xiaole-image-refs"
+          while read -r object ref; do
+            if [[ "$ref" =~ ^refs/heads/ci/image-cli-([0-9]+)-[0-9]+-x86_64-(pc-windows-msvc|unknown-linux-gnu)$ ]]; then
+              if (( BASH_REMATCH[1] <= GITHUB_RUN_ID )); then
+                git push --force-with-lease="$ref:$object" origin ":$ref"
+              fi
+            fi
+          done < "$RUNNER_TEMP/xiaole-image-refs"

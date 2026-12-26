@@ -259,7 +259,12 @@ fn preflight(
     let task = &entry.task;
     let output = Output::new(out, &task.name)?;
     output.check_unused()?;
-    let text = fs::read_to_string(inputs.join(&task.prompt)).context("无法读取 UTF-8 提示词。")?;
+    let prompt_path = inputs.join(&task.prompt);
+    ensure!(
+        !prompt_path.is_dir(),
+        "无法读取 UTF-8 提示词。指定路径是目录。"
+    );
+    let text = fs::read_to_string(prompt_path).context("无法读取 UTF-8 提示词。")?;
     let mut references = task
         .references
         .iter()
@@ -435,6 +440,35 @@ fn run(cli: Cli) -> Result<()> {
     Ok(())
 }
 
+fn print_runtime_error(error: &anyhow::Error) {
+    use std::io::ErrorKind;
+    let detail = error
+        .chain()
+        .find_map(|cause| cause.downcast_ref::<std::io::Error>())
+        .map(|cause| {
+            let kind = match cause.kind() {
+                ErrorKind::NotFound => "文件或目录不存在",
+                ErrorKind::PermissionDenied => "没有访问权限",
+                ErrorKind::IsADirectory => "指定路径是目录",
+                ErrorKind::NotADirectory => "路径组成部分不是目录",
+                ErrorKind::InvalidData => "文件内容或编码无效",
+                ErrorKind::AlreadyExists => "目标已存在",
+                ErrorKind::StorageFull => "磁盘空间不足",
+                ErrorKind::TimedOut => "操作超时",
+                _ => "系统读写失败",
+            };
+            cause.raw_os_error().map_or_else(
+                || kind.to_owned(),
+                |code| format!("{kind}（系统错误 {code}）"),
+            )
+        });
+    if let Some(detail) = detail {
+        eprintln!("{error} {detail}。");
+    } else {
+        eprintln!("{error}");
+    }
+}
+
 fn main() -> ExitCode {
     let mut args: Vec<_> = std::env::args_os().collect();
     if cfg!(windows) {
@@ -488,7 +522,7 @@ fn main() -> ExitCode {
     match result {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("{error}");
+            print_runtime_error(&error);
             ExitCode::FAILURE
         }
     }
