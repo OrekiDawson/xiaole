@@ -1247,7 +1247,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-ORIG",
-      "path": "source/儿童乐园/攀爬网局部合成/playground-climbing-original.png",
+      "path": "source/室外游乐园/攀爬网/局部合成/playground-climbing-original.png",
       "bytes": 6634803,
       "sha256": "91aa0fbd7a2f8b518c356c0d034f4e33ce054cd98530e3124e36c0652e78e0ef",
       "status": "小乐攀爬网原画（本地 Seedream 5.5 原图，tkook7 局部修复前）",
@@ -1255,7 +1255,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-RAWGPT",
-      "path": "source/儿童乐园/攀爬网局部合成/playground-climbing-gpt-raw.png",
+      "path": "source/室外游乐园/攀爬网/局部合成/playground-climbing-gpt-raw.png",
       "bytes": 2363688,
       "sha256": "1123ccab843284e94fd7a84f75e86cb2828e4385d4e4d53add3e013f56b58d09",
       "status": "攀爬网原画 GPT Image 局部修复原始输出（非高清终稿）",
@@ -1263,7 +1263,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-REFINED",
-      "path": "室内儿童乐园/攀爬网-01.png",
+      "path": "室外游乐园/攀爬网-01.png",
       "bytes": 5862305,
       "sha256": "e4b9583b89ee9b397647f92608ed0635e9105def1302abdbeed853ed14e70043",
       "status": "小乐攀爬网原画局部修复高清合成版（tkook7，鞋脚重复问题修复）",
