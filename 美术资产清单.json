@@ -2019,7 +2019,7 @@
     "docs": [
       "docs/美术规范.md 第八节",
       "docs/角色设定.md 第十五节",
-      "docs/制作时间线.md"
+      "docs/历史归档/制作时间线.md"
     ],
     "gpt_provider": "KimiArena Provider（当前已经配置）",
     "validation_plan": "Codex扩展Python工具支持KimiArena GPT Image图生图及编辑；先以一次实际图像编辑验证接口可用性，成功后再投入正式制作，避免重复消耗额度",
