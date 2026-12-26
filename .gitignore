@@ -21,3 +21,6 @@ node_modules/
 /tmp/
 /tests/live2d/avd-harness/build/
 /tests/live2d/avd-harness/dist/
+
+# 本机跨设备连接配置
+/tools/devices.local.json
