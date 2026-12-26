@@ -74,6 +74,8 @@ Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局�
 | 配饰、固定人物 | `--accessory`、`--fixed-character` 可重复，`--cast` | `accessories`、`fixed_characters` 数组，`cast` | 配饰为 `watch-worn/watch-removed/red-scarf`。使用手表时不能同时取下。配角可选 `fixed/extras/mixed`，可列固定人物名称并用 `cast=` 补充正式参考。 |
 | 背景和编辑范围 | `--background`、`--edit-mode` | `background`、`edit_mode` | 背景可选 `environment/paper/transparent`。透明选项只影响提示词，成图仍需检查 alpha。编辑默认 `local`，也可显式选 `global-adjustment` 统一处理明确要求的全幅色光或笔触。未经指定的内容保留。 |
 
+通用活动模板按实际参与人物编写，独立素材范围也可描述不含小乐的配角活动。小乐约五岁儿童的娱乐兴趣随正式角色条件注入，其他人物按自己的年龄和设定表现。
+
 参考图最多四张，含身份和自动加载的衣柜图。Seedream 原画在前，GPT Image 的编辑目标在前。角色的 GPT Image 编辑仍需一份具体的设计依据（`prop=` 或衣柜参考）。批量 JSON 是任务数组，表中字段写在每项顶层，路径相对清单目录。未知字段报错，防止参数拼写错误被忽略。
 
 临时 CI 离线测试两种场景尺度、视觉身高覆盖、独立素材隔离、正式校服与体操条件、精修保留范围及冲突校验。在两个平台运行实际构建产物，导出完整提示词和中文帮助输出至 CI 日志，作为 PR 审查证据。
@@ -95,6 +97,16 @@ Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局�
 ## 统一 Rust 工具的构建、验收与交付
 
 Codex 在 PR 修改源码。Rust 的依赖解析、编译和自动化测试全由临时 GitHub Actions 执行。Windows 使用 windows-latest 自带的 MSVC 构建 `x86_64-pc-windows-msvc`，Linux 使用 ubuntu-latest 构建 `x86_64-unknown-linux-gnu`。两位 Codex 通过 git fetch 取得同一 CI 候选提交并提取各自平台的二进制，在实体电脑上验证版本、离线预检与必要的渠道操作。Kody 在 PR 独立审阅源码及实测证据。
+
+### Windows 原生终端验收
+
+每次验收通过 `git fetch` 获取 CI 候选提交，提取其中的 `xiaole-image.exe`（`x86_64-pc-windows-msvc`），记录候选提交及二进制的 SHA-256。在实体 Windows 上分别打开原生 CMD（`cmd.exe`）和 PowerShell，以同一份可执行文件运行无参数、`--help`、`-h`、`/h`，以及 `generate`、`edit`、`refine`、`batch` 和 `cache` 的独立帮助。工具已有的其他子命令也分别验证，含 `cache status --help`、`cache list --help` 和 `cache clean --help`。
+
+CMD 中直接传入 `/h`，确认收到完整的简体中文根帮助，和 `--help`、`-h`、无参数输出一致，无乱码或参数解析错误，退出码为 `0`。PowerShell 也核对同一组结果。帮助必须在没有仓库和渠道配置的测试目录中正常运行，且不读取凭据、不发起网络请求。查看两种终端实际显示的中文，再用按 UTF-8 解码的捕获输出核对完整性。每次执行后立即记录退出码，CMD 用 `echo %ERRORLEVEL%`，PowerShell 用 `$LASTEXITCODE`。
+
+将两个终端的实际命令、中文输出和对应退出码连同候选提交及 Actions 链接留在 PR 验收证据中。自动化测试、PowerShell 或 Linux 运行结果均不能替代原生 CMD 的实测。
+
+### 验收反馈与交付
 
 反馈注明 Commit SHA、Actions Run、平台、工具版本、复现命令、经脱敏的输出或图片，以及预期与实际差异和具体修改建议。源码推断标为待验证建议。只做必要的服务调用，自动化测试使用本地模拟数据，真实 API Key 和代理凭据由本机运行环境提供。修复后以新构建产物复验。
 
