@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1156 574" role="img" aria-labelledby="title desc">
+  <title id="title">标准小学教室墙面参考</title>
+  <desc id="desc">同一间教室的四面墙，依次为教学黑板与多媒体讲桌、黑板报与储物柜、采光窗及走廊门。</desc>
+  <defs>
+    <g id="window">
+      <rect width="109.8" height="120" rx="1" fill="#dbeaf0" stroke="#63868f" stroke-width="2"/>
+      <path d="M54.9 0v120M0 36h109.8" fill="none" stroke="#63868f" stroke-width="2"/>
+    </g>
+    <pattern id="cubbies" x="126" y="141.6" width="16.8" height="16.8" patternUnits="userSpaceOnUse">
+      <rect width="16.8" height="16.8" fill="#dbc59e" stroke="#8e785d"/>
+      <path d="M6 5h4.8" stroke="#81705a" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <rect width="1156" height="574" fill="#fbf8f1"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" fill="#25373d">
+    <g transform="translate(32 47)">
+      <text x="252" y="-15" text-anchor="middle" font-size="20" font-weight="bold">前墙 · 教学区</text>
+      <rect width="504" height="192" fill="#fffdf7" stroke="#4c5350" stroke-width="2"/>
+      <rect x="126" y="63" width="252" height="66" rx="2" fill="#35554a" stroke="#607062" stroke-width="3"/>
+      <rect x="228" y="20" width="48" height="32" rx="1" fill="none" stroke="#ae5551" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="252" y="41" text-anchor="middle" font-size="13" fill="#974c4c">国旗</text>
+      <rect x="99" y="180" width="306" height="12" fill="#dedbd0" stroke="#97927f"/>
+      <rect x="117" y="119" width="73" height="61" rx="2" fill="#8c7260"/>
+      <rect x="131" y="105" width="26" height="15" rx="2" fill="#546d7b"/>
+      <text x="252" y="100" text-anchor="middle" fill="#faf7ec">传统黑板</text>
+      <text x="212" y="161">多媒体讲桌</text>
+      <path d="M196 156h11" stroke="#4c5350"/>
+      <text x="10" y="216">外窗一侧</text><text x="494" y="216" text-anchor="end">走廊一侧</text>
+    </g>
+    <g transform="translate(620 47)">
+      <text x="252" y="-15" text-anchor="middle" font-size="20" font-weight="bold">后墙 · 班级展示区</text>
+      <rect width="504" height="192" fill="#fffdf7" stroke="#4c5350" stroke-width="2"/>
+      <rect x="126" y="67" width="252" height="60" rx="2" fill="#465250" stroke="#876f55" stroke-width="4"/>
+      <text x="252" y="103" text-anchor="middle" fill="#faf7ec">黑板报</text>
+      <rect x="126" y="141.6" width="252" height="50.4" fill="url(#cubbies)" stroke="#8e785d"/>
+      <text x="10" y="216">走廊一侧</text><text x="494" y="216" text-anchor="end">外窗一侧</text>
+    </g>
+    <g transform="translate(32 328)">
+      <text x="261" y="-15" text-anchor="middle" font-size="20" font-weight="bold">学生左墙 · 主要采光面</text>
+      <rect width="522" height="192" fill="#fffdf7" stroke="#4c5350" stroke-width="2"/>
+      <use xlink:href="#window" x="18.6" y="15"/><use xlink:href="#window" x="143.4" y="15"/>
+      <use xlink:href="#window" x="268.2" y="15"/><use xlink:href="#window" x="393" y="15"/>
+      <text x="10" y="216">后墙</text><text x="512" y="216" text-anchor="end">前墙</text>
+    </g>
+    <g transform="translate(602 328)">
+      <text x="261" y="-15" text-anchor="middle" font-size="20" font-weight="bold">学生右墙 · 走廊一侧</text>
+      <rect width="522" height="192" fill="#fffdf7" stroke="#4c5350" stroke-width="2"/>
+      <rect x="18" y="66" width="60" height="126" rx="1" fill="#cead80" stroke="#806247" stroke-width="2"/>
+      <rect x="451" y="66" width="60" height="126" rx="1" fill="#cead80" stroke="#806247" stroke-width="2"/>
+      <path d="M67 137h5m425 0h5" stroke="#806247" stroke-width="3" stroke-linecap="round"/>
+      <text x="48" y="134" text-anchor="middle">前门</text><text x="481" y="134" text-anchor="middle">后门</text>
+      <text x="10" y="216">前墙</text><text x="512" y="216" text-anchor="end">后墙</text>
+    </g>
+  </g>
+</svg>

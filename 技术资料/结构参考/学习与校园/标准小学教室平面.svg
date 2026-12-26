@@ -25,7 +25,7 @@
     <text x="352" y="126" text-anchor="middle">教学黑板</text>
     <rect x="217" y="109" width="73" height="29" rx="4" fill="#8c7260"/>
     <text x="253.5" y="164" text-anchor="middle">多媒体讲桌</text>
-    <path d="M100 153v66m0 46v66m0 46v66m0 46v66" stroke="#73adbb" stroke-width="9"/>
+    <path d="M100 114v109.8m0 15v109.8m0 15v109.8m0 15v109.8" stroke="#73adbb" stroke-width="9"/>
     <text x="71" y="353" text-anchor="middle" transform="rotate(-90 71 353)">学生左侧外窗 · 主采光</text>
     <path d="M544 108h64v70h-64z M544 541h64v70h-64z" fill="#e7e9e2"/>
     <path d="M604 108h-60v5m0 60v5h60m0 363h-60v5m0 60v5h60" fill="none" stroke="#4c5350" stroke-width="5"/>
