@@ -2,6 +2,12 @@
 
 > 当前 Python 入口为迁移期间的可用旧版；以下 Rust 目标规范为本轮 PR 的 P0 验收要求，尚未验收的能力不视为已交付。
 
+当前制作入口为统一 Rust CLI。通过 Git 同步仓库后，Windows 使用 [xiaole-image.exe](../image-cli/bin/x86_64-pc-windows-msvc/xiaole-image.exe)，Linux 使用 [xiaole-image](../image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image)。运行 `--help` 查看命令、渠道配置和双平台示例；开画前用 `--print-prompt` 离线核对。两平台使用 GitHub Actions 发布的同一批次文件，运行无需本地 Rust 环境。现行配置见[提示词与中文帮助](#统一-rust-工具的提示词与中文帮助)。
+
+## 旧 Python 入口记录
+
+下文的 Python 命令和验收记录保留供历史画稿追溯。新任务使用上面的 Rust 工具。
+
 Windows 与 Linux 的 Codex 都可以使用本机已授权的火山方舟 SDK 调用 Seedream 5.5（`doubao-seedream-5-5-261028`），或用已配置的 KimiArena 做 GPT Image 精调。复用已有 Python 环境中的 `arkruntime` 和 `httpx`。Windows 使用现有用户环境变量，Linux 在已加载 `.bashrc` 的交互式 Bash 中运行，脚本从进程环境继承凭据。凭据留在各自设备，由工具直接读取。
 
 ## 角色编辑
