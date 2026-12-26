@@ -20,6 +20,5 @@
 - `01-whale-restored-after-import-tree.txt`、`06-whale-restored-final-tree.txt`：恢复鲸鱼娘后的窗口可访问性文本，仍为空值错误页。
 - `02-partner-list-after-restore-tree.txt`、`05-v1.2.0-partner-list-tree.txt`：切换前后的伙伴列表，活动项与两个 Deepy 条目可见。
 - `03-v1.2.0-active-stage-error-tree.txt`、`04-v1.2.0-active-retry-error-tree.txt`：活动伙伴为 v1.2.0 时的舞台错误与「重试」后的同一错误。
-- `SHA256SUMS.txt`：以上原始证据文件及本 README 的 SHA-256 清单。
 
 取证说明：本次 CUA 窗口截图接口在该 app 上反复返回首帧缓存，未把旧画面当作新截图。复验原始证据为 Windows UI Automation 读取 DSH Go 窗口实时可访问性树后落盘的 UTF-8 文本，以及本机只读文件快照；首次 v1.1.0-rc.1 的 8 张真实界面截图仍在上级目录，原样保留。新候选的可视舞台、状态联动与动作表情仍待 Android 正式客户端实跑；Android 结果另附。

@@ -56,7 +56,6 @@
     "validationLog": "动画/像素桌宠/xiaole-pet/dist/official_check.txt",
     "replayValidation": "REPLAY PASS: 22 animations, 226 frames reconstructed from ZIP are pixel-identical to the drawing engine output",
     "replayLog": "动画/像素桌宠/xiaole-pet/dist/verify_report.txt",
-    "hashes": "动画/像素桌宠/xiaole-pet/dist/SHA256SUMS.txt",
     "licenseFile": "动画/像素桌宠/xiaole-pet/LICENSE"
   },
   "live2dCompanion": {

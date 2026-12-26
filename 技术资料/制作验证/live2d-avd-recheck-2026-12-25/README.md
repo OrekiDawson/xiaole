@@ -34,4 +34,3 @@
 - `logcat-start.txt`、`logcat-run.txt`：冷启动导入、ready、全部命令与 diag 的原始 logcat（仅过滤 `DeepyLive2DHarness:I`）。
 - `01-idle.png`、`02-panel-top.png`、`03-panel-mood-controls.png`：待机与面板。
 - `10-expr-*.png`、`20-act-*.png`、`21*-act-cozy_idle-*.png`、`22-act-sleepy_nod.png`、`23*-act-hum_soft-*.png`、`30-mood-*.png`、`31-mood-listening.png`、`32-mood-speaking.png`：720×1280 原始屏幕截图（adb screencap）。
-- `SHA256SUMS.txt`：以上文件与本 README 的 SHA-256 清单。

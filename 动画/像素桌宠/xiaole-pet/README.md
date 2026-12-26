@@ -2,7 +2,7 @@
 
 为 DSH Go 设计的原创小男孩 AI 伙伴「小乐（Xiaole）」像素桌宠版本。
 
-> **品牌迁移（2026-12-25）**：项目目录统一为 `动画/像素桌宠/xiaole-pet/`，现行可导入包为 `dist/xiaole.zip`（`id=xiaole`，显示名 **小乐 Xiaole**）。历史 `dist/xiaojingtong.zip`、`dist/xiaojingtong/`（v1.0.0 原始发行，保留旧 id 与旧显示名）、旧 `dist/build_report.json`、`dist/preview` 旧预览与 `动画/像素桌宠/xiaole-pet/dist/SHA256SUMS.txt` 保留作历史记录，不覆盖。新包沿用原 v1.0.0 的 22 张像素图集（逐字节相同），仅重封装包身份与显示名；旧发行包保留在仓库，原 GitHub Release 与 Tag 已删除。
+> **品牌迁移（2026-12-25）**：项目目录统一为 `动画/像素桌宠/xiaole-pet/`，现行可导入包为 `dist/xiaole.zip`（`id=xiaole`，显示名 **小乐 Xiaole**）。历史 `dist/xiaojingtong.zip`、`dist/xiaojingtong/`（v1.0.0 原始发行，保留旧 id 与旧显示名）、旧 `dist/build_report.json`与 `dist/preview` 旧预览保留作历史记录，不覆盖。新包沿用原 v1.0.0 的 22 张像素图集（逐字节相同），仅重封装包身份与显示名；旧发行包保留在仓库，原 GitHub Release 与 Tag 已删除。
 任务：房间 `room/m381b` · `tvmrv6 像素桌宠素材`；作者：**听雨（dsh-2，8aglo）**。
 
 ![小乐 22 段动画总览](preview/xiaole_overview.png)
@@ -276,8 +276,7 @@ DSH Go 有两条互不相通的角色通道，本包只走**像素桌宠**：
 │  ├─ xiaojingtong.zip / xiaojingtong/   历史 v1.0.0 原始发行包（旧 id/显示名保留）
 │  ├─ build_report.json           历史 v1.0.0 构建报告（保留不改）
 │  ├─ verify_report.txt           回放校验输出
-│  ├─ static_check.txt            补充静态核对输出
-│  └─ SHA256SUMS.txt              v1.0.0 发布时的历史哈希清单（保留不改）
+│  └─ static_check.txt            补充静态核对输出
 └─ preview/                       总览海报、动态预览与逐帧接触表
 
 tools/pixel/                      ★ 原创绘制引擎与构建/预览工具
@@ -293,8 +292,6 @@ tests/pixel/
 docs/参考资料/dsh-go-pet/        官方机制调研摘录（仅参考，不进入 ZIP）
 创作归档/旧版像素桌宠矢量稿/       早期七状态矢量设计源稿（不是可导入伙伴）
 ```
-
-`dist/SHA256SUMS.txt` 保留为 `v1.0.0` 发布时的历史哈希快照；其中脚本路径与哈希对应当时的 `tools/` 布局。本次只迁移目录并适配路径，ZIP 与图集原字节未改。
 
 复现（Windows，Python 3.12，Pillow 13、numpy 2.5，全部离线、无网络调用、无付费接口）：
 

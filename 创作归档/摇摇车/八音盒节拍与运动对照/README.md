@@ -14,8 +14,7 @@
 | [`review/ride-musicbox-waveform-beats.png`](review/ride-musicbox-waveform-beats.png) | 波形/节拍图：7.2 秒波形与段落、源运动相位/俯仰、2.4 秒循环拍点放大。 |
 | [`review/ride-musicbox-verification.json`](review/ride-musicbox-verification.json) | 独立验证报告：源文件、拍点、时长、峰值、接缝、起音能量等逐项结果。 |
 | [`generate_ride_musicbox.py`](generate_ride_musicbox.py) | 生成脚本：读取源运动 JSON，纯代码合成 WAV、拍表 JSON 与图。 |
-| [`verify_ride_musicbox.py`](verify_ride_musicbox.py) | 独立验证脚本：重新读取源数据与 WAV，复算并写出验证报告和 `SHA256SUMS`。 |
-| [`SHA256SUMS`](SHA256SUMS) | 以上交付物及本 README 的 SHA-256 清单。 |
+| [`verify_ride_musicbox.py`](verify_ride_musicbox.py) | 独立验证脚本：重新读取源数据与 WAV，复算并写出验证报告。 |
 
 ## 来源与运动依据
 
@@ -92,7 +91,7 @@ python3 generate_ride_musicbox.py
 python3 verify_ride_musicbox.py
 ```
 
-需要 Python 3.10+ 与 Pillow（仅用于绘图）；不依赖 numpy、ffmpeg 或网络。脚本默认读取相邻目录 `../R2运动轨迹与骑乘锚点/review/kiddie-ride-d2-motion-study.json`，输出到 `review/`；验证通过后生成 `SHA256SUMS`。
+需要 Python 3.10+ 与 Pillow（仅用于绘图）；不依赖 numpy、ffmpeg 或网络。脚本默认读取相邻目录 `../R2运动轨迹与骑乘锚点/review/kiddie-ride-d2-motion-study.json`，输出到 `review/`；复跑时用 `--skip-checksums` 跳过临时校验清单。
 
 ## 分支与交接
 

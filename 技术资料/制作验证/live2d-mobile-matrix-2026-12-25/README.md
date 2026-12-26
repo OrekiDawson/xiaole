@@ -111,4 +111,3 @@
 - 触摸：`41-touch-pat-head.png`、`43-touch-tease-face.png`、`42-touch-hug-face.png`。
 - 总览拼图：`review-motions.png`、`review-expressions.png`、`review-switch.png`、`review-endurance.png`、`review-tablet-landscape.png`、`review-tablet-portrait.png`、`review-touch.png`。
 - 原始记录：`logcat-cold-start.txt`、`logcat-phone-valid.txt`（15:54:45–16:03:59 有效段，31 条命令记录）、`logcat-tablet.txt`（16:04:05–16:06:36，含 7 条平板动作命令）、`logcat-final-touch.txt`（16:06:39 起，含全部触摸回报）、`device-info.txt`、`meminfo-before-switch.txt`、`meminfo-after-switch.txt`。
-- 校验清单：`SHA256SUMS.txt`（本 README 及上述证据的 SHA-256）。

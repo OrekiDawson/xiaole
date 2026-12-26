@@ -52,7 +52,7 @@
 - 挥手动作确认 `preview=false` 且 `preview_file=null`，没有被写成已经预演。
 - 预演动作的旋转最大 5.2°、位移最大 20 px、缩放落在 0.985–1.012，均为保守幅度。
 
-`SHA256SUMS` 覆盖动作计划、两个脚本、README 与 `review/` 下的产物；验证器会在写入 [verification.json](review/verification.json) 之后生成它。
+复跑时用 `--skip-checksums` 只生成[验证报告](review/verification.json)。需要内部核对文件完整性时，可由验证器在本地生成临时校验清单。
 
 ## 复现
 

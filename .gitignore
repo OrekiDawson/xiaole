@@ -25,10 +25,10 @@ node_modules/
 # 本机跨设备连接配置
 /tools/devices.local.json
 
-# 双机内部传输校验文件
-*.SHA256SUMS
-SHA256SUMS
-*.sha256sums
-sha256sums
-*.sha256
-*.SHA256
+# 素材临时校验文件
+*.[Ss][Hh][Aa]256
+*.[Ss][Hh][Aa]256.[Tt][Xx][Tt]
+[Ss][Hh][Aa]256[Ss][Uu][Mm][Ss]
+[Ss][Hh][Aa]256[Ss][Uu][Mm][Ss].[Tt][Xx][Tt]
+*.[Ss][Hh][Aa]256[Ss][Uu][Mm][Ss]
+*.[Ss][Hh][Aa]256[Ss][Uu][Mm][Ss].[Tt][Xx][Tt]
