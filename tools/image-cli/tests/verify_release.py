@@ -156,7 +156,8 @@ def main():
             "保留：参考中的角色身份、衣着与桌椅。\n",
             encoding="utf-8",
         )
-        paper_task = ["generate", "--scope", "character", "--scene", "ordinary", "--prompt", paper, "--name", "paper"]
+        paper_task = ["generate", "--scope", "character", "--scene", "ordinary",
+                      "--prompt", paper, "--name", "paper", "--provider", "ark"]
         for options in ([], ["--activity", "study", "--activity", "paper-reading", "--activity", "paper-reading"]):
             preview = run([*baseline, "--print-prompt", *paper_task, *options], cwd, display=True)
             assert preview.count(paper_rule) == 1 and "与原有作业内容同向" in preview
