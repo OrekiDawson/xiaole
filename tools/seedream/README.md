@@ -54,6 +54,10 @@ Linux 在已加载 `.bashrc` 的 Bash 中执行同一脚本。
 
 Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局代理环境。GPT Image 使用另一个 HTTP 客户端，默认经本机已经配置的代理。API 请求、参考图随请求上传和结果下载都使用该渠道的同一客户端。工具不保存代理地址或凭据。排障时可用 `--network direct` 明确直连，或用 `--network proxy` 明确使用本机代理。没有可用代理时，代理模式在发送请求前提示检查配置。
 
-## 统一 Rust 工具的构建与交付
+## 统一 Rust 工具的构建、验收与交付
 
-Rust 生图与精修入口在新增、合并或修改期间使用临时 GitHub Actions 工作流构建和测试两平台。Windows 使用 Windows runner 自带 MSVC，目标为 `x86_64-pc-windows-msvc`，Linux 目标为 `x86_64-unknown-linux-gnu`。修复失败直到两平台通过，CI 将两平台可执行文件一并提交至 tools 的对应平台目录。确认两台设备能通过 git pull 取得文件后移除临时工作流。工作流模板存放在 tools，供下次工具变更复用。Windows 实体机直接运行仓库中的二进制。实际运行时读取本机已有环境变量，构建和测试无需生图凭据。
+Codex 在 PR 修改源码。Rust 的依赖解析、编译和自动化测试全由临时 GitHub Actions 执行。Windows 使用 windows-latest 自带的 MSVC 构建 `x86_64-pc-windows-msvc`，Linux 使用 ubuntu-latest 构建 `x86_64-unknown-linux-gnu`。两位 Codex 下载同一 Actions Run 中各自平台的产物，在实体电脑上验证版本、离线预检与必要的渠道操作。Kody 在 PR 独立审阅源码及实测证据。
+
+反馈注明 Commit SHA、Actions Run、平台、工具版本、复现命令、经脱敏的输出或图片，以及预期与实际差异和具体修改建议。源码推断标为待验证建议。只做必要的服务调用，自动化测试使用本地模拟数据，真实 API Key 和代理凭据由本机运行环境提供。修复后以新构建产物复验。
+
+双方验收和独立审查通过后，CI 把对应产物提交至 tools 的平台目录。合并后从 main 清理临时工作流，保留 tools 内模板。以后按需恢复模板，普通素材及文档更改不触发编译。实际交付通过后清理两台实体电脑的 Rustup、Rust、Cargo、已安装的 Cargo 工具、Registry 和 Git 依赖缓存、相关 target 和临时构建文件。经核实仅为 Rust 编译安装且无其他用途的依赖可移除。保留源码、Cargo 配置与锁文件、模板、文档、正式二进制、未提交源码、创作素材、本机凭据及其他程序使用的运行时。清理后用仓库正式二进制重复必要验证。
