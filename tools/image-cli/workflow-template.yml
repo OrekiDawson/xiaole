@@ -167,28 +167,30 @@ jobs:
           printf 'delivered=true\n' >> "$GITHUB_OUTPUT"
 
   cleanup:
-    needs: [build, candidate]
-    if: always() && !cancelled() && github.event.sender.login != 'github-actions[bot]' && github.event.pull_request.head.ref == 'tool/xiaole-image-cli' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: candidate
+    if: ${{ !cancelled() && needs.candidate.result == 'success' && needs.candidate.outputs.delivered == 'true' }}
+    continue-on-error: true
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    env:
-      DELIVERED: ${{ needs.candidate.outputs.delivered }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           sparse-checkout: tools/image-cli
-      - name: 清理已交付和已替代运行的暂存分支
+      - name: 清理本次已成功交付的暂存分支
         shell: bash
         run: |
           set -euo pipefail
-          git ls-remote --heads origin 'refs/heads/ci/image-cli-*' > "$RUNNER_TEMP/xiaole-image-refs"
-          while read -r _object ref; do
-            if [[ "$ref" =~ ^refs/heads/ci/image-cli-([0-9]+)-[0-9]+-x86_64-(pc-windows-msvc|unknown-linux-gnu)$ ]]; then
-              run_id="${BASH_REMATCH[1]}"
-              if (( run_id < GITHUB_RUN_ID )) || { (( run_id == GITHUB_RUN_ID )) && [[ "$DELIVERED" == true ]]; }; then
-                git push origin --delete "$ref"
-              fi
+          # 其他运行可能仍需重试。废弃的运行由维护者确认后按预期 SHA 清理。
+          prefix="refs/heads/ci/image-cli-$GITHUB_RUN_ID-"
+          if ! refs=$(git ls-remote --heads origin "${prefix}*"); then
+            printf '::warning::无法读取本次运行的暂存分支，已保留暂存。\n'
+            exit 0
+          fi
+          while IFS=$'\t' read -r object ref; do
+            [[ "$ref" =~ ^"$prefix"[0-9]+-x86_64-(pc-windows-msvc|unknown-linux-gnu)$ ]] || continue
+            if ! git push --force-with-lease="$ref:$object" origin ":$ref"; then
+              printf '::warning::未能清理暂存分支 %s，请核对当前 SHA 和交付状态。\n' "$ref"
             fi
-          done < "$RUNNER_TEMP/xiaole-image-refs"
+          done <<< "$refs"
