@@ -134,6 +134,8 @@ def main():
              "model": "detail", "references": ["edit=pose.png"]}]), encoding="utf-8")
         batch = run([*baseline, "--print-prompt", "batch", manifest], cwd, display=True)
         assert "=== plate ===" in batch and "=== repair ===" in batch and "仅修改任务" in batch and "只以图 2" in batch
+        assert "不能同时使用" in run([*baseline, "--execute", *portrait, "--print-prompt"], cwd, success=False)
+        assert "须同时指定" in run([*baseline, *portrait, "--no-cache"], cwd, success=False)
         assert not sent
 
         def execute(name, *extra, success=True):

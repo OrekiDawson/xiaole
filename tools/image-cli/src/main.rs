@@ -5,7 +5,7 @@ mod provider;
 mod service;
 
 use anyhow::{Context, Result, bail, ensure};
-use artwork::{Output, Prepared, Reference, Role};
+use artwork::{Output, Prepared, Reference, ReferenceSnapshots, Role};
 use cache::{Cache, CacheAction};
 use clap::{Args, Parser, Subcommand, ValueEnum};
 use prompt::*;
@@ -49,13 +49,13 @@ struct Cli {
     #[arg(long, global = true)]
     cache_dir: Option<PathBuf>,
     /// 提交真实请求或复用完整结果，省略时只预检。
-    #[arg(long, global = true, conflicts_with = "print_prompt")]
+    #[arg(long, global = true)]
     execute: bool,
     /// 离线输出实际完整提示词，与 --execute 互斥。
     #[arg(long, global = true)]
     print_prompt: bool,
     /// 生成新候选，仍受待核实保护。
-    #[arg(long, global = true, requires = "execute")]
+    #[arg(long, global = true)]
     no_cache: bool,
     /// 覆盖网络策略，direct 直连，proxy 用本机代理。
     #[arg(long, global = true, value_enum)]
@@ -254,6 +254,7 @@ fn preflight(
     providers: &Providers,
     templates: &Templates,
     cache: &Cache,
+    snapshots: &mut ReferenceSnapshots,
 ) -> Result<(Prepared, Output)> {
     let task = &entry.task;
     let output = Output::new(out, &task.name)?;
@@ -291,11 +292,21 @@ fn preflight(
         editing,
         references.len() + usize::from(task.scope == Scope::Character),
     )?;
-    let request = artwork::prepare(root, task, spec, &text, references, templates, cache)?;
+    let request = artwork::prepare(
+        root, task, spec, &text, references, templates, cache, snapshots,
+    )?;
     Ok((request, output))
 }
 
 fn run(cli: Cli) -> Result<()> {
+    ensure!(
+        !(cli.execute && cli.print_prompt),
+        "--execute 和 --print-prompt 不能同时使用。"
+    );
+    ensure!(
+        !cli.no_cache || cli.execute,
+        "--no-cache 须同时指定 --execute。"
+    );
     let cache = Cache::new(cli.cache_dir)?;
     let command = match cli.command {
         Command::Cache { action } => {
@@ -359,11 +370,19 @@ fn run(cli: Cli) -> Result<()> {
             entry.task.model = Some(value.clone());
         }
     }
+    let mut snapshots = ReferenceSnapshots::default();
     let jobs = entries
         .iter()
         .map(|entry| {
             preflight(
-                entry, &root, &inputs, &output, &providers, &templates, &cache,
+                entry,
+                &root,
+                &inputs,
+                &output,
+                &providers,
+                &templates,
+                &cache,
+                &mut snapshots,
             )
         })
         .collect::<Result<Vec<_>>>()?;

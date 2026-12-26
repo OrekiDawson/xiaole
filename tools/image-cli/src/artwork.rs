@@ -1,7 +1,8 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 use anyhow::{Context, Result, bail, ensure};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
@@ -61,6 +62,49 @@ struct Asset {
 #[derive(Deserialize)]
 struct Manifest {
     assets: Vec<Asset>,
+}
+
+#[derive(Clone)]
+struct ReferenceBytes {
+    bytes: Arc<[u8]>,
+    digest: String,
+    mime: &'static str,
+}
+
+#[derive(Default)]
+pub struct ReferenceSnapshots(HashMap<PathBuf, ReferenceBytes>);
+
+impl ReferenceSnapshots {
+    fn read(&mut self, path: &Path) -> Result<ReferenceBytes> {
+        if let Some(snapshot) = self.0.get(path) {
+            return Ok(snapshot.clone());
+        }
+        let mut bytes = Vec::new();
+        File::open(path)
+            .context("无法读取参考图。")?
+            .take(MAX_REFERENCE_BYTES + 1)
+            .read_to_end(&mut bytes)?;
+        ensure!(
+            bytes.len() as u64 <= MAX_REFERENCE_BYTES,
+            "参考图超过 10 MiB。"
+        );
+        let mime = if bytes.starts_with(b"\x89PNG\r\n\x1a\n") {
+            "image/png"
+        } else if bytes.starts_with(b"\xff\xd8\xff") {
+            "image/jpeg"
+        } else if bytes.starts_with(b"RIFF") && bytes.get(8..12) == Some(b"WEBP") {
+            "image/webp"
+        } else {
+            bail!("参考图必须是 PNG、JPEG 或 WebP。");
+        };
+        let snapshot = ReferenceBytes {
+            digest: sha256(&bytes),
+            bytes: bytes.into(),
+            mime,
+        };
+        self.0.insert(path.to_path_buf(), snapshot.clone());
+        Ok(snapshot)
+    }
 }
 
 impl Reference {
@@ -125,31 +169,24 @@ impl Reference {
         })
     }
 
-    fn read(&self, root: &Path, cache: &Cache, base64: bool) -> Result<ReferenceImage> {
+    fn read(
+        &self,
+        root: &Path,
+        cache: &Cache,
+        snapshots: &mut ReferenceSnapshots,
+        base64: bool,
+    ) -> Result<ReferenceImage> {
         let path = self.path.canonicalize().context("无法打开参考图。")?;
-        let mut bytes = Vec::new();
-        File::open(&path)?
-            .take(MAX_REFERENCE_BYTES + 1)
-            .read_to_end(&mut bytes)?;
-        ensure!(
-            bytes.len() as u64 <= MAX_REFERENCE_BYTES,
-            "参考图超过 10 MiB。"
-        );
-        let mime = if bytes.starts_with(b"\x89PNG\r\n\x1a\n") {
-            "image/png"
-        } else if bytes.starts_with(b"\xff\xd8\xff") {
-            "image/jpeg"
-        } else if bytes.starts_with(b"RIFF") && bytes.get(8..12) == Some(b"WEBP") {
-            "image/webp"
-        } else {
-            bail!("参考图必须是 PNG、JPEG 或 WebP。");
-        };
+        let ReferenceBytes {
+            bytes,
+            digest,
+            mime,
+        } = snapshots.read(&path)?;
         let name = path
             .file_name()
             .context("参考图缺少文件名。")?
             .to_string_lossy()
             .into_owned();
-        let digest = sha256(&bytes);
         let mut record = json!({ "role": self.role.labels().0, "filename": name,
             "sha256": digest, "bytes": bytes.len() });
         if let Ok(relative) = path.strip_prefix(root) {
@@ -209,7 +246,7 @@ impl Reference {
 
 pub struct ReferenceImage {
     pub data_url: String,
-    pub bytes: Vec<u8>,
+    pub bytes: Arc<[u8]>,
     pub name: String,
     pub mime: &'static str,
     digest: String,
@@ -250,6 +287,7 @@ pub fn prepare(
     mut references: Vec<Reference>,
     templates: &Templates,
     cache: &Cache,
+    snapshots: &mut ReferenceSnapshots,
 ) -> Result<Prepared> {
     let text = text.trim_start_matches('\u{feff}').trim();
     let character = task.scope == Scope::Character;
@@ -299,7 +337,7 @@ pub fn prepare(
     let prompt = templates.compose(task, text, &references, Some(cache))?;
     let references = references
         .iter()
-        .map(|reference| reference.read(root, cache, base64))
+        .map(|reference| reference.read(root, cache, snapshots, base64))
         .collect::<Result<Vec<_>>>()?;
     let mut seen = HashSet::new();
     ensure!(

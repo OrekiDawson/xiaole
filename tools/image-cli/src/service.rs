@@ -235,7 +235,7 @@ fn image_form(job: &Prepared, field: &str) -> Result<multipart::Form> {
         form = form.text(name.clone(), value);
     }
     for image in &job.references {
-        let part = multipart::Part::bytes(image.bytes.clone())
+        let part = multipart::Part::bytes(image.bytes.to_vec())
             .file_name(image.name.clone())
             .mime_str(image.mime)
             .map_err(|_| anyhow::anyhow!("参考图格式无效。"))?;
