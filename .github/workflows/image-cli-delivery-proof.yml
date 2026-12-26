@@ -1,0 +1,100 @@
+name: 生图候选交付恢复验证
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/image-cli-delivery-proof.yml'
+permissions:
+  contents: read
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: 复跑实际交付与清理脚本
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          import tempfile
+
+          workflow = Path('.github/workflows/image-cli.yml').read_text()
+          assert workflow == Path('tools/image-cli/workflow-template.yml').read_text()
+          assert "if: needs.build.result == 'success'" in workflow
+          assert "!tools/image-cli/bin/**" in workflow
+
+          def script(step):
+              text = workflow.split('      - name: ' + step + '\n', 1)[1].split('        run: |\n', 1)[1]
+              output = []
+              for line in text.splitlines():
+                  if line and not line.startswith('          '):
+                      break
+                  output.append(line[10:])
+              return '\n'.join(output)
+
+          candidate = script('将两个经过测试的文件提交到同一候选')
+          cleanup = script('清理已交付和已替代运行的暂存分支')
+          with tempfile.TemporaryDirectory() as folder:
+              folder = Path(folder)
+              cwd = folder / 'source'
+              cwd.mkdir()
+              original = dict(os.environ)
+              env = dict(original, GITHUB_RUN_ID='500', GITHUB_RUN_ATTEMPT='1', RUNNER_TEMP=str(folder),
+                         GITHUB_OUTPUT=str(folder / 'output'), HEAD_BRANCH='tool/xiaole-image-cli', DELIVERED='false')
+              def shell(*args, ok=0):
+                  proc = subprocess.run(args, cwd=cwd, env=env, text=True, capture_output=True)
+                  assert proc.returncode == ok, (args[0], proc.returncode, proc.stdout, proc.stderr)
+                  return proc.stdout
+              def git(*args):
+                  return shell('git', *args).strip()
+              def refs():
+                  return git('ls-remote', '--heads', 'origin')
+              git('init', '--bare', str(folder / 'remote'))
+              git('init')
+              git('config', 'user.name', 'fixture')
+              git('config', 'user.email', 'fixture@example.invalid')
+              git('remote', 'add', 'origin', str(folder / 'remote'))
+              git('commit', '--allow-empty', '-m', 'source')
+              source = git('rev-parse', 'HEAD')
+              env['SOURCE_SHA'] = source
+              head = 'refs/heads/' + env['HEAD_BRANCH']
+              git('push', 'origin', 'HEAD:' + head)
+              first_attempt_refs = []
+              for platform, executable in [('x86_64-unknown-linux-gnu', 'xiaole-image'), ('x86_64-pc-windows-msvc', 'xiaole-image.exe')]:
+                  git('checkout', '--detach', source)
+                  path = Path('tools/image-cli/bin') / platform / executable
+                  (cwd / path).parent.mkdir(parents=True, exist_ok=True)
+                  (cwd / path).write_text(platform)
+                  git('add', str(path))
+                  git('commit', '-m', platform)
+                  ref = 'refs/heads/ci/image-cli-500-1-' + platform
+                  git('push', 'origin', 'HEAD:' + ref)
+                  first_attempt_refs.append(ref)
+              git('checkout', '--detach', source)
+              hook = folder / 'remote/hooks/pre-receive'
+              hook.write_text('#!/bin/sh\nwhile read previous current ref; do\n  case "$ref" in refs/heads/tool/*) exit 1;; esac\ndone\n')
+              hook.chmod(0o755)
+              shell('bash', '-c', candidate, ok=1)
+              shell('bash', '-c', cleanup)
+              assert all(ref in refs() for ref in first_attempt_refs)
+              print('投递失败保留同一运行的两份暂存文件。')
+              hook.unlink()
+              env['GITHUB_RUN_ATTEMPT'] = '2'
+              git('checkout', '--detach', source)
+              assert '候选提交' in shell('bash', '-c', candidate)
+              assert (folder / 'output').read_text().strip() == 'delivered=true'
+              remote = git('ls-remote', '--heads', 'origin', head).split()[0]
+              assert git('rev-parse', remote + '^') == source
+              assert len(git('diff-tree', '--no-commit-id', '--name-only', '-r', remote).splitlines()) == 2
+              env['DELIVERED'] = 'true'
+              shell('bash', '-c', cleanup)
+              assert all(ref not in refs() for ref in first_attempt_refs)
+              print('attempt 2 仅重跑投递即可取回 attempt 1 的文件；同一候选提交含两个平台，随后清理暂存。')
+              git('checkout', '--detach', source)
+              assert '未交付候选' in shell('bash', '-c', candidate, ok=1)
+              assert git('ls-remote', '--heads', 'origin', head).split()[0] == remote
+              print('远端 HEAD 变动后旧交付失败退出，未改写已存在的候选。')
+          PY
