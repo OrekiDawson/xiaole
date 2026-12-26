@@ -3,6 +3,60 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "SCHOOL-CRAFT-CUT-03",
+      "path": "学习与校园/窗边手工课-剪纸叶-03.png",
+      "bytes": 5911919,
+      "sha256": "7c33fe3b7f04dcded9883708092dcb4a203166880a62a997282a3beeb80ebe5c",
+      "status": "双审通过的静态原画候选",
+      "source": "source/学习与校园/折剪纸和手工模型/paper-craft-cut-03.json",
+      "note": "右手持圆头剪刀，左手捏住折纸。"
+    },
+    {
+      "id": "SCHOOL-CRAFT-UNFOLD-02",
+      "path": "学习与校园/窗边手工课-展开叶样-02.png",
+      "bytes": 5928401,
+      "sha256": "e3e0dbeebc00e075eddd07256026bf3d9597433617ba7265219175053843b569",
+      "status": "双审通过的静态原画候选",
+      "source": "source/学习与校园/折剪纸和手工模型/paper-craft-cut-02.json",
+      "note": "双手展开纸叶，剪刀已放在桌上。"
+    },
+    {
+      "id": "SCHOOL-CRAFT-ASSEMBLY-02",
+      "path": "学习与校园/窗边手工课-插装纸树-02.png",
+      "bytes": 5901174,
+      "sha256": "cc635e1092f25ce7dd181fe104e7264df1145f24d1f67316ee7a8765251c43e5",
+      "status": "双审通过的静态原画候选",
+      "source": "source/学习与校园/折剪纸和手工模型/paper-craft-assembly-02.json",
+      "note": "一手扶盒，另一手将树干舌片插进盒面开槽。"
+    },
+    {
+      "id": "SCHOOL-CRAFT-DISPLAY-02",
+      "path": "学习与校园/窗边手工课-展示纸树-02.png",
+      "bytes": 5838700,
+      "sha256": "b462714d9475351001091e56d79259c78cfdcaec6b111fec09da15f592b10465",
+      "status": "双审通过的静态原画候选",
+      "source": "source/学习与校园/折剪纸和手工模型/paper-craft-display-02.json",
+      "note": "双手扶住盒两端展示纸树，舌片露出短段。"
+    },
+    {
+      "id": "SCHOOL-CRAFT-POSES-01",
+      "path": "学习与校园/窗边手工课-关键姿势校样-01.webp",
+      "bytes": 346364,
+      "sha256": "75575bf1d1557eafe218b8df0bac8f14533af01c10f54f5576cce8ad47fc173e",
+      "status": "双审通过的参考校样",
+      "source": "source/学习与校园/折剪纸和手工模型/导出校样.py",
+      "note": "原画局部按剪纸、展叶、插装、展示顺序排版。"
+    },
+    {
+      "id": "SCHOOL-CRAFT-PROPS-01",
+      "path": "学习与校园/窗边手工课-纸叶与纸树成品参考-01.webp",
+      "bytes": 105166,
+      "sha256": "1e9a8878d1965e6589305158dffc2af233216b21ea6e53d9cbc9047220f88e7e",
+      "status": "双审通过的参考校样",
+      "source": "source/学习与校园/折剪纸和手工模型/导出校样.py",
+      "note": "保留青绿色折冠、棕色树干与牛皮纸底盒，供 L16 取用。"
+    },
+    {
       "id": "K01-AUTO-EMPTY-03",
       "path": "摇摇车/汽车摇摇车空座-03.png",
       "bytes": 4427185,
