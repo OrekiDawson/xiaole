@@ -1,0 +1,519 @@
+{
+  "source_file": "../xiaojingtong-toy-train-01.png",
+  "source_sha256": "96b6279e0ab826dcee82966244265ebf218e49db78eb80a1ed7588ce15377425",
+  "source_commit": "83e0b7fb1369fb9399cea091ca6ac23389070d2d",
+  "canvas_wh": [
+    2368,
+    1776
+  ],
+  "rest_layers_back_to_front": [
+    {
+      "file": "background.png",
+      "sha256": "9c49c17598c68e08301475d0761b6e15a6230e98818dd5ad62b631dc50d4b1aa",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        2368,
+        1776
+      ],
+      "alpha_bbox_xyxy": [
+        0,
+        0,
+        2368,
+        1776
+      ]
+    },
+    {
+      "file": "track.png",
+      "sha256": "b88152f2457d2d4637cf1079c5bb45c9549e4fdae21cc0d1e8767b52a62e5918",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        2368,
+        1776
+      ],
+      "alpha_bbox_xyxy": [
+        1228,
+        1046,
+        2368,
+        1320
+      ]
+    },
+    {
+      "file": "train-body.png",
+      "sha256": "cb2e5e02a8d66a9bffffa82d38783558e29b9a3a3a1d713341fb759970e75cca",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        2368,
+        1776
+      ],
+      "alpha_bbox_xyxy": [
+        1326,
+        870,
+        1711,
+        1127
+      ]
+    },
+    {
+      "file": "near-wheel-rear.png",
+      "sha256": "eed35085bf0cc3e49de5792e357e32ef90b611e4044d3ee5baebda642864ef33",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        2368,
+        1776
+      ],
+      "alpha_bbox_xyxy": [
+        1368,
+        1022,
+        1445,
+        1097
+      ]
+    },
+    {
+      "file": "near-wheel-front.png",
+      "sha256": "614b5012a658c2f288c7cce49de96c62027d6f4b998ac073244f742638944e28",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        2368,
+        1776
+      ],
+      "alpha_bbox_xyxy": [
+        1526,
+        1050,
+        1607,
+        1126
+      ]
+    },
+    {
+      "file": "pushing-hand.png",
+      "sha256": "c7f31d77ab0b2f1e7ac851a8b7d0873c898767f4b49cf50ece14347bd0e51813",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        2368,
+        1776
+      ],
+      "alpha_bbox_xyxy": [
+        1082,
+        830,
+        1395,
+        987
+      ]
+    }
+  ],
+  "motion_underlay": {
+    "file": "track-and-background-underlay.png",
+    "sha256": "90e67c7cbb34e09ce0252be818c73e3de2b157beaa1bb36d88d5f51ca640c5ec",
+    "origin_xy": [
+      0,
+      0
+    ],
+    "size_wh": [
+      2368,
+      1776
+    ],
+    "alpha_bbox_xyxy": [
+      1082,
+      830,
+      1711,
+      1127
+    ]
+  },
+  "far_wheel_construction_proxies": [
+    {
+      "file": "far-proxy-wheel-rear.png",
+      "sha256": "d1d4762586eefab3c8d134ba2859adb09916ad73adffc18abba12992168f85a2",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        2368,
+        1776
+      ],
+      "alpha_bbox_xyxy": [
+        1466,
+        992,
+        1543,
+        1067
+      ]
+    },
+    {
+      "file": "far-proxy-wheel-front.png",
+      "sha256": "dea04d804a804c1d889f2fc8472f40319798aca63f54f5f3a20a2c6feeadb6d5",
+      "origin_xy": [
+        0,
+        0
+      ],
+      "size_wh": [
+        2368,
+        1776
+      ],
+      "alpha_bbox_xyxy": [
+        1624,
+        1020,
+        1705,
+        1096
+      ]
+    }
+  ],
+  "anchors_xy": {
+    "wrist": [
+      1090,
+      938
+    ],
+    "fingertip_and_cab_contact": [
+      1388,
+      947
+    ],
+    "near_rear_center": [
+      1394,
+      1064
+    ],
+    "near_front_center": [
+      1556,
+      1090
+    ],
+    "far_rear_estimate": [
+      1492,
+      1034
+    ],
+    "far_front_estimate": [
+      1654,
+      1060
+    ],
+    "near_rear_tread": [
+      1394,
+      1096
+    ],
+    "near_front_tread": [
+      1556,
+      1126
+    ]
+  },
+  "axle_spacing_projected_px": 164.07315441594946,
+  "depth_vector_xy_px": [
+    98,
+    -30
+  ],
+  "rail_slope": 0.165,
+  "near_wheel_rolling_radius_px": 35,
+  "preview": {
+    "file": "toy-train-push.gif",
+    "sha256": "911dbf97f4c1ffc10ebebd17b79956008c7eb9183e20a50ed80374c30debf849",
+    "contact_sheet": "toy-train-contact-check.png",
+    "contact_sheet_sha256": "e49c5ea5855583cc0bc04ca64cfe14a2c2dbfca164446506cd85c29f3d7daac9",
+    "crop_xyxy": [
+      1040,
+      802,
+      1780,
+      1162
+    ],
+    "duration_ms": 2880,
+    "frames": [
+      {
+        "time_ms": 0,
+        "translation_xy_px": [
+          0.0,
+          0.0
+        ],
+        "near_wheel_rotation_clockwise_deg": 0.0
+      },
+      {
+        "time_ms": 80,
+        "translation_xy_px": [
+          0.12856,
+          0.02121
+        ],
+        "near_wheel_rotation_clockwise_deg": 0.21331
+      },
+      {
+        "time_ms": 160,
+        "translation_xy_px": [
+          0.51012,
+          0.08417
+        ],
+        "near_wheel_rotation_clockwise_deg": 0.84637
+      },
+      {
+        "time_ms": 240,
+        "translation_xy_px": [
+          1.13241,
+          0.18685
+        ],
+        "near_wheel_rotation_clockwise_deg": 1.87884
+      },
+      {
+        "time_ms": 320,
+        "translation_xy_px": [
+          1.97543,
+          0.32595
+        ],
+        "near_wheel_rotation_clockwise_deg": 3.27754
+      },
+      {
+        "time_ms": 400,
+        "translation_xy_px": [
+          3.01208,
+          0.49699
+        ],
+        "near_wheel_rotation_clockwise_deg": 4.99752
+      },
+      {
+        "time_ms": 480,
+        "translation_xy_px": [
+          4.20905,
+          0.69449
+        ],
+        "near_wheel_rotation_clockwise_deg": 6.98347
+      },
+      {
+        "time_ms": 560,
+        "translation_xy_px": [
+          5.52786,
+          0.9121
+        ],
+        "near_wheel_rotation_clockwise_deg": 9.17159
+      },
+      {
+        "time_ms": 640,
+        "translation_xy_px": [
+          6.92613,
+          1.14281
+        ],
+        "near_wheel_rotation_clockwise_deg": 11.49154
+      },
+      {
+        "time_ms": 720,
+        "translation_xy_px": [
+          8.35892,
+          1.37922
+        ],
+        "near_wheel_rotation_clockwise_deg": 13.86876
+      },
+      {
+        "time_ms": 800,
+        "translation_xy_px": [
+          9.78017,
+          1.61373
+        ],
+        "near_wheel_rotation_clockwise_deg": 16.22683
+      },
+      {
+        "time_ms": 880,
+        "translation_xy_px": [
+          11.1442,
+          1.83879
+        ],
+        "near_wheel_rotation_clockwise_deg": 18.48997
+      },
+      {
+        "time_ms": 960,
+        "translation_xy_px": [
+          12.40718,
+          2.04718
+        ],
+        "near_wheel_rotation_clockwise_deg": 20.58545
+      },
+      {
+        "time_ms": 1040,
+        "translation_xy_px": [
+          13.5285,
+          2.2322
+        ],
+        "near_wheel_rotation_clockwise_deg": 22.4459
+      },
+      {
+        "time_ms": 1120,
+        "translation_xy_px": [
+          14.47214,
+          2.3879
+        ],
+        "near_wheel_rotation_clockwise_deg": 24.01154
+      },
+      {
+        "time_ms": 1200,
+        "translation_xy_px": [
+          15.20775,
+          2.50928
+        ],
+        "near_wheel_rotation_clockwise_deg": 25.23204
+      },
+      {
+        "time_ms": 1280,
+        "translation_xy_px": [
+          15.7117,
+          2.59243
+        ],
+        "near_wheel_rotation_clockwise_deg": 26.06818
+      },
+      {
+        "time_ms": 1360,
+        "translation_xy_px": [
+          15.96779,
+          2.63469
+        ],
+        "near_wheel_rotation_clockwise_deg": 26.49307
+      },
+      {
+        "time_ms": 1440,
+        "translation_xy_px": [
+          15.96779,
+          2.63469
+        ],
+        "near_wheel_rotation_clockwise_deg": 26.49307
+      },
+      {
+        "time_ms": 1520,
+        "translation_xy_px": [
+          15.7117,
+          2.59243
+        ],
+        "near_wheel_rotation_clockwise_deg": 26.06818
+      },
+      {
+        "time_ms": 1600,
+        "translation_xy_px": [
+          15.20775,
+          2.50928
+        ],
+        "near_wheel_rotation_clockwise_deg": 25.23204
+      },
+      {
+        "time_ms": 1680,
+        "translation_xy_px": [
+          14.47214,
+          2.3879
+        ],
+        "near_wheel_rotation_clockwise_deg": 24.01154
+      },
+      {
+        "time_ms": 1760,
+        "translation_xy_px": [
+          13.5285,
+          2.2322
+        ],
+        "near_wheel_rotation_clockwise_deg": 22.4459
+      },
+      {
+        "time_ms": 1840,
+        "translation_xy_px": [
+          12.40718,
+          2.04718
+        ],
+        "near_wheel_rotation_clockwise_deg": 20.58545
+      },
+      {
+        "time_ms": 1920,
+        "translation_xy_px": [
+          11.1442,
+          1.83879
+        ],
+        "near_wheel_rotation_clockwise_deg": 18.48997
+      },
+      {
+        "time_ms": 2000,
+        "translation_xy_px": [
+          9.78017,
+          1.61373
+        ],
+        "near_wheel_rotation_clockwise_deg": 16.22683
+      },
+      {
+        "time_ms": 2080,
+        "translation_xy_px": [
+          8.35892,
+          1.37922
+        ],
+        "near_wheel_rotation_clockwise_deg": 13.86876
+      },
+      {
+        "time_ms": 2160,
+        "translation_xy_px": [
+          6.92613,
+          1.14281
+        ],
+        "near_wheel_rotation_clockwise_deg": 11.49154
+      },
+      {
+        "time_ms": 2240,
+        "translation_xy_px": [
+          5.52786,
+          0.9121
+        ],
+        "near_wheel_rotation_clockwise_deg": 9.17159
+      },
+      {
+        "time_ms": 2320,
+        "translation_xy_px": [
+          4.20905,
+          0.69449
+        ],
+        "near_wheel_rotation_clockwise_deg": 6.98347
+      },
+      {
+        "time_ms": 2400,
+        "translation_xy_px": [
+          3.01208,
+          0.49699
+        ],
+        "near_wheel_rotation_clockwise_deg": 4.99752
+      },
+      {
+        "time_ms": 2480,
+        "translation_xy_px": [
+          1.97543,
+          0.32595
+        ],
+        "near_wheel_rotation_clockwise_deg": 3.27754
+      },
+      {
+        "time_ms": 2560,
+        "translation_xy_px": [
+          1.13241,
+          0.18685
+        ],
+        "near_wheel_rotation_clockwise_deg": 1.87884
+      },
+      {
+        "time_ms": 2640,
+        "translation_xy_px": [
+          0.51012,
+          0.08417
+        ],
+        "near_wheel_rotation_clockwise_deg": 0.84637
+      },
+      {
+        "time_ms": 2720,
+        "translation_xy_px": [
+          0.12856,
+          0.02121
+        ],
+        "near_wheel_rotation_clockwise_deg": 0.21331
+      },
+      {
+        "time_ms": 2800,
+        "translation_xy_px": [
+          0.0,
+          0.0
+        ],
+        "near_wheel_rotation_clockwise_deg": 0.0
+      }
+    ]
+  }
+}
