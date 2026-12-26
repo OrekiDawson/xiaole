@@ -23,11 +23,11 @@
     {
       "id": "POSE-STUDY-CORRECTION-01",
       "path": "学习与校园/擦改订正-01.png",
-      "bytes": 2755696,
-      "sha256": "e107cdd49dc77cc00036291c72794691f036740de0c8bcf4a4402526025e2bc5",
+      "bytes": 2767076,
+      "sha256": "2ce9e70423aa7d935dda1bc188f268a17772c8f383d1d7fda6dfe02da6ceb023",
       "status": "静态制作已实看",
       "source": "创作归档/学习与校园/书桌作业与订正/关键姿势双幅原始回图.png",
-      "note": "擦改订正关键姿势。右手捏橡皮并接触纸张，左手压住纸面。从双幅右栏裁切。"
+      "note": "铅笔草稿订正。右手用橡皮接触纸张，左手压纸，作业页用红色手写对勾及局部订正标记。"
     },
     {
       "id": "STUDY-READING-TEXTBOOK-02",
@@ -1673,10 +1673,26 @@
     {
       "id": "S06-ENGLISH-READING-ART-01",
       "path": "学习与校园/书桌前轻声读英语-01.png",
-      "bytes": 6228443,
-      "sha256": "c00bc52415976317d20019fbd21ad1ddad8cacb04904da3c917510f8dabebd00",
+      "bytes": 5578779,
+      "sha256": "8c8fe567bae217fc2351cd1297f9fe9fc352e73ce8aa85d4ae0fad6b81b35ca7",
       "status": "英语朗读静态候选",
-      "note": "普通生活与成长场景。看向笔记本并开口朗读原创短句，指腹指向当前行。Seedream 原始回图。"
+      "note": "普通生活与成长场景。小乐在家指读原创课本公交例句，背景为家庭学习角奖状墙。"
+    },
+    {
+      "id": "STUDY-ENGLISH-TEXTBOOK-01",
+      "path": "技术资料/结构参考/学习与校园/原创英语课本跨页.png",
+      "bytes": 47535,
+      "sha256": "79b59d308f03b0c6e173099f0be9c9c28f46cfd3228de2deb06a545ae7cf0225",
+      "status": "原创教材版式参考",
+      "note": "适用于小学英语朗读、课堂学习、家庭作业。左页短对话与听说练习，右页为公交主题例句与配图。"
+    },
+    {
+      "id": "STUDY-HOME-AWARD-WALL-01",
+      "path": "技术资料/结构参考/学习与校园/家庭学习角奖状墙.png",
+      "bytes": 30574,
+      "sha256": "185150d92f9250f7994b26e338a1ccdf33a683a513b8abc17b911ef4b4e1a820",
+      "status": "家庭学习空间参考",
+      "note": "三张红金横向奖状，上二下一，供家庭书桌画面复用。"
     },
     {
       "id": "S06-POETRY-RECITATION-ART-02",
