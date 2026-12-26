@@ -127,8 +127,8 @@ jobs:
           set -euo pipefail
           live_head=$(git ls-remote --heads origin "refs/heads/$HEAD_BRANCH" | cut -f1)
           if [[ "$live_head" != "$SOURCE_SHA" ]]; then
-            printf '源码 %s 已过期，跳过候选提交。\n' "$SOURCE_SHA"
-            exit 0
+            printf '源码 %s 已过期，未交付候选。\n' "$SOURCE_SHA"
+            exit 1
           fi
           for platform in x86_64-unknown-linux-gnu x86_64-pc-windows-msvc; do
             staged_ref=
@@ -155,8 +155,8 @@ jobs:
             git commit -m "交付供实机验收的 Windows 和 Linux 生图工具" -m "源码 $SOURCE_SHA；Actions Run $GITHUB_RUN_ID"
             live_head=$(git ls-remote --heads origin "refs/heads/$HEAD_BRANCH" | cut -f1)
             if [[ "$live_head" != "$SOURCE_SHA" ]]; then
-              printf '源码 %s 已过期，跳过候选推送。\n' "$SOURCE_SHA"
-              exit 0
+              printf '源码 %s 已过期，未推送候选。\n' "$SOURCE_SHA"
+              exit 1
             fi
             git push origin "HEAD:refs/heads/$HEAD_BRANCH"
           else
