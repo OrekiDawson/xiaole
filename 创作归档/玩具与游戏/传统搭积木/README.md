@@ -6,3 +6,4 @@
 - [积木桥静态候选](2026-12-25-wooden-blocks/)来自旧分支 art/phone-wooden-blocks-static，原提交 d9f020e。
 - [积木桥接触校样与独立拱块层](2026-12-25-wooden-blocks-contact/)来自旧分支 art/phone-wooden-blocks-contact，原提交 497ef2d。
 - [旧图家具修订证据](../../../docs/验收记录/桌椅材质一致性检查-2026-12-25.md)保留供查阅。传统积木相关修订结束于归档，新图的家具沿用通用美术基准。
+- [好奇观察积木](好奇观察积木/README.md)收旧表情校样、原图与生成资料，原提交 cff3355。该图只供笔触、色彩和光影参考。
