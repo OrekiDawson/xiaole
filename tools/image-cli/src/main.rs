@@ -463,9 +463,9 @@ fn print_runtime_error(error: &anyhow::Error) {
             )
         });
     if let Some(detail) = detail {
-        eprintln!("{error} {detail}。");
+        eprintln!("{error:#}。{detail}。");
     } else {
-        eprintln!("{error}");
+        eprintln!("{error:#}");
     }
 }
 

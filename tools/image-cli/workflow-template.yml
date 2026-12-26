@@ -31,6 +31,7 @@ jobs:
             file: xiaole-image.exe
     runs-on: ${{ matrix.runner }}
     env:
+      HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
       TARGET: ${{ matrix.target }}
       EXECUTABLE: ${{ matrix.file }}
       SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
@@ -64,6 +65,18 @@ jobs:
           rustup target add --toolchain stable "$TARGET"
           cd tools/image-cli
           cargo +stable fmt --check
+          cargo +stable metadata --locked --format-version 1 --filter-platform "$TARGET" > "$RUNNER_TEMP/xiaole-cargo-metadata.json"
+          python - "$RUNNER_TEMP/xiaole-cargo-metadata.json" <<'PYCODE'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as source:
+              metadata = json.load(source)
+          reqwest = {package["id"] for package in metadata["packages"] if package["name"] == "reqwest"}
+          assert any(node["id"] in reqwest and "socks" in node["features"] for node in metadata["resolve"]["nodes"])
+          print("锁定依赖解析通过，reqwest SOCKS 特性已启用。")
+          PYCODE
+          git diff --exit-code -- Cargo.lock
           cargo +stable test --locked --target "$TARGET"
           cargo +stable build --locked --release --target "$TARGET"
           "target/$TARGET/release/$EXECUTABLE" --version
@@ -83,6 +96,11 @@ jobs:
           git update-index --chmod=+x -- "$folder/$EXECUTABLE"
           if ! git diff --cached --quiet; then
             git commit -m "暂存 $TARGET 生图工具" -m "源码 $SOURCE_SHA；Actions Run $GITHUB_RUN_ID"
+          fi
+          live_head=$(git ls-remote --heads origin "refs/heads/$HEAD_BRANCH" | cut -f1)
+          if [[ "$live_head" != "$SOURCE_SHA" ]]; then
+            printf '源码 %s 已过期，跳过暂存。\n' "$SOURCE_SHA"
+            exit 0
           fi
           git push origin "HEAD:refs/heads/ci/image-cli-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$TARGET"
 
@@ -105,6 +123,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          live_head=$(git ls-remote --heads origin "refs/heads/$HEAD_BRANCH" | cut -f1)
+          if [[ "$live_head" != "$SOURCE_SHA" ]]; then
+            printf '源码 %s 已过期，跳过候选提交。\n' "$SOURCE_SHA"
+            exit 0
+          fi
           prefix="refs/heads/ci/image-cli-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           for platform in x86_64-unknown-linux-gnu x86_64-pc-windows-msvc; do
             git fetch origin "$prefix-$platform"
@@ -120,6 +143,11 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if ! git diff --cached --quiet; then
             git commit -m "交付供实机验收的 Windows 和 Linux 生图工具" -m "源码 $SOURCE_SHA；Actions Run $GITHUB_RUN_ID"
+            live_head=$(git ls-remote --heads origin "refs/heads/$HEAD_BRANCH" | cut -f1)
+            if [[ "$live_head" != "$SOURCE_SHA" ]]; then
+              printf '源码 %s 已过期，跳过候选推送。\n' "$SOURCE_SHA"
+              exit 0
+            fi
             git push origin "HEAD:refs/heads/$HEAD_BRANCH"
           else
             [[ "$(git ls-remote --heads origin "refs/heads/$HEAD_BRANCH" | cut -f1)" == "$SOURCE_SHA" ]]
@@ -132,10 +160,10 @@ jobs:
         run: |
           set -euo pipefail
           git ls-remote --heads origin 'refs/heads/ci/image-cli-*' > "$RUNNER_TEMP/xiaole-image-refs"
-          while read -r object ref; do
+          while read -r _object ref; do
             if [[ "$ref" =~ ^refs/heads/ci/image-cli-([0-9]+)-[0-9]+-x86_64-(pc-windows-msvc|unknown-linux-gnu)$ ]]; then
               if (( BASH_REMATCH[1] <= GITHUB_RUN_ID )); then
-                git push --force-with-lease="$ref:$object" origin ":$ref"
+                git push origin --delete "$ref"
               fi
             fi
           done < "$RUNNER_TEMP/xiaole-image-refs"

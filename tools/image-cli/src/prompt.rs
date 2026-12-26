@@ -88,7 +88,7 @@ pub enum Accessory {
     RedScarf,
 }
 
-#[derive(Clone, Copy, PartialEq, ValueEnum, Deserialize, Serialize)]
+#[derive(Clone, Copy, PartialEq, Debug, ValueEnum, Deserialize, Serialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Cast {
     Fixed,
@@ -209,10 +209,8 @@ impl Templates {
             character
                 || (task.visual_height.is_none()
                     && !has(Role::Wardrobe)
-                    && task.activities.is_empty()
-                    && task.expression.is_none()
                     && task.accessories.is_empty()),
-            "独立素材不能指定小乐的视觉身高、服装、活动、表情或配饰。"
+            "独立素材不能指定小乐的视觉身高、服装或配饰。"
         );
         ensure!(
             editing || task.edit_mode.is_none(),
@@ -242,7 +240,7 @@ impl Templates {
             .iter()
             .any(|activity| matches!(activity, Activity::WatchCall | Activity::WatchPair));
         ensure!(
-            !watch_exception || task.scene == Some(Scene::Children),
+            !character || !watch_exception || task.scene == Some(Scene::Children),
             "手表通话及碰一碰须指定 --scene children。"
         );
         ensure!(
@@ -343,6 +341,9 @@ impl Templates {
         }
         for activity in &task.activities {
             include(&mut parts, key("activity", *activity));
+            if character && *activity == Activity::Gymnastics {
+                include(&mut parts, "character.gymnastics");
+            }
         }
         if task.accessories.contains(&Accessory::RedScarf) {
             include(&mut parts, "accessory.red-scarf");
@@ -390,5 +391,79 @@ impl Templates {
             cache.memo("prompt", &memo_key, prompt.as_bytes());
         }
         Ok(prompt)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn assert_variants<T: ValueEnum + Copy>(templates: &Templates, prefix: &str) {
+        for &variant in T::value_variants() {
+            let section = key(prefix, variant);
+            let contents = templates
+                .sections
+                .get(&section)
+                .unwrap_or_else(|| panic!("公开选项缺少模板段 {section}"));
+            assert!(
+                !contents.trim().is_empty(),
+                "公开选项的模板段为空 {section}"
+            );
+            assert!(
+                !contents.contains("{value}"),
+                "公开选项的静态模板段不能含动态占位 {section}"
+            );
+        }
+    }
+
+    #[test]
+    fn every_public_prompt_enum_has_a_template_mapping() -> Result<()> {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let templates = Templates::load(&root)?;
+        assert_variants::<Scene>(&templates, "scale");
+        assert_variants::<Scene>(&templates, "height");
+        assert_variants::<Creation>(&templates, "creation");
+        assert_variants::<Season>(&templates, "season");
+        assert_variants::<TimeOfDay>(&templates, "time");
+        assert_variants::<Activity>(&templates, "activity");
+        assert_variants::<Expression>(&templates, "expression");
+        assert_variants::<Shot>(&templates, "shot");
+        assert_variants::<Accessory>(&templates, "accessory");
+        assert!(Cast::value_variants() == [Cast::Fixed, Cast::Extras, Cast::Mixed]);
+        for section in ["cast.fixed", "cast.extras"] {
+            assert!(
+                templates
+                    .sections
+                    .get(section)
+                    .is_some_and(|contents| !contents.trim().is_empty()),
+                "缺少配角模板段 {section}"
+            );
+        }
+        assert_variants::<Background>(&templates, "background");
+        assert_variants::<EditMode>(&templates, "edit");
+        for section in [
+            "global",
+            "character",
+            "assets",
+            "scale",
+            "character.gymnastics",
+            "height.override",
+            "wardrobe",
+            "wardrobe.id",
+            "wardrobe.no-pink",
+            "wardrobe.reuse",
+            "accessory.watch-default",
+            "location",
+            "cast.names",
+        ] {
+            assert!(
+                templates
+                    .sections
+                    .get(section)
+                    .is_some_and(|contents| !contents.trim().is_empty()),
+                "缺少基础模板段 {section}"
+            );
+        }
+        Ok(())
     }
 }

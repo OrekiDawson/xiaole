@@ -140,6 +140,11 @@ def main():
         invalid = cwd / "invalid.txt"
         invalid.write_bytes(bytes([255, 254]))
         assert "文件内容或编码无效" in run([*baseline, "generate", "--scope", "assets", "--prompt", invalid, "--name", "encoding"], cwd, success=False)
+        ensemble = run([*baseline, "--print-prompt", *props, "--name", "ensemble", "--activity", "toy-play",
+                        "--activity", "study", "--expression", "curious", "--cast", "fixed", "--fixed-character", "小乐同学甲"], cwd, display=True)
+        assert "参与人物的手脚或座面接触" in ensemble and "参与人物各自的年龄" in ensemble
+        assert "娱乐兴趣取当代中国约 5 岁" not in ensemble and "HEAD-ARK55-01" not in ensemble
+        assert "娱乐兴趣取当代中国约 5 岁儿童" in children
         manifest = cwd / "tasks.json"
         manifest.write_text(json.dumps([{"action": "generate", "scope": "assets", "prompt": "task.txt", "name": "plate", "creation": "background-plate"},
             {"action": "refine", "scope": "character", "scene": "ordinary", "prompt": "task.txt", "name": "repair",
