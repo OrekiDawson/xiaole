@@ -68,7 +68,7 @@ Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局�
 | 场景及视觉身高 | `--scene`、`--visual-height` | `scene`、`visual_height` | 角色必选 `children`（约 140 厘米）或 `ordinary`（145～150 厘米）。可显式指定正整数厘米值，替换默认观感。实际仍为 11 岁、标准赤足 145 厘米，沿用正式角色和面容。独立素材省略两项。场景由 Agent 按[任务书](../../任务书.md#两种场景同一个小乐)选定。 |
 | 创作类型 | `--creation` | `creation` | 角色可选 `illustration`、`pose-reference`、`wardrobe-reference`；独立素材可选 `asset`、`prop-sheet`、`background-plate`。省略时只保留范围规则。 |
 | 季节、地点、时段 | `--season`、`--location`、`--time-of-day` | `season`、`location`、`time_of_day` | 四季可选 `spring/summer/autumn/winter`，地点填具体地点，时段可选 `morning/day/evening/night`。季节和时段影响光线，季节也影响环境及服装适宜性，已选衣柜款和本轮明确要求优先。 |
-| 正式服装 | `--wardrobe-id` | `wardrobe_id` | 稳定款式编号从 [可调用衣柜登记](../image-cli/wardrobe.json)映射至[资产清单](../../美术资产清单.json)的现行参考图，自动加载并校验哈希。未接入的款式不冒充已验收参考。单次无编号可显式提交 `wardrobe=`，二者择一；无编号或参考时按任务正文所指复用合规格服装。新服装先登记，用 `wardrobe-reference` 制作。 |
+| 正式服装 | `--wardrobe-id` | `wardrobe_id` | 稳定款式编号直接查[资产清单](../../美术资产清单.json)中标为已制作验收的正式服装参考。[衣柜映射](../image-cli/wardrobe.json)补充正式编号与既有款式图资产号不同的情况。自动核对参考图哈希。单次无编号可显式提交 `wardrobe=`，二者择一；无编号或参考时按任务正文所指复用合规格服装。新服装先登记，用 `wardrobe-reference` 制作。 |
 | 人物活动 | `--activity` 可重复 | `activities` 数组 | `study/toy-play/gymnastics/military-training/military-break/watch-photo/watch-call/watch-pair`。体操用 `pose=` 指定标准示范截图并在正文写明拍位；正式军训与自由休息择一。手表通话与碰一碰使用儿童场景。 |
 | 表情、景别 | `--expression`、`--shot` | `expression`、`shot` | 表情 `neutral/focused/serious/joyful/curious/tired`，景别 `close-up/medium/full-body/wide`。具体眼神、口型、机位仍在正文写。正式军训禁笑，不能同时选 `joyful`。 |
 | 配饰、固定人物 | `--accessory`、`--fixed-character` 可重复，`--cast` | `accessories`、`fixed_characters` 数组，`cast` | 配饰为 `watch-worn/watch-removed/red-scarf`。使用手表时不能同时取下。配角可选 `fixed/extras/mixed`，可列固定人物名称并用 `cast=` 补充正式参考。 |
