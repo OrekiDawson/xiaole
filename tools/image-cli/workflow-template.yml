@@ -106,10 +106,12 @@ jobs:
 
   candidate:
     needs: build
-    if: always() && !cancelled() && github.event.sender.login != 'github-actions[bot]' && github.event.pull_request.head.ref == 'tool/xiaole-image-cli' && github.event.pull_request.head.repo.full_name == github.repository
+    if: needs.build.result == 'success' && github.event.sender.login != 'github-actions[bot]' && github.event.pull_request.head.ref == 'tool/xiaole-image-cli' && github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: write
     runs-on: ubuntu-latest
+    outputs:
+      delivered: ${{ steps.publish.outputs.delivered }}
     env:
       SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
       HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
@@ -119,7 +121,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           sparse-checkout: tools/image-cli
       - name: 将两个经过测试的文件提交到同一候选
-        if: needs.build.result == 'success'
+        id: publish
         shell: bash
         run: |
           set -euo pipefail
@@ -128,9 +130,17 @@ jobs:
             printf '源码 %s 已过期，跳过候选提交。\n' "$SOURCE_SHA"
             exit 0
           fi
-          prefix="refs/heads/ci/image-cli-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           for platform in x86_64-unknown-linux-gnu x86_64-pc-windows-msvc; do
-            git fetch origin "$prefix-$platform"
+            staged_ref=
+            for ((attempt=GITHUB_RUN_ATTEMPT; attempt>=1; attempt--)); do
+              ref="refs/heads/ci/image-cli-$GITHUB_RUN_ID-$attempt-$platform"
+              if [[ -n "$(git ls-remote --heads origin "$ref")" ]]; then
+                staged_ref=$ref
+                break
+              fi
+            done
+            [[ -n "$staged_ref" ]] || { printf '找不到本次运行的 %s 暂存文件。\n' "$platform"; exit 1; }
+            git fetch origin "$staged_ref"
             if [[ "$(git rev-parse FETCH_HEAD)" != "$SOURCE_SHA" ]]; then
               [[ "$(git rev-parse FETCH_HEAD^)" == "$SOURCE_SHA" ]]
               file=xiaole-image
@@ -154,15 +164,30 @@ jobs:
           fi
           printf '候选提交 %s\n' "$(git rev-parse HEAD)"
           sha256sum tools/image-cli/bin/*/xiaole-image*
-      - name: 清理本轮及已替代运行的暂存分支
-        if: always() && !cancelled()
+          printf 'delivered=true\n' >> "$GITHUB_OUTPUT"
+
+  cleanup:
+    needs: [build, candidate]
+    if: always() && !cancelled() && github.event.sender.login != 'github-actions[bot]' && github.event.pull_request.head.ref == 'tool/xiaole-image-cli' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    env:
+      DELIVERED: ${{ needs.candidate.outputs.delivered }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: tools/image-cli
+      - name: 清理已交付和已替代运行的暂存分支
         shell: bash
         run: |
           set -euo pipefail
           git ls-remote --heads origin 'refs/heads/ci/image-cli-*' > "$RUNNER_TEMP/xiaole-image-refs"
           while read -r _object ref; do
             if [[ "$ref" =~ ^refs/heads/ci/image-cli-([0-9]+)-[0-9]+-x86_64-(pc-windows-msvc|unknown-linux-gnu)$ ]]; then
-              if (( BASH_REMATCH[1] <= GITHUB_RUN_ID )); then
+              run_id="${BASH_REMATCH[1]}"
+              if (( run_id < GITHUB_RUN_ID )) || { (( run_id == GITHUB_RUN_ID )) && [[ "$DELIVERED" == true ]]; }; then
                 git push origin --delete "$ref"
               fi
             fi
