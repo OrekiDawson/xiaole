@@ -9,7 +9,7 @@ on:
       - '.github/workflows/image-cli.yml'
 
 concurrency:
-  group: image-cli-pr-${{ github.event.pull_request.number }}
+  group: image-cli-pr-${{ github.event.pull_request.number }}-${{ github.event.sender.login == 'github-actions[bot]' && 'candidate-event' || 'source' }}
   cancel-in-progress: true
 
 permissions: {}
