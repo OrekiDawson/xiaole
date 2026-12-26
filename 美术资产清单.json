@@ -3,6 +3,33 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "SCHOOL-GLOBE-SCENE-01",
+      "path": "学习与校园/地球仪的两面-01.png",
+      "bytes": 5158227,
+      "sha256": "763162c016d149067571b8781801b5192a605cf1a27c8666489fc931889c0327",
+      "status": "双审通过的静态原画候选",
+      "source": "source/学习与校园/地球仪观察/README.md",
+      "note": "课后天文观察。用同一自然海陆底图重绘球面，保留小乐两手与球面的关系及原有生成标识。"
+    },
+    {
+      "id": "SCHOOL-GLOBE-POINT-01",
+      "path": "学习与校园/地球仪指示姿势-01.webp",
+      "bytes": 506962,
+      "sha256": "ec8761b13169ccc91293416e5c298fae543ca8118299392a7f3e311062db8c11",
+      "status": "双审核对的指示姿势校样",
+      "source": "学习与校园/地球仪的两面-01.png",
+      "note": "由画幅原像素裁切，指尖接球面，另一手扶支架。"
+    },
+    {
+      "id": "SCHOOL-GLOBE-PROP-01",
+      "path": "学习与校园/桌面地球仪-01.png",
+      "bytes": 685205,
+      "sha256": "f53e9ce4dff2133745ae3a154d08d55ff02806b3cb55bfdb02991d0b2cbb33f8",
+      "status": "双审通过的透明道具候选",
+      "source": "source/学习与校园/地球仪观察/paint_globe.py",
+      "note": "880 × 1040 RGBA。自然海陆轮廓、淡经纬线、青灰半环和圆底座。"
+    },
+    {
       "id": "K03-AIRPLANE-EMPTY-01",
       "path": "摇摇车/小飞机摇摇车空座-01.png",
       "bytes": 5329067,
