@@ -19,7 +19,7 @@ from PIL import Image, ImageChops
 HERE = Path(__file__).resolve().parent
 PLUSH = HERE.parent
 DEFAULT_PLAN = HERE / "action-plan.json"
-DEFAULT_SOURCE = PLUSH / "xiaojingtong-plush-whale-idle-01.png"
+DEFAULT_SOURCE = PLUSH.parents[2] / "玩具/毛绒玩具/xiaojingtong-plush-whale-idle-01.png"
 DEFAULT_LAYERS = PLUSH / "layers-v1"
 DEFAULT_BLINK = PLUSH / "blink-v1"
 DEFAULT_UNDERLAY = PLUSH / "petting-underlay-v1"

@@ -185,7 +185,7 @@ def main():
     args = parser.parse_args()
     design = args.root
     source = design / '布丁和曲奇/布丁午睡-02.png'
-    bear = design / '毛绒玩具/小熊透明道具.png'
+    bear = design / '玩具/毛绒玩具/小熊透明道具.png'
     args.output.mkdir(parents=True, exist_ok=True)
     x, y = np.meshgrid(np.arange(SIZE[0]), np.arange(SIZE[1]))
     rng = np.random.default_rng(9251)

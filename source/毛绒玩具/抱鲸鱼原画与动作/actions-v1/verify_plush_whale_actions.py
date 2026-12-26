@@ -19,7 +19,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_PLAN = HERE / "action-plan.json"
-DEFAULT_SOURCE = HERE.parent / "xiaojingtong-plush-whale-idle-01.png"
+DEFAULT_SOURCE = HERE.parents[3] / "玩具/毛绒玩具/xiaojingtong-plush-whale-idle-01.png"
 DEFAULT_LAYERS = HERE.parent / "layers-v1"
 DEFAULT_REVIEW = HERE / "review"
 PREVIEW_SIZE = (520, 780)

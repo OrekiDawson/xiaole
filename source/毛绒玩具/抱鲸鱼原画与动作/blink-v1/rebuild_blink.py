@@ -12,7 +12,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 LAYERS = HERE.parent / "layers-v1"
-SOURCE = HERE.parent / "xiaojingtong-plush-whale-idle-01.png"
+SOURCE = HERE.parents[3] / "玩具/毛绒玩具/xiaojingtong-plush-whale-idle-01.png"
 SOURCE_SHA256 = "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
 LAYERS_SHA256 = "51b9ced1f235e64bb060411ee466bd37320af5d2e493b53383cf9f3d92580ee9"
 

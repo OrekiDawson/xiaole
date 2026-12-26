@@ -370,7 +370,7 @@
     },
     {
       "id": "CH-PROP-ARK-55-03",
-      "path": "source/毛绒玩具/抱鲸鱼原画与动作/xiaojingtong-plush-whale-idle-01.png",
+      "path": "玩具/毛绒玩具/xiaojingtong-plush-whale-idle-01.png",
       "bytes": 5476634,
       "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
       "status": "抱鲸鱼待机静态推荐候选（电脑DeepSeek实看推荐保留；待用户最终审美确认；未定稿，未做分层、绑定、动画或客户端试播）",
@@ -390,8 +390,8 @@
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
-        "prompt_file": "source/毛绒玩具/抱鲸鱼原画与动作/plush-whale-prompt.txt",
-        "record_file": "source/毛绒玩具/抱鲸鱼原画与动作/xiaojingtong-plush-whale-idle-01.json"
+        "prompt_file": "玩具/毛绒玩具/plush-whale-prompt.txt",
+        "record_file": "玩具/毛绒玩具/xiaojingtong-plush-whale-idle-01.json"
       }
     },
     {
@@ -1341,7 +1341,7 @@
     },
     {
       "id": "PLUSH-BEAR-01",
-      "path": "毛绒玩具/小熊原画01.png",
+      "path": "玩具/毛绒玩具/小熊原画01.png",
       "bytes": 6080497,
       "sha256": "29be217e661de9e926a8bb9d4ae8abd9d5a8c9671dea725f0a3da0beb75131b5",
       "status": "毛绒玩具首批独立静态原画候选（待用户确认）",
@@ -1349,7 +1349,7 @@
     },
     {
       "id": "PLUSH-BUNNY-01",
-      "path": "毛绒玩具/垂耳兔原画01.png",
+      "path": "玩具/毛绒玩具/垂耳兔原画01.png",
       "bytes": 5553154,
       "sha256": "49714395becf32e0d0eb9f060edb2f32e5c7a8c9b084e478af79afd1bac5d709",
       "status": "毛绒玩具首批独立静态原画候选（待用户确认）",
@@ -1405,7 +1405,7 @@
     },
     {
       "id": "PROP-GLOCKENSPIEL-02",
-      "path": "音乐玩具/彩虹八音琴-02b.png",
+      "path": "玩具/音乐玩具/彩虹八音琴-02b.png",
       "bytes": 5962528,
       "sha256": "322e8fd19e59647ec70574c8b9908ca5b20270c29e3f58d09567e45905264234",
       "status": "用户附件对齐竖式八音琴首轮候选（DeepSeek+dsh-2独立实看通过：8板彩虹上短下长/16圆木钉/两槌各一红头成立；顶梁小圆孔可选观察非阻断；待用户确认，旧横式层/预演历史）",
