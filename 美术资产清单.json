@@ -3,6 +3,24 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "K03-AIRPLANE-EMPTY-01",
+      "path": "摇摇车/小飞机摇摇车空座-01.png",
+      "bytes": 5329067,
+      "sha256": "2fc241c331f2ce3ef1a09e928949a1db85365316d2a1438c2d577378be3982d3",
+      "status": "双审通过的静态候选",
+      "source": "source/摇摇车/小飞机款/空座生成记录-01.json",
+      "note": "K03 原创小飞机摇摇车，珊瑚红短机身、雾蓝机翼和尾翼，采用深靛固定底座。"
+    },
+    {
+      "id": "K03-AIRPLANE-RIDE-01",
+      "path": "摇摇车/小乐坐小飞机摇摇车-01.png",
+      "bytes": 5299792,
+      "sha256": "77749f2c16dada8435639864ef4a1bea4516bddef22aac85898753ae7bbec129",
+      "status": "双审通过的静态候选",
+      "source": "source/摇摇车/小飞机款/骑乘生成记录-01.json",
+      "note": "K03 小乐坐同款小飞机摇摇车，按儿童场景绘制，双手握同一方向盘，近鞋踩在脚踏台上。"
+    },
+    {
       "id": "R08-CAST-02",
       "path": "角色原画/固定同学01-参考-02.png",
       "bytes": 5552554,
