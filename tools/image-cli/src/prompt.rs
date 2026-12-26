@@ -167,7 +167,8 @@ fn mentions_readable_paper(text: &str) -> bool {
         "grading marks",
     ];
     let lower = text.to_ascii_lowercase();
-    chinese.iter().any(|term| text.contains(term)) || english.iter().any(|term| lower.contains(term))
+    chinese.iter().any(|term| text.contains(term))
+        || english.iter().any(|term| lower.contains(term))
 }
 
 pub struct Templates {
