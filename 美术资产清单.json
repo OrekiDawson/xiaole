@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WARDROBE-SUMMER-CITRUS-01",
+      "path": "衣柜/柑橘夏装-02.png",
+      "bytes": 4928763,
+      "sha256": "24371a878ec831042d558689e2848e5ae540f37a680b7f3281ba0368f7d0f070",
+      "status": "正式服装参考（已制作验收）",
+      "source": "衣柜/README.md",
+      "note": "夏日外出与室内游乐。复用 02、独立平铺和四组部件。角色身份继续以 HEAD-ARK55-01 为准。"
+    },
+    {
       "id": "R07-EXP-01",
       "path": "表情与动作/细腻情绪与社交表情组/小乐细腻表情-意外与初见.png",
       "bytes": 5880662,
