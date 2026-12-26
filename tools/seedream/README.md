@@ -56,10 +56,49 @@ Linux 在已加载 `.bashrc` 的 Bash 中执行同一脚本。
 
 Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局代理环境。GPT Image 使用另一个 HTTP 客户端，默认经本机已经配置的代理。API 请求、参考图随请求上传和结果下载都使用该渠道的同一客户端。工具不保存代理地址或凭据。排障时可用 `--network direct` 明确直连，或用 `--network proxy` 明确使用本机代理。没有可用代理时，代理模式在发送请求前提示检查配置。
 
-## 统一 Rust 工具的构建与交付
+## 统一 Rust 工具的提示词与中文帮助
 
-Rust 生图与精修入口在新增、合并或修改期间使用临时 GitHub Actions 工作流构建和测试两平台。Windows 使用 Windows runner 自带 MSVC，目标为 `x86_64-pc-windows-msvc`，Linux 目标为 `x86_64-unknown-linux-gnu`。修复失败直到两平台通过，CI 将两平台可执行文件一并提交至 tools 的对应平台目录。确认两台设备能通过 git pull 取得文件后移除临时工作流。工作流模板存放在 tools，供下次工具变更复用。Windows 实体机直接运行仓库中的二进制。实际运行时读取本机已有环境变量，构建和测试无需生图凭据。
+同步仓库后运行 `xiaole-image --help` 查看完整简体中文说明、参数和两平台示例。`-h` 与无参数运行显示同一说明，Windows 也接受 `/h`。`generate`、`edit`、`refine` 和 `batch` 各有独立帮助。帮助无需读取仓库或凭据。离线预检为默认行为，`--print-prompt` 输出预检后实际交给渠道的完整提示词，`--execute` 才发起计费请求，二者互斥。
 
+提示词正文写具体构图、动作、情绪、用色和本轮需要修改或保留的内容。Rust 按显式条件组合仓库内 [UTF-8 模板](../image-cli/prompts/)，不从正文关键词推断参数。角色任务及含编辑目标的任务需要写出非空的「改动」和「保留」。未指定的非必要条件留给任务正文；模板文件改字无需重新编译。
+
+| 条件 | CLI 选项 | 批量 JSON 字段 | 取值与组合 |
+| --- | --- | --- | --- |
+| 范围与模式 | `--scope` 和子命令 | `scope`、`action` | `character` 加入并校验 HEAD-ARK55-01，`assets` 用于独立素材。子命令 `generate`、`edit`、`refine`。 |
+| 场景及视觉身高 | `--scene`、`--visual-height` | `scene`、`visual_height` | 角色必选 `children`（约 140 厘米）或 `ordinary`（145～150 厘米）。可显式指定正整数厘米值，替换默认观感。实际仍为 11 岁、标准赤足 145 厘米，沿用正式角色和面容。独立素材省略两项。场景由 Agent 按[任务书](../../任务书.md#两种场景同一个小乐)选定。 |
+| 创作类型 | `--creation` | `creation` | 角色可选 `illustration`、`pose-reference`、`wardrobe-reference`；独立素材可选 `asset`、`prop-sheet`、`background-plate`。省略时只保留范围规则。 |
+| 季节、地点、时段 | `--season`、`--location`、`--time-of-day` | `season`、`location`、`time_of_day` | 四季可选 `spring/summer/autumn/winter`，地点填具体地点，时段可选 `morning/day/evening/night`。季节和时段影响光线，季节也影响环境及服装适宜性，已选衣柜款和本轮明确要求优先。 |
+| 正式服装 | `--wardrobe-id` | `wardrobe_id` | 稳定款式编号从 [可调用衣柜登记](../image-cli/wardrobe.json)映射至[资产清单](../../美术资产清单.json)的现行参考图，自动加载并校验哈希。未接入的款式不冒充已验收参考。单次无编号可显式提交 `wardrobe=`，二者择一；无编号或参考时按任务正文所指复用合规格服装。新服装先登记，用 `wardrobe-reference` 制作。 |
+| 人物活动 | `--activity` 可重复 | `activities` 数组 | `study/toy-play/gymnastics/military-training/military-break/watch-photo/watch-call/watch-pair`。体操用 `pose=` 指定标准示范截图并在正文写明拍位；正式军训与自由休息择一。手表通话与碰一碰使用儿童场景。 |
+| 表情、景别 | `--expression`、`--shot` | `expression`、`shot` | 表情 `neutral/focused/serious/joyful/curious/tired`，景别 `close-up/medium/full-body/wide`。具体眼神、口型、机位仍在正文写。正式军训禁笑，不能同时选 `joyful`。 |
+| 配饰、固定人物 | `--accessory`、`--fixed-character` 可重复，`--cast` | `accessories`、`fixed_characters` 数组，`cast` | 配饰为 `watch-worn/watch-removed/red-scarf`。使用手表时不能同时取下。配角可选 `fixed/extras/mixed`，可列固定人物名称并用 `cast=` 补充正式参考。 |
+| 背景和编辑范围 | `--background`、`--edit-mode` | `background`、`edit_mode` | 背景可选 `environment/paper/transparent`。透明选项只影响提示词，成图仍需检查 alpha。编辑默认 `local`，也可显式选 `global-adjustment` 统一处理明确要求的全幅色光或笔触。未经指定的内容保留。 |
+
+参考图最多四张，含身份和自动加载的衣柜图。Seedream 原画在前，GPT Image 的编辑目标在前。角色的 GPT Image 编辑仍需一份具体的设计依据（`prop=` 或衣柜参考）。批量 JSON 是任务数组，表中字段写在每项顶层，路径相对清单目录。未知字段报错，防止参数拼写错误被忽略。
+
+临时 CI 离线测试两种场景尺度、视觉身高覆盖、独立素材隔离、正式校服与体操条件、精修保留范围及冲突校验。在两个平台运行实际构建产物，导出完整提示词和中文帮助输出至 CI 日志，作为 PR 审查证据。
+
+## 可配置的 OpenAI 兼容渠道
+
+用 `--config` 指定本机 JSON，默认读取系统用户配置目录下的 `xiaole-image/providers.json`。配置记录 Provider 名称、API Base URL、凭据环境变量名、网络策略和各模型能力，凭据继续由本机环境提供。保留 `ark`（`seedream`）原生协议及默认直连；OpenAI 兼容渠道默认经本机代理。历史 `kimiarena` 仍可用已有渠道配置，新增渠道或同名自定义配置使用同一个 JSON 入口。
+
+根级 `default_provider` 和 `default_model` 配置默认选择，每个 Provider 可分别定义具名模型及自己的 `default_model`。`--provider`、`--model` 和 `--network` 临时覆盖。模型声明 API 模型 ID 和支持的生成、编辑、参考图、尺寸及质量能力，详见内置帮助。能力不符在预检直接报错。配置更新无需重新编译。
+
+结果下载继续使用对应渠道的网络客户端，向结果地址下载时不发送渠道 API Key。缓存键区分 Provider、服务端点、模型和实际参数。用本地模拟请求验证不同渠道和模型、参数校验、路由和缓存隔离，不使用真实额度。
+
+## 本机缓存与请求核对
+
+缓存位于系统用户缓存目录下的 `xiaole-image`，可用全局 `--cache-dir` 指定本机路径。缓存包含按内容校验的参考图、提示词、角色与衣柜索引及完整成图。它不保存 API Key、Token 或代理凭据。模板、适用规范、参考图内容或顺序、提示词、渠道、模型或生成参数变化会使用新键。使用相同输入且有完整有效成图时，`--execute` 默认复用成图并交付新输出名和同名 JSON。需要新候选时加 `--no-cache`，仍检查同键正在进行和待核实的请求。每个请求键独立占用，互异任务可并行，输出文件名也继续独立占用。
+
+`xiaole-image cache status` 查看条目数及占用，`cache list` 列出条目，`cache clean` 清理可安全删除的缓存数据。清理保留原画、输出目录的 PNG 和 JSON、正在使用的条目和待核实计费状态。计量结果不明时，先凭本机请求记录及服务回执核对，再人工处理对应的待核实记录。
+
+## 统一 Rust 工具的构建、验收与交付
+
+Codex 在 PR 修改源码。Rust 的依赖解析、编译和自动化测试全由临时 GitHub Actions 执行。Windows 使用 windows-latest 自带的 MSVC 构建 `x86_64-pc-windows-msvc`，Linux 使用 ubuntu-latest 构建 `x86_64-unknown-linux-gnu`。两位 Codex 通过 git fetch 取得同一 CI 候选提交并提取各自平台的二进制，在实体电脑上验证版本、离线预检与必要的渠道操作。Kody 在 PR 独立审阅源码及实测证据。
+
+反馈注明 Commit SHA、Actions Run、平台、工具版本、复现命令、经脱敏的输出或图片，以及预期与实际差异和具体修改建议。源码推断标为待验证建议。只做必要的服务调用，自动化测试使用本地模拟数据，真实 API Key 和代理凭据由本机运行环境提供。修复后以新构建产物复验。
+
+CI 将候选产物提交至 tools 的平台目录。双方验收和独立审查通过后合并原候选提交，不重复构建。合并后从 main 清理临时工作流，保留 tools 内模板。以后按需恢复模板，普通素材及文档更改不触发编译。实际交付通过后清理两台实体电脑的 Rustup、Rust、Cargo、已安装的 Cargo 工具、Registry 和 Git 依赖缓存、相关 target 和临时构建文件。经核实仅为 Rust 编译安装且无其他用途的依赖可移除。保留源码、Cargo 配置与锁文件、模板、文档、正式二进制、未提交源码、创作素材、本机凭据及其他程序使用的运行时。清理后用仓库正式二进制重复必要验证。
 
 ## 统一 Rust 工具的提示词与使用规范（本轮 P0）
 
@@ -100,4 +139,4 @@ Windows 与 Linux 的 `--help`、`-h` 输出同等完整的简体中文说明；
 
 ### 验收与迁移
 
-先更新工具文档，再实施源码和模板变更。CI 离线覆盖条件组合、最终提示词、帮助入口、缓存命中与失效、并发保护及主动新候选；不为缓存测试重复消耗 API 额度。CI 将 Windows/Linux 实际构建产物提交至 PR 分支的 tools 对应平台目录。两台电脑通过 git fetch 获取对应提交，再从该提交检出或提取本平台二进制运行验收，不使用 Actions Artifacts 作为交付渠道，不覆盖未提交的创作文件。记录源码与二进制提交、校验值、命令、脱敏输出与 CI 链接；Kody 仅独立审查。验收通过后合并已验证的二进制提交，不发布 Releases，移除临时工作流并保留模板。两台实体电脑验收通过后清理专用于本工具的 Rust/Cargo 编译环境和缓存，保留源码、锁文件、运行依赖及其他项目必要资产。旧 Python 入口在功能等价验收后退役。
+先更新工具文档，再实施源码和模板变更。CI 离线覆盖条件组合、最终提示词、帮助入口、缓存命中与失效、并发保护及主动新候选；不为缓存测试重复消耗 API 额度。Codex 通过 git fetch 获取同一次 CI 提交的 Windows/Linux 实际构建产物运行验收，记录对应提交、命令、脱敏输出与 CI 链接；Kody 仅独立审查。CI 先提交候选二进制，验收后合并原提交，交付不使用 Actions Artifacts 或 Releases，移除临时工作流并保留模板。两台实体电脑验收通过后清理专用于本工具的 Rust/Cargo 编译环境和缓存，保留源码、锁文件、运行依赖及其他项目必要资产。旧 Python 入口在功能等价验收后退役。
