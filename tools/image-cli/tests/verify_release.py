@@ -145,6 +145,17 @@ def main():
         assert "参与人物的手脚或座面接触" in ensemble and "参与人物各自的年龄" in ensemble
         assert "娱乐兴趣取当代中国约 5 岁" not in ensemble and "HEAD-ARK55-01" not in ensemble
         assert "娱乐兴趣取当代中国约 5 岁儿童" in children
+        paper_rule = "纸面内容按画中实际阅读者的方向呈现"
+        assert paper_rule not in children and paper_rule not in ensemble
+        paper = cwd / "paper.txt"
+        paper.write_text("小乐用橡皮订正作业本上的算式，保留红色批改勾。", encoding="utf-8")
+        paper_task = ["generate", "--scope", "character", "--scene", "ordinary", "--prompt", paper, "--name", "paper"]
+        for options in ([], ["--activity", "study", "--activity", "paper-reading", "--activity", "paper-reading"]):
+            preview = run([*baseline, "--print-prompt", *paper_task, *options], cwd, display=True)
+            assert preview.count(paper_rule) == 1 and "与原有作业内容同向" in preview
+        explicit_paper = run([*baseline, "--print-prompt", *props, "--name", "paper-prop",
+                              "--activity", "paper-reading"], cwd, display=True)
+        assert explicit_paper.count(paper_rule) == 1
         manifest = cwd / "tasks.json"
         manifest.write_text(json.dumps([{"action": "generate", "scope": "assets", "prompt": "task.txt", "name": "plate", "creation": "background-plate"},
             {"action": "refine", "scope": "character", "scene": "ordinary", "prompt": "task.txt", "name": "repair",

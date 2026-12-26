@@ -51,6 +51,7 @@ pub enum TimeOfDay {
 #[serde(rename_all = "kebab-case")]
 pub enum Activity {
     Study,
+    PaperReading,
     ToyPlay,
     Gymnastics,
     MilitaryTraining,
@@ -125,6 +126,21 @@ fn include(parts: &mut Vec<(String, Option<String>)>, section: impl Into<String>
 
 fn assign(parts: &mut Vec<(String, Option<String>)>, section: &str, value: impl ToString) {
     parts.push((section.into(), Some(value.to_string())));
+}
+
+fn mentions_readable_paper(text: &str) -> bool {
+    let chinese = [
+        "书本", "书页", "课本", "教材跨页", "绘本跨页", "作业本", "练习册", "试卷", "答题卡",
+        "笔记本上", "笔记本里", "课堂笔记", "绘画纸", "画纸", "练习纸", "格纸", "广播稿",
+        "批改符号", "批改勾", "订正错题",
+    ];
+    let english = [
+        "book page", "open book", "textbook", "exercise book", "workbook", "worksheet",
+        "exam paper", "answer sheet", "handwritten notes", "drawing paper", "sketchbook",
+        "teacher's check mark", "grading marks",
+    ];
+    let lower = text.to_ascii_lowercase();
+    chinese.iter().any(|term| text.contains(term)) || english.iter().any(|term| lower.contains(term))
 }
 
 pub struct Templates {
@@ -344,6 +360,9 @@ impl Templates {
             if character && *activity == Activity::Gymnastics {
                 include(&mut parts, "character.gymnastics");
             }
+        }
+        if mentions_readable_paper(text) {
+            include(&mut parts, key("activity", Activity::PaperReading));
         }
         if task.accessories.contains(&Accessory::RedScarf) {
             include(&mut parts, "accessory.red-scarf");
