@@ -50,6 +50,10 @@ Linux 在已加载 `.bashrc` 的 Bash 中执行同一脚本。
 
 离线测试在 `tests/seedream/test_kimiarena.py`（4 项，需安装 httpx；修复路径与新版原画文件名断言后实跑 PASS）；电脑Codex另完成一次实际 `POST /images/edits` 验收（`gpt-image-2`、`n=1`、`quality=low`、`size=auto`，同时带 HEAD-ARK55-01、R2 与 D2-02），HTTP 200 返回 1215×1295 PNG，原始 PNG/JSON/说明归档于 [局部编辑接口样张](../../技术资料/制作验证/摇摇车局部编辑接口样张/局部编辑接口样张.md)。该样张仅证明接口可用，机械未通过、不是定稿或发行素材；没有再次发真实请求。
 
+## 统一 Rust 工具的网络策略
+
+Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局代理环境。GPT Image 使用另一个 HTTP 客户端，默认经本机已经配置的代理。API 请求、参考图随请求上传和结果下载都使用该渠道的同一客户端。工具不保存代理地址或凭据。排障时可用 `--network direct` 明确直连，或用 `--network proxy` 明确使用本机代理。没有可用代理时，代理模式在发送请求前提示检查配置。
+
 ## 统一 Rust 工具的构建与交付
 
 Rust 生图与精修入口在新增、合并或修改期间使用临时 GitHub Actions 工作流构建和测试两平台。Windows 使用 Windows runner 自带 MSVC，目标为 `x86_64-pc-windows-msvc`，Linux 目标为 `x86_64-unknown-linux-gnu`。修复失败直到两平台通过，CI 将两平台可执行文件一并提交至 tools 的对应平台目录。确认两台设备能通过 git pull 取得文件后移除临时工作流。工作流模板存放在 tools，供下次工具变更复用。Windows 实体机直接运行仓库中的二进制。实际运行时读取本机已有环境变量，构建和测试无需生图凭据。
