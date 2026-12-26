@@ -1653,6 +1653,30 @@
       "note": "山前有松，包含范字、淡色描红及空白临写三行。可编辑源见 source/学习与校园/硬笔字与汉字练习/山前有松-硬笔字例.svg。"
     },
     {
+      "id": "S06-ENGLISH-READING-ART-01",
+      "path": "学习与校园/书桌前轻声读英语-01.png",
+      "bytes": 6228443,
+      "sha256": "c00bc52415976317d20019fbd21ad1ddad8cacb04904da3c917510f8dabebd00",
+      "status": "英语朗读静态候选",
+      "note": "普通生活与成长场景。看向笔记本并开口朗读原创短句，指腹指向当前行。Seedream 原始回图。"
+    },
+    {
+      "id": "S06-POETRY-RECITATION-ART-02",
+      "path": "学习与校园/课桌前背诵春晓-02.png",
+      "bytes": 5924291,
+      "sha256": "0f4d4ed40814c37aefa14ba31f039d3e5ec9aa4f9a6c9079e7e1c4817d6b294a",
+      "status": "古诗背诵静态候选",
+      "note": "普通生活与成长场景。合书抬眼轻声背诵，素蓝无胸徽校服。Seedream 局部编辑回图。"
+    },
+    {
+      "id": "S06-SPEECH-AND-GAZE-POSE-01",
+      "path": "学习与校园/英语朗读与古诗背诵-口型视线校样.webp",
+      "bytes": 90184,
+      "sha256": "ed843f11c038fda17be8f8dc4f445bbc29002396131507567e8971010049b145",
+      "status": "口型与视线静态校样",
+      "note": "两张候选的原画局部并排，用于复核开口状态、眼神和头部朝向。"
+    },
+    {
       "id": "PROP-GLOCKENSPIEL-02",
       "path": "玩具/音乐玩具/彩虹八音琴-02b.png",
       "bytes": 5962528,
