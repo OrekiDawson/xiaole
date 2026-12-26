@@ -104,7 +104,7 @@ def main():
         for file in ["任务书.md", "docs/制作规范.md", "docs/角色设定.md", "docs/美术规范.md", "docs/学习与校园.md",
                      "docs/广播体操.md", "docs/数字娱乐.md", "衣柜/README.md", "衣柜/校园衣柜.md", "美术资产清单.json",
                      "tools/image-cli/prompts/constraints.txt", "tools/image-cli/wardrobe.json",
-                     "技术资料/结构参考/衣柜/校园校服款式-02.png", "角色原画/小乐全身正式原画.png"]:
+                     "技术资料/结构参考/衣柜/校园校服款式-02.png", "角色原画/小乐全身正式原画.png", "衣柜/松针绿冬装-04.png"]:
             target = repo / file
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / file, target)
@@ -121,6 +121,11 @@ def main():
             assert expected in ordinary, expected
         children = run([*baseline, "--print-prompt", *portrait, "--scene", "children", "--activity", "toy-play"], cwd, display=True)
         assert "约 140 厘米" in children and "145～150 厘米" not in children and "春秋运动校服" not in children
+        winter = run([*baseline, "--print-prompt", *portrait, "--scene", "ordinary", "--wardrobe-id", "WARDROBE-WINTER-PINE-01",
+                      "--season", "winter"], cwd, display=True)
+        assert "WARDROBE-WINTER-PINE-01" in winter and "服装款式与配色参考" in winter
+        failed_wardrobe = run([*baseline, *portrait, "--scene", "ordinary", "--wardrobe-id", "R07-EXP-01"], cwd, success=False)
+        assert "尚未通过" in failed_wardrobe
         override = run([*baseline, "--print-prompt", *portrait, "--scene", "children", "--visual-height", 143], cwd, display=True)
         assert "约 143 厘米" in override and "约 140 厘米" not in override
         assert "须明确指定" in run([*baseline, *portrait], cwd, success=False, display=True)
@@ -165,6 +170,15 @@ def main():
         (repo / "docs/美术规范.md").write_text("测试文件变化\n", encoding="utf-8")
         execute("changed-policy")
         assert len(sent) == 8
+        # 改变普通参考内容或有序位置，均产生不同请求键。
+        (cwd / "prop.png").write_bytes(PNG + b"prop-v1")
+        common = [*baseline, "--execute", "refine", "--scope", "assets", "--prompt", prompt, "--model", "detail", "--reference", "edit=pose.png"]
+        (cwd / "device.png").write_bytes(PNG + b"device-v1")
+        for name, refs in [("ordered", ["prop=prop.png", "device=device.png"]), ("swapped", ["device=device.png", "prop=prop.png"])]:
+            run([*common, "--name", name, *sum((["--reference", ref] for ref in refs), [])], cwd, display=True)
+        (cwd / "prop.png").write_bytes(PNG + b"prop-v2")
+        run([*common, "--name", "bytes-changed", "--reference", "prop=prop.png", "--reference", "device=device.png"], cwd, display=True)
+        assert len(sent) == 11
 
         prompt.write_text("并行占用", encoding="utf-8")
         first_parallel = subprocess.Popen([str(EXE), *map(str, baseline), "--execute", *map(str, props), "--name", "inflight"],

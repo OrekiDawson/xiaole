@@ -15,7 +15,7 @@
   每次最多四张参考图，每张不超过 10 MiB，格式为 PNG、JPEG 或 WebP。模型可以有更低的上限。
   character 自动校验 HEAD-ARK55-01，不接受另传此原画或重复图。方舟身份图在前，兼容编辑的编辑目标在前。
   --wardrobe-id WARDROBE-SCHOOL-SPRING-AUTUMN-01 自动取正式款式参考并核对哈希，与 wardrobe= 互斥。
-  款式由 tools/image-cli/wardrobe.json 映射到美术资产清单。未接入款式先按衣柜制作流程处理。
+  款式优先查美术资产清单中的正式编号。tools/image-cli/wardrobe.json 补充编号别名。未验收的款式先走衣柜制作流程。
   兼容模型只有声明支持对应参考图能力才可用。历史 KimiArena 角色精修另外须提交 prop= 或服装参考。
 
 条件及优先级

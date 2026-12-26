@@ -57,6 +57,8 @@ struct Asset {
     id: String,
     path: PathBuf,
     sha256: String,
+    #[serde(default)]
+    status: String,
 }
 
 #[derive(Deserialize)]
@@ -133,6 +135,7 @@ impl Reference {
         let manifest =
             fs::read(root.join("美术资产清单.json")).context("无法读取美术资产清单。")?;
         let key = sha256(&serde_json::to_vec(&(
+            "wardrobe-index-v2",
             style,
             sha256(&registry),
             sha256(&manifest),
@@ -145,13 +148,20 @@ impl Reference {
         } else {
             let styles: std::collections::HashMap<String, String> =
                 serde_json::from_slice(&registry).context("正式衣柜编号登记无效。")?;
-            let id = styles
-                .get(style)
-                .context("该款式尚无可调用的正式衣柜参考，请查衣柜登记。")?;
+            let alias = styles.get(style);
+            let id = alias.map(String::as_str).unwrap_or(style);
             let data: Manifest = serde_json::from_slice(&manifest).context("美术资产清单无效。")?;
-            let mut assets = data.assets.into_iter().filter(|asset| asset.id == *id);
-            let asset = assets.next().context("衣柜参考资产未登记。")?;
+            let mut assets = data.assets.into_iter().filter(|asset| asset.id == id);
+            let asset = assets
+                .next()
+                .context("该款式尚无可调用的正式衣柜参考，请查衣柜登记。")?;
             ensure!(assets.next().is_none(), "衣柜参考资产编号重复。");
+            ensure!(
+                alias.is_some()
+                    || (id.starts_with("WARDROBE-")
+                        && asset.status == "正式服装参考（已制作验收）"),
+                "衣柜款式尚未通过制作验收。"
+            );
             cache.memo("index", &key, &serde_json::to_vec(&asset)?);
             asset
         };
