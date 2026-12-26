@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 768 744" role="img" aria-labelledby="title desc">
+  <title id="title">标准小学教室平面</title>
+  <desc id="desc">学生朝上看前墙黑板。左侧四组外窗，右侧前后两门通走廊，后墙设黑板报。五排，每排九张单人桌。</desc>
+  <defs>
+    <g id="seat">
+      <rect width="36" height="24" rx="2" fill="#e8c998" stroke="#806247"/>
+      <rect x="7" y="25" width="22" height="20" rx="4" fill="#c6d6db" stroke="#546d7b"/>
+      <path d="M9 43h18" stroke="#546d7b" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="three">
+      <use xlink:href="#seat"/><use xlink:href="#seat" x="36"/><use xlink:href="#seat" x="72"/>
+    </g>
+    <g id="row">
+      <use xlink:href="#three" x="45"/><use xlink:href="#three" x="198"/><use xlink:href="#three" x="351"/>
+    </g>
+  </defs>
+  <rect width="768" height="744" fill="#fbf8f1"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#25373d">
+    <text x="352" y="40" text-anchor="middle" font-size="23" font-weight="bold">标准小学教室平面</text>
+    <text x="352" y="78" text-anchor="middle">前墙 · 国旗居中</text>
+    <rect x="604" y="95" width="108" height="522" fill="#e7e9e2"/>
+    <rect x="100" y="95" width="504" height="522" fill="#fffdf7" stroke="#4c5350" stroke-width="5"/>
+    <rect x="199" y="95" width="306" height="54" fill="#dedbd0" stroke="#97927f"/>
+    <path d="M226 98h252" stroke="#35554a" stroke-width="8"/>
+    <text x="352" y="126" text-anchor="middle">教学黑板</text>
+    <rect x="217" y="109" width="73" height="29" rx="4" fill="#8c7260"/>
+    <text x="253.5" y="164" text-anchor="middle">多媒体讲桌</text>
+    <path d="M100 153v66m0 46v66m0 46v66m0 46v66" stroke="#73adbb" stroke-width="9"/>
+    <text x="71" y="353" text-anchor="middle" transform="rotate(-90 71 353)">学生左侧外窗 · 主采光</text>
+    <path d="M544 108h64v70h-64z M544 541h64v70h-64z" fill="#e7e9e2"/>
+    <path d="M604 108h-60v5m0 60v5h60m0 363h-60v5m0 60v5h60" fill="none" stroke="#4c5350" stroke-width="5"/>
+    <path d="M544 113h60a60 60 0 0 1-60 60m0 373h60a60 60 0 0 1-60 60" fill="none" stroke="#7e897f" stroke-width="1.5"/>
+    <text x="623" y="149">前门</text><text x="623" y="584">后门</text>
+    <text x="663" y="355" text-anchor="middle" transform="rotate(90 663 355)">右侧单侧走廊</text>
+    <path d="M352 233v-38m-6 8 6-8 6 8" fill="none" stroke="#536a65" stroke-width="2.5"/>
+    <text x="365" y="221">学生面向讲台</text>
+    <use xlink:href="#row" x="100" y="257"/><use xlink:href="#row" x="100" y="315.8"/>
+    <use xlink:href="#row" x="100" y="374.6"/><use xlink:href="#row" x="100" y="433.4"/>
+    <use xlink:href="#row" x="100" y="492.2"/>
+    <rect x="226" y="593" width="252" height="24" fill="#e5d3b8" stroke="#927955"/>
+    <path d="M226 616h252" stroke="#695742" stroke-width="6"/>
+    <text x="352" y="647" text-anchor="middle">后墙黑板报与储物柜</text>
+    <path d="M100 692h60m-60-5v10m60-10v10" fill="none" stroke="#4c5350"/>
+    <text x="130" y="716" text-anchor="middle">1 米</text>
+    <text x="604" y="702" text-anchor="end">室内 8.40 × 8.70 米</text>
+  </g>
+</svg>
