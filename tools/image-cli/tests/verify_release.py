@@ -148,7 +148,11 @@ def main():
         paper_rule = "纸面内容按画中实际阅读者的方向呈现"
         assert paper_rule not in children and paper_rule not in ensemble
         paper = cwd / "paper.txt"
-        paper.write_text("小乐用橡皮订正作业本上的算式，保留红色批改勾。", encoding="utf-8")
+        paper.write_text(
+            "改动：小乐用橡皮订正作业本上的算式，保留红色批改勾。\n"
+            "保留：参考中的角色身份、衣着与桌椅。\n",
+            encoding="utf-8",
+        )
         paper_task = ["generate", "--scope", "character", "--scene", "ordinary", "--prompt", paper, "--name", "paper"]
         for options in ([], ["--activity", "study", "--activity", "paper-reading", "--activity", "paper-reading"]):
             preview = run([*baseline, "--print-prompt", *paper_task, *options], cwd, display=True)
@@ -159,9 +163,12 @@ def main():
         manifest = cwd / "tasks.json"
         manifest.write_text(json.dumps([{"action": "generate", "scope": "assets", "prompt": "task.txt", "name": "plate", "creation": "background-plate"},
             {"action": "refine", "scope": "character", "scene": "ordinary", "prompt": "task.txt", "name": "repair",
-             "model": "detail", "references": ["edit=pose.png"]}]), encoding="utf-8")
+             "model": "detail", "references": ["edit=pose.png"],
+             "activities": ["paper-reading"]}]), encoding="utf-8")
         batch = run([*baseline, "--print-prompt", "batch", manifest], cwd, display=True)
         assert "=== plate ===" in batch and "=== repair ===" in batch and "仅修改任务" in batch and "只以图 2" in batch
+        plate_prompt, repair_prompt = batch.split("=== repair ===", 1)
+        assert paper_rule not in plate_prompt and repair_prompt.count(paper_rule) == 1
         assert "不能同时使用" in run([*baseline, "--execute", *portrait, "--print-prompt"], cwd, success=False)
         assert "须同时指定" in run([*baseline, *portrait, "--no-cache"], cwd, success=False)
         assert not sent
