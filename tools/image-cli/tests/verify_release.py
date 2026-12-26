@@ -120,7 +120,9 @@ def main():
         for expected in ["145～150 厘米", "图 1", "图 2", "春秋运动校服", "WARDROBE-SCHOOL", "同学甲", "秋季", "校园操场", "不得改变角色身份", "不要求重新定龄", "标准赤足身高 145 厘米"]:
             assert expected in ordinary, expected
         children = run([*baseline, "--print-prompt", *portrait, "--scene", "children", "--activity", "toy-play"], cwd, display=True)
-        assert "约 140 厘米" in children and "145～150 厘米" not in children and "春秋运动校服" not in children
+        assert "本画视觉身高倾向约 140 厘米。" in children
+        assert "本画视觉身高倾向 145～150 厘米。" not in children
+        assert "春秋运动校服" not in children
         winter = run([*baseline, "--print-prompt", *portrait, "--scene", "ordinary", "--wardrobe-id", "WARDROBE-WINTER-PINE-01",
                       "--season", "winter"], cwd, display=True)
         assert "WARDROBE-WINTER-PINE-01" in winter and "服装款式与配色参考" in winter
