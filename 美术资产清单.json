@@ -3,6 +3,24 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WARDROBE-WINTER-PINE-01",
+      "path": "衣柜/松针绿冬装-04.png",
+      "bytes": 5119803,
+      "sha256": "9dc66dcd461f36a8055b8d4b0541935860cab9f98f5402db62563e85c59a3d84",
+      "status": "正式服装参考（已制作验收）",
+      "source": "衣柜/松针绿冬装-03.png",
+      "note": "试穿与平铺整版。只补绘两处鲸鱼胸章下的外套布纹。原图保留，人物、绗缝、配饰、纸面及生成标识像素一致。"
+    },
+    {
+      "id": "W04-PINE-WINTER-LAYOUT-02",
+      "path": "衣柜/松针绿冬装平铺-02.png",
+      "bytes": 2466956,
+      "sha256": "3663b33ffb0dc470bdfdf8aea4a7f77369b9bcc63b9769752785bf617d17ecec",
+      "status": "正式服装参考（已制作验收）",
+      "source": "衣柜/松针绿冬装平铺.png",
+      "note": "无胸章独立平铺，与试穿 04 的右侧平铺像素一致。外套、围巾、手套、长裤及鞋袜可直接对照。"
+    },
+    {
       "id": "WARDROBE-SUMMER-CITRUS-01",
       "path": "衣柜/柑橘夏装-02.png",
       "bytes": 4928763,
