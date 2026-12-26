@@ -1,7 +1,25 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "repository": "OrekiDawson/xiaole",
   "assets": [
+    {
+      "id": "R06-EXP-01",
+      "path": "表情与动作/核心表情组/小乐核心表情-01.png",
+      "bytes": 5959839,
+      "sha256": "988acd1b6029f57c20e59aac8f565027d27c6f4c45c30dbc98a3c3f2134b39eb",
+      "status": "制作过程原图",
+      "source": "表情与动作/核心表情组/README.md",
+      "note": "开怀笑、好奇、专注、困倦四格。02 修正专注的眼睑与视线。"
+    },
+    {
+      "id": "R06-EXP-02",
+      "path": "表情与动作/核心表情组/小乐核心表情-02.png",
+      "bytes": 5722953,
+      "sha256": "8d30a7a4c692134136c63db2668024e31432edc8b107a3105448522a7de26b43",
+      "status": "静态表情候选",
+      "source": "表情与动作/核心表情组/README.md",
+      "note": "开怀笑、好奇、专注、困倦四格。02 修正专注的眼睑与视线。"
+    },
     {
       "id": "SCHOOL-EXERCISES-01-ART",
       "path": "学习与校园/广播体操-01-预备节-原画.png",
