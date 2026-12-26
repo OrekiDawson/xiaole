@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source_sha256": "1524eb0653e465fbabf1889f8042f6c1214eee21195cd63299dbe1bbb8f0e104",
+  "before_sha256": "b789141633d314e662780a3f248967b91c5962d29fc45c96eac46e6bd9aa0b7c",
+  "after_sha256": "1524eb0653e465fbabf1889f8042f6c1214eee21195cd63299dbe1bbb8f0e104",
+  "after_equals_source_bytes": true,
+  "shift_px": 30,
+  "change_bbox": [
+    748,
+    596,
+    1280,
+    938
+  ],
+  "changed_pixels": 106040,
+  "changed_pixel_ratio": 0.025214,
+  "outside_region_changed_pixels": 0,
+  "mask_pixels": {
+    "arch": 51303,
+    "left_hand": 14960,
+    "left_cuff": 36993,
+    "right_hand": 13659,
+    "gap_underlay": 15966
+  },
+  "contact_segments_after": 2,
+  "contact_segments_before": 0,
+  "min_mask_distances_px": {
+    "right_hand_arch_after": 12.6,
+    "right_hand_arch_before": 33.6,
+    "left_hand_pillar_after": 72.1,
+    "left_hand_pillar_before": 102.0
+  },
+  "layer_sha256": {
+    "arch-block-rgba.png": "392017fb271b75b548557eaeb930edee46d7ce077392e1b5bd8ab95d9e4e068a",
+    "grip-group-lifted30-rgba.png": "a6a9a865f050d4725d040cc63fddba4f20035cb9bdb1fa52feca442f2e4f7f7a",
+    "grip-group-rgba.png": "89297e6d608bd3af73a5bd158c2045036bbb93adb81929adf781740251860768",
+    "left-cuff-rgba.png": "00014a0f14ab4ef1b19a964107cb91efd7f4a199a4c86cbb90c9368646223c0a",
+    "left-hand-rgba.png": "64dbcc24f474a58ca571d16651d180e333dd1e886c83f04e45c89b293be79d30",
+    "lift-gap-underlay-rgba.png": "a126052eb16bb79ab5c88e0cd29a9e6f5991c4a9385e9fb7dca3c79ca1128870",
+    "right-hand-rgba.png": "b958b5d9e3b99f3466889dd80f669e4b9aee49a09a9e99d838706988c4aa34a1"
+  },
+  "method": "以原图颜色掩膜分离拱块、左手、左袖口和右手；放稳前帧把拱块+左手+左袖口整体上移 30 px，露出区域按相邻纸面/蓝衣/桥洞背景与桥墩顶面补底；未生成整图。"
+}

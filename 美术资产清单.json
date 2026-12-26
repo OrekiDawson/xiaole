@@ -3,15 +3,6 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
-      "id": "LIFE-TOY-TIDYING-01",
-      "path": "童年生活/小乐收积木-01.png",
-      "bytes": 5937279,
-      "sha256": "ee2c4c4cffcf025784a8b4558e3ef1ac959fbc18150a813e71a14742d6f09d90",
-      "status": "儿童场景原画候选，已实看通过",
-      "note": "儿童生活自理与习惯养成主题。小乐主动把玩具积木放回篮中。原始画面及标识保留。",
-      "generation_record": "童年生活/小乐收积木-01-生成记录.json"
-    },
-    {
       "id": "SCHOOL-EXERCISES-01-ART",
       "path": "学习与校园/广播体操-01-预备节-原画.png",
       "bytes": 654497,
