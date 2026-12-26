@@ -1,2 +1,46 @@
-* -text
+# Text files use LF on Windows and Linux.
+* text=auto eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+LICENSE* text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.xml text eol=lf
+*.log text eol=lf
 
+# Source code and scripts
+*.rs text eol=lf
+*.py text eol=lf
+*.dart text eol=lf
+*.java text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.css text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Vector artwork remains editable text.
+*.svg text eol=lf
+
+# Artwork and Live2D binary assets
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.psd binary
+*.moc3 binary
+
+# Audio, archives and native executables
+*.wav binary
+*.zip binary
+*.tgz binary
+*.exe binary
+xiaole-image binary
