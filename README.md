@@ -127,6 +127,6 @@
 
 本项目的插画采用 AI 辅助创作，并经过持续的人工创意指导与修改。
 
-原创美术及内容采用 [CC BY-NC-SA 4.0](LICENSE) 许可，原创代码采用 [MIT](LICENSE-CODE) 许可。具体适用范围以许可文件为准。
+原创美术及内容采用 [CC BY-SA 4.0](LICENSE) 许可，原创代码采用 [MIT](LICENSE-CODE) 许可。具体适用范围以许可文件为准。
 
 双许可证的具体适用范围、排除条款及历史授权说明见 [LICENSING.md](LICENSING.md)。
