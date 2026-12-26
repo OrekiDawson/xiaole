@@ -126,7 +126,6 @@
     { "code": "school-music", "category": "校园生活", "priority": "later", "behavior": "参加音乐课及儿童文艺表演" },
     { "code": "school-art", "category": "校园生活", "priority": "later", "behavior": "参加美术课" },
     { "code": "school-science", "category": "校园生活", "priority": "later", "behavior": "参加科学课" },
-    { "code": "school-library", "category": "校园生活", "priority": "low-cost", "behavior": "在学校图书馆阅读" },
     { "code": "school-home", "category": "校园生活", "priority": "later", "behavior": "放学后开心地回家" }
   ],
   "first_batch": ["study-homework", "study-reading", "study-math", "study-science-magnifier", "study-music-score", "study-music-keyboard"],
@@ -165,7 +164,7 @@
     "safe_top_percent": 8,
     "safe_bottom_percent": 12,
     "portrait_priority": ["study-homework", "study-reading", "study-math", "study-science-magnifier", "study-music-score", "digital-study-tablet", "digital-study-stylus"],
-    "wide_scene_recomposition": ["school-classroom", "school-blackboard", "school-library", "school-pe", "school-exercises"],
+    "wide_scene_recomposition": ["school-classroom", "school-blackboard", "school-pe", "school-exercises"],
     "layers": ["background", "floor-shadow", "desk-chair", "lamp", "book-paper-or-tablet", "screen-content", "hair-ahoge", "face-expression", "torso", "arms", "hands-fingers", "pencil-or-stylus", "clothing-badge", "legs-shoes", "cat", "local-light"],
     "notes": "手机竖屏优先；脸、双手、书/平板/纸与台灯可读；宽场景另做竖幅重构图，其他同学只作背景；触发与参数名以宿主实际支持为准，不虚构接口"
   },
