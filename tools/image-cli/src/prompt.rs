@@ -1,0 +1,394 @@
+use std::collections::HashMap;
+use std::fs;
+use std::path::Path;
+
+use anyhow::{Context, Result, ensure};
+use clap::ValueEnum;
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+
+use crate::artwork::{Reference, Role};
+use crate::cache::{Cache, digest};
+use crate::{Scope, Task};
+
+#[derive(Clone, Copy, PartialEq, ValueEnum, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Scene {
+    Children,
+    Ordinary,
+}
+
+#[derive(Clone, Copy, ValueEnum, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Creation {
+    Illustration,
+    PoseReference,
+    WardrobeReference,
+    Asset,
+    PropSheet,
+    BackgroundPlate,
+}
+
+#[derive(Clone, Copy, ValueEnum, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Season {
+    Spring,
+    Summer,
+    Autumn,
+    Winter,
+}
+
+#[derive(Clone, Copy, ValueEnum, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum TimeOfDay {
+    Morning,
+    Day,
+    Evening,
+    Night,
+}
+
+#[derive(Clone, Copy, PartialEq, ValueEnum, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Activity {
+    Study,
+    ToyPlay,
+    Gymnastics,
+    MilitaryTraining,
+    MilitaryBreak,
+    WatchPhoto,
+    WatchCall,
+    WatchPair,
+}
+
+#[derive(Clone, Copy, PartialEq, ValueEnum, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Expression {
+    Neutral,
+    Focused,
+    Serious,
+    Joyful,
+    Curious,
+    Tired,
+}
+
+#[derive(Clone, Copy, ValueEnum, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Shot {
+    CloseUp,
+    Medium,
+    FullBody,
+    Wide,
+}
+
+#[derive(Clone, Copy, PartialEq, ValueEnum, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Accessory {
+    WatchWorn,
+    WatchRemoved,
+    RedScarf,
+}
+
+#[derive(Clone, Copy, PartialEq, ValueEnum, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Cast {
+    Fixed,
+    Extras,
+    Mixed,
+}
+
+#[derive(Clone, Copy, ValueEnum, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Background {
+    Environment,
+    Paper,
+    Transparent,
+}
+
+#[derive(Clone, Copy, Default, ValueEnum, Deserialize, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum EditMode {
+    #[default]
+    Local,
+    GlobalAdjustment,
+}
+
+fn key(prefix: &str, value: impl ValueEnum) -> String {
+    format!(
+        "{prefix}.{}",
+        value.to_possible_value().expect("选项均公开").get_name()
+    )
+}
+
+fn include(parts: &mut Vec<(String, Option<String>)>, section: impl Into<String>) {
+    parts.push((section.into(), None));
+}
+
+fn assign(parts: &mut Vec<(String, Option<String>)>, section: &str, value: impl ToString) {
+    parts.push((section.into(), Some(value.to_string())));
+}
+
+pub struct Templates {
+    sections: HashMap<String, String>,
+    pub version: String,
+}
+
+impl Templates {
+    pub fn load(root: &Path) -> Result<Self> {
+        let path = "tools/image-cli/prompts/constraints.txt";
+        let source = fs::read_to_string(root.join(path))
+            .with_context(|| format!("无法读取提示词模板 {path}。"))?;
+        let mut sections = HashMap::<String, String>::new();
+        let mut current = None;
+        for line in source.trim_start_matches('\u{feff}').lines() {
+            let heading = line
+                .trim()
+                .strip_prefix('[')
+                .and_then(|name| name.strip_suffix(']'));
+            if let Some(name) = heading {
+                ensure!(
+                    !name.is_empty() && !sections.contains_key(name),
+                    "提示词模板含空名称或重复段落 {name}。"
+                );
+                current = Some(name);
+                sections.insert(name.to_owned(), String::new());
+            } else if let Some(name) = current {
+                let section = sections.get_mut(name).expect("标题已登记");
+                section.push_str(line);
+                section.push('\n');
+            } else {
+                ensure!(line.trim().is_empty(), "提示词模板正文须在段落标题之后。");
+            }
+        }
+        let mut version = Vec::new();
+        for file in [
+            path,
+            "任务书.md",
+            "docs/角色设定.md",
+            "docs/美术规范.md",
+            "docs/学习与校园.md",
+            "docs/广播体操.md",
+            "docs/数字娱乐.md",
+            "衣柜/README.md",
+            "衣柜/校园衣柜.md",
+        ] {
+            let content = fs::read(root.join(file))
+                .with_context(|| format!("无法读取提示词依据 {file}。"))?;
+            version.push((file, digest(&content)));
+        }
+        Ok(Self {
+            sections,
+            version: digest(&serde_json::to_vec(&version)?),
+        })
+    }
+
+    pub fn compose(
+        &self,
+        task: &Task,
+        text: &str,
+        references: &[Reference],
+        cache: Option<&Cache>,
+    ) -> Result<String> {
+        let has = |role| references.iter().any(|reference| reference.role == role);
+        let character = task.scope == Scope::Character;
+        let editing = has(Role::Edit);
+        let watching = [
+            Activity::WatchPhoto,
+            Activity::WatchCall,
+            Activity::WatchPair,
+        ]
+        .iter()
+        .any(|activity| task.activities.contains(activity));
+        let formal_drill = task.activities.contains(&Activity::MilitaryTraining);
+        let fixed = matches!(task.cast, Some(Cast::Fixed | Cast::Mixed))
+            || !task.fixed_characters.is_empty();
+        ensure!(
+            character == task.scene.is_some(),
+            "角色任务须明确指定 --scene children 或 ordinary；独立素材省略 --scene。"
+        );
+        ensure!(
+            character
+                || (task.visual_height.is_none()
+                    && !has(Role::Wardrobe)
+                    && task.activities.is_empty()
+                    && task.expression.is_none()
+                    && task.accessories.is_empty()),
+            "独立素材不能指定小乐的视觉身高、服装、活动、表情或配饰。"
+        );
+        ensure!(
+            editing || task.edit_mode.is_none(),
+            "--edit-mode 仅用于有 edit= 参考的任务。"
+        );
+        ensure!(
+            task.location
+                .iter()
+                .chain(&task.fixed_characters)
+                .all(|value| !value.trim().is_empty() && !value.contains(['\r', '\n'])),
+            "地点和固定人物名称须为非空的单行文字。"
+        );
+        ensure!(
+            !formal_drill
+                || (!task.activities.contains(&Activity::MilitaryBreak)
+                    && task.expression != Some(Expression::Joyful)),
+            "正式军训不能同时选择军训休息或开心表情。"
+        );
+        let worn = task.accessories.contains(&Accessory::WatchWorn);
+        let removed = task.accessories.contains(&Accessory::WatchRemoved);
+        ensure!(
+            !removed || !(worn || watching),
+            "摘下手表不能与佩戴或使用手表同时指定。"
+        );
+        let watch_exception = task
+            .activities
+            .iter()
+            .any(|activity| matches!(activity, Activity::WatchCall | Activity::WatchPair));
+        ensure!(
+            !watch_exception || task.scene == Some(Scene::Children),
+            "手表通话及碰一碰须指定 --scene children。"
+        );
+        ensure!(
+            task.cast != Some(Cast::Extras) || !fixed,
+            "仅群众演员的任务不能同时指定固定人物。"
+        );
+        ensure!(
+            !has(Role::Cast) || fixed,
+            "cast= 参考须同时指定固定人物或 --cast fixed/mixed。"
+        );
+        if task.activities.contains(&Activity::Gymnastics) {
+            ensure!(has(Role::Pose), "广播体操须用 pose= 指定标准示范截图。");
+            ensure!(
+                task.wardrobe_id
+                    .as_deref()
+                    .is_none_or(|id| id == "WARDROBE-SCHOOL-SPRING-AUTUMN-01"),
+                "广播体操的正式款式编号为 WARDROBE-SCHOOL-SPRING-AUTUMN-01。"
+            );
+        }
+        if let Some(creation) = task.creation {
+            let for_character = matches!(
+                creation,
+                Creation::Illustration | Creation::PoseReference | Creation::WardrobeReference
+            );
+            ensure!(
+                for_character == character,
+                "创作类型与 --scope 冲突，请查看帮助。"
+            );
+        }
+
+        let mut parts = Vec::new();
+        let guide: Vec<_> = references
+            .iter()
+            .enumerate()
+            .map(|(index, reference)| format!("图 {}：{}。", index + 1, reference.role.labels().1))
+            .collect();
+        include(&mut parts, "global");
+        if let Some(scene) = task.scene {
+            let index = references
+                .iter()
+                .position(|reference| reference.role == Role::Identity)
+                .context("缺少已登记的角色正式原画。")?;
+            assign(&mut parts, "character", index + 1);
+            include(&mut parts, "scale");
+            include(&mut parts, key("scale", scene));
+            if let Some(height) = task.visual_height {
+                assign(&mut parts, "height.override", height);
+            } else {
+                include(&mut parts, key("height", scene));
+            }
+            include(&mut parts, "wardrobe.no-pink");
+            if has(Role::Wardrobe) {
+                include(&mut parts, "wardrobe");
+                if let Some(id) = &task.wardrobe_id {
+                    assign(&mut parts, "wardrobe.id", id);
+                }
+            } else if !matches!(
+                task.creation,
+                Some(Creation::WardrobeReference | Creation::PoseReference)
+            ) {
+                include(&mut parts, "wardrobe.reuse");
+            }
+            let watch = if removed {
+                "watch-removed"
+            } else if worn || watching {
+                "watch-worn"
+            } else {
+                "watch-default"
+            };
+            include(&mut parts, format!("accessory.{watch}"));
+        } else {
+            include(&mut parts, "assets");
+        }
+        if fixed {
+            include(&mut parts, "cast.fixed");
+            if !task.fixed_characters.is_empty() {
+                assign(&mut parts, "cast.names", task.fixed_characters.join("、"));
+            }
+        }
+        if matches!(task.cast, Some(Cast::Extras | Cast::Mixed)) {
+            include(&mut parts, "cast.extras");
+        }
+        if let Some(location) = &task.location {
+            assign(&mut parts, "location", location.trim());
+        }
+        for section in [
+            task.creation.map(|v| key("creation", v)),
+            task.season.map(|v| key("season", v)),
+            task.time_of_day.map(|v| key("time", v)),
+            task.expression.map(|v| key("expression", v)),
+            task.shot.map(|v| key("shot", v)),
+            task.background.map(|v| key("background", v)),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            include(&mut parts, section);
+        }
+        for activity in &task.activities {
+            include(&mut parts, key("activity", *activity));
+        }
+        if task.accessories.contains(&Accessory::RedScarf) {
+            include(&mut parts, "accessory.red-scarf");
+        }
+        if editing {
+            include(&mut parts, key("edit", task.edit_mode.unwrap_or_default()));
+        }
+
+        let mut unique = std::collections::HashSet::new();
+        parts.retain(|(section, _)| unique.insert(section.clone()));
+        let memo_key = digest(&serde_json::to_vec(&json!([
+            self.version,
+            guide,
+            parts,
+            text
+        ]))?);
+        if let Some(bytes) = cache.and_then(|cache| cache.read("prompt", &memo_key)) {
+            if let Ok(prompt) = String::from_utf8(bytes) {
+                return Ok(prompt);
+            }
+        }
+        let mut assembled = Vec::new();
+        if !guide.is_empty() {
+            assembled.push(guide.join("\n"));
+        }
+        for (section, value) in parts {
+            let template = self
+                .sections
+                .get(&section)
+                .map(|text| text.trim())
+                .filter(|text| !text.is_empty())
+                .with_context(|| format!("提示词模板缺少段落 {section}。"))?;
+            ensure!(
+                template.contains("{value}") == value.is_some(),
+                "提示词模板段落 {section} 的占位符与条件不符。"
+            );
+            assembled.push(match value {
+                Some(value) => template.replace("{value}", &value),
+                None => template.to_owned(),
+            });
+        }
+        assembled.push(text.to_owned());
+        let prompt = assembled.join("\n\n");
+        if let Some(cache) = cache {
+            cache.memo("prompt", &memo_key, prompt.as_bytes());
+        }
+        Ok(prompt)
+    }
+}

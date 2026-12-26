@@ -1,5 +1,6 @@
 use std::env;
 use std::fs;
+use std::io::Read;
 use std::path::Path;
 use std::time::Duration;
 
@@ -12,45 +13,7 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 
 use crate::artwork::Prepared;
-
-#[derive(Clone, Copy, PartialEq, Eq, ValueEnum, Deserialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum Provider {
-    #[value(alias = "seedream")]
-    #[serde(alias = "seedream")]
-    Ark,
-    Kimiarena,
-}
-
-impl Provider {
-    pub fn label(self) -> &'static str {
-        match self {
-            Self::Ark => "Ark",
-            Self::Kimiarena => "KimiArena",
-        }
-    }
-
-    pub fn model(self) -> &'static str {
-        match self {
-            Self::Ark => "doubao-seedream-5-5-261028",
-            Self::Kimiarena => "gpt-image-2",
-        }
-    }
-
-    pub fn endpoint_path(self) -> &'static str {
-        match self {
-            Self::Ark => "/images/generations",
-            Self::Kimiarena => "/images/edits",
-        }
-    }
-
-    fn network(self) -> Network {
-        match self {
-            Self::Ark => Network::Direct,
-            Self::Kimiarena => Network::Proxy,
-        }
-    }
-}
+use crate::provider::{Encoding, validate_web_url};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, ValueEnum, Deserialize)]
 #[serde(rename_all = "kebab-case")]
@@ -66,30 +29,19 @@ pub struct Connection {
 }
 
 pub fn connect(job: &Prepared, network: Option<Network>) -> Result<Connection> {
-    let (endpoint, key) = match job.provider {
-        Provider::Ark => (
-            Url::parse("https://ark.cn-beijing.volces.com/api/v3/images/generations")?,
-            credential("ARK_API_KEY", windows_user_ark_key)?,
-        ),
-        Provider::Kimiarena => {
-            let key_name = job
-                .key_name
-                .context("请选择 KimiArena 的本机环境密钥或现有渠道注入凭据。")?;
-            let home = dirs::home_dir().context("找不到本机用户目录。")?;
-            let config = home.join(".dsh-go/agents/backends/codex/channels.json");
-            (kimi_endpoint(&config)?, credential(key_name, || None)?)
-        }
-    };
-    let timeout = if job.provider == Provider::Ark {
-        120
-    } else {
-        175
-    };
-    let network = network.unwrap_or_else(|| job.provider.network());
-    let client = build_client(network, timeout, configured_proxy)?;
+    let ark = matches!(job.spec.encoding, Encoding::Ark);
+    let key = credential(&job.spec.key_env, || {
+        if ark { windows_user_ark_key() } else { None }
+    })?;
+    let timeout = if ark { 120 } else { 175 };
+    let client = build_client(
+        network.unwrap_or(job.spec.network),
+        timeout,
+        configured_proxy,
+    )?;
     Ok(Connection {
         client,
-        endpoint,
+        endpoint: job.spec.endpoint.clone(),
         key,
     })
 }
@@ -224,7 +176,7 @@ struct Channel {
     base_url: Option<String>,
 }
 
-fn kimi_endpoint(path: &Path) -> Result<Url> {
+pub fn kimi_base(path: &Path) -> Result<Url> {
     let file = fs::read_to_string(path).context("找不到本机 KimiArena 渠道配置。")?;
     let config: Channels = serde_json::from_str(file.trim_start_matches('\u{feff}'))
         .map_err(|_| anyhow::anyhow!("现有渠道配置无法读取。"))?;
@@ -237,11 +189,11 @@ fn kimi_endpoint(path: &Path) -> Result<Url> {
         .and_then(|channel| channel.base_url.as_deref())
         .context("找不到现有 KimiArena 渠道。")?;
     ensure!(matches.next().is_none(), "KimiArena 渠道配置不唯一。");
-    validate_kimi_endpoint(address)
+    validate_kimi_base(address)
 }
 
-fn validate_kimi_endpoint(address: &str) -> Result<Url> {
-    let mut base = Url::parse(address).map_err(|_| anyhow::anyhow!("KimiArena 渠道地址无效。"))?;
+fn validate_kimi_base(address: &str) -> Result<Url> {
+    let base = Url::parse(address).map_err(|_| anyhow::anyhow!("KimiArena 渠道地址无效。"))?;
     let path = base.path().trim_end_matches('/');
     let valid_path = path.strip_prefix("/v").is_some_and(|version| {
         !version.is_empty() && version.bytes().all(|byte| byte.is_ascii_digit())
@@ -257,48 +209,37 @@ fn validate_kimi_endpoint(address: &str) -> Result<Url> {
             && valid_path,
         "KimiArena 渠道地址校验失败。"
     );
-    base.set_path(&format!("{path}/images/edits"));
     Ok(base)
 }
 
-fn ark_payload(job: &Prepared) -> Value {
+fn image_payload(job: &Prepared, field: Option<&str>) -> Value {
     let mut payload = job.fields();
-    let refs: Vec<_> = job
-        .references
-        .iter()
-        .map(|image| {
-            format!(
-                "data:{};base64,{}",
-                image.mime,
-                STANDARD.encode(&image.bytes)
-            )
-        })
-        .collect();
-    match refs.as_slice() {
-        [] => (),
-        [one] => {
-            payload["image"] = json!(one);
-        }
-        _ => {
-            payload["image"] = json!(refs);
+    if let Some(field) = field {
+        let refs: Vec<_> = job.references.iter().map(|image| &image.data_url).collect();
+        match refs.as_slice() {
+            [] => (),
+            [one] => payload[field] = json!(one),
+            _ => payload[field] = json!(refs),
         }
     }
     payload
 }
 
-fn kimi_form(job: &Prepared) -> Result<multipart::Form> {
+fn image_form(job: &Prepared, field: &str) -> Result<multipart::Form> {
     let fields = job.fields();
     let mut form = multipart::Form::new();
-    for name in ["model", "prompt", "size", "quality", "output_format"] {
-        let value = fields[name].as_str().context("编辑请求缺少参数。")?;
-        form = form.text(name, value.to_owned());
+    for (name, value) in fields.as_object().context("编辑请求参数无效。")? {
+        let value = value
+            .as_str()
+            .map_or_else(|| value.to_string(), ToOwned::to_owned);
+        form = form.text(name.clone(), value);
     }
-    form = form.text("n", "1");
     for image in &job.references {
         let part = multipart::Part::bytes(image.bytes.clone())
             .file_name(image.name.clone())
-            .mime_str(image.mime)?;
-        form = form.part("image[]", part);
+            .mime_str(image.mime)
+            .map_err(|_| anyhow::anyhow!("参考图格式无效。"))?;
+        form = form.part(field.to_owned(), part);
     }
     Ok(form)
 }
@@ -309,9 +250,12 @@ impl Connection {
             .client
             .post(self.endpoint.clone())
             .bearer_auth(&self.key);
-        Ok(match job.provider {
-            Provider::Ark => request.json(&ark_payload(job)),
-            Provider::Kimiarena => request.multipart(kimi_form(job)?),
+        Ok(match &job.spec.encoding {
+            Encoding::Ark => request.json(&image_payload(job, Some("image"))),
+            Encoding::Json { reference_field } => {
+                request.json(&image_payload(job, reference_field.as_deref()))
+            }
+            Encoding::Multipart { image_field } => request.multipart(image_form(job, image_field)?),
         })
     }
 
@@ -322,13 +266,13 @@ impl Connection {
             } else {
                 "连接或传输失败"
             };
-            anyhow::anyhow!("{} {reason}。请检查本次请求回执。", job.provider.label())
+            anyhow::anyhow!("{} {reason}。请检查本次请求回执。", job.spec.provider)
         })?;
         let status = response.status();
         ensure!(
             status.is_success(),
             "{} 返回 HTTP {}。",
-            job.provider.label(),
+            job.spec.provider,
             status.as_u16()
         );
         let result: ImageResponse = response
@@ -337,9 +281,36 @@ impl Connection {
         let [image] = result.data.as_slice() else {
             bail!("服务未返回恰好一张图片。")
         };
-        STANDARD
-            .decode(&image.b64_json)
-            .map_err(|_| anyhow::anyhow!("服务图片回执 Base64 无效。"))
+        match (&image.b64_json, &image.url) {
+            (Some(encoded), None) => STANDARD
+                .decode(encoded)
+                .map_err(|_| anyhow::anyhow!("服务图片回执 Base64 无效。")),
+            (None, Some(address)) => self.download(address),
+            _ => bail!("图片回执须包含一项 Base64 或结果地址。"),
+        }
+    }
+
+    fn download(&self, address: &str) -> Result<Vec<u8>> {
+        let url = Url::parse(address).map_err(|_| anyhow::anyhow!("结果地址无效。"))?;
+        validate_web_url(&url)?;
+        let response = self
+            .client
+            .get(url)
+            .send()
+            .map_err(|_| anyhow::anyhow!("结果下载失败，请核对服务回执。"))?;
+        ensure!(
+            response.status().is_success(),
+            "结果下载返回 HTTP {}。",
+            response.status().as_u16()
+        );
+        const LIMIT: u64 = 64 * 1024 * 1024;
+        let mut bytes = Vec::new();
+        response
+            .take(LIMIT + 1)
+            .read_to_end(&mut bytes)
+            .map_err(|_| anyhow::anyhow!("无法读取下载的图片。"))?;
+        ensure!(bytes.len() as u64 <= LIMIT, "下载结果超过 64 MiB。");
+        Ok(bytes)
     }
 }
 
@@ -350,7 +321,8 @@ struct ImageResponse {
 
 #[derive(Deserialize)]
 struct EncodedImage {
-    b64_json: String,
+    b64_json: Option<String>,
+    url: Option<String>,
 }
 
 #[cfg(test)]
@@ -386,8 +358,6 @@ mod tests {
 
     #[test]
     fn network_defaults_and_explicit_proxy_route() -> Result<()> {
-        assert_eq!(Provider::Ark.network(), Network::Direct);
-        assert_eq!(Provider::Kimiarena.network(), Network::Proxy);
         assert!(build_client(Network::Proxy, 5, || None).is_err());
         let (origin, direct) = local_response()?;
         let client = build_client(Network::Direct, 5, || {

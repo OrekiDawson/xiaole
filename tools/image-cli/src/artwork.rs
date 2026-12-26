@@ -4,12 +4,16 @@ use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result, bail, ensure};
+use base64::{Engine as _, engine::general_purpose::STANDARD};
 use chrono::Utc;
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use sha2::{Digest, Sha256};
 use tempfile::NamedTempFile;
 
-use crate::{Quality, Scope, service::Provider};
+use crate::cache::{Cache, digest as sha256};
+use crate::prompt::Templates;
+use crate::provider::{Encoding, RequestSpec};
+use crate::{Scope, Task};
 
 const BASELINE_PATH: &str = "角色原画/小乐全身正式原画.png";
 const BASELINE_SHA256: &str = "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb";
@@ -23,16 +27,20 @@ pub enum Role {
     Prop,
     Device,
     Pose,
+    Wardrobe,
+    Cast,
 }
 
 impl Role {
-    fn labels(self) -> (&'static str, &'static str) {
+    pub fn labels(self) -> (&'static str, &'static str) {
         match self {
             Self::Identity => ("identity", "唯一正式角色身份与绘本画风基准"),
             Self::Edit => ("edit", "局部编辑目标"),
             Self::Prop => ("prop", "道具结构参考"),
             Self::Device => ("device", "真实设备参考"),
             Self::Pose => ("pose", "姿态与构图参考"),
+            Self::Wardrobe => ("wardrobe", "服装款式与配色参考"),
+            Self::Cast => ("cast", "固定配角正式参考"),
         }
     }
 }
@@ -40,6 +48,19 @@ impl Role {
 pub struct Reference {
     pub role: Role,
     path: PathBuf,
+    asset: Option<Asset>,
+}
+
+#[derive(Deserialize, Serialize)]
+struct Asset {
+    id: String,
+    path: PathBuf,
+    sha256: String,
+}
+
+#[derive(Deserialize)]
+struct Manifest {
+    assets: Vec<Asset>,
 }
 
 impl Reference {
@@ -50,16 +71,61 @@ impl Reference {
             "prop" => Role::Prop,
             "device" => Role::Device,
             "pose" => Role::Pose,
-            _ => bail!("参考图用途应为 edit、prop、device 或 pose。"),
+            "wardrobe" => Role::Wardrobe,
+            "cast" => Role::Cast,
+            _ => bail!("参考图用途应为 edit、prop、device、pose、wardrobe 或 cast。"),
         };
         ensure!(!path.is_empty(), "参考图路径为空。");
         Ok(Self {
             role,
             path: inputs.join(path),
+            asset: None,
         })
     }
 
-    fn read(&self, root: &Path) -> Result<ReferenceImage> {
+    pub fn wardrobe(root: &Path, style: &str, cache: &Cache) -> Result<Self> {
+        let registry = fs::read(root.join("tools/image-cli/wardrobe.json"))
+            .context("无法读取正式衣柜编号登记。")?;
+        let manifest =
+            fs::read(root.join("美术资产清单.json")).context("无法读取美术资产清单。")?;
+        let key = sha256(&serde_json::to_vec(&(
+            style,
+            sha256(&registry),
+            sha256(&manifest),
+        ))?);
+        let asset = if let Some(asset) = cache
+            .read("index", &key)
+            .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+        {
+            asset
+        } else {
+            let styles: std::collections::HashMap<String, String> =
+                serde_json::from_slice(&registry).context("正式衣柜编号登记无效。")?;
+            let id = styles
+                .get(style)
+                .context("该款式尚无可调用的正式衣柜参考，请查衣柜登记。")?;
+            let data: Manifest = serde_json::from_slice(&manifest).context("美术资产清单无效。")?;
+            let mut assets = data.assets.into_iter().filter(|asset| asset.id == *id);
+            let asset = assets.next().context("衣柜参考资产未登记。")?;
+            ensure!(assets.next().is_none(), "衣柜参考资产编号重复。");
+            cache.memo("index", &key, &serde_json::to_vec(&asset)?);
+            asset
+        };
+        ensure!(
+            asset
+                .path
+                .components()
+                .all(|part| matches!(part, std::path::Component::Normal(_))),
+            "衣柜参考须使用仓库内路径。"
+        );
+        Ok(Self {
+            role: Role::Wardrobe,
+            path: root.join(&asset.path),
+            asset: Some(asset),
+        })
+    }
+
+    fn read(&self, root: &Path, cache: &Cache, base64: bool) -> Result<ReferenceImage> {
         let path = self.path.canonicalize().context("无法打开参考图。")?;
         let mut bytes = Vec::new();
         File::open(&path)?
@@ -90,6 +156,13 @@ impl Reference {
             let segments: Vec<_> = relative.iter().map(|part| part.to_string_lossy()).collect();
             record["repo_path"] = json!(segments.join("/"));
         }
+        if let Some(asset) = &self.asset {
+            ensure!(
+                path.starts_with(root) && digest == asset.sha256,
+                "衣柜参考图与资产清单校验值不符。"
+            );
+            record["asset_id"] = json!(asset.id);
+        }
         if self.role == Role::Identity {
             ensure!(
                 digest == BASELINE_SHA256,
@@ -103,7 +176,28 @@ impl Reference {
                 "正式角色原画应由角色模式自动加入。"
             );
         }
+        if self.role == Role::Identity {
+            let key = sha256(&serde_json::to_vec(&(BASELINE_PATH, BASELINE_SHA256))?);
+            if cache.read("index", &key).is_none() {
+                cache.memo("index", &key, &serde_json::to_vec(&record)?);
+            }
+        }
+        let data_url = if base64 {
+            if let Some(value) = cache
+                .read("reference", &digest)
+                .and_then(|bytes| String::from_utf8(bytes).ok())
+            {
+                value
+            } else {
+                let value = format!("data:{mime};base64,{}", STANDARD.encode(&bytes));
+                cache.memo("reference", &digest, value.as_bytes());
+                value
+            }
+        } else {
+            String::new()
+        };
         Ok(ReferenceImage {
+            data_url,
             bytes,
             name,
             mime,
@@ -114,6 +208,7 @@ impl Reference {
 }
 
 pub struct ReferenceImage {
+    pub data_url: String,
     pub bytes: Vec<u8>,
     pub name: String,
     pub mime: &'static str,
@@ -123,21 +218,18 @@ pub struct ReferenceImage {
 
 pub struct Prepared {
     scope: Scope,
-    pub provider: Provider,
-    pub quality: Quality,
+    pub spec: RequestSpec,
     pub prompt: String,
     pub references: Vec<ReferenceImage>,
-    pub key_name: Option<&'static str>,
+    pub cache_key: String,
+    template_version: String,
 }
 
 impl Prepared {
     pub fn fields(&self) -> Value {
-        match self.provider {
-            Provider::Ark => json!({ "model": self.provider.model(), "prompt": self.prompt,
-                "size": "2K", "response_format": "b64_json", "output_format": "png" }),
-            Provider::Kimiarena => json!({ "model": self.provider.model(), "prompt": self.prompt,
-                "size": "auto", "quality": self.quality.label(), "n": 1, "output_format": "png" }),
-        }
+        let mut fields = self.spec.fields.clone();
+        fields["prompt"] = json!(self.prompt);
+        fields
     }
 }
 
@@ -152,15 +244,15 @@ fn has_instruction(prompt: &str, label: &str) -> bool {
 
 pub fn prepare(
     root: &Path,
-    scope: Scope,
-    provider: Provider,
-    quality: Quality,
+    task: &Task,
+    spec: RequestSpec,
     text: &str,
     mut references: Vec<Reference>,
-    key_name: Option<&'static str>,
+    templates: &Templates,
+    cache: &Cache,
 ) -> Result<Prepared> {
     let text = text.trim_start_matches('\u{feff}').trim();
-    let character = scope == Scope::Character;
+    let character = task.scope == Scope::Character;
     ensure!(!text.is_empty(), "提示词不能为空。");
     ensure!(
         references.len() + usize::from(character) <= MAX_REFERENCES,
@@ -170,19 +262,25 @@ pub fn prepare(
         .iter()
         .filter(|reference| reference.role == Role::Edit)
         .count();
-    ensure!(edits <= 1, "每次只允许指定一张局部编辑目标。");
-    if provider == Provider::Kimiarena {
-        ensure!(edits == 1, "KimiArena 精修必须指定一张 edit= 编辑目标。");
+    ensure!(edits <= 1, "每次只允许指定一张编辑目标。");
+    if spec.provider == "kimiarena"
+        && matches!(spec.encoding, Encoding::Multipart { .. })
+        && character
+    {
         ensure!(
-            !character || references.iter().any(|item| item.role == Role::Prop),
-            "KimiArena 角色精修须同时提交 prop= 道具设计参考。"
+            references
+                .iter()
+                .any(|item| matches!(item.role, Role::Prop | Role::Wardrobe)),
+            "历史 KimiArena 角色精修须同时提交道具或服装设计参考。"
+        );
+    }
+    if character || edits > 0 {
+        ensure!(
+            has_instruction(text, "改动") && has_instruction(text, "保留"),
+            "角色及编辑任务的提示词须写明‘改动：…’和‘保留：…’。"
         );
     }
     if character {
-        ensure!(
-            has_instruction(text, "改动") && has_instruction(text, "保留"),
-            "角色提示词须写明‘改动：…’和‘保留：…’。"
-        );
         let path = root.join(BASELINE_PATH);
         ensure!(path.is_file(), "缺少正式原画 HEAD-ARK55-01。");
         references.insert(
@@ -190,28 +288,18 @@ pub fn prepare(
             Reference {
                 role: Role::Identity,
                 path,
+                asset: None,
             },
         );
     }
-    if provider == Provider::Kimiarena {
+    let base64 = !matches!(spec.encoding, Encoding::Multipart { .. });
+    if !base64 {
         references.sort_by_key(|reference| reference.role != Role::Edit);
     }
-    let mut guide: Vec<_> = references
-        .iter()
-        .enumerate()
-        .map(|(index, reference)| format!("图 {}：{}。", index + 1, reference.role.labels().1))
-        .collect();
-    if let Some(index) = references
-        .iter()
-        .position(|reference| reference.role == Role::Identity)
-    {
-        guide.push(format!("小乐的容貌、头部与身体比例及绘本式童稚感只以图 {} 为准；其他图不得改变角色身份。角色实际 11 岁，赤足 145 cm。身体与认知符合 11 岁儿童，面部观感约 7～8 岁，服饰采用约 5～7 岁童趣审美，按 145 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。", index + 1));
-    } else {
-        guide.push("只制作独立道具、背景或其他原创素材，画面中不出现小乐。".into());
-    }
+    let prompt = templates.compose(task, text, &references, Some(cache))?;
     let references = references
         .iter()
-        .map(|reference| reference.read(root))
+        .map(|reference| reference.read(root, cache, base64))
         .collect::<Result<Vec<_>>>()?;
     let mut seen = HashSet::new();
     ensure!(
@@ -220,22 +308,36 @@ pub fn prepare(
             .all(|reference| seen.insert(&reference.digest)),
         "参考图内容重复。"
     );
-    let prompt = format!("{}\n\n{text}", guide.join("\n"));
+    let encoding = match &spec.encoding {
+        Encoding::Ark => "ark",
+        Encoding::Json { reference_field } => reference_field.as_deref().unwrap_or("json"),
+        Encoding::Multipart { image_field } => *image_field,
+    };
+    let inputs: Vec<_> = references
+        .iter()
+        .map(|reference| &reference.digest)
+        .collect();
+    let cache_key = sha256(&serde_json::to_vec(&json!([
+        "request-v1",
+        spec.provider,
+        spec.endpoint.as_str(),
+        encoding,
+        spec.fields,
+        prompt,
+        inputs,
+        templates.version
+    ]))?);
     Ok(Prepared {
-        scope,
-        provider,
-        quality,
+        scope: task.scope,
+        spec,
         prompt,
         references,
-        key_name,
+        cache_key,
+        template_version: templates.version.clone(),
     })
 }
 
-fn sha256(data: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(data))
-}
-
-fn png_dimensions(data: &[u8]) -> Result<(u32, u32)> {
+pub fn png_dimensions(data: &[u8]) -> Result<(u32, u32)> {
     ensure!(
         data.len() >= 33
             && data.starts_with(b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR")
@@ -249,30 +351,6 @@ fn png_dimensions(data: &[u8]) -> Result<(u32, u32)> {
         "返回的 PNG 尺寸无效。"
     );
     Ok((width, height))
-}
-
-pub struct OutputLock(PathBuf);
-
-impl OutputLock {
-    pub fn acquire(output: &Path) -> Result<Self> {
-        fs::create_dir_all(output)?;
-        let path = output.join(".生成占用");
-        match fs::create_dir(&path) {
-            Ok(()) => Ok(Self(path)),
-            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
-                bail!("输出目录已有生成任务，或上次中断尚待核实。")
-            }
-            Err(error) => Err(error).context("无法占用输出目录。"),
-        }
-    }
-}
-
-impl Drop for OutputLock {
-    fn drop(&mut self) {
-        if let Err(error) = fs::remove_dir(&self.0) {
-            eprintln!("无法释放输出目录占用：{error}");
-        }
-    }
 }
 
 pub struct Output {
@@ -306,7 +384,7 @@ impl Output {
         })
     }
 
-    fn path(&self, ext: &str) -> PathBuf {
+    pub fn path(&self, ext: &str) -> PathBuf {
         self.dir.join(format!("{}.{ext}", self.name))
     }
 
@@ -321,7 +399,11 @@ impl Output {
         Ok(())
     }
 
-    pub fn submit(&self, job: &Prepared, generate: impl FnOnce() -> Result<Vec<u8>>) -> Result<()> {
+    pub fn submit(
+        &self,
+        job: &Prepared,
+        generate: impl FnOnce() -> Result<(Vec<u8>, bool)>,
+    ) -> Result<()> {
         fs::create_dir_all(&self.dir)?;
         self.check_unused()?;
         let attempt = self.path("attempt");
@@ -334,19 +416,20 @@ impl Output {
         writeln!(
             marker,
             "准备提交 {}。如未生成完整交付，请先核对服务回执。",
-            job.provider.model()
+            job.spec.model
         )?;
         marker.sync_all()?;
         drop(marker);
-        let bytes = generate()?;
+        let (bytes, cache_hit) = generate()?;
         let (width, height) = png_dimensions(&bytes)?;
         let record = json!({
             "schema": 1,
             "created_at_utc": Utc::now().to_rfc3339(),
             "scope": job.scope.label(),
             "sdk": { "name": "xiaole-image", "version": env!("CARGO_PKG_VERSION") },
-            "provider": job.provider.label(),
-            "endpoint": job.provider.endpoint_path(),
+            "provider": job.spec.provider,
+            "endpoint": job.spec.endpoint.path(),
+            "cache": {"key": job.cache_key, "hit": cache_hit, "template_version": job.template_version},
             "request": job.fields(),
             "references": job.references.iter().map(|reference| &reference.record).collect::<Vec<_>>(),
             "output": { "filename": format!("{}.png", self.name), "bytes": bytes.len(),
@@ -366,66 +449,15 @@ impl Output {
             .persist_noclobber(self.path("png"))
             .context("无法保存生成原图。")?;
         fs::remove_file(attempt)?;
+        let status = if cache_hit {
+            "缓存命中，已复用"
+        } else {
+            "已保存"
+        };
         println!(
-            "已保存 {width}×{height} PNG 与生成记录 · {}",
+            "{status} {width}×{height} PNG 与生成记录 · {}",
             self.path("png").display()
         );
-        Ok(())
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn output_directory_lock_spans_different_job_names_and_releases() -> Result<()> {
-        let dir = tempfile::tempdir()?;
-        let first = Output::new(dir.path(), "first")?;
-        let second = Output::new(dir.path(), "second")?;
-        first.check_unused()?;
-        second.check_unused()?;
-        let lock = OutputLock::acquire(dir.path())?;
-        assert!(OutputLock::acquire(dir.path()).is_err());
-        drop(lock);
-        assert!(OutputLock::acquire(dir.path()).is_ok());
-        Ok(())
-    }
-
-    #[test]
-    fn character_guidance_preserves_identity_with_multiple_references() -> Result<()> {
-        let dir = tempfile::tempdir()?;
-        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../..")
-            .canonicalize()?;
-        let asset = dir.path().join("pose.png");
-        fs::write(&asset, b"\x89PNG\r\n\x1a\nfixture")?;
-        let target = dir.path().join("target.png");
-        fs::write(&target, b"\x89PNG\r\n\x1a\nediting fixture")?;
-        let refs = vec![
-            Reference {
-                role: Role::Prop,
-                path: asset,
-            },
-            Reference {
-                role: Role::Edit,
-                path: target,
-            },
-        ];
-        let job = prepare(
-            &root,
-            Scope::Character,
-            Provider::Kimiarena,
-            Quality::Low,
-            "改动：衣褶。\n保留：原有发型。",
-            refs,
-            None,
-        )?;
-        assert_eq!(job.references[0].record["role"], "edit");
-        assert_eq!(job.references[1].record["role"], "identity");
-        assert_eq!(job.references[2].record["role"], "prop");
-        assert!(job.prompt.contains("只以图 2 为准；其他图不得改变角色身份"));
-        assert!(job.prompt.contains("不要求重新定龄或重画"));
         Ok(())
     }
 }

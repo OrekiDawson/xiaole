@@ -1,30 +1,63 @@
 mod artwork;
+mod cache;
+mod prompt;
+mod provider;
 mod service;
 
-use std::collections::HashSet;
-use std::fs;
-use std::path::{Path, PathBuf};
-
 use anyhow::{Context, Result, bail, ensure};
+use artwork::{Output, Prepared, Reference, Role};
+use cache::{Cache, CacheAction};
 use clap::{Args, Parser, Subcommand, ValueEnum};
+use prompt::*;
+use provider::Providers;
 use serde::Deserialize;
+use std::{
+    collections::HashSet,
+    fs,
+    num::NonZeroU16,
+    path::{Path, PathBuf},
+    process::ExitCode,
+};
 
-use artwork::{Output, OutputLock, Prepared, Reference};
-use service::Provider;
+const HELP: &str = "{about-with-newline}\n用法：{usage}\n\n{all-args}{after-help}";
+const MANUAL: &str = include_str!("../help.txt");
+const TASK_HELP: &str =
+    "用 --print-prompt 离线查看完整提示词。参数组合及双平台示例见 xiaole-image --help。";
 
 #[derive(Parser)]
-#[command(version, about = "小乐的 Seedream 与 GPT Image 生图工具")]
+#[command(version, about = "小乐绘本的统一生图与精修工具", help_template = HELP, after_long_help = MANUAL, disable_help_subcommand = true, disable_help_flag = true)]
 struct Cli {
-    /// 小乐仓库根目录。默认从当前目录向上查找。
+    /// 显示完整的简体中文帮助。
+    #[arg(short = 'h', long, global = true, action = clap::ArgAction::HelpLong)]
+    help: Option<bool>,
+    /// 仓库根目录，默认从当前目录向上查找。
     #[arg(long, global = true)]
     repo: Option<PathBuf>,
-    /// 本次输出目录。默认为仓库内 tmp/seedream。
+    /// 输出目录，默认仓库内 tmp/seedream。
     #[arg(long, global = true)]
     output: Option<PathBuf>,
-    /// 提交真实请求。省略时只执行本地预检。
+    /// 本机 Provider JSON，默认系统配置目录下的 xiaole-image/providers.json。
     #[arg(long, global = true)]
+    config: Option<PathBuf>,
+    /// 覆盖 Provider 名称。
+    #[arg(long, global = true)]
+    provider: Option<String>,
+    /// 覆盖模型别名或方舟模型 ID。
+    #[arg(long, global = true)]
+    model: Option<String>,
+    /// 指定本机缓存目录。
+    #[arg(long, global = true)]
+    cache_dir: Option<PathBuf>,
+    /// 提交真实请求或复用完整结果，省略时只预检。
+    #[arg(long, global = true, conflicts_with = "print_prompt")]
     execute: bool,
-    /// 临时覆盖渠道默认网络策略。
+    /// 离线输出实际完整提示词，与 --execute 互斥。
+    #[arg(long, global = true)]
+    print_prompt: bool,
+    /// 生成新候选，仍受待核实保护。
+    #[arg(long, global = true, requires = "execute")]
+    no_cache: bool,
+    /// 覆盖网络策略，direct 直连，proxy 用本机代理。
     #[arg(long, global = true, value_enum)]
     network: Option<service::Network>,
     #[command(subcommand)]
@@ -33,14 +66,24 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// 文生图或带参考图的 Seedream 生成。
+    /// 生成单张原图，默认使用原生 Seedream。
+    #[command(help_template = HELP, after_long_help = TASK_HELP)]
     Generate(Task),
-    /// 使用 edit= 指定原图，默认走 Seedream。
+    /// 编辑已有原图，须提供 edit=。
+    #[command(help_template = HELP, after_long_help = TASK_HELP)]
     Edit(Task),
-    /// 局部精修，默认走 KimiArena GPT Image。
+    /// 精修已有原图，须提供 edit=。
+    #[command(help_template = HELP, after_long_help = TASK_HELP)]
     Refine(Task),
-    /// 预检 JSON 任务，按文件中的顺序逐项提交。
+    /// 读 UTF-8 JSON 任务数组，按清单顺序处理。
+    #[command(help_template = HELP, after_long_help = "每项填写 action（generate、edit 或 refine）及该子命令的字段。路径相对清单目录。完整说明见 xiaole-image --help。")]
     Batch { manifest: PathBuf },
+    /// 查看、列出或清理本机缓存。
+    #[command(help_template = HELP, after_long_help = "清理保留创作交付及待核实计费记录。用 --cache-dir 指定位置。")]
+    Cache {
+        #[command(subcommand)]
+        action: CacheAction,
+    },
 }
 
 #[derive(Clone, Copy, Deserialize)]
@@ -67,61 +110,92 @@ impl Scope {
     }
 }
 
-#[derive(Clone, Copy, Default, ValueEnum, Deserialize)]
-#[serde(rename_all = "kebab-case")]
-enum Quality {
-    #[default]
-    Low,
-    Medium,
-    High,
-}
-
-impl Quality {
-    fn label(self) -> &'static str {
-        match self {
-            Self::Low => "low",
-            Self::Medium => "medium",
-            Self::High => "high",
-        }
-    }
-}
-
 #[derive(Args, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct Task {
     /// UTF-8 提示词文件。
     #[arg(long)]
     prompt: PathBuf,
-    /// 新文件名，不含路径或扩展名。
+    /// 新文件名，不含路径、空格或扩展名。
     #[arg(long)]
     name: String,
-    /// character 自动加入正式原画。assets 用于独立素材。
+    /// character 加入正式原画，assets 用于独立素材。
     #[arg(long, value_enum)]
     scope: Scope,
-    /// edit、prop、device 或 pose，用 用途=路径 登记，可重复。
-    #[arg(long = "reference", value_name = "用途=路径")]
-    #[serde(default, rename = "references")]
-    references: Vec<String>,
-    /// 选择现有授权渠道。
+    /// 儿童场景 children 或普通场景 ordinary，角色任务必填。
     #[arg(long, value_enum)]
-    provider: Option<Provider>,
-    /// KimiArena 编辑质量。
-    #[arg(long, value_enum, default_value = "low")]
+    scene: Option<Scene>,
+    /// 覆盖默认视觉身高，单位为厘米，使用正整数。
+    #[arg(long)]
+    visual_height: Option<NonZeroU16>,
+    /// 创作类型，可选绘本、姿态、服装及独立素材类型。
+    #[arg(long, value_enum)]
+    creation: Option<Creation>,
+    /// 季节，省略时沿用任务正文。
+    #[arg(long, value_enum)]
+    season: Option<Season>,
+    /// 具体地点，填写单行文字。
+    #[arg(long)]
+    location: Option<String>,
+    /// 时段，省略时沿用任务正文。
+    #[arg(long, value_enum)]
+    time_of_day: Option<TimeOfDay>,
+    /// 正式衣柜款式编号，与 wardrobe= 手动参考择一。
+    #[arg(long)]
+    wardrobe_id: Option<String>,
+    /// 人物活动，可重复。
+    #[arg(long = "activity", value_enum)]
     #[serde(default)]
-    quality: Quality,
-    /// 使用进程已有的 KimiArena 渠道令牌。
+    activities: Vec<Activity>,
+    /// 表情，省略时沿用任务正文。
+    #[arg(long, value_enum)]
+    expression: Option<Expression>,
+    /// 景别，省略时沿用任务正文。
+    #[arg(long, value_enum)]
+    shot: Option<Shot>,
+    /// 配饰，可重复。佩戴及摘下手表互斥。
+    #[arg(long = "accessory", value_enum)]
+    #[serde(default)]
+    accessories: Vec<Accessory>,
+    /// 固定配角、群众演员或两者同场。
+    #[arg(long, value_enum)]
+    cast: Option<Cast>,
+    /// 固定同学或家庭成员名称，可重复填写。
+    #[arg(long = "fixed-character")]
+    #[serde(default)]
+    fixed_characters: Vec<String>,
+    /// 场景、纸面或透明层画法。透明需实看核验。
+    #[arg(long, value_enum)]
+    background: Option<Background>,
+    /// 编辑范围，带 edit= 时默认 local。
+    #[arg(long, value_enum)]
+    edit_mode: Option<EditMode>,
+    /// 用途=路径，可重复。用途为 edit、prop、device、pose、wardrobe 或 cast。
+    #[arg(long = "reference", value_name = "用途=路径")]
+    #[serde(default)]
+    references: Vec<String>,
+    #[arg(skip)]
+    provider: Option<String>,
+    #[arg(skip)]
+    model: Option<String>,
+    /// 图像尺寸按模型配置，原生方舟可用 2K（默认）或 3K。
+    #[arg(long)]
+    size: Option<String>,
+    /// 图像质量及默认值按兼容模型配置，原生方舟省略。
+    #[arg(long)]
+    quality: Option<String>,
+    /// 历史 KimiArena 入口使用 DSH_TUI_CODEX_CHANNEL_TOKEN。
     #[arg(long, conflicts_with = "use_kimiarena_env")]
     #[serde(default)]
     use_active_kimiarena_channel: bool,
-    /// 使用本机的 KIMIARENA_API_KEY。
+    /// 历史 KimiArena 入口使用 KIMIARENA_API_KEY（默认）。
     #[arg(long)]
     #[serde(default)]
     use_kimiarena_env: bool,
 }
 
-#[derive(Deserialize)]
 struct Entry {
     action: Action,
-    #[serde(flatten)]
     task: Task,
     network: Option<service::Network>,
 }
@@ -142,69 +216,103 @@ fn locate_repo(explicit: Option<&Path>, cwd: &Path) -> Result<PathBuf> {
     repo.canonicalize().context("无法打开仓库。")
 }
 
+fn manifest_entries(path: &Path) -> Result<Vec<Entry>> {
+    let text = fs::read_to_string(path).context("无法读取批量任务文件。")?;
+    let rows: Vec<serde_json::Map<String, serde_json::Value>> =
+        serde_json::from_str(text.trim_start_matches('\u{feff}'))
+            .map_err(|error| anyhow::anyhow!("批量任务 JSON 无效（第 {} 行）。", error.line()))?;
+    ensure!(!rows.is_empty(), "批量任务不能为空。");
+    rows.into_iter()
+        .enumerate()
+        .map(|(index, mut row)| {
+            let action = row
+                .remove("action")
+                .and_then(|value| serde_json::from_value(value).ok())
+                .with_context(|| format!("批量任务第 {} 项须指定有效 action。", index + 1))?;
+            let network = serde_json::from_value(row.remove("network").unwrap_or_default())
+                .map_err(|_| anyhow::anyhow!("批量任务第 {} 项的网络策略无效。", index + 1))?;
+            let task = serde_json::from_value(serde_json::Value::Object(row)).map_err(|_| {
+                anyhow::anyhow!(
+                    "批量任务第 {} 项的字段未知、缺失或取值无效，请查子命令帮助。",
+                    index + 1
+                )
+            })?;
+            Ok(Entry {
+                action,
+                task,
+                network,
+            })
+        })
+        .collect()
+}
+
 fn preflight(
-    entry: Entry,
+    entry: &Entry,
     root: &Path,
     inputs: &Path,
     out: &Path,
-) -> Result<(Prepared, Output, Option<service::Network>)> {
-    let task = entry.task;
-    let provider = task.provider.unwrap_or(match entry.action {
-        Action::Generate | Action::Edit => Provider::Ark,
-        Action::Refine => Provider::Kimiarena,
-    });
-    ensure!(
-        !matches!(
-            (entry.action, provider),
-            (Action::Generate, Provider::Kimiarena)
-        ),
-        "现有 GPT Image 渠道用于编辑。请使用 edit 或 refine。"
-    );
-    ensure!(
-        !(task.use_active_kimiarena_channel && task.use_kimiarena_env),
-        "KimiArena 凭据来源只能选一种。"
-    );
-    let key_name = match (task.use_active_kimiarena_channel, task.use_kimiarena_env) {
-        (true, _) => Some("DSH_TUI_CODEX_CHANNEL_TOKEN"),
-        (_, true) => Some("KIMIARENA_API_KEY"),
-        _ => None,
-    };
-    ensure!(
-        provider == Provider::Kimiarena || key_name.is_none(),
-        "KimiArena 凭据参数只用于 KimiArena。"
-    );
-    let out = Output::new(out, &task.name)?;
-    out.check_unused()?;
-    let prompt =
-        fs::read_to_string(inputs.join(&task.prompt)).context("无法读取 UTF-8 提示词。")?;
-    let references = task
+    providers: &Providers,
+    templates: &Templates,
+    cache: &Cache,
+) -> Result<(Prepared, Output)> {
+    let task = &entry.task;
+    let output = Output::new(out, &task.name)?;
+    output.check_unused()?;
+    let text = fs::read_to_string(inputs.join(&task.prompt)).context("无法读取 UTF-8 提示词。")?;
+    let mut references = task
         .references
         .iter()
         .map(|reference| Reference::parse(reference, inputs))
         .collect::<Result<Vec<_>>>()?;
-    let has_edit = references
+    if let Some(id) = &task.wardrobe_id {
+        ensure!(
+            task.scope == Scope::Character
+                && !references
+                    .iter()
+                    .any(|reference| reference.role == Role::Wardrobe),
+            "--wardrobe-id 仅用于角色，并与 wardrobe= 参考互斥。"
+        );
+        references.push(Reference::wardrobe(root, id, cache)?);
+    }
+    let editing = references
         .iter()
-        .any(|reference| reference.role == artwork::Role::Edit);
-    if matches!(entry.action, Action::Edit | Action::Refine) && !has_edit {
+        .any(|reference| reference.role == Role::Edit);
+    if matches!(entry.action, Action::Edit | Action::Refine) && !editing {
         bail!("编辑及精修须用 edit= 指定目标图。");
     }
-    let request = artwork::prepare(
-        root,
-        task.scope,
-        provider,
-        task.quality,
-        &prompt,
-        references,
-        key_name,
+    let default_provider = if matches!(entry.action, Action::Refine) {
+        "kimiarena"
+    } else {
+        "ark"
+    };
+    let spec = providers.resolve(
+        task,
+        default_provider,
+        editing,
+        references.len() + usize::from(task.scope == Scope::Character),
     )?;
-    Ok((request, out, entry.network))
+    let request = artwork::prepare(root, task, spec, &text, references, templates, cache)?;
+    Ok((request, output))
 }
 
 fn run(cli: Cli) -> Result<()> {
+    let cache = Cache::new(cli.cache_dir)?;
+    let command = match cli.command {
+        Command::Cache { action } => {
+            ensure!(
+                !(cli.execute || cli.print_prompt),
+                "缓存管理不使用 --execute 或 --print-prompt。"
+            );
+            return cache.manage(action);
+        }
+        command => command,
+    };
     let cwd = std::env::current_dir().context("无法打开当前目录。")?;
     let root = locate_repo(cli.repo.as_deref(), &cwd)?;
     let output = cli.output.unwrap_or_else(|| root.join("tmp/seedream"));
-    let (entries, inputs) = match cli.command {
+    let providers = Providers::load(cli.config.as_deref())?;
+    let templates = Templates::load(&root)?;
+    let (mut entries, inputs) = match command {
         Command::Generate(task) => (
             vec![Entry {
                 action: Action::Generate,
@@ -231,62 +339,138 @@ fn run(cli: Cli) -> Result<()> {
         ),
         Command::Batch { manifest } => {
             let manifest = manifest.canonicalize().context("找不到批量任务文件。")?;
-            let contents = fs::read_to_string(&manifest).context("无法读取批量任务文件。")?;
-            let entries: Vec<Entry> = serde_json::from_str(contents.trim_start_matches('\u{feff}'))
-                .map_err(|error| {
-                    anyhow::anyhow!("批量任务 JSON 无效（第 {} 行）。", error.line())
-                })?;
-            ensure!(!entries.is_empty(), "批量任务不能为空。");
             (
-                entries,
-                manifest
-                    .parent()
-                    .context("批量任务文件缺少目录。")?
-                    .to_path_buf(),
+                manifest_entries(&manifest)?,
+                manifest.parent().context("清单缺少目录。")?.to_path_buf(),
             )
         }
+        Command::Cache { .. } => unreachable!(),
     };
     let mut names = HashSet::new();
-    for entry in &entries {
+    for entry in &mut entries {
         ensure!(
             names.insert(entry.task.name.to_ascii_lowercase()),
             "批次内有重复输出名。"
         );
+        if let Some(value) = &cli.provider {
+            entry.task.provider = Some(value.clone());
+        }
+        if let Some(value) = &cli.model {
+            entry.task.model = Some(value.clone());
+        }
     }
     let jobs = entries
-        .into_iter()
-        .map(|entry| preflight(entry, &root, &inputs, &output))
+        .iter()
+        .map(|entry| {
+            preflight(
+                entry, &root, &inputs, &output, &providers, &templates, &cache,
+            )
+        })
         .collect::<Result<Vec<_>>>()?;
     if !cli.execute {
-        for (request, out, _) in jobs {
-            println!(
-                "预检通过 {} · {} · {} 张参考图",
-                out.name,
-                request.provider.model(),
-                request.references.len()
-            );
+        let multiple = jobs.len() > 1;
+        for (request, out) in jobs {
+            if cli.print_prompt {
+                if multiple {
+                    println!("\n=== {} ===", out.name);
+                }
+                println!("{}", request.prompt);
+            } else {
+                println!(
+                    "预检通过 {} · {} · {} 张参考图",
+                    out.name,
+                    request.spec.model,
+                    request.references.len()
+                );
+            }
         }
         return Ok(());
     }
-    // 整批先校验授权配置，之后才开始计量调用。
+    // 计量前检查网络及凭据，已有完整结果时可离线复用。
     let connections = jobs
         .iter()
-        .map(|(job, _, network)| service::connect(job, cli.network.or(*network)))
+        .zip(&entries)
+        .map(|((job, _), entry)| {
+            if !cli.no_cache && cache.result(&job.cache_key).is_some() {
+                Ok(None)
+            } else {
+                Ok(Some(service::connect(job, cli.network.or(entry.network))?))
+            }
+        })
         .collect::<Result<Vec<_>>>()?;
-    let _output_lock = OutputLock::acquire(&output)?;
-    for ((request, out, _), connection) in jobs.into_iter().zip(connections) {
-        out.submit(&request, || connection.generate(&request))
-            .with_context(|| format!("任务 {} 未完成，后续任务未提交。", out.name))?;
+    for ((job, out), connection) in jobs.into_iter().zip(connections) {
+        let request = cache.request(&job.cache_key)?;
+        if let Some(connection) = connection {
+            out.submit(&job, || {
+                request.get_or_generate(cli.no_cache, &out.path("attempt"), || {
+                    connection.generate(&job)
+                })
+            })?;
+        } else {
+            let bytes = cache
+                .result(&job.cache_key)
+                .context("缓存已被清理，请重新预检后运行。")?;
+            out.submit(&job, || Ok((bytes, true)))?;
+        }
     }
     Ok(())
 }
 
-fn main() -> std::process::ExitCode {
-    match run(Cli::parse()) {
-        Ok(()) => std::process::ExitCode::SUCCESS,
+fn main() -> ExitCode {
+    let mut args: Vec<_> = std::env::args_os().collect();
+    if cfg!(windows) {
+        for arg in args.iter_mut().skip(1) {
+            if arg == "/h" {
+                *arg = "--help".into();
+            }
+        }
+    }
+    if args.len() == 1 {
+        args.push("--help".into());
+    }
+    let result = match Cli::try_parse_from(args) {
+        Ok(cli) => run(cli),
         Err(error) => {
-            eprintln!("{error:#}");
-            std::process::ExitCode::FAILURE
+            use clap::error::{ContextKind as Kind, ErrorKind};
+            if matches!(
+                error.kind(),
+                ErrorKind::DisplayHelp | ErrorKind::DisplayVersion
+            ) {
+                let help = error
+                    .to_string()
+                    .replace("Commands:", "子命令：")
+                    .replace("Options:", "选项：")
+                    .replace("Arguments:", "参数：")
+                    .replace("Possible values:", "可选值：")
+                    .replace("possible values:", "可选值：")
+                    .replace("[default:", "[默认：")
+                    .replace("Print version", "显示版本");
+                print!("{help}");
+                return ExitCode::SUCCESS;
+            }
+            let message = match error.kind() {
+                ErrorKind::InvalidSubcommand => "子命令无效",
+                ErrorKind::UnknownArgument => "未知参数",
+                ErrorKind::MissingRequiredArgument | ErrorKind::MissingSubcommand => {
+                    "缺少必填参数或子命令"
+                }
+                ErrorKind::ArgumentConflict => "参数不能同时使用",
+                ErrorKind::InvalidValue | ErrorKind::ValueValidation => "参数取值无效",
+                _ => "命令参数有误",
+            };
+            let option = error
+                .get(Kind::InvalidArg)
+                .map(|argument| format!("（{argument}）"))
+                .unwrap_or_default();
+            eprintln!("{message}{option}。请用 --help 查看允许的参数和用法。");
+            return ExitCode::from(2);
+        }
+    };
+    match result {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("{error}");
+            ExitCode::FAILURE
         }
     }
 }
