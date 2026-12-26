@@ -1696,11 +1696,19 @@
     },
     {
       "id": "S06-POETRY-RECITATION-ART-02",
-      "path": "学习与校园/课桌前背诵古诗-02.png",
+      "path": "创作归档/学习与校园/英语与古诗课文朗读/课桌前背诵古诗-02.png",
       "bytes": 5924291,
       "sha256": "0f4d4ed40814c37aefa14ba31f039d3e5ec9aa4f9a6c9079e7e1c4817d6b294a",
-      "status": "古诗背诵静态候选",
+      "status": "历史原画，已由 03 接续",
       "note": "普通生活与成长场景。合书抬眼轻声背诵，素蓝无胸徽校服。Seedream 局部编辑回图。"
+    },
+    {
+      "id": "S06-POETRY-RECITATION-ART-03",
+      "path": "学习与校园/课桌前背诵古诗-03.png",
+      "bytes": 5256708,
+      "sha256": "d53ce755d57b4653bc296427890d34f7a55c87c19f780da4fba7845437ded303",
+      "status": "S06-R3 双机实看通过，现行原画",
+      "note": "普通学习场景，修正左后方同学及课桌朝向，保留小乐、课本及右侧同学。沿用 9f42130 已复审候选。"
     },
     {
       "id": "S06-SPEECH-AND-GAZE-POSE-01",
