@@ -137,6 +137,11 @@ fn windows_proxy() -> Option<String> {
     let settings = user
         .open_subkey(r"Software\Microsoft\Windows\CurrentVersion\Internet Settings")
         .ok()?;
+    read_windows_proxy(&settings)
+}
+
+#[cfg(windows)]
+fn read_windows_proxy(settings: &winreg::RegKey) -> Option<String> {
     if settings.get_value::<u32, _>("ProxyEnable").ok()? == 0 {
         return None;
     }
@@ -191,11 +196,15 @@ fn credential(name: &str, user_setting: impl FnOnce() -> Option<String>) -> Resu
 #[cfg(windows)]
 fn windows_user_ark_key() -> Option<String> {
     use winreg::{RegKey, enums::HKEY_CURRENT_USER};
-    RegKey::predef(HKEY_CURRENT_USER)
+    let environment = RegKey::predef(HKEY_CURRENT_USER)
         .open_subkey("Environment")
-        .ok()?
-        .get_value("ARK_API_KEY")
-        .ok()
+        .ok()?;
+    read_windows_ark_key(&environment)
+}
+
+#[cfg(windows)]
+fn read_windows_ark_key(environment: &winreg::RegKey) -> Option<String> {
+    environment.get_value("ARK_API_KEY").ok()
 }
 
 #[cfg(not(windows))]
@@ -342,4 +351,107 @@ struct ImageResponse {
 #[derive(Deserialize)]
 struct EncodedImage {
     b64_json: String,
+}
+
+#[cfg(test)]
+mod tests {
+    use std::io::{BufRead, BufReader, Write};
+    use std::net::TcpListener;
+    use std::thread;
+
+    use super::*;
+
+    fn local_response() -> Result<(std::net::SocketAddr, thread::JoinHandle<String>)> {
+        let listener = TcpListener::bind("127.0.0.1:0")?;
+        let address = listener.local_addr()?;
+        let join = thread::spawn(move || {
+            let (mut conn, _) = listener.accept().unwrap();
+            conn.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
+            let mut headers = BufReader::new(&mut conn);
+            let mut request = String::new();
+            headers.read_line(&mut request).unwrap();
+            loop {
+                let mut line = String::new();
+                if headers.read_line(&mut line).unwrap() == 0 || line == "\r\n" {
+                    break;
+                }
+            }
+            drop(headers);
+            conn.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nOK")
+                .unwrap();
+            request
+        });
+        Ok((address, join))
+    }
+
+    #[test]
+    fn network_defaults_and_explicit_proxy_route() -> Result<()> {
+        assert_eq!(Provider::Ark.network(), Network::Direct);
+        assert_eq!(Provider::Kimiarena.network(), Network::Proxy);
+        assert!(build_client(Network::Proxy, 5, || None).is_err());
+        let (origin, direct) = local_response()?;
+        let client = build_client(Network::Direct, 5, || {
+            panic!("direct must not query proxy configuration")
+        })?;
+        assert_eq!(
+            client
+                .get(format!("http://{origin}/direct"))
+                .send()?
+                .text()?,
+            "OK"
+        );
+        assert!(direct.join().unwrap().starts_with("GET /direct "));
+
+        let (proxy, via_proxy) = local_response()?;
+        let client = build_client(Network::Proxy, 5, || Some(format!("http://{proxy}")))?;
+        assert_eq!(
+            client
+                .get("http://example.invalid/via-proxy")
+                .send()?
+                .text()?,
+            "OK"
+        );
+        assert!(
+            via_proxy
+                .join()
+                .unwrap()
+                .starts_with("GET http://example.invalid/via-proxy ")
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn windows_static_proxy_syntax_supports_http_and_socks() -> Result<()> {
+        assert_eq!(
+            proxy_from_windows_settings("http=127.0.0.1:8080;https=127.0.0.1:8081").as_deref(),
+            Some("http://127.0.0.1:8081")
+        );
+        let socks = proxy_from_windows_settings("socks=127.0.0.1:1080").unwrap();
+        assert_eq!(socks, "socks5h://127.0.0.1:1080");
+        build_client(Network::Proxy, 5, || Some(socks))?;
+        Ok(())
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_registry_reads_fixture_settings_without_touching_user_configuration() -> Result<()> {
+        use winreg::{RegKey, enums::HKEY_CURRENT_USER};
+        let marker = tempfile::NamedTempFile::new()?;
+        let name = marker.path().file_name().unwrap().to_string_lossy();
+        let user = RegKey::predef(HKEY_CURRENT_USER);
+        let path = format!(r"Software\xiaole-image-tests-{name}");
+        let (fixture, _) = user.create_subkey(&path)?;
+        let data = (|| -> Result<_> {
+            fixture.set_value("ProxyEnable", &1u32)?;
+            fixture.set_value("ProxyServer", &"socks=127.0.0.1:1080")?;
+            fixture.set_value("ARK_API_KEY", &"test-registry-value")?;
+            Ok((read_windows_proxy(&fixture), read_windows_ark_key(&fixture)))
+        })();
+        drop(fixture);
+        user.delete_subkey_all(path)?;
+        let (proxy, key) = data?;
+        assert_eq!(proxy.as_deref(), Some("socks5h://127.0.0.1:1080"));
+        assert_eq!(key.as_deref(), Some("test-registry-value"));
+        Ok(())
+    }
 }

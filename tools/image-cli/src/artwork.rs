@@ -205,7 +205,7 @@ pub fn prepare(
         .iter()
         .position(|reference| reference.role == Role::Identity)
     {
-        guide.push(format!("小乐的容貌、头部与身体比例及绘本式童稚感只以图 {} 为准。角色实际 11 岁，赤足 145 cm。身体与认知符合 11 岁儿童，面部观感约 7～8 岁，服饰采用约 5～7 岁童趣审美，按 145 cm 体型合身。", index + 1));
+        guide.push(format!("小乐的容貌、头部与身体比例及绘本式童稚感只以图 {} 为准；其他图不得改变角色身份。角色实际 11 岁，赤足 145 cm。身体与认知符合 11 岁儿童，面部观感约 7～8 岁，服饰采用约 5～7 岁童趣审美，按 145 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。", index + 1));
     } else {
         guide.push("只制作独立道具、背景或其他原创素材，画面中不出现小乐。".into());
     }
@@ -249,6 +249,30 @@ fn png_dimensions(data: &[u8]) -> Result<(u32, u32)> {
         "返回的 PNG 尺寸无效。"
     );
     Ok((width, height))
+}
+
+pub struct OutputLock(PathBuf);
+
+impl OutputLock {
+    pub fn acquire(output: &Path) -> Result<Self> {
+        fs::create_dir_all(output)?;
+        let path = output.join(".生成占用");
+        match fs::create_dir(&path) {
+            Ok(()) => Ok(Self(path)),
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
+                bail!("输出目录已有生成任务，或上次中断尚待核实。")
+            }
+            Err(error) => Err(error).context("无法占用输出目录。"),
+        }
+    }
+}
+
+impl Drop for OutputLock {
+    fn drop(&mut self) {
+        if let Err(error) = fs::remove_dir(&self.0) {
+            eprintln!("无法释放输出目录占用：{error}");
+        }
+    }
 }
 
 pub struct Output {
@@ -346,6 +370,62 @@ impl Output {
             "已保存 {width}×{height} PNG 与生成记录 · {}",
             self.path("png").display()
         );
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn output_directory_lock_spans_different_job_names_and_releases() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let first = Output::new(dir.path(), "first")?;
+        let second = Output::new(dir.path(), "second")?;
+        first.check_unused()?;
+        second.check_unused()?;
+        let lock = OutputLock::acquire(dir.path())?;
+        assert!(OutputLock::acquire(dir.path()).is_err());
+        drop(lock);
+        assert!(OutputLock::acquire(dir.path()).is_ok());
+        Ok(())
+    }
+
+    #[test]
+    fn character_guidance_preserves_identity_with_multiple_references() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../..")
+            .canonicalize()?;
+        let asset = dir.path().join("pose.png");
+        fs::write(&asset, b"\x89PNG\r\n\x1a\nfixture")?;
+        let target = dir.path().join("target.png");
+        fs::write(&target, b"\x89PNG\r\n\x1a\nediting fixture")?;
+        let refs = vec![
+            Reference {
+                role: Role::Prop,
+                path: asset,
+            },
+            Reference {
+                role: Role::Edit,
+                path: target,
+            },
+        ];
+        let job = prepare(
+            &root,
+            Scope::Character,
+            Provider::Kimiarena,
+            Quality::Low,
+            "改动：衣褶。\n保留：原有发型。",
+            refs,
+            None,
+        )?;
+        assert_eq!(job.references[0].record["role"], "edit");
+        assert_eq!(job.references[1].record["role"], "identity");
+        assert_eq!(job.references[2].record["role"], "prop");
+        assert!(job.prompt.contains("只以图 2 为准；其他图不得改变角色身份"));
+        assert!(job.prompt.contains("不要求重新定龄或重画"));
         Ok(())
     }
 }

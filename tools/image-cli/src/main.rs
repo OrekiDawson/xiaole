@@ -9,7 +9,7 @@ use anyhow::{Context, Result, bail, ensure};
 use clap::{Args, Parser, Subcommand, ValueEnum};
 use serde::Deserialize;
 
-use artwork::{Output, Prepared, Reference};
+use artwork::{Output, OutputLock, Prepared, Reference};
 use service::Provider;
 
 #[derive(Parser)]
@@ -273,6 +273,7 @@ fn run(cli: Cli) -> Result<()> {
         .iter()
         .map(|(job, _, network)| service::connect(job, cli.network.or(*network)))
         .collect::<Result<Vec<_>>>()?;
+    let _output_lock = OutputLock::acquire(&output)?;
     for ((request, out, _), connection) in jobs.into_iter().zip(connections) {
         out.submit(&request, || connection.generate(&request))
             .with_context(|| format!("任务 {} 未完成，后续任务未提交。", out.name))?;
