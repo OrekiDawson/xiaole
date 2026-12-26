@@ -3,6 +3,176 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "SCHOOL-EXERCISES-01-ART",
+      "path": "学习与校园/广播体操-01-预备节-原画.png",
+      "bytes": 654497,
+      "sha256": "2a92fe8ac5ad0cb910d08d1aa3f455aba1d5a97691b0a7087a912f2d30ece750",
+      "status": "静态原画候选",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "预备节，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-01-BOARD",
+      "path": "学习与校园/广播体操-01-预备节-对照.webp",
+      "bytes": 93568,
+      "sha256": "1341614b4d08e8e7a6cd327f7f7f895257bcf4447afa6a2b01ef4d7a118265c7",
+      "status": "节拍对照图板",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "预备节，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-02-ART",
+      "path": "学习与校园/广播体操-02-伸展运动-原画.png",
+      "bytes": 628731,
+      "sha256": "a918299ba95207e8e57b7b9365ae61f922e7af083fcc4bc6dea8bdbcefe1a507",
+      "status": "静态原画候选",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "伸展运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-02-BOARD",
+      "path": "学习与校园/广播体操-02-伸展运动-对照.webp",
+      "bytes": 111510,
+      "sha256": "c5aba25ececfd9817b844fa19ff08c5f2b8e0655eb02790e1850390d93651f99",
+      "status": "节拍对照图板",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "伸展运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-03-ART",
+      "path": "学习与校园/广播体操-03-扩胸运动-原画.png",
+      "bytes": 635342,
+      "sha256": "40ea3278b65b6b0153c104cd37fa352ba7101825ea6b2c0446a45da355b2f70d",
+      "status": "静态原画候选",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "扩胸运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-03-BOARD",
+      "path": "学习与校园/广播体操-03-扩胸运动-对照.webp",
+      "bytes": 106594,
+      "sha256": "dd6640be13fd63ff72ec660403875d76e3594477ee052239181f486a9866a8f5",
+      "status": "节拍对照图板",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "扩胸运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-04-ART",
+      "path": "学习与校园/广播体操-04-踢腿运动-原画.png",
+      "bytes": 623934,
+      "sha256": "23a492cf6a0c4f7fcd41c7c3c220ea8b77b1d8a4f7173c409a442d28f433a4e8",
+      "status": "静态原画候选",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "踢腿运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-04-BOARD",
+      "path": "学习与校园/广播体操-04-踢腿运动-对照.webp",
+      "bytes": 118514,
+      "sha256": "1b9ee72ea52d641cb1533f9f1b637148039f92873e84113b484bc46fc340b4a2",
+      "status": "节拍对照图板",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "踢腿运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-05-ART",
+      "path": "学习与校园/广播体操-05-体侧运动-原画.png",
+      "bytes": 648197,
+      "sha256": "38dd19ade8364b719048a044821c1c4facd3c5a80349a740d58e486222c8f958",
+      "status": "静态原画候选",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "体侧运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-05-BOARD",
+      "path": "学习与校园/广播体操-05-体侧运动-对照.webp",
+      "bytes": 100942,
+      "sha256": "41faeda1d51d2a0b31a7139a08deeee1e53377187b7a726ac5ef7c0099cefb80",
+      "status": "节拍对照图板",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "体侧运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-06-ART",
+      "path": "学习与校园/广播体操-06-体转运动-原画.png",
+      "bytes": 601499,
+      "sha256": "b33dfb4b07a70b9fe924c7843a123c4b3faab43b1fae682ba0d20ca532343f65",
+      "status": "静态原画候选",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "体转运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-06-BOARD",
+      "path": "学习与校园/广播体操-06-体转运动-对照.webp",
+      "bytes": 122096,
+      "sha256": "dc7132143243ab90b268c809eae47d948d5d0c73f0b49804bffeef7e79309226",
+      "status": "节拍对照图板",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "体转运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-07-ART",
+      "path": "学习与校园/广播体操-07-腹背运动-原画.png",
+      "bytes": 594983,
+      "sha256": "3420977d0aa079119e9f8bb2a898b602e51a8ca8519b8b60dc4c8a4d6e9bb799",
+      "status": "静态原画候选",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "腹背运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-07-BOARD",
+      "path": "学习与校园/广播体操-07-腹背运动-对照.webp",
+      "bytes": 94186,
+      "sha256": "d854762d383166c173a2def5e4a8497aeca1f125d53c2ef69dfe9108c2b993b2",
+      "status": "节拍对照图板",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "腹背运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-08-ART",
+      "path": "学习与校园/广播体操-08-跳跃运动-原画.png",
+      "bytes": 627311,
+      "sha256": "dd8943716e8c18eaa1caf94d1200c308a86309572afb2e812eaec97753e1b63b",
+      "status": "静态原画候选",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "跳跃运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-08-BOARD",
+      "path": "学习与校园/广播体操-08-跳跃运动-对照.webp",
+      "bytes": 134270,
+      "sha256": "370832e100efac3e1045a7abd37c5a3fdcf01c45481e4e13dbaf26edfd4d291f",
+      "status": "节拍对照图板",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "跳跃运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-09-ART",
+      "path": "学习与校园/广播体操-09-整理运动-原画.png",
+      "bytes": 600971,
+      "sha256": "d2805f4a89f83919f90ba824cf0415f47f77470c52017af5423889be1fe80cca",
+      "status": "静态原画候选",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "整理运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-09-BOARD",
+      "path": "学习与校园/广播体操-09-整理运动-对照.webp",
+      "bytes": 141008,
+      "sha256": "14675875e305a1b685099f5222082bde2634b303bdb7ba014ff32fb15e9a83c2",
+      "status": "节拍对照图板",
+      "source": "source/学习与校园/广播体操姿势工程/README.md",
+      "note": "整理运动，动作拍位与透明姿势见 docs/广播体操.md。"
+    },
+    {
+      "id": "SCHOOL-EXERCISES-POSE-INDEX",
+      "path": "学习与校园/广播体操关键姿势/节拍索引.json",
+      "bytes": 23742,
+      "sha256": "56059f8d15aab97bf0fdee4754e2859451711650e08f3d3f7f5b3868b8a9798f",
+      "status": "57 张透明关键姿势索引",
+      "source": "source/学习与校园/广播体操姿势工程/README.md"
+    },
+    {
       "id": "CH-PROP-RIDE-WHALE-GOUACHE-01",
       "path": "摇摇车/小乐坐鲸鱼摇摇车-水粉候选01.png",
       "bytes": 5765738,

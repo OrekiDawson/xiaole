@@ -6,7 +6,7 @@
 - `paint.py` 从现有试穿图描出遮片，以每张姿势的骨点绘制袖管与裤腿，补袖口、手形、衣褶、裤线和脚影。每层在定长画布输出，落地线为 572 个绘制单位（PNG 与透明图实际为第 1144 像素行）。
 - `export.py` 输出每节独立代表 PNG、WebP 图板、无纸面和地影的透明 WebP 姿势及 JSON 节拍索引。预览中纸面上的脚影与角色层分开，未来可以另做地面或移动脚影。
 
-用 Python 3.10 或更新版本及 Pillow、NumPy、aggdraw。图板排版使用 Noto Sans CJK SC 和 Noto Serif CJK SC。默认字体路径为 Linux 的 `/usr/share/fonts/opentype/noto/`，其他设备可在导出命令传字体路径。
+用 Python 3.10 或更新版本及 Pillow、NumPy、aggdraw。图板排版使用 Noto Sans CJK SC 和 Noto Serif CJK SC。默认字体路径为 Linux 的 `/usr/share/fonts/opentype/noto/`，其他设备可用 `--font-sans` 和 `--font-serif` 指定同款 TTC 字体路径。
 
 从项目根目录生成到单独目录：
 
