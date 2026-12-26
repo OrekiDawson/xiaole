@@ -3,6 +3,24 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "SCHOOL-MICROSCOPE-02",
+      "path": "学习与校园/课桌前用显微镜-02.png",
+      "bytes": 5652700,
+      "sha256": "409f66c651ffaba5fb8725fb260cd0e7e17a62148dffdc925914e6b127ef797a",
+      "status": "静态候选，待双机交叉复核",
+      "source": "source/学习与校园/显微镜观察/study-microscope-02.json",
+      "note": "普通科学课。预制植物装片，右手接触调焦旋钮，左手扶镜架。"
+    },
+    {
+      "id": "SCHOOL-MICROSCOPE-CONTACT-02",
+      "path": "学习与校园/显微镜观察与调焦接触-02.webp",
+      "bytes": 149266,
+      "sha256": "c2d7489f5835658be5a730781f4a0f15cf47f44fb0bd21f1f54670adc9fed5de",
+      "status": "静态候选，待双机交叉复核",
+      "source": "学习与校园/课桌前用显微镜-02.png",
+      "note": "由候选 02 原像素范围裁切的操作姿势校样，核对观察视线、调焦、扶镜与物镜对装片的位置。"
+    },
+    {
       "id": "SCENE-STUDY-HOMEWORK-01",
       "path": "学习与校园/书桌作业-02.png",
       "bytes": 5282425,
