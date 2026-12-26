@@ -57,6 +57,24 @@
       "note": "保留青绿色折冠、棕色树干与牛皮纸底盒，供 L16 取用。"
     },
     {
+      "id": "K06-FIRETRUCK-EMPTY-01",
+      "path": "摇摇车/消防车摇摇车空座-01.png",
+      "bytes": 5423505,
+      "sha256": "cb0c639cc5f220fc2ad76e8f1706cf602a08e0cac62175a2c23acb434a501424",
+      "status": "静态候选已双审",
+      "generation_record": "source/摇摇车/消防车款/空座生成记录-01.json",
+      "note": "方驾驶室配蓝白灯、短梯和独立固定底座。"
+    },
+    {
+      "id": "K06-FIRETRUCK-RIDE-01",
+      "path": "摇摇车/小乐坐消防车摇摇车-01.png",
+      "bytes": 5600694,
+      "sha256": "33039abb9e6332d5bc36c516a0d118f7d1621a595b81da469b157817301366a1",
+      "status": "静态候选已双审",
+      "generation_record": "source/摇摇车/消防车款/骑乘生成记录-01.json",
+      "note": "双手握同一轮缘，近鞋底贴踏面。"
+    },
+    {
       "id": "K01-AUTO-EMPTY-03",
       "path": "摇摇车/汽车摇摇车空座-03.png",
       "bytes": 4427185,
