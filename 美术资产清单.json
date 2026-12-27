@@ -3,6 +3,33 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WARDROBE-SPRING-KNIT-01",
+      "path": "衣柜/春风里的蓝条开衫.png",
+      "bytes": 5613538,
+      "sha256": "526506e31c6da4446e83da57ae24edb131d60ae4096c14a6b1831a40712e921f",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/春日的蓝条开衫/生成记录.json",
+      "note": "奶油底蓝条开衫、白圆领内搭、茶色七分裤、藏蓝袜和米色圆头鞋。"
+    },
+    {
+      "id": "WARDROBE-WINTER-SNOW-01",
+      "path": "衣柜/雪天穿上蓝棉衣.png",
+      "bytes": 5608855,
+      "sha256": "3338e8dfa11ecb57c42af2ae8a52d9e3b20aea728801ccafa6ca39338479610a",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/雪天出门/生成记录.json",
+      "note": "雪蓝连帽长棉服、暖灰背带棉裤、深灰绒袜、深蓝雪靴和条纹手套。"
+    },
+    {
+      "id": "WARDROBE-WINTER-DINO-PAJAMA-01",
+      "path": "衣柜/小乐的恐龙睡衣.png",
+      "bytes": 5098156,
+      "sha256": "81d2e9a861b0e8c963907a95c34466aa53f0571d9409c7cc8978bc7052edc3f7",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/恐龙睡衣/恐龙睡衣的首审.md",
+      "note": "浅苔绿珊瑚绒连体睡衣，圆眼软齿帽、浅黄软背鳍、短软尾和前襟拉链。"
+    },
+    {
       "id": "WARDROBE-SPRING-PICNIC-01",
       "path": "衣柜/穿着草绿马甲去野餐.png",
       "bytes": 5945838,
