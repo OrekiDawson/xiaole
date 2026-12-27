@@ -76,12 +76,21 @@
     },
     {
       "id": "WARDROBE-WINTER-DINO-PAJAMA-01",
-      "path": "衣柜/小乐的恐龙睡衣.png",
+      "path": "source/衣柜/恐龙睡衣/小乐的恐龙睡衣.png",
       "bytes": 5098156,
       "sha256": "81d2e9a861b0e8c963907a95c34466aa53f0571d9409c7cc8978bc7052edc3f7",
       "status": "正式服装参考（已制作验收）",
       "source": "source/衣柜/恐龙睡衣/恐龙睡衣的首审.md",
       "note": "浅苔绿珊瑚绒连体睡衣，圆眼软齿帽、浅黄软背鳍、短软尾和前襟拉链。"
+    },
+    {
+      "id": "WARDROBE-WINTER-DINO-PAJAMA-01-BACK",
+      "path": "source/衣柜/恐龙睡衣/小恐龙转过身/小恐龙转过身.png",
+      "bytes": 2136516,
+      "sha256": "6b644476387ae6bdf98f9baec37e00e259de0e571bffb70da4f33cb2d9ae7180",
+      "status": "正式服装侧后参考（已制作验收）",
+      "source": "source/衣柜/恐龙睡衣/小恐龙转过身/生成记录.json",
+      "note": "同款 W37 侧后方视角，记录软布背鳍、短软尾和袖腿收口。"
     },
     {
       "id": "WARDROBE-SPRING-PICNIC-01",
