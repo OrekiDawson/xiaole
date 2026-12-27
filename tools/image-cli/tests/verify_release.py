@@ -399,7 +399,7 @@ def verify_heterogeneous(cwd, config, sent):
     (folder / "修订.txt").write_text("仅调整光影", encoding="utf-8")
     (folder / "水粉.txt").write_text("甲模板", encoding="utf-8")
     (folder / "柔光.txt").write_text("乙模板", encoding="utf-8")
-    (folder / "修改目标.png").write_bytes(PNG)
+    (folder / "edit-target.png").write_bytes(PNG)
     def value(value):
         return json.dumps(value, ensure_ascii=False)
 
@@ -426,7 +426,7 @@ def verify_heterogeneous(cwd, config, sent):
              "output": f"{mode}-生成", "config": "渠道.json", "no_cache": True, "retries": 0}
         b = {"action": "refine", "scope": "assets", "name": "mixed", "provider": "second",
              "model": "detail", "size": "1536x1024", "quality": "high", "prompt": "修订.txt",
-             "template": "柔光.txt", "output": f"{mode}-精修", "references": ["edit=修改目标.png"],
+             "template": "柔光.txt", "output": f"{mode}-精修", "references": ["edit=edit-target.png"],
              "no_cache": True, "network": "direct"}
         tasks = [a, b]
         arguments = ["--execute", "--config", folder / "渠道.json", "--cache-dir", "缓存",
@@ -455,9 +455,9 @@ def verify_heterogeneous(cwd, config, sent):
         assert len(sent) == before + 2
         generation = json.loads(requests["/first/v1/images/generations"])
         assert generation == {"model": "picture-v1", "prompt": "甲模板\n\n紫色陶罐",
-                              "size": "1024x1024", "response_format": "b64_json"}
+                              "size": "1024x1024", "n": 1}
         edit = requests["/second/v1/images/edits"]
-        for expected in ("乙模板", "仅调整光影", "detail-v2", "1536x1024", "high", "修改目标.png"):
+        for expected in ("乙模板", "仅调整光影", "detail-v2", "1536x1024", "high", "edit-target.png"):
             assert expected.encode() in edit, expected
         assert "甲模板".encode() not in edit
         assert (folder / a["output"] / "mixed.png").read_bytes() == PNG

@@ -579,7 +579,9 @@ impl Output {
         &self,
         job: &Prepared,
         resume_key: Option<&str>,
-        generate: impl std::future::Future<Output = Result<(Vec<u8>, bool, Vec<crate::service::RetryEvent>)>>,
+        generate: impl std::future::Future<
+            Output = Result<(Vec<u8>, bool, Vec<crate::service::RetryEvent>)>,
+        >,
     ) -> Result<()> {
         fs::create_dir_all(&self.dir)?;
         self.check_unused(resume_key)?;

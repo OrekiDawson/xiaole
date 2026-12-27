@@ -417,12 +417,20 @@ async fn submit(
     let resume_key = request.is_recovery().then_some(job.cache_key.as_str());
     out.check_unused(resume_key)?;
     let connection = if request.needs_network(no_cache) {
-        Some(service::connect(job, network, circuits, retries.policy, slots)?)
+        Some(service::connect(
+            job,
+            network,
+            circuits,
+            retries.policy,
+            slots,
+        )?)
     } else {
         None
     };
     out.submit(job, resume_key, async {
-        let (bytes, cache_hit) = request.get_or_generate(no_cache, connection, job, retries).await?;
+        let (bytes, cache_hit) = request
+            .get_or_generate(no_cache, connection, job, retries)
+            .await?;
         Ok((bytes, cache_hit, retries.events.clone()))
     })
     .await?;
