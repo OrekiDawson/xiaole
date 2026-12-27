@@ -3,6 +3,87 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "M10-KEYBOARD-03",
+      "path": "音乐与乐器/音乐教室练电子琴-03.png",
+      "bytes": 5672038,
+      "sha256": "926024540a72c84f922249f633a9fdca47a64935741a8a6ef7d951c199f5c810",
+      "status": "双审通过的静态候选",
+      "source": "source/音乐与乐器/键盘练习/README.md",
+      "note": "春秋校服场景。双手落在不同键区，脚下有支撑。"
+    },
+    {
+      "id": "M10-KEYBOARD-PREVIEW-03",
+      "path": "音乐与乐器/音乐教室练电子琴-03.webp",
+      "bytes": 583838,
+      "sha256": "a587f2e23a25475caf9e25955b940dcfa275d74b93066431724a896af51cd990",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/音乐与乐器/键盘练习/README.md",
+      "note": "音乐教室练电子琴 03 的浏览预览。"
+    },
+    {
+      "id": "M10-PIANO-03",
+      "path": "音乐与乐器/家里练立式钢琴-03.png",
+      "bytes": 5563945,
+      "sha256": "acaf3229f2e0b488fbec5e71d5c6042df2a9f3117988ddf63ec4524429445ad2",
+      "status": "双审通过的静态候选",
+      "source": "source/音乐与乐器/键盘练习/README.md",
+      "note": "柑橘夏装场景。近手以弯曲指尖触键；木质立式琴有三个踏板。"
+    },
+    {
+      "id": "M10-PIANO-PREVIEW-03",
+      "path": "音乐与乐器/家里练立式钢琴-03.webp",
+      "bytes": 534456,
+      "sha256": "ab5f27905ad8b8cd6dd98c9b0e9ea609e6530269160703a9caed7e601fc54d1b",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/音乐与乐器/键盘练习/README.md",
+      "note": "家里练立式钢琴 03 的浏览预览。"
+    },
+    {
+      "id": "M10-CONTACT-SHEET-03",
+      "path": "音乐与乐器/电子琴与钢琴练习-接触校样-03.png",
+      "bytes": 2415798,
+      "sha256": "5b16a326b84881dd24e06effce4c442ddc4c2615ed70763f83535a917df2fde5",
+      "status": "双审通过的接触校样",
+      "source": "source/音乐与乐器/键盘练习/README.md",
+      "note": "并排查看两幅全图、双手与键面、坐姿和脚托、谱页朝向。"
+    },
+    {
+      "id": "M10-CONTACT-SHEET-PREVIEW-03",
+      "path": "音乐与乐器/电子琴与钢琴练习-接触校样-03.webp",
+      "bytes": 259178,
+      "sha256": "184cc274e16b48eed2966b258267ba612170fcaff5a6251e50b27902693ae261",
+      "status": "对应高清校样的浏览预览",
+      "source": "source/音乐与乐器/键盘练习/README.md",
+      "note": "电子琴与钢琴练习接触校样 03 的浏览预览。"
+    },
+    {
+      "id": "M10-KEYBOARD-KEYBED-01",
+      "path": "音乐与乐器/电子琴61键床-01.png",
+      "bytes": 499724,
+      "sha256": "82633d047d04fbf5dc4a1c915b2bd436079fc1442c07e21fa535f163dacd49ba",
+      "status": "双审通过的可复用参考",
+      "source": "source/音乐与乐器/键盘练习/README.md",
+      "note": "透明键床，36 枚白键和 25 枚黑键。"
+    },
+    {
+      "id": "M10-PIANO-KEYBED-01",
+      "path": "音乐与乐器/钢琴88键床-01.png",
+      "bytes": 722261,
+      "sha256": "67fd69de91f251deecc245cf1cd8ef722ce3b4c47f86a974e4cb45616407de79",
+      "status": "双审通过的可复用参考",
+      "source": "source/音乐与乐器/键盘练习/README.md",
+      "note": "透明键床，52 枚白键和 36 枚黑键。"
+    },
+    {
+      "id": "M10-KEYBOARD-MUSIC-REST-01",
+      "path": "音乐与乐器/电子琴插接谱架-01.png",
+      "bytes": 5342,
+      "sha256": "70d5da7a6f4df968f6ec1fb1d61cd71381185e8d05ec8f70d965b3bcb9a2c687",
+      "status": "双审通过的可复用参考",
+      "source": "source/音乐与乐器/键盘练习/README.md",
+      "note": "黑色开框、下托板与两根插脚。"
+    },
+    {
       "id": "S19-SIBAI-02",
       "path": "学习与校园/做眼保健操-按揉四白穴-02.png",
       "bytes": 2155598,
