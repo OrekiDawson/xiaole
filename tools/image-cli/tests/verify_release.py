@@ -120,7 +120,9 @@ def main():
         for expected in ["145～150 厘米", "图 1", "图 2", "春秋运动校服", "WARDROBE-SCHOOL", "同学甲", "秋季", "校园操场", "不得改变角色身份", "不要求重新定龄", "标准赤足身高 145 厘米"]:
             assert expected in ordinary, expected
         children = run([*baseline, "--print-prompt", *portrait, "--scene", "children", "--activity", "toy-play"], cwd, display=True)
-        assert "约 140 厘米" in children and "145～150 厘米" not in children and "春秋运动校服" not in children
+        assert "本画视觉身高倾向约 140 厘米。" in children
+        assert "本画视觉身高倾向 145～150 厘米。" not in children
+        assert "春秋运动校服" not in children
         winter = run([*baseline, "--print-prompt", *portrait, "--scene", "ordinary", "--wardrobe-id", "WARDROBE-WINTER-PINE-01",
                       "--season", "winter"], cwd, display=True)
         assert "WARDROBE-WINTER-PINE-01" in winter and "服装款式与配色参考" in winter
@@ -142,15 +144,35 @@ def main():
         assert "文件内容或编码无效" in run([*baseline, "generate", "--scope", "assets", "--prompt", invalid, "--name", "encoding"], cwd, success=False)
         ensemble = run([*baseline, "--print-prompt", *props, "--name", "ensemble", "--activity", "toy-play",
                         "--activity", "study", "--expression", "curious", "--cast", "fixed", "--fixed-character", "小乐同学甲"], cwd, display=True)
-        assert "参与人物的手脚或座面接触" in ensemble and "参与人物各自的年龄" in ensemble
+        assert "参与人物的手脚或座面接触" in ensemble
+        assert "固定配角按其独立正式参考" in ensemble and "小乐同学甲" in ensemble
         assert "娱乐兴趣取当代中国约 5 岁" not in ensemble and "HEAD-ARK55-01" not in ensemble
         assert "娱乐兴趣取当代中国约 5 岁儿童" in children
+        paper_rule = "纸面内容按画中实际阅读者的方向呈现"
+        assert paper_rule not in children and paper_rule not in ensemble
+        paper = cwd / "paper.txt"
+        paper.write_text(
+            "改动：小乐用橡皮订正作业本上的算式，保留红色批改勾。\n"
+            "保留：参考中的角色身份、衣着与桌椅。\n",
+            encoding="utf-8",
+        )
+        paper_task = ["generate", "--scope", "character", "--scene", "ordinary",
+                      "--prompt", paper, "--name", "paper", "--provider", "ark"]
+        for options in ([], ["--activity", "study", "--activity", "paper-reading", "--activity", "paper-reading"]):
+            preview = run([*baseline, "--print-prompt", *paper_task, *options], cwd, display=True)
+            assert preview.count(paper_rule) == 1 and "与原有作业内容同向" in preview
+        explicit_paper = run([*baseline, "--print-prompt", *props, "--name", "paper-prop",
+                              "--activity", "paper-reading"], cwd, display=True)
+        assert explicit_paper.count(paper_rule) == 1
         manifest = cwd / "tasks.json"
         manifest.write_text(json.dumps([{"action": "generate", "scope": "assets", "prompt": "task.txt", "name": "plate", "creation": "background-plate"},
             {"action": "refine", "scope": "character", "scene": "ordinary", "prompt": "task.txt", "name": "repair",
-             "model": "detail", "references": ["edit=pose.png"]}]), encoding="utf-8")
+             "model": "detail", "references": ["edit=pose.png"],
+             "activities": ["paper-reading"]}]), encoding="utf-8")
         batch = run([*baseline, "--print-prompt", "batch", manifest], cwd, display=True)
         assert "=== plate ===" in batch and "=== repair ===" in batch and "仅修改任务" in batch and "只以图 2" in batch
+        plate_prompt, repair_prompt = batch.split("=== repair ===", 1)
+        assert paper_rule not in plate_prompt and repair_prompt.count(paper_rule) == 1
         assert "不能同时使用" in run([*baseline, "--execute", *portrait, "--print-prompt"], cwd, success=False)
         assert "须同时指定" in run([*baseline, *portrait, "--no-cache"], cwd, success=False)
         assert not sent

@@ -108,7 +108,7 @@ Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局�
 
 ### 构建与候选提取
 
-确需编译时，临时 GitHub Actions 从已复审的源码版本构建并离线验证 Windows MSVC x86_64-pc-windows-msvc 和 Linux GNU x86_64-unknown-linux-gnu。通过 Git 提供同批候选。各设备从同一候选提交提取自己的文件，在隔离目录或干净工作树实跑，记录候选 SHA、二进制 SHA-256 和相关运行结果。两端验收后，复审方提交同批文件至 tools/image-cli/bin/ 对应平台目录、直接推送 main，并移除临时工作流。保留可复用模板，交付走 Git。
+确需编译时，临时 GitHub Actions 从已复审的源码版本构建并离线验证 Windows MSVC x86_64-pc-windows-msvc 和 Linux GNU x86_64-unknown-linux-gnu。将模板复制到临时构建分支 tool/image-cli-build 的 .github/workflows/image-cli.yml 并推送该分支。工作流从同一源码生成两端文件，汇总到 ci/image-cli-运行编号-尝试次数 候选分支。各设备从同一候选提交提取自己的文件，在隔离目录或干净工作树实跑，记录候选 SHA、二进制 SHA-256 和相关运行结果。两端验收后，复审方提交同批文件至 tools/image-cli/bin/ 对应平台目录、直接推送 main，并移除临时工作流。保留可复用模板，交付走 Git。
 
 ### Windows 原生终端验收
 

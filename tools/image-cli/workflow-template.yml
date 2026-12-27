@@ -1,22 +1,21 @@
 name: 生图工具临时构建
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
+  push:
+    branches: [tool/image-cli-build]
     paths:
+      - '.github/workflows/image-cli.yml'
       - 'tools/image-cli/**'
       - '!tools/image-cli/bin/**'
-      - '.github/workflows/image-cli.yml'
 
 concurrency:
-  group: image-cli-pr-${{ github.event.pull_request.number }}-${{ github.event.sender.login == 'github-actions[bot]' && 'candidate-event' || 'source' }}
+  group: image-cli-build
   cancel-in-progress: true
 
 permissions: {}
 
 jobs:
   build:
-    if: github.event.sender.login != 'github-actions[bot]' && github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: write
     strategy:
@@ -31,16 +30,16 @@ jobs:
             file: xiaole-image.exe
     runs-on: ${{ matrix.runner }}
     env:
-      HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+      SOURCE_SHA: ${{ github.sha }}
+      HEAD_BRANCH: ${{ github.ref_name }}
       TARGET: ${{ matrix.target }}
       EXECUTABLE: ${{ matrix.file }}
-      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
       CARGO_PROFILE_RELEASE_STRIP: symbols
       PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/image-cli/
@@ -82,7 +81,6 @@ jobs:
           "target/$TARGET/release/$EXECUTABLE" --version
           python tests/verify_release.py "target/$TARGET/release/$EXECUTABLE"
       - name: 通过 Git 暂存本平台的已测二进制
-        if: github.event.pull_request.head.ref == 'tool/xiaole-image-cli'
         shell: bash
         run: |
           set -euo pipefail
@@ -106,19 +104,19 @@ jobs:
 
   candidate:
     needs: build
-    if: needs.build.result == 'success' && github.event.sender.login != 'github-actions[bot]' && github.event.pull_request.head.ref == 'tool/xiaole-image-cli' && github.event.pull_request.head.repo.full_name == github.repository
+    if: needs.build.result == 'success'
     permissions:
       contents: write
     runs-on: ubuntu-latest
     outputs:
       delivered: ${{ steps.publish.outputs.delivered }}
     env:
-      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
-      HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+      SOURCE_SHA: ${{ github.sha }}
+      HEAD_BRANCH: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           sparse-checkout: tools/image-cli
       - name: 将两个经过测试的文件提交到同一候选
         id: publish
@@ -158,7 +156,7 @@ jobs:
               printf '源码 %s 已过期，未推送候选。\n' "$SOURCE_SHA"
               exit 1
             fi
-            git push origin "HEAD:refs/heads/$HEAD_BRANCH"
+            git push origin "HEAD:refs/heads/ci/image-cli-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           else
             [[ "$(git ls-remote --heads origin "refs/heads/$HEAD_BRANCH" | cut -f1)" == "$SOURCE_SHA" ]]
           fi
@@ -176,7 +174,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           sparse-checkout: tools/image-cli
       - name: 清理本次已成功交付的暂存分支
         shell: bash
