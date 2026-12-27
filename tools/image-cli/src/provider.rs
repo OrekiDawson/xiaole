@@ -17,6 +17,16 @@ pub struct Providers {
     default_model: Option<String>,
     #[serde(default)]
     providers: BTreeMap<String, Provider>,
+    #[serde(default)]
+    batch_limits: BTreeMap<String, BatchLimit>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct BatchLimit {
+    total: std::num::NonZeroUsize,
+    #[serde(default)]
+    reserved_for_other_devices: usize,
 }
 
 #[derive(Deserialize)]
@@ -137,6 +147,17 @@ impl Providers {
                 error.column()
             )
         })
+    }
+
+    pub fn batch_limit(&self, provider: &str) -> Result<usize> {
+        let Some(limit) = self.batch_limits.get(provider) else {
+            return Ok(1);
+        };
+        limit
+            .total
+            .get()
+            .checked_sub(limit.reserved_for_other_devices)
+            .with_context(|| format!("{provider} 的其他设备预留超过 Provider 总并发额度。"))
     }
 
     pub fn resolve(

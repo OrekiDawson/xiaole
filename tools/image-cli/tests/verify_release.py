@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 
 ROOT = Path(__file__).resolve().parents[3]
 EXE = Path(sys.argv[1]).resolve()
@@ -131,6 +132,9 @@ def server():
     requests = []
     ready = threading.Event()
     release = threading.Event()
+    batch_lock = threading.Lock()
+    first_round = threading.Barrier(5)
+    batch_trace = []
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_):
@@ -147,6 +151,18 @@ def server():
             raw = self.rfile.read(int(self.headers["Content-Length"]))
             requests.append((self.path, self.headers["Content-Type"], raw))
             assert self.headers["Authorization"] == "Bearer local-test-credential"
+            batch_item = next((i for i in range(10) if f"分轮验证-{i:02}".encode() in raw), None)
+            if batch_item is not None:
+                with batch_lock:
+                    batch_trace.append(("start", batch_item))
+                if batch_item < 5:
+                    first_round.wait(10)
+                if batch_item == 0:
+                    time.sleep(0.15)
+                with batch_lock:
+                    batch_trace.append(("end", batch_item))
+                self.reply(json.dumps({"data": [{"b64_json": base64.b64encode(PNG).decode()}]}).encode())
+                return
             if "计量失败".encode() in raw:
                 self.reply(b"{}", 503)
                 return
@@ -168,7 +184,7 @@ def server():
     thread = threading.Thread(target=http.serve_forever, daemon=True)
     thread.start()
     try:
-        yield f"http://127.0.0.1:{http.server_port}", requests, ready, release
+        yield f"http://127.0.0.1:{http.server_port}", requests, ready, release, batch_trace
     finally:
         release.set()
         http.shutdown()
@@ -176,8 +192,45 @@ def server():
         thread.join()
 
 
+def verify_batch(cwd, baseline, config, sent, trace):
+    limits = json.loads(config.read_text(encoding="utf-8"))
+    limits["batch_limits"] = {"first": {"total": 7, "reserved_for_other_devices": 2}}
+    config.write_text(json.dumps(limits), encoding="utf-8")
+    jobs = []
+    for index in range(10):
+        prompt = f"round-{index:02}.txt"
+        (cwd / prompt).write_text(f"分轮验证-{index:02}", encoding="utf-8")
+        jobs.append({"action": "generate", "scope": "assets", "provider": "first",
+                     "name": f"round-{index:02}", "prompt": prompt, "output": "逐项输出"})
+    manifest = cwd / "parallel.json"
+    manifest.write_text(json.dumps(jobs), encoding="utf-8")
+    count = len(sent)
+    run([*baseline, "--execute", "batch", manifest], cwd)
+    assert len(sent) == count + 10
+    assert set(trace[:5]) == {("start", index) for index in range(5)}, trace
+    assert max(trace.index(("end", i)) for i in range(5)) < min(trace.index(("start", i)) for i in range(5, 10)), trace
+    assert (cwd / "逐项输出/round-09.png").read_bytes() == PNG
+    report = json.loads((cwd / "parallel.json.results.json").read_text(encoding="utf-8"))
+    assert [row["round"] for row in report] == [1] * 5 + [2] * 5
+    assert all(row["status"] == "succeeded" for row in report)
+    run([*baseline, "--execute", "batch", manifest], cwd)
+    assert len(sent) == count + 10, "成功画稿不得再次请求"
+
+    failed = dict(jobs[0], name="retry-failed", prompt="absent-batch.txt")
+    good = dict(jobs[1], name="retry-good")
+    retry = cwd / "retry.json"
+    retry.write_text(json.dumps([failed, good]), encoding="utf-8")
+    run([*baseline, "--execute", "batch", retry, "--round-size", 1, "--max-concurrency", 1], cwd, success=False)
+    assert (cwd / "逐项输出/retry-good.png").is_file()
+    (cwd / "absent-batch.txt").write_text("已补齐的批次提示词", encoding="utf-8")
+    run([*baseline, "--execute", "batch", retry, "--retry-failed"], cwd)
+    assert len(sent) == count + 11
+    assert (cwd / "逐项输出/retry-failed.png").is_file()
+    print("通过：十张五加五分轮、共享 Provider 额度配置、单项隔离、成功跳过和失败项重跑。")
+
+
 def main():
-    with tempfile.TemporaryDirectory(prefix="xiaole-offline-") as location, server() as (origin, sent, ready, release):
+    with tempfile.TemporaryDirectory(prefix="xiaole-offline-") as location, server() as (origin, sent, ready, release, batch_trace):
         cwd = Path(location)
         import os
         os.environ["XIAOLE_OFFLINE_KEY"] = "local-test-credential"
@@ -341,6 +394,7 @@ def main():
         run([*baseline, "cache", "clean"], cwd, display=True)
         assert "待核实" in execute("still-pending", "--no-cache", success=False)
         assert (cwd / "out/first.png").read_bytes() == PNG and (cwd / "out/first.json").is_file()
+        verify_batch(baseline=baseline, cwd=cwd, config=config, sent=sent, trace=batch_trace)
         print("通过：中文帮助、角色与独立素材、模型能力、直接连接、缓存命中和失效、并发及待核实保护。")
 
 

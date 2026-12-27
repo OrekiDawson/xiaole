@@ -1,4 +1,5 @@
 mod artwork;
+mod batch;
 mod cache;
 mod prompt;
 mod provider;
@@ -12,7 +13,6 @@ use prompt::*;
 use provider::Providers;
 use serde::Deserialize;
 use std::{
-    collections::HashSet,
     fs,
     num::NonZeroU16,
     path::{Path, PathBuf},
@@ -75,9 +75,9 @@ enum Command {
     /// 精修已有原图，须提供 edit=。
     #[command(help_template = HELP, after_long_help = TASK_HELP)]
     Refine(Task),
-    /// 读 UTF-8 JSON 任务数组，按清单顺序处理。
-    #[command(help_template = HELP, after_long_help = "每项填写 action（generate、edit 或 refine）及该子命令的字段。路径相对清单目录。完整说明见 xiaole-image --help。")]
-    Batch { manifest: PathBuf },
+    /// 按轮执行 UTF-8 JSON 任务数组。
+    #[command(help_template = HELP, after_long_help = batch::HELP)]
+    Batch(batch::Options),
     /// 查看、列出或清理本机缓存。
     #[command(help_template = HELP, after_long_help = "清理保留创作交付及待核实计费记录。用 --cache-dir 指定位置。")]
     Cache {
@@ -219,36 +219,6 @@ fn locate_repo(explicit: Option<&Path>, cwd: &Path) -> Result<PathBuf> {
     repo.canonicalize().context("无法打开仓库。")
 }
 
-fn manifest_entries(path: &Path) -> Result<Vec<Entry>> {
-    let text = fs::read_to_string(path).context("无法读取批量任务文件。")?;
-    let rows: Vec<serde_json::Map<String, serde_json::Value>> =
-        serde_json::from_str(text.trim_start_matches('\u{feff}'))
-            .map_err(|error| anyhow::anyhow!("批量任务 JSON 无效（第 {} 行）。", error.line()))?;
-    ensure!(!rows.is_empty(), "批量任务不能为空。");
-    rows.into_iter()
-        .enumerate()
-        .map(|(index, mut row)| {
-            let action = row
-                .remove("action")
-                .and_then(|value| serde_json::from_value(value).ok())
-                .with_context(|| format!("批量任务第 {} 项须指定有效 action。", index + 1))?;
-            let network = serde_json::from_value(row.remove("network").unwrap_or_default())
-                .map_err(|_| anyhow::anyhow!("批量任务第 {} 项的网络策略无效。", index + 1))?;
-            let task = serde_json::from_value(serde_json::Value::Object(row)).map_err(|_| {
-                anyhow::anyhow!(
-                    "批量任务第 {} 项的字段未知、缺失或取值无效，请查子命令帮助。",
-                    index + 1
-                )
-            })?;
-            Ok(Entry {
-                action,
-                task,
-                network,
-            })
-        })
-        .collect()
-}
-
 fn preflight(
     entry: &Entry,
     root: &Path,
@@ -258,10 +228,13 @@ fn preflight(
     templates: &Templates,
     cache: &Cache,
     snapshots: &mut ReferenceSnapshots,
+    check_unused: bool,
 ) -> Result<(Prepared, Output)> {
     let task = &entry.task;
     let output = Output::new(out, &task.name)?;
-    output.check_unused()?;
+    if check_unused {
+        output.check_unused()?;
+    }
     let prompt_path = inputs.join(&task.prompt);
     ensure!(
         !prompt_path.is_dir(),
@@ -315,7 +288,10 @@ fn run(cli: Cli) -> Result<()> {
         !cli.no_cache || cli.execute,
         "--no-cache 须同时指定 --execute。"
     );
-    let cache = Cache::new(cli.cache_dir)?;
+    let cache = Cache::new(cli.cache_dir.clone())?;
+    if let Command::Batch(options) = &cli.command {
+        return batch::run(options, &cli, &cache);
+    }
     let command = match cli.command {
         Command::Cache { action } => {
             ensure!(
@@ -356,21 +332,9 @@ fn run(cli: Cli) -> Result<()> {
             }],
             cwd,
         ),
-        Command::Batch { manifest } => {
-            let manifest = manifest.canonicalize().context("找不到批量任务文件。")?;
-            (
-                manifest_entries(&manifest)?,
-                manifest.parent().context("清单缺少目录。")?.to_path_buf(),
-            )
-        }
-        Command::Cache { .. } => unreachable!(),
+        Command::Batch(_) | Command::Cache { .. } => unreachable!(),
     };
-    let mut names = HashSet::new();
     for entry in &mut entries {
-        ensure!(
-            names.insert(entry.task.name.to_ascii_lowercase()),
-            "批次内有重复输出名。"
-        );
         if let Some(value) = &cli.provider {
             entry.task.provider = Some(value.clone());
         }
@@ -391,6 +355,7 @@ fn run(cli: Cli) -> Result<()> {
                 &templates,
                 &cache,
                 &mut snapshots,
+                true,
             )
         })
         .collect::<Result<Vec<_>>>()?;
@@ -426,21 +391,29 @@ fn run(cli: Cli) -> Result<()> {
         })
         .collect::<Result<Vec<_>>>()?;
     for ((job, out), connection) in jobs.into_iter().zip(connections) {
-        let request = cache.request(&job.cache_key)?;
-        if let Some(connection) = connection {
-            out.submit(&job, || {
-                request.get_or_generate(cli.no_cache, &out.path("attempt"), || {
-                    connection.generate(&job)
-                })
-            })?;
-        } else {
-            let bytes = cache
-                .result(&job.cache_key)
-                .context("缓存已被清理，请重新预检后运行。")?;
-            out.submit(&job, || Ok((bytes, true)))?;
-        }
+        submit(&cache, &job, &out, connection, cli.no_cache)?;
     }
     Ok(())
+}
+
+fn submit(
+    cache: &Cache,
+    job: &Prepared,
+    out: &Output,
+    connection: Option<service::Connection>,
+    no_cache: bool,
+) -> Result<()> {
+    let request = cache.request(&job.cache_key)?;
+    if let Some(connection) = connection {
+        out.submit(job, || {
+            request.get_or_generate(no_cache, &out.path("attempt"), || connection.generate(job))
+        })
+    } else {
+        let bytes = cache
+            .result(&job.cache_key)
+            .context("缓存已被清理，请重新预检后运行。")?;
+        out.submit(job, || Ok((bytes, true)))
+    }
 }
 
 fn print_runtime_error(error: &anyhow::Error) {

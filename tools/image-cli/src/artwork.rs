@@ -515,6 +515,26 @@ impl Output {
         self.dir.join(format!("{}.{ext}", self.name))
     }
 
+    pub fn matches_completed(&self, job: &Prepared) -> bool {
+        if self.path("attempt").exists() {
+            return false;
+        }
+        let Ok(record) = fs::read(self.path("json")) else {
+            return false;
+        };
+        let Ok(record) = serde_json::from_slice::<Value>(&record) else {
+            return false;
+        };
+        if record["cache"]["key"].as_str() != Some(job.cache_key.as_str()) {
+            return false;
+        }
+        let Ok(image) = fs::read(self.path("png")) else {
+            return false;
+        };
+        png_dimensions(&image).is_ok()
+            && record["output"]["sha256"].as_str() == Some(sha256(&image).as_str())
+    }
+
     pub fn check_unused(&self) -> Result<()> {
         for ext in ["png", "json", "attempt"] {
             match fs::symlink_metadata(self.path(ext)) {

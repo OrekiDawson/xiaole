@@ -256,6 +256,17 @@ fn image_form(job: &Prepared, field: &str) -> Result<multipart::Form> {
     Ok(form)
 }
 
+#[derive(Debug)]
+pub struct RateLimited(String);
+
+impl std::fmt::Display for RateLimited {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(formatter, "{} 返回 HTTP 429。", self.0)
+    }
+}
+
+impl std::error::Error for RateLimited {}
+
 impl Connection {
     fn request(&self, job: &Prepared) -> Result<RequestBuilder> {
         let request = self
@@ -281,6 +292,9 @@ impl Connection {
             anyhow::anyhow!("{} {reason}。请检查本次请求回执。", job.spec.provider)
         })?;
         let status = response.status();
+        if status == reqwest::StatusCode::TOO_MANY_REQUESTS {
+            return Err(RateLimited(job.spec.provider.clone()).into());
+        }
         ensure!(
             status.is_success(),
             "{} 返回 HTTP {}。",
