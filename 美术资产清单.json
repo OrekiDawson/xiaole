@@ -3,6 +3,51 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "S19-SIBAI-02",
+      "path": "学习与校园/做眼保健操-按揉四白穴-02.png",
+      "bytes": 2155598,
+      "sha256": "f0e28ebe5f09d18d92422aefa3ad83724780f047b6febd6aa4ba950bdf3c3936",
+      "status": "双审通过的静态候选",
+      "source": "source/学习与校园/眼保健操/README.md",
+      "note": "上颊触点与闭合眼睑分离，双肘落桌。"
+    },
+    {
+      "id": "S19-SIBAI-PREVIEW-02",
+      "path": "学习与校园/做眼保健操-按揉四白穴-02.webp",
+      "bytes": 165748,
+      "sha256": "34bef77e7c439c5323a50665feed8456eef5861bf4a48ffd58778fcc52b2245d",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/眼保健操/README.md",
+      "note": "四白穴 02 的浏览预览。"
+    },
+    {
+      "id": "S19-EARLOBES-01",
+      "path": "学习与校园/做眼保健操-揉捏耳垂-01.png",
+      "bytes": 2135896,
+      "sha256": "e2a7bb964bae22e0926d1ef18912d13602a3fc4ddc5dbafe04eef2db5e4c4ce9",
+      "status": "双审通过的静态候选",
+      "source": "source/学习与校园/眼保健操/README.md",
+      "note": "小乐闭眼，双手指腹在耳垂处相对。"
+    },
+    {
+      "id": "S19-EARLOBES-PREVIEW-01",
+      "path": "学习与校园/做眼保健操-揉捏耳垂-01.webp",
+      "bytes": 175720,
+      "sha256": "5d1ee3ec20415517f9695f9372fead9803c731e4a2f58fb1d63c12411d27b01b",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/眼保健操/README.md",
+      "note": "揉捏耳垂 01 的浏览预览。"
+    },
+    {
+      "id": "S19-HAND-POSITIONS-02",
+      "path": "学习与校园/眼保健操手位对照-02.webp",
+      "bytes": 115622,
+      "sha256": "cc4e8795f9f2dadb11b04f80bab4d130b9781d1acdbd8f20f3c5900612c0fadf",
+      "status": "双审通过的手位对照",
+      "source": "source/学习与校园/眼保健操/README.md",
+      "note": "双审通过的四白穴 02 与揉捏耳垂 01 并排校样。"
+    },
+    {
       "id": "S18-RECESS-CLOUDS-03",
       "path": "学习与校园/课间一起看云-03.png",
       "bytes": 5658585,
