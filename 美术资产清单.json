@@ -399,6 +399,33 @@
       "note": "小乐坐在同一张课桌前举起右手，左手压着书页。"
     },
     {
+      "id": "S02-TRIANGLE-STUDY-01",
+      "path": "学习与校园/课桌前算三角形面积-01.png",
+      "bytes": 5065991,
+      "sha256": "9588e5a5066212a7acc0f2f247ebe905a0a76322532e5c431ada6ec2a0863661",
+      "status": "计算画页同版双审通过",
+      "source": "source/学习与校园/数学计算与尺具/README.md",
+      "note": "春秋校服，左腕正式手表，左手托腮、右手握铅笔。纸面三角形底 8 米、高 3 米。"
+    },
+    {
+      "id": "S02-TRIANGLE-STUDY-PREVIEW-01",
+      "path": "学习与校园/课桌前算三角形面积-01.webp",
+      "bytes": 266334,
+      "sha256": "9b55882ed1beb5f3ed44db5a6eb5befd7517e7a6a0f20b79f523636ddae83707",
+      "status": "对应双审画页的浏览预览",
+      "source": "source/学习与校园/数学计算与尺具/README.md",
+      "note": "同版 1800×1200 浏览图。"
+    },
+    {
+      "id": "S02-TRIANGLE-SHEET-01",
+      "path": "source/学习与校园/数学计算与尺具/三角形面积题面-01.png",
+      "bytes": 15339,
+      "sha256": "e2f93c4003c5c9fc188d3dcb9fd353b44e149554dd1276373a90d637c6879340",
+      "status": "可复算的原创数学题面母版",
+      "source": "source/学习与校园/数学计算与尺具/README.md",
+      "note": "含底、高、垂直标记及 8 m × 3 m ÷ 2 = 12 m²。"
+    },
+    {
       "id": "S17-BOARDWORK-02",
       "path": "学习与校园/黑板前解三角形面积-02.png",
       "bytes": 2103321,
