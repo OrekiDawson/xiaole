@@ -71,9 +71,9 @@ struct Completion {
 }
 
 impl Completion {
-    fn read(request: &Prepared, out: &Output) -> Result<Self> {
+    fn read(key: String, out: &Output) -> Result<Self> {
         Ok(Self {
-            key: request.cache_key.clone(),
+            key,
             image: out
                 .path("png")
                 .canonicalize()
@@ -184,7 +184,7 @@ fn run_round(
                         cli.no_cache,
                         &mut retries,
                     )
-                    .and_then(|()| Completion::read(&job.request, &job.out));
+                    .and_then(|()| Completion::read(job.request.cache_key.clone(), &job.out));
                     (result, retries.events)
                 });
                 workers.push((job, worker));
@@ -233,9 +233,9 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
     let inputs = manifest.parent().context("清单缺少目录。")?;
     let items: Vec<Value> = read_json(&manifest)?;
     ensure!(!items.is_empty(), "批量任务不能为空。");
-    let root = crate::locate_repo(cli.repo.as_deref(), &std::env::current_dir()?)?;
+    let root = crate::locate_root(cli.repo.as_deref(), &std::env::current_dir()?)?;
     let providers = Providers::load(cli.config.as_deref())?;
-    let templates = Templates::load(&root)?;
+    let templates = Templates::load(&root, cli.project.as_deref(), cli.template.as_deref())?;
     let output = cli
         .output
         .clone()
@@ -337,11 +337,13 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                     &mut snapshots,
                 )?;
                 if let Some(previous) = &row.completed {
-                    let current = Completion::read(&request, &out)?;
+                    let image = out
+                        .path("png")
+                        .canonicalize()
+                        .context("找不到已保存的画稿。")?;
                     ensure!(
-                        previous.key == current.key
-                            && previous.image == current.image
-                            && out.matches_completed(&request),
+                        previous.image == image
+                            && out.completed_key(&request).as_deref() == Some(previous.key.as_str()),
                         "已成功任务的请求或成图与上次报告不一致，请检查原始交付。"
                     );
                     row.detail = "已核对原有成图和生成记录。".into();
@@ -349,9 +351,9 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                 }
                 if cli.execute
                     && !cache.has_pending(&request.cache_key)
-                    && out.matches_completed(&request)
+                    && let Some(key) = out.completed_key(&request)
                 {
-                    row.completed = Some(Completion::read(&request, &out)?);
+                    row.completed = Some(Completion::read(key, &out)?);
                     row.detail = "同版成图和生成记录齐全，已跳过。".into();
                     return Ok(None);
                 }

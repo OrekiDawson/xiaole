@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result, ensure};
 use clap::ValueEnum;
@@ -233,16 +233,56 @@ fn mentions_readable_paper(text: &str) -> bool {
         || english.iter().any(|term| lower.contains(term))
 }
 
+pub const PROJECT_FILE: &str = "tools/image-cli/project.json";
+
+#[derive(Deserialize)]
+pub struct Project {
+    template: PathBuf,
+    #[serde(default)]
+    version_sources: Vec<PathBuf>,
+    pub identity_path: PathBuf,
+    pub identity_sha256: String,
+    pub asset_manifest: PathBuf,
+    pub wardrobe_registry: PathBuf,
+}
+
 pub struct Templates {
     sections: HashMap<String, String>,
+    standalone_prefix: String,
+    pub project: Option<Project>,
     pub version: String,
 }
 
 impl Templates {
-    pub fn load(root: &Path) -> Result<Self> {
-        let path = "tools/image-cli/prompts/constraints.txt";
-        let source = fs::read_to_string(root.join(path))
-            .with_context(|| format!("无法读取提示词模板 {path}。"))?;
+    pub fn load(
+        root: &Path,
+        project_path: Option<&Path>,
+        template_override: Option<&Path>,
+    ) -> Result<Self> {
+        let default_project = root.join(PROJECT_FILE);
+        let project_path =
+            project_path.or_else(|| default_project.is_file().then_some(default_project.as_path()));
+        let Some(project_path) = project_path else {
+            let prefix = template_override
+                .map(fs::read_to_string)
+                .transpose()
+                .context("无法读取 UTF-8 通用提示词模板。")?
+                .unwrap_or_default();
+            let prefix = prefix.trim_start_matches('\u{feff}').trim().to_owned();
+            return Ok(Self {
+                sections: HashMap::new(),
+                version: digest(prefix.as_bytes()),
+                standalone_prefix: prefix,
+                project: None,
+            });
+        };
+        let project: Project =
+            serde_json::from_slice(&fs::read(project_path).context("无法读取绘本项目配置。")?)
+                .context("绘本项目配置无效。")?;
+        let template =
+            template_override.map_or_else(|| root.join(&project.template), Path::to_path_buf);
+        let source = fs::read_to_string(&template)
+            .with_context(|| format!("无法读取提示词模板 {}。", template.display()))?;
         let mut sections = HashMap::<String, String>::new();
         let mut current = None;
         for line in source.trim_start_matches('\u{feff}').lines() {
@@ -265,25 +305,18 @@ impl Templates {
                 ensure!(line.trim().is_empty(), "提示词模板正文须在段落标题之后。");
             }
         }
-        let mut version = Vec::new();
-        for file in [
-            path,
-            "任务书.md",
-            "docs/角色设定.md",
-            "docs/美术规范.md",
-            "docs/学习与校园.md",
-            "docs/广播体操.md",
-            "docs/数字娱乐.md",
-            "衣柜/README.md",
-            "衣柜/校园衣柜.md",
-        ] {
+        let mut version = vec![(&project.template, digest(source.as_bytes()))];
+        for file in &project.version_sources {
             let content = fs::read(root.join(file))
-                .with_context(|| format!("无法读取提示词依据 {file}。"))?;
+                .with_context(|| format!("无法读取提示词依据 {}。", file.display()))?;
             version.push((file, digest(&content)));
         }
+        let version = digest(&serde_json::to_vec(&version)?);
         Ok(Self {
             sections,
-            version: digest(&serde_json::to_vec(&version)?),
+            standalone_prefix: String::new(),
+            project: Some(project),
+            version,
         })
     }
 
@@ -295,6 +328,13 @@ impl Templates {
         watch: WatchPrompt,
         cache: Option<&Cache>,
     ) -> Result<String> {
+        if self.project.is_none() {
+            return Ok(if self.standalone_prefix.is_empty() {
+                text.to_owned()
+            } else {
+                format!("{}\n\n{text}", self.standalone_prefix)
+            });
+        }
         let has = |role| references.iter().any(|reference| reference.role == role);
         let character = task.scope == Scope::Character;
         let editing = has(Role::Edit);
@@ -518,7 +558,7 @@ mod tests {
     #[test]
     fn every_public_prompt_enum_has_a_template_mapping() -> Result<()> {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-        let templates = Templates::load(&root)?;
+        let templates = Templates::load(&root, None, None)?;
         assert_variants::<Scene>(&templates, "scale");
         assert_variants::<Scene>(&templates, "height");
         assert_variants::<Creation>(&templates, "creation");

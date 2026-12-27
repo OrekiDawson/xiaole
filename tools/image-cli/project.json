@@ -1,0 +1,17 @@
+{
+  "template": "tools/image-cli/prompts/constraints.txt",
+  "version_sources": [
+    "任务书.md",
+    "docs/角色设定.md",
+    "docs/美术规范.md",
+    "docs/学习与校园.md",
+    "docs/广播体操.md",
+    "docs/数字娱乐.md",
+    "衣柜/README.md",
+    "衣柜/校园衣柜.md"
+  ],
+  "identity_path": "角色原画/小乐全身正式原画.png",
+  "identity_sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+  "asset_manifest": "美术资产清单.json",
+  "wardrobe_registry": "tools/image-cli/wardrobe.json"
+}

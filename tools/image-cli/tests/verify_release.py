@@ -213,7 +213,7 @@ def server():
         thread.join()
 
 
-def verify_batch(cwd, baseline, config, sent, trace):
+def verify_batch(cwd, baseline, config, sent, trace, repo):
     limits = json.loads(config.read_text(encoding="utf-8"))
     limits["batch_limits"] = {"first": {"total": 7, "reserved_for_other_devices": 2}}
     config.write_text(json.dumps(limits), encoding="utf-8")
@@ -277,6 +277,24 @@ def verify_batch(cwd, baseline, config, sent, trace):
     assert len(sent) == count + 22
     assert (cwd / "逐项输出/retry-failed.png").is_file()
 
+    # 与实机一致，交付后同步任务书，实际提示词及请求参数保持原样。
+    policy = repo / "任务书.md"
+    original_policy = policy.read_bytes()
+    retry_report = cwd / "retry.json.results.json"
+    previous = json.loads(retry_report.read_text(encoding="utf-8"))
+    try:
+        policy.write_bytes(original_policy + "\n批次优先十张，可按依赖调整。\n".encode())
+        run([*baseline, "--execute", "batch", retry, "--retry-failed"], cwd)
+        resumed = json.loads(retry_report.read_text(encoding="utf-8"))
+        assert [row["completed"] for row in resumed] == [row["completed"] for row in previous]
+        assert all(row["status"] == "succeeded" for row in resumed)
+        assert len(sent) == count + 22
+        (cwd / "retry-good.txt").write_text("已改变的真实生图提示词", encoding="utf-8")
+        result = run([*baseline, "--execute", "batch", retry, "--retry-failed"], cwd, success=False)
+        assert "与上次报告不一致" in result and len(sent) == count + 22
+    finally:
+        policy.write_bytes(original_policy)
+
     (cwd / "rate-limit.txt").write_text("首次限流", encoding="utf-8")
     (cwd / "after-limit.txt").write_text("限流后下一轮独立画稿", encoding="utf-8")
     limited = dict(jobs[0], name="limited", prompt="rate-limit.txt")
@@ -299,6 +317,37 @@ def verify_batch(cwd, baseline, config, sent, trace):
         assert "与上次报告不一致" in run([*baseline, "--execute", "batch", retry, "--retry-failed"], cwd, success=False)
     assert len(sent) == count + 25
     print("通过：任意清单长度、五项硬上限、轮间屏障、共享 Provider 额度、失败隔离、限流和中断恢复。")
+
+
+def verify_standalone(cwd, config, sent):
+    standalone = cwd / "通用生图"
+    standalone.mkdir()
+    (standalone / "提示词.txt").write_text("一座花园里的陶罐", encoding="utf-8")
+    (standalone / "模板.txt").write_text("自然光，保留柔和阴影。", encoding="utf-8")
+    (standalone / "参考图.png").write_bytes(PNG)
+    assert not (standalone / ".git").exists() and not (standalone / "docs").exists()
+    args = ["--config", config, "--cache-dir", "缓存", "--output", "输出"]
+    prompt = ["--scope", "assets", "--prompt", "提示词.txt"]
+    generate = ["generate", *prompt, "--name", "garden"]
+    preview = run([*args, "--print-prompt", *generate], standalone)
+    assert preview.strip() == "一座花园里的陶罐"
+    before = len(sent)
+    run([*args, "--execute", *generate], standalone)
+    assert json.loads(sent[-1][2])["prompt"] == "一座花园里的陶罐"
+    run([*args, "--repo", standalone, "--template", "模板.txt", "--execute",
+         "refine", *prompt, "--name", "edit", "--model", "detail", "--reference", "edit=参考图.png"], standalone)
+    assert sent[-1][0] == "/first/v1/images/edits"
+    assert "自然光，保留柔和阴影。".encode() in sent[-1][2]
+    (standalone / "批次.json").write_text(json.dumps([
+        {"action": "generate", "scope": "assets", "name": "batch", "prompt": "提示词.txt", "output": "批量画稿"}
+    ]), encoding="utf-8")
+    run([*args, "--template", "模板.txt", "--execute", "batch", "批次.json"], standalone)
+    assert len(sent) == before + 3
+    assert json.loads(sent[-1][2])["prompt"] == "自然光，保留柔和阴影。\n\n一座花园里的陶罐"
+    assert (standalone / "输出/garden.png").read_bytes() == PNG
+    assert (standalone / "输出/edit.png").read_bytes() == PNG
+    assert (standalone / "批量画稿/batch.png").read_bytes() == PNG
+    print("通过：无 Git 仓库或绘本文档的目录可生成、精修及执行批处理。")
 
 
 def verify_reliability(cwd, baseline, config, sent):
@@ -410,7 +459,7 @@ def main():
         repo = cwd / "repo"
         for file in ["任务书.md", "docs/制作规范.md", "docs/角色设定.md", "docs/美术规范.md", "docs/学习与校园.md",
                      "docs/广播体操.md", "docs/数字娱乐.md", "衣柜/README.md", "衣柜/校园衣柜.md", "美术资产清单.json",
-                     "tools/image-cli/prompts/constraints.txt", "tools/image-cli/wardrobe.json",
+                     "tools/image-cli/project.json", "tools/image-cli/prompts/constraints.txt", "tools/image-cli/wardrobe.json",
                      "技术资料/结构参考/衣柜/校园校服款式-02.png", "角色原画/小乐全身正式原画.png", "衣柜/松针绿冬装-04.png"]:
             target = repo / file
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -545,8 +594,9 @@ def main():
         run([*baseline, "cache", "clean"], cwd, display=True)
         assert "待核实" in execute("still-pending", "--no-cache", success=False)
         assert (cwd / "out/first.png").read_bytes() == PNG and (cwd / "out/first.json").is_file()
-        verify_batch(baseline=baseline, cwd=cwd, config=config, sent=sent, trace=batch_trace)
+        verify_batch(baseline=baseline, cwd=cwd, config=config, sent=sent, trace=batch_trace, repo=repo)
         verify_reliability(baseline=baseline, cwd=cwd, config=config, sent=sent)
+        verify_standalone(cwd, config, sent)
         print("通过：中文帮助、角色与独立素材、模型能力、直接连接、缓存命中和失效、并发及待核实保护。")
 
 

@@ -12,12 +12,10 @@ use serde_json::{Value, json};
 use tempfile::NamedTempFile;
 
 use crate::cache::{Cache, digest as sha256};
-use crate::prompt::{Templates, WatchIntent, WatchPrompt};
+use crate::prompt::{Project, Templates, WatchIntent, WatchPrompt};
 use crate::provider::{Encoding, RequestSpec};
 use crate::{Scope, Task};
 
-const BASELINE_PATH: &str = "角色原画/小乐全身正式原画.png";
-const BASELINE_SHA256: &str = "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb";
 const MAX_REFERENCES: usize = 4;
 const MAX_REFERENCE_BYTES: u64 = 10 * 1024 * 1024;
 
@@ -133,11 +131,11 @@ impl Reference {
         })
     }
 
-    pub fn wardrobe(root: &Path, style: &str, cache: &Cache) -> Result<Self> {
-        let registry = fs::read(root.join("tools/image-cli/wardrobe.json"))
+    pub fn wardrobe(root: &Path, project: &Project, style: &str, cache: &Cache) -> Result<Self> {
+        let registry = fs::read(root.join(&project.wardrobe_registry))
             .context("无法读取正式衣柜编号登记。")?;
         let manifest =
-            fs::read(root.join("美术资产清单.json")).context("无法读取美术资产清单。")?;
+            fs::read(root.join(&project.asset_manifest)).context("无法读取美术资产清单。")?;
         let key = sha256(&serde_json::to_vec(&(
             "wardrobe-index-v2",
             style,
@@ -183,8 +181,8 @@ impl Reference {
         })
     }
 
-    fn watch(root: &Path) -> Result<Option<Self>> {
-        let data = fs::read(root.join("美术资产清单.json")).context("无法读取美术资产清单。")?;
+    fn watch(root: &Path, project: &Project) -> Result<Option<Self>> {
+        let data = fs::read(root.join(&project.asset_manifest)).context("无法读取美术资产清单。")?;
         let manifest: Manifest = serde_json::from_slice(&data).context("美术资产清单无效。")?;
         let official = |id, status| -> Result<Option<&Asset>> {
             let mut matches = manifest.assets.iter().filter(|asset| asset.id == id);
@@ -218,6 +216,7 @@ impl Reference {
     fn read(
         &self,
         root: &Path,
+        project: Option<&Project>,
         cache: &Cache,
         snapshots: &mut ReferenceSnapshots,
         base64: bool,
@@ -247,23 +246,26 @@ impl Reference {
             );
             record["asset_id"] = json!(asset.id);
         }
-        if self.role == Role::Identity {
-            ensure!(
-                digest == BASELINE_SHA256,
-                "正式原画 HEAD-ARK55-01 校验值不符。"
-            );
-            record["asset_id"] = json!("CH-PROP-ARK-55-01");
-            record["baseline_id"] = json!("HEAD-ARK55-01");
-        } else {
-            ensure!(
-                digest != BASELINE_SHA256,
-                "正式角色原画应由角色模式自动加入。"
-            );
-        }
-        if self.role == Role::Identity {
-            let key = sha256(&serde_json::to_vec(&(BASELINE_PATH, BASELINE_SHA256))?);
-            if cache.read("index", &key).is_none() {
-                cache.memo("index", &key, &serde_json::to_vec(&record)?);
+        if let Some(project) = project {
+            if self.role == Role::Identity {
+                ensure!(
+                    digest == project.identity_sha256,
+                    "正式原画 HEAD-ARK55-01 校验值不符。"
+                );
+                record["asset_id"] = json!("CH-PROP-ARK-55-01");
+                record["baseline_id"] = json!("HEAD-ARK55-01");
+                let key = sha256(&serde_json::to_vec(&(
+                    &project.identity_path,
+                    &project.identity_sha256,
+                ))?);
+                if cache.read("index", &key).is_none() {
+                    cache.memo("index", &key, &serde_json::to_vec(&record)?);
+                }
+            } else {
+                ensure!(
+                    digest != project.identity_sha256,
+                    "正式角色原画应由角色模式自动加入。"
+                );
             }
         }
         let data_url = if base64 {
@@ -315,6 +317,29 @@ impl Prepared {
         fields["prompt"] = json!(self.prompt);
         fields
     }
+
+    fn key_for_template(&self, version: &str) -> Result<String> {
+        let encoding = match &self.spec.encoding {
+            Encoding::Ark => "ark",
+            Encoding::Json { reference_field } => reference_field.as_deref().unwrap_or("json"),
+            Encoding::Multipart { image_field } => *image_field,
+        };
+        let inputs: Vec<_> = self
+            .references
+            .iter()
+            .map(|reference| &reference.digest)
+            .collect();
+        Ok(sha256(&serde_json::to_vec(&json!([
+            "request-v1",
+            self.spec.provider,
+            self.spec.endpoint.as_str(),
+            encoding,
+            self.spec.fields,
+            self.prompt,
+            inputs,
+            version
+        ]))?))
+    }
 }
 
 fn has_instruction(prompt: &str, label: &str) -> bool {
@@ -337,7 +362,8 @@ pub fn prepare(
     snapshots: &mut ReferenceSnapshots,
 ) -> Result<Prepared> {
     let text = text.trim_start_matches('\u{feff}').trim();
-    let character = task.scope == Scope::Character;
+    let project = templates.project.as_ref();
+    let character = project.is_some() && task.scope == Scope::Character;
     ensure!(!text.is_empty(), "提示词不能为空。");
     ensure!(
         references.len() + usize::from(character) <= MAX_REFERENCES,
@@ -359,14 +385,14 @@ pub fn prepare(
             "历史 KimiArena 角色精修须同时提交道具或服装设计参考。"
         );
     }
-    if character || edits > 0 {
+    if project.is_some() && (character || edits > 0) {
         ensure!(
             has_instruction(text, "改动") && has_instruction(text, "保留"),
             "角色及编辑任务的提示词须写明‘改动：…’和‘保留：…’。"
         );
     }
-    if character {
-        let path = root.join(BASELINE_PATH);
+    if let Some(project) = project.filter(|_| character) {
+        let path = root.join(&project.identity_path);
         ensure!(path.is_file(), "缺少正式原画 HEAD-ARK55-01。");
         references.insert(
             0,
@@ -377,13 +403,17 @@ pub fn prepare(
             },
         );
     }
-    let watch = match WatchIntent::for_task(task, edits > 0)? {
+    let watch = match project
+        .map(|_| WatchIntent::for_task(task, edits > 0))
+        .transpose()?
+        .unwrap_or(WatchIntent::Ignore)
+    {
         WatchIntent::Ignore => WatchPrompt::Ignore,
         WatchIntent::Preserve => WatchPrompt::Preserve,
         WatchIntent::Remove => WatchPrompt::Remove,
         WatchIntent::Wear {
             expressly_requested,
-        } => match Reference::watch(root)? {
+        } => match Reference::watch(root, project.context("儿童手表参考需要绘本项目配置。")?)? {
             None => {
                 ensure!(!expressly_requested, "儿童手表须先完成 D16、D17 正式验收。");
                 WatchPrompt::Pending
@@ -413,7 +443,7 @@ pub fn prepare(
                     references.push(watch);
                     WatchPrompt::Wear
                 } else {
-                    watch.read(root, cache, snapshots, false)?;
+                    watch.read(root, project, cache, snapshots, false)?;
                     WatchPrompt::WearFromDescription(watch.asset.expect("正式参考有资产记录").note)
                 }
             }
@@ -426,7 +456,7 @@ pub fn prepare(
     let prompt = templates.compose(task, text, &references, watch, Some(cache))?;
     let references = references
         .iter()
-        .map(|reference| reference.read(root, cache, snapshots, base64))
+        .map(|reference| reference.read(root, project, cache, snapshots, base64))
         .collect::<Result<Vec<_>>>()?;
     let mut seen = HashSet::new();
     ensure!(
@@ -435,33 +465,16 @@ pub fn prepare(
             .all(|reference| seen.insert(&reference.digest)),
         "参考图内容重复。"
     );
-    let encoding = match &spec.encoding {
-        Encoding::Ark => "ark",
-        Encoding::Json { reference_field } => reference_field.as_deref().unwrap_or("json"),
-        Encoding::Multipart { image_field } => *image_field,
-    };
-    let inputs: Vec<_> = references
-        .iter()
-        .map(|reference| &reference.digest)
-        .collect();
-    let cache_key = sha256(&serde_json::to_vec(&json!([
-        "request-v1",
-        spec.provider,
-        spec.endpoint.as_str(),
-        encoding,
-        spec.fields,
-        prompt,
-        inputs,
-        templates.version
-    ]))?);
-    Ok(Prepared {
+    let mut request = Prepared {
         scope: task.scope,
         spec,
         prompt,
         references,
-        cache_key,
+        cache_key: String::new(),
         template_version: templates.version.clone(),
-    })
+    };
+    request.cache_key = request.key_for_template(&request.template_version)?;
+    Ok(request)
 }
 
 pub fn png_dimensions(data: &[u8]) -> Result<(u32, u32)> {
@@ -515,24 +528,25 @@ impl Output {
         self.dir.join(format!("{}.{ext}", self.name))
     }
 
-    pub fn matches_completed(&self, job: &Prepared) -> bool {
+    pub fn completed_key(&self, job: &Prepared) -> Option<String> {
         if self.path("attempt").exists() {
-            return false;
+            return None;
         }
-        let Ok(record) = fs::read(self.path("json")) else {
-            return false;
-        };
-        let Ok(record) = serde_json::from_slice::<Value>(&record) else {
-            return false;
-        };
-        if record["cache"]["key"].as_str() != Some(job.cache_key.as_str()) {
-            return false;
+        let record: Value = serde_json::from_slice(&fs::read(self.path("json")).ok()?).ok()?;
+        let key = record["cache"]["key"].as_str()?;
+        let version = record["cache"]["template_version"].as_str()?;
+        // 规范更新会改变缓存版本，只有当前请求仍能算出交付时的原键才认可成品。
+        if job.key_for_template(version).ok()? != key {
+            return None;
         }
-        let Ok(image) = fs::read(self.path("png")) else {
-            return false;
-        };
-        png_dimensions(&image).is_ok()
-            && record["output"]["sha256"].as_str() == Some(sha256(&image).as_str())
+        let image = fs::read(self.path("png")).ok()?;
+        let (width, height) = png_dimensions(&image).ok()?;
+        let output = &record["output"];
+        (output["sha256"].as_str() == Some(sha256(&image).as_str())
+            && output["width"].as_u64() == Some(u64::from(width))
+            && output["height"].as_u64() == Some(u64::from(height))
+            && output["bytes"].as_u64() == Some(image.len() as u64))
+        .then(|| key.to_owned())
     }
 
     fn is_own_attempt(&self, key: &str) -> bool {

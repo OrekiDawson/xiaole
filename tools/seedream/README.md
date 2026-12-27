@@ -2,6 +2,20 @@
 
 当前制作入口为统一 Rust CLI。通过 Git 同步仓库后，Windows 使用 [xiaole-image.exe](../image-cli/bin/x86_64-pc-windows-msvc/xiaole-image.exe)，Linux 使用 [xiaole-image](../image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image)。运行 `--help` 查看命令、渠道配置和双平台示例；开画前用 `--print-prompt` 离线核对。两平台使用 GitHub Actions 构建并提交的同一批次文件，运行无需本地 Rust 环境。现行配置见[提示词与中文帮助](#统一-rust-工具的提示词与中文帮助)。
 
+## 在独立目录使用
+
+工具采用 MIT 许可证。将对应平台的二进制放入 PATH 后，可在任意目录运行。准备 UTF-8 提示词文件，并按下文配置 Provider 或使用本机默认配置。
+
+```sh
+xiaole-image --config providers.json --output 画稿 --execute generate --scope assets --prompt 提示词.txt --name garden
+xiaole-image --config providers.json --output 画稿 --execute refine --scope assets --prompt 精修.txt --name garden-edit --reference edit=原图.png
+xiaole-image --config providers.json --template 画风.txt --execute batch 批次.json
+```
+
+Windows 在 PowerShell `-NoProfile` 中运行 `xiaole-image.exe`，参数相同。单图输入和命令行指定的路径相对当前目录，清单内的提示词、参考图和输出目录相对清单文件。通用模式直接提交任务提示词，可用 `--template` 加一份 UTF-8 前缀。使用 `--repo` 可指定其他目录作为默认输出的路径基准。
+
+小乐项目从 [project.json](../image-cli/project.json) 读取分段提示词模板、版本依据及资产路径。从项目目录运行时自动发现配置，亦可从其他目录用 `--repo` 指定项目基准，用 `--project` 选择配置文件。配置中填写的素材路径相对项目基准。现有的角色、手表、服装和场景参数继续按绘本模式使用。
+
 ## 旧 Python 入口记录
 
 下文的 Python 命令和验收记录保留供历史画稿追溯。新任务使用上面的 Rust 工具。
@@ -174,11 +188,11 @@ Windows 与 Linux 的 `--help`、`-h` 输出同等完整的简体中文说明；
 
 ### 原生批处理
 
-运行 `xiaole-image --execute batch 清单.json` 可处理任意正整数项任务。默认每轮最多五项，上一轮全部结束后自动开始下一轮。用 `--round-size` 和 `--max-concurrency` 可调至 1～5。常规制作及双审仍以十张为一批。每项可用 `output` 指定相对清单目录的输出目录。
+运行 `xiaole-image --execute batch 清单.json` 可处理任意正整数项任务。默认每轮最多五项，上一轮全部结束后自动开始下一轮。用 `--round-size` 和 `--max-concurrency` 可调至 1～5。常规制作及双审优先十张，按可执行画稿、依赖和渠道额度灵活安排。每项可用 `output` 指定相对清单目录的输出目录。
 
 在本机渠道配置的顶层添加 `batch_limits`。例如 `{"batch_limits":{"ark":{"total":7,"reserved_for_other_devices":2}}}` 表示同账号总并发为 7，本机最多使用 5，为其他设备留 2。同一 API 根地址的渠道别名合用额度，配置多个上限时取最小可用值。没有额度配置时，同一 API 根地址每次批处理最多同时运行一项。确认真实额度后协调两台机器的份额，并计入同时运行的其他请求。共享额度未确认时，错开两机对同一渠道的提交。
 
-执行结果写入清单旁的 `清单.json.results.json`。使用 `--retry-failed` 继续同一清单的失败或未完成任务，保留条目顺序及名称。每项报告保留状态、原因和实际重试记录。
+执行结果写入清单旁的 `清单.json.results.json`。使用 `--retry-failed` 继续同一清单的失败或未完成任务，保留条目顺序及名称。每项报告保留状态、原因和实际重试记录。既有成品按原请求身份、路径及 PNG 和生成记录核验，规范文本的更新若未改变实际请求，可继续使用已交付的结果。
 
 单图及批处理默认最多额外重试三次，用 `--retries 0` 可关闭。已确认未受理的提交可重试。参考图随生图请求一起提交，连接建立后发生超时或传输中断，且渠道无法查询或确认是否已受理时，保留待核实记录。使用原参数及输出路径恢复同一次尝试。已返回下载地址的请求只续下载，已收到本次付费结果的请求只补齐 PNG 和生成记录。下载地址失效时先核对服务回执。
 

@@ -26,15 +26,21 @@ const TASK_HELP: &str =
     "用 --print-prompt 离线查看完整提示词。参数组合及双平台示例见 xiaole-image --help。";
 
 #[derive(Parser)]
-#[command(version, about = "小乐绘本的统一生图与精修工具", help_template = HELP, after_long_help = MANUAL, disable_help_subcommand = true, disable_help_flag = true)]
+#[command(version, about = "跨平台生图、精修与批处理工具", help_template = HELP, after_long_help = MANUAL, disable_help_subcommand = true, disable_help_flag = true)]
 struct Cli {
     /// 显示完整的简体中文帮助。
     #[arg(short = 'h', long, global = true, action = clap::ArgAction::HelpLong)]
     help: Option<bool>,
-    /// 仓库根目录，默认从当前目录向上查找。
+    /// 可选路径基准。默认使用当前目录，发现绘本项目配置时沿用项目根目录。
     #[arg(long, global = true)]
     repo: Option<PathBuf>,
-    /// 输出目录，默认仓库内 tmp/seedream。
+    /// 可选绘本项目配置 JSON。
+    #[arg(long, global = true)]
+    project: Option<PathBuf>,
+    /// UTF-8 提示词模板。通用模式作为前缀，绘本模式覆盖项目分段模板。
+    #[arg(long, global = true)]
+    template: Option<PathBuf>,
+    /// 输出目录，默认路径基准下的 tmp/seedream。
     #[arg(long, global = true)]
     output: Option<PathBuf>,
     /// 本机 Provider JSON，默认系统配置目录下的 xiaole-image/providers.json。
@@ -207,20 +213,15 @@ struct Entry {
     network: Option<service::Network>,
 }
 
-fn locate_repo(explicit: Option<&Path>, cwd: &Path) -> Result<PathBuf> {
-    const MARKER: &str = "docs/制作规范.md";
-    let repo = if let Some(repo) = explicit {
-        ensure!(
-            repo.join(MARKER).is_file(),
-            "--repo 必须指向小乐仓库根目录。"
-        );
-        repo
-    } else {
+fn locate_root(explicit: Option<&Path>, cwd: &Path) -> Result<PathBuf> {
+    let root = explicit.unwrap_or_else(|| {
         cwd.ancestors()
-            .find(|dir| dir.join(MARKER).is_file())
-            .context("找不到小乐仓库，请切到仓库内或使用 --repo。")?
-    };
-    repo.canonicalize().context("无法打开仓库。")
+            .find(|dir| dir.join(PROJECT_FILE).is_file())
+            .unwrap_or(cwd)
+    });
+    let root = root.canonicalize().context("无法打开路径基准。")?;
+    ensure!(root.is_dir(), "路径基准须为目录。");
+    Ok(root)
 }
 
 fn preflight(
@@ -247,6 +248,10 @@ fn preflight(
         .map(|reference| Reference::parse(reference, inputs))
         .collect::<Result<Vec<_>>>()?;
     if let Some(id) = &task.wardrobe_id {
+        let project = templates
+            .project
+            .as_ref()
+            .context("款式编号需要绘本项目配置，通用模式可直接使用 wardrobe=。")?;
         ensure!(
             task.scope == Scope::Character
                 && !references
@@ -254,7 +259,7 @@ fn preflight(
                     .any(|reference| reference.role == Role::Wardrobe),
             "--wardrobe-id 仅用于角色，并与 wardrobe= 参考互斥。"
         );
-        references.push(Reference::wardrobe(root, id, cache)?);
+        references.push(Reference::wardrobe(root, project, id, cache)?);
     }
     let editing = references
         .iter()
@@ -271,7 +276,8 @@ fn preflight(
         task,
         default_provider,
         editing,
-        references.len() + usize::from(task.scope == Scope::Character),
+        references.len()
+            + usize::from(templates.project.is_some() && task.scope == Scope::Character),
     )?;
     let request = artwork::prepare(
         root, task, spec, &text, references, templates, cache, snapshots,
@@ -303,10 +309,10 @@ fn run(cli: Cli) -> Result<()> {
         command => command,
     };
     let cwd = std::env::current_dir().context("无法打开当前目录。")?;
-    let root = locate_repo(cli.repo.as_deref(), &cwd)?;
+    let root = locate_root(cli.repo.as_deref(), &cwd)?;
     let output = cli.output.unwrap_or_else(|| root.join("tmp/seedream"));
     let providers = Providers::load(cli.config.as_deref())?;
-    let templates = Templates::load(&root)?;
+    let templates = Templates::load(&root, cli.project.as_deref(), cli.template.as_deref())?;
     let (mut entries, inputs) = match command {
         Command::Generate(task) => (
             vec![Entry {

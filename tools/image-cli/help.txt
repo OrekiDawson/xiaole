@@ -5,11 +5,18 @@
   默认仅预检。--print-prompt 输出完整提示词和图号说明。--execute 才会复用结果或计量调用。
   --no-cache 与 --execute 一起使用，显式生成新候选。该选项仍检查进行中和待核实的同键请求。
 
+通用模式与绘本模式
+  可在任意目录运行，默认直接使用提示词。--template 可指定 UTF-8 文本作为通用提示词前缀。
+  --repo 可指定路径基准。工具可自动发现基准下的 tools/image-cli/project.json，
+  也可用 --project 指定绘本项目配置，按配置加载分段模板、规则及正式参考图。
+  绘本模式的 --template 可覆盖项目分段模板。单图输入相对当前目录，批量输入相对清单目录。
+  通用模式的场景和画法直接写在提示词中。下文涉及小乐的画法和校验仅用于绘本模式。
+
 单项必填与参考图
   每项须有 --prompt UTF-8文本、--name 新名称和 --scope character|assets。
   名称以字母或数字开头，最多 64 位，仅用英文字母、数字、短横线及下划线。
-  character 另需 --scene children|ordinary。独立素材省略 --scene 和 --visual-height。
-  角色或含编辑目标的提示词应各有一行非空的「改动：…」和「保留：…」。
+  绘本模式下，character 另需 --scene children|ordinary，独立素材省略 --scene 和 --visual-height。
+  绘本模式下，角色或含编辑目标的提示词应各有一行非空的「改动：…」和「保留：…」。
   --reference 用途=路径 可重复。edit 为编辑目标，最多一张。edit、refine 必须提供该用途。
   prop 是道具结构图，device 是设备图，pose 是动作或构图图，wardrobe 是服装图，cast 是固定配角图。
   每次最多四张参考图，每张不超过 10 MiB，格式为 PNG、JPEG 或 WebP。模型可以有更低的上限。
@@ -85,7 +92,7 @@
     ./tools/image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image --provider studio --model detail --execute refine --scope assets --prompt ./edit.txt --name example-edit --reference edit=./target.png
 
 结果、错误及缓存
-  --repo 显式指定仓库。--output 覆盖默认目录 tmp/seedream。交付同名 PNG 和 JSON，记录请求、参考及校验值。
+  --output 覆盖路径基准下的默认目录 tmp/seedream。交付同名 PNG 和 JSON，记录请求、参考及校验值。
   同名产物须改用新名称。超时、中断或结果不明时，先核对服务回执和计量，再处理本机待核实记录及对应的 .attempt。
   缓存默认在系统用户缓存目录下的 xiaole-image，使用 --cache-dir 指向本机独立目录。
   cache status 查看数量与空间，cache list 查看键，cache clean 清理安全数据；保留输出文件和待核实状态。
