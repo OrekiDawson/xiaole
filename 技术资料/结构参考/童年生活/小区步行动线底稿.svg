@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="-45 -87 900 720" role="img" aria-labelledby="title description">
+  <title id="title">小乐小区步行动线底稿</title>
+  <desc id="description">住宅楼东面公共门厅经园内主步道通向小区人行门及东侧街道人行道。车行口在东南侧，园内车行支路沿南边去停车区。</desc>
+  <defs>
+    <marker id="walk-arrow" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0L7 4L0 8Z" fill="#22766e"/>
+    </marker>
+    <marker id="car-arrow" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0L7 4L0 8Z" fill="#a1642c"/>
+    </marker>
+    <g id="tree">
+      <circle r="17" fill="#bdccab" stroke="#96a98a" stroke-width="1.4"/>
+      <circle cx="-4" cy="-4" r="10" fill="#cad6b8"/>
+      <circle r="2" fill="#819476"/>
+    </g>
+    <g id="bench">
+      <rect x="-15" y="-6" width="30" height="12" rx="2" fill="#b79166" stroke="#7e6952" stroke-width="1.3"/>
+      <path d="M-13 1H13M-13-2H13" stroke="#e5c59d" stroke-width="1.25"/>
+    </g>
+  </defs>
+  <style>
+    text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#2b3c32;font-size:15px}
+    .title{font-size:28px;font-weight:700}
+    .name{font-size:19px;font-weight:700}
+    .caption{font-size:12px}
+    .boundary{stroke:#607362;stroke-width:2.2;fill:none}
+    .walk{fill:none;stroke:#22766e;stroke-width:2.5;marker-end:url(#walk-arrow)}
+    .car{fill:none;stroke:#a1642c;stroke-width:2.5;stroke-dasharray:8 5;marker-end:url(#car-arrow)}
+    .dim{fill:none;stroke:#738579;stroke-width:1}
+    .paving{fill:#eddfc3;stroke:#daceb5;stroke-width:1.1}
+  </style>
+  <rect x="-45" y="-87" width="900" height="720" fill="#fbf8f0"/>
+  <text x="390" y="-54" class="title">小乐家的小区 · 步行动线</text>
+  <text x="390" y="-29" class="caption">北向在上 · 俯视位置参考 · 衔接住宅楼公共入口与街道</text>
+
+  <rect x="0" y="0" width="650" height="560" rx="6" fill="#e4ead8"/>
+  <rect x="650" y="0" width="46" height="560" fill="#eee1ca"/>
+  <rect x="696" y="0" width="84" height="560" fill="#b8beb7"/>
+  <path d="M696 0V560" stroke="#faf5e7" stroke-width="2"/>
+  <path d="M749 0V560" stroke="#849087" stroke-width="1.6" stroke-dasharray="13 15"/>
+  <path class="boundary" d="M650 246V0H0V560H650V508 M650 458V294"/>
+  <path class="dim" d="M0-10V-1 M0-6H780 M780-10V-1 M-14 0H-2 M-9 0V560 M-14 560H-2"/>
+  <rect x="363" y="-16" width="54" height="16" fill="#fbf8f0"/>
+  <text class="caption" x="390" y="-4">78 m</text>
+  <text class="caption" x="-18" y="280" transform="rotate(-90 -18 280)">56 m</text>
+
+  <path class="paving" d="M280 251H455V173H479V251H650 L674 253V287L650 289H426V380H402V289H280Z"/>
+  <rect class="paving" x="402" y="103" width="130" height="82" rx="18"/>
+  <rect x="548" y="321" width="85" height="61" rx="5" fill="#d5dfd0" stroke="#a6b6a4"/>
+  <path class="paving" d="M618 289H632V321H618Z"/>
+  <path d="M650 458H696V508H212L185 493V465L212 458Z" fill="#d0cec3" stroke="#afb2a4" stroke-width="1.1"/>
+  <path d="M650 458H697V508H650" fill="none" stroke="#aea99d"/>
+  <path d="M696 458L710 449 M696 508L710 517" stroke="#faf5e7" stroke-width="2"/>
+  <rect x="646" y="459" width="49" height="48" fill="#ddd9ca"/>
+  <path d="M654 466H688M654 474H688M654 482H688M654 490H688M654 498H688" stroke="#faf5e7" stroke-width="3"/>
+  <rect x="94" y="445" width="104" height="82" rx="4" fill="#b4bcb0" stroke="#809081" stroke-width="1.5"/>
+  <path d="M178 461H197M178 511H197" stroke="#738277" stroke-width="3"/>
+
+  <rect x="66" y="156" width="214" height="204" rx="4" fill="#dfd1b6" stroke="#827b67" stroke-width="2.5"/>
+  <rect x="210" y="243" width="70" height="54" fill="#eae1d1" stroke="#a49d87" stroke-width="1.2"/>
+  <rect x="280" y="251" width="28" height="38" fill="#d6d6b7" stroke="#9aa48a" stroke-width="1.1"/>
+  <path d="M280 255V285" stroke="#709ca1" stroke-width="5"/>
+  <path d="M288 259L301 259M288 281L301 281" stroke="#f5f0d8" stroke-width="1.8"/>
+  <path d="M273 172H220M190 172H131M100 172H80" stroke="#f1ead8" stroke-width="3"/>
+  <rect x="645" y="239" width="10" height="8" rx="2" fill="#758672"/>
+  <rect x="645" y="294" width="10" height="8" rx="2" fill="#758672"/>
+  <path d="M650 246V254M650 286V294M650 458V465M650 501V508" stroke="#607362" stroke-width="5"/>
+  <path d="M661 454V445M661 512V521" stroke="#607362" stroke-width="5"/>
+  <path d="M550 335H631M550 348H631M550 362H631" stroke="#f2efe2" stroke-width="2" stroke-dasharray="9 4"/>
+  <path d="M402 380L414 398L426 380Z" fill="#c4d3b9" stroke="#8eaa8b" stroke-width="1.2"/>
+
+  <g>
+    <use href="#tree" x="39" y="77"/><use href="#tree" x="118" y="85"/>
+    <use href="#tree" x="234" y="75"/><use href="#tree" x="315" y="107"/>
+    <use href="#tree" x="353" y="142"/><use href="#tree" x="555" y="107"/>
+    <use href="#tree" x="560" y="193"/><use href="#tree" x="609" y="173"/>
+    <use href="#tree" x="41" y="381"/><use href="#tree" x="304" y="355"/>
+    <use href="#tree" x="362" y="421"/><use href="#tree" x="495" y="368"/>
+    <use href="#tree" x="518" y="426"/>
+    <use href="#bench" x="421" y="118"/><use href="#bench" x="511" y="118"/>
+  </g>
+  <text class="name" x="146" y="219">住宅楼</text>
+  <text class="caption" x="146" y="246">公共门厅通同楼公共走道</text>
+  <text class="caption" x="247" y="276">门厅</text>
+  <text class="caption" x="330" y="220">住宅楼公共入口</text>
+  <path class="dim" d="M330 227L293 251"/>
+  <text class="name" x="393" y="248">园内主步道</text>
+  <text class="caption" x="467" y="151">树荫休息点</text>
+  <text class="name" x="613" y="219">小区人行门</text>
+  <path class="dim" d="M625 227L651 246"/>
+  <text class="caption" x="592" y="373">非机动车停放</text>
+  <text class="caption" x="412" y="417">通往公共活动区</text>
+  <text class="caption" x="612" y="432">东南车行口</text>
+  <path class="dim" d="M635 439L651 461"/>
+  <text class="caption" x="560" y="525">出入口慢行过街线</text>
+  <path class="dim" d="M614 519L653 503"/>
+  <text class="caption" x="145" y="488">停车区入口</text>
+  <text class="caption" x="368" y="521">南侧车行支路</text>
+  <text class="caption" x="671" y="133" transform="rotate(-90 671 133)">沿街人行道</text>
+  <text x="727" y="164" transform="rotate(-90 727 164)">社区街道</text>
+
+  <path class="walk" d="M279 270H674V195"/>
+  <path class="walk" d="M467 269V164"/>
+  <path class="walk" d="M414 286V377"/>
+  <path class="walk" stroke-dasharray="4 4" d="M674 545V325"/>
+  <path class="car" d="M726 483H212"/>
+
+  <path class="dim" d="M42 589H242M42 580V599M142 580V599M242 580V599"/>
+  <text class="caption" x="142" y="616">比例尺 · 每段 10 m</text>
+  <path class="walk" d="M325 591H380"/>
+  <text class="caption" x="422" y="596">步行路线</text>
+  <path class="car" d="M488 591H543"/>
+  <text class="caption" x="587" y="596">车行路线</text>
+  <path d="M745 611V579L740 589M745 579L750 589" stroke="#52695b" stroke-width="1.5" fill="none"/>
+  <text class="caption" x="745" y="574">北</text>
+</svg>
