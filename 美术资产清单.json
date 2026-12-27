@@ -3,6 +3,69 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "S17-LISTEN-01",
+      "path": "学习与校园/数学课上听讲-01.png",
+      "bytes": 5200284,
+      "sha256": "a248114432641cac33116fa3ed11ea0691f396074224301feb78a1a43d00883e",
+      "status": "双审通过的静态候选",
+      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "note": "小乐坐在课桌前望向教室前方，左手搭在练习本上。"
+    },
+    {
+      "id": "S17-LISTEN-PREVIEW-01",
+      "path": "学习与校园/数学课上听讲-01.webp",
+      "bytes": 97982,
+      "sha256": "ebf6433c28109bcfea6319bffcca2a52e3227b7480ca7196b44e884ffd194ad0",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "note": "小乐坐在课桌前望向教室前方，左手搭在练习本上。"
+    },
+    {
+      "id": "S17-RAISE-HAND-01",
+      "path": "学习与校园/举手等老师点名-01.png",
+      "bytes": 2241266,
+      "sha256": "80e7ff64fe7b16cc0caaf6bed8a17b8e4e67123414ef8c1548cee20249ef2151",
+      "status": "双审通过的静态候选",
+      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "note": "小乐坐在同一张课桌前举起右手，左手压着书页。"
+    },
+    {
+      "id": "S17-RAISE-HAND-PREVIEW-01",
+      "path": "学习与校园/举手等老师点名-01.webp",
+      "bytes": 103480,
+      "sha256": "8fcd75447210992dd73006477afdae9e5def52cd35ecf51b1d8a286e113a6678",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "note": "小乐坐在同一张课桌前举起右手，左手压着书页。"
+    },
+    {
+      "id": "S17-BOARDWORK-02",
+      "path": "学习与校园/黑板前解三角形面积-02.png",
+      "bytes": 2103321,
+      "sha256": "7d2088d397044fc4f6f4cb961c5f5c5afc06bc0abc2d86552aa6714ca85d1190",
+      "status": "双审通过的静态候选",
+      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "note": "小乐站在低讲台上，左手扶板槽，右手用粉笔指出面积算式的首项。"
+    },
+    {
+      "id": "S17-BOARDWORK-PREVIEW-02",
+      "path": "学习与校园/黑板前解三角形面积-02.webp",
+      "bytes": 99530,
+      "sha256": "3a2b274b5506d84ce059ff41912162f7de5fbdb1099db1bd2d7a5841cb0e25c4",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "note": "小乐站在低讲台上，左手扶板槽，右手用粉笔指出面积算式的首项。"
+    },
+    {
+      "id": "S17-TRIANGLE-BOARD-LAYER-02",
+      "path": "source/学习与校园/课堂听讲与解题/三角形面积·板书层.png",
+      "bytes": 20150,
+      "sha256": "303e55bca73ac587c1baead306ba388741513010f976ee5d45bf8dbff1bab173",
+      "status": "可复用的透明板书层",
+      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "note": "对应板演 02 的底图，含原创三角形面积题、垂线、直角标记和对准粉笔尖的短线。"
+    },
+    {
       "id": "SCHOOL-COMMUTE-02",
       "path": "学习与校园/背着书包去上学-02.png",
       "bytes": 5450126,
