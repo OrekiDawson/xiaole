@@ -1,0 +1,85 @@
+{
+  "work": "FC08 幻贝家·船形组合滑梯",
+  "classification": "非官方同人创作，儿童场景约 140 厘米身高观感。",
+  "site_reference": {
+    "store": "杭州远洋乐堤港三楼幻贝家",
+    "source": "https://www.sohu.com/a/153556151_349147",
+    "observation": "2017 年试营业实景组图的第三帧可见球池、船形设施左侧木扶手阶梯、上层橙红框竖栏、船体圆窗和右侧蓝色直滑道。滑道下端毗邻球池及软包，画面依此安排落地区。现场另一条投影宽滑道未纳入本画。",
+    "limit": "参考未覆盖可读的该滑道参与条件告示，画稿不标注门店年龄、身高或袜具规则。"
+  },
+  "base_generation": {
+    "provider": "ark",
+    "model": "doubao-seedream-5-5-261028",
+    "created_at_utc": "2026-12-27T02:06:35.772300+00:00",
+    "output": {
+      "width": 2368,
+      "height": 1776,
+      "sha256": "fea019cbc099d4cb452c1f4cebce24d7902173b44f45d50859becbd451814d08"
+    },
+    "references": [
+      {
+        "role": "identity",
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "role": "prop",
+        "sha256": "c2900c9be390d0d23ab251e2748a05577f8488bf32f3d8434efe415531bc2354"
+      },
+      {
+        "role": "wardrobe",
+        "asset_id": "WARDROBE-SPORT-CLASSIC-01",
+        "sha256": "7954a769eac5c1d01f2637856c319d4c23c700dde9beaaac32964c84c834f467"
+      }
+    ]
+  },
+  "local_edit_generation": {
+    "provider": "kimiarena",
+    "model": "gpt-image-2",
+    "created_at_utc": "2026-12-27T02:10:35.451232700+00:00",
+    "output": {
+      "width": 1448,
+      "height": 1086,
+      "sha256": "fddcc8e61dddf622e09df8b884ca89d96392e779dd7dcf751fd05aea93ba1a88"
+    },
+    "references": [
+      {
+        "role": "edit",
+        "sha256": "fea019cbc099d4cb452c1f4cebce24d7902173b44f45d50859becbd451814d08"
+      },
+      {
+        "role": "identity",
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "role": "prop",
+        "sha256": "c2900c9be390d0d23ab251e2748a05577f8488bf32f3d8434efe415531bc2354"
+      },
+      {
+        "role": "wardrobe",
+        "asset_id": "WARDROBE-SPORT-CLASSIC-01",
+        "sha256": "7954a769eac5c1d01f2637856c319d4c23c700dde9beaaac32964c84c834f467"
+      }
+    ]
+  },
+  "composite": "02 仅合入双脚蓝条棉袜、脚底及其相邻接触影，原始像素改动范围为左 1417、上 865、右 1646、下 1045，右下边界不含。范围外人物、场景、生成标识与初稿像素一致。",
+  "output": [
+    {
+      "filename": "幻贝家船形组合滑梯-02.png",
+      "width": 2368,
+      "height": 1776,
+      "bytes": 6319933,
+      "sha256": "f435535bb277dfbe34726df9e5ada96a3b1a10b596c34fb4901e6db923c1cf0a"
+    },
+    {
+      "filename": "幻贝家船形组合滑梯-02.webp",
+      "width": 1920,
+      "height": 1440,
+      "bytes": 479014,
+      "sha256": "2e785dc7873dd12e986c8fcf27c704526b850145819f54a37d1a3f34f5ded638"
+    }
+  ]
+}
