@@ -1,0 +1,80 @@
+{
+  "work": "FC07 幻贝家·海洋球池",
+  "reference_site": "杭州远洋乐堤港三楼幻贝家",
+  "classification": "非官方同人创作，儿童场景约 140 厘米身高观感",
+  "base_generation": {
+    "provider": "ark",
+    "model": "doubao-seedream-5-5-261028",
+    "created_at_utc": "2026-12-27T00:40:33.036940100+00:00",
+    "output": {
+      "width": 2672,
+      "height": 1504,
+      "sha256": "c8ccac1370c38c63a839287a86cbf8174d61057a249ba024e883c043654c1aec"
+    },
+    "references": [
+      {
+        "role": "identity",
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "role": "pose",
+        "sha256": "0e2c085c15006b9c66b1328a056a742f4fc42b2540387592b8f10bc40cb8896e"
+      },
+      {
+        "role": "wardrobe",
+        "asset_id": "WARDROBE-SUMMER-CITRUS-01",
+        "sha256": "24371a878ec831042d558689e2848e5ae540f37a680b7f3281ba0368f7d0f070"
+      }
+    ]
+  },
+  "local_edit_generation": {
+    "provider": "kimiarena",
+    "model": "gpt-image-2",
+    "created_at_utc": "2026-12-27T01:37:32.322793700+00:00",
+    "output": {
+      "width": 1672,
+      "height": 941,
+      "sha256": "ff8d2921a3e952701a9754c20fa631f9fb9dd3c1d3f416adc2873783e11461f1"
+    },
+    "references": [
+      {
+        "role": "edit",
+        "sha256": "c8ccac1370c38c63a839287a86cbf8174d61057a249ba024e883c043654c1aec"
+      },
+      {
+        "role": "identity",
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "role": "prop",
+        "sha256": "0e2c085c15006b9c66b1328a056a742f4fc42b2540387592b8f10bc40cb8896e"
+      },
+      {
+        "role": "wardrobe",
+        "asset_id": "WARDROBE-SUMMER-CITRUS-01",
+        "sha256": "24371a878ec831042d558689e2848e5ae540f37a680b7f3281ba0368f7d0f070"
+      }
+    ]
+  },
+  "composite": "将局部精修返回图中的后方栏网与外侧通道合入 2672×1504 原稿，保留原图的字符、人物、前景设施和颜色元数据。",
+  "output": [
+    {
+      "filename": "幻贝家海洋球池-02.png",
+      "width": 2672,
+      "height": 1504,
+      "bytes": 5236504,
+      "sha256": "cbcedb18129be85425aa4edfdf2d8c40c14009a5e70f6bb2c83d023fd81e525a"
+    },
+    {
+      "filename": "幻贝家海洋球池-02.webp",
+      "width": 1920,
+      "height": 1081,
+      "bytes": 232668,
+      "sha256": "d4caaf2f258dbbe85591e4e1f97cd4b2aaf70478493b3de723b32c208e396619"
+    }
+  ]
+}
