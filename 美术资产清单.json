@@ -21,6 +21,15 @@
       "note": "朱红斜襟盘扣衣、袖边云纹、深靛裤、浅灰袜和棕红圆头布鞋。"
     },
     {
+      "id": "WARDROBE-FESTIVAL-CHILDRENS-DAY-01",
+      "path": "source/衣柜/六一的积木背带裤/六一的积木背带裤.png",
+      "bytes": 5438116,
+      "sha256": "0dee097c5d4804b888be1cf5dc19a697efa9b55d6db78a347287c5b4b7ea7800",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/六一的积木背带裤/制作记录.json",
+      "note": "米白蓝袖拼色短袖、草绿积木贴袋背带长裤、黄条白袜和蓝白搭扣鞋。"
+    },
+    {
       "id": "WARDROBE-SUMMER-POLO-01",
       "path": "衣柜/穿着藏蓝翻领衫去出游.png",
       "bytes": 4772262,

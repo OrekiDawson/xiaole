@@ -1,0 +1,12 @@
+{
+    "provider":  "ark",
+    "model":  "doubao-seedream-5-5-261028",
+    "created_at_utc":  "2026-12-27T21:04:26.736503200+00:00",
+    "original_record_sha256":  "d65d6c1dac1eb72ea52bc4d99af24e967b0d00a65e96821c5f46cfcffefa5bd1",
+    "output":  {
+                   "filename":  "六一的积木背带裤.png",
+                   "width":  1776,
+                   "height":  2368,
+                   "sha256":  "0dee097c5d4804b888be1cf5dc19a697efa9b55d6db78a347287c5b4b7ea7800"
+               }
+}
