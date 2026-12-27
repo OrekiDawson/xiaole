@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "K03-R2",
+      "path": "摇摇车/穿柑橘夏装坐小飞机.png",
+      "bytes": 4643529,
+      "sha256": "5f5e7c85ab53cb591f33ab371e9421cc9980bad2d0da55b451f779ead96d406f",
+      "status": "双审通过的正式绘本画稿",
+      "source": "source/摇摇车/小飞机款/换上柑橘夏装/小飞机换装首审.md",
+      "note": "沿骑乘 02 换柑橘夏装并补正式左腕表，保留机身、握盘与脚踏。"
+    },
+    {
       "id": "WARDROBE-SUMMER-DINO-01",
       "path": "衣柜/穿着恐龙背带裤去玩.png",
       "bytes": 5387613,
