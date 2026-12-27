@@ -58,11 +58,11 @@
     },
     {
       "id": "S21-CLASSROOM-PLAN-01",
-      "path": "技术资料/结构参考/学习与校园/标准小学教室平面.svg",
+      "path": "source/学习与校园/固定校园/固定教室/标准小学教室平面.svg",
       "bytes": 3687,
       "sha256": "a617d9990fde50292c6613971a049e1f94a1a0bfcd94e375b4684a0e52492b1b",
       "status": "正式校园平面参考（已制作验收）",
-      "source": "技术资料/结构参考/学习与校园/标准教室与校园建筑参考.md",
+      "source": "source/学习与校园/固定校园/固定教室/标准教室与校园建筑参考.md",
       "note": "教学楼二楼 S21，东黑板、北四窗、南双门、西后墙。8.40 × 8.70 米，五排九座。"
     },
     {
@@ -283,20 +283,20 @@
     },
     {
       "id": "S50-CAMPUS-PLAN-01",
-      "path": "技术资料/结构参考/学习与校园/校园总平面-方位与动线.png",
+      "path": "source/学习与校园/固定校园/校园总平面-方位与动线.png",
       "bytes": 63073,
       "sha256": "8efdc7153aba3848407c873f5d2ebd86f912e5dcf4cf6667cc6798b2a5c25021",
       "status": "双审通过的正式校园参考",
-      "source": "技术资料/结构参考/学习与校园/校园总平面参考.md",
+      "source": "source/学习与校园/固定校园/校园总平面参考.md",
       "note": "校门及门卫、教学楼、食堂、活动院、操场和升旗区域的方位及主步行路线。"
     },
     {
       "id": "S50-CAMPUS-ART-01",
-      "path": "技术资料/结构参考/学习与校园/校园总平面-水粉参考.png",
+      "path": "source/学习与校园/固定校园/校园总平面-水粉参考.png",
       "bytes": 6237063,
       "sha256": "b243e70ac18bc0f156b7e739ad0a63201fb6d58e84458c40d96b8bc56a6d7b95",
       "status": "双审通过的正式校园参考",
-      "source": "技术资料/结构参考/学习与校园/校园总平面参考.md",
+      "source": "source/学习与校园/固定校园/校园总平面参考.md",
       "note": "暖色水粉俯瞰，供屋顶、外廊、铺装与树荫取景。固定位置沿方位与动线底稿。"
     },
     {
@@ -1735,7 +1735,7 @@
       "sha256": "3f89ad8c8b8238e50801467fe44b579ae11eccfd6668d827653a920d7223c088",
       "status": "透明生活道具候选",
       "note": "布丁睡姿照中的米色浅口窝。含独立卧面，组合前后遮挡层见道具目录。",
-      "source": "技术资料/结构参考/布丁和曲奇原型照片/pudding-sleeping-20261225.jpg",
+      "source": "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
       "verification": "source/布丁和曲奇/猫窝与星星毛毯/exports/layout.json"
     },
     {
@@ -1745,7 +1745,7 @@
       "sha256": "9842bcb0e93d71430d71d88e8d538d1b4b8d4590a07c398199062b9d935a082a",
       "status": "透明生活道具候选",
       "note": "布丁睡姿照中的灰蓝星纹毯。可独立摆放，和猫窝共用画布坐标。",
-      "source": "技术资料/结构参考/布丁和曲奇原型照片/pudding-sleeping-20261225.jpg",
+      "source": "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
       "verification": "source/布丁和曲奇/猫窝与星星毛毯/exports/layout.json"
     },
     {
@@ -1774,7 +1774,7 @@
       "sha256": "073fbb3538d9b7efdd6758b0e1db9856985b15a7fd5887dac34db08b65daa25f",
       "status": "局部分层与无声校样，待独立审阅",
       "note": "握镜手和叶柄位置保持固定，镜圈倾转与镜内叶脉取样同步。72 帧、3 秒。六层中位合成逐像素还原原画。",
-      "source": "技术资料/结构参考/学习与校园/放大镜看叶脉-坐姿参考.png",
+      "source": "source/学习与校园/叶脉观察镜片分层工程/放大镜看叶脉-坐姿参考.png",
       "verification": "source/学习与校园/叶脉观察镜片分层工程/exports/verification.json"
     },
     {
@@ -1790,7 +1790,7 @@
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-01",
-      "path": "技术资料/结构参考/学习与校园/放大镜看叶脉-坐姿参考.png",
+      "path": "source/学习与校园/叶脉观察镜片分层工程/放大镜看叶脉-坐姿参考.png",
       "bytes": 5230771,
       "sha256": "c0edfcf3e487146c25ba84ef0fec341995aaa3739b7176da08c665c1c3e3f54c",
       "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
@@ -2642,7 +2642,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-SCALE-01",
-      "path": "技术资料/结构参考/数字娱乐/数字娱乐设备比例.png",
+      "path": "source/数字娱乐/设备与屏幕/数字娱乐设备比例.png",
       "bytes": 156299,
       "sha256": "b44a04f98e68f60930fb8ee5f87a3a3de1b0124ed9424b1d3f009387776458d2",
       "status": "数字娱乐设备与140cm角色同尺度基准参考图（DeepSeek示意，非定稿美术）",
@@ -2650,7 +2650,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-SETUP-01",
-      "path": "技术资料/结构参考/数字娱乐/数字娱乐桌椅与屏幕布置.png",
+      "path": "source/数字娱乐/设备与屏幕/数字娱乐桌椅与屏幕布置.png",
       "bytes": 226477,
       "sha256": "afc893529886e3b1197484d623f3786e4b081d65ae2a9953042bb6e3ac3270f2",
       "status": "数字娱乐四组布置尺度示意（手机/平板支架/电脑桌椅/电视主机，侧视；电脑38/60～64较高变体已于2026-12-25登记生效）",
@@ -2658,7 +2658,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-UI-01",
-      "path": "技术资料/结构参考/数字娱乐/原创游戏界面参考.png",
+      "path": "source/数字娱乐/设备与屏幕/原创游戏界面参考.png",
       "bytes": 235253,
       "sha256": "4116075973152312c7b4aca127df701735a3ba0cba64239c3797edab24298551",
       "status": "原创屏幕界面方向示意（鲸鱼泡泡/小鲸鱼画板/积木小屋/彩带节拍）",
@@ -2666,7 +2666,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-PARAMS-01",
-      "path": "技术资料/结构参考/数字娱乐/设备与屏幕图板/digital-play-params.json",
+      "path": "source/数字娱乐/设备与屏幕/设备与屏幕图板/digital-play-params.json",
       "bytes": 25500,
       "sha256": "6914ca8f52e1d5bac2e75e71e9299b62bd022bf90964ea93f84ec53c2a259511",
       "status": "现行数字娱乐设备、原创 App 与适龄内容参数 JSON",
@@ -2682,7 +2682,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-COOKIE-01",
-      "path": "技术资料/结构参考/布丁和曲奇原型照片/pudding-cookie-prototype-01.jpg",
+      "path": "source/布丁和曲奇/原型照片/pudding-cookie-prototype-01.jpg",
       "bytes": 912846,
       "sha256": "9f5a98ddcaf3612b2c9c510d6c12b410a9337fa86d6491839f76cee87a6ce3fe",
       "status": "布丁与曲奇现实原型同框参考照片（用户提供；非角色定稿/非正式美术）",
@@ -2690,7 +2690,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-01",
-      "path": "技术资料/结构参考/布丁和曲奇原型照片/pudding-prototype-01.jpg",
+      "path": "source/布丁和曲奇/原型照片/pudding-prototype-01.jpg",
       "bytes": 776498,
       "sha256": "3a832fd8a87398787626750536cb617d701d2fc9587fc2c4f349d62250669b57",
       "status": "布丁（小桔宝原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
@@ -2698,7 +2698,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-COOKIE-01",
-      "path": "技术资料/结构参考/布丁和曲奇原型照片/cookie-prototype-01.jpg",
+      "path": "source/布丁和曲奇/原型照片/cookie-prototype-01.jpg",
       "bytes": 606754,
       "sha256": "d876c9ac61636603343c30192e6dd06a4b22c71f1d4c597abb6cd2441cd9000b",
       "status": "曲奇（小狸花原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
@@ -2706,7 +2706,7 @@
     },
     {
       "id": "BASE-LEARNINGLIFE-REF-01",
-      "path": "技术资料/结构参考/学习与校园/学习角与用品参考.png",
+      "path": "source/学习与校园/学习角与用品/学习角与用品参考.png",
       "bytes": 323973,
       "sha256": "48be7d38f61264fbf5ac2817a87ddfb07e863a7d6c5dd8d5965be7d021262ac9",
       "status": "学习与校园生活基准参考图（DeepSeek示意，非定稿美术/非教材课程标准）",
@@ -2714,7 +2714,7 @@
     },
     {
       "id": "BASE-LEARNINGLIFE-PARAMS-01",
-      "path": "技术资料/结构参考/学习与校园/learning-life-params.json",
+      "path": "source/学习与校园/学习角与用品/learning-life-params.json",
       "bytes": 15544,
       "sha256": "2745d940f71ad95915262358382488d8847ba2f2aed60fc77e082c3ec9f108b7",
       "status": "学习与校园生活43个场景及尺度/动作/分工参数 JSON（参考数据）",
@@ -2746,7 +2746,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-SLEEPING-01",
-      "path": "技术资料/结构参考/布丁和曲奇原型照片/pudding-sleeping-20261225.jpg",
+      "path": "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
       "bytes": 883007,
       "sha256": "a9326a9cae455d9092491860e79a02ec74e97ab6e85a2125e96eff17fab646cd",
       "status": "布丁新增生活姿态真实参考照片（用户提供；非角色定稿或正式美术资产）",
@@ -2754,7 +2754,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-COOKIE-CHAIR-RESTING-01",
-      "path": "技术资料/结构参考/布丁和曲奇原型照片/cookie-chair-resting-20261225.jpg",
+      "path": "source/布丁和曲奇/原型照片/cookie-chair-resting-20261225.jpg",
       "bytes": 764061,
       "sha256": "c03ecdd378bdfa07b64d906930c39008a45d30f3f54a881b75274cc59bbae6d1",
       "status": "曲奇新增生活姿态真实参考照片（用户提供；非角色定稿或正式美术资产）",
@@ -2926,7 +2926,7 @@
     },
     {
       "id": "PROP-HYBRID-GAME-CONSOLE-02",
-      "path": "数字娱乐/混合游戏主机-黑色候选02.png",
+      "path": "source/数字娱乐/混合游戏主机/混合游戏主机-黑色候选02.png",
       "bytes": 5661687,
       "sha256": "2c865889440314be77cb926fea57e7675c84b04c1dbdde32ab783244c5b559cc",
       "status": "现行全黑8英寸修长外观首轮候选（DeepSeek实看：主机主体成立；握把似鼠标/底座过小待局部精修；待用户确认）",
@@ -2958,7 +2958,7 @@
     },
     {
       "id": "STUDY-ENGLISH-TEXTBOOK-01",
-      "path": "技术资料/结构参考/学习与校园/原创英语课本跨页.png",
+      "path": "source/学习与校园/英语课本/原创英语课本跨页.png",
       "bytes": 47535,
       "sha256": "79b59d308f03b0c6e173099f0be9c9c28f46cfd3228de2deb06a545ae7cf0225",
       "status": "原创教材版式参考",
@@ -2966,7 +2966,7 @@
     },
     {
       "id": "STUDY-HOME-AWARD-WALL-01",
-      "path": "技术资料/结构参考/学习与校园/家庭学习角奖状墙.png",
+      "path": "source/学习与校园/学习角与用品/家庭学习角奖状墙.png",
       "bytes": 30574,
       "sha256": "185150d92f9250f7994b26e338a1ccdf33a683a513b8abc17b911ef4b4e1a820",
       "status": "家庭学习空间参考",
