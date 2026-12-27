@@ -1,0 +1,35 @@
+{
+    "provider":  "ark",
+    "model":  "doubao-seedream-5-5-261028",
+    "created_at_utc":  "2026-12-27T00:33:36.461678100+00:00",
+    "output":  {
+                   "filename":  "幻贝家门口留影-02.png",
+                   "width":  2368,
+                   "height":  1776,
+                   "bytes":  6345407,
+                   "sha256":  "0372cfaab48c6750054d6751130d2bfc01304be446af49abd44181158723b39b"
+               },
+    "previous_local_candidate":  {
+                                     "sha256":  "4d5e39cff8922425c225819882d743d3783173bf0d0f6098226c7aa13ff12341"
+                                 },
+    "references":  [
+                       {
+                           "role":  "identity",
+                           "asset_id":  "CH-PROP-ARK-55-01",
+                           "baseline_id":  "HEAD-ARK55-01",
+                           "sha256":  "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+                       },
+                       {
+                           "role":  "edit",
+                           "asset_id":  null,
+                           "baseline_id":  null,
+                           "sha256":  "4d5e39cff8922425c225819882d743d3783173bf0d0f6098226c7aa13ff12341"
+                       },
+                       {
+                           "role":  "wardrobe",
+                           "asset_id":  "WARDROBE-WINTER-PINE-01",
+                           "baseline_id":  null,
+                           "sha256":  "9dc66dcd461f36a8055b8d4b0541935860cab9f98f5402db62563e85c59a3d84"
+                       }
+                   ]
+}
