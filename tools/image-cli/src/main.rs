@@ -391,7 +391,7 @@ fn run(cli: Cli) -> Result<()> {
         })
         .collect::<Result<Vec<_>>>()?;
     for ((job, out), connection) in jobs.into_iter().zip(connections) {
-        submit(&cache, &job, &out, connection, cli.no_cache)?;
+        submit(&cache, &job, &out, connection, cli.no_cache, false)?;
     }
     Ok(())
 }
@@ -402,17 +402,20 @@ fn submit(
     out: &Output,
     connection: Option<service::Connection>,
     no_cache: bool,
+    retry_rejected: bool,
 ) -> Result<()> {
     let request = cache.request(&job.cache_key)?;
     if let Some(connection) = connection {
-        out.submit(job, || {
-            request.get_or_generate(no_cache, &out.path("attempt"), || connection.generate(job))
+        out.submit(job, retry_rejected, || {
+            request.get_or_generate(no_cache, &out.path("attempt"), retry_rejected, || {
+                connection.generate(job)
+            })
         })
     } else {
         let bytes = cache
             .result(&job.cache_key)
             .context("缓存已被清理，请重新预检后运行。")?;
-        out.submit(job, || Ok((bytes, true)))
+        out.submit(job, retry_rejected, || Ok((bytes, true)))
     }
 }
 

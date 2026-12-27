@@ -549,6 +549,7 @@ impl Output {
     pub fn submit(
         &self,
         job: &Prepared,
+        retry_rejected: bool,
         generate: impl FnOnce() -> Result<(Vec<u8>, bool)>,
     ) -> Result<()> {
         fs::create_dir_all(&self.dir)?;
@@ -567,7 +568,13 @@ impl Output {
         )?;
         marker.sync_all()?;
         drop(marker);
-        let (bytes, cache_hit) = generate()?;
+        let (bytes, cache_hit) = match generate() {
+            Err(error) if retry_rejected && error.is::<crate::service::RateLimited>() => {
+                fs::remove_file(&attempt).context("无法释放已拒绝请求的输出名称。")?;
+                return Err(error);
+            }
+            result => result?,
+        };
         let (width, height) = png_dimensions(&bytes)?;
         let record = json!({
             "schema": 1,

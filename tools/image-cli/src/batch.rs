@@ -5,6 +5,7 @@ use std::{
     num::NonZeroUsize,
     path::{Path, PathBuf},
     thread,
+    time::Duration,
 };
 
 use anyhow::{Context, Result, bail, ensure};
@@ -14,29 +15,29 @@ use serde_json::Value;
 use tempfile::NamedTempFile;
 
 use crate::{
-    Cli, Entry, preflight, submit,
+    Cli, Entry,
     artwork::{Output, Prepared, ReferenceSnapshots},
     cache::Cache,
+    preflight,
     prompt::Templates,
     provider::Providers,
     service::{self, Network, RateLimited},
+    submit,
 };
 
 pub const HELP: &str = "每项填写 action（generate、edit 或 refine）及该子命令的字段。可指定 output，清单中的路径均相对清单目录。Provider 轮内额度配置见 tools/seedream/README.md。";
+const MAX_ROUND_SIZE: usize = 5;
 
 #[derive(Args)]
 pub struct Options {
     manifest: PathBuf,
-    /// 单个制作批次的最大任务数。
-    #[arg(long, default_value = "10")]
-    batch_size: NonZeroUsize,
-    /// 每轮收纳的任务数，整轮结束后再启动下一轮。
+    /// 每轮任务数，最多 5 项。整轮结束后自动启动下一轮。
     #[arg(long, default_value = "5")]
     round_size: NonZeroUsize,
-    /// 本机轮内实际并发上限，仍受各 Provider 分配额度限制。
+    /// 本机轮内实际并发上限，最多 5，仍受各 Provider 分配额度限制。
     #[arg(long, default_value = "5")]
     max_concurrency: NonZeroUsize,
-    /// 根据同一清单的上次执行报告重跑失败项。
+    /// 根据同一清单的上次报告重跑失败或尚未完成的任务。
     #[arg(long, requires = "execute")]
     retry_failed: bool,
 }
@@ -68,7 +69,11 @@ struct Job {
 fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
     let text = fs::read_to_string(path).context("无法读取批处理 JSON。")?;
     serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|error| {
-        anyhow::anyhow!("批处理 JSON 无效（第 {} 行，第 {} 列）。", error.line(), error.column())
+        anyhow::anyhow!(
+            "批处理 JSON 无效（第 {} 行，第 {} 列）。",
+            error.line(),
+            error.column()
+        )
     })
 }
 
@@ -91,13 +96,25 @@ fn parse_entry(value: &Value) -> Result<(Entry, Option<PathBuf>)> {
         .context("任务输出目录无效。")?;
     let task = serde_json::from_value(Value::Object(fields))
         .map_err(|_| anyhow::anyhow!("任务字段未知、缺失或取值无效，请查子命令帮助。"))?;
-    Ok((Entry { action, task, network }, output))
+    Ok((
+        Entry {
+            action,
+            task,
+            network,
+        },
+        output,
+    ))
 }
 
 fn failed(row: &mut Row, error: anyhow::Error) {
     row.status = Status::Failed;
     row.detail = format!("{error:#}");
-    eprintln!("第 {} 轮 {}：{}", row.round, row.name.as_deref().unwrap_or("未命名任务"), row.detail);
+    eprintln!(
+        "第 {} 轮 {}：{}",
+        row.round,
+        row.name.as_deref().unwrap_or("未命名任务"),
+        row.detail
+    );
 }
 
 fn run_job(job: &Job, cache: &Cache, no_cache: bool) -> Result<()> {
@@ -106,13 +123,12 @@ fn run_job(job: &Job, cache: &Cache, no_cache: bool) -> Result<()> {
     } else {
         Some(service::connect(&job.request, job.network)?)
     };
-    submit(cache, &job.request, &job.out, connection, no_cache)
+    submit(cache, &job.request, &job.out, connection, no_cache, true)
 }
 
 fn run_round(
     mut pending: Vec<Job>,
     rows: &mut [Row],
-    throttled: &mut HashSet<String>,
     max_concurrency: usize,
     cache: &Cache,
     no_cache: bool,
@@ -121,34 +137,36 @@ fn run_round(
         let mut active = Vec::new();
         let mut deferred = Vec::new();
         let mut provider_slots = BTreeMap::new();
+        let mut request_keys = HashSet::new();
         for job in pending {
             let provider = &job.request.spec.provider;
-            if throttled.contains(provider) {
-                failed(&mut rows[job.index], anyhow::anyhow!(
-                    "{provider} 已返回限流响应，等待渠道恢复后再重跑该项。"
-                ));
-                continue;
-            }
             let slots = provider_slots.entry(provider.clone()).or_insert(0);
-            if active.len() < max_concurrency && *slots < job.limit {
+            if active.len() < max_concurrency
+                && *slots < job.limit
+                && request_keys.insert(job.request.cache_key.clone())
+            {
                 *slots += 1;
                 active.push(job);
             } else {
                 deferred.push(job);
             }
         }
+        let mut rate_limited = false;
         thread::scope(|scope| {
             let mut workers = Vec::with_capacity(active.len());
             for job in &active {
-                let worker = thread::Builder::new().spawn_scoped(scope, move || {
-                    run_job(job, cache, no_cache)
-                });
+                let worker = thread::Builder::new()
+                    .spawn_scoped(scope, move || run_job(job, cache, no_cache));
                 workers.push((job, worker));
             }
             for (job, worker) in workers {
                 let outcome = worker
                     .context("无法启动批处理任务。")
-                    .and_then(|handle| handle.join().map_err(|_| anyhow::anyhow!("任务线程异常结束。")))
+                    .and_then(|handle| {
+                        handle
+                            .join()
+                            .map_err(|_| anyhow::anyhow!("任务线程异常结束。"))
+                    })
                     .and_then(|result| result);
                 let row = &mut rows[job.index];
                 match outcome {
@@ -157,28 +175,38 @@ fn run_round(
                         row.detail = "已保存图稿和生成记录。".into();
                     }
                     Err(error) => {
-                        if error.is::<RateLimited>() {
-                            throttled.insert(job.request.spec.provider.clone());
-                        }
+                        rate_limited |= error.is::<RateLimited>();
                         failed(row, error);
                     }
                 }
             }
         });
+        if rate_limited {
+            thread::sleep(Duration::from_secs(1));
+        }
         pending = deferred;
     }
 }
 
 pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
-    let manifest = options.manifest.canonicalize().context("找不到批量任务文件。")?;
+    let round_size = options.round_size.get();
+    let max_concurrency = options.max_concurrency.get();
+    ensure!(round_size <= MAX_ROUND_SIZE, "--round-size 最大为 5。");
+    ensure!(max_concurrency <= MAX_ROUND_SIZE, "--max-concurrency 最大为 5。");
+    let manifest = options
+        .manifest
+        .canonicalize()
+        .context("找不到批量任务文件。")?;
     let inputs = manifest.parent().context("清单缺少目录。")?;
     let items: Vec<Value> = read_json(&manifest)?;
     ensure!(!items.is_empty(), "批量任务不能为空。");
-    ensure!(items.len() <= options.batch_size.get(), "清单超过本次批次容量，请拆分清单或调整 --batch-size。");
     let root = crate::locate_repo(cli.repo.as_deref(), &std::env::current_dir()?)?;
     let providers = Providers::load(cli.config.as_deref())?;
     let templates = Templates::load(&root)?;
-    let output = cli.output.clone().unwrap_or_else(|| root.join("tmp/seedream"));
+    let output = cli
+        .output
+        .clone()
+        .unwrap_or_else(|| root.join("tmp/seedream"));
     let file_name = manifest.file_name().context("清单缺少文件名。")?;
     let sidecar = |suffix: &str| {
         let mut name = file_name.to_os_string();
@@ -188,43 +216,70 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
     let report_path = sidecar(".results.json");
     let _report_lock = if cli.execute {
         let path = sidecar(".batch.lock");
-        let lock = OpenOptions::new().read(true).write(true).create(true).truncate(false).open(path)?;
+        let lock = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(path)?;
         lock.try_lock().context("该批清单正在执行或无法锁定。")?;
         Some(lock)
     } else {
         None
     };
-    let previous: Vec<Row> = if options.retry_failed { read_json(&report_path)? } else { Vec::new() };
-    let mut rows: Vec<Row> = items.iter().enumerate().map(|(index, item)| Row {
-        name: item.get("name").and_then(Value::as_str).map(str::to_owned),
-        round: index / options.round_size.get() + 1,
-        status: Status::Pending,
-        detail: String::new(),
-    }).collect();
+    let previous: Vec<Row> = if options.retry_failed {
+        read_json(&report_path)?
+    } else {
+        Vec::new()
+    };
+    let mut rows: Vec<Row> = items
+        .iter()
+        .enumerate()
+        .map(|(index, item)| Row {
+            name: item.get("name").and_then(Value::as_str).map(str::to_owned),
+            round: index / round_size + 1,
+            status: Status::Pending,
+            detail: String::new(),
+        })
+        .collect();
     if options.retry_failed {
-        ensure!(previous.len() == rows.len() && previous.iter().zip(&rows).all(|(old, new)| old.name == new.name),
+        ensure!(
+            previous.len() == rows.len()
+                && previous
+                    .iter()
+                    .zip(&rows)
+                    .all(|(old, new)| old.name == new.name),
             "失败项重跑要求清单保留原任务顺序和名称。请在原位置修正失败任务。"
         );
     }
+    if cli.execute {
+        for (row, old) in rows.iter_mut().zip(previous) {
+            if old.status == Status::Succeeded {
+                row.status = old.status;
+                row.detail = old.detail;
+            }
+        }
+        save_report(&report_path, &rows)?;
+    }
 
     let mut names = HashSet::new();
-    let mut throttled = HashSet::new();
     let mut snapshots = ReferenceSnapshots::default();
     let mut failures = 0;
     let multiple = items.len() > 1;
-    for (round, items) in items.chunks(options.round_size.get()).enumerate() {
+    for (round, items) in items.chunks(round_size).enumerate() {
         let mut jobs = Vec::new();
-        let offset = round * options.round_size.get();
+        let offset = round * round_size;
         if cli.execute {
             println!("开始第 {} 轮，共 {} 项。", round + 1, items.len());
         }
         for (position, item) in items.iter().enumerate() {
             let index = offset + position;
             let row = &mut rows[index];
-            let duplicate = row.name.as_ref().is_some_and(|name| !names.insert(name.to_ascii_lowercase()));
-            if let Some(old) = previous.get(index).filter(|row| row.status != Status::Failed) {
-                row.status = old.status;
-                row.detail.clone_from(&old.detail);
+            let duplicate = row
+                .name
+                .as_ref()
+                .is_some_and(|name| !names.insert(name.to_ascii_lowercase()));
+            if row.status == Status::Succeeded {
                 continue;
             }
             let candidate = (|| -> Result<Option<Job>> {
@@ -238,8 +293,15 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                 }
                 let entry_output = entry_output.map(|path| inputs.join(path));
                 let (request, out) = preflight(
-                    &entry, &root, inputs, entry_output.as_deref().unwrap_or(&output),
-                    &providers, &templates, cache, &mut snapshots, false,
+                    &entry,
+                    &root,
+                    inputs,
+                    entry_output.as_deref().unwrap_or(&output),
+                    &providers,
+                    &templates,
+                    cache,
+                    &mut snapshots,
+                    false,
                 )?;
                 if cli.execute && out.matches_completed(&request) {
                     row.detail = "同版成图和生成记录齐全，已跳过。".into();
@@ -253,7 +315,12 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                         }
                         println!("{}", request.prompt);
                     } else {
-                        println!("预检通过 {} · {} · {} 张参考图", out.name, request.spec.model, request.references.len());
+                        println!(
+                            "预检通过 {} · {} · {} 张参考图",
+                            out.name,
+                            request.spec.model,
+                            request.references.len()
+                        );
                     }
                     return Ok(None);
                 }
@@ -261,7 +328,13 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                 if limit == 0 {
                     bail!("{} 本机没有可用并发额度。", request.spec.provider);
                 }
-                Ok(Some(Job { index, request, out, network: cli.network.or(entry.network), limit }))
+                Ok(Some(Job {
+                    index,
+                    request,
+                    out,
+                    network: cli.network.or(entry.network),
+                    limit,
+                }))
             })();
             match candidate {
                 Ok(Some(job)) => jobs.push(job),
@@ -269,8 +342,11 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                 Err(error) => failed(row, error),
             }
         }
-        run_round(jobs, &mut rows, &mut throttled, options.max_concurrency.get(), cache, cli.no_cache);
-        failures += rows[offset..offset + items.len()].iter().filter(|row| row.status == Status::Failed).count();
+        run_round(jobs, &mut rows, max_concurrency, cache, cli.no_cache);
+        failures += rows[offset..offset + items.len()]
+            .iter()
+            .filter(|row| row.status == Status::Failed)
+            .count();
         if cli.execute {
             save_report(&report_path, &rows)?;
         }
@@ -278,6 +354,9 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
     if cli.execute {
         println!("批处理结果已保存 · {}", report_path.display());
     }
-    ensure!(failures == 0, "本批有 {failures} 项失败。其他已完成任务可以继续使用。");
+    ensure!(
+        failures == 0,
+        "本批有 {failures} 项失败。其他已完成任务可以继续使用。"
+    );
     Ok(())
 }

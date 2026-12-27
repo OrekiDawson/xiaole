@@ -135,6 +135,7 @@ def server():
     batch_lock = threading.Lock()
     first_round = threading.Barrier(5)
     batch_trace = []
+    rejected_once = threading.Event()
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_):
@@ -151,17 +152,21 @@ def server():
             raw = self.rfile.read(int(self.headers["Content-Length"]))
             requests.append((self.path, self.headers["Content-Type"], raw))
             assert self.headers["Authorization"] == "Bearer local-test-credential"
-            batch_item = next((i for i in range(10) if f"分轮验证-{i:02}".encode() in raw), None)
+            batch_item = next((i for i in range(20) if f"分轮验证-{i:02}".encode() in raw), None)
             if batch_item is not None:
                 with batch_lock:
                     batch_trace.append(("start", batch_item))
                 if batch_item < 5:
                     first_round.wait(10)
-                if batch_item == 0:
+                if batch_item == 0 or batch_item >= 10:
                     time.sleep(0.15)
                 with batch_lock:
                     batch_trace.append(("end", batch_item))
                 self.reply(json.dumps({"data": [{"b64_json": base64.b64encode(PNG).decode()}]}).encode())
+                return
+            if "首次限流".encode() in raw and not rejected_once.is_set():
+                rejected_once.set()
+                self.reply(b"{}", 429)
                 return
             if "计量失败".encode() in raw:
                 self.reply(b"{}", 503)
@@ -197,13 +202,13 @@ def verify_batch(cwd, baseline, config, sent, trace):
     limits["batch_limits"] = {"first": {"total": 7, "reserved_for_other_devices": 2}}
     config.write_text(json.dumps(limits), encoding="utf-8")
     jobs = []
-    for index in range(10):
+    for index in range(20):
         prompt = f"round-{index:02}.txt"
         (cwd / prompt).write_text(f"分轮验证-{index:02}", encoding="utf-8")
         jobs.append({"action": "generate", "scope": "assets", "provider": "first",
                      "name": f"round-{index:02}", "prompt": prompt, "output": "逐项输出"})
     manifest = cwd / "parallel.json"
-    manifest.write_text(json.dumps(jobs), encoding="utf-8")
+    manifest.write_text(json.dumps(jobs[:10]), encoding="utf-8")
     count = len(sent)
     run([*baseline, "--execute", "batch", manifest], cwd)
     assert len(sent) == count + 10
@@ -216,17 +221,59 @@ def verify_batch(cwd, baseline, config, sent, trace):
     run([*baseline, "--execute", "batch", manifest], cwd)
     assert len(sent) == count + 10, "成功画稿不得再次请求"
 
+    for option in ("--round-size", "--max-concurrency"):
+        assert "最大为 5" in run([*baseline, "--execute", "batch", manifest, option, 6], cwd, success=False)
+    assert len(sent) == count + 10
+
+    limits["batch_limits"]["first"]["reserved_for_other_devices"] = 5
+    config.write_text(json.dumps(limits), encoding="utf-8")
+    for size in (3, 5, 8, 13, 20):
+        manifest.write_text(json.dumps(jobs[:size]), encoding="utf-8")
+        run([*baseline, "--execute", "batch", manifest], cwd)
+        report = json.loads((cwd / "parallel.json.results.json").read_text(encoding="utf-8"))
+        assert [row["round"] for row in report] == [i // 5 + 1 for i in range(size)]
+        assert all(row["status"] == "succeeded" for row in report)
+    assert len(sent) == count + 20
+    active = set()
+    peak = 0
+    for phase, item in trace[20:]:
+        if phase == "start":
+            active.add(item)
+            peak = max(peak, len(active))
+        else:
+            active.remove(item)
+    assert peak == 2 and not active, trace
+    assert max(trace.index(("end", i)) for i in range(10, 15)) < min(trace.index(("start", i)) for i in range(15, 20)), trace
+
     failed = dict(jobs[0], name="retry-failed", prompt="absent-batch.txt")
-    good = dict(jobs[1], name="retry-good")
+    (cwd / "retry-good.txt").write_text("独立且有效的批次提示词", encoding="utf-8")
+    good = dict(jobs[1], name="retry-good", prompt="retry-good.txt")
     retry = cwd / "retry.json"
     retry.write_text(json.dumps([failed, good]), encoding="utf-8")
     run([*baseline, "--execute", "batch", retry, "--round-size", 1, "--max-concurrency", 1], cwd, success=False)
     assert (cwd / "逐项输出/retry-good.png").is_file()
     (cwd / "absent-batch.txt").write_text("已补齐的批次提示词", encoding="utf-8")
     run([*baseline, "--execute", "batch", retry, "--retry-failed"], cwd)
-    assert len(sent) == count + 11
+    assert len(sent) == count + 22
     assert (cwd / "逐项输出/retry-failed.png").is_file()
-    print("通过：十张五加五分轮、共享 Provider 额度配置、单项隔离、成功跳过和失败项重跑。")
+
+    (cwd / "rate-limit.txt").write_text("首次限流", encoding="utf-8")
+    (cwd / "after-limit.txt").write_text("限流后下一轮独立画稿", encoding="utf-8")
+    limited = dict(jobs[0], name="limited", prompt="rate-limit.txt")
+    after = dict(jobs[0], name="after-limit", prompt="after-limit.txt")
+    retry.write_text(json.dumps([limited, after]), encoding="utf-8")
+    assert "HTTP 429" in run([*baseline, "--execute", "batch", retry, "--round-size", 1], cwd, success=False)
+    assert (cwd / "逐项输出/after-limit.png").is_file()
+    assert not (cwd / "逐项输出/limited.attempt").exists()
+    # 模拟落盘后、轮次报告刷新前中断，利用成图记录恢复该项。
+    retry_report = cwd / "retry.json.results.json"
+    report = json.loads(retry_report.read_text(encoding="utf-8"))
+    report[1]["status"] = "pending"
+    retry_report.write_text(json.dumps(report), encoding="utf-8")
+    run([*baseline, "--execute", "batch", retry, "--retry-failed"], cwd)
+    assert len(sent) == count + 25
+    assert (cwd / "逐项输出/limited.png").is_file()
+    print("通过：任意清单长度、五项硬上限、轮间屏障、共享 Provider 额度、失败隔离、限流和中断恢复。")
 
 
 def main():

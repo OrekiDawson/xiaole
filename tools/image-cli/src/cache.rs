@@ -6,7 +6,7 @@ use anyhow::{Context, Result, ensure};
 use sha2::{Digest, Sha256};
 use tempfile::NamedTempFile;
 
-use crate::artwork::png_dimensions;
+use crate::{artwork::png_dimensions, service::RateLimited};
 
 const DATA: [&str; 4] = ["reference", "prompt", "index", "result"];
 
@@ -207,6 +207,7 @@ impl Request<'_> {
         &self,
         no_cache: bool,
         output: &Path,
+        retry_rejected: bool,
         generate: impl FnOnce() -> Result<Vec<u8>>,
     ) -> Result<(Vec<u8>, bool)> {
         if !no_cache {
@@ -215,7 +216,13 @@ impl Request<'_> {
             }
         }
         self.start(output)?;
-        let bytes = generate()?;
+        let bytes = match generate() {
+            Err(error) if retry_rejected && error.is::<RateLimited>() => {
+                fs::remove_file(&self.pending).context("无法移除已拒绝的请求占用。")?;
+                return Err(error);
+            }
+            result => result?,
+        };
         self.finish(&bytes)?;
         Ok((bytes, false))
     }
