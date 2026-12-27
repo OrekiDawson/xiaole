@@ -22,7 +22,18 @@
   <a href="衣柜/春秋校服正视-02.png"><img src="衣柜/春秋校服正视-02.webp" width="240" alt="春秋校服"></a>
 </p>
 
-<p align="center"><a href="童年生活/README.md#小乐的早晨"><img src="童年生活/小乐的早晨-六幅姿势校样-02.webp" width="720" alt="小乐起床、洗漱、穿衣和系鞋带的早晨"></a></p>
+<p align="center">
+  <a href="童年生活/README.md#小乐的早晨"><img src="童年生活/小乐在床上伸懒腰-02.png" width="340" alt="小乐起床伸懒腰"></a>
+  <a href="童年生活/README.md#小乐的早晨"><img src="童年生活/小乐在洗面盆前刷牙-04.png" width="340" alt="小乐在洗面盆前刷牙"></a>
+</p>
+<p align="center">
+  <a href="童年生活/README.md#小乐的早晨"><img src="童年生活/小乐用毛巾擦脸-01.png" width="340" alt="小乐用毛巾擦脸"></a>
+  <a href="童年生活/README.md#小乐的早晨"><img src="童年生活/小乐把头发梳顺-03.png" width="340" alt="小乐梳头"></a>
+</p>
+<p align="center">
+  <a href="童年生活/README.md#小乐的早晨"><img src="童年生活/小乐拉好校服拉链-01.png" width="340" alt="小乐拉好校服拉链"></a>
+  <a href="童年生活/README.md#小乐的早晨"><img src="童年生活/小乐坐在玄关系鞋带-02.png" width="340" alt="小乐在玄关系鞋带"></a>
+</p>
 
 [小乐的早晨](童年生活/README.md#小乐的早晨) · [校园衣柜](衣柜/校园衣柜.md) · [学习与校园](学习与校园/README.md)
 
@@ -100,7 +111,7 @@
   <img src="动画/动画校样/曲奇呼吸与摆尾-预演.webp" width="340" alt="曲奇呼吸与摆尾动作校样">
 </p>
 
-这些是短小的无声动作预演，还不是完整动画故事。
+布丁安静地呼吸，曲奇偶尔轻轻摆动尾巴。
 
 </details>
 
