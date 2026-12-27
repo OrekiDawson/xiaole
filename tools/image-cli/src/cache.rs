@@ -17,7 +17,10 @@ pub fn digest(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
 
-pub struct Cache(PathBuf, bool);
+pub struct Cache {
+    directory: PathBuf,
+    enabled: bool,
+}
 
 impl Cache {
     pub fn new(dir: Option<PathBuf>) -> Result<Self> {
@@ -27,19 +30,25 @@ impl Cache {
                 .context("找不到系统用户缓存目录，请指定 --cache-dir。")?
                 .join("xiaole-image"),
         };
-        Ok(Self(dir, true))
+        Ok(Self {
+            directory: dir,
+            enabled: true,
+        })
     }
 
     pub fn preview() -> Self {
-        Self(PathBuf::new(), false)
+        Self {
+            directory: PathBuf::new(),
+            enabled: false,
+        }
     }
 
     fn file(&self, kind: &str, key: &str) -> PathBuf {
-        self.0.join(kind).join(key)
+        self.directory.join(kind).join(key)
     }
 
     pub fn read(&self, kind: &str, key: &str) -> Option<Vec<u8>> {
-        if !self.1 {
+        if !self.enabled {
             return None;
         }
         let bytes = fs::read(self.file(kind, key)).ok()?;
@@ -48,7 +57,7 @@ impl Cache {
     }
 
     fn store(&self, kind: &str, key: &str, bytes: &[u8]) -> Result<()> {
-        let dir = self.0.join(kind);
+        let dir = self.directory.join(kind);
         fs::create_dir_all(&dir)?;
         let mut file = NamedTempFile::new_in(dir)?;
         file.write_all(digest(bytes).as_bytes())?;
@@ -59,13 +68,15 @@ impl Cache {
     }
 
     pub fn memo(&self, kind: &str, key: &str, bytes: &[u8]) {
-        if self.1 && let Err(error) = self.store(kind, key, bytes) {
+        if self.enabled
+            && let Err(error) = self.store(kind, key, bytes)
+        {
             eprintln!("无法更新本机 {kind} 缓存：{error}");
         }
     }
 
     fn lock_file(&self, key: &str) -> Result<File> {
-        fs::create_dir_all(self.0.join("locks"))?;
+        fs::create_dir_all(self.directory.join("locks"))?;
         OpenOptions::new()
             .read(true)
             .write(true)
@@ -174,7 +185,7 @@ impl Cache {
     }
 
     fn entries(&self, kind: &str) -> Result<Vec<(String, u64)>> {
-        let listing = match fs::read_dir(self.0.join(kind)) {
+        let listing = match fs::read_dir(self.directory.join(kind)) {
             Ok(listing) => listing,
             Err(error) if error.kind() == ErrorKind::NotFound => return Ok(Vec::new()),
             Err(error) => return Err(error).context("无法列出本机缓存。"),
@@ -236,7 +247,7 @@ impl Request<'_> {
     fn start(&self) -> Result<()> {
         self.clear("paid")?;
         self.clear("download")?;
-        fs::create_dir_all(self.cache.0.join("pending"))?;
+        fs::create_dir_all(self.cache.directory.join("pending"))?;
         let mut marker = OpenOptions::new()
             .write(true)
             .create_new(true)

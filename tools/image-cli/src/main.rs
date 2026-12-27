@@ -235,11 +235,10 @@ fn parse_document<T: serde::de::DeserializeOwned>(path: &Path, content: &str) ->
         .map(str::to_ascii_lowercase)
         .as_deref()
     {
-        Some("yaml" | "yml") => serde_yaml_ng::from_str(content)
-            .map_err(|_| anyhow::anyhow!("YAML 文件结构无效。")),
-        Some("toml") => {
-            toml::from_str(content).map_err(|_| anyhow::anyhow!("TOML 文件结构无效。"))
+        Some("yaml" | "yml") => {
+            serde_yaml_ng::from_str(content).map_err(|_| anyhow::anyhow!("YAML 文件结构无效。"))
         }
+        Some("toml") => toml::from_str(content).map_err(|_| anyhow::anyhow!("TOML 文件结构无效。")),
         _ => serde_json::from_str(content).map_err(|error| {
             anyhow::anyhow!(
                 "JSON 文件结构无效（第 {} 行，第 {} 列）。",
@@ -307,7 +306,8 @@ fn preflight(
     )?;
     if let Some(path) = &task.negative_prompt {
         ensure!(spec.negative_prompt, "所选模型未声明支持独立负向提示词。");
-        let negative = fs::read_to_string(inputs.join(path)).context("无法读取 UTF-8 负向提示词。")?;
+        let negative =
+            fs::read_to_string(inputs.join(path)).context("无法读取 UTF-8 负向提示词。")?;
         let negative = negative.trim_start_matches('\u{feff}').trim();
         ensure!(!negative.is_empty(), "负向提示词不能为空。");
         spec.fields["negative_prompt"] = serde_json::json!(negative);
