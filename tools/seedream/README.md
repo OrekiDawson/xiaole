@@ -1,6 +1,6 @@
 # 小乐的图生图工具
 
-当前制作入口为统一 Rust CLI。通过 Git 同步仓库后，Windows 使用 [xiaole-image.exe](../image-cli/bin/x86_64-pc-windows-msvc/xiaole-image.exe)，Linux 使用 [xiaole-image](../image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image)。运行 `--help` 查看命令、渠道配置和双平台示例；开画前用 `--print-prompt` 离线核对。两平台使用 GitHub Actions 发布的同一批次文件，运行无需本地 Rust 环境。现行配置见[提示词与中文帮助](#统一-rust-工具的提示词与中文帮助)。
+当前制作入口为统一 Rust CLI。通过 Git 同步仓库后，Windows 使用 [xiaole-image.exe](../image-cli/bin/x86_64-pc-windows-msvc/xiaole-image.exe)，Linux 使用 [xiaole-image](../image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image)。运行 `--help` 查看命令、渠道配置和双平台示例；开画前用 `--print-prompt` 离线核对。两平台使用 GitHub Actions 构建并提交的同一批次文件，运行无需本地 Rust 环境。现行配置见[提示词与中文帮助](#统一-rust-工具的提示词与中文帮助)。
 
 ## 旧 Python 入口记录
 
@@ -164,3 +164,7 @@ Windows 与 Linux 的 `--help`、`-h` 输出同等完整的简体中文说明；
 ### 验收与迁移
 
 随源码和模板变更更新相应工具文档。按影响范围复用现有离线验证，重点覆盖实际修改及可能受影响的既有行为。两台设备运行同一候选提交的各平台二进制，按上面的构建与交付规则接续。确需清理时只清理本工具专用的临时编译环境和缓存。仓库保留旧 Python 入口供历史画稿追溯，当前制作统一使用正式 Rust CLI。
+
+## 现行制作使用边界
+
+新任务使用统一 Rust CLI，旧 Python 示例仅供历史追溯。两台设备使用各自授权凭据，临时文件采用系统默认临时目录（Linux `/tmp`、Windows `%TEMP%`），不另设长期 TMPDIR。纸面文字、范字、算式及批改符号须朝向实际阅读者；在正文明确要求并通过 `--print-prompt` 核对，活动参数以当前二进制帮助及实际实现为准，不假定未确认的选项已经可用。成图后由两位制作成员独立实看同一版本，复审方按现行制作规范交付。临时 CI 按实际工具改动使用，不设常驻工作流，不为文档调整重复构建或消耗生图额度。
