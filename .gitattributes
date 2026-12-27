@@ -44,3 +44,6 @@ LICENSE* text eol=lf
 *.tgz binary
 *.exe binary
 xiaole-image binary
+
+# 保存 Live2D 验收原始文本的换行格式。
+source/live2d/验收记录/**/*.txt -text
