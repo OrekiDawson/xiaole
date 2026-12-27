@@ -3,6 +3,168 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "L01-STRETCH-02",
+      "path": "童年生活/小乐在床上伸懒腰-02.png",
+      "bytes": 4891969,
+      "sha256": "7e08978ef1861f919334f2dce67d7ffb04e76151371033d9c0b7f63ac33d5545",
+      "status": "双审通过的静态候选",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "坐在床上舒展双臂，穿天蓝格纹睡衣。"
+    },
+    {
+      "id": "L01-STRETCH-02-PREVIEW",
+      "path": "童年生活/小乐在床上伸懒腰-02.webp",
+      "bytes": 323628,
+      "sha256": "8ef06898aa8e8f6134d30f671b66fdddfeb61c0a11321ce74263721c304c27b7",
+      "status": "对应高清图的浏览预览",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "坐在床上舒展双臂，穿天蓝格纹睡衣。"
+    },
+    {
+      "id": "L01-BRUSH-04",
+      "path": "童年生活/小乐在洗面盆前刷牙-04.png",
+      "bytes": 5119069,
+      "sha256": "914975ce444b8cd3d2814630df4eb7126d4200e41cfeae5d047a77b3aa9bbf0f",
+      "status": "双审通过的静态候选",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "刷毛朝内贴牙面，左手扶盆沿，双脚在柜侧落地。"
+    },
+    {
+      "id": "L01-BRUSH-04-PREVIEW",
+      "path": "童年生活/小乐在洗面盆前刷牙-04.webp",
+      "bytes": 368990,
+      "sha256": "dfae6841219b6d53b2e8c741ce86eeed0951c284e85a9441758fedd38fd8c1d0",
+      "status": "对应高清图的浏览预览",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "刷毛朝内贴牙面，左手扶盆沿，双脚在柜侧落地。"
+    },
+    {
+      "id": "L01-TOWEL-01",
+      "path": "童年生活/小乐用毛巾擦脸-01.png",
+      "bytes": 5843055,
+      "sha256": "be2de3230012fa769e71896515dae00e17ec78d3621e6b24defad94df9c56c43",
+      "status": "双审通过的静态候选",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "双手托起毛巾贴脸，牙刷放回灰绿漱口杯。"
+    },
+    {
+      "id": "L01-TOWEL-01-PREVIEW",
+      "path": "童年生活/小乐用毛巾擦脸-01.webp",
+      "bytes": 397720,
+      "sha256": "e77c96895b42e003a914f2399cddd4405c8110a3a888bf2509541db14b0476a3",
+      "status": "对应高清图的浏览预览",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "双手托起毛巾贴脸，牙刷放回灰绿漱口杯。"
+    },
+    {
+      "id": "L01-COMB-03",
+      "path": "童年生活/小乐把头发梳顺-03.png",
+      "bytes": 5283825,
+      "sha256": "9368fea15a19c37dcfb0e19ec5fef8c55565ffbcb92633c10d97bd36f319f2bf",
+      "status": "双审通过的静态候选",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "梳齿贴住额侧发束，杯前沿遮住牙刷柄下端。"
+    },
+    {
+      "id": "L01-COMB-03-PREVIEW",
+      "path": "童年生活/小乐把头发梳顺-03.webp",
+      "bytes": 393718,
+      "sha256": "a9b6c568d19951f188be9ae41b65a4a9b741e3b600a5b4e99bf183507cb622da",
+      "status": "对应高清图的浏览预览",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "梳齿贴住额侧发束，杯前沿遮住牙刷柄下端。"
+    },
+    {
+      "id": "L01-ZIP-01",
+      "path": "童年生活/小乐拉好校服拉链-01.png",
+      "bytes": 5455205,
+      "sha256": "9f9890ff3a22f8a6a113419c8f957c97edc01eb2856f9bad8bf49b2661e1d443",
+      "status": "双审通过的静态候选",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "右手捏住校服拉片，左手搁在口袋。"
+    },
+    {
+      "id": "L01-ZIP-01-PREVIEW",
+      "path": "童年生活/小乐拉好校服拉链-01.webp",
+      "bytes": 304940,
+      "sha256": "ff377743c6a3457663ee2a85b6a391281f41b313a6984bd685b6dfb83de02306",
+      "status": "对应高清图的浏览预览",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "右手捏住校服拉片，左手搁在口袋。"
+    },
+    {
+      "id": "L01-LACE-02",
+      "path": "童年生活/小乐坐在玄关系鞋带-02.png",
+      "bytes": 5516211,
+      "sha256": "952795672d96846b959bf8d95c841318656fea31e32772756f195c399666fc55",
+      "status": "双审通过的静态候选",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "双手牵同一鞋结，鞋底有支撑，胸口无徽。"
+    },
+    {
+      "id": "L01-LACE-02-PREVIEW",
+      "path": "童年生活/小乐坐在玄关系鞋带-02.webp",
+      "bytes": 463658,
+      "sha256": "b099b7005f51442acc2d631400aaaf1e60cff529bcb578fc4389c8a95eebfa39",
+      "status": "对应高清图的浏览预览",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "双手牵同一鞋结，鞋底有支撑，胸口无徽。"
+    },
+    {
+      "id": "L01-CONTACT-SHEET-02",
+      "path": "童年生活/小乐的早晨-六幅姿势校样-02.png",
+      "bytes": 2366918,
+      "sha256": "991698e0bef15fdd1468d2e8e31e5beef3885ac20668b3a0c06d5a0a19b27f8b",
+      "status": "双审通过的姿势校样",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "六幅画按晨起顺序排列。"
+    },
+    {
+      "id": "L01-CONTACT-SHEET-02-PREVIEW",
+      "path": "童年生活/小乐的早晨-六幅姿势校样-02.webp",
+      "bytes": 236678,
+      "sha256": "73f457c1a5cde7722876c02cc961d13efaf45c3972ca45b2f37c2ffe451c3d4e",
+      "status": "对应高清图的浏览预览",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "六幅画按晨起顺序排列。"
+    },
+    {
+      "id": "WARDROBE-HOME-PAJAMA-FLAT-01",
+      "path": "衣柜/天蓝格纹睡衣平铺-01.png",
+      "bytes": 5956348,
+      "sha256": "bf86017f0793bb2c8f4c73f0b37209e9f1fdd1f3dbe67fb24bbb5d69a0fc030c",
+      "status": "双审通过的衣柜正式参考",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "格纹长袖上衣、长裤、米白短袜与浅蓝包跟室内鞋。"
+    },
+    {
+      "id": "WARDROBE-HOME-PAJAMA-FLAT-01-PREVIEW",
+      "path": "衣柜/天蓝格纹睡衣平铺-01.webp",
+      "bytes": 474638,
+      "sha256": "db6b53626784915a886eff3d05d9659489e70f351fbbfc168e1aeb7562425ef6",
+      "status": "对应高清图的浏览预览",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "格纹长袖上衣、长裤、米白短袜与浅蓝包跟室内鞋。"
+    },
+    {
+      "id": "WARDROBE-HOME-PAJAMA-01",
+      "path": "衣柜/天蓝格纹睡衣试穿-03.png",
+      "bytes": 4952051,
+      "sha256": "2b2917762f3af5995129e2983edd1b546f05e933ec4296c8a9662f5e6b231ff8",
+      "status": "双审通过的衣柜正式参考",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "全身试穿 03，长袖垂至手腕，保留滚边和完整鞋袜搭配。"
+    },
+    {
+      "id": "WARDROBE-HOME-PAJAMA-01-PREVIEW",
+      "path": "衣柜/天蓝格纹睡衣试穿-03.webp",
+      "bytes": 344798,
+      "sha256": "b820b5b16b9acb5561ba29904892c07a36ae78de6a27e917e0954a717aa9a0a0",
+      "status": "对应高清图的浏览预览",
+      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "note": "全身试穿 03，长袖垂至手腕，保留滚边和完整鞋袜搭配。"
+    },
+    {
       "id": "M10-KEYBOARD-03",
       "path": "音乐与乐器/音乐教室练电子琴-03.png",
       "bytes": 5672038,
