@@ -192,7 +192,10 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
     let round_size = options.round_size.get();
     let max_concurrency = options.max_concurrency.get();
     ensure!(round_size <= MAX_ROUND_SIZE, "--round-size 最大为 5。");
-    ensure!(max_concurrency <= MAX_ROUND_SIZE, "--max-concurrency 最大为 5。");
+    ensure!(
+        max_concurrency <= MAX_ROUND_SIZE,
+        "--max-concurrency 最大为 5。"
+    );
     let manifest = options
         .manifest
         .canonicalize()
