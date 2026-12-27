@@ -32,16 +32,16 @@ pub enum Role {
 }
 
 impl Role {
-    pub fn labels(self) -> (&'static str, &'static str) {
+    pub fn label(self) -> &'static str {
         match self {
-            Self::Identity => ("identity", "唯一正式角色身份与绘本画风基准"),
-            Self::Edit => ("edit", "局部编辑目标"),
-            Self::Prop => ("prop", "道具结构参考"),
-            Self::Device => ("device", "真实设备参考"),
-            Self::Pose => ("pose", "姿态与构图参考"),
-            Self::Wardrobe => ("wardrobe", "服装款式与配色参考"),
-            Self::Cast => ("cast", "固定配角正式参考"),
-            Self::Watch => ("watch", "小乐固定款儿童手表正式佩戴参考 D17"),
+            Self::Identity => "identity",
+            Self::Edit => "edit",
+            Self::Prop => "prop",
+            Self::Device => "device",
+            Self::Pose => "pose",
+            Self::Wardrobe => "wardrobe",
+            Self::Cast => "cast",
+            Self::Watch => "watch",
         }
     }
 }
@@ -182,7 +182,8 @@ impl Reference {
     }
 
     fn watch(root: &Path, project: &Project) -> Result<Option<Self>> {
-        let data = fs::read(root.join(&project.asset_manifest)).context("无法读取美术资产清单。")?;
+        let data =
+            fs::read(root.join(&project.asset_manifest)).context("无法读取美术资产清单。")?;
         let manifest: Manifest = serde_json::from_slice(&data).context("美术资产清单无效。")?;
         let official = |id, status| -> Result<Option<&Asset>> {
             let mut matches = manifest.assets.iter().filter(|asset| asset.id == id);
@@ -232,7 +233,7 @@ impl Reference {
             .context("参考图缺少文件名。")?
             .to_string_lossy()
             .into_owned();
-        let mut record = json!({ "role": self.role.labels().0, "filename": name,
+        let mut record = json!({ "role": self.role.label(), "filename": name,
             "sha256": digest, "bytes": bytes.len() });
         if let Ok(relative) = path.strip_prefix(root) {
             let segments: Vec<_> = relative.iter().map(|part| part.to_string_lossy()).collect();
@@ -413,7 +414,8 @@ pub fn prepare(
         WatchIntent::Remove => WatchPrompt::Remove,
         WatchIntent::Wear {
             expressly_requested,
-        } => match Reference::watch(root, project.context("儿童手表参考需要绘本项目配置。")?)? {
+        } => match Reference::watch(root, project.context("儿童手表参考需要绘本项目配置。")?)?
+        {
             None => {
                 ensure!(!expressly_requested, "儿童手表须先完成 D16、D17 正式验收。");
                 WatchPrompt::Pending

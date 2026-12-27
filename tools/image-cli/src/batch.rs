@@ -343,7 +343,8 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                         .context("找不到已保存的画稿。")?;
                     ensure!(
                         previous.image == image
-                            && out.completed_key(&request).as_deref() == Some(previous.key.as_str()),
+                            && out.completed_key(&request).as_deref()
+                                == Some(previous.key.as_str()),
                         "已成功任务的请求或成图与上次报告不一致，请检查原始交付。"
                     );
                     row.detail = "已核对原有成图和生成记录。".into();

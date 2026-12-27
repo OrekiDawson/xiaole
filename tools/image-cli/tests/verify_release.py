@@ -347,7 +347,29 @@ def verify_standalone(cwd, config, sent):
     assert (standalone / "输出/garden.png").read_bytes() == PNG
     assert (standalone / "输出/edit.png").read_bytes() == PNG
     assert (standalone / "批量画稿/batch.png").read_bytes() == PNG
-    print("通过：无 Git 仓库或绘本文档的目录可生成、精修及执行批处理。")
+
+    # 用同一二进制换模板。改前复用已有缓存，改后必须提交更新后的请求。
+    template = ["--template", "模板.txt"]
+    command = [*args, *template, "--execute", "generate", *prompt, "--name"]
+    cached = run([*command, "before-change"], standalone)
+    assert "缓存命中" in cached and len(sent) == before + 3
+    old_record = json.loads((standalone / "输出/before-change.json").read_text(encoding="utf-8"))
+    (standalone / "模板.txt").write_text("阴雨天，保留地面积水。", encoding="utf-8")
+    run([*command, "after-change"], standalone)
+    new_record = json.loads((standalone / "输出/after-change.json").read_text(encoding="utf-8"))
+    assert json.loads(sent[-1][2])["prompt"] == "阴雨天，保留地面积水。\n\n一座花园里的陶罐"
+    assert old_record["cache"]["key"] != new_record["cache"]["key"] and not new_record["cache"]["hit"]
+    assert "缓存命中" in run([*command, "after-change-copy"], standalone)
+    changed = run([*args, *template, "--execute", "batch", "批次.json", "--retry-failed"], standalone, success=False)
+    assert "与上次报告不一致" in changed and len(sent) == before + 4
+
+    (standalone / "编码错误.txt").write_bytes(b"\xff\xfe")
+    for name in ["缺失模板.txt", "编码错误.txt"]:
+        error = run([*args, "--template", name, "--execute", "generate", *prompt,
+                     "--name", "template-error"], standalone, success=False)
+        assert "无法读取 UTF-8 通用提示词模板" in error and name in error
+    assert len(sent) == before + 4
+    print("通过：独立目录生成、精修及批处理，外部模板即时更新和缓存匹配。")
 
 
 def verify_reliability(cwd, baseline, config, sent):

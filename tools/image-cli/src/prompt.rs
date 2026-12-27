@@ -260,14 +260,18 @@ impl Templates {
         template_override: Option<&Path>,
     ) -> Result<Self> {
         let default_project = root.join(PROJECT_FILE);
-        let project_path =
-            project_path.or_else(|| default_project.is_file().then_some(default_project.as_path()));
+        let project_path = project_path.or_else(|| {
+            default_project
+                .is_file()
+                .then_some(default_project.as_path())
+        });
         let Some(project_path) = project_path else {
-            let prefix = template_override
-                .map(fs::read_to_string)
-                .transpose()
-                .context("无法读取 UTF-8 通用提示词模板。")?
-                .unwrap_or_default();
+            let prefix = match template_override {
+                Some(path) => fs::read_to_string(path).with_context(|| {
+                    format!("无法读取 UTF-8 通用提示词模板 {}。", path.display())
+                })?,
+                None => String::new(),
+            };
             let prefix = prefix.trim_start_matches('\u{feff}').trim().to_owned();
             return Ok(Self {
                 sections: HashMap::new(),
@@ -409,8 +413,17 @@ impl Templates {
         let guide: Vec<_> = references
             .iter()
             .enumerate()
-            .map(|(index, reference)| format!("图 {}：{}。", index + 1, reference.role.labels().1))
-            .collect();
+            .map(|(index, reference)| {
+                let section = format!("reference.{}", reference.role.label());
+                let label = self
+                    .sections
+                    .get(&section)
+                    .map(|text| text.trim())
+                    .filter(|text| !text.is_empty())
+                    .with_context(|| format!("提示词模板缺少段落 {section}。"))?;
+                Ok(format!("图 {}：{label}。", index + 1))
+            })
+            .collect::<Result<_>>()?;
         include(&mut parts, "global");
         if let Some(scene) = task.scene {
             let index = references
