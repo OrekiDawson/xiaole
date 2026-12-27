@@ -24,14 +24,14 @@
     {
       "bytes": 2137283,
       "filename": "小乐儿童手表佩戴参考.png",
-      "repo_path": "技术资料/结构参考/儿童手表/小乐儿童手表佩戴参考.png",
+      "repo_path": "source/儿童手表/小乐儿童手表佩戴参考.png",
       "role": "prop",
       "sha256": "c11f216cccc0a7ed44d967a3d8100e2f18bb37a7c7d67dbfdc62fed0b54a648b"
     },
     {
       "bytes": 5067250,
       "filename": "儿童手表独立道具原画.png",
-      "repo_path": "source/数字娱乐/儿童手表/儿童手表独立道具原画.png",
+      "repo_path": "source/儿童手表/儿童手表独立道具原画.png",
       "role": "prop",
       "sha256": "395cb44f348f435ebf4b6438af1d15ee2a6c0becd7ad06b939a9a74db1499616"
     }
