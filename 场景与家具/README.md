@@ -18,6 +18,12 @@
 
 <p align="center"><a href="../学习与校园/README.md#上学与放学回家"><img src="../学习与校园/放学到家放下书包-01.webp" width="420" alt="小乐在玄关放下书包"></a></p>
 
+## 窗边的书桌
+
+<p align="center"><a href="../学习与校园/README.md#书桌作业与订正"><img src="../学习与校园/书桌作业-02.webp" width="420" alt="小乐在窗边木书桌前写作业"></a></p>
+
+窗边的书桌是小乐写作业的地方。他把练习本摊开，留出放笔和翻页的空间。
+
 ## 家里的琴凳
 
 <p align="center"><a href="../音乐与乐器/README.md#音乐教室和家里的琴声"><img src="../音乐与乐器/家里练立式钢琴-03.webp" width="450" alt="小乐坐在木琴凳上练钢琴"></a></p>
