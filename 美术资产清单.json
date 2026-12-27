@@ -3,6 +3,24 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WARDROBE-SUMMER-DINO-01",
+      "path": "衣柜/穿着恐龙背带裤去玩.png",
+      "bytes": 5387613,
+      "sha256": "2c33d72f52864d510ff1e9479f72b283e25edbc796a177b7204cd8ca38c0245f",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/恐龙背带裤/穿着恐龙背带裤去玩-生成记录.json",
+      "note": "薄荷短袖、墨绿背带短裤、米白袜、深绿包头凉鞋和卡其渔夫帽齐全。背带、金属扣和软布恐龙贴袋自然相连。"
+    },
+    {
+      "id": "WARDROBE-AUTUMN-DENIM-01",
+      "path": "衣柜/秋日里的牛仔夹克.png",
+      "bytes": 5556250,
+      "sha256": "f4cefa6dc654fa7fc6100f320417e9557ddeb5a0931fad283ba77a21ffe9b61c",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/秋天的牛仔夹克/秋日里的牛仔夹克-生成记录.json",
+      "note": "靛蓝牛仔夹克、奶黄积木长袖、橄榄绿束口长裤、黄条袜和蓝灰系带鞋齐全。牛仔缝线、袖口与内搭层次清楚。"
+    },
+    {
       "id": "D19",
       "path": "数字娱乐/把树影拍下来.png",
       "bytes": 2617126,
