@@ -8,11 +8,11 @@ Live2D 制作与正式客户端验收暂缓，恢复时间由用户决定。恢�
 
 ## v1.1.0-rc.1 的正式客户端实跑结论（2026-12-25；已被下方 v1.2 动作/表情候选补充，旧包保留）
 
-**已产出原创小鲸童 Live2D 候选包，档案在 `动画/Live2D/`。`v1.1.0-rc.1` 曾作为预发布候选，现仅保留仓库归档，GitHub Release 与 Tag 已删除。** 候选通过离线静态检查、Cubism Core 6.0.1 参数/顶点验证，并在启用 WHPX 的 Android x86_64 AVD 单页面验收器中完成真实加载、渲染、表情、动作和口型测试。**Windows 正式 DSH Go 2.3.0+12230019 已于 2026-12-25 实跑：ZIP 导入成功、小鲸童自动选中，手动往返切换并恢复鲸鱼娘通过，候选保留在列表；但导入前鲸鱼娘与导入后小鲸童均显示「角色加载失败（Null check operator used on a null value），试试重新导入素材包。」，小鲸童重试仍失败，舞台显示 FAIL，表情与动作 NOT RUN。** 验收证据见 [Windows 正式客户端验收记录](../../../技术资料/制作验证/live2d-windows-2026-12-25/README.md)、`Live2D-安卓模拟器验收-2026-12-25.md` 与 `Live2D-v1.1.0-rc.1-发行说明.md`。不会用 SVG、GIF、PNG 序列或像素桌宠包冒充 Live2D。
+**已产出原创小鲸童 Live2D 候选包，档案在 `动画/Live2D/`。`v1.1.0-rc.1` 曾作为预发布候选，现仅保留仓库归档，GitHub Release 与 Tag 已删除。** 候选通过离线静态检查、Cubism Core 6.0.1 参数/顶点验证，并在启用 WHPX 的 Android x86_64 AVD 单页面验收器中完成真实加载、渲染、表情、动作和口型测试。**Windows 正式 DSH Go 2.3.0+12230019 已于 2026-12-25 实跑：ZIP 导入成功、小鲸童自动选中，手动往返切换并恢复鲸鱼娘通过，候选保留在列表；但导入前鲸鱼娘与导入后小鲸童均显示「角色加载失败（Null check operator used on a null value），试试重新导入素材包。」，小鲸童重试仍失败，舞台显示 FAIL，表情与动作 NOT RUN。** 验收证据见 [Windows 正式客户端验收记录](../../../技术资料/制作验证/live2d-windows-2026-12-25/README.md)、`Live2D-安卓模拟器验收-2026-12-25.md` 与 [v1.1.0-rc.1 历史发行说明](../发行记录/Live2D-v1.1.0-rc.1-发行说明.md)。不会用 SVG、GIF、PNG 序列或像素桌宠包冒充 Live2D。
 
 ## 动作与表情扩充候选 v1.2.0-rc.1（2026-12-25，tftok4 制作；历史预发布记录）
 
-听雨按新任务书接手 Live2D 核心制作，在 v1.1.0-rc.1 的 Mochi 源工程上以既有 20 个参数新增 **3 个原生表情**（`soft_smile` 柔和微笑、`drowsy` 困倦、`singing_joy` 开心哼唱）与 **4 个原生动作**（`cozy_idle` 自然待机含呼吸/双眨眼/轻摇、`curious_glance` 好奇左右张望、`sleepy_nod` 困倦点头、`hum_soft` 无声哼唱口型与轻摇）。原 50 drawables、20 参数、MOC3、贴图、3 旧表情与 3 旧动作逐字节保留，仅 model3 增加引用。候选 ZIP `动画/Live2D/dist/xiaojingtong-live2d-1.2.0-rc.1.zip`，722,337 B、SHA-256 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`；不覆盖旧 v1.1.0-rc.1。证据见 [技术资料/制作验证/live2d-motion-pack-2026-12-25/README.md](../../../技术资料/制作验证/live2d-motion-pack-2026-12-25/README.md)、[core-runtime-report.json](../../../技术资料/制作验证/live2d-motion-pack-2026-12-25/core-runtime-report.json) 与同目录 AVD 实截图。
+当时按阶段任务书开展 Live2D 核心制作，在 v1.1.0-rc.1 的 Mochi 源工程上以既有 20 个参数新增 **3 个原生表情**（`soft_smile` 柔和微笑、`drowsy` 困倦、`singing_joy` 开心哼唱）与 **4 个原生动作**（`cozy_idle` 自然待机含呼吸/双眨眼/轻摇、`curious_glance` 好奇左右张望、`sleepy_nod` 困倦点头、`hum_soft` 无声哼唱口型与轻摇）。原 50 drawables、20 参数、MOC3、贴图、3 旧表情与 3 旧动作逐字节保留，仅 model3 增加引用。候选 ZIP `动画/Live2D/dist/xiaojingtong-live2d-1.2.0-rc.1.zip`，722,337 B、SHA-256 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`；不覆盖旧 v1.1.0-rc.1。证据见 [技术资料/制作验证/live2d-motion-pack-2026-12-25/README.md](../../../技术资料/制作验证/live2d-motion-pack-2026-12-25/README.md)、[core-runtime-report.json](../../../技术资料/制作验证/live2d-motion-pack-2026-12-25/core-runtime-report.json) 与同目录 AVD 实截图。
 
 - **PASS（离线结构）**：`tests/live2d/pack_check.py` 对 v1.2.0-rc.1 ZIP：18 文件、6 表情/7 动作、MOC3 v6、4096×1024 贴图、无自带 runtime。
 - **PASS（Cubism Core 6.0.1 离线）**：`tests/live2d/motion_pack_check.cjs` 读取 MOC3；50 drawables/20 参数，7 动作全时长 30fps 采样与 6 表情均不越界、顶点位移非零，新动作闭环 0。Core 数值不是 GPU/客户端验收。
@@ -86,3 +86,7 @@ Android 单页面验收器（用户 2026-12-25 调整方案）：扶摇实现最
 5. ✅（2026-12-25，tfwzu8）已整合 `v1.2.0-rc.1` 的模型、动作/表情资源、状态映射边界与正式端证据，归档历史预发布、校验说明、兼容与回滚说明；Windows 2.3.0+12230019 复验导入/名单恢复 PASS、舞台仍 FAIL，Android 正式客户端 NOT RUN。资源索引见 [动画/Live2D/README.md](../../../动画/Live2D/README.md)，发布说明见 [Live2D-v1.2.0-rc.1-发行说明.md](../发行记录/Live2D-v1.2.0-rc.1-发行说明.md)。
 
 操作级验收口径（免联网、真实可触发项、失败 detail、各层级 NOT RUN）见 [`Live2D验收口径与操作清单.md`](Live2D验收口径与操作清单.md)。
+
+## 现行取用
+
+各阶段记录按当时版本理解，保留原始模型标识、哈希、证据与失败结论。旧成员分工、待办和发布建议不再生效。新版静态绘本不继承旧绑定底稿，Live2D 暂缓；不得将离线 Core 或单页验收器通过写成正式客户端通过。
