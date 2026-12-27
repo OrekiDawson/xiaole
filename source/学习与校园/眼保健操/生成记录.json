@@ -1,6 +1,6 @@
 {
   "work": "S19 课间眼保健操",
-  "review": "笔记本初审通过，待台式机独立复审。",
+  "review": "四白穴 02 经笔记本实看，等待台式机复审；揉捏耳垂 01 已双机实看通过。",
   "poses": [
     {
       "provider": "ark",
@@ -30,18 +30,11 @@
       ],
       "output": [
         {
-          "filename": "做眼保健操-按揉四白穴-01.png",
+          "filename": "四白穴原始回图-01.png",
           "bytes": 5797834,
           "sha256": "b2cbca3b606931fc0c7cc232cc2ea340b30919aeafe2d4d1531d0392724d451a",
           "width": 2368,
           "height": 1776
-        },
-        {
-          "filename": "做眼保健操-按揉四白穴-01.webp",
-          "bytes": 261180,
-          "sha256": "20e50e94734882b6e7cbe3e3919ede9cf0a14f033ed9f1fb0923b30aceb804ec",
-          "width": 1650,
-          "height": 1238
         }
       ]
     },
@@ -86,12 +79,58 @@
           "height": 1086
         }
       ]
+    },
+    {
+      "provider": "kimiarena",
+      "model": "gpt-image-2",
+      "created_at_utc": "2026-12-27T04:06:08.140298445+00:00",
+      "references": [
+        {
+          "bytes": 5797834,
+          "filename": "eye-exercises-cheeks-01.png",
+          "role": "edit",
+          "sha256": "b2cbca3b606931fc0c7cc232cc2ea340b30919aeafe2d4d1531d0392724d451a",
+          "repo_path": "source/学习与校园/眼保健操/四白穴原始回图-01.png"
+        },
+        {
+          "asset_id": "CH-PROP-ARK-55-01",
+          "baseline_id": "HEAD-ARK55-01",
+          "bytes": 5639781,
+          "filename": "小乐全身正式原画.png",
+          "repo_path": "角色原画/小乐全身正式原画.png",
+          "role": "identity",
+          "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+        },
+        {
+          "bytes": 4665730,
+          "filename": "夏季校服正视-02.png",
+          "repo_path": "衣柜/夏季校服正视-02.png",
+          "role": "wardrobe",
+          "sha256": "2c316b075f26ef0563295b079905b8ae7a34c753840e51a79f5750ad7c830702"
+        }
+      ],
+      "output": [
+        {
+          "filename": "做眼保健操-按揉四白穴-02.png",
+          "bytes": 2155598,
+          "sha256": "f0e28ebe5f09d18d92422aefa3ad83724780f047b6febd6aa4ba950bdf3c3936",
+          "width": 1448,
+          "height": 1086
+        },
+        {
+          "filename": "做眼保健操-按揉四白穴-02.webp",
+          "bytes": 165748,
+          "sha256": "34bef77e7c439c5323a50665feed8456eef5861bf4a48ffd58778fcc52b2245d",
+          "width": 1448,
+          "height": 1086
+        }
+      ]
     }
   ],
   "comparison": {
-    "filename": "眼保健操手位对照-01.webp",
-    "bytes": 132822,
-    "sha256": "c249e7a1fdd5b230f15723215f48bb555d44457df20813b1ca0a5a9a978495f7",
+    "filename": "眼保健操手位对照-02.webp",
+    "bytes": 115622,
+    "sha256": "cc4e8795f9f2dadb11b04f80bab4d130b9781d1acdbd8f20f3c5900612c0fadf",
     "width": 1440,
     "height": 640
   }
