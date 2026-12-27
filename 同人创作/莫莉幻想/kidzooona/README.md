@@ -10,6 +10,8 @@
 
 ## 取材参考
 
+FC04 可参考永旺幻想马来西亚品牌页中的蓝黄充气攀爬坡、彩色软踏步、圆拱及相邻球池。坡面活动取画面可辨的设施与落点，可按故事组合。[kidzooona 官方介绍](https://www.aeonfantasy.com.my/brand/kidzooona/)
+
 以下开业公告供查阅品牌与历史店点。实际入画设施以采用的图片为依据。
 
 - **北京昌平永旺国际商城二层。** 莫莉幻想亲子园 kidzooona 于 2014 年 7 月 25 日开业。[永旺幻想 2014 年 8 月 19 日公告](https://www.fantasy.co.jp/company/wp-content/uploads/2017/03/20140819kaigai.pdf#page=1)
