@@ -1759,6 +1759,15 @@
       "verification": "source/学习与校园/翻阅绘本书页分层工程/exports/verification.json"
     },
     {
+      "id": "STUDY-SCIENCE-LEAF-STORY-01",
+      "path": "学习与校园/一片叶子的路.png",
+      "bytes": 2564496,
+      "sha256": "6274a8b476395dd443f1f306b3e8897275a4a4cfaf4c60764a77589444599a04",
+      "status": "正式故事画页（已制作验收）",
+      "source": "source/学习与校园/一片叶子的路/制作与首审.md",
+      "note": "S07-R1 科学课观察叶片，沿 S21 教室。旧观察候选和镜片分层沿用历史记录。"
+    },
+    {
       "id": "STUDY-SCIENCE-MAGNIFIER-OPTICS-LOOP-01",
       "path": "动画/动画校样/放大镜看叶脉-镜片预演.webp",
       "bytes": 861690,
