@@ -156,6 +156,78 @@
       "note": "保留青绿色折冠、棕色树干与牛皮纸底盒，供 L16 取用。"
     },
     {
+      "id": "S15-TABLET-VIDEO-01",
+      "path": "学习与校园/观看叶脉科普-01.png",
+      "bytes": 5089445,
+      "sha256": "1e65ad2220b3eb05065673a91ab9125686f5f4a3dbe9c7fa220c259d4f4b51d9",
+      "status": "双审通过的静态原画候选",
+      "source": "source/学习与校园/数字学习/README.md",
+      "note": "右手持笔指示叶脉科普，左手搭在观察纸边。"
+    },
+    {
+      "id": "S15-TABLET-DICTIONARY-01",
+      "path": "学习与校园/用电子词典查叶脉-01.png",
+      "bytes": 5089600,
+      "sha256": "dd4f7398b21faeb8907ca9531b1573fcd03117ada50e0b530f2b5dfeb18a239b",
+      "status": "双审通过的静态原画候选",
+      "source": "source/学习与校园/数字学习/README.md",
+      "note": "查阅 vein、音标、释义及原创例句。"
+    },
+    {
+      "id": "S15-TABLET-ONLINE-01",
+      "path": "学习与校园/线上课举手观察叶脉-01.png",
+      "bytes": 2167961,
+      "sha256": "b18df198858427b3927f7041951a632bffc229d6ac125118b39693cee603e8ce",
+      "status": "双审通过的静态原画候选",
+      "source": "source/学习与校园/数字学习/README.md",
+      "note": "右手举起，触控笔放在桌上，视线朝向线上课件。"
+    },
+    {
+      "id": "S15-TABLET-POINTING-BASE-01",
+      "path": "source/学习与校园/数字学习/s15-pose01-可换屏.png",
+      "bytes": 5112121,
+      "sha256": "5641d70ad62872613c7b6ed4ed0f5b67563913ea4956659ba2d5453d28b74bc1",
+      "status": "双审通过的可换屏姿势底图",
+      "source": "source/学习与校园/数字学习/README.md",
+      "note": "持笔指示姿势，投影屏幕保留笔尖遮挡。"
+    },
+    {
+      "id": "S15-TABLET-RAISE-HAND-BASE-01",
+      "path": "source/学习与校园/数字学习/s15-pose02-可换屏.png",
+      "bytes": 2170378,
+      "sha256": "a60abad35d38344b9f614c2c2a09cb04ba4f2f139c4c74f0cfb4c00afa2d9897",
+      "status": "双审通过的可换屏姿势底图",
+      "source": "source/学习与校园/数字学习/README.md",
+      "note": "右手举起姿势，触控笔平放在桌上。"
+    },
+    {
+      "id": "S15-SCREEN-VIDEO-01",
+      "path": "source/学习与校园/数字学习/观看叶脉科普·屏幕.png",
+      "bytes": 30754,
+      "sha256": "6f76e0bdda311ed7dfc3991401f4e63a4c1b12fabec53ba233953bc1bfdaa342",
+      "status": "双审通过的原创屏幕贴图",
+      "source": "source/学习与校园/数字学习/README.md",
+      "note": "叶脉短片的主脉、侧脉图示与播放条。"
+    },
+    {
+      "id": "S15-SCREEN-DICTIONARY-01",
+      "path": "source/学习与校园/数字学习/用电子词典查叶脉·屏幕.png",
+      "bytes": 38420,
+      "sha256": "0fa6f729972fc4b4a5043187797b1dfddc35ccf2f29899ba75f1d511f65cda72",
+      "status": "双审通过的原创屏幕贴图",
+      "source": "source/学习与校园/数字学习/README.md",
+      "note": "原创词典排版，含 vein、/veɪn/、叶脉释义及英文例句。"
+    },
+    {
+      "id": "S15-SCREEN-ONLINE-01",
+      "path": "source/学习与校园/数字学习/线上课举手观察叶脉·屏幕.png",
+      "bytes": 44594,
+      "sha256": "cabb5deca3d7719fa3e548bc9eaf9ff14ca5827fd62d40b24dd6e8dc4232fa59",
+      "status": "双审通过的原创屏幕贴图",
+      "source": "source/学习与校园/数字学习/README.md",
+      "note": "原创老师插画、叶脉课件与提问。"
+    },
+    {
       "id": "K06-FIRETRUCK-EMPTY-01",
       "path": "摇摇车/消防车摇摇车空座-01.png",
       "bytes": 5423505,
