@@ -575,11 +575,11 @@ impl Output {
         Ok(())
     }
 
-    pub fn submit(
+    pub async fn submit(
         &self,
         job: &Prepared,
         resume_key: Option<&str>,
-        generate: impl FnOnce() -> Result<(Vec<u8>, bool, Vec<crate::service::RetryEvent>)>,
+        generate: impl std::future::Future<Output = Result<(Vec<u8>, bool, Vec<crate::service::RetryEvent>)>>,
     ) -> Result<()> {
         fs::create_dir_all(&self.dir)?;
         self.check_unused(resume_key)?;
@@ -598,7 +598,7 @@ impl Output {
             )?;
             marker.sync_all()?;
         }
-        let (bytes, cache_hit, retries) = match generate() {
+        let (bytes, cache_hit, retries) = match generate.await {
             Err(error) if error.is::<crate::service::Rejected>() => {
                 fs::remove_file(&attempt).context("无法释放已拒绝请求的输出名称。")?;
                 return Err(error);

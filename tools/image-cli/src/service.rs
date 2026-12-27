@@ -2,6 +2,8 @@ use std::env;
 use std::fs;
 use std::hash::{BuildHasher, RandomState};
 use std::path::Path;
+use std::sync::Arc;
+#[cfg(test)]
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -14,6 +16,7 @@ use reqwest::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+use tokio::sync::{Semaphore, SemaphorePermit};
 
 use crate::artwork::Prepared;
 use crate::provider::{CredentialSource, Encoding, validate_web_url};
@@ -30,8 +33,26 @@ pub struct Connection<'a> {
     client: Client,
     endpoint: Url,
     key: String,
-    runtime: Option<tokio::runtime::Runtime>,
     circuits: &'a Circuits,
+    slots: Option<&'a RequestSlots>,
+}
+
+pub struct RequestSlots {
+    pub total: Arc<Semaphore>,
+    pub provider: Arc<Semaphore>,
+}
+
+impl RequestSlots {
+    async fn acquire(&self, retries: &Retries) -> Result<(SemaphorePermit<'_>, SemaphorePermit<'_>)> {
+        let remaining = retries.remaining().context("已达单任务总超时。")?;
+        tokio::time::timeout(remaining, async {
+            let provider = self.provider.acquire().await?;
+            Ok::<_, tokio::sync::AcquireError>((provider, self.total.acquire().await?))
+        })
+        .await
+        .context("等待请求并发额度时达到单任务总超时。")?
+        .context("请求并发许可已关闭。")
+    }
 }
 
 pub fn connect<'a>(
@@ -39,6 +60,7 @@ pub fn connect<'a>(
     network: Option<Network>,
     circuits: &'a Circuits,
     policy: Policy,
+    slots: Option<&'a RequestSlots>,
 ) -> Result<Connection<'a>> {
     let name = job.spec.key_env.as_str();
     let key = credential(
@@ -53,16 +75,12 @@ pub fn connect<'a>(
         policy.io,
         configured_proxy,
     )?;
-    let runtime = tokio::runtime::Builder::new_current_thread()
-        .enable_all()
-        .build()
-        .context("无法初始化网络运行环境。")?;
     Ok(Connection {
         client,
         endpoint: job.spec.endpoint.clone(),
         key,
-        runtime: Some(runtime),
         circuits,
+        slots,
     })
 }
 
@@ -299,13 +317,17 @@ impl Retries {
     }
 
     fn request_timeout(&self) -> Option<Duration> {
+        self.remaining()
+            .map(|remaining| remaining.min(self.policy.request).min(self.policy.io))
+    }
+
+    pub fn remaining(&self) -> Option<Duration> {
         self.deadline
             .checked_duration_since(Instant::now())
-            .map(|remaining| remaining.min(self.policy.request).min(self.policy.io))
             .filter(|duration| !duration.is_zero())
     }
 
-    fn wait(&mut self, step: &'static str, reason: &str, retry_after: Option<Duration>) -> bool {
+    async fn wait(&mut self, step: &'static str, reason: &str, retry_after: Option<Duration>) -> bool {
         let count = self.events.len();
         if count >= usize::from(self.limit) {
             return false;
@@ -327,7 +349,7 @@ impl Retries {
             delay.as_millis(),
             count + 1
         );
-        thread::sleep(delay);
+        tokio::time::sleep(delay).await;
         true
     }
 }
@@ -381,14 +403,6 @@ fn retryable_rejection(status: StatusCode, code: &str) -> bool {
     }
 }
 
-impl Drop for Connection<'_> {
-    fn drop(&mut self) {
-        if let Some(runtime) = self.runtime.take() {
-            runtime.shutdown_background();
-        }
-    }
-}
-
 impl Connection<'_> {
     fn request(&self, job: &Prepared) -> Result<RequestBuilder> {
         let request = self
@@ -404,16 +418,17 @@ impl Connection<'_> {
         })
     }
 
-    pub fn generate(&self, job: &Prepared, retries: &mut Retries) -> Result<Generated> {
-        self.runtime
-            .as_ref()
-            .unwrap()
-            .block_on(self.generate_async(job, retries))
+    async fn acquire(&self, retries: &Retries) -> Result<Option<(SemaphorePermit<'_>, SemaphorePermit<'_>)>> {
+        match self.slots {
+            Some(slots) => Ok(Some(slots.acquire(retries).await?)),
+            None => Ok(None),
+        }
     }
 
-    async fn generate_async(&self, job: &Prepared, retries: &mut Retries) -> Result<Generated> {
+    pub async fn generate(&self, job: &Prepared, retries: &mut Retries) -> Result<Generated> {
         let provider = &job.spec.provider;
-        let response = loop {
+        let (response, permit, slots) = loop {
+            let slots = self.acquire(retries).await.map_err(|error| Rejected(error.to_string()))?;
             let timeout = retries
                 .request_timeout()
                 .ok_or_else(|| Rejected("已达单任务总超时，未提交新的生图请求。".into()))?;
@@ -430,7 +445,8 @@ impl Connection<'_> {
                 Ok(response) => response,
                 Err(error) if error.is_connect() => {
                     permit.finish(Health::Transient);
-                    if retries.wait("建立连接", "未能连接渠道", None) {
+                    drop(slots);
+                    if retries.wait("建立连接", "未能连接渠道", None).await {
                         continue;
                     }
                     return Err(Rejected(format!("{provider} 未能建立连接。")).into());
@@ -447,7 +463,7 @@ impl Connection<'_> {
             };
             let status = response.status();
             if status.is_success() {
-                break (response, permit);
+                break (response, permit, slots);
             }
             let retry_delay = retry_after(&response);
             let mut bytes = Vec::new();
@@ -469,7 +485,9 @@ impl Connection<'_> {
             } else {
                 Health::Rejected
             });
-            if retryable && retries.wait("提交生图", &reason, retry_delay) {
+            drop(response);
+            drop(slots);
+            if retryable && retries.wait("提交生图", &reason, retry_delay).await {
                 continue;
             }
             if retryable || matches!(status.as_u16(), 400..=405 | 413 | 415 | 422 | 429) {
@@ -477,8 +495,9 @@ impl Connection<'_> {
             }
             bail!("{reason} 提交结果待核实，请检查本次请求回执。");
         };
-        let (response, permit) = response;
-        let result: ImageResponse = match response.json().await {
+        let result = response.json::<ImageResponse>().await;
+        drop(slots);
+        let result = match result {
             Ok(result) => {
                 permit.finish(Health::Success);
                 result
@@ -510,20 +529,14 @@ impl Connection<'_> {
         }
     }
 
-    pub fn download(&self, url: Url, retries: &mut Retries) -> Result<Vec<u8>> {
-        self.runtime
-            .as_ref()
-            .unwrap()
-            .block_on(self.download_async(url, retries))
-    }
-
-    async fn download_async(&self, url: Url, retries: &mut Retries) -> Result<Vec<u8>> {
+    pub async fn download(&self, url: Url, retries: &mut Retries) -> Result<Vec<u8>> {
         validate_web_url(&url)?;
         let mut endpoint = url.clone();
         endpoint.set_query(None);
         endpoint.set_path("/");
         const LIMIT: usize = 64 * 1024 * 1024;
         loop {
+            let slots = self.acquire(retries).await?;
             let timeout = retries
                 .request_timeout()
                 .context("下载尚未完成，已达单任务总超时。")?;
@@ -540,7 +553,8 @@ impl Connection<'_> {
                     } else {
                         "结果下载连接或传输失败"
                     };
-                    if retries.wait("下载图片", reason, None) {
+                    drop(slots);
+                    if retries.wait("下载图片", reason, None).await {
                         continue;
                     }
                     bail!("{reason}。");
@@ -555,7 +569,10 @@ impl Connection<'_> {
                 } else {
                     Health::Rejected
                 });
-                if temporary && retries.wait("下载图片", &reason, retry_after(&response)) {
+                let retry_delay = retry_after(&response);
+                drop(response);
+                drop(slots);
+                if temporary && retries.wait("下载图片", &reason, retry_delay).await {
                     continue;
                 }
                 bail!("{reason}");
@@ -563,7 +580,9 @@ impl Connection<'_> {
             let mut bytes = Vec::new();
             if read_body(&mut response, &mut bytes, LIMIT).await.is_err() {
                 permit.finish(Health::Transient);
-                if retries.wait("下载图片", "图片传输中断", None) {
+                drop(response);
+                drop(slots);
+                if retries.wait("下载图片", "图片传输中断", None).await {
                     continue;
                 }
                 bail!("无法读取下载的图片。");

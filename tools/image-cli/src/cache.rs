@@ -273,7 +273,7 @@ impl Request<'_> {
         }
     }
 
-    pub fn get_or_generate(
+    pub async fn get_or_generate(
         &self,
         no_cache: bool,
         connection: Option<Connection<'_>>,
@@ -293,7 +293,7 @@ impl Request<'_> {
             Generated::Download(url.clone())
         } else {
             self.start()?;
-            match connection.generate(job, retries) {
+            match connection.generate(job, retries).await {
                 Err(error) if error.is::<Rejected>() => {
                     fs::remove_file(&self.pending).context("无法移除已拒绝的请求占用。")?;
                     return Err(error);
@@ -309,7 +309,7 @@ impl Request<'_> {
         };
         let bytes = match generated {
             Generated::Bytes(bytes) => bytes,
-            Generated::Download(url) => connection.download(url, retries)?,
+            Generated::Download(url) => connection.download(url, retries).await?,
         };
         self.stage_paid(&bytes)?;
         Ok((bytes, false))

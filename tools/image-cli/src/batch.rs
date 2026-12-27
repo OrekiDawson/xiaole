@@ -1,36 +1,46 @@
 use std::{
     collections::{BTreeMap, HashSet},
+    ffi::OsString,
     fs::{self, OpenOptions},
     io::Write,
     num::NonZeroUsize,
     path::{Path, PathBuf},
-    thread,
+    sync::Arc,
 };
 
-use anyhow::{Context, Result, bail, ensure};
-use clap::Args;
+use anyhow::{Context, Result, anyhow, bail, ensure};
+use clap::{Args, Parser};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tempfile::NamedTempFile;
+use tokio::{sync::Semaphore, task::JoinSet};
 
 use crate::{
-    Cli, Entry,
+    Action, Cli, Command, Entry,
     artwork::{Output, Prepared, ReferenceSnapshots},
     cache::Cache,
     preflight,
     prompt::Templates,
     provider::Providers,
     reliability::{Circuits, Policy},
-    service::{Network, Retries, RetryEvent},
+    service::{Network, RequestSlots, Retries, RetryEvent},
     submit,
 };
 
-pub const HELP: &str = "每项填写 action（generate、edit 或 refine）及该子命令的字段。可指定 output，清单中的路径均相对清单目录。Provider 轮内额度配置见 tools/seedream/README.md。";
+pub const HELP: &str = "传入 JSON 数组、YAML 列表、TOML [[tasks]]，或在 -- 后用 --task 分隔各组单图命令。各任务参数优先于批次默认值。清单项路径相对清单目录，命令行项路径相对当前目录。";
 const MAX_ROUND_SIZE: usize = 5;
 
 #[derive(Args)]
 pub struct Options {
-    manifest: PathBuf,
+    /// JSON、YAML 或 TOML 清单。
+    #[arg(required_unless_present = "task_args")]
+    manifest: Option<PathBuf>,
+    /// 用 --task 分隔的单图命令，须放在 -- 后。
+    #[arg(last = true, conflicts_with = "manifest")]
+    task_args: Vec<OsString>,
+    /// 指定结果报告路径。清单默认使用同路径的 .results.json，命令行任务默认 batch.results.json。
+    #[arg(long)]
+    report: Option<PathBuf>,
     /// 每轮任务数，最多 5 项。整轮结束后自动启动下一轮。
     #[arg(long, default_value = "5")]
     round_size: NonZeroUsize,
@@ -90,6 +100,78 @@ struct Job {
     limit: usize,
     provider_endpoint: reqwest::Url,
     policy: Policy,
+    cache: Cache,
+    no_cache: bool,
+    retries: u8,
+}
+
+enum Item {
+    Manifest(Value),
+    Args(Vec<OsString>),
+}
+
+impl Item {
+    fn name(&self) -> Option<String> {
+        match self {
+            Self::Manifest(value) => value.get("name").and_then(Value::as_str).map(str::to_owned),
+            Self::Args(args) => args.iter().enumerate().find_map(|(index, arg)| {
+                let arg = arg.to_str()?;
+                if arg == "--name" {
+                    args.get(index + 1)?.to_str().map(str::to_owned)
+                } else {
+                    arg.strip_prefix("--name=").map(str::to_owned)
+                }
+            }),
+        }
+    }
+}
+
+#[derive(Default, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+struct Overrides {
+    repo: Option<PathBuf>,
+    project: Option<PathBuf>,
+    template: Option<PathBuf>,
+    output: Option<PathBuf>,
+    config: Option<PathBuf>,
+    cache_dir: Option<PathBuf>,
+    no_cache: Option<bool>,
+    retries: Option<u8>,
+}
+
+fn suffix(path: &Path, ending: &str) -> Result<PathBuf> {
+    let mut name = path.file_name().context("批处理路径缺少文件名。")?.to_os_string();
+    name.push(ending);
+    Ok(path.with_file_name(name))
+}
+
+fn read_manifest(path: &Path) -> Result<Vec<Item>> {
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct TaskList {
+        tasks: Vec<Value>,
+    }
+    let source = fs::read_to_string(path).context("无法读取 UTF-8 批处理清单。")?;
+    let source = source.trim_start_matches('\u{feff}');
+    let items: Vec<Value> = match path.extension().and_then(|value| value.to_str())
+        .map(str::to_ascii_lowercase).as_deref()
+    {
+        Some("yaml" | "yml") => serde_yaml_ng::from_str(source).context("批处理 YAML 无效。")?,
+        Some("toml") => toml::from_str::<TaskList>(source).context("批处理 TOML 无效。")?.tasks,
+        _ => serde_json::from_str(source).context("批处理 JSON 无效。")?,
+    };
+    Ok(items.into_iter().map(Item::Manifest).collect())
+}
+
+fn read_args(args: &[OsString]) -> Result<Vec<Item>> {
+    let Some((marker, args)) = args.split_first() else {
+        bail!("请指定批处理清单，或在 -- 后提供 --task 单图命令。");
+    };
+    ensure!(marker == "--task", "请用 --task 开始每组单图命令。");
+    Ok(args
+        .split(|arg| arg == "--task")
+        .map(|group| Item::Args(group.to_vec()))
+        .collect())
 }
 
 fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
@@ -112,14 +194,52 @@ fn save_report(path: &Path, rows: &[Row]) -> Result<()> {
     Ok(())
 }
 
-fn parse_entry(value: &Value) -> Result<(Entry, Option<PathBuf>)> {
-    let mut fields = value.as_object().context("任务须为 JSON 对象。")?.clone();
+fn parse_entry(item: &Item) -> Result<(Entry, Overrides)> {
+    let value = match item {
+        Item::Manifest(value) => value,
+        Item::Args(args) => {
+        let parsed = Cli::try_parse_from(
+            std::iter::once(OsString::from("xiaole-image")).chain(args.iter().cloned()),
+        )
+        .map_err(|error| anyhow!("{error}"))?;
+        ensure!(
+            !parsed.execute && !parsed.print_prompt,
+            "--execute 与 --print-prompt 须在批次层指定。"
+        );
+        let (action, mut task) = match parsed.command {
+            Command::Generate(task) => (Action::Generate, task),
+            Command::Edit(task) => (Action::Edit, task),
+            Command::Refine(task) => (Action::Refine, task),
+            _ => bail!("--task 只接受 generate、edit 或 refine。"),
+        };
+        task.provider = parsed.provider;
+        task.model = parsed.model;
+        return Ok((
+            Entry { action, task, network: parsed.network },
+            Overrides {
+                repo: parsed.repo,
+                project: parsed.project,
+                template: parsed.template,
+                output: parsed.output,
+                config: parsed.config,
+                cache_dir: parsed.cache_dir,
+                no_cache: parsed.no_cache,
+                retries: parsed.retries,
+            },
+        ));
+        }
+    };
+    let mut fields = value.as_object().context("单项任务须为对象。")?.clone();
     let action = serde_json::from_value(fields.remove("action").unwrap_or_default())
         .context("任务须指定有效 action。")?;
     let network = serde_json::from_value(fields.remove("network").unwrap_or_default())
         .context("任务网络策略无效。")?;
-    let output = serde_json::from_value(fields.remove("output").unwrap_or_default())
-        .context("任务输出目录无效。")?;
+    let options: serde_json::Map<String, Value> =
+        ["repo", "project", "template", "output", "config", "cache_dir", "no_cache", "retries"]
+            .into_iter()
+            .filter_map(|key| fields.remove(key).map(|value| (key.to_owned(), value)))
+            .collect();
+    let options = serde_json::from_value(Value::Object(options)).context("单项执行选项无效。")?;
     let task = serde_json::from_value(Value::Object(fields))
         .map_err(|_| anyhow::anyhow!("任务字段未知、缺失或取值无效，请查子命令帮助。"))?;
     Ok((
@@ -128,7 +248,7 @@ fn parse_entry(value: &Value) -> Result<(Entry, Option<PathBuf>)> {
             task,
             network,
         },
-        output,
+        options,
     ))
 }
 
@@ -143,78 +263,81 @@ fn failed(row: &mut Row, error: anyhow::Error) {
     );
 }
 
-fn run_round(
-    mut pending: Vec<Job>,
+async fn run_round(
+    jobs: Vec<Job>,
     rows: &mut [Row],
     max_concurrency: usize,
-    cache: &Cache,
-    cli: &Cli,
-    circuits: &Circuits,
+    circuits: &Arc<Circuits>,
 ) {
-    while !pending.is_empty() {
-        let mut active = Vec::new();
-        let mut deferred = Vec::new();
-        let mut provider_slots = BTreeMap::new();
-        let mut request_keys = HashSet::new();
-        for job in pending {
-            let slots = provider_slots
-                .entry(job.provider_endpoint.clone())
-                .or_insert(0);
-            if active.len() < max_concurrency
-                && *slots < job.limit
-                && request_keys.insert(job.request.cache_key.clone())
-            {
-                *slots += 1;
-                active.push(job);
-            } else {
-                deferred.push(job);
+    let total = Arc::new(Semaphore::new(max_concurrency));
+    let mut limits = BTreeMap::new();
+    for job in &jobs {
+        let limit = limits.entry(job.provider_endpoint.clone()).or_insert(job.limit);
+        *limit = (*limit).min(job.limit);
+    }
+    let provider_slots: BTreeMap<_, _> = limits.into_iter()
+        .map(|(endpoint, limit)| (endpoint, Arc::new(Semaphore::new(limit))))
+        .collect();
+    let mut request_slots = BTreeMap::new();
+    let mut workers = JoinSet::new();
+    let mut indexes = Vec::new();
+    for job in jobs {
+        let provider = Arc::clone(&provider_slots[&job.provider_endpoint]);
+        if provider.available_permits() == 0 {
+            failed(&mut rows[job.index], anyhow!("{} 本机没有可用并发额度。", job.request.spec.provider));
+            continue;
+        }
+        let slots = RequestSlots { total: Arc::clone(&total), provider };
+        let identity = Arc::clone(request_slots.entry(job.request.cache_key.clone())
+            .or_insert_with(|| Arc::new(Semaphore::new(1))));
+        let circuits = Arc::clone(circuits);
+        indexes.push(job.index);
+        workers.spawn(async move {
+            let mut retries = Retries::new(job.retries, job.policy);
+            let result = async {
+                let remaining = retries.remaining().context("已达单任务总超时。")?;
+                let _identity = tokio::time::timeout(remaining, identity.acquire())
+                    .await
+                    .context("等待相同请求完成时达到单任务总超时。")??;
+                submit(
+                    &job.cache,
+                    &job.request,
+                    &job.out,
+                    job.network,
+                    &circuits,
+                    job.no_cache,
+                    &mut retries,
+                    Some(&slots),
+                )
+                .await?;
+                Completion::read(job.request.cache_key, &job.out)
+            }
+            .await;
+            (job.index, result, retries.events)
+        });
+    }
+    while let Some(joined) = workers.join_next().await {
+        if let Ok((index, result, retries)) = joined {
+            let row = &mut rows[index];
+            row.retries = retries;
+            match result {
+                Ok(completed) => {
+                    row.status = Status::Succeeded;
+                    row.completed = Some(completed);
+                    row.detail = "已保存图稿和生成记录。".into();
+                }
+                Err(error) => failed(row, error),
             }
         }
-        thread::scope(|scope| {
-            let mut workers = Vec::with_capacity(active.len());
-            for job in &active {
-                let worker = thread::Builder::new().spawn_scoped(scope, move || {
-                    let mut retries = Retries::new(cli.retries, job.policy);
-                    let result = submit(
-                        cache,
-                        &job.request,
-                        &job.out,
-                        job.network,
-                        circuits,
-                        cli.no_cache,
-                        &mut retries,
-                    )
-                    .and_then(|()| Completion::read(job.request.cache_key.clone(), &job.out));
-                    (result, retries.events)
-                });
-                workers.push((job, worker));
-            }
-            for (job, worker) in workers {
-                let outcome = worker.context("无法启动批处理任务。").and_then(|handle| {
-                    handle
-                        .join()
-                        .map_err(|_| anyhow::anyhow!("任务线程异常结束。"))
-                });
-                let row = &mut rows[job.index];
-                let result = outcome.and_then(|(result, retries)| {
-                    row.retries = retries;
-                    result
-                });
-                match result {
-                    Ok(completed) => {
-                        row.status = Status::Succeeded;
-                        row.completed = Some(completed);
-                        row.detail = "已保存图稿和生成记录。".into();
-                    }
-                    Err(error) => failed(row, error),
-                }
-            }
-        });
-        pending = deferred;
+    }
+    for index in indexes {
+        if rows[index].status == Status::Pending {
+            failed(&mut rows[index], anyhow!("异步任务异常结束。"));
+        }
     }
 }
 
-pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
+pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
     let round_size = options.round_size.get();
     let max_concurrency = options.max_concurrency.get();
     ensure!(
@@ -226,29 +349,32 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
         max_concurrency <= MAX_ROUND_SIZE,
         "--max-concurrency 最大为 5。"
     );
-    let manifest = options
-        .manifest
-        .canonicalize()
+    let cwd = std::env::current_dir().context("无法打开当前目录。")?;
+    let manifest = options.manifest.as_ref().map(|path| path.canonicalize()).transpose()
         .context("找不到批量任务文件。")?;
-    let inputs = manifest.parent().context("清单缺少目录。")?;
-    let items: Vec<Value> = read_json(&manifest)?;
-    ensure!(!items.is_empty(), "批量任务不能为空。");
-    let root = crate::locate_root(cli.repo.as_deref(), &std::env::current_dir()?)?;
-    let providers = Providers::load(cli.config.as_deref())?;
-    let templates = Templates::load(&root, cli.project.as_deref(), cli.template.as_deref())?;
-    let output = cli
-        .output
-        .clone()
-        .unwrap_or_else(|| root.join("tmp/seedream"));
-    let file_name = manifest.file_name().context("清单缺少文件名。")?;
-    let sidecar = |suffix: &str| {
-        let mut name = file_name.to_os_string();
-        name.push(suffix);
-        manifest.with_file_name(name)
+    let (items, inputs, report_base) = match &manifest {
+        Some(path) => (read_manifest(path)?, path.parent().context("清单缺少目录。")?, path.clone()),
+        None => (read_args(&options.task_args)?, cwd.as_path(), cwd.join("batch")),
     };
-    let report_path = sidecar(".results.json");
+    ensure!(!items.is_empty(), "批量任务不能为空。");
+    let report_path = match &options.report {
+        Some(path) => cwd.join(path),
+        None => suffix(&report_base, ".results.json")?,
+    };
+    ensure!(
+        report_path.file_name().and_then(|name| name.to_str()).is_some_and(|name| name.ends_with(".results.json")),
+        "批处理报告文件名须以 .results.json 结尾。"
+    );
+    ensure!(
+        !report_path.canonicalize().ok().as_ref().is_some_and(|path| manifest.as_ref() == Some(path)),
+        "批处理报告不能覆盖清单。"
+    );
     let _report_lock = if cli.execute {
-        let path = sidecar(".batch.lock");
+        let path = match &options.report {
+            Some(_) => suffix(&report_path, ".lock")?,
+            None => suffix(&report_base, ".batch.lock")?,
+        };
+        fs::create_dir_all(report_path.parent().context("批处理报告缺少目录。")?)?;
         let lock = OpenOptions::new()
             .read(true)
             .write(true)
@@ -269,7 +395,7 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
         .iter()
         .enumerate()
         .map(|(index, item)| Row {
-            name: item.get("name").and_then(Value::as_str).map(str::to_owned),
+            name: item.name(),
             round: index / round_size + 1,
             status: Status::Pending,
             detail: String::new(),
@@ -298,8 +424,8 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
         save_report(&report_path, &rows)?;
     }
 
-    let mut names = HashSet::new();
-    let circuits = Circuits::default();
+    let mut outputs = HashSet::new();
+    let circuits = Arc::new(Circuits::default());
     let mut snapshots = ReferenceSnapshots::default();
     let mut failures = 0;
     let multiple = items.len() > 1;
@@ -312,30 +438,40 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
         for (position, item) in items.iter().enumerate() {
             let index = offset + position;
             let row = &mut rows[index];
-            let duplicate = row
-                .name
-                .as_ref()
-                .is_some_and(|name| !names.insert(name.to_ascii_lowercase()));
             let candidate = (|| -> Result<Option<Job>> {
-                ensure!(!duplicate, "清单内有重复输出名。");
-                let (mut entry, entry_output) = parse_entry(item)?;
-                if let Some(value) = &cli.provider {
-                    entry.task.provider = Some(value.clone());
+                let (mut entry, task) = parse_entry(item)?;
+                if entry.task.provider.is_none() {
+                    entry.task.provider.clone_from(&cli.provider);
                 }
-                if let Some(value) = &cli.model {
-                    entry.task.model = Some(value.clone());
+                if entry.task.model.is_none() {
+                    entry.task.model.clone_from(&cli.model);
                 }
-                let entry_output = entry_output.map(|path| inputs.join(path));
+                let relative = |local: Option<PathBuf>, default: Option<&Path>| {
+                    local.map(|path| inputs.join(path)).or_else(|| default.map(Path::to_path_buf))
+                };
+                let repo = relative(task.repo, cli.repo.as_deref());
+                let root = crate::locate_root(repo.as_deref(), &cwd)?;
+                let config = relative(task.config, cli.config.as_deref());
+                let project = relative(task.project, cli.project.as_deref());
+                let template = relative(task.template, cli.template.as_deref());
+                let providers = Providers::load(config.as_deref())?;
+                let templates = Templates::load(&root, project.as_deref(), template.as_deref())?;
+                let output = relative(task.output, cli.output.as_deref()).unwrap_or_else(|| root.join("tmp/seedream"));
+                let cache = Cache::new(relative(task.cache_dir, cli.cache_dir.as_deref()))?;
                 let (request, out) = preflight(
                     &entry,
                     &root,
                     inputs,
-                    entry_output.as_deref().unwrap_or(&output),
+                    &output,
                     &providers,
                     &templates,
-                    cache,
+                    &cache,
                     &mut snapshots,
                 )?;
+                let path = std::path::absolute(out.path("png"))?;
+                let path = path.to_string_lossy();
+                let key = if cfg!(windows) { path.to_lowercase() } else { path.into_owned() };
+                ensure!(outputs.insert(key), "清单内有重复输出路径。");
                 if let Some(previous) = &row.completed {
                     let image = out
                         .path("png")
@@ -380,18 +516,18 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                     return Ok(None);
                 }
                 let (provider_endpoint, limit) = providers.batch_limit(&request.spec)?;
-                if limit == 0 {
-                    bail!("{} 本机没有可用并发额度。", request.spec.provider);
-                }
                 let policy = providers.reliability(&request.spec);
                 Ok(Some(Job {
                     index,
                     request,
                     out,
-                    network: cli.network.or(entry.network),
+                    network: entry.network.or(cli.network),
                     limit,
                     provider_endpoint,
                     policy,
+                    cache,
+                    no_cache: task.no_cache.or(cli.no_cache).unwrap_or(false),
+                    retries: task.retries.or(cli.retries).unwrap_or(3),
                 }))
             })();
             match candidate {
@@ -400,7 +536,7 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                 Err(error) => failed(row, error),
             }
         }
-        run_round(jobs, &mut rows, max_concurrency, cache, cli, &circuits);
+        run_round(jobs, &mut rows, max_concurrency, &circuits).await;
         failures += rows[offset..offset + items.len()]
             .iter()
             .filter(|row| row.status == Status::Failed)

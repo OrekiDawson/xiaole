@@ -44,10 +44,12 @@
   --background 可选 environment、paper、transparent。透明只是提示词，交付时须核对实际像素。
   --edit-mode local 为有 edit= 时的默认值，global-adjustment 仅调整明确指定的全幅属性。
   各条件可独立组合。明确的服装和画面要求优先于季节性建议。未填的可选条件沿用本轮任务正文。
-  batch JSON 是任务数组。action 为 generate、edit 或 refine，路径相对清单。单值字段名用下划线，
-  多值字段名为 references、activities、accessories 和 fixed_characters。手表情境字段为 watch_context。各项可填 provider、model 和 network。
+  batch 接受 JSON 数组、YAML 列表、TOML [[tasks]]，或在 -- 后用 --task 分隔单图命令。
+  清单项 action 为 generate、edit 或 refine，字段名用下划线，多值字段为 references、activities、accessories 和 fixed_characters。
+  各项可独立指定 Provider、模型、配置、模板、参考图、网络策略、重试次数及输出等参数。批次级参数作为默认值。
   清单可含任意正整数项，默认每轮 5 项，整轮完成后自动执行下一轮。可用 --round-size 和 --max-concurrency 调低轮大小或并发。
-  可逐项指定 output。执行结果保存在清单旁的 .results.json，--retry-failed 恢复失败或未完成的项。
+  执行结果默认保存在清单旁的 .results.json，命令行任务默认用 batch.results.json，也可通过 --report 指定。
+  --retry-failed 恢复失败或未完成的项。退避期间释放请求并发许可，当前轮全部任务结束后才进入下一轮。
   --retries 默认为 3，设为 0 可停用自动重试。超时及熔断设置见 tools/seedream/README.md。
 
 渠道、模型和凭据

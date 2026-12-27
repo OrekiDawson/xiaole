@@ -62,11 +62,11 @@ struct Cli {
     #[arg(long, global = true)]
     print_prompt: bool,
     /// 生成新候选，仍受待核实保护。
-    #[arg(long, global = true)]
-    no_cache: bool,
+    #[arg(long, global = true, num_args = 0..=1, require_equals = true, default_missing_value = "true")]
+    no_cache: Option<bool>,
     /// 单项任务最多额外重试的次数，0 表示关闭。
-    #[arg(long, global = true, default_value_t = 3)]
-    retries: u8,
+    #[arg(long, global = true)]
+    retries: Option<u8>,
     /// 覆盖网络策略，direct 直连，proxy 用本机代理。
     #[arg(long, global = true, value_enum)]
     network: Option<service::Network>,
@@ -285,19 +285,19 @@ fn preflight(
     Ok((request, output))
 }
 
-fn run(cli: Cli) -> Result<()> {
+async fn run(cli: Cli) -> Result<()> {
     ensure!(
         !(cli.execute && cli.print_prompt),
         "--execute 和 --print-prompt 不能同时使用。"
     );
     ensure!(
-        !cli.no_cache || cli.execute,
+        !cli.no_cache.unwrap_or(false) || cli.execute,
         "--no-cache 须同时指定 --execute。"
     );
-    let cache = Cache::new(cli.cache_dir.clone())?;
     if let Command::Batch(options) = &cli.command {
-        return batch::run(options, &cli, &cache);
+        return batch::run(options, &cli).await;
     }
+    let cache = Cache::new(cli.cache_dir.clone())?;
     let command = match cli.command {
         Command::Cache { action } => {
             ensure!(
@@ -386,21 +386,24 @@ fn run(cli: Cli) -> Result<()> {
     }
     let circuits = reliability::Circuits::default();
     for ((job, out), entry) in jobs.into_iter().zip(entries) {
-        let mut retries = service::Retries::new(cli.retries, providers.reliability(&job.spec));
+        let mut retries =
+            service::Retries::new(cli.retries.unwrap_or(3), providers.reliability(&job.spec));
         submit(
             &cache,
             &job,
             &out,
             cli.network.or(entry.network),
             &circuits,
-            cli.no_cache,
+            cli.no_cache.unwrap_or(false),
             &mut retries,
-        )?;
+            None,
+        )
+        .await?;
     }
     Ok(())
 }
 
-fn submit(
+async fn submit(
     cache: &Cache,
     job: &Prepared,
     out: &Output,
@@ -408,19 +411,21 @@ fn submit(
     circuits: &reliability::Circuits,
     no_cache: bool,
     retries: &mut service::Retries,
+    slots: Option<&service::RequestSlots>,
 ) -> Result<()> {
     let request = cache.request(&job.cache_key, &out.path("attempt"))?;
     let resume_key = request.is_recovery().then_some(job.cache_key.as_str());
     out.check_unused(resume_key)?;
     let connection = if request.needs_network(no_cache) {
-        Some(service::connect(job, network, circuits, retries.policy)?)
+        Some(service::connect(job, network, circuits, retries.policy, slots)?)
     } else {
         None
     };
-    out.submit(job, resume_key, || {
-        let (bytes, cache_hit) = request.get_or_generate(no_cache, connection, job, retries)?;
+    out.submit(job, resume_key, async {
+        let (bytes, cache_hit) = request.get_or_generate(no_cache, connection, job, retries).await?;
         Ok((bytes, cache_hit, retries.events.clone()))
-    })?;
+    })
+    .await?;
     request.finish()
 }
 
@@ -466,7 +471,11 @@ fn main() -> ExitCode {
         args.push("--help".into());
     }
     let result = match Cli::try_parse_from(args) {
-        Ok(cli) => run(cli),
+        Ok(cli) => tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .context("无法初始化网络运行环境。")
+            .and_then(|runtime| runtime.block_on(run(cli))),
         Err(error) => {
             use clap::error::{ContextKind as Kind, ErrorKind};
             if matches!(

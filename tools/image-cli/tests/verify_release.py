@@ -155,6 +155,23 @@ def server():
             raw = self.rfile.read(int(self.headers["Content-Length"]))
             requests.append((self.path, self.headers["Content-Type"], raw))
             assert self.headers["Authorization"] == "Bearer local-test-credential"
+            async_job = next((name for name in ("async-retry", "async-same", "async-other",
+                                                "async-extra", "async-last", "async-next")
+                              if name.encode() in raw), None)
+            if async_job is not None:
+                with batch_lock:
+                    first = ("start", async_job) not in batch_trace
+                    batch_trace.append(("start", async_job))
+                time.sleep(0.08)
+                if async_job == "async-retry" and first:
+                    payload, status, delay = b"{}", 429, 1
+                else:
+                    payload = json.dumps({"data": [{"b64_json": base64.b64encode(PNG).decode()}]}).encode()
+                    status, delay = 200, None
+                with batch_lock:
+                    batch_trace.append(("end", async_job))
+                self.reply(payload, status, retry_after=delay)
+                return
             batch_item = next((i for i in range(20) if f"分轮验证-{i:02}".encode() in raw), None)
             if batch_item is not None:
                 with batch_lock:
@@ -370,6 +387,121 @@ def verify_standalone(cwd, config, sent):
         assert "无法读取 UTF-8 通用提示词模板" in error and name in error
     assert len(sent) == before + 4
     print("通过：独立目录生成、精修及批处理，外部模板即时更新和缓存匹配。")
+
+
+def verify_heterogeneous(cwd, config, sent):
+    folder = cwd / "混合清单"
+    folder.mkdir()
+    settings = json.loads(config.read_text(encoding="utf-8"))
+    settings["providers"]["second"]["models"]["detail"]["sizes"] = ["1536x1024"]
+    (folder / "渠道.json").write_text(json.dumps(settings), encoding="utf-8")
+    (folder / "画题.txt").write_text("紫色陶罐", encoding="utf-8")
+    (folder / "修订.txt").write_text("仅调整光影", encoding="utf-8")
+    (folder / "水粉.txt").write_text("甲模板", encoding="utf-8")
+    (folder / "柔光.txt").write_text("乙模板", encoding="utf-8")
+    (folder / "修改目标.png").write_bytes(PNG)
+    def value(value):
+        return json.dumps(value, ensure_ascii=False)
+
+    def grouped(tasks):
+        args = ["--"]
+        for task in tasks:
+            args.extend(["--task", task["action"]])
+            for key, item in task.items():
+                if key == "action":
+                    continue
+                flag = "--reference" if key == "references" else "--" + key.replace("_", "-")
+                if isinstance(item, bool):
+                    args.append(f"{flag}={value(item)}")
+                elif isinstance(item, list):
+                    for ref in item:
+                        args.extend([flag, ref])
+                else:
+                    args.extend([flag, str(item)])
+        return args
+
+    for mode in ("json", "yaml", "toml", "cli"):
+        a = {"action": "generate", "scope": "assets", "name": "mixed", "provider": "first",
+             "model": "paint", "size": "1024x1024", "prompt": "画题.txt", "template": "水粉.txt",
+             "output": f"{mode}-生成", "config": "渠道.json", "no_cache": True, "retries": 0}
+        b = {"action": "refine", "scope": "assets", "name": "mixed", "provider": "second",
+             "model": "detail", "size": "1536x1024", "quality": "high", "prompt": "修订.txt",
+             "template": "柔光.txt", "output": f"{mode}-精修", "references": ["edit=修改目标.png"],
+             "no_cache": True, "network": "direct"}
+        tasks = [a, b]
+        arguments = ["--execute", "--config", folder / "渠道.json", "--cache-dir", "缓存",
+                     "--provider", "first", "--model", "paint", "batch"]
+        if mode == "cli":
+            arguments.extend(["--report", "命令行.results.json", *grouped(tasks)])
+        else:
+            manifest_file = f"任务.{mode}"
+            if mode == "json":
+                manifest = value(tasks)
+            elif mode == "yaml":
+                manifest = "\n".join(
+                    "- " + "\n  ".join(f"{key}: {value(item)}" for key, item in task.items())
+                    for task in tasks
+                )
+            else:
+                manifest = "\n".join(
+                    "[[tasks]]\n" + "\n".join(f"{key} = {value(item)}" for key, item in task.items())
+                    for task in tasks
+                )
+            (folder / manifest_file).write_text(manifest, encoding="utf-8")
+            arguments.append(manifest_file)
+        before = len(sent)
+        run(arguments, folder)
+        requests = {path: raw for path, _, raw in sent[before:]}
+        assert len(sent) == before + 2
+        generation = json.loads(requests["/first/v1/images/generations"])
+        assert generation == {"model": "picture-v1", "prompt": "甲模板\n\n紫色陶罐",
+                              "size": "1024x1024", "response_format": "b64_json"}
+        edit = requests["/second/v1/images/edits"]
+        for expected in ("乙模板", "仅调整光影", "detail-v2", "1536x1024", "high", "修改目标.png"):
+            assert expected.encode() in edit, expected
+        assert "甲模板".encode() not in edit
+        assert (folder / a["output"] / "mixed.png").read_bytes() == PNG
+        assert (folder / b["output"] / "mixed.png").read_bytes() == PNG
+    print("通过：四种输入方式均可混合不同渠道、模型、模板、参考图与输出路径。")
+
+
+def verify_async_retry(cwd, baseline, config, sent, trace):
+    settings = json.loads(config.read_text(encoding="utf-8"))
+    settings["batch_limits"] = {"first": {"total": 1}, "second": {"total": 1}}
+    config.write_text(json.dumps(settings), encoding="utf-8")
+    names = ["async-retry", "async-same", "async-other", "async-extra", "async-last", "async-next"]
+    tasks = []
+    for index, name in enumerate(names):
+        prompt = cwd / f"{name}.txt"
+        prompt.write_text(name, encoding="utf-8")
+        tasks.append({"action": "generate", "scope": "assets", "name": name, "prompt": prompt.name,
+                      "provider": "first" if index < 2 else "second"})
+    manifest = cwd / "async.json"
+    manifest.write_text(json.dumps(tasks), encoding="utf-8")
+    before = len(sent)
+    start = len(trace)
+    run([*baseline, "--execute", "batch", manifest, "--max-concurrency", 2], cwd)
+    tail = trace[start:]
+    retry_starts = [index for index, event in enumerate(tail) if event == ("start", "async-retry")]
+    assert len(retry_starts) == 2 and len(sent) == before + 7
+    assert tail.index(("end", "async-retry")) < tail.index(("end", "async-same")) < retry_starts[1], tail
+    assert tail.index(("end", "async-other")) < retry_starts[1], tail
+    assert tail[-2:] == [("start", "async-next"), ("end", "async-next")], tail
+    active = set()
+    peak = 0
+    for phase, name in tail:
+        if phase == "start":
+            active.add(name)
+            assert len(active & set(names[:2])) <= 1 and len(active & set(names[2:])) <= 1, tail
+            peak = max(peak, len(active))
+        else:
+            active.remove(name)
+    assert peak == 2 and not active, tail
+    report = json.loads((cwd / "async.json.results.json").read_text(encoding="utf-8"))
+    assert all(row["status"] == "succeeded" for row in report)
+    assert report[0]["retries"][0]["wait_ms"] == 1000
+    assert all(not row["retries"] for row in report[1:])
+    print("通过：单项退避期间同端点健康任务仍能完成，峰值及轮间屏障正确。")
 
 
 def verify_reliability(cwd, baseline, config, sent):
@@ -619,6 +751,8 @@ def main():
         verify_batch(baseline=baseline, cwd=cwd, config=config, sent=sent, trace=batch_trace, repo=repo)
         verify_reliability(baseline=baseline, cwd=cwd, config=config, sent=sent)
         verify_standalone(cwd, config, sent)
+        verify_heterogeneous(cwd, config, sent)
+        verify_async_retry(cwd, baseline, config, sent, batch_trace)
         print("通过：中文帮助、角色与独立素材、模型能力、直接连接、缓存命中和失效、并发及待核实保护。")
 
 
