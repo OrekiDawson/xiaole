@@ -77,8 +77,8 @@ def verify_watch(baseline, cwd, repo, assets):
     ]:
         text = preview(body, *options, scene=scene)
         assert wearable in text and reference in text and body in text
-        assert ("约 140 厘米" in text) == (scene == "children")
-        assert ("145～150 厘米" in text) == (scene == "ordinary")
+        assert ("本画视觉身高倾向约 140 厘米。" in text) == (scene == "children")
+        assert ("本画视觉身高倾向 145～150 厘米。" in text) == (scene == "ordinary")
     for context, body in [("sleep", "在床上睡觉。"), ("bathing", "洗澡场景。"),
                           ("unsuitable-sport", "戴护腕练习需要摘表的运动。")]:
         text = preview(body, "--watch-context", context)
@@ -99,6 +99,11 @@ def verify_watch(baseline, cwd, repo, assets):
     assert reference in text and wearable in text
     text = preview("局部露出固定款手表。", *repair[:2], "--model", "limited", "--accessory", "watch-worn",
                    action="refine", provider="first")
+    assert wearable in text and watch["note"] in text and reference not in text
+    (cwd / "structure.png").write_bytes(PNG + b"structure")
+    text = preview("小乐穿校服乘坐摇摇车。", "--wardrobe-id", "WARDROBE-SCHOOL-SPRING-AUTUMN-01",
+                   "--reference", "prop=structure.png", "--reference", "pose=pose.png", scene="children")
+    assert "图 4：服装款式与配色参考" in text and "图 5：" not in text
     assert wearable in text and watch["note"] in text and reference not in text
 
     for index, body in enumerate(["空座摇摇车。", "校服独立平铺。", "独立玩具。", "独立书桌。", "单独一位配角。"]):
