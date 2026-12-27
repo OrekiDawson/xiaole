@@ -49,11 +49,11 @@
     },
     {
       "id": "S21-CLASSROOM-PLAN-01",
-      "path": "技术资料/结构参考/学习与校园/标准小学教室平面.svg",
+      "path": "source/学习与校园/固定校园/固定教室/标准小学教室平面.svg",
       "bytes": 3687,
       "sha256": "a617d9990fde50292c6613971a049e1f94a1a0bfcd94e375b4684a0e52492b1b",
       "status": "正式校园平面参考（已制作验收）",
-      "source": "技术资料/结构参考/学习与校园/标准教室与校园建筑参考.md",
+      "source": "source/学习与校园/固定校园/固定教室/标准教室与校园建筑参考.md",
       "note": "教学楼二楼 S21，东黑板、北四窗、南双门、西后墙。8.40 × 8.70 米，五排九座。"
     },
     {
@@ -274,20 +274,20 @@
     },
     {
       "id": "S50-CAMPUS-PLAN-01",
-      "path": "技术资料/结构参考/学习与校园/校园总平面-方位与动线.png",
+      "path": "source/学习与校园/固定校园/校园总平面-方位与动线.png",
       "bytes": 63073,
       "sha256": "8efdc7153aba3848407c873f5d2ebd86f912e5dcf4cf6667cc6798b2a5c25021",
       "status": "双审通过的正式校园参考",
-      "source": "技术资料/结构参考/学习与校园/校园总平面参考.md",
+      "source": "source/学习与校园/固定校园/校园总平面参考.md",
       "note": "校门及门卫、教学楼、食堂、活动院、操场和升旗区域的方位及主步行路线。"
     },
     {
       "id": "S50-CAMPUS-ART-01",
-      "path": "技术资料/结构参考/学习与校园/校园总平面-水粉参考.png",
+      "path": "source/学习与校园/固定校园/校园总平面-水粉参考.png",
       "bytes": 6237063,
       "sha256": "b243e70ac18bc0f156b7e739ad0a63201fb6d58e84458c40d96b8bc56a6d7b95",
       "status": "双审通过的正式校园参考",
-      "source": "技术资料/结构参考/学习与校园/校园总平面参考.md",
+      "source": "source/学习与校园/固定校园/校园总平面参考.md",
       "note": "暖色水粉俯瞰，供屋顶、外廊、铺装与树荫取景。固定位置沿方位与动线底稿。"
     },
     {
@@ -1756,7 +1756,7 @@
       "sha256": "073fbb3538d9b7efdd6758b0e1db9856985b15a7fd5887dac34db08b65daa25f",
       "status": "局部分层与无声校样，待独立审阅",
       "note": "握镜手和叶柄位置保持固定，镜圈倾转与镜内叶脉取样同步。72 帧、3 秒。六层中位合成逐像素还原原画。",
-      "source": "技术资料/结构参考/学习与校园/放大镜看叶脉-坐姿参考.png",
+      "source": "source/学习与校园/叶脉观察镜片分层工程/放大镜看叶脉-坐姿参考.png",
       "verification": "source/学习与校园/叶脉观察镜片分层工程/exports/verification.json"
     },
     {
@@ -1772,7 +1772,7 @@
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-01",
-      "path": "技术资料/结构参考/学习与校园/放大镜看叶脉-坐姿参考.png",
+      "path": "source/学习与校园/叶脉观察镜片分层工程/放大镜看叶脉-坐姿参考.png",
       "bytes": 5230771,
       "sha256": "c0edfcf3e487146c25ba84ef0fec341995aaa3739b7176da08c665c1c3e3f54c",
       "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
@@ -2688,7 +2688,7 @@
     },
     {
       "id": "BASE-LEARNINGLIFE-REF-01",
-      "path": "技术资料/结构参考/学习与校园/学习角与用品参考.png",
+      "path": "source/学习与校园/学习角与用品/学习角与用品参考.png",
       "bytes": 323973,
       "sha256": "48be7d38f61264fbf5ac2817a87ddfb07e863a7d6c5dd8d5965be7d021262ac9",
       "status": "学习与校园生活基准参考图（DeepSeek示意，非定稿美术/非教材课程标准）",
@@ -2696,7 +2696,7 @@
     },
     {
       "id": "BASE-LEARNINGLIFE-PARAMS-01",
-      "path": "技术资料/结构参考/学习与校园/learning-life-params.json",
+      "path": "source/学习与校园/学习角与用品/learning-life-params.json",
       "bytes": 15544,
       "sha256": "2745d940f71ad95915262358382488d8847ba2f2aed60fc77e082c3ec9f108b7",
       "status": "学习与校园生活43个场景及尺度/动作/分工参数 JSON（参考数据）",
@@ -2940,7 +2940,7 @@
     },
     {
       "id": "STUDY-ENGLISH-TEXTBOOK-01",
-      "path": "技术资料/结构参考/学习与校园/原创英语课本跨页.png",
+      "path": "source/学习与校园/英语课本/原创英语课本跨页.png",
       "bytes": 47535,
       "sha256": "79b59d308f03b0c6e173099f0be9c9c28f46cfd3228de2deb06a545ae7cf0225",
       "status": "原创教材版式参考",
@@ -2948,7 +2948,7 @@
     },
     {
       "id": "STUDY-HOME-AWARD-WALL-01",
-      "path": "技术资料/结构参考/学习与校园/家庭学习角奖状墙.png",
+      "path": "source/学习与校园/学习角与用品/家庭学习角奖状墙.png",
       "bytes": 30574,
       "sha256": "185150d92f9250f7994b26e338a1ccdf33a683a513b8abc17b911ef4b4e1a820",
       "status": "家庭学习空间参考",
