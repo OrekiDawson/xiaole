@@ -14,6 +14,8 @@ xiaole-image --config providers.json --template 画风.txt --execute batch 批�
 
 Windows 在 PowerShell `-NoProfile` 中运行 `xiaole-image.exe`，参数相同。单图输入和命令行指定的路径相对当前目录，清单内的提示词、参考图和输出目录相对清单文件。通用模式直接提交任务提示词，可用 `--template` 加一份 UTF-8 前缀。使用 `--repo` 可指定其他目录作为默认输出的路径基准。
 
+将 `--execute` 换为 `--print-prompt` 即可纯本地预览。预览沿用执行时的配置、模板、参考和组合逻辑，只在标准输出中按输入顺序显示提示词，无需 API Key，不访问网络，不创建输出、缓存或执行状态。Provider 和绘本项目配置支持 JSON、YAML、TOML。兼容模型确认支持独立负向提示词时可配置 `negative_prompt: true`，用 `--negative-prompt 路径` 或清单字段 `negative_prompt` 指定 UTF-8 文本。预览分别显示正负向内容，执行时将它们作为独立字段发送。
+
 小乐项目从 [project.json](../image-cli/project.json) 读取分段提示词模板、版本依据及资产路径。从项目目录运行时自动发现配置，亦可从其他目录用 `--repo` 指定项目基准，用 `--project` 选择配置文件。配置中填写的素材路径相对项目基准。现有的角色、手表、服装和场景参数继续按绘本模式使用。
 
 ## 旧 Python 入口记录

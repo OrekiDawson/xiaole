@@ -280,9 +280,9 @@ impl Templates {
                 project: None,
             });
         };
+        let data = fs::read_to_string(project_path).context("无法读取 UTF-8 绘本项目配置。")?;
         let project: Project =
-            serde_json::from_slice(&fs::read(project_path).context("无法读取绘本项目配置。")?)
-                .context("绘本项目配置无效。")?;
+            crate::parse_document(project_path, &data).context("绘本项目配置无效。")?;
         let template =
             template_override.map_or_else(|| root.join(&project.template), Path::to_path_buf);
         let source = fs::read_to_string(&template)

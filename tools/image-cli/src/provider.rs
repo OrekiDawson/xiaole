@@ -62,6 +62,8 @@ struct Model {
     response_format: Option<ResponseFormat>,
     #[serde(default)]
     send_png_format: bool,
+    #[serde(default)]
+    negative_prompt: bool,
 }
 
 #[derive(Clone, Copy, Deserialize)]
@@ -101,6 +103,7 @@ pub struct RequestSpec {
     pub fields: Value,
     pub encoding: Encoding,
     pub reference_limit: usize,
+    pub negative_prompt: bool,
 }
 
 fn identifier(value: &str) -> bool {
@@ -142,13 +145,7 @@ impl Providers {
             }
             Err(error) => return Err(error).context("无法读取本机 Provider 配置。"),
         };
-        serde_json::from_str(content.trim_start_matches('\u{feff}')).map_err(|error| {
-            anyhow::anyhow!(
-                "Provider 配置 JSON 无效（第 {} 行，第 {} 列）。",
-                error.line(),
-                error.column()
-            )
-        })
+        crate::parse_document(path, &content).context("本机 Provider 配置无效。")
     }
 
     pub fn reliability(&self, spec: &RequestSpec) -> crate::reliability::Policy {
@@ -239,6 +236,7 @@ impl Providers {
                 fields: json!({"model": model, "size": size, "response_format": "b64_json", "output_format": "png"}),
                 encoding: Encoding::Ark,
                 reference_limit: usize::MAX,
+                negative_prompt: false,
             });
         }
         let legacy;
@@ -277,6 +275,7 @@ impl Providers {
                             default_quality: Some("low".into()),
                             response_format: None,
                             send_png_format: true,
+                            negative_prompt: false,
                         },
                     )]),
                 };
@@ -342,6 +341,7 @@ impl Providers {
                                 | "n"
                                 | "output_format"
                                 | "response_format"
+                                | "negative_prompt"
                         ),
                     "生成参考图扩展字段无效或与常规字段冲突。"
                 );
@@ -411,6 +411,7 @@ impl Providers {
             fields,
             encoding,
             reference_limit,
+            negative_prompt: model.negative_prompt,
         })
     }
 }

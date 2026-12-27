@@ -163,17 +163,7 @@ fn read_manifest(path: &Path) -> Result<Vec<Item>> {
         tasks: Vec<Value>,
     }
     let source = fs::read_to_string(path).context("无法读取 UTF-8 批处理清单。")?;
-    let source = source.trim_start_matches('\u{feff}');
-    let list: TaskList = match path
-        .extension()
-        .and_then(|value| value.to_str())
-        .map(str::to_ascii_lowercase)
-        .as_deref()
-    {
-        Some("yaml" | "yml") => serde_yaml_ng::from_str(source).context("批处理 YAML 无效。")?,
-        Some("toml") => toml::from_str(source).context("批处理 TOML 无效。")?,
-        _ => serde_json::from_str(source).context("批处理 JSON 无效。")?,
-    };
+    let list: TaskList = crate::parse_document(path, &source).context("批处理清单无效。")?;
     let items = match list {
         TaskList::List(tasks) => tasks,
         TaskList::Group(Group { defaults, tasks }) => tasks
@@ -499,7 +489,6 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
     let circuits = Arc::new(Circuits::default());
     let mut snapshots = ReferenceSnapshots::default();
     let mut failures = 0;
-    let multiple = items.len() > 1;
     for (round, items) in items.chunks(round_size).enumerate() {
         let mut jobs = Vec::new();
         let offset = round * round_size;
@@ -532,7 +521,11 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                 let templates = Templates::load(&root, project.as_deref(), template.as_deref())?;
                 let output = relative(task.output, cli.output.as_deref())
                     .unwrap_or_else(|| root.join("tmp/seedream"));
-                let cache = Cache::new(relative(task.cache_dir, cli.cache_dir.as_deref()))?;
+                let cache = if cli.print_prompt {
+                    Cache::preview()
+                } else {
+                    Cache::new(relative(task.cache_dir, cli.cache_dir.as_deref()))?
+                };
                 let (request, out) = preflight(
                     &entry,
                     &root,
@@ -578,13 +571,14 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                     "无法验证上次成功记录，请检查原始交付。"
                 );
                 if !cli.execute {
-                    out.check_unused(None)?;
                     if cli.print_prompt {
-                        if multiple {
-                            println!("\n=== {} ===", out.name);
+                        if index > 0 {
+                            println!();
                         }
-                        println!("{}", request.prompt);
+                        println!("=== {} · {} ===", index + 1, out.name);
+                        request.print_prompt();
                     } else {
+                        out.check_unused(None)?;
                         println!(
                             "预检通过 {} · {} · {} 张参考图",
                             out.name,

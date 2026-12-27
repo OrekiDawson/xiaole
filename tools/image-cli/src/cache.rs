@@ -17,7 +17,7 @@ pub fn digest(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
 
-pub struct Cache(PathBuf);
+pub struct Cache(PathBuf, bool);
 
 impl Cache {
     pub fn new(dir: Option<PathBuf>) -> Result<Self> {
@@ -27,7 +27,11 @@ impl Cache {
                 .context("找不到系统用户缓存目录，请指定 --cache-dir。")?
                 .join("xiaole-image"),
         };
-        Ok(Self(dir))
+        Ok(Self(dir, true))
+    }
+
+    pub fn preview() -> Self {
+        Self(PathBuf::new(), false)
     }
 
     fn file(&self, kind: &str, key: &str) -> PathBuf {
@@ -35,6 +39,9 @@ impl Cache {
     }
 
     pub fn read(&self, kind: &str, key: &str) -> Option<Vec<u8>> {
+        if !self.1 {
+            return None;
+        }
         let bytes = fs::read(self.file(kind, key)).ok()?;
         let (checksum, data) = bytes.split_at_checked(64)?;
         (digest(data).as_bytes() == checksum).then(|| data.to_vec())
@@ -52,7 +59,7 @@ impl Cache {
     }
 
     pub fn memo(&self, kind: &str, key: &str, bytes: &[u8]) {
-        if let Err(error) = self.store(kind, key, bytes) {
+        if self.1 && let Err(error) = self.store(kind, key, bytes) {
             eprintln!("无法更新本机 {kind} 缓存：{error}");
         }
     }

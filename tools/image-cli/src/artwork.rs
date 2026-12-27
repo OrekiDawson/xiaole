@@ -313,6 +313,14 @@ pub struct Prepared {
 }
 
 impl Prepared {
+    pub fn print_prompt(&self) {
+        if let Some(negative) = self.spec.fields["negative_prompt"].as_str() {
+            println!("正向提示词\n{}\n\n负向提示词\n{negative}", self.prompt);
+        } else {
+            println!("{}", self.prompt);
+        }
+    }
+
     pub fn fields(&self) -> Value {
         let mut fields = self.spec.fields.clone();
         fields["prompt"] = json!(self.prompt);

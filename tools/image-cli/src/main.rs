@@ -43,7 +43,7 @@ struct Cli {
     /// 输出目录，默认路径基准下的 tmp/seedream。
     #[arg(long, global = true)]
     output: Option<PathBuf>,
-    /// 本机 Provider JSON，默认系统配置目录下的 xiaole-image/providers.json。
+    /// 本机 Provider 配置（JSON、YAML 或 TOML），默认 xiaole-image/providers.json。
     #[arg(long, global = true)]
     config: Option<PathBuf>,
     /// 覆盖 Provider 名称。
@@ -126,6 +126,9 @@ struct Task {
     /// UTF-8 提示词文件。
     #[arg(long)]
     prompt: PathBuf,
+    /// UTF-8 负向提示词文件，须由所选模型声明支持。
+    #[arg(long)]
+    negative_prompt: Option<PathBuf>,
     /// 新文件名，不含路径、空格或扩展名。
     #[arg(long)]
     name: String,
@@ -224,6 +227,29 @@ fn locate_root(explicit: Option<&Path>, cwd: &Path) -> Result<PathBuf> {
     Ok(root)
 }
 
+fn parse_document<T: serde::de::DeserializeOwned>(path: &Path, content: &str) -> Result<T> {
+    let content = content.trim_start_matches('\u{feff}');
+    match path
+        .extension()
+        .and_then(|value| value.to_str())
+        .map(str::to_ascii_lowercase)
+        .as_deref()
+    {
+        Some("yaml" | "yml") => serde_yaml_ng::from_str(content)
+            .map_err(|_| anyhow::anyhow!("YAML 文件结构无效。")),
+        Some("toml") => {
+            toml::from_str(content).map_err(|_| anyhow::anyhow!("TOML 文件结构无效。"))
+        }
+        _ => serde_json::from_str(content).map_err(|error| {
+            anyhow::anyhow!(
+                "JSON 文件结构无效（第 {} 行，第 {} 列）。",
+                error.line(),
+                error.column()
+            )
+        }),
+    }
+}
+
 fn preflight(
     entry: &Entry,
     root: &Path,
@@ -272,13 +298,20 @@ fn preflight(
     } else {
         "ark"
     };
-    let spec = providers.resolve(
+    let mut spec = providers.resolve(
         task,
         default_provider,
         editing,
         references.len()
             + usize::from(templates.project.is_some() && task.scope == Scope::Character),
     )?;
+    if let Some(path) = &task.negative_prompt {
+        ensure!(spec.negative_prompt, "所选模型未声明支持独立负向提示词。");
+        let negative = fs::read_to_string(inputs.join(path)).context("无法读取 UTF-8 负向提示词。")?;
+        let negative = negative.trim_start_matches('\u{feff}').trim();
+        ensure!(!negative.is_empty(), "负向提示词不能为空。");
+        spec.fields["negative_prompt"] = serde_json::json!(negative);
+    }
     let request = artwork::prepare(
         root, task, spec, &text, references, templates, cache, snapshots,
     )?;
@@ -297,7 +330,11 @@ async fn run(cli: Cli) -> Result<()> {
     if let Command::Batch(options) = &cli.command {
         return batch::run(options, &cli).await;
     }
-    let cache = Cache::new(cli.cache_dir.clone())?;
+    let cache = if cli.print_prompt {
+        Cache::preview()
+    } else {
+        Cache::new(cli.cache_dir.clone())?
+    };
     let command = match cli.command {
         Command::Cache { action } => {
             ensure!(
@@ -367,13 +404,13 @@ async fn run(cli: Cli) -> Result<()> {
     if !cli.execute {
         let multiple = jobs.len() > 1;
         for (request, out) in jobs {
-            out.check_unused(None)?;
             if cli.print_prompt {
                 if multiple {
                     println!("\n=== {} ===", out.name);
                 }
-                println!("{}", request.prompt);
+                request.print_prompt();
             } else {
+                out.check_unused(None)?;
                 println!(
                     "预检通过 {} · {} · {} 张参考图",
                     out.name,

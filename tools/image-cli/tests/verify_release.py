@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -547,6 +548,61 @@ def verify_interrupted_queue(cwd, baseline, sent):
     print("通过：中断时未获得并发许可的任务可续跑，已提交的未知计费任务仍受保护。")
 
 
+def verify_local_preview(cwd, config, sent):
+    folder = cwd / "只读预览"
+    folder.mkdir()
+    (folder / "正向.txt").write_text("夏日窗台", encoding="utf-8")
+    (folder / "负向.txt").write_text("强烈反光", encoding="utf-8")
+    (folder / "精修.txt").write_text("保留构图，柔化竹篮阴影", encoding="utf-8")
+    (folder / "画风.txt").write_text("第一次画风", encoding="utf-8")
+    (folder / "底图.png").write_bytes(PNG)
+    settings = json.loads(config.read_text(encoding="utf-8"))
+    settings["providers"]["first"]["models"]["paint"]["negative_prompt"] = True
+    (folder / "渠道.yaml").write_text(json.dumps(settings, ensure_ascii=False), encoding="utf-8")
+    first_url = json.dumps(settings["providers"]["first"]["base_url"])
+    (folder / "渠道.toml").write_text(
+        f'default_provider = "first"\n[providers.first]\nbase_url = {first_url}\n'
+        'key_env = "XIAOLE_OFFLINE_KEY"\nnetwork = "direct"\ndefault_model = "paint"\n'
+        '[providers.first.models.paint]\nid = "picture-v1"\ngenerate = true\nnegative_prompt = true\n',
+        encoding="utf-8",
+    )
+    (folder / "预览.yaml").write_text(
+        '- action: generate\n  name: first\n  scope: assets\n  prompt: 正向.txt\n'
+        '  negative_prompt: 负向.txt\n  template: 画风.txt\n  config: 渠道.toml\n'
+        '- action: refine\n  name: second\n  scope: assets\n  prompt: 精修.txt\n'
+        '  provider: second\n  model: detail\n  references: ["edit=底图.png"]\n',
+        encoding="utf-8",
+    )
+    env = dict(os.environ)
+    env.pop("XIAOLE_OFFLINE_KEY", None)
+    common = ["--config", "渠道.yaml", "--cache-dir", "缓存", "--output", "输出"]
+    single = ["generate", "--scope", "assets", "--name", "first", "--prompt", "正向.txt",
+              "--negative-prompt", "负向.txt", "--template", "画风.txt"]
+
+    def preview(*args, success=True):
+        done = subprocess.run([str(EXE), *common, "--print-prompt", *args], cwd=folder, env=env,
+                              capture_output=True, timeout=10)
+        assert (done.returncode == 0) == success, (done.stdout, done.stderr)
+        assert bool(done.stderr) != success, (done.stdout, done.stderr)
+        assert b"local-test-credential" not in done.stdout + done.stderr
+        return done.stdout.decode("utf-8")
+
+    before = len(sent)
+    initial_files = {file.name for file in folder.iterdir()}
+    assert preview(*single).strip() == "正向提示词\n第一次画风\n\n夏日窗台\n\n负向提示词\n强烈反光"
+    (folder / "画风.txt").write_text("更新的画风", encoding="utf-8")
+    output = preview("batch", "预览.yaml")
+    assert output.strip() == ("=== 1 · first ===\n正向提示词\n更新的画风\n\n夏日窗台"
+                              "\n\n负向提示词\n强烈反光\n\n=== 2 · second ===\n保留构图，柔化竹篮阴影")
+    assert not preview(*single[:-1], "missing.txt", success=False)
+    assert len(sent) == before and {file.name for file in folder.iterdir()} == initial_files
+    run([*common, "--execute", *single], folder)
+    fields = json.loads(sent[-1][2])
+    assert len(sent) == before + 1
+    assert fields["prompt"] == "更新的画风\n\n夏日窗台" and fields["negative_prompt"] == "强烈反光"
+    print("通过：无密钥的只读预览，按输入顺序展示实际正负向请求，无网络或状态写入。")
+
+
 def verify_reliability(cwd, baseline, config, sent):
     options = json.loads(config.read_text(encoding="utf-8"))
     options["reliability"] = {"first": {"breaker_failures": 1, "breaker_cooldown_seconds": 30,
@@ -727,8 +783,8 @@ def main():
              "model": "detail", "references": ["edit=pose.png"],
              "activities": ["paper-reading"]}]), encoding="utf-8")
         batch = run([*baseline, "--print-prompt", "batch", manifest], cwd, display=True)
-        assert "=== plate ===" in batch and "=== repair ===" in batch and "仅修改任务" in batch and "只以图 2" in batch
-        plate_prompt, repair_prompt = batch.split("=== repair ===", 1)
+        assert "=== 1 · plate ===" in batch and "=== 2 · repair ===" in batch and "仅修改任务" in batch and "只以图 2" in batch
+        plate_prompt, repair_prompt = batch.split("=== 2 · repair ===", 1)
         assert paper_rule not in plate_prompt and repair_prompt.count(paper_rule) == 1
         verify_watch(baseline, cwd, repo, assets)
         assert "不能同时使用" in run([*baseline, "--execute", *portrait, "--print-prompt"], cwd, success=False)
@@ -797,6 +853,7 @@ def main():
         verify_heterogeneous(cwd, config, sent)
         verify_async_retry(cwd, baseline, config, sent, batch_trace)
         verify_interrupted_queue(cwd, baseline, sent)
+        verify_local_preview(cwd, config, sent)
         print("通过：中文帮助、角色与独立素材、模型能力、直接连接、缓存命中和失效、并发及待核实保护。")
 
 
