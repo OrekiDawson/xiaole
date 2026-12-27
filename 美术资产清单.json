@@ -3,6 +3,60 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "SCHOOL-COMMUTE-02",
+      "path": "学习与校园/背着书包去上学-02.png",
+      "bytes": 5450126,
+      "sha256": "adb4c94155440d166fa1f5f369ea4fef85a3413b95f0440ad5404afb2813f699",
+      "status": "双审通过的静态候选",
+      "source": "source/学习与校园/上学与放学回家/README.md",
+      "note": "春秋校服和同款藏蓝书包。胸片已恢复为素蓝布面，步行的前脚跟和后脚前掌均有承托。"
+    },
+    {
+      "id": "SCHOOL-COMMUTE-PREVIEW-02",
+      "path": "学习与校园/背着书包去上学-02.webp",
+      "bytes": 347318,
+      "sha256": "9759b39c82ecdd01cf4d252ca8189c24c021886ca5dd418eed28b8117f8d5c56",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/上学与放学回家/README.md",
+      "note": "春秋校服和同款藏蓝书包。胸片已恢复为素蓝布面，步行的前脚跟和后脚前掌均有承托。"
+    },
+    {
+      "id": "SCHOOL-COMMUTE-HOME-01",
+      "path": "学习与校园/放学到家放下书包-01.png",
+      "bytes": 5712605,
+      "sha256": "0eeb21e9688af42b48a74c09b71c8b53e9ba1bda35d2b23d56e5d90385eb29b4",
+      "status": "双审通过的静态候选",
+      "source": "source/学习与校园/上学与放学回家/README.md",
+      "note": "春秋校服和同款藏蓝书包。手握短提手，包底落在玄关矮凳。"
+    },
+    {
+      "id": "SCHOOL-COMMUTE-HOME-PREVIEW-01",
+      "path": "学习与校园/放学到家放下书包-01.webp",
+      "bytes": 288624,
+      "sha256": "c6c54ec4e5f5fd218d2ddc49dd17fc974ae3485dbe062cda57e6eee38b908e57",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/上学与放学回家/README.md",
+      "note": "春秋校服和同款藏蓝书包。手握短提手，包底落在玄关矮凳。"
+    },
+    {
+      "id": "SCHOOL-COMMUTE-BACKPACK-01",
+      "path": "学习与校园/藏蓝双肩书包参考-01.png",
+      "bytes": 5730197,
+      "sha256": "857c5e36b903fe5db84a7e3dce3904670425b8f47ae58a869643420397a3270a",
+      "status": "双审通过的静态候选",
+      "source": "source/学习与校园/上学与放学回家/README.md",
+      "note": "正背两视图，记录前袋、双肩带、侧袋、提手和拉链。"
+    },
+    {
+      "id": "SCHOOL-COMMUTE-BACKPACK-PREVIEW-01",
+      "path": "学习与校园/藏蓝双肩书包参考-01.webp",
+      "bytes": 340704,
+      "sha256": "608bfff0e0b71fd3705a474c6eb2cf6c2a8193603f91e72cbf86d8e56793a966",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/上学与放学回家/README.md",
+      "note": "正背两视图，记录前袋、双肩带、侧袋、提手和拉链。"
+    },
+    {
         "id":  "FC01-MOLLYFANTASY-ENTRANCE-02",
         "path":  "同人创作/莫莉幻想/游艺区/莫莉幻想门口留影-02.png",
         "bytes":  5966530,
