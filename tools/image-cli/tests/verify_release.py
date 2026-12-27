@@ -1,5 +1,6 @@
 import base64
 from contextlib import contextmanager
+from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -22,6 +23,102 @@ def run(args, cwd, success=True, display=False):
     if display:
         print(output or errors, end="")
     return output + errors
+
+
+def verify_watch(baseline, cwd, repo, assets):
+    manifest = repo / "美术资产清单.json"
+    task = cwd / "watch-task.txt"
+    character = ["--scope", "character", "--prompt", task, "--name", "watch-preview"]
+    wearable = "小乐默认长期佩戴同一款儿童手表"
+    reference = "小乐固定款儿童手表正式佩戴参考 D17"
+    no_watch = "本轮情境摘下儿童手表"
+
+    def preview(body, *options, scene="ordinary", action="generate", provider="ark", success=True):
+        task.write_text(f"改动：{body}\n保留：角色身份和画面原有布置。\n", encoding="utf-8")
+        return run([*baseline, "--print-prompt", action, *character, "--scene", scene,
+                    "--provider", provider, *options], cwd, success=success)
+
+    pending = preview("小乐在窗前看天。")
+    assert "待正式参考验收" in pending and reference not in pending
+    assert "须先完成 D16、D17" in preview("小乐抬腕。", "--accessory", "watch-worn", success=False)
+
+    rows = [
+        ("D16-WATCH-01", "正式手表道具（已制作验收）"),
+        ("D17-WATCH-01", "正式手表佩戴参考（已制作验收）"),
+    ]
+    originals = {row["id"]: row for row in assets if row["id"] in dict(rows)}
+    clean_assets = [row for row in assets if row["id"] not in dict(rows)]
+    accepted = []
+    for asset_id, status in rows:
+        if asset_id in originals:
+            asset = originals[asset_id]
+            assert asset["status"] == status
+            data = (ROOT / asset["path"]).read_bytes()
+        else:
+            data = PNG + asset_id.encode()
+            asset = {"id": asset_id, "status": status, "path": f"{asset_id}.png",
+                     "sha256": sha256(data).hexdigest(), "note": "石墨蓝灰方壳，湖蓝表带，佩戴在左腕。"}
+        assert sha256(data).hexdigest() == asset["sha256"]
+        target = repo / asset["path"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        accepted.append(asset)
+    manifest.write_text(json.dumps({"assets": [*clean_assets, *accepted[:1]]}), encoding="utf-8")
+    assert "待正式参考验收" in preview("小乐在窗前看天。")
+    manifest.write_text(json.dumps({"assets": [*clean_assets, *accepted]}), encoding="utf-8")
+
+    watch = accepted[-1]
+    for body, scene, options in [
+        ("小乐吃早饭。", "ordinary", []),
+        ("小乐穿春秋校服进校园。", "ordinary", ["--wardrobe-id", "WARDROBE-SCHOOL-SPRING-AUTUMN-01"]),
+        ("小乐穿童趣常服玩玩具。", "children", ["--activity", "toy-play"]),
+        ("小乐乘坐摇摇车。", "children", ["--reference", "prop=pose.png"]),
+        ("小乐在儿童乐园排队。", "children", []),
+    ]:
+        text = preview(body, *options, scene=scene)
+        assert wearable in text and reference in text and body in text
+        assert ("约 140 厘米" in text) == (scene == "children")
+        assert ("145～150 厘米" in text) == (scene == "ordinary")
+    for context, body in [("sleep", "在床上睡觉。"), ("bathing", "洗澡场景。"),
+                          ("unsuitable-sport", "戴护腕练习需要摘表的运动。")]:
+        text = preview(body, "--watch-context", context)
+        assert no_watch in text and reference not in text and wearable not in text
+    assert "不能与佩戴" in preview("小乐睡觉。", "--watch-context", "sleep",
+                                    "--accessory", "watch-worn", success=False)
+    assert "须指定 --scene children" in preview("小乐打电话。", "--activity", "watch-call", success=False)
+    assert reference in preview("小乐用手表通话。", "--activity", "watch-call", scene="children")
+
+    repair = ["--reference", "edit=pose.png", "--model", "detail"]
+    text = preview("仅修正鞋尖。", *repair, action="refine", provider="first")
+    assert "保持原画中小乐的手表佩戴状态" in text and reference not in text and no_watch not in text
+    text = preview("调整左腕的固定款手表。", *repair, "--accessory", "watch-worn",
+                   action="refine", provider="first")
+    assert reference in text and "图 1：局部编辑目标" in text
+    text = preview("整图调整并沿用随身配饰。", *repair, "--edit-mode", "global-adjustment",
+                   action="edit", provider="first")
+    assert reference in text and wearable in text
+    text = preview("局部露出固定款手表。", *repair[:2], "--model", "limited", "--accessory", "watch-worn",
+                   action="refine", provider="first")
+    assert wearable in text and watch["note"] in text and reference not in text
+
+    for index, body in enumerate(["空座摇摇车。", "校服独立平铺。", "独立玩具。", "独立书桌。", "单独一位配角。"]):
+        task.write_text(body, encoding="utf-8")
+        text = run([*baseline, "--print-prompt", "generate", "--scope", "assets", "--prompt", task,
+                    "--name", f"watch-isolation-{index}"], cwd)
+        assert body in text and all(word not in text for word in (wearable, reference, no_watch, "待正式参考验收"))
+
+    batch = cwd / "watch-batch.json"
+    batch.write_text(json.dumps([{"action": "generate", "scope": "character", "scene": "ordinary",
+                                  "prompt": "watch-task.txt", "name": "watch-batch", "provider": "ark",
+                                  "watch_context": "sleep"}]), encoding="utf-8")
+    task.write_text("改动：小乐在床上熟睡。\n保留：枕头与床头柜。", encoding="utf-8")
+    assert no_watch in run([*baseline, "--print-prompt", "batch", batch], cwd)
+    (repo / watch["path"]).write_bytes(PNG + b"changed")
+    assert "与资产清单校验值不符" in preview("小乐吃早饭。", success=False)
+    assert "与资产清单校验值不符" in preview("调整手表。", *repair[:2], "--model", "limited",
+                                          "--accessory", "watch-worn", action="refine", provider="first", success=False)
+    manifest.write_text(json.dumps({"assets": clean_assets}), encoding="utf-8")
+    print("儿童手表实际提示词、参考图校验、场景例外和模型限额检查通过。")
 
 
 @contextmanager
@@ -93,6 +190,7 @@ def main():
             "paint": {"id": "picture-v1", "generate": True, "sizes": ["1024x1024"], "default_size": "1024x1024"},
             "detail": {"id": "detail-v2", "edit": True, "max_references": 4, "image_field": "array",
                        "qualities": ["low", "high"], "default_quality": "low"},
+            "limited": {"id": "detail-limited", "edit": True, "max_references": 2, "image_field": "array"},
             "download": {"id": "download-v3", "generate": True, "response_format": "url"},
         }
         config = cwd / "providers.json"
@@ -108,6 +206,10 @@ def main():
             target = repo / file
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / file, target)
+        asset_manifest = repo / "美术资产清单.json"
+        assets = json.loads(asset_manifest.read_text(encoding="utf-8"))["assets"]
+        asset_manifest.write_text(json.dumps({"assets": [row for row in assets
+                                                        if row["id"] not in {"D16-WATCH-01", "D17-WATCH-01"}]}), encoding="utf-8")
         prompt = cwd / "task.txt"
         prompt.write_text("改动：夏末在校园练习伸展运动第一拍。\n保留：参考中已确认的身份与衣着。\n", encoding="utf-8")
         (cwd / "pose.png").write_bytes(PNG)
@@ -173,6 +275,7 @@ def main():
         assert "=== plate ===" in batch and "=== repair ===" in batch and "仅修改任务" in batch and "只以图 2" in batch
         plate_prompt, repair_prompt = batch.split("=== repair ===", 1)
         assert paper_rule not in plate_prompt and repair_prompt.count(paper_rule) == 1
+        verify_watch(baseline, cwd, repo, assets)
         assert "不能同时使用" in run([*baseline, "--execute", *portrait, "--print-prompt"], cwd, success=False)
         assert "须同时指定" in run([*baseline, *portrait, "--no-cache"], cwd, success=False)
         assert not sent

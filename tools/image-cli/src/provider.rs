@@ -88,6 +88,7 @@ pub struct RequestSpec {
     pub credential_source: CredentialSource,
     pub fields: Value,
     pub encoding: Encoding,
+    pub reference_limit: usize,
 }
 
 fn identifier(value: &str) -> bool {
@@ -188,6 +189,7 @@ impl Providers {
                 credential_source: CredentialSource::WindowsUserFirst,
                 fields: json!({"model": model, "size": size, "response_format": "b64_json", "output_format": "png"}),
                 encoding: Encoding::Ark,
+                reference_limit: usize::MAX,
             });
         }
         let legacy;
@@ -297,6 +299,15 @@ impl Providers {
             }
             Encoding::Json { reference_field }
         };
+        let reference_limit = match &encoding {
+            Encoding::Multipart {
+                image_field: "image",
+            } => 1,
+            Encoding::Json {
+                reference_field: None,
+            } => 0,
+            _ => model.max_references,
+        };
         let mut endpoint = Url::parse(&provider.base_url)
             .map_err(|_| anyhow::anyhow!("Provider 的 API Base URL 无效。"))?;
         validate_web_url(&endpoint)?;
@@ -350,6 +361,7 @@ impl Providers {
             credential_source,
             fields,
             encoding,
+            reference_limit,
         })
     }
 }

@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 use tempfile::NamedTempFile;
 
 use crate::cache::{Cache, digest as sha256};
-use crate::prompt::Templates;
+use crate::prompt::{Templates, WatchIntent, WatchPrompt};
 use crate::provider::{Encoding, RequestSpec};
 use crate::{Scope, Task};
 
@@ -30,6 +30,7 @@ pub enum Role {
     Pose,
     Wardrobe,
     Cast,
+    Watch,
 }
 
 impl Role {
@@ -42,6 +43,7 @@ impl Role {
             Self::Pose => ("pose", "姿态与构图参考"),
             Self::Wardrobe => ("wardrobe", "服装款式与配色参考"),
             Self::Cast => ("cast", "固定配角正式参考"),
+            Self::Watch => ("watch", "小乐固定款儿童手表正式佩戴参考 D17"),
         }
     }
 }
@@ -52,13 +54,15 @@ pub struct Reference {
     asset: Option<Asset>,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Clone, Deserialize, Serialize)]
 struct Asset {
     id: String,
     path: PathBuf,
     sha256: String,
     #[serde(default)]
     status: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    note: String,
 }
 
 #[derive(Deserialize)]
@@ -179,6 +183,38 @@ impl Reference {
         })
     }
 
+    fn watch(root: &Path) -> Result<Option<Self>> {
+        let data = fs::read(root.join("美术资产清单.json")).context("无法读取美术资产清单。")?;
+        let manifest: Manifest = serde_json::from_slice(&data).context("美术资产清单无效。")?;
+        let official = |id, status| -> Result<Option<&Asset>> {
+            let mut matches = manifest.assets.iter().filter(|asset| asset.id == id);
+            let asset = matches.next();
+            ensure!(matches.next().is_none(), "儿童手表参考资产编号 {id} 重复。");
+            Ok(asset.filter(|asset| asset.status == status))
+        };
+        let prop = official("D16-WATCH-01", "正式手表道具（已制作验收）")?;
+        let wearing = official("D17-WATCH-01", "正式手表佩戴参考（已制作验收）")?;
+        let (Some(_), Some(asset)) = (prop, wearing) else {
+            return Ok(None);
+        };
+        ensure!(
+            asset
+                .path
+                .components()
+                .all(|part| matches!(part, std::path::Component::Normal(_))),
+            "儿童手表佩戴参考须使用仓库内路径。"
+        );
+        ensure!(
+            !asset.note.trim().is_empty(),
+            "D17 缺少已验收的款式与佩戴说明。"
+        );
+        Ok(Some(Self {
+            role: Role::Watch,
+            path: root.join(&asset.path),
+            asset: Some(asset.clone()),
+        }))
+    }
+
     fn read(
         &self,
         root: &Path,
@@ -206,7 +242,8 @@ impl Reference {
         if let Some(asset) = &self.asset {
             ensure!(
                 path.starts_with(root) && digest == asset.sha256,
-                "衣柜参考图与资产清单校验值不符。"
+                "参考图 {} 与资产清单校验值不符。",
+                asset.id
             );
             record["asset_id"] = json!(asset.id);
         }
@@ -340,11 +377,53 @@ pub fn prepare(
             },
         );
     }
+    let watch = match WatchIntent::for_task(task, edits > 0)? {
+        WatchIntent::Ignore => WatchPrompt::Ignore,
+        WatchIntent::Preserve => WatchPrompt::Preserve,
+        WatchIntent::Remove => WatchPrompt::Remove,
+        WatchIntent::Wear {
+            expressly_requested,
+        } => match Reference::watch(root)? {
+            None => {
+                ensure!(!expressly_requested, "儿童手表须先完成 D16、D17 正式验收。");
+                WatchPrompt::Pending
+            }
+            Some(watch) => {
+                let path = watch
+                    .path
+                    .canonicalize()
+                    .context("无法打开 D17 正式手表参考图。")?;
+                if let Some(existing) = references.iter_mut().find(|reference| {
+                    reference
+                        .path
+                        .canonicalize()
+                        .is_ok_and(|candidate| candidate == path)
+                        && matches!(reference.role, Role::Prop | Role::Device)
+                }) {
+                    *existing = watch;
+                    WatchPrompt::Wear
+                } else if references.len() < MAX_REFERENCES.min(spec.reference_limit)
+                    && !references.iter().any(|reference| {
+                        reference
+                            .path
+                            .canonicalize()
+                            .is_ok_and(|candidate| candidate == path)
+                    })
+                {
+                    references.push(watch);
+                    WatchPrompt::Wear
+                } else {
+                    watch.read(root, cache, snapshots, false)?;
+                    WatchPrompt::WearFromDescription(watch.asset.expect("正式参考有资产记录").note)
+                }
+            }
+        },
+    };
     let base64 = !matches!(spec.encoding, Encoding::Multipart { .. });
     if !base64 {
         references.sort_by_key(|reference| reference.role != Role::Edit);
     }
-    let prompt = templates.compose(task, text, &references, Some(cache))?;
+    let prompt = templates.compose(task, text, &references, watch, Some(cache))?;
     let references = references
         .iter()
         .map(|reference| reference.read(root, cache, snapshots, base64))
