@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, PngImagePlugin
 
 SOURCE = Path(__file__).resolve().parent
 OUTPUT = SOURCE.parents[2] / '音乐与乐器'
@@ -89,18 +89,25 @@ def add_contact_shadows(edited, surface, positions):
 
 
 def composite(name, filename, top, face, quad, front, hands, contacts):
-    original = Image.open(SOURCE / f'{name}.png').convert('RGBA')
+    source = Image.open(SOURCE / f'{name}.png')
+    original = source.convert('RGBA')
     scale = original.width / 1200
     edited = original.copy()
     def project(layer, corners):
-        return warp(layer, original.size, [(x * scale, y * scale) for x, y in corners])
+        oversample = 2
+        size = (original.width * oversample, original.height * oversample)
+        projected = warp(layer, size, [(x * scale * oversample, y * scale * oversample) for x, y in corners])
+        return projected.resize(original.size, Image.Resampling.LANCZOS)
     surface = project(top, quad)
     edited.alpha_composite(project(face, front))
     edited.alpha_composite(surface)
     add_contact_shadows(edited, surface, contacts)
     restore_hands(original, edited, hands)
     rgb = edited.convert('RGB')
-    rgb.save(OUTPUT / f'{filename}.png')
+    png_info = PngImagePlugin.PngInfo()
+    for key, value in source.text.items():
+        png_info.add_text(key, value)
+    rgb.save(OUTPUT / f'{filename}.png', pnginfo=png_info)
     rgb.save(OUTPUT / f'{filename}.webp', quality=90, method=6)
     return rgb
 
