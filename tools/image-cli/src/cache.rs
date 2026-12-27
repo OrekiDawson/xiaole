@@ -93,13 +93,16 @@ impl Cache {
                         .map(Recovery::Paid)
                         .or_else(|| {
                             let bytes = self.read("download", key)?;
-                            let url = reqwest::Url::parse(std::str::from_utf8(&bytes).ok()?).ok()?;
+                            let url =
+                                reqwest::Url::parse(std::str::from_utf8(&bytes).ok()?).ok()?;
                             Some(Recovery::Download(url))
                         })
                 } else {
                     None
                 };
-                recovery.with_context(|| format!("相同请求有待核实计费记录（{key}）。请先核对服务回执。"))?
+                recovery.with_context(|| {
+                    format!("相同请求有待核实计费记录（{key}）。请先核对服务回执。")
+                })?
             }
             Err(error) if error.kind() == ErrorKind::NotFound => Recovery::None,
             Err(error) => return Err(error).context("无法检查待核实计费记录。"),

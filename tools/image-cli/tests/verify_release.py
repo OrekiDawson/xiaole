@@ -10,6 +10,7 @@ import sys
 import tempfile
 import threading
 import time
+from zlib import crc32
 
 ROOT = Path(__file__).resolve().parents[3]
 EXE = Path(sys.argv[1]).resolve()
@@ -367,7 +368,8 @@ def verify_reliability(cwd, baseline, config, sent):
         paid.write_bytes(sha256(PNG).hexdigest().encode() + PNG)
         (cache / "pending" / key).write_text(json.dumps(str(attempt)), encoding="utf-8")
         attempt.write_text(key, encoding="utf-8")
-        stale = PNG + b"previous paid generation"
+        chunk = b"tEXtcomment\0previous paid generation"
+        stale = PNG[:-12] + (len(chunk) - 4).to_bytes(4, "big") + chunk + crc32(chunk).to_bytes(4, "big") + PNG[-12:]
         (cache / "result" / key).write_bytes(sha256(stale).hexdigest().encode() + stale)
         for suffix in lost:
             picture.with_suffix(f".{suffix}").unlink()

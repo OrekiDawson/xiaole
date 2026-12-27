@@ -157,7 +157,9 @@ fn run_round(
         let mut provider_slots = BTreeMap::new();
         let mut request_keys = HashSet::new();
         for job in pending {
-            let slots = provider_slots.entry(job.provider_endpoint.clone()).or_insert(0);
+            let slots = provider_slots
+                .entry(job.provider_endpoint.clone())
+                .or_insert(0);
             if active.len() < max_concurrency
                 && *slots < job.limit
                 && request_keys.insert(job.request.cache_key.clone())
