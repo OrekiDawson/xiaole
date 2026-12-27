@@ -1,0 +1,23 @@
+{
+  "generation": {
+    "provider": "ark",
+    "model": "doubao-seedream-5-5-261028",
+    "created_at_utc": "2026-12-27T20:13:10.830320800+00:00",
+    "image_sha256": "ace1d3b1c71b59be5591b4bc0684e56dbdd489bc09efa2a99bf5ee06fd5265ff",
+    "record_sha256": "89b36763ead05634f6e14ab23e5dfdce0b728c28659a91342745f171bdb9eb12"
+  },
+  "refinement": {
+    "provider": "kimiarena",
+    "model": "gpt-image-2",
+    "created_at_utc": "2026-12-27T20:44:21.936436500+00:00",
+    "image_sha256": "b085e874e997c267a6fbfd0688353164b64e6cfe0d943a87a7a7e10125e51ef4",
+    "record_sha256": "e96369bfbb8bbaa8c01dfe0e62dacb17f44dadd5d8d7fe905871b55ce87c2e5c"
+  },
+  "output": {
+    "filename": "给小猫添一笔.png",
+    "width": 2368,
+    "height": 1776,
+    "sha256": "50129a6d32bdf9ccdc51d4c010188703b7d75c4444a15f9c7ce6d236355458ba"
+  },
+  "changed_area": "合成范围.png"
+}
