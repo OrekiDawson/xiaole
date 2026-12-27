@@ -3,6 +3,33 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WARDROBE-SUMMER-POLO-01",
+      "path": "衣柜/穿着藏蓝翻领衫去出游.png",
+      "bytes": 4772262,
+      "sha256": "ac7064eee5b31b25c54c3fce748e036bcf8164fdd3501ccb075e022a83fab133",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/穿着藏蓝翻领衫去出游/制作记录.json",
+      "note": "藏蓝白领衫、麦色短裤、蓝灰船袜和藏蓝网面鞋。"
+    },
+    {
+      "id": "WARDROBE-AUTUMN-CORDUROY-01",
+      "path": "衣柜/穿着栗格衫去书店.png",
+      "bytes": 4838399,
+      "sha256": "08633624b3a5156c11ce702928980d0dfeb7defe06641868f2d4db6dd7d7d504",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/穿着栗格衫去书店/制作记录.json",
+      "note": "栗格衬衫、米色高领、深赭灯芯绒长裤、米白袜和棕搭扣鞋。"
+    },
+    {
+      "id": "D02",
+      "path": "数字娱乐/给小猫添一笔.png",
+      "bytes": 5609849,
+      "sha256": "50129a6d32bdf9ccdc51d4c010188703b7d75c4444a15f9c7ce6d236355458ba",
+      "status": "双审通过的静态候选",
+      "source": "source/数字娱乐/给小猫添一笔/制作记录.json",
+      "note": "在普通平板上自由画猫，笔尖接触尾巴，左腕保留同款手表。"
+    },
+    {
       "id": "S21-CLASSROOM-PLAN-01",
       "path": "技术资料/结构参考/学习与校园/标准小学教室平面.svg",
       "bytes": 3687,

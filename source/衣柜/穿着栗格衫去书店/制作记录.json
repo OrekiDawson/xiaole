@@ -1,0 +1,23 @@
+{
+  "generation": {
+    "provider": "ark",
+    "model": "doubao-seedream-5-5-261028",
+    "created_at_utc": "2026-12-27T20:38:54.208303800+00:00",
+    "image_sha256": "89e0ea6da0fd85026e0a6e747b7f9b854eabb4b8d5619fd81b836bffb97314db",
+    "record_sha256": "df1fb0e5fc8341c46d266168f1c5d7eebd6d1593fbff6ef84fea1e18556b2383"
+  },
+  "refinement": {
+    "provider": "kimiarena",
+    "model": "gpt-image-2",
+    "created_at_utc": "2026-12-27T20:45:34.370497400+00:00",
+    "image_sha256": "e14f1e74ecc64833318b9a8713f4de53278718568d9368b1cbb523d55dbb52a6",
+    "record_sha256": "7916d276d56fca050178726e2d3eae4339607252bd941e6a0a0170df211ffaeb"
+  },
+  "output": {
+    "filename": "穿着栗格衫去书店.png",
+    "width": 1664,
+    "height": 2496,
+    "sha256": "08633624b3a5156c11ce702928980d0dfeb7defe06641868f2d4db6dd7d7d504"
+  },
+  "changed_area": "合成范围.png"
+}
