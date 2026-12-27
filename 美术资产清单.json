@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "S21-CLASSROOM-PLAN-01",
+      "path": "技术资料/结构参考/学习与校园/标准小学教室平面.svg",
+      "bytes": 3687,
+      "sha256": "a617d9990fde50292c6613971a049e1f94a1a0bfcd94e375b4684a0e52492b1b",
+      "status": "正式校园平面参考（已制作验收）",
+      "source": "技术资料/结构参考/学习与校园/标准教室与校园建筑参考.md",
+      "note": "教学楼二楼 S21，东黑板、北四窗、南双门、西后墙。8.40 × 8.70 米，五排九座。"
+    },
+    {
       "id": "WARDROBE-SPRING-KNIT-01",
       "path": "衣柜/春风里的蓝条开衫.png",
       "bytes": 5613538,
