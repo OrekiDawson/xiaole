@@ -1,0 +1,69 @@
+{
+  "work": "FC13 幻贝家童童人偶服参考 02",
+  "status": "P0 非官方同人创作候选，笔记本初审通过，待台式机独立复审。",
+  "rights": "第三方吉祥物及相关品牌权利归各自权利人。作品和品牌吉祥物均不纳入小乐原创角色的开放许可。",
+  "references": [
+    {
+      "source": "https://youtu.be/a235SALYkhw",
+      "timecodes": [
+        "00:16",
+        "00:36",
+        "02:33"
+      ],
+      "use": "核对圆眼、浅圆脸、红帽和浅色围巾，以及侧身问候的动作。"
+    },
+    {
+      "source": "https://lmshelovesme.wordpress.com/wp-content/uploads/2017/04/img20170421163338.jpg",
+      "use": "柔佛门店实拍全身，核对圆眼人偶的大头套、低帽冠、红色连身衣、穿戴比例、红手套及鞋套。"
+    },
+    {
+      "source": "https://www.fantasy.co.jp/company/wp-content/uploads/2021/04/Final_20210430_FANPEKKA_%E5%AF%A7%E6%B3%A2-.pdf#page=4",
+      "use": "与三位红帽品牌人偶同框的形态交叉核对。本参考只画圆眼、无花饰、连身衣的童童。"
+    }
+  ],
+  "reference_limits": "柔佛实景仅用于成人穿戴比例和可辨外形。杭州中央广场是后续互动原画的环境基准。杭州实体服装的帽尖、背面、尺寸和缝线细节尚未证实，动作、布褶和笔触为绘本处理。生成使用人工整理的文字描述，第三方实景、视频帧和官方图没有传入模型。",
+  "base_generation": {
+    "provider": "ark",
+    "model": "doubao-seedream-5-5-261028",
+    "created_at_utc": "2026-12-27T02:29:39.331348563+00:00",
+    "request_size": "2K",
+    "output": {
+      "filename": "fc13-costume-01.png",
+      "width": 2496,
+      "height": 1664,
+      "bytes": 5886746,
+      "sha256": "17fa4f11238d84ac57d081d32d04d1fce1dcae3b8f53b64605919e3f0b7f8bff"
+    }
+  },
+  "local_edit_generation": {
+    "provider": "kimiarena",
+    "model": "gpt-image-2",
+    "created_at_utc": "2026-12-27T02:31:37.565288613+00:00",
+    "request_size": "auto",
+    "output": {
+      "filename": "fc13-cap-edit-02.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2334336,
+      "sha256": "6400bb05d5fe43cf8a6523233f4d56f28b55f2d0cc4d99e27f93e5c6eea84f56"
+    }
+  },
+  "composite": "帽冠局部精修回贴 2496×1664 首稿。两处羽化区域的总像素变更外接范围为左 404、上 30、右 2133、下 499，右下边界不含。区域外与首稿逐像素一致。首稿和精修原件本地留存。",
+  "first_review": "实看全幅及两个角度的帽口和围巾、并指手套、布料、鞋底与落地影。两视图版型一致，保留成人可穿戴的身段和圆眼辨识。",
+  "output": [
+    {
+      "filename": "幻贝家童童人偶服参考-02.png",
+      "width": 2496,
+      "height": 1664,
+      "bytes": 5291220,
+      "sha256": "d3e2162ffd723dfa95bfeddc6501617dd37c9407fc01d2ecd94fb43962fd1eb7"
+    },
+    {
+      "filename": "幻贝家童童人偶服参考-02.webp",
+      "width": 1920,
+      "height": 1280,
+      "bytes": 360956,
+      "sha256": "b2e1bdc93c0011b84a13ddbc8005504c148ca1ab5499ad33973f5ff70ea9ab8a"
+    }
+  ]
+}
