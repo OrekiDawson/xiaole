@@ -1,4 +1,4 @@
-# 小鲸童 Live2D · 验收口径与操作清单
+# 小乐 Live2D · 历史验收口径与恢复参考
 
 依据为 DSH Go v2.3.3 的 Live2D 文档与舞台源码，以及现有客户端实跑记录。视觉与角色标准见 [美术规范](../../美术规范.md)，Windows 舞台的已知问题见 [只读定位记录](Windows舞台空值错误定位-2026-12-25.md)。
 
@@ -8,7 +8,7 @@ Live2D 制作与宿主验收暂缓。待用户决定恢复后，按以下清单�
 
 ## 从绘本原画到舞台
 
-**原画与分层。** 抱鲸鱼候选展示当前水粉笔触、服饰和道具。19 张透明层保留原画像素，眼睛、手、袖子和玩偶可分别编辑。角色身份由 [HEAD-ARK55-01](../../../角色原画/README.md) 定义。[抱鲸鱼高清原画](../../../玩具/毛绒玩具/xiaojingtong-plush-whale-idle-01.png) · [图层示例与清单](https://github.com/OrekiDawson/deepy-boy/blob/5f9a0c4711bf71e6cb98d3bcf13d07620c4d07ca/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/README.md)
+**原画与分层（历史）。** 抱鲸鱼候选展示当时水粉笔触、服饰和道具。19 张透明层保留原画像素，眼睛、手、袖子和玩偶可分别编辑。角色身份由 [HEAD-ARK55-01](../../../角色原画/README.md) 定义。[抱鲸鱼高清原画](../../../玩具/毛绒玩具/xiaojingtong-plush-whale-idle-01.png) · [图层示例与清单](https://github.com/OrekiDawson/deepy-boy/blob/5f9a0c4711bf71e6cb98d3bcf13d07620c4d07ca/assets/design/character-proposals/2026-12-25-plush-whale-idle/layers-v1/README.md)
 
 **动作预演。** 抱鲸速览里的眨眼、抚摸和轻抱来自绘本图层动画，供检查节奏、关节与接触。绑定与客户端验收另行记录。[查看 12 秒无声速览](https://github.com/OrekiDawson/deepy-boy/blob/c7c71342c869cc2f479ff60c1667e6da9601ecb9/assets/design/character-proposals/2026-12-25-plush-whale-idle/actions-v4/review/library-showreel.gif)
 
@@ -98,3 +98,7 @@ Live2D 制作与宿主验收暂缓。待用户决定恢复后，按以下清单�
 1. 台式机 Android x86_64 模拟器用于快速验证取景与运行资源。报告注明测试对象是独立舞台还是正式 App，并分别保存证据。
 2. 在实体 Android 手机和桌面端的正式 DSH Go 客户端做交付验收。逐项记录候选标识和校验值、客户端与系统版本、机型、方向、实际可用舞台、触发入口、证据和结果。候选发生影响运行的变更后，复验受影响项。
 3. 各环境独立标记通过、失败、阻塞或未测试。模拟器、单页验收器及桌面正式客户端的结果各自有效。实体手机的正式适配结论以该设备实跑证据为准，其他平台同样按实际环境报告。
+
+## 现行使用边界
+
+本清单仅在作者明确恢复 Live2D 后作为验收参考，宿主接口须按届时实际版本核对。历史人员、任务编号及测试结果不构成当前分工。静态绘本不要求绑定、分层、客户端验收或补跑旧测试；正式角色及制作以现行详细规范为准。
