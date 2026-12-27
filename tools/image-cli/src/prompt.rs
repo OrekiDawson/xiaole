@@ -89,6 +89,68 @@ pub enum Accessory {
     RedScarf,
 }
 
+#[derive(Clone, Copy, ValueEnum, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum WatchContext {
+    Sleep,
+    Bathing,
+    UnsuitableSport,
+}
+
+pub enum WatchIntent {
+    Ignore,
+    Preserve,
+    Remove,
+    Wear { expressly_requested: bool },
+}
+
+pub enum WatchPrompt {
+    Ignore,
+    Preserve,
+    Remove,
+    Pending,
+    Wear,
+    WearFromDescription(String),
+}
+
+impl WatchIntent {
+    pub fn for_task(task: &Task, editing: bool) -> Result<Self> {
+        if task.scope != Scope::Character {
+            ensure!(task.watch_context.is_none(), "手表情境例外仅用于角色任务。");
+            return Ok(Self::Ignore);
+        }
+        let worn = task.accessories.contains(&Accessory::WatchWorn);
+        let using_watch = task.activities.iter().any(|activity| {
+            matches!(
+                activity,
+                Activity::WatchPhoto | Activity::WatchCall | Activity::WatchPair
+            )
+        });
+        let removed = task.accessories.contains(&Accessory::WatchRemoved);
+        ensure!(
+            !(removed || task.watch_context.is_some()) || !(worn || using_watch),
+            "摘下手表或不宜佩戴的情境不能与佩戴或使用手表同时指定。"
+        );
+        if removed {
+            return Ok(Self::Remove);
+        }
+        if worn || using_watch {
+            return Ok(Self::Wear {
+                expressly_requested: true,
+            });
+        }
+        if editing && matches!(task.edit_mode.unwrap_or_default(), EditMode::Local) {
+            return Ok(Self::Preserve);
+        }
+        if task.watch_context.is_some() {
+            return Ok(Self::Remove);
+        }
+        Ok(Self::Wear {
+            expressly_requested: false,
+        })
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Debug, ValueEnum, Deserialize, Serialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Cast {
@@ -230,18 +292,12 @@ impl Templates {
         task: &Task,
         text: &str,
         references: &[Reference],
+        watch: WatchPrompt,
         cache: Option<&Cache>,
     ) -> Result<String> {
         let has = |role| references.iter().any(|reference| reference.role == role);
         let character = task.scope == Scope::Character;
         let editing = has(Role::Edit);
-        let watching = [
-            Activity::WatchPhoto,
-            Activity::WatchCall,
-            Activity::WatchPair,
-        ]
-        .iter()
-        .any(|activity| task.activities.contains(activity));
         let formal_drill = task.activities.contains(&Activity::MilitaryTraining);
         let fixed = matches!(task.cast, Some(Cast::Fixed | Cast::Mixed))
             || !task.fixed_characters.is_empty();
@@ -273,18 +329,12 @@ impl Templates {
                     && task.expression != Some(Expression::Joyful)),
             "正式军训不能同时选择军训休息或开心表情。"
         );
-        let worn = task.accessories.contains(&Accessory::WatchWorn);
-        let removed = task.accessories.contains(&Accessory::WatchRemoved);
-        ensure!(
-            !removed || !(worn || watching),
-            "摘下手表不能与佩戴或使用手表同时指定。"
-        );
-        let watch_exception = task
+        let watch_call_or_pair = task
             .activities
             .iter()
             .any(|activity| matches!(activity, Activity::WatchCall | Activity::WatchPair));
         ensure!(
-            !character || !watch_exception || task.scene == Some(Scene::Children),
+            !character || !watch_call_or_pair || task.scene == Some(Scene::Children),
             "手表通话及碰一碰须指定 --scene children。"
         );
         ensure!(
@@ -347,16 +397,18 @@ impl Templates {
             ) {
                 include(&mut parts, "wardrobe.reuse");
             }
-            let watch = if removed {
-                "watch-removed"
-            } else if worn || watching {
-                "watch-worn"
-            } else {
-                "watch-default"
-            };
-            include(&mut parts, format!("accessory.{watch}"));
         } else {
             include(&mut parts, "assets");
+        }
+        match watch {
+            WatchPrompt::Ignore => {}
+            WatchPrompt::Preserve => include(&mut parts, "accessory.watch-preserve"),
+            WatchPrompt::Remove => include(&mut parts, "accessory.watch-removed"),
+            WatchPrompt::Pending => include(&mut parts, "accessory.watch-pending"),
+            WatchPrompt::Wear => include(&mut parts, "accessory.watch-worn"),
+            WatchPrompt::WearFromDescription(description) => {
+                assign(&mut parts, "accessory.watch-description", description);
+            }
         }
         if fixed {
             include(&mut parts, "cast.fixed");
@@ -499,7 +551,9 @@ mod tests {
             "wardrobe.id",
             "wardrobe.no-pink",
             "wardrobe.reuse",
-            "accessory.watch-default",
+            "accessory.watch-preserve",
+            "accessory.watch-pending",
+            "accessory.watch-description",
             "location",
             "cast.names",
         ] {
