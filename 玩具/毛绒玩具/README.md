@@ -18,6 +18,10 @@
 
 [![小乐抱着小鲸鱼](xiaojingtong-plush-whale-idle-01.png)](xiaojingtong-plush-whale-idle-01.png)
 
+## 给玩具伙伴留个位置
+
+小乐想把小熊和垂耳兔并排放在书架旁。长耳朵、圆耳朵和鲸鱼的尾鳍各不相同，他可以观察这些造型，再试着把它们画进自己的小画本。
+
 ## 书页旁的伙伴
 
 <p align="center"><a href="../../童年生活/README.md#公共图书馆阅读"><img src="../../童年生活/公共图书馆翻页-01.webp" width="340" alt="小乐在图书馆翻阅书页"></a></p>
