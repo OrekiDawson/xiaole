@@ -3,6 +3,42 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "S18-RECESS-CLOUDS-03",
+      "path": "学习与校园/课间一起看云-03.png",
+      "bytes": 5658585,
+      "sha256": "659037ba0e022fdcf3992ad77b80b67d5b89357818e0d9066d2adf8473a2cbe4",
+      "status": "双审通过的静态候选",
+      "source": "source/学习与校园/课间活动与体育课/README.md",
+      "note": "小乐和同学穿春秋校服走过操场边，同学抬手指向树梢间的白云。"
+    },
+    {
+      "id": "S18-RECESS-CLOUDS-PREVIEW-03",
+      "path": "学习与校园/课间一起看云-03.webp",
+      "bytes": 129880,
+      "sha256": "f7f718ad3ad4eb646db7f081d4ff53e70f492c4fea433b25dbd864e6a59ecc0a",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/课间活动与体育课/README.md",
+      "note": "小乐和同学穿春秋校服走过操场边，同学抬手指向树梢间的白云。"
+    },
+    {
+      "id": "S18-PE-JUMP-ROPE-01",
+      "path": "学习与校园/体育课单人跳绳-01.png",
+      "bytes": 6019068,
+      "sha256": "8617e621feaf3215fb2f755bb7ad348b4232add37c504fa865b3a0889cfb5ecf",
+      "status": "双审通过的静态候选",
+      "source": "source/学习与校园/课间活动与体育课/README.md",
+      "note": "小乐穿经典蓝白运动装，双手各握一柄并脚跳绳。同学站在白线外竖指计数。"
+    },
+    {
+      "id": "S18-PE-JUMP-ROPE-PREVIEW-01",
+      "path": "学习与校园/体育课单人跳绳-01.webp",
+      "bytes": 113784,
+      "sha256": "8e697b9eb94b9964171cf2fed6b743e115096d2c5cd2693461e0147d2bd29e51",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/课间活动与体育课/README.md",
+      "note": "小乐穿经典蓝白运动装，双手各握一柄并脚跳绳。同学站在白线外竖指计数。"
+    },
+    {
       "id": "S17-LISTEN-01",
       "path": "学习与校园/数学课上听讲-01.png",
       "bytes": 5200284,
