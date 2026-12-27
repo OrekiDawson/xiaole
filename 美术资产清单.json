@@ -147,6 +147,15 @@
       "note": "麦黄片领抓绒、灰白内搭、藏青软呢裤、燕麦袜和浅棕短靴。"
     },
     {
+      "id": "PLAY-CLIMB-NET-STORY-01",
+      "path": "室外游乐园/先把脚踩稳.png",
+      "bytes": 6705696,
+      "sha256": "e3f592ae9d5dfc7e51e53128030453706a0916ffbae51f0dd040c035d189f81f",
+      "status": "故事画页",
+      "source": "source/室外游乐园/攀爬网/先把脚踩稳/制作与首审.md",
+      "note": "V03-R1，秋日室外斜网。正式常服 W28。"
+    },
+    {
       "id": "RIDE-CAR-GROCERY-STORY-01",
       "path": "摇摇车/小红车等在超市门口.png",
       "bytes": 5799551,
