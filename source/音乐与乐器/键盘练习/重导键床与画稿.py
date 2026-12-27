@@ -69,8 +69,8 @@ def restore_hands(original, edited, hand_regions):
         ImageDraw.Draw(region).polygon([(x*scale-low_x, y*scale-low_y) for x, y in points], fill=255)
         colors = np.array(patch.convert('RGB'), dtype=np.int16)
         red, green, blue = colors.transpose((2, 0, 1))
-        flesh = np.clip((red - green - 25) * 12, 0, 255) * np.clip((green - blue - 10) * 13, 0, 255) / 255
-        flesh[red < 150] = 0
+        flesh = np.clip((red - green - 14) * 16, 0, 255) * np.clip((green - blue - 10) * 13, 0, 255) / 255
+        flesh[(red < 153) | (blue > 214)] = 0
         mask = Image.fromarray(np.minimum(flesh, np.array(region)).astype('uint8')).filter(ImageFilter.GaussianBlur(0.55))
         edited.paste(patch, box[:2], mask)
 
@@ -88,21 +88,33 @@ def add_contact_shadows(edited, surface, positions):
     edited.alpha_composite(shadow)
 
 
-def composite(name, filename, top, face, quad, front, hands, contacts):
+def replace_local(edited, refined, patches):
+    scale = edited.width / 1200
+    for polygon in patches:
+        mask = Image.new('L', edited.size)
+        ImageDraw.Draw(mask).polygon([(round(x * scale), round(y * scale)) for x, y in polygon], fill=255)
+        edited.paste(refined, (0, 0), mask.filter(ImageFilter.GaussianBlur(1.35 * scale)))
+
+def composite(name, filename, top, face, quad, front, hands, contacts, patches, ends):
     source = Image.open(SOURCE / f'{name}.png')
     original = source.convert('RGBA')
+    refined = Image.open(SOURCE / f'{name}-contact.png').convert('RGBA').resize(original.size, Image.Resampling.LANCZOS)
     scale = original.width / 1200
     edited = original.copy()
+    replace_local(edited, refined, patches)
+
     def project(layer, corners):
         oversample = 2
         size = (original.width * oversample, original.height * oversample)
         projected = warp(layer, size, [(x * scale * oversample, y * scale * oversample) for x, y in corners])
         return projected.resize(original.size, Image.Resampling.LANCZOS)
+
     surface = project(top, quad)
     edited.alpha_composite(project(face, front))
     edited.alpha_composite(surface)
+    replace_local(edited, refined, ends)
     add_contact_shadows(edited, surface, contacts)
-    restore_hands(original, edited, hands)
+    restore_hands(refined, edited, hands)
     rgb = edited.convert('RGB')
     png_info = PngImagePlugin.PngInfo()
     for key, value in source.text.items():
@@ -152,8 +164,8 @@ def contact_sheet(keyboard, piano):
             crop = art.crop(tuple(round(v * scale) for v in limits))
             crop.thumbnail((width, height), Image.Resampling.LANCZOS)
             canvas.paste(crop, (left + (width-crop.width)//2, y + (height-crop.height)//2))
-    canvas.save(OUTPUT / '电子琴与钢琴练习-接触校样-02.png')
-    canvas.save(OUTPUT / '电子琴与钢琴练习-接触校样-02.webp', quality=88, method=6)
+    canvas.save(OUTPUT / '电子琴与钢琴练习-接触校样-03.png')
+    canvas.save(OUTPUT / '电子琴与钢琴练习-接触校样-03.webp', quality=88, method=6)
 
 def main():
     keyboard, keyboard_face, white, black = keybed(36, 96, (244, 237, 222), 10)
@@ -163,18 +175,29 @@ def main():
     export_keys('电子琴61键床-01', keyboard, keyboard_face)
     export_keys('钢琴88键床-01', piano, piano_face)
     music_rest()
-    keyboard_art = composite('keyboard', '音乐教室练电子琴-02', keyboard, keyboard_face,
-              [(554, 253), (833, 568), (707, 598), (481, 269)],
-              [(481, 269), (707, 598), (704, 616), (482, 285)],
-              [[(479,310),(536,305),(559,338),(551,354),(480,351)],
-               [(508,378),(569,361),(607,405),(595,424),(507,420)]], [(548,338), (591,409)])
-    piano_art = composite('piano', '家里练立式钢琴-02', piano, piano_face,
-              [(236, 479), (642, 313), (706, 332), (321, 519)],
-              [(321, 519), (706, 332), (703, 345), (321, 536)],
-              [[(528,402),(539,373),(574,374),(626,389),(669,416),(664,431),(629,437),(573,421),(540,423)],
-               [(600,366),(612,339),(641,342),(696,359),(727,363),(728,386),(690,387),(635,380),(608,380)]], [(538,402), (610,365)])
+    keyboard_art = composite(
+        'keyboard', '音乐教室练电子琴-03', keyboard, keyboard_face,
+        [(554, 253), (833, 568), (707, 598), (481, 269)],
+        [(481, 269), (707, 598), (704, 616), (482, 285)],
+        [[(470,305),(536,304),(561,335),(553,355),(479,352)],
+         [(505,375),(566,363),(607,405),(593,427),(507,424)]],
+        [(549,337),(593,409)],
+        [[(469,312),(485,305),(537,302),(559,333),(555,354),(507,356),(468,350)],
+         [(489,386),(538,373),(569,364),(600,388),(608,419),(569,425),(492,428)]],
+        [[(704,600),(830,569),(837,571),(830,586),(705,621),(698,615)]],
+    )
+    piano_art = composite(
+        'piano', '家里练立式钢琴-03', piano, piano_face,
+        [(236, 479), (642, 313), (706, 332), (321, 519)],
+        [(321, 519), (706, 332), (703, 345), (321, 536)],
+        [[(501,419),(514,394),(540,385),(576,393),(620,405),(671,414),(674,443),(613,450),(559,440),(529,440),(504,434)],
+         [(598,370),(608,340),(636,340),(673,354),(728,357),(728,384),(681,389),(645,379),(609,381)]],
+        [(518,421),(604,367)],
+        [[(492,385),(537,376),(587,380),(633,394),(685,402),(704,424),(697,449),(628,463),(553,455),(495,450)],
+         [(586,347),(609,332),(645,331),(684,342),(734,348),(745,373),(725,394),(678,397),(633,392),(589,387)]],
+        [[(296,513),(317,517),(323,525),(335,529),(334,539),(315,546),(297,547)]],
+    )
     contact_sheet(keyboard_art, piano_art)
-
 
 if __name__ == '__main__':
     main()
