@@ -3,6 +3,24 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WARDROBE-SPRING-PICNIC-01",
+      "path": "衣柜/穿着草绿马甲去野餐.png",
+      "bytes": 5945838,
+      "sha256": "f423bb46d178f93a0691af8696c35cda730be4bb3ae48c9a933def36defce72c",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/春天的野餐马甲/生成记录.json",
+      "note": "草绿多袋马甲、蓝白条纹长袖、沙色长裤、棕袜和苔绿包头鞋。"
+    },
+    {
+      "id": "WARDROBE-AUTUMN-RAIN-01",
+      "path": "衣柜/秋雨里的海蓝外套.png",
+      "bytes": 6249019,
+      "sha256": "10f1f34d5e12a647d6385f04f2c80ad95fe7d5ff9b654c774dc704b1dab54e44",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/秋雨出门/生成记录.json",
+      "note": "及臀海蓝防雨外套、灰绿内搭、深灰防水长裤和蓝灰雨靴。厚袜收在靴中。"
+    },
+    {
       "id": "t58hh6",
       "path": "source/学习与校园/固定校园/走进教学楼/走进教学楼.png",
       "bytes": 2414333,
