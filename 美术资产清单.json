@@ -3,13 +3,13 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
-        "id":  "FC01-MOLLYFANTASY-ENTRANCE-02",
-        "path":  "同人创作/莫莉幻想/游艺区/莫莉幻想门口留影-02.png",
-        "bytes":  5966530,
-        "sha256":  "c1d4a0ab4d7183a28e9d8b763a6443f0d1237c967993e2648a14d6da35e53667",
-        "status":  "静态候选已双审，非官方同人创作",
-        "source":  "source/同人创作/莫莉幻想/游艺区/README.md",
-        "note":  "柑橘夏装的普通门口留影。左前透明罩内为原创海龟毛绒奖品。两位 Agent 实看同版 02。"
+      "id": "FC01-MOLLYFANTASY-ENTRANCE-02",
+      "path": "同人创作/莫莉幻想/游艺区/莫莉幻想门口留影-02.png",
+      "bytes": 5966530,
+      "sha256": "c1d4a0ab4d7183a28e9d8b763a6443f0d1237c967993e2648a14d6da35e53667",
+      "status": "静态候选已双审，非官方同人创作",
+      "source": "source/同人创作/莫莉幻想/游艺区/README.md",
+      "note": "柑橘夏装的普通门口留影。左前透明罩内为原创海龟毛绒奖品。两位 Agent 实看同版 02。"
     },
     {
       "id": "FC06-FANPEKKA-ENTRANCE-02",
@@ -19,6 +19,15 @@
       "status": "双审通过的非官方同人静态候选",
       "source": "source/同人创作/幻贝家/门口留影生成记录-02.json",
       "note": "杭州远洋乐堤港三楼商场侧节庆陈列，松针绿冬装。"
+    },
+    {
+      "id": "FC07-FANPEKKA-BALL-PIT-02",
+      "path": "同人创作/幻贝家/幻贝家海洋球池-02.png",
+      "bytes": 5236504,
+      "sha256": "cbcedb18129be85425aa4edfdf2d8c40c14009a5e70f6bb2c83d023fd81e525a",
+      "status": "双审通过的非官方同人静态候选",
+      "source": "source/同人创作/幻贝家/海洋球池生成记录-02.json",
+      "note": "杭州远洋乐堤港三楼蓝白球池，柑橘夏装，双手捧蓝球。"
     },
     {
       "id": "SCHOOL-CRAFT-CUT-03",
