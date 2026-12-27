@@ -3,6 +3,24 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WARDROBE-HOME-WAFFLE-01",
+      "path": "衣柜/在家穿燕麦色软衣.png",
+      "bytes": 5320428,
+      "sha256": "836082d837e7483a8d9991da1f761c4af5e25f1fac53c0c823f07be14d6b4e0d",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/燕麦色居家衣/生成记录.json",
+      "note": "燕麦罗纹长袖、墨青束口裤、灰棉袜和棕色包跟拖鞋。"
+    },
+    {
+      "id": "WARDROBE-FESTIVAL-SPRING-01",
+      "path": "衣柜/穿上朱红盘扣去拜年.png",
+      "bytes": 5344536,
+      "sha256": "11e21d015023eb484dd81e5fb9120dd55dd07b850d9d78390db0154ddc7e997b",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/新年的盘扣衣裳/生成记录.json",
+      "note": "朱红斜襟盘扣衣、袖边云纹、深靛裤、浅灰袜和棕红圆头布鞋。"
+    },
+    {
       "id": "WARDROBE-SUMMER-POLO-01",
       "path": "衣柜/穿着藏蓝翻领衫去出游.png",
       "bytes": 4772262,
