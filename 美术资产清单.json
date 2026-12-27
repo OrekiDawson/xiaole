@@ -417,6 +417,24 @@
       "note": "同版 1800×1200 浏览图。"
     },
     {
+      "id": "S02-RULER-DETAIL-01",
+      "path": "学习与校园/沿着三角尺画底边-01.png",
+      "bytes": 5204969,
+      "sha256": "5305a86308a0a41895090c3606e2145da24946ff199f155b9fd0461627d9f264",
+      "status": "静态候选，待独立复审",
+      "source": "source/学习与校园/数学计算与尺具/README.md",
+      "note": "小乐左手按住贴纸的三角尺，右手沿长边画出底边。"
+    },
+    {
+      "id": "S02-RULER-DETAIL-PREVIEW-01",
+      "path": "学习与校园/沿着三角尺画底边-01.webp",
+      "bytes": 221762,
+      "sha256": "c0b8f2fd9e1b08251c64f9f2c66793cfb6d1e7e2c2774fef3e01ab86e0ad55c3",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/数学计算与尺具/README.md",
+      "note": "小乐左手按住贴纸的三角尺，右手沿长边画出底边。"
+    },
+    {
       "id": "S02-TRIANGLE-SHEET-01",
       "path": "source/学习与校园/数学计算与尺具/三角形面积题面-01.png",
       "bytes": 15339,
