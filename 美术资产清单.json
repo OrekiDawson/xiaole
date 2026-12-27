@@ -1712,12 +1712,12 @@
     },
     {
       "id": "WARDROBE-SCHOOL-REFERENCE-V2",
-      "path": "技术资料/结构参考/衣柜/校园校服款式-02.png",
+      "path": "source/衣柜/校园校服/校园校服款式-02.png",
       "bytes": 132484,
       "sha256": "f16fc1327d1ad4723a0e0d2b0bc87602d406af7a19929d5800f262c7cd3b5510",
       "status": "现行款式参考",
       "note": "四款校园服装及红领巾佩戴示意，第二版修正平铺与肩背三角。",
-      "source": "技术资料/结构参考/衣柜/校园校服款式-02.svg"
+      "source": "source/衣柜/校园校服/校园校服款式-02.svg"
     },
     {
       "id": "WARDROBE-SCHOOL-SUMMER-FRONT-01",
