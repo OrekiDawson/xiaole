@@ -72,12 +72,20 @@ pub enum Encoding {
     Multipart { image_field: &'static str },
 }
 
+#[derive(Clone, Copy)]
+pub enum CredentialSource {
+    Process,
+    WindowsUserFirst,
+    ProcessThenWindowsUser,
+}
+
 pub struct RequestSpec {
     pub provider: String,
     pub endpoint: Url,
     pub network: Network,
     pub model: String,
     pub key_env: String,
+    pub credential_source: CredentialSource,
     pub fields: Value,
     pub encoding: Encoding,
 }
@@ -177,17 +185,18 @@ impl Providers {
                 network: Network::Direct,
                 model: model.into(),
                 key_env: "ARK_API_KEY".into(),
+                credential_source: CredentialSource::WindowsUserFirst,
                 fields: json!({"model": model, "size": size, "response_format": "b64_json", "output_format": "png"}),
                 encoding: Encoding::Ark,
             });
         }
         let legacy;
-        let provider = if let Some(provider) = self.providers.get(name) {
+        let (provider, credential_source) = if let Some(provider) = self.providers.get(name) {
             ensure!(
                 !use_legacy_credentials,
                 "自定义 Provider 请使用配置中的 key_env。"
             );
-            provider
+            (provider, CredentialSource::Process)
         } else if name == "kimiarena" {
             let home = dirs::home_dir().context("找不到本机用户目录。")?;
             let path = home.join(".dsh-go/agents/backends/codex/channels.json");
@@ -220,7 +229,12 @@ impl Providers {
                         },
                     )]),
                 };
-                &legacy
+                let source = if task.use_active_kimiarena_channel {
+                    CredentialSource::Process
+                } else {
+                    CredentialSource::ProcessThenWindowsUser
+                };
+                (&legacy, source)
             } else {
                 anyhow::bail!(
                     "历史 KimiArena 渠道只支持编辑，请使用 edit 或 refine，或配置支持生成的 Provider。"
@@ -333,6 +347,7 @@ impl Providers {
             network: provider.network.unwrap_or(Network::Proxy),
             model: model.id.clone(),
             key_env: provider.key_env.clone(),
+            credential_source,
             fields,
             encoding,
         })

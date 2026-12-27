@@ -13,7 +13,7 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 
 use crate::artwork::Prepared;
-use crate::provider::{Encoding, validate_web_url};
+use crate::provider::{CredentialSource, Encoding, validate_web_url};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, ValueEnum, Deserialize)]
 #[serde(rename_all = "kebab-case")]
@@ -30,9 +30,13 @@ pub struct Connection {
 
 pub fn connect(job: &Prepared, network: Option<Network>) -> Result<Connection> {
     let ark = matches!(job.spec.encoding, Encoding::Ark);
-    let key = credential(&job.spec.key_env, || {
-        if ark { windows_user_ark_key() } else { None }
-    })?;
+    let name = job.spec.key_env.as_str();
+    let key = credential(
+        name,
+        job.spec.credential_source,
+        || env::var(name).ok(),
+        || windows_user_key(name),
+    )?;
     let timeout = if ark { 120 } else { 175 };
     let client = build_client(
         network.unwrap_or(job.spec.network),
@@ -134,10 +138,18 @@ fn windows_proxy() -> Option<String> {
     None
 }
 
-fn credential(name: &str, user_setting: impl FnOnce() -> Option<String>) -> Result<String> {
-    let key = user_setting()
-        .or_else(|| env::var(name).ok())
-        .with_context(|| format!("当前环境未配置 {name}。"))?;
+fn credential(
+    name: &str,
+    source: CredentialSource,
+    process_setting: impl FnOnce() -> Option<String>,
+    user_setting: impl FnOnce() -> Option<String>,
+) -> Result<String> {
+    let key = match source {
+        CredentialSource::Process => process_setting(),
+        CredentialSource::WindowsUserFirst => user_setting().or_else(process_setting),
+        CredentialSource::ProcessThenWindowsUser => process_setting().or_else(user_setting),
+    }
+    .with_context(|| format!("当前环境未配置 {name}。"))?;
     ensure!(
         (8..=512).contains(&key.len()) && key.bytes().all(|byte| byte.is_ascii_graphic()),
         "{name} 的格式无效。"
@@ -146,21 +158,21 @@ fn credential(name: &str, user_setting: impl FnOnce() -> Option<String>) -> Resu
 }
 
 #[cfg(windows)]
-fn windows_user_ark_key() -> Option<String> {
+fn windows_user_key(name: &str) -> Option<String> {
     use winreg::{RegKey, enums::HKEY_CURRENT_USER};
     let environment = RegKey::predef(HKEY_CURRENT_USER)
         .open_subkey("Environment")
         .ok()?;
-    read_windows_ark_key(&environment)
+    read_windows_user_key(&environment, name)
 }
 
 #[cfg(windows)]
-fn read_windows_ark_key(environment: &winreg::RegKey) -> Option<String> {
-    environment.get_value("ARK_API_KEY").ok()
+fn read_windows_user_key(environment: &winreg::RegKey, name: &str) -> Option<String> {
+    environment.get_value(name).ok()
 }
 
 #[cfg(not(windows))]
-fn windows_user_ark_key() -> Option<String> {
+fn windows_user_key(_name: &str) -> Option<String> {
     None
 }
 
@@ -402,6 +414,32 @@ mod tests {
         Ok(())
     }
 
+    #[test]
+    fn credential_sources_preserve_declared_priority_and_isolation() -> Result<()> {
+        use CredentialSource::{Process, ProcessThenWindowsUser, WindowsUserFirst};
+
+        let process = || Some("test-process-value".into());
+        let user = || Some("test-user-setting".into());
+        let missing = || None;
+        let invalid = || Some("invalid key".into());
+        let name = "TEST_IMAGE_API_KEY";
+        assert_eq!(
+            credential(name, ProcessThenWindowsUser, process, user)?,
+            "test-process-value"
+        );
+        assert_eq!(
+            credential(name, ProcessThenWindowsUser, missing, user)?,
+            "test-user-setting"
+        );
+        assert!(credential(name, Process, missing, user).is_err());
+        assert!(credential(name, ProcessThenWindowsUser, invalid, user).is_err());
+        assert_eq!(
+            credential(name, WindowsUserFirst, process, user)?,
+            "test-user-setting"
+        );
+        Ok(())
+    }
+
     #[cfg(windows)]
     #[test]
     fn windows_registry_reads_fixture_settings_without_touching_user_configuration() -> Result<()> {
@@ -414,14 +452,18 @@ mod tests {
         let data = (|| -> Result<_> {
             fixture.set_value("ProxyEnable", &1u32)?;
             fixture.set_value("ProxyServer", &"socks=127.0.0.1:1080")?;
-            fixture.set_value("ARK_API_KEY", &"test-registry-value")?;
-            Ok((read_windows_proxy(&fixture), read_windows_ark_key(&fixture)))
+            fixture.set_value("ARK_API_KEY", &"test-ark-registry-value")?;
+            fixture.set_value("KIMIARENA_API_KEY", &"test-kimi-registry-value")?;
+            let ark = read_windows_user_key(&fixture, "ARK_API_KEY");
+            let kimi = read_windows_user_key(&fixture, "KIMIARENA_API_KEY");
+            Ok((read_windows_proxy(&fixture), ark, kimi))
         })();
         drop(fixture);
         user.delete_subkey_all(path)?;
-        let (proxy, key) = data?;
+        let (proxy, ark, kimi) = data?;
         assert_eq!(proxy.as_deref(), Some("socks5h://127.0.0.1:1080"));
-        assert_eq!(key.as_deref(), Some("test-registry-value"));
+        assert_eq!(ark.as_deref(), Some("test-ark-registry-value"));
+        assert_eq!(kimi.as_deref(), Some("test-kimi-registry-value"));
         Ok(())
     }
 }
