@@ -43,7 +43,10 @@ pub struct RequestSlots {
 }
 
 impl RequestSlots {
-    async fn acquire(&self, retries: &Retries) -> Result<(SemaphorePermit<'_>, SemaphorePermit<'_>)> {
+    async fn acquire(
+        &self,
+        retries: &Retries,
+    ) -> Result<(SemaphorePermit<'_>, SemaphorePermit<'_>)> {
         let remaining = retries.remaining().context("已达单任务总超时。")?;
         tokio::time::timeout(remaining, async {
             let provider = self.provider.acquire().await?;
@@ -327,7 +330,12 @@ impl Retries {
             .filter(|duration| !duration.is_zero())
     }
 
-    async fn wait(&mut self, step: &'static str, reason: &str, retry_after: Option<Duration>) -> bool {
+    async fn wait(
+        &mut self,
+        step: &'static str,
+        reason: &str,
+        retry_after: Option<Duration>,
+    ) -> bool {
         let count = self.events.len();
         if count >= usize::from(self.limit) {
             return false;
@@ -418,7 +426,10 @@ impl Connection<'_> {
         })
     }
 
-    async fn acquire(&self, retries: &Retries) -> Result<Option<(SemaphorePermit<'_>, SemaphorePermit<'_>)>> {
+    async fn acquire(
+        &self,
+        retries: &Retries,
+    ) -> Result<Option<(SemaphorePermit<'_>, SemaphorePermit<'_>)>> {
         match self.slots {
             Some(slots) => Ok(Some(slots.acquire(retries).await?)),
             None => Ok(None),
@@ -428,7 +439,10 @@ impl Connection<'_> {
     pub async fn generate(&self, job: &Prepared, retries: &mut Retries) -> Result<Generated> {
         let provider = &job.spec.provider;
         let (response, permit, slots) = loop {
-            let slots = self.acquire(retries).await.map_err(|error| Rejected(error.to_string()))?;
+            let slots = self
+                .acquire(retries)
+                .await
+                .map_err(|error| Rejected(error.to_string()))?;
             let timeout = retries
                 .request_timeout()
                 .ok_or_else(|| Rejected("已达单任务总超时，未提交新的生图请求。".into()))?;

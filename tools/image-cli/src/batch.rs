@@ -140,7 +140,10 @@ struct Overrides {
 }
 
 fn suffix(path: &Path, ending: &str) -> Result<PathBuf> {
-    let mut name = path.file_name().context("批处理路径缺少文件名。")?.to_os_string();
+    let mut name = path
+        .file_name()
+        .context("批处理路径缺少文件名。")?
+        .to_os_string();
     name.push(ending);
     Ok(path.with_file_name(name))
 }
@@ -153,11 +156,18 @@ fn read_manifest(path: &Path) -> Result<Vec<Item>> {
     }
     let source = fs::read_to_string(path).context("无法读取 UTF-8 批处理清单。")?;
     let source = source.trim_start_matches('\u{feff}');
-    let items: Vec<Value> = match path.extension().and_then(|value| value.to_str())
-        .map(str::to_ascii_lowercase).as_deref()
+    let items: Vec<Value> = match path
+        .extension()
+        .and_then(|value| value.to_str())
+        .map(str::to_ascii_lowercase)
+        .as_deref()
     {
         Some("yaml" | "yml") => serde_yaml_ng::from_str(source).context("批处理 YAML 无效。")?,
-        Some("toml") => toml::from_str::<TaskList>(source).context("批处理 TOML 无效。")?.tasks,
+        Some("toml") => {
+            toml::from_str::<TaskList>(source)
+                .context("批处理 TOML 无效。")?
+                .tasks
+        }
         _ => serde_json::from_str(source).context("批处理 JSON 无效。")?,
     };
     Ok(items.into_iter().map(Item::Manifest).collect())
@@ -198,35 +208,39 @@ fn parse_entry(item: &Item) -> Result<(Entry, Overrides)> {
     let value = match item {
         Item::Manifest(value) => value,
         Item::Args(args) => {
-        let parsed = Cli::try_parse_from(
-            std::iter::once(OsString::from("xiaole-image")).chain(args.iter().cloned()),
-        )
-        .map_err(|error| anyhow!("{error}"))?;
-        ensure!(
-            !parsed.execute && !parsed.print_prompt,
-            "--execute 与 --print-prompt 须在批次层指定。"
-        );
-        let (action, mut task) = match parsed.command {
-            Command::Generate(task) => (Action::Generate, task),
-            Command::Edit(task) => (Action::Edit, task),
-            Command::Refine(task) => (Action::Refine, task),
-            _ => bail!("--task 只接受 generate、edit 或 refine。"),
-        };
-        task.provider = parsed.provider;
-        task.model = parsed.model;
-        return Ok((
-            Entry { action, task, network: parsed.network },
-            Overrides {
-                repo: parsed.repo,
-                project: parsed.project,
-                template: parsed.template,
-                output: parsed.output,
-                config: parsed.config,
-                cache_dir: parsed.cache_dir,
-                no_cache: parsed.no_cache,
-                retries: parsed.retries,
-            },
-        ));
+            let parsed = Cli::try_parse_from(
+                std::iter::once(OsString::from("xiaole-image")).chain(args.iter().cloned()),
+            )
+            .map_err(|error| anyhow!("{error}"))?;
+            ensure!(
+                !parsed.execute && !parsed.print_prompt,
+                "--execute 与 --print-prompt 须在批次层指定。"
+            );
+            let (action, mut task) = match parsed.command {
+                Command::Generate(task) => (Action::Generate, task),
+                Command::Edit(task) => (Action::Edit, task),
+                Command::Refine(task) => (Action::Refine, task),
+                _ => bail!("--task 只接受 generate、edit 或 refine。"),
+            };
+            task.provider = parsed.provider;
+            task.model = parsed.model;
+            return Ok((
+                Entry {
+                    action,
+                    task,
+                    network: parsed.network,
+                },
+                Overrides {
+                    repo: parsed.repo,
+                    project: parsed.project,
+                    template: parsed.template,
+                    output: parsed.output,
+                    config: parsed.config,
+                    cache_dir: parsed.cache_dir,
+                    no_cache: parsed.no_cache,
+                    retries: parsed.retries,
+                },
+            ));
         }
     };
     let mut fields = value.as_object().context("单项任务须为对象。")?.clone();
@@ -234,11 +248,19 @@ fn parse_entry(item: &Item) -> Result<(Entry, Overrides)> {
         .context("任务须指定有效 action。")?;
     let network = serde_json::from_value(fields.remove("network").unwrap_or_default())
         .context("任务网络策略无效。")?;
-    let options: serde_json::Map<String, Value> =
-        ["repo", "project", "template", "output", "config", "cache_dir", "no_cache", "retries"]
-            .into_iter()
-            .filter_map(|key| fields.remove(key).map(|value| (key.to_owned(), value)))
-            .collect();
+    let options: serde_json::Map<String, Value> = [
+        "repo",
+        "project",
+        "template",
+        "output",
+        "config",
+        "cache_dir",
+        "no_cache",
+        "retries",
+    ]
+    .into_iter()
+    .filter_map(|key| fields.remove(key).map(|value| (key.to_owned(), value)))
+    .collect();
     let options = serde_json::from_value(Value::Object(options)).context("单项执行选项无效。")?;
     let task = serde_json::from_value(Value::Object(fields))
         .map_err(|_| anyhow::anyhow!("任务字段未知、缺失或取值无效，请查子命令帮助。"))?;
@@ -272,10 +294,13 @@ async fn run_round(
     let total = Arc::new(Semaphore::new(max_concurrency));
     let mut limits = BTreeMap::new();
     for job in &jobs {
-        let limit = limits.entry(job.provider_endpoint.clone()).or_insert(job.limit);
+        let limit = limits
+            .entry(job.provider_endpoint.clone())
+            .or_insert(job.limit);
         *limit = (*limit).min(job.limit);
     }
-    let provider_slots: BTreeMap<_, _> = limits.into_iter()
+    let provider_slots: BTreeMap<_, _> = limits
+        .into_iter()
         .map(|(endpoint, limit)| (endpoint, Arc::new(Semaphore::new(limit))))
         .collect();
     let mut request_slots = BTreeMap::new();
@@ -284,12 +309,21 @@ async fn run_round(
     for job in jobs {
         let provider = Arc::clone(&provider_slots[&job.provider_endpoint]);
         if provider.available_permits() == 0 {
-            failed(&mut rows[job.index], anyhow!("{} 本机没有可用并发额度。", job.request.spec.provider));
+            failed(
+                &mut rows[job.index],
+                anyhow!("{} 本机没有可用并发额度。", job.request.spec.provider),
+            );
             continue;
         }
-        let slots = RequestSlots { total: Arc::clone(&total), provider };
-        let identity = Arc::clone(request_slots.entry(job.request.cache_key.clone())
-            .or_insert_with(|| Arc::new(Semaphore::new(1))));
+        let slots = RequestSlots {
+            total: Arc::clone(&total),
+            provider,
+        };
+        let identity = Arc::clone(
+            request_slots
+                .entry(job.request.cache_key.clone())
+                .or_insert_with(|| Arc::new(Semaphore::new(1))),
+        );
         let circuits = Arc::clone(circuits);
         indexes.push(job.index);
         workers.spawn(async move {
@@ -350,11 +384,23 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
         "--max-concurrency 最大为 5。"
     );
     let cwd = std::env::current_dir().context("无法打开当前目录。")?;
-    let manifest = options.manifest.as_ref().map(|path| path.canonicalize()).transpose()
+    let manifest = options
+        .manifest
+        .as_ref()
+        .map(|path| path.canonicalize())
+        .transpose()
         .context("找不到批量任务文件。")?;
     let (items, inputs, report_base) = match &manifest {
-        Some(path) => (read_manifest(path)?, path.parent().context("清单缺少目录。")?, path.clone()),
-        None => (read_args(&options.task_args)?, cwd.as_path(), cwd.join("batch")),
+        Some(path) => (
+            read_manifest(path)?,
+            path.parent().context("清单缺少目录。")?,
+            path.clone(),
+        ),
+        None => (
+            read_args(&options.task_args)?,
+            cwd.as_path(),
+            cwd.join("batch"),
+        ),
     };
     ensure!(!items.is_empty(), "批量任务不能为空。");
     let report_path = match &options.report {
@@ -362,11 +408,18 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
         None => suffix(&report_base, ".results.json")?,
     };
     ensure!(
-        report_path.file_name().and_then(|name| name.to_str()).is_some_and(|name| name.ends_with(".results.json")),
+        report_path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .is_some_and(|name| name.ends_with(".results.json")),
         "批处理报告文件名须以 .results.json 结尾。"
     );
     ensure!(
-        !report_path.canonicalize().ok().as_ref().is_some_and(|path| manifest.as_ref() == Some(path)),
+        !report_path
+            .canonicalize()
+            .ok()
+            .as_ref()
+            .is_some_and(|path| manifest.as_ref() == Some(path)),
         "批处理报告不能覆盖清单。"
     );
     let _report_lock = if cli.execute {
@@ -447,7 +500,9 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                     entry.task.model.clone_from(&cli.model);
                 }
                 let relative = |local: Option<PathBuf>, default: Option<&Path>| {
-                    local.map(|path| inputs.join(path)).or_else(|| default.map(Path::to_path_buf))
+                    local
+                        .map(|path| inputs.join(path))
+                        .or_else(|| default.map(Path::to_path_buf))
                 };
                 let repo = relative(task.repo, cli.repo.as_deref());
                 let root = crate::locate_root(repo.as_deref(), &cwd)?;
@@ -456,7 +511,8 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                 let template = relative(task.template, cli.template.as_deref());
                 let providers = Providers::load(config.as_deref())?;
                 let templates = Templates::load(&root, project.as_deref(), template.as_deref())?;
-                let output = relative(task.output, cli.output.as_deref()).unwrap_or_else(|| root.join("tmp/seedream"));
+                let output = relative(task.output, cli.output.as_deref())
+                    .unwrap_or_else(|| root.join("tmp/seedream"));
                 let cache = Cache::new(relative(task.cache_dir, cli.cache_dir.as_deref()))?;
                 let (request, out) = preflight(
                     &entry,
@@ -470,7 +526,11 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                 )?;
                 let path = std::path::absolute(out.path("png"))?;
                 let path = path.to_string_lossy();
-                let key = if cfg!(windows) { path.to_lowercase() } else { path.into_owned() };
+                let key = if cfg!(windows) {
+                    path.to_lowercase()
+                } else {
+                    path.into_owned()
+                };
                 ensure!(outputs.insert(key), "清单内有重复输出路径。");
                 if let Some(previous) = &row.completed {
                     let image = out
