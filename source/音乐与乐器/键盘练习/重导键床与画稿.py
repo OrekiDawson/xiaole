@@ -1,0 +1,173 @@
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+SOURCE = Path(__file__).resolve().parent
+OUTPUT = SOURCE.parents[2] / '音乐与乐器'
+BLACK = {1, 3, 6, 8, 10}
+
+
+def keybed(first, last, tint, seed):
+    white = [n for n in range(first, last + 1) if n % 12 not in BLACK]
+    black = [n for n in range(first, last + 1) if n % 12 in BLACK]
+    unit, depth, thickness = 64, 324, 27
+    width = len(white) * unit
+    y, x = np.ogrid[:depth, :width]
+    rng = np.random.default_rng(seed)
+    shading = -12 * np.exp(-y / 62) + 3 * np.sin(x / 425)
+    texture = rng.normal(0, 2.4, (depth, width))
+    color = np.clip(np.array(tint)[None, None, :] + (texture + shading)[..., None], 0, 255)
+    top = Image.fromarray(color.astype('uint8'), 'RGB').convert('RGBA')
+    draw = ImageDraw.Draw(top)
+    draw.rectangle((0, 0, width - 1, 5), fill=(112, 48, 38))
+    for edge in range(unit, width, unit):
+        draw.line((edge, 6, edge, depth - 1), fill=(169, 153, 136), width=2)
+        draw.line((edge + 2, 8, edge + 2, depth - 1), fill=(222, 211, 194))
+    shadow = Image.new('RGBA', top.size)
+    draw = ImageDraw.Draw(shadow)
+    for note in black:
+        edge = white.index(note - 1) * unit + unit
+        draw.polygon([(edge - 18, 10), (edge + 20, 10), (edge + 29, 191), (edge - 13, 203)], fill=(64, 48, 39, 89))
+    top.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(5)))
+    draw = ImageDraw.Draw(top)
+    for note in black:
+        edge = white.index(note - 1) * unit + unit
+        draw.polygon([(edge - 19, 2), (edge + 19, 2), (edge + 20, 178), (edge + 14, 190), (edge - 16, 190), (edge - 21, 179)], fill=(28, 27, 27))
+        draw.polygon([(edge - 16, 2), (edge + 13, 2), (edge + 13, 174), (edge - 17, 174)], fill=(56, 52, 48))
+        draw.line((edge - 16, 3, edge - 17, 171), fill=(88, 80, 72), width=2)
+        draw.polygon([(edge - 17, 174), (edge + 13, 174), (edge + 18, 179), (edge + 12, 186), (edge - 13, 186)], fill=(44, 41, 39))
+    face = Image.new('RGBA', (width, thickness))
+    draw = ImageDraw.Draw(face)
+    for row in range(thickness):
+        shade = int(22 + row * 0.9)
+        draw.line((0, row, width, row), fill=tuple(c - shade for c in tint))
+    for edge in range(unit, width, unit):
+        draw.line((edge, 0, edge, thickness - 1), fill=(160, 143, 126), width=5)
+    return top, face, len(white), len(black)
+
+
+def warp(layer, size, corners):
+    width, height = layer.size
+    target = [(0, 0), (width, 0), (width, height), (0, height)]
+    system, values = [], []
+    for (x, y), (u, v) in zip(corners, target):
+        system.extend([[x, y, 1, 0, 0, 0, -u*x, -u*y], [0, 0, 0, x, y, 1, -v*x, -v*y]])
+        values.extend([u, v])
+    coefficients = np.linalg.solve(system, values)
+    return layer.transform(size, Image.Transform.PERSPECTIVE, coefficients, Image.Resampling.BICUBIC)
+
+
+def restore_hands(original, edited, hand_regions):
+    scale = original.width / 1200
+    for points in hand_regions:
+        low_x, low_y = np.floor(np.min(points, axis=0) * scale).astype(int)
+        high_x, high_y = np.ceil(np.max(points, axis=0) * scale).astype(int)
+        box = (low_x, low_y, high_x + 1, high_y + 1)
+        patch = original.crop(box)
+        region = Image.new('L', patch.size)
+        ImageDraw.Draw(region).polygon([(x*scale-low_x, y*scale-low_y) for x, y in points], fill=255)
+        colors = np.array(patch.convert('RGB'), dtype=np.int16)
+        red, green, blue = colors.transpose((2, 0, 1))
+        flesh = np.clip((red - green - 25) * 12, 0, 255) * np.clip((green - blue - 10) * 13, 0, 255) / 255
+        flesh[red < 150] = 0
+        mask = Image.fromarray(np.minimum(flesh, np.array(region)).astype('uint8')).filter(ImageFilter.GaussianBlur(0.55))
+        edited.paste(patch, box[:2], mask)
+
+
+def add_contact_shadows(edited, surface, positions):
+    scale = edited.width / 1200
+    shade = Image.new('L', edited.size)
+    draw = ImageDraw.Draw(shade)
+    for x, y in positions:
+        box = tuple(round(v * scale) for v in (x - 4, y - 1, x + 6, y + 4))
+        draw.ellipse(box, fill=106)
+    blurred = shade.filter(ImageFilter.GaussianBlur(1.1 * scale))
+    shadow = Image.new('RGBA', edited.size, (103, 81, 67, 0))
+    shadow.putalpha(ImageChops.multiply(blurred, surface.getchannel('A')))
+    edited.alpha_composite(shadow)
+
+
+def composite(name, filename, top, face, quad, front, hands, contacts):
+    original = Image.open(SOURCE / f'{name}.png').convert('RGBA')
+    scale = original.width / 1200
+    edited = original.copy()
+    def project(layer, corners):
+        return warp(layer, original.size, [(x * scale, y * scale) for x, y in corners])
+    surface = project(top, quad)
+    edited.alpha_composite(project(face, front))
+    edited.alpha_composite(surface)
+    add_contact_shadows(edited, surface, contacts)
+    restore_hands(original, edited, hands)
+    rgb = edited.convert('RGB')
+    rgb.save(OUTPUT / f'{filename}.png')
+    rgb.save(OUTPUT / f'{filename}.webp', quality=90, method=6)
+    return rgb
+
+def export_keys(name, top, face):
+    width, depth = top.size
+    canvas = Image.new('RGBA', (width + 56, depth + face.height + 48))
+    canvas.alpha_composite(top, (28, 24))
+    canvas.alpha_composite(face, (28, depth + 24))
+    canvas.save(OUTPUT / f'{name}.png')
+
+
+def music_rest():
+    canvas = Image.new('RGBA', (1024, 620))
+    draw = ImageDraw.Draw(canvas)
+    rail = (53, 55, 55)
+    rim = (97, 103, 103)
+    # 黑色开框谱架正面略俯视，底端两根插脚供键盘机身定位。
+    draw.polygon([(144,574),(165,574),(183,479),(159,479)], fill=rail)
+    draw.polygon([(858,574),(879,574),(865,479),(841,479)], fill=rail)
+    draw.polygon([(119,477),(155,67),(869,67),(911,477),(879,470),(842,98),(181,98),(151,470)], fill=rail)
+    draw.line([(142,462),(170,83),(855,83),(888,462)], fill=rim, width=4)
+    draw.polygon([(484,94),(535,94),(544,467),(480,467)], fill=rail)
+    draw.line([(492,101),(490,462)], fill=rim, width=4)
+    draw.polygon([(138,432),(890,432),(906,461),(116,461)], fill=(77,81,81))
+    draw.polygon([(116,461),(906,461),(906,484),(116,484)], fill=rail)
+    draw.line((119,462,903,462), fill=(124,129,126), width=4)
+    canvas.save(OUTPUT / '电子琴插接谱架-01.png')
+
+
+def contact_sheet(keyboard, piano):
+    canvas = Image.new('RGB', (1740, 1170), (246, 240, 227))
+    for row, (art, crops) in enumerate([
+        (keyboard, [(475, 244, 842, 608), (252, 444, 637, 775), (675, 185, 928, 426)]),
+        (piano, [(234, 306, 717, 538), (479, 470, 936, 795), (328, 156, 586, 362)]),
+    ]):
+        scale = art.width / 1200
+        full = art.copy()
+        full.thumbnail((790, 540), Image.Resampling.LANCZOS)
+        top = 24 + row * 575
+        canvas.paste(full, (24, top))
+        for limits, (left, y, width, height) in zip(crops, [(840, top, 870, 300), (840, top + 310, 490, 240), (1345, top + 310, 360, 240)]):
+            crop = art.crop(tuple(round(v * scale) for v in limits))
+            crop.thumbnail((width, height), Image.Resampling.LANCZOS)
+            canvas.paste(crop, (left + (width-crop.width)//2, y + (height-crop.height)//2))
+    canvas.save(OUTPUT / '电子琴与钢琴练习-接触校样-02.png')
+    canvas.save(OUTPUT / '电子琴与钢琴练习-接触校样-02.webp', quality=88, method=6)
+
+def main():
+    keyboard, keyboard_face, white, black = keybed(36, 96, (244, 237, 222), 10)
+    assert (white, black) == (36, 25)
+    piano, piano_face, white, black = keybed(21, 108, (246, 235, 216), 11)
+    assert (white, black) == (52, 36)
+    export_keys('电子琴61键床-01', keyboard, keyboard_face)
+    export_keys('钢琴88键床-01', piano, piano_face)
+    music_rest()
+    keyboard_art = composite('keyboard', '音乐教室练电子琴-02', keyboard, keyboard_face,
+              [(554, 253), (833, 568), (707, 598), (481, 269)],
+              [(481, 269), (707, 598), (704, 616), (482, 285)],
+              [[(479,310),(536,305),(559,338),(551,354),(480,351)],
+               [(508,378),(569,361),(607,405),(595,424),(507,420)]], [(548,338), (591,409)])
+    piano_art = composite('piano', '家里练立式钢琴-02', piano, piano_face,
+              [(236, 479), (642, 313), (706, 332), (321, 519)],
+              [(321, 519), (706, 332), (703, 345), (321, 536)],
+              [[(528,402),(539,373),(574,374),(626,389),(669,416),(664,431),(629,437),(573,421),(540,423)],
+               [(600,366),(612,339),(641,342),(696,359),(727,363),(728,386),(690,387),(635,380),(608,380)]], [(538,402), (610,365)])
+    contact_sheet(keyboard_art, piano_art)
+
+
+if __name__ == '__main__':
+    main()
