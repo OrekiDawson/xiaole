@@ -60,6 +60,8 @@ struct Row {
     retries: Vec<RetryEvent>,
     #[serde(default)]
     completed: Option<Completion>,
+    #[serde(default)]
+    verify_previous_success: bool,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -86,6 +88,7 @@ struct Job {
     out: Output,
     network: Option<Network>,
     limit: usize,
+    provider_endpoint: reqwest::Url,
     policy: Policy,
 }
 
@@ -154,8 +157,7 @@ fn run_round(
         let mut provider_slots = BTreeMap::new();
         let mut request_keys = HashSet::new();
         for job in pending {
-            let provider = &job.request.spec.provider;
-            let slots = provider_slots.entry(provider.clone()).or_insert(0);
+            let slots = provider_slots.entry(job.provider_endpoint.clone()).or_insert(0);
             if active.len() < max_concurrency
                 && *slots < job.limit
                 && request_keys.insert(job.request.cache_key.clone())
@@ -271,6 +273,7 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
             detail: String::new(),
             retries: Vec::new(),
             completed: None,
+            verify_previous_success: false,
         })
         .collect();
     if options.retry_failed {
@@ -285,6 +288,8 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
     }
     if cli.execute {
         for (row, old) in rows.iter_mut().zip(previous) {
+            row.verify_previous_success =
+                old.verify_previous_success || old.status == Status::Succeeded;
             row.completed = old.completed;
             row.retries = old.retries;
         }
@@ -340,11 +345,18 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                     row.detail = "已核对原有成图和生成记录。".into();
                     return Ok(None);
                 }
-                if cli.execute && out.matches_completed(&request) {
+                if cli.execute
+                    && !cache.has_pending(&request.cache_key)
+                    && out.matches_completed(&request)
+                {
                     row.completed = Some(Completion::read(&request, &out)?);
                     row.detail = "同版成图和生成记录齐全，已跳过。".into();
                     return Ok(None);
                 }
+                ensure!(
+                    !row.verify_previous_success,
+                    "无法验证上次成功记录，请检查原始交付。"
+                );
                 if !cli.execute {
                     out.check_unused(None)?;
                     if cli.print_prompt {
@@ -362,7 +374,7 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                     }
                     return Ok(None);
                 }
-                let limit = providers.batch_limit(&request.spec.provider)?;
+                let (provider_endpoint, limit) = providers.batch_limit(&request.spec)?;
                 if limit == 0 {
                     bail!("{} 本机没有可用并发额度。", request.spec.provider);
                 }
@@ -373,6 +385,7 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                     out,
                     network: cli.network.or(entry.network),
                     limit,
+                    provider_endpoint,
                     policy,
                 }))
             })();

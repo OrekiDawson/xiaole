@@ -241,6 +241,10 @@ def verify_batch(cwd, baseline, config, sent, trace):
     assert len(sent) == count + 10
 
     limits["batch_limits"]["first"]["reserved_for_other_devices"] = 5
+    limits["providers"]["alias"] = limits["providers"]["first"]
+    limits["batch_limits"]["alias"] = {"total": 7, "reserved_for_other_devices": 0}
+    for index in (11, 13, 15, 17, 19):
+        jobs[index]["provider"] = "alias"
     config.write_text(json.dumps(limits), encoding="utf-8")
     for size in (3, 5, 8, 13, 20):
         manifest.write_text(json.dumps(jobs[:size]), encoding="utf-8")
@@ -349,6 +353,28 @@ def verify_reliability(cwd, baseline, config, sent):
     assert [path for path, _, _ in sent[before:] if path == "/retry-image.png"] == ["/retry-image.png"] * 3
     report = json.loads((cwd / "out/download-resume.json").read_text(encoding="utf-8"))
     assert len(report["retries"]) == 1 and report["retries"][0]["wait_ms"] == 0
+    for index, lost in enumerate((("png",), ("json",), ("png", "json"))):
+        name = f"paid-recovery-{index}"
+        prompt.write_text(name, encoding="utf-8")
+        args = single(name, "--no-cache")
+        run(args, cwd)
+        picture = cwd / f"out/{name}.png"
+        receipt = picture.with_suffix(".json")
+        attempt = picture.with_suffix(".attempt")
+        key = json.loads(receipt.read_text(encoding="utf-8"))["cache"]["key"]
+        cache = cwd / "cache"
+        paid = cache / "paid" / key
+        paid.write_bytes(sha256(PNG).hexdigest().encode() + PNG)
+        (cache / "pending" / key).write_text(json.dumps(str(attempt)), encoding="utf-8")
+        attempt.write_text(key, encoding="utf-8")
+        stale = PNG + b"previous paid generation"
+        (cache / "result" / key).write_bytes(sha256(stale).hexdigest().encode() + stale)
+        for suffix in lost:
+            picture.with_suffix(f".{suffix}").unlink()
+        before = len(sent)
+        run(args, cwd)
+        assert len(sent) == before and picture.read_bytes() == PNG and receipt.is_file()
+        assert not (paid.exists() or attempt.exists() or (cache / "pending" / key).exists())
     print("通过：默认重试、余额错误直报、总超时、防重复提交、续下载与渠道熔断隔离。")
 
 

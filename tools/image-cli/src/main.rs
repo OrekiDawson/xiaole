@@ -403,21 +403,19 @@ fn submit(
     no_cache: bool,
     retries: &mut service::Retries,
 ) -> Result<()> {
-    let request = cache.request(&job.cache_key)?;
-    let resume_key = cache
-        .pending_download(&job.cache_key)
-        .map(|_| job.cache_key.as_str());
+    let request = cache.request(&job.cache_key, &out.path("attempt"))?;
+    let resume_key = request.is_recovery().then_some(job.cache_key.as_str());
     out.check_unused(resume_key)?;
-    let connection = if resume_key.is_some() || no_cache || cache.result(&job.cache_key).is_none() {
+    let connection = if request.needs_network(no_cache) {
         Some(service::connect(job, network, circuits, retries.policy)?)
     } else {
         None
     };
     out.submit(job, resume_key, || {
-        let (bytes, cache_hit) =
-            request.get_or_generate(no_cache, &out.path("attempt"), connection, job, retries)?;
+        let (bytes, cache_hit) = request.get_or_generate(no_cache, connection, job, retries)?;
         Ok((bytes, cache_hit, retries.events.clone()))
-    })
+    })?;
+    request.finish()
 }
 
 fn print_runtime_error(error: &anyhow::Error) {

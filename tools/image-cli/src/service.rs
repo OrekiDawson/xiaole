@@ -338,7 +338,11 @@ fn retry_after(response: &Response) -> Option<Duration> {
         return Some(Duration::from_secs(seconds));
     }
     let time = chrono::DateTime::parse_from_rfc2822(header).ok()?;
-    Some((time - chrono::Utc::now()).to_std().unwrap_or_default())
+    Some(
+        time.signed_duration_since(chrono::Utc::now())
+            .to_std()
+            .unwrap_or_default(),
+    )
 }
 
 #[derive(Debug)]

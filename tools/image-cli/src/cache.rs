@@ -74,29 +74,42 @@ impl Cache {
         Some(data)
     }
 
-    pub fn pending_download(&self, key: &str) -> Option<reqwest::Url> {
-        if !self.file("pending", key).is_file() {
-            return None;
-        }
-        let bytes = self.read("download", key)?;
-        reqwest::Url::parse(std::str::from_utf8(&bytes).ok()?).ok()
+    pub fn has_pending(&self, key: &str) -> bool {
+        self.file("pending", key).is_file()
     }
 
-    pub fn request(&self, key: &str) -> Result<Request<'_>> {
+    pub fn request(&self, key: &str, output: &Path) -> Result<Request<'_>> {
         let lock = self.lock_file(key)?;
         lock.try_lock()
             .with_context(|| format!("相同请求正在执行或占用文件无法锁定（{key}）。"))?;
         let pending = self.file("pending", key);
-        match fs::symlink_metadata(&pending) {
-            Ok(_) if self.pending_download(key).is_some() => (),
-            Ok(_) => anyhow::bail!("相同请求有待核实计费记录（{key}）。请先核对服务回执。"),
-            Err(error) if error.kind() == ErrorKind::NotFound => (),
+        let output = std::path::absolute(output)?;
+        let recovery = match fs::read(&pending) {
+            Ok(data) => {
+                let written = serde_json::from_slice::<PathBuf>(&data).ok();
+                let recovery = if written.as_ref() == Some(&output) {
+                    self.read("paid", key)
+                        .filter(|bytes| png_dimensions(bytes).is_ok())
+                        .map(Recovery::Paid)
+                        .or_else(|| {
+                            let bytes = self.read("download", key)?;
+                            let url = reqwest::Url::parse(std::str::from_utf8(&bytes).ok()?).ok()?;
+                            Some(Recovery::Download(url))
+                        })
+                } else {
+                    None
+                };
+                recovery.with_context(|| format!("相同请求有待核实计费记录（{key}）。请先核对服务回执。"))?
+            }
+            Err(error) if error.kind() == ErrorKind::NotFound => Recovery::None,
             Err(error) => return Err(error).context("无法检查待核实计费记录。"),
-        }
+        };
         Ok(Request {
             cache: self,
             key: key.to_owned(),
             pending,
+            output,
+            recovery,
             _lock: lock,
         })
     }
@@ -186,66 +199,97 @@ pub struct Request<'a> {
     cache: &'a Cache,
     key: String,
     pending: PathBuf,
+    output: PathBuf,
+    recovery: Recovery,
     _lock: File,
 }
 
+enum Recovery {
+    None,
+    Paid(Vec<u8>),
+    Download(reqwest::Url),
+}
+
 impl Request<'_> {
-    pub fn start(&self, output: &Path) -> Result<()> {
-        self.clear_download()?;
+    pub fn is_recovery(&self) -> bool {
+        !matches!(self.recovery, Recovery::None)
+    }
+
+    pub fn needs_network(&self, no_cache: bool) -> bool {
+        match self.recovery {
+            Recovery::Paid(_) => false,
+            Recovery::Download(_) => true,
+            Recovery::None => no_cache || self.cache.result(&self.key).is_none(),
+        }
+    }
+
+    fn start(&self) -> Result<()> {
+        self.clear("paid")?;
+        self.clear("download")?;
         fs::create_dir_all(self.cache.0.join("pending"))?;
         let mut marker = OpenOptions::new()
             .write(true)
             .create_new(true)
             .open(&self.pending)
             .context("无法登记本次待计量请求。")?;
-        writeln!(
-            marker,
-            "{}\n{}",
-            chrono::Utc::now().to_rfc3339(),
-            output.display()
-        )?;
+        serde_json::to_writer(&mut marker, &self.output)?;
         marker.sync_all().context("无法持久化本次计量状态。")
     }
 
-    pub fn finish(&self, bytes: &[u8]) -> Result<()> {
-        ensure!(self.pending.is_file(), "缺少待核实请求记录。");
+    fn stage_paid(&self, bytes: &[u8]) -> Result<()> {
         png_dimensions(bytes)?;
         self.cache
-            .store("result", &self.key, bytes)
+            .store("paid", &self.key, bytes)
+            .context("无法保全本次已收到的图片，保留待核实请求记录。")
+    }
+
+    pub fn finish(&self) -> Result<()> {
+        if !self.pending.exists() {
+            return Ok(());
+        }
+        let bytes = self
+            .cache
+            .read("paid", &self.key)
+            .context("缺少本次付费图片的本机凭证。")?;
+        self.cache
+            .store("result", &self.key, &bytes)
             .context("无法保存已收到的结果，保留待核实请求记录。")?;
         fs::remove_file(&self.pending).context("无法移除已确认的请求占用。")?;
-        if self.clear_download().is_err() {
-            eprintln!("无法清理已完成任务的本机下载回执。");
+        for kind in ["paid", "download"] {
+            if self.clear(kind).is_err() {
+                eprintln!("无法清理已完成任务的本机恢复记录。");
+            }
         }
         Ok(())
     }
 
-    fn clear_download(&self) -> Result<()> {
-        match fs::remove_file(self.cache.file("download", &self.key)) {
+    fn clear(&self, kind: &str) -> Result<()> {
+        match fs::remove_file(self.cache.file(kind, &self.key)) {
             Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
-            result => result.context("无法清理本机下载回执。"),
+            result => result.context("无法清理本机恢复记录。"),
         }
     }
 
     pub fn get_or_generate(
         &self,
         no_cache: bool,
-        output: &Path,
-        connection: Option<Connection>,
+        connection: Option<Connection<'_>>,
         job: &Prepared,
         retries: &mut Retries,
     ) -> Result<(Vec<u8>, bool)> {
-        let pending_download = self.cache.pending_download(&self.key);
-        if pending_download.is_none() && !no_cache {
+        if let Recovery::Paid(bytes) = &self.recovery {
+            return Ok((bytes.clone(), false));
+        }
+        if !self.is_recovery() && !no_cache {
             if let Some(bytes) = self.cache.result(&self.key) {
                 return Ok((bytes, true));
             }
         }
         let connection = connection.context("缓存已被清理，请重新预检后运行。")?;
-        let generated = if let Some(url) = pending_download {
-            Generated::Download(url)
+        let generated = if let Recovery::Download(url) = &self.recovery {
+            Generated::Download(url.clone())
         } else {
-            self.start(output)?;
+            self.start()?;
             match connection.generate(job, retries) {
                 Err(error) if error.is::<Rejected>() => {
                     fs::remove_file(&self.pending).context("无法移除已拒绝的请求占用。")?;
@@ -264,7 +308,7 @@ impl Request<'_> {
             Generated::Bytes(bytes) => bytes,
             Generated::Download(url) => connection.download(url, retries)?,
         };
-        self.finish(&bytes)?;
+        self.stage_paid(&bytes)?;
         Ok((bytes, false))
     }
 }

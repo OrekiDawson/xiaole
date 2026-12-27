@@ -546,6 +546,7 @@ impl Output {
             match fs::symlink_metadata(self.path(ext)) {
                 Err(error) if error.kind() == std::io::ErrorKind::NotFound => (),
                 Err(error) => return Err(error.into()),
+                Ok(meta) if ext != "attempt" && resume_key.is_some() && meta.is_file() => (),
                 Ok(_)
                     if ext == "attempt"
                         && resume_key.is_some_and(|key| self.is_own_attempt(key)) =>
@@ -603,19 +604,41 @@ impl Output {
             "output": { "filename": format!("{}.png", self.name), "bytes": bytes.len(),
                 "width": width, "height": height, "sha256": sha256(&bytes) }
         });
-        let mut image = NamedTempFile::new_in(&self.dir)?;
-        image.write_all(&bytes)?;
-        image.as_file().sync_all()?;
-        let mut receipt = NamedTempFile::new_in(&self.dir)?;
-        serde_json::to_writer_pretty(&mut receipt, &record)?;
-        writeln!(receipt)?;
-        receipt.as_file().sync_all()?;
-        receipt
-            .persist_noclobber(self.path("json"))
-            .context("无法保存生成记录。")?;
-        image
-            .persist_noclobber(self.path("png"))
-            .context("无法保存生成原图。")?;
+        let image_path = self.path("png");
+        let receipt_path = self.path("json");
+        let image_exists = resume_key.is_some() && image_path.is_file();
+        let receipt_exists = resume_key.is_some() && receipt_path.is_file();
+        if image_exists {
+            ensure!(
+                fs::read(&image_path)? == bytes,
+                "现有原图与本次付费结果不同，无法恢复。"
+            );
+        }
+        if receipt_exists {
+            let saved: Value = serde_json::from_slice(&fs::read(&receipt_path)?)?;
+            ensure!(
+                saved["cache"]["key"] == record["cache"]["key"]
+                    && saved["output"] == record["output"],
+                "现有生成记录与本次付费结果不同，无法恢复。"
+            );
+        }
+        if !receipt_exists {
+            let mut receipt = NamedTempFile::new_in(&self.dir)?;
+            serde_json::to_writer_pretty(&mut receipt, &record)?;
+            writeln!(receipt)?;
+            receipt.as_file().sync_all()?;
+            receipt
+                .persist_noclobber(receipt_path)
+                .context("无法保存生成记录。")?;
+        }
+        if !image_exists {
+            let mut image = NamedTempFile::new_in(&self.dir)?;
+            image.write_all(&bytes)?;
+            image.as_file().sync_all()?;
+            image
+                .persist_noclobber(&image_path)
+                .context("无法保存生成原图。")?;
+        }
         fs::remove_file(attempt)?;
         let status = if cache_hit {
             "缓存命中，已复用"

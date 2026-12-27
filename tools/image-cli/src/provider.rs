@@ -159,15 +159,33 @@ impl Providers {
             .policy(matches!(spec.encoding, Encoding::Ark))
     }
 
-    pub fn batch_limit(&self, provider: &str) -> Result<usize> {
-        let Some(limit) = self.batch_limits.get(provider) else {
-            return Ok(1);
-        };
-        limit
-            .total
-            .get()
-            .checked_sub(limit.reserved_for_other_devices)
-            .with_context(|| format!("{provider} 的其他设备预留超过 Provider 总并发额度。"))
+    pub fn batch_limit(&self, spec: &RequestSpec) -> Result<(Url, usize)> {
+        let mut endpoint = spec.endpoint.clone();
+        let (base, _) = endpoint
+            .path()
+            .rsplit_once("/images/")
+            .context("无法识别生图端点。")?;
+        endpoint.set_path(&base.to_owned());
+        let mut available = None;
+        for (name, limit) in &self.batch_limits {
+            let same_endpoint = name == &spec.provider
+                || (spec.provider == "ark" && name == "seedream")
+                || self.providers.get(name).is_some_and(|provider| {
+                    Url::parse(&provider.base_url).is_ok_and(|mut url| {
+                        url.set_path(&url.path().trim_end_matches('/').to_owned());
+                        url == endpoint
+                    })
+                });
+            if same_endpoint {
+                let slots = limit
+                    .total
+                    .get()
+                    .checked_sub(limit.reserved_for_other_devices)
+                    .with_context(|| format!("{name} 的其他设备预留超过 Provider 总并发额度。"))?;
+                available = Some(available.map_or(slots, |previous: usize| previous.min(slots)));
+            }
+        }
+        Ok((endpoint, available.unwrap_or(1)))
     }
 
     pub fn resolve(
