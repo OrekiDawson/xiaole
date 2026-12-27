@@ -11,6 +11,11 @@
 - [莫莉幻想](莫莉幻想/README.md)：小乐喜欢这里的[游艺区](莫莉幻想/游艺区/README.md)与[kidzooona](莫莉幻想/kidzooona/README.md)。
 - [幻贝家](幻贝家/README.md)：以杭州远洋乐堤港三楼历史门店为取景背景，可翻看门口留影、海洋球池、船形组合滑梯与童童人偶服画页。
 
+<p align="center">
+  <a href="莫莉幻想/游艺区/README.md"><img src="莫莉幻想/游艺区/莫莉幻想门口留影-02.webp" width="320" alt="小乐在莫莉幻想门口"></a>
+  <a href="幻贝家/README.md"><img src="幻贝家/幻贝家海洋球池-02.webp" width="320" alt="小乐在幻贝家海洋球池"></a>
+</p>
+
 ## 在现实中的餐馆吃顿饭
 
 [食其家（SUKIYA）](食其家/README.md)：小乐期待一顿牛丼和味噌汤。
