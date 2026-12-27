@@ -4,7 +4,7 @@
   "assets": [
     {
       "id": "WARDROBE-HOME-WAFFLE-01",
-      "path": "衣柜/在家穿燕麦色软衣.png",
+      "path": "source/衣柜/燕麦色居家衣/在家穿燕麦色软衣.png",
       "bytes": 5320428,
       "sha256": "836082d837e7483a8d9991da1f761c4af5e25f1fac53c0c823f07be14d6b4e0d",
       "status": "正式服装参考（已制作验收）",
@@ -13,7 +13,7 @@
     },
     {
       "id": "WARDROBE-FESTIVAL-SPRING-01",
-      "path": "衣柜/穿上朱红盘扣去拜年.png",
+      "path": "source/衣柜/新年的盘扣衣裳/穿上朱红盘扣去拜年.png",
       "bytes": 5344536,
       "sha256": "11e21d015023eb484dd81e5fb9120dd55dd07b850d9d78390db0154ddc7e997b",
       "status": "正式服装参考（已制作验收）",
@@ -31,7 +31,7 @@
     },
     {
       "id": "WARDROBE-SUMMER-POLO-01",
-      "path": "衣柜/穿着藏蓝翻领衫去出游.png",
+      "path": "source/衣柜/穿着藏蓝翻领衫去出游/穿着藏蓝翻领衫去出游.png",
       "bytes": 4772262,
       "sha256": "ac7064eee5b31b25c54c3fce748e036bcf8164fdd3501ccb075e022a83fab133",
       "status": "正式服装参考（已制作验收）",
@@ -40,7 +40,7 @@
     },
     {
       "id": "WARDROBE-AUTUMN-CORDUROY-01",
-      "path": "衣柜/穿着栗格衫去书店.png",
+      "path": "source/衣柜/穿着栗格衫去书店/穿着栗格衫去书店.png",
       "bytes": 4838399,
       "sha256": "08633624b3a5156c11ce702928980d0dfeb7defe06641868f2d4db6dd7d7d504",
       "status": "正式服装参考（已制作验收）",
@@ -67,7 +67,7 @@
     },
     {
       "id": "WARDROBE-SPRING-KNIT-01",
-      "path": "衣柜/春风里的蓝条开衫.png",
+      "path": "source/衣柜/春日的蓝条开衫/春风里的蓝条开衫.png",
       "bytes": 5613538,
       "sha256": "526506e31c6da4446e83da57ae24edb131d60ae4096c14a6b1831a40712e921f",
       "status": "正式服装参考（已制作验收）",
@@ -76,7 +76,7 @@
     },
     {
       "id": "WARDROBE-WINTER-SNOW-01",
-      "path": "衣柜/雪天穿上蓝棉衣.png",
+      "path": "source/衣柜/雪天出门/雪天穿上蓝棉衣.png",
       "bytes": 5608855,
       "sha256": "3338e8dfa11ecb57c42af2ae8a52d9e3b20aea728801ccafa6ca39338479610a",
       "status": "正式服装参考（已制作验收）",
@@ -103,7 +103,7 @@
     },
     {
       "id": "WARDROBE-SPRING-PICNIC-01",
-      "path": "衣柜/穿着草绿马甲去野餐.png",
+      "path": "source/衣柜/春天的野餐马甲/穿着草绿马甲去野餐.png",
       "bytes": 5945838,
       "sha256": "f423bb46d178f93a0691af8696c35cda730be4bb3ae48c9a933def36defce72c",
       "status": "正式服装参考（已制作验收）",
@@ -112,7 +112,7 @@
     },
     {
       "id": "WARDROBE-AUTUMN-RAIN-01",
-      "path": "衣柜/秋雨里的海蓝外套.png",
+      "path": "source/衣柜/秋雨出门/秋雨里的海蓝外套.png",
       "bytes": 6249019,
       "sha256": "10f1f34d5e12a647d6385f04f2c80ad95fe7d5ff9b654c774dc704b1dab54e44",
       "status": "正式服装参考（已制作验收）",
@@ -139,7 +139,7 @@
     },
     {
       "id": "WARDROBE-SUMMER-COURT-01",
-      "path": "衣柜/小乐穿上橘白球衣.png",
+      "path": "source/衣柜/橘白球场装/小乐穿上橘白球衣.png",
       "bytes": 5370997,
       "sha256": "5b45b0e6f4750b2e42f5c0b5a1a33dddf297098ba75a08759dcb0a0f3bc451db",
       "status": "正式服装参考（已制作验收）",
@@ -148,7 +148,7 @@
     },
     {
       "id": "WARDROBE-WINTER-FLEECE-01",
-      "path": "衣柜/初冬的麦黄抓绒衫.png",
+      "path": "source/衣柜/初冬的抓绒衫/初冬的麦黄抓绒衫.png",
       "bytes": 6369473,
       "sha256": "ac3ea2e8328e215fdea76d528acf09260dceebe23e7429ecb75c001193ab1918",
       "status": "正式服装参考（已制作验收）",
@@ -166,7 +166,7 @@
     },
     {
       "id": "WARDROBE-SUMMER-DINO-01",
-      "path": "衣柜/穿着恐龙背带裤去玩.png",
+      "path": "source/衣柜/恐龙背带裤/穿着恐龙背带裤去玩.png",
       "bytes": 5387613,
       "sha256": "2c33d72f52864d510ff1e9479f72b283e25edbc796a177b7204cd8ca38c0245f",
       "status": "正式服装参考（已制作验收）",
@@ -175,7 +175,7 @@
     },
     {
       "id": "WARDROBE-AUTUMN-DENIM-01",
-      "path": "衣柜/秋日里的牛仔夹克.png",
+      "path": "source/衣柜/秋天的牛仔夹克/秋日里的牛仔夹克.png",
       "bytes": 5556250,
       "sha256": "f4cefa6dc654fa7fc6100f320417e9557ddeb5a0931fad283ba77a21ffe9b61c",
       "status": "正式服装参考（已制作验收）",
@@ -238,7 +238,7 @@
     },
     {
       "id": "W18",
-      "path": "衣柜/小乐穿上迷彩服.png",
+      "path": "source/衣柜/校园军训/小乐穿上迷彩服.png",
       "bytes": 2190648,
       "sha256": "c20a48f6cc582d5793fe7d1bf179c3424d5a20538f6828beddc55c04e0835319",
       "status": "正式服装参考（已制作验收）",
@@ -247,7 +247,7 @@
     },
     {
       "id": "WARDROBE-SPRING-BASEBALL-01",
-      "path": "衣柜/春风里的砖红夹克.png",
+      "path": "source/衣柜/春天出门玩/春风里的砖红夹克.png",
       "bytes": 5258660,
       "sha256": "55d22b04f4e5b27564bc903375bd9a02ac72ca2dbb2510fb9235213229e9f655",
       "status": "正式服装参考（已制作验收）",
@@ -454,7 +454,7 @@
     },
     {
       "id": "WARDROBE-HOME-PAJAMA-FLAT-01",
-      "path": "衣柜/天蓝格纹睡衣平铺-01.png",
+      "path": "source/衣柜/天蓝格纹睡衣/天蓝格纹睡衣平铺-01.png",
       "bytes": 5956348,
       "sha256": "bf86017f0793bb2c8f4c73f0b37209e9f1fdd1f3dbe67fb24bbb5d69a0fc030c",
       "status": "双审通过的衣柜正式参考",
@@ -463,7 +463,7 @@
     },
     {
       "id": "WARDROBE-HOME-PAJAMA-FLAT-01-PREVIEW",
-      "path": "衣柜/天蓝格纹睡衣平铺-01.webp",
+      "path": "source/衣柜/天蓝格纹睡衣/天蓝格纹睡衣平铺-01.webp",
       "bytes": 474638,
       "sha256": "db6b53626784915a886eff3d05d9659489e70f351fbbfc168e1aeb7562425ef6",
       "status": "对应高清图的浏览预览",
@@ -472,7 +472,7 @@
     },
     {
       "id": "WARDROBE-HOME-PAJAMA-01",
-      "path": "衣柜/天蓝格纹睡衣试穿-03.png",
+      "path": "source/衣柜/天蓝格纹睡衣/天蓝格纹睡衣试穿-03.png",
       "bytes": 4952051,
       "sha256": "2b2917762f3af5995129e2983edd1b546f05e933ec4296c8a9662f5e6b231ff8",
       "status": "双审通过的衣柜正式参考",
@@ -481,7 +481,7 @@
     },
     {
       "id": "WARDROBE-HOME-PAJAMA-01-PREVIEW",
-      "path": "衣柜/天蓝格纹睡衣试穿-03.webp",
+      "path": "source/衣柜/天蓝格纹睡衣/天蓝格纹睡衣试穿-03.webp",
       "bytes": 344798,
       "sha256": "b820b5b16b9acb5561ba29904892c07a36ae78de6a27e917e0954a717aa9a0a0",
       "status": "对应高清图的浏览预览",
@@ -1345,7 +1345,7 @@
     },
     {
       "id": "WARDROBE-STAGE-CHOIR-01",
-      "path": "衣柜/童声合唱演出装-01.png",
+      "path": "source/衣柜/童声合唱演出装/童声合唱演出装-01.png",
       "bytes": 5430156,
       "sha256": "6da299e98f9132487963f697003748346c1aa56a030375a190baedd6d4ba4099",
       "status": "正式服装参考（已制作验收）",
@@ -1354,16 +1354,16 @@
     },
     {
       "id": "W16-CHOIR-STAGE-LAYOUT-01",
-      "path": "衣柜/童声合唱演出装平铺-01.png",
+      "path": "source/衣柜/童声合唱演出装/童声合唱演出装平铺-01.png",
       "bytes": 2448940,
       "sha256": "2befa7d736cc222103ab688156d3bc16745196fc0f02e958fb7533e8fce31a87",
       "status": "正式服装参考（已制作验收）",
-      "source": "衣柜/童声合唱演出装-01.png",
+      "source": "source/衣柜/童声合唱演出装/童声合唱演出装-01.png",
       "note": "与试穿图 01 右栏逐像素一致，保留原生成标识。"
     },
     {
       "id": "WARDROBE-SCHOOL-ACTIVITY-01",
-      "path": "衣柜/校园活动装试穿与平铺-02.png",
+      "path": "source/衣柜/校园校服/校园活动装试穿与平铺-02.png",
       "bytes": 5425244,
       "sha256": "bd23ba7680cbcbe88fae53f5f0e5c847c9d2fa5c7857bb0194ea8e39733d545d",
       "status": "正式服装参考（已制作验收）",
@@ -1372,7 +1372,7 @@
     },
     {
       "id": "WARDROBE-SPORT-CLASSIC-01",
-      "path": "衣柜/经典蓝白运动装-01.png",
+      "path": "source/衣柜/校园校服/经典蓝白运动装-01.png",
       "bytes": 5028852,
       "sha256": "7954a769eac5c1d01f2637856c319d4c23c700dde9beaaac32964c84c834f467",
       "status": "正式服装参考（已制作验收）",
@@ -1381,70 +1381,70 @@
     },
     {
       "id": "W17-CLASSIC-SPORT-LAYOUT-01",
-      "path": "衣柜/经典蓝白运动装平铺-01.png",
+      "path": "source/衣柜/校园校服/经典蓝白运动装平铺-01.png",
       "bytes": 2562294,
       "sha256": "267d24dfd0af42763a4fc563bda1832120fe6aa148ea93426eae7ac52f251bda",
       "status": "正式服装参考（已制作验收）",
-      "source": "衣柜/经典蓝白运动装-01.png",
+      "source": "source/衣柜/校园校服/经典蓝白运动装-01.png",
       "note": "与 01 右栏像素一致的独立平铺。"
     },
     {
       "id": "W17-CLASSIC-SPORT-JACKET-01",
-      "path": "衣柜/经典蓝白运动装夹克-01.png",
+      "path": "source/衣柜/校园校服/经典蓝白运动装夹克-01.png",
       "bytes": 887835,
       "sha256": "2465e9420e4f491c86e07ac3402c3fada2dca3fc87d23600d29995319716ed81",
       "status": "正式服装参考（已制作验收）",
-      "source": "衣柜/经典蓝白运动装-01.png",
+      "source": "source/衣柜/校园校服/经典蓝白运动装-01.png",
       "note": "中蓝立领、白肩袖、米白拉链、深蓝罗纹。"
     },
     {
       "id": "W17-CLASSIC-SPORT-SHORTS-01",
-      "path": "衣柜/经典蓝白运动装短裤-01.png",
+      "path": "source/衣柜/校园校服/经典蓝白运动装短裤-01.png",
       "bytes": 359014,
       "sha256": "f8d0306f41cc5cb7322c03d8509d80de1107cf7991cd1306576f7437b4490991",
       "status": "正式服装参考（已制作验收）",
-      "source": "衣柜/经典蓝白运动装-01.png",
+      "source": "source/衣柜/校园校服/经典蓝白运动装-01.png",
       "note": "深蓝短裤，两侧白边。"
     },
     {
       "id": "W17-CLASSIC-SPORT-SOCKS-01",
-      "path": "衣柜/经典蓝白运动装条纹白袜-01.png",
+      "path": "source/衣柜/校园校服/经典蓝白运动装条纹白袜-01.png",
       "bytes": 191516,
       "sha256": "0f5def7602c47023466153442974e348cf603869dd38d4c3c33bb0f2025cba14",
       "status": "正式服装参考（已制作验收）",
-      "source": "衣柜/经典蓝白运动装-01.png",
+      "source": "source/衣柜/校园校服/经典蓝白运动装-01.png",
       "note": "双蓝条罗纹白袜。"
     },
     {
       "id": "W17-CLASSIC-SPORT-SHOES-01",
-      "path": "衣柜/经典蓝白运动装蓝白运动鞋-01.png",
+      "path": "source/衣柜/校园校服/经典蓝白运动装蓝白运动鞋-01.png",
       "bytes": 531245,
       "sha256": "ee62e57ba8e3ff8d66a944d035f041057f098e9c35778f05d26f0caabe344524",
       "status": "正式服装参考（已制作验收）",
-      "source": "衣柜/经典蓝白运动装-01.png",
+      "source": "source/衣柜/校园校服/经典蓝白运动装-01.png",
       "note": "蓝白系带运动鞋，保留裁切范围内的原生成标识。"
     },
     {
       "id": "WARDROBE-WINTER-PINE-01",
-      "path": "衣柜/松针绿冬装-04.png",
+      "path": "source/衣柜/松针绿冬装/松针绿冬装-04.png",
       "bytes": 5119803,
       "sha256": "9dc66dcd461f36a8055b8d4b0541935860cab9f98f5402db62563e85c59a3d84",
       "status": "正式服装参考（已制作验收）",
-      "source": "衣柜/松针绿冬装-03.png",
+      "source": "source/衣柜/松针绿冬装/松针绿冬装-03.png",
       "note": "试穿与平铺整版。只补绘两处鲸鱼胸章下的外套布纹。原图保留，人物、绗缝、配饰、纸面及生成标识像素一致。"
     },
     {
       "id": "W04-PINE-WINTER-LAYOUT-02",
-      "path": "衣柜/松针绿冬装平铺-02.png",
+      "path": "source/衣柜/松针绿冬装/松针绿冬装平铺-02.png",
       "bytes": 2466956,
       "sha256": "3663b33ffb0dc470bdfdf8aea4a7f77369b9bcc63b9769752785bf617d17ecec",
       "status": "正式服装参考（已制作验收）",
-      "source": "衣柜/松针绿冬装平铺.png",
+      "source": "source/衣柜/松针绿冬装/松针绿冬装平铺.png",
       "note": "无胸章独立平铺，与试穿 04 的右侧平铺像素一致。外套、围巾、手套、长裤及鞋袜可直接对照。"
     },
     {
       "id": "WARDROBE-SUMMER-CITRUS-01",
-      "path": "衣柜/柑橘夏装-02.png",
+      "path": "source/衣柜/柑橘夏装/柑橘夏装-02.png",
       "bytes": 4928763,
       "sha256": "24371a878ec831042d558689e2848e5ae540f37a680b7f3281ba0368f7d0f070",
       "status": "正式服装参考（已制作验收）",
@@ -1453,7 +1453,7 @@
     },
     {
       "id": "WARDROBE-RAIN-YELLOW-01",
-      "path": "衣柜/黄色雨装-06.png",
+      "path": "source/衣柜/黄色雨装比例精修/黄色雨装-06.png",
       "bytes": 4554053,
       "sha256": "94ed4a2e79653dbd02dccea2ae214f8640ffdc0b213c29b8c13cd8b80875ed2e",
       "status": "正式服装参考（已制作验收）",
@@ -1462,7 +1462,7 @@
     },
     {
       "id": "WARDROBE-FESTIVAL-STARS-01",
-      "path": "衣柜/彩星生日装-09.png",
+      "path": "source/衣柜/彩星生日装/彩星生日装-09.png",
       "bytes": 4315707,
       "sha256": "8b6062a2f65cbb20626927f3aaa7abbdfe5fcc10d1254e05961e2676613d765e",
       "status": "正式服装参考（已制作验收）",
@@ -1721,7 +1721,7 @@
     },
     {
       "id": "WARDROBE-SCHOOL-SUMMER-FRONT-01",
-      "path": "衣柜/夏季校服正视-01.png",
+      "path": "source/衣柜/校园校服/夏季校服正视-01.png",
       "bytes": 5391214,
       "sha256": "a439c0dfb6215bf2b9341b5c7c497a8947856ddf605d525c8f4a141317d46ff3",
       "status": "夏装正视候选",
@@ -1730,7 +1730,7 @@
     },
     {
       "id": "WARDROBE-SCHOOL-SUMMER-BACK-03",
-      "path": "衣柜/夏季校服侧背-03.png",
+      "path": "source/衣柜/校园校服/夏季校服侧背-03.png",
       "bytes": 4412751,
       "sha256": "b505b68bc0ffd2014785b2949727b59b9375c4d9ee02443c4985ba03ccec4de5",
       "status": "夏装侧背合成候选；用户已确认其身高观感为跨视角参考",
@@ -2826,7 +2826,7 @@
     },
     {
       "id": "WARDROBE-SCHOOL-SPRING-AUTUMN-FRONT-01",
-      "path": "衣柜/春秋校服正视-01.png",
+      "path": "source/衣柜/校园校服/春秋校服正视-01.png",
       "bytes": 5358886,
       "sha256": "bfd3b0f4bb70d468e7d6f7765463bf85a05d311943b27d3856452cf39a8f131d",
       "status": "春秋校服正视试穿静态候选（tivevy，台式机DeepSeek生成并实看；待用户确认，非定稿）",

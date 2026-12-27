@@ -19,7 +19,7 @@
 ## 小乐的日常模样
 
 <p align="center">
-  <a href="../衣柜/README.md#阳光里的柑橘夏装"><img src="../衣柜/柑橘夏装-02.webp" width="250" alt="穿柑橘夏装的小乐"></a>
+  <a href="../衣柜/README.md#阳光里的柑橘夏装"><img src="../source/衣柜/柑橘夏装/柑橘夏装-02.webp" width="250" alt="穿柑橘夏装的小乐"></a>
   <a href="../学习与校园/README.md#科学观察"><img src="../学习与校园/放大镜看叶脉.webp" width="340" alt="小乐用放大镜观察叶脉"></a>
 </p>
 

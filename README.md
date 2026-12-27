@@ -1,7 +1,7 @@
 # 小乐（Xiaole）
 
 <p align="center">
-  <a href="衣柜/柑橘夏装-02.png"><img src="衣柜/柑橘夏装-02.webp" width="460" alt="穿着柑橘橙短袖和墨青短裤的小乐"></a>
+  <a href="source/衣柜/柑橘夏装/柑橘夏装-02.png"><img src="source/衣柜/柑橘夏装/柑橘夏装-02.webp" width="460" alt="穿着柑橘橙短袖和墨青短裤的小乐"></a>
 </p>
 
 > 我叫小乐，今年十一岁。我喜欢唱歌，也喜欢坐在地毯上玩很久很久。
@@ -17,9 +17,9 @@
 今天要上学。白色校服的袖口有一圈浅蓝，红领巾在肩背上铺开一个小小的三角。天气凉了，就换上春秋校服。
 
 <p align="center">
-  <a href="衣柜/夏季校服正视-02.png"><img src="衣柜/夏季校服正视-02.webp" width="240" alt="夏季校服正面"></a>
-  <a href="衣柜/夏季校服侧背-03.png"><img src="衣柜/夏季校服侧背-03.webp" width="240" alt="夏季校服侧背面"></a>
-  <a href="衣柜/春秋校服正视-02.png"><img src="衣柜/春秋校服正视-02.webp" width="240" alt="春秋校服"></a>
+  <a href="source/衣柜/校园校服/夏季校服正视-02.png"><img src="source/衣柜/校园校服/夏季校服正视-02.webp" width="240" alt="夏季校服正面"></a>
+  <a href="source/衣柜/校园校服/夏季校服侧背-03.png"><img src="source/衣柜/校园校服/夏季校服侧背-03.webp" width="240" alt="夏季校服侧背面"></a>
+  <a href="source/衣柜/校园校服/春秋校服正视-02.png"><img src="source/衣柜/校园校服/春秋校服正视-02.webp" width="240" alt="春秋校服"></a>
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@
   <a href="童年生活/README.md#小乐的早晨"><img src="童年生活/小乐坐在玄关系鞋带-02.png" width="340" alt="小乐在玄关系鞋带"></a>
 </p>
 
-[小乐的早晨](童年生活/README.md#小乐的早晨) · [校园衣柜](衣柜/校园衣柜.md) · [学习与校园](学习与校园/README.md)
+[小乐的早晨](童年生活/README.md#小乐的早晨) · [学习与校园](学习与校园/README.md)
 
 ## 一片叶子，一本故事书
 
@@ -79,12 +79,12 @@
 下雨天有黄色雨衣，生日有星星衬衫，冬天还有暖暖的绿色外套。小乐不用每天穿同一件衣服，每个季节都有自己的颜色。
 
 <p align="center">
-  <a href="衣柜/黄色雨装-06.png"><img src="衣柜/黄色雨装-06.webp" width="220" alt="黄色雨装"></a>
-  <a href="衣柜/彩星生日装-09.png"><img src="衣柜/彩星生日装-09.webp" width="220" alt="彩星生日装"></a>
-  <a href="衣柜/松针绿冬装-04.png"><img src="衣柜/松针绿冬装-04.png" width="220" alt="墨绿冬装无胸章试穿与平铺"></a>
+  <a href="source/衣柜/黄色雨装比例精修/黄色雨装-06.png"><img src="source/衣柜/黄色雨装比例精修/黄色雨装-06.webp" width="220" alt="黄色雨装"></a>
+  <a href="source/衣柜/彩星生日装/彩星生日装-09.png"><img src="source/衣柜/彩星生日装/彩星生日装-09.webp" width="220" alt="彩星生日装"></a>
+  <a href="source/衣柜/松针绿冬装/松针绿冬装-04.png"><img src="source/衣柜/松针绿冬装/松针绿冬装-04.png" width="220" alt="墨绿冬装无胸章试穿与平铺"></a>
 </p>
 
-[翻开小乐的服装图鉴](衣柜/README.md) · [校园衣柜](衣柜/校园衣柜.md)
+[翻开小乐的服装图鉴](衣柜/README.md)
 
 ## 地毯上的小小世界
 
