@@ -1,7 +1,6 @@
 # 小乐 Live2D 移动端取景、动作极位与触摸补充验收
 
-- 执行：台式机 DeepSeek（房间 `np59d` 的「台式机DeepSeek」席位），2026-12-25（Asia/Hong_Kong）。
-- 对应房间任务：`tci81a`「Live2D 与移动适配」。
+- 历史测试日期：2026-12-25（Asia/Hong_Kong），台式机移动适配专项。
 - 测试对象：`动画/Live2D/dist/xiaojingtong-live2d-1.2.0-rc.1.zip`，722,337 B，SHA-256 `973a4247223a6b6abd9fe97da08e2615de6f0bc6aed6f6392c839f9f0417c8c8`。候选包未作任何修改，仍是 Pre-release。
 
 ## 结论与边界
@@ -95,7 +94,7 @@
 
 ## 未覆盖范围
 
-- 正式 Android 客户端导入、取景、触摸、前后台：**NOT RUN**（沿用既有记录；当前 x86_64 AVD 装不了 arm64 APK，真机需持 GUI 的验收人）。
+- 正式 Android 客户端导入、取景、触摸、前后台：**NOT RUN**（沿用既有记录；当前 x86_64 AVD 装不了 arm64 APK，若未来恢复专项，真机测试需获得 GUI 操作授权）。
 - Windows 正式 DSH Go 舞台：**FAIL（先前记录，未改变）**；本轮没有重跑客户端。
 - 真机、真实平板、GPU 渲染、长时间（>300 秒）耐久、内存总量（独立渲染进程）与所有新绘本动作：**NOT RUN**。
 - 没有新的模型绑定、分层、动作文件或 Release；`v1.2.0-rc.1` 及其余资产保持原样。
@@ -111,3 +110,7 @@
 - 触摸：`41-touch-pat-head.png`、`43-touch-tease-face.png`、`42-touch-hug-face.png`。
 - 总览拼图：`review-motions.png`、`review-expressions.png`、`review-switch.png`、`review-endurance.png`、`review-tablet-landscape.png`、`review-tablet-portrait.png`、`review-touch.png`。
 - 原始记录：`logcat-cold-start.txt`、`logcat-phone-valid.txt`（15:54:45–16:03:59 有效段，31 条命令记录）、`logcat-tablet.txt`（16:04:05–16:06:36，含 7 条平板动作命令）、`logcat-final-touch.txt`（16:06:39 起，含全部触摸回报）、`device-info.txt`、`meminfo-before-switch.txt`、`meminfo-after-switch.txt`。
+
+## 现行使用边界
+
+本页为 2026-12-25 的历史技术验证资料，测试结论仅对应当时的版本与环境。现行项目优先制作静态绘本，Live2D 暂停；保留既有模型、日志、截图、发行包及复现方法，不要求重新运行验收、补齐未测项目或发布新版本。恢复专项须另行明确安排。现行制作流程见[制作规范](../../../docs/制作规范.md)。
