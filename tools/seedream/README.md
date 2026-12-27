@@ -70,7 +70,7 @@ Linux 在已加载 `.bashrc` 的 Bash 中执行同一脚本。
 
 默认只做离线检查。本机已配置 `KIMIARENA_API_KEY` 时，实际请求加 `--execute --use-kimiarena-env`。Windows 的内置 KimiArena 优先读取进程中的同名变量。若长驻 Agent 启动时未继承该变量，工具读取当前 Windows 用户持久环境中同名的设置。Linux 和自定义 Provider 沿用进程环境。由现有 KimiArena 渠道注入凭据的进程可加 `--execute --use-active-kimiarena-channel`。两种方式均沿用现有的 KimiArena 编辑地址。若提交后失败，留存本地 `.attempt` 防同名重发；先核对本次请求是否出图或计量，再决定下一步。
 
-离线测试在 `tests/seedream/test_kimiarena.py`（4 项，需安装 httpx；修复路径与新版原画文件名断言后实跑 PASS）；电脑Codex另完成一次实际 `POST /images/edits` 验收（`gpt-image-2`、`n=1`、`quality=low`、`size=auto`，同时带 HEAD-ARK55-01、R2 与 D2-02），HTTP 200 返回 1215×1295 PNG，原始 PNG/JSON/说明归档于 [局部编辑接口样张](../../技术资料/制作验证/摇摇车局部编辑接口样张/局部编辑接口样张.md)。该样张仅证明接口可用，机械未通过、不是定稿或发行素材；没有再次发真实请求。
+离线测试在 `tests/seedream/test_kimiarena.py`（4 项，需安装 httpx；修复路径与新版原画文件名断言后实跑 PASS）；电脑Codex另完成一次实际 `POST /images/edits` 验收（`gpt-image-2`、`n=1`、`quality=low`、`size=auto`，同时带 HEAD-ARK55-01、R2 与 D2-02），HTTP 200 返回 1215×1295 PNG，原始 PNG/JSON/说明归档于 [局部编辑接口样张](../../source/摇摇车/局部编辑接口样张/局部编辑接口样张.md)。该样张仅证明接口可用，机械未通过、不是定稿或发行素材；没有再次发真实请求。
 
 ## 统一 Rust 工具的网络策略
 
