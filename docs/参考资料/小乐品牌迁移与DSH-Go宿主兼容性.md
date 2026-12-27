@@ -1,7 +1,7 @@
 # 小乐品牌迁移：DSH Go 宿主角色与素材包兼容性说明
 
-> 任务 `thyn73`（手机DeepSeek）｜日期 2026-12-25｜范围：只做宿主兼容性研究，不执行仓库改名、不改 `docs/`、不改 DSH Go 核心、不改任何美术或已发布资产。
-> 仓库改名与旧链接实测记录见 [dsh-2 的仓库迁移记录](../../技术资料/制作验证/小乐品牌迁移记录.md)；DSH Go 通用导入、pet/companion 机制以下方引用的官方文档和 v2.3.3 源码为准。本文件补充品牌迁移时角色显示名、角色 ID、素材包标识与历史版本的处理边界。
+> 2026-12-25 历史宿主兼容性研究；当时仅核对兼容机制，未修改宿主核心、美术或已发布资产。
+> 仓库改名与旧链接实测记录见 [仓库迁移记录](../../技术资料/制作验证/小乐品牌迁移记录.md)；DSH Go 通用导入、pet/companion 机制以下方引用的官方文档和 v2.3.3 源码为准。本文件补充品牌迁移时角色显示名、角色 ID、素材包标识与历史版本的处理边界。
 
 ## 结论
 
@@ -106,3 +106,7 @@
 - [DSH Go 桌宠规则](https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/docs/pets/README.md)、[Live2D 规则](https://github.com/ccch1mneyyy/dsh-go/blob/v2.3.3/docs/live2d/README.md)
 - [GitHub 官方：重命名仓库](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)
 - 项目内：[dsh-2 仓库迁移记录](../../技术资料/制作验证/小乐品牌迁移记录.md)
+
+## 现行适用范围
+
+上述源码规则及 PASS/NOT RUN 均对应当时的 v2.3.3 与实际测试范围。旧包内署名、名称、技术 ID 和发行附件原样保留；新文档使用小乐品牌。新版 Live2D 暂缓，历史迁移建议不自动成为安装、发布或宿主修改任务。现行协作及制作以任务书和制作规范为准，不要求重新验证旧重定向或重复安装。
