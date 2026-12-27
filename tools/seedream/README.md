@@ -192,7 +192,7 @@ Windows 与 Linux 的 `--help`、`-h` 输出同等完整的简体中文说明；
 
 运行 `xiaole-image --execute batch 清单.json` 可处理任意正整数项任务。默认每轮最多五项，上一轮全部结束后自动开始下一轮。用 `--round-size` 和 `--max-concurrency` 可调至 1～5。常规制作及双审优先十张，按可执行画稿、依赖和渠道额度灵活安排。每项可用 `output` 指定相对清单目录的输出目录。
 
-清单可以是 JSON 对象数组、YAML 对象列表或 TOML `[[tasks]]` 表数组。需要共用默认值时，使用含 `defaults` 和 `tasks` 的对象，TOML 在 `[[tasks]]` 前配置 `[defaults]`。每项使用单图命令对应的字段，包括 `action`、`provider`、`model`、`template`、`prompt`、`references`、`size`、`quality`、`config`、`network`、`output`、`retries` 和 `no_cache`。字段用下划线，参考图等可重复选项写成数组。条目字段覆盖清单的公共默认值，显式命令行 `--provider`、`--model`、`--network` 覆盖清单的对应字段。文件内路径相对清单目录。
+清单可以是 JSON 对象数组、YAML 对象列表或 TOML `[[tasks]]` 表数组。需要共用默认值时，使用含 `defaults` 和 `tasks` 的对象，TOML 在 `[[tasks]]` 前配置 `[defaults]`。每项使用单图命令对应的字段，包括 `action`、`provider`、`model`、`template`、`prompt`、`references`、`size`、`quality`、`config`、`network`、`output`、`retries` 和 `no_cache`。字段用下划线，参考图等可重复选项写成数组。清单条目覆盖公共默认值，显式批次级命令行的渠道、模型、配置、路径基准、模板、网络、缓存及重试设置覆盖对应清单字段。仍按原有约定优先使用条目的 `output`，批次 `--output` 提供默认输出目录。文件内路径相对清单目录。
 
 也可直接分组传入单图命令。各组的路径基于当前目录，`--execute`、`--print-prompt` 和分轮参数写在分隔符前。
 

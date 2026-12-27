@@ -49,7 +49,8 @@
   batch 接受 JSON 数组、YAML 列表、TOML [[tasks]]，或在 -- 后用 --task 分隔单图命令。
   清单项 action 为 generate、edit 或 refine，字段名用下划线，多值字段为 references、activities、accessories 和 fixed_characters。
   各项可独立指定 Provider、模型、配置、模板、参考图、网络策略、重试次数及输出等参数。
-  清单可设 defaults，条目覆盖默认值。显式命令行 Provider、模型和网络策略覆盖清单字段。
+  清单可设 defaults，条目覆盖默认值。显式批次级命令行共用参数覆盖对应清单字段。
+  清单内的 output 优先于批次默认输出目录；CLI 分组任务的单项参数优先于外层默认值。
   清单可含任意正整数项，默认每轮 5 项，整轮完成后自动执行下一轮。可用 --round-size 和 --max-concurrency 调低轮大小或并发。
   执行结果默认保存在清单旁的 .results.json，命令行任务默认用 batch.results.json，也可通过 --report 指定。
   --retry-failed 恢复失败或未完成的项。退避期间释放请求并发许可，当前轮全部任务结束后才进入下一轮。

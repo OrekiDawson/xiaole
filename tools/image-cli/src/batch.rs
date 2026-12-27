@@ -379,6 +379,14 @@ async fn run_round(
     }
 }
 
+fn prefer<T>(file_task: bool, task: Option<T>, cli: Option<T>) -> Option<T> {
+    if file_task {
+        cli.or(task)
+    } else {
+        task.or(cli)
+    }
+}
+
 pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
     let round_size = options.round_size.get();
     let max_concurrency = options.max_concurrency.get();
@@ -501,30 +509,33 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
             let candidate = (|| -> Result<Option<Job>> {
                 let (mut entry, task) = parse_entry(item)?;
                 let file_task = matches!(item, Item::Manifest(_));
-                if cli.provider.is_some() && (file_task || entry.task.provider.is_none()) {
-                    entry.task.provider.clone_from(&cli.provider);
-                }
-                if cli.model.is_some() && (file_task || entry.task.model.is_none()) {
-                    entry.task.model.clone_from(&cli.model);
-                }
-                let relative = |local: Option<PathBuf>, default: Option<&Path>| {
-                    local
-                        .map(|path| inputs.join(path))
-                        .or_else(|| default.map(Path::to_path_buf))
+                entry.task.provider =
+                    prefer(file_task, entry.task.provider.take(), cli.provider.clone());
+                entry.task.model = prefer(file_task, entry.task.model.take(), cli.model.clone());
+                let resolve_path = |local: Option<PathBuf>, global: Option<&Path>| {
+                    prefer(
+                        file_task,
+                        local.map(|path| inputs.join(path)),
+                        global.map(Path::to_path_buf),
+                    )
                 };
-                let repo = relative(task.repo, cli.repo.as_deref());
+                let repo = resolve_path(task.repo, cli.repo.as_deref());
                 let root = crate::locate_root(repo.as_deref(), &cwd)?;
-                let config = relative(task.config, cli.config.as_deref());
-                let project = relative(task.project, cli.project.as_deref());
-                let template = relative(task.template, cli.template.as_deref());
+                let config = resolve_path(task.config, cli.config.as_deref());
+                let project = resolve_path(task.project, cli.project.as_deref());
+                let template = resolve_path(task.template, cli.template.as_deref());
                 let providers = Providers::load(config.as_deref())?;
                 let templates = Templates::load(&root, project.as_deref(), template.as_deref())?;
-                let output = relative(task.output, cli.output.as_deref())
+                // 清单原有的逐项输出路径优先于批次的默认输出目录。
+                let output = task
+                    .output
+                    .map(|path| inputs.join(path))
+                    .or_else(|| cli.output.clone())
                     .unwrap_or_else(|| root.join("tmp/seedream"));
                 let cache = if cli.print_prompt {
                     Cache::preview()
                 } else {
-                    Cache::new(relative(task.cache_dir, cli.cache_dir.as_deref()))?
+                    Cache::new(resolve_path(task.cache_dir, cli.cache_dir.as_deref()))?
                 };
                 let (request, out) = preflight(
                     &entry,
@@ -594,17 +605,13 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                     index,
                     request,
                     out,
-                    network: if file_task {
-                        cli.network.or(entry.network)
-                    } else {
-                        entry.network.or(cli.network)
-                    },
+                    network: prefer(file_task, entry.network, cli.network),
                     limit,
                     provider_endpoint,
                     policy,
                     cache,
-                    no_cache: task.no_cache.or(cli.no_cache).unwrap_or(false),
-                    retries: task.retries.or(cli.retries).unwrap_or(3),
+                    no_cache: prefer(file_task, task.no_cache, cli.no_cache).unwrap_or(false),
+                    retries: prefer(file_task, task.retries, cli.retries).unwrap_or(3),
                 }))
             })();
             match candidate {

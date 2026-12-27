@@ -474,6 +474,14 @@ def verify_heterogeneous(cwd, config, sent):
          "--cache-dir", "缓存", "batch", "override.json"], folder)
     assert sent[-1][0] == "/first/v1/images/generations"
     assert json.loads(sent[-1][2])["model"] == "picture-v1"
+    override.update(config="缺失配置.json", template="缺失模板.txt", output="复用原图")
+    (folder / "override.json").write_text(value([override]), encoding="utf-8")
+    before = len(sent)
+    run(["--execute", "--config", "渠道.json", "--template", "水粉.txt", "--no-cache=false",
+         "--provider", "first", "--model", "paint", "--network", "direct", "--cache-dir", "缓存",
+         "batch", "override.json"], folder)
+    result = json.loads((folder / "复用原图/mixed.json").read_text(encoding="utf-8"))
+    assert result["cache"]["hit"] and len(sent) == before
     print("通过：四种输入方式均可混合不同渠道、模型、模板、参考图与输出路径。")
 
 
@@ -570,7 +578,7 @@ def verify_local_preview(cwd, config, sent):
         '- action: generate\n  name: first\n  scope: assets\n  prompt: 正向.txt\n'
         '  negative_prompt: 负向.txt\n  template: 画风.txt\n  config: 渠道.toml\n'
         '- action: refine\n  name: second\n  scope: assets\n  prompt: 精修.txt\n'
-        '  provider: second\n  model: detail\n  references: ["edit=底图.png"]\n',
+        '  provider: second\n  model: detail\n  config: 渠道.yaml\n  references: ["edit=底图.png"]\n',
         encoding="utf-8",
     )
     env = dict(os.environ)
@@ -580,7 +588,8 @@ def verify_local_preview(cwd, config, sent):
               "--negative-prompt", "负向.txt", "--template", "画风.txt"]
 
     def preview(*args, success=True):
-        done = subprocess.run([str(EXE), *common, "--print-prompt", *args], cwd=folder, env=env,
+        options = common[2:] if args[0] == "batch" else common
+        done = subprocess.run([str(EXE), *options, "--print-prompt", *args], cwd=folder, env=env,
                               capture_output=True, timeout=10)
         assert (done.returncode == 0) == success, (done.stdout, done.stderr)
         assert bool(done.stderr) != success, (done.stdout, done.stderr)
