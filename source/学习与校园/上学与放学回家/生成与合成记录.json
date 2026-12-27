@@ -1,0 +1,182 @@
+{
+  "work": "S16 上学与放学回家",
+  "status": "P2 静态候选与独立书包参考，笔记本已初审，待台式机独立复审。",
+  "scene": "同一秋日的步行上学与放学进门。沿用 HEAD-ARK55-01、春秋校服 02 及同一原创双肩书包；普通生活与成长场景。校门一隅与玄关取局部。",
+  "generation": {
+    "bag-01": {
+      "provider": "ark",
+      "model": "doubao-seedream-5-5-261028",
+      "created_at_utc": "2026-12-27T03:20:59.142225604+00:00",
+      "request_size": "2K",
+      "references": [],
+      "original": {
+        "filename": "school-commute-bag-01.png",
+        "bytes": 5730197,
+        "sha256": "857c5e36b903fe5db84a7e3dce3904670425b8f47ae58a869643420397a3270a",
+        "width": 2496,
+        "height": 1664
+      }
+    },
+    "morning-01": {
+      "provider": "ark",
+      "model": "doubao-seedream-5-5-261028",
+      "created_at_utc": "2026-12-27T03:22:55.990401664+00:00",
+      "request_size": "2K",
+      "references": [
+        {
+          "role": "identity",
+          "asset_id": "CH-PROP-ARK-55-01",
+          "baseline_id": "HEAD-ARK55-01",
+          "repo_path": "角色原画/小乐全身正式原画.png",
+          "filename": "小乐全身正式原画.png",
+          "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+        },
+        {
+          "role": "wardrobe",
+          "repo_path": "衣柜/春秋校服正视-02.png",
+          "filename": "春秋校服正视-02.png",
+          "sha256": "12e78e58bbc50cc8a3443756ae31f814f936ace13ebd83bf72c8734f159f3142"
+        },
+        {
+          "role": "prop",
+          "filename": "school-commute-bag-01.png",
+          "sha256": "857c5e36b903fe5db84a7e3dce3904670425b8f47ae58a869643420397a3270a"
+        }
+      ],
+      "original": {
+        "filename": "school-commute-morning-01.png",
+        "bytes": 6002216,
+        "sha256": "e017a5a0457f2620d5b6bbebe0649712c55135aa0907416b5f896842dfcf675f",
+        "width": 1664,
+        "height": 2496
+      }
+    },
+    "morning-edit-02": {
+      "provider": "kimiarena",
+      "model": "gpt-image-2",
+      "created_at_utc": "2026-12-27T03:25:34.001227343+00:00",
+      "request_size": "auto",
+      "references": [
+        {
+          "role": "edit",
+          "filename": "school-commute-morning-01.png",
+          "sha256": "e017a5a0457f2620d5b6bbebe0649712c55135aa0907416b5f896842dfcf675f"
+        },
+        {
+          "role": "identity",
+          "asset_id": "CH-PROP-ARK-55-01",
+          "baseline_id": "HEAD-ARK55-01",
+          "repo_path": "角色原画/小乐全身正式原画.png",
+          "filename": "小乐全身正式原画.png",
+          "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+        },
+        {
+          "role": "wardrobe",
+          "repo_path": "衣柜/春秋校服正视-02.png",
+          "filename": "春秋校服正视-02.png",
+          "sha256": "12e78e58bbc50cc8a3443756ae31f814f936ace13ebd83bf72c8734f159f3142"
+        },
+        {
+          "role": "prop",
+          "filename": "school-commute-bag-01.png",
+          "sha256": "857c5e36b903fe5db84a7e3dce3904670425b8f47ae58a869643420397a3270a"
+        }
+      ],
+      "original": {
+        "filename": "school-commute-morning-edit-02.png",
+        "bytes": 2392161,
+        "sha256": "7222fdc4de1e6f34236486ef9ad29e8feff00f40499822c5380a733262893fee",
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    "afternoon-01": {
+      "provider": "ark",
+      "model": "doubao-seedream-5-5-261028",
+      "created_at_utc": "2026-12-27T03:22:50.775587139+00:00",
+      "request_size": "2K",
+      "references": [
+        {
+          "role": "identity",
+          "asset_id": "CH-PROP-ARK-55-01",
+          "baseline_id": "HEAD-ARK55-01",
+          "repo_path": "角色原画/小乐全身正式原画.png",
+          "filename": "小乐全身正式原画.png",
+          "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+        },
+        {
+          "role": "wardrobe",
+          "repo_path": "衣柜/春秋校服正视-02.png",
+          "filename": "春秋校服正视-02.png",
+          "sha256": "12e78e58bbc50cc8a3443756ae31f814f936ace13ebd83bf72c8734f159f3142"
+        },
+        {
+          "role": "prop",
+          "filename": "school-commute-bag-01.png",
+          "sha256": "857c5e36b903fe5db84a7e3dce3904670425b8f47ae58a869643420397a3270a"
+        }
+      ],
+      "original": {
+        "filename": "school-commute-afternoon-01.png",
+        "bytes": 5712605,
+        "sha256": "0eeb21e9688af42b48a74c09b71c8b53e9ba1bda35d2b23d56e5d90385eb29b4",
+        "width": 1664,
+        "height": 2496
+      }
+    }
+  },
+  "morning_composition": {
+    "reason": "上学初稿的校服胸前出现鲸鱼图案及音符。将 GPT Image 补绘的浅蓝布面局部合回，残影取自同一补绘画面的邻近浅蓝布纹覆盖。",
+    "difference_bounds_px": [
+      700,
+      1079,
+      811,
+      1250
+    ],
+    "right_and_bottom_excluded": true
+  },
+  "outputs": [
+    {
+      "filename": "背着书包去上学-02.png",
+      "bytes": 5450126,
+      "sha256": "adb4c94155440d166fa1f5f369ea4fef85a3413b95f0440ad5404afb2813f699",
+      "width": 1664,
+      "height": 2496
+    },
+    {
+      "filename": "背着书包去上学-02.webp",
+      "bytes": 347318,
+      "sha256": "9759b39c82ecdd01cf4d252ca8189c24c021886ca5dd418eed28b8117f8d5c56",
+      "width": 1200,
+      "height": 1800
+    },
+    {
+      "filename": "放学到家放下书包-01.png",
+      "bytes": 5712605,
+      "sha256": "0eeb21e9688af42b48a74c09b71c8b53e9ba1bda35d2b23d56e5d90385eb29b4",
+      "width": 1664,
+      "height": 2496
+    },
+    {
+      "filename": "放学到家放下书包-01.webp",
+      "bytes": 288624,
+      "sha256": "c6c54ec4e5f5fd218d2ddc49dd17fc974ae3485dbe062cda57e6eee38b908e57",
+      "width": 1200,
+      "height": 1800
+    },
+    {
+      "filename": "藏蓝双肩书包参考-01.png",
+      "bytes": 5730197,
+      "sha256": "857c5e36b903fe5db84a7e3dce3904670425b8f47ae58a869643420397a3270a",
+      "width": 2496,
+      "height": 1664
+    },
+    {
+      "filename": "藏蓝双肩书包参考-01.webp",
+      "bytes": 340704,
+      "sha256": "608bfff0e0b71fd3705a474c6eb2cf6c2a8193603f91e72cbf86d8e56793a966",
+      "width": 1800,
+      "height": 1200
+    }
+  ]
+}
