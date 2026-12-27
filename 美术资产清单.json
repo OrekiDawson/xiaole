@@ -1,7 +1,16 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "repository": "OrekiDawson/xiaole",
   "assets": [
+    {
+      "id": "FC06-FANPEKKA-ENTRANCE-02",
+      "path": "同人创作/幻贝家/幻贝家门口留影-02.png",
+      "bytes": 6345407,
+      "sha256": "0372cfaab48c6750054d6751130d2bfc01304be446af49abd44181158723b39b",
+      "status": "双审通过的非官方同人静态候选",
+      "source": "source/同人创作/幻贝家/门口留影生成记录-02.json",
+      "note": "杭州远洋乐堤港三楼商场侧节庆陈列，松针绿冬装。"
+    },
     {
       "id": "SCHOOL-CRAFT-CUT-03",
       "path": "学习与校园/窗边手工课-剪纸叶-03.png",
