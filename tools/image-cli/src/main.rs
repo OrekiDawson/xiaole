@@ -153,10 +153,13 @@ struct Task {
     /// 景别，省略时沿用任务正文。
     #[arg(long, value_enum)]
     shot: Option<Shot>,
-    /// 配饰，可重复。佩戴及摘下手表互斥。
+    /// 配饰，可重复。手表默认长期佩戴，佩戴及摘下互斥。
     #[arg(long = "accessory", value_enum)]
     #[serde(default)]
     accessories: Vec<Accessory>,
+    /// 手表情境例外：睡眠、洗澡或不宜佩戴的运动。
+    #[arg(long, value_enum)]
+    watch_context: Option<WatchContext>,
     /// 固定配角、群众演员或两者同场。
     #[arg(long, value_enum)]
     cast: Option<Cast>,
