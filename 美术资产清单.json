@@ -3,6 +3,42 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "t58hh6",
+      "path": "source/学习与校园/固定校园/走进教学楼/走进教学楼.png",
+      "bytes": 2414333,
+      "sha256": "82cd22b68cee828d9e0f6a1ddfe77f50ea838cf1cbf484acb5d1db989eeb4535",
+      "status": "正式校园空间参考（已制作验收）",
+      "source": "source/学习与校园/固定校园/走进教学楼/制作与首审.md",
+      "note": "三层，南外廊及中门、两端楼梯。二楼 S21 北窗、东墙黑板和南双门，五排桌椅朝东。"
+    },
+    {
+      "id": "D20",
+      "path": "数字娱乐/树荫下笑一个.png",
+      "bytes": 2393526,
+      "sha256": "305ce2e03d9ffa681068b91ddd1478e3abfaff8e428886715bf90cb4b5eac696",
+      "status": "双审通过的静态候选",
+      "source": "source/数字娱乐/树荫下笑一个/制作与首审.md",
+      "note": "树荫下在左腕用同款儿童手表自拍，右食指触控，前置镜头与屏幕同面。"
+    },
+    {
+      "id": "WARDROBE-SUMMER-COURT-01",
+      "path": "衣柜/小乐穿上橘白球衣.png",
+      "bytes": 5370997,
+      "sha256": "5b45b0e6f4750b2e42f5c0b5a1a33dddf297098ba75a08759dcb0a0f3bc451db",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/橘白球场装/生成记录.json",
+      "note": "橘白球衣、炭灰运动短裤、米白棉袜与灰橘球鞋，适合球类和户外运动。"
+    },
+    {
+      "id": "WARDROBE-WINTER-FLEECE-01",
+      "path": "衣柜/初冬的麦黄抓绒衫.png",
+      "bytes": 6369473,
+      "sha256": "ac3ea2e8328e215fdea76d528acf09260dceebe23e7429ecb75c001193ab1918",
+      "status": "正式服装参考（已制作验收）",
+      "source": "source/衣柜/初冬的抓绒衫/生成记录.json",
+      "note": "麦黄片领抓绒、灰白内搭、藏青软呢裤、燕麦袜和浅棕短靴。"
+    },
+    {
       "id": "K03-R2",
       "path": "摇摇车/穿柑橘夏装坐小飞机.png",
       "bytes": 4643529,
