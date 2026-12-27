@@ -1,0 +1,26 @@
+name: 生成生图工具依赖锁文件
+
+on:
+  push:
+    branches: [tool/image-cli-lock]
+
+permissions:
+  contents: write
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: tools/image-cli
+      - name: 更新本次依赖并暂存锁文件
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo +stable update --workspace --manifest-path tools/image-cli/Cargo.toml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- tools/image-cli/Cargo.lock
+          git commit -m '锁定批处理清单格式依赖'
+          git push origin "HEAD:refs/heads/ci/image-cli-lock-$GITHUB_RUN_ID"
