@@ -6,7 +6,6 @@
 
 <p align="center">
   <a href="毛绒玩具/README.md"><img src="毛绒玩具/xiaojingtong-plush-whale-idle-01.png" width="320" alt="小乐抱着毛绒鲸鱼"></a>
-  <a href="音乐玩具/README.md"><img src="音乐玩具/彩虹八音琴-02b.png" width="320" alt="彩虹八音琴"></a>
 </p>
 
 每类玩具都有自己的收藏页。想看看小乐怎样抱玩偶、搭积木或让小火车跑起来，可以从上面的目录慢慢翻阅。还有[家里的骑乘玩具](../docs/玩具与游戏.md#家庭固定骑乘玩具)，等着小乐坐上去玩。
