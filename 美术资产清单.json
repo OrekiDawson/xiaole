@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "HR01",
+      "path": "技术资料/结构参考/童年生活/小乐住宅二维平面-候选02.png",
+      "bytes": 2286184,
+      "sha256": "4e6c8e8224500a91e3b88291e7b7f8fcc60d67d30469cb987dc5c22304353c32",
+      "status": "正式住宅环境参考（已制作验收）",
+      "source": "source/童年生活/固定住宅/HR01首审.md",
+      "note": "东侧入户、北侧三间独立房、南侧厨卫与客餐厅阳台。用 HR00 尺度底稿定位门窗及家具。"
+    },
+    {
       "id": "D16-WATCH-01",
       "path": "source/数字娱乐/儿童手表/儿童手表独立道具原画.png",
       "bytes": 5067250,
