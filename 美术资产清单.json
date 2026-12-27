@@ -75,6 +75,60 @@
       "note": "一手扶盒，另一手将树干舌片插进盒面开槽。"
     },
     {
+      "id": "STUDY-CODING-PAPER-PLANE-01",
+      "path": "学习与校园/纸飞机再飞一格-01.png",
+      "bytes": 5374803,
+      "sha256": "b56bacb52c68b025970743a26065cb0dfe08dfc64b89e0c0837746662e51bc1e",
+      "status": "双审通过的静态原画候选",
+      "source": "source/学习与校园/图形化编程/README.md",
+      "note": "普通家庭学习场景，画面使用重复 3 次的纸飞机路线。"
+    },
+    {
+      "id": "STUDY-CODING-PAPER-PLANE-PREVIEW-01",
+      "path": "学习与校园/纸飞机再飞一格-01.webp",
+      "bytes": 250804,
+      "sha256": "6a87505bf672edd1a252d1581b891d2f918bc2fea06bde3836d3384070c3424a",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/图形化编程/README.md",
+      "note": "全幅预览。"
+    },
+    {
+      "id": "STUDY-CODING-PAPER-PLANE-BASE-01",
+      "path": "source/学习与校园/图形化编程/纸飞机路线空屏底图-01.png",
+      "bytes": 6057133,
+      "sha256": "0e4b3c18ba6776a20f3d2dc3e564a65b014f046e40d1605ea74139ecada98182",
+      "status": "可换屏空屏底图",
+      "source": "source/学习与校园/图形化编程/README.md",
+      "note": "台式电脑、键鼠和小乐坐姿可复用。"
+    },
+    {
+      "id": "STUDY-CODING-PAPER-PLANE-SCREEN-02",
+      "path": "source/学习与校园/图形化编程/纸飞机路线屏幕-重复2次.png",
+      "bytes": 60921,
+      "sha256": "4756958b8c7a63489744644705c597122e6f3ff4f58e40721ffa7b1d2caba07e",
+      "status": "双审核对的原创屏幕贴图",
+      "source": "source/学习与校园/图形化编程/README.md",
+      "note": "从第 1 列右移两步，停在第 3 列。"
+    },
+    {
+      "id": "STUDY-CODING-PAPER-PLANE-SCREEN-03",
+      "path": "source/学习与校园/图形化编程/纸飞机路线屏幕-重复3次.png",
+      "bytes": 61656,
+      "sha256": "89c6cc797e3ad2f73b67f88fe92841db4988851889d4b8146f4b5b5badd48593",
+      "status": "双审核对的原创屏幕贴图",
+      "source": "source/学习与校园/图形化编程/README.md",
+      "note": "从第 1 列右移三步，停在第 4 列。"
+    },
+    {
+      "id": "STUDY-CODING-PAPER-PLANE-PROJECTION-01",
+      "path": "source/学习与校园/图形化编程/纸飞机路线屏幕投影层.png",
+      "bytes": 117969,
+      "sha256": "923c38857b0868552a09091725744b0ec3b2c4e92c4e0493d1b12ca59a1224bd",
+      "status": "原画屏幕投影层",
+      "source": "source/学习与校园/图形化编程/README.md",
+      "note": "与空屏底图等大，可直接叠放。"
+    },
+    {
       "id": "SCHOOL-CRAFT-DISPLAY-02",
       "path": "学习与校园/窗边手工课-展示纸树-02.png",
       "bytes": 5838700,
