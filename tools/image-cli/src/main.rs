@@ -427,9 +427,14 @@ async fn submit(
     } else {
         None
     };
+    // 排队期间只占用本机请求身份，拿到请求许可后才登记可能计费的尝试。
+    let initial = match slots.filter(|_| connection.is_some()) {
+        Some(slots) => Some(slots.acquire(retries).await?),
+        None => None,
+    };
     out.submit(job, resume_key, async {
         let (bytes, cache_hit) = request
-            .get_or_generate(no_cache, connection, job, retries)
+            .get_or_generate(no_cache, connection, job, retries, initial)
             .await?;
         Ok((bytes, cache_hit, retries.events.clone()))
     })

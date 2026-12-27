@@ -42,11 +42,10 @@ pub struct RequestSlots {
     pub provider: Arc<Semaphore>,
 }
 
+pub type RequestPermit<'a> = (SemaphorePermit<'a>, SemaphorePermit<'a>);
+
 impl RequestSlots {
-    async fn acquire(
-        &self,
-        retries: &Retries,
-    ) -> Result<(SemaphorePermit<'_>, SemaphorePermit<'_>)> {
+    pub async fn acquire(&self, retries: &Retries) -> Result<RequestPermit<'_>> {
         let remaining = retries.remaining().context("已达单任务总超时。")?;
         tokio::time::timeout(remaining, async {
             let provider = self.provider.acquire().await?;
@@ -426,23 +425,28 @@ impl Connection<'_> {
         })
     }
 
-    async fn acquire(
-        &self,
-        retries: &Retries,
-    ) -> Result<Option<(SemaphorePermit<'_>, SemaphorePermit<'_>)>> {
+    async fn acquire(&self, retries: &Retries) -> Result<Option<RequestPermit<'_>>> {
         match self.slots {
             Some(slots) => Ok(Some(slots.acquire(retries).await?)),
             None => Ok(None),
         }
     }
 
-    pub async fn generate(&self, job: &Prepared, retries: &mut Retries) -> Result<Generated> {
+    pub async fn generate(
+        &self,
+        job: &Prepared,
+        retries: &mut Retries,
+        mut initial: Option<RequestPermit<'_>>,
+    ) -> Result<Generated> {
         let provider = &job.spec.provider;
         let (response, permit, slots) = loop {
-            let slots = self
-                .acquire(retries)
-                .await
-                .map_err(|error| Rejected(error.to_string()))?;
+            let slots = match initial.take() {
+                Some(permit) => Some(permit),
+                None => self
+                    .acquire(retries)
+                    .await
+                    .map_err(|error| Rejected(error.to_string()))?,
+            };
             let timeout = retries
                 .request_timeout()
                 .ok_or_else(|| Rejected("已达单任务总超时，未提交新的生图请求。".into()))?;
@@ -543,14 +547,22 @@ impl Connection<'_> {
         }
     }
 
-    pub async fn download(&self, url: Url, retries: &mut Retries) -> Result<Vec<u8>> {
+    pub async fn download(
+        &self,
+        url: Url,
+        retries: &mut Retries,
+        mut initial: Option<RequestPermit<'_>>,
+    ) -> Result<Vec<u8>> {
         validate_web_url(&url)?;
         let mut endpoint = url.clone();
         endpoint.set_query(None);
         endpoint.set_path("/");
         const LIMIT: usize = 64 * 1024 * 1024;
         loop {
-            let slots = self.acquire(retries).await?;
+            let slots = match initial.take() {
+                Some(permit) => Some(permit),
+                None => self.acquire(retries).await?,
+            };
             let timeout = retries
                 .request_timeout()
                 .context("下载尚未完成，已达单任务总超时。")?;

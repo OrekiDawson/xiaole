@@ -27,7 +27,7 @@ use crate::{
     submit,
 };
 
-pub const HELP: &str = "传入 JSON 数组、YAML 列表、TOML [[tasks]]，或在 -- 后用 --task 分隔各组单图命令。各任务参数优先于批次默认值。清单项路径相对清单目录，命令行项路径相对当前目录。";
+pub const HELP: &str = "传入 JSON 数组、YAML 列表、TOML [[tasks]]，或在 -- 后用 --task 分隔各组单图命令。清单可设 defaults，条目覆盖默认值。显式 CLI 渠道、模型和网络可覆盖清单。文件内路径相对清单目录。";
 const MAX_ROUND_SIZE: usize = 5;
 
 #[derive(Args)]
@@ -150,25 +150,43 @@ fn suffix(path: &Path, ending: &str) -> Result<PathBuf> {
 
 fn read_manifest(path: &Path) -> Result<Vec<Item>> {
     #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum TaskList {
+        List(Vec<Value>),
+        Group(Group),
+    }
+    #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
-    struct TaskList {
+    struct Group {
+        #[serde(default)]
+        defaults: serde_json::Map<String, Value>,
         tasks: Vec<Value>,
     }
     let source = fs::read_to_string(path).context("无法读取 UTF-8 批处理清单。")?;
     let source = source.trim_start_matches('\u{feff}');
-    let items: Vec<Value> = match path
+    let list: TaskList = match path
         .extension()
         .and_then(|value| value.to_str())
         .map(str::to_ascii_lowercase)
         .as_deref()
     {
         Some("yaml" | "yml") => serde_yaml_ng::from_str(source).context("批处理 YAML 无效。")?,
-        Some("toml") => {
-            toml::from_str::<TaskList>(source)
-                .context("批处理 TOML 无效。")?
-                .tasks
-        }
+        Some("toml") => toml::from_str(source).context("批处理 TOML 无效。")?,
         _ => serde_json::from_str(source).context("批处理 JSON 无效。")?,
+    };
+    let items = match list {
+        TaskList::List(tasks) => tasks,
+        TaskList::Group(Group { defaults, tasks }) => tasks
+            .into_iter()
+            .map(|item| match item {
+                Value::Object(fields) => {
+                    let mut merged = defaults.clone();
+                    merged.extend(fields);
+                    Value::Object(merged)
+                }
+                item => item,
+            })
+            .collect(),
     };
     Ok(items.into_iter().map(Item::Manifest).collect())
 }
@@ -493,10 +511,11 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
             let row = &mut rows[index];
             let candidate = (|| -> Result<Option<Job>> {
                 let (mut entry, task) = parse_entry(item)?;
-                if entry.task.provider.is_none() {
+                let file_task = matches!(item, Item::Manifest(_));
+                if cli.provider.is_some() && (file_task || entry.task.provider.is_none()) {
                     entry.task.provider.clone_from(&cli.provider);
                 }
-                if entry.task.model.is_none() {
+                if cli.model.is_some() && (file_task || entry.task.model.is_none()) {
                     entry.task.model.clone_from(&cli.model);
                 }
                 let relative = |local: Option<PathBuf>, default: Option<&Path>| {
@@ -581,7 +600,11 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                     index,
                     request,
                     out,
-                    network: entry.network.or(cli.network),
+                    network: if file_task {
+                        cli.network.or(entry.network)
+                    } else {
+                        entry.network.or(cli.network)
+                    },
                     limit,
                     provider_endpoint,
                     policy,

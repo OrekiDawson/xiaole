@@ -430,20 +430,25 @@ def verify_heterogeneous(cwd, config, sent):
              "no_cache": True, "network": "direct"}
         tasks = [a, b]
         arguments = ["--execute", "--config", folder / "渠道.json", "--cache-dir", "缓存",
-                     "--provider", "first", "--model", "paint", "batch"]
+                     "batch"]
         if mode == "cli":
-            arguments.extend(["--report", "命令行.results.json", *grouped(tasks)])
+            arguments = ["--provider", "first", "--model", "paint", *arguments,
+                         "--report", "命令行.results.json", *grouped(tasks)]
         else:
             manifest_file = f"任务.{mode}"
+            defaults = {"scope": "assets", "template": "不存在的默认前缀.txt", "retries": 3}
+            tasks = [{key: item for key, item in task.items() if key != "scope"} for task in tasks]
             if mode == "json":
-                manifest = value(tasks)
+                manifest = value({"defaults": defaults, "tasks": tasks})
             elif mode == "yaml":
-                manifest = "\n".join(
-                    "- " + "\n  ".join(f"{key}: {value(item)}" for key, item in task.items())
+                manifest = "defaults:\n" + "\n".join(f"  {key}: {value(item)}" for key, item in defaults.items())
+                manifest += "\ntasks:\n" + "\n".join(
+                    "  - " + "\n    ".join(f"{key}: {value(item)}" for key, item in task.items())
                     for task in tasks
                 )
             else:
-                manifest = "\n".join(
+                manifest = "[defaults]\n" + "\n".join(f"{key} = {value(item)}" for key, item in defaults.items())
+                manifest += "\n" + "\n".join(
                     "[[tasks]]\n" + "\n".join(f"{key} = {value(item)}" for key, item in task.items())
                     for task in tasks
                 )
@@ -462,6 +467,12 @@ def verify_heterogeneous(cwd, config, sent):
         assert "甲模板".encode() not in edit
         assert (folder / a["output"] / "mixed.png").read_bytes() == PNG
         assert (folder / b["output"] / "mixed.png").read_bytes() == PNG
+    override = dict(a, provider="second", model="detail", network="proxy", output="显式覆盖")
+    (folder / "override.json").write_text(value([override]), encoding="utf-8")
+    run(["--execute", "--provider", "first", "--model", "paint", "--network", "direct",
+         "--cache-dir", "缓存", "batch", "override.json"], folder)
+    assert sent[-1][0] == "/first/v1/images/generations"
+    assert json.loads(sent[-1][2])["model"] == "picture-v1"
     print("通过：四种输入方式均可混合不同渠道、模型、模板、参考图与输出路径。")
 
 
@@ -502,6 +513,38 @@ def verify_async_retry(cwd, baseline, config, sent, trace):
     assert report[0]["retries"][0]["wait_ms"] == 1000
     assert all(not row["retries"] for row in report[1:])
     print("通过：单项退避期间同端点健康任务仍能完成，峰值及轮间屏障正确。")
+
+
+def verify_interrupted_queue(cwd, baseline, sent):
+    names = ["interrupt-active", "interrupt-queued", "interrupt-tail"]
+    tasks = []
+    for index, name in enumerate(names):
+        prompt = cwd / f"{name}.txt"
+        prompt.write_text("slow-submission interrupt queue" if index == 0 else name, encoding="utf-8")
+        tasks.append({"action": "generate", "scope": "assets", "name": name, "prompt": prompt.name,
+                      "provider": "first"})
+    manifest = cwd / "interrupt.json"
+    manifest.write_text(json.dumps(tasks), encoding="utf-8")
+    args = [*baseline, "--execute", "batch", manifest, "--max-concurrency", 1]
+    before = len(sent)
+    process = subprocess.Popen([str(EXE), *map(str, args)], cwd=cwd, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE)
+    try:
+        deadline = time.monotonic() + 5
+        while len(sent) == before and time.monotonic() < deadline:
+            time.sleep(0.02)
+        assert len(sent) == before + 1
+        time.sleep(0.1)
+    finally:
+        if process.poll() is None:
+            process.kill()
+        process.communicate(timeout=5)
+    assert (cwd / "out/interrupt-active.attempt").is_file()
+    assert not any((cwd / f"out/{name}.attempt").exists() for name in names[1:])
+    assert "待核实" in run([*args, "--retry-failed"], cwd, success=False)
+    assert len(sent) == before + 3
+    assert all((cwd / f"out/{name}.png").read_bytes() == PNG for name in names[1:])
+    print("通过：中断时未获得并发许可的任务可续跑，已提交的未知计费任务仍受保护。")
 
 
 def verify_reliability(cwd, baseline, config, sent):
@@ -753,6 +796,7 @@ def main():
         verify_standalone(cwd, config, sent)
         verify_heterogeneous(cwd, config, sent)
         verify_async_retry(cwd, baseline, config, sent, batch_trace)
+        verify_interrupted_queue(cwd, baseline, sent)
         print("通过：中文帮助、角色与独立素材、模型能力、直接连接、缓存命中和失效、并发及待核实保护。")
 
 

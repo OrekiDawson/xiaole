@@ -8,7 +8,7 @@ use tempfile::NamedTempFile;
 
 use crate::{
     artwork::{Prepared, png_dimensions},
-    service::{Connection, Generated, Rejected, Retries},
+    service::{Connection, Generated, Rejected, RequestPermit, Retries},
 };
 
 const DATA: [&str; 4] = ["reference", "prompt", "index", "result"];
@@ -279,6 +279,7 @@ impl Request<'_> {
         connection: Option<Connection<'_>>,
         job: &Prepared,
         retries: &mut Retries,
+        mut initial: Option<RequestPermit<'_>>,
     ) -> Result<(Vec<u8>, bool)> {
         if let Recovery::Paid(bytes) = &self.recovery {
             return Ok((bytes.clone(), false));
@@ -293,7 +294,7 @@ impl Request<'_> {
             Generated::Download(url.clone())
         } else {
             self.start()?;
-            match connection.generate(job, retries).await {
+            match connection.generate(job, retries, initial.take()).await {
                 Err(error) if error.is::<Rejected>() => {
                     fs::remove_file(&self.pending).context("无法移除已拒绝的请求占用。")?;
                     return Err(error);
@@ -309,7 +310,7 @@ impl Request<'_> {
         };
         let bytes = match generated {
             Generated::Bytes(bytes) => bytes,
-            Generated::Download(url) => connection.download(url, retries).await?,
+            Generated::Download(url) => connection.download(url, retries, initial).await?,
         };
         self.stage_paid(&bytes)?;
         Ok((bytes, false))
