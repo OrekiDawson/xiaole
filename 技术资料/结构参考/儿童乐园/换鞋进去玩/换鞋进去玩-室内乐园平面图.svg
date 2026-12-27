@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="900" viewBox="0 0 1120 900">
+  <title>换鞋进去玩 · 室内乐园平面图</title>
+  <desc>北面是滑梯球池与矮攀爬区，中间是软包活动区，南面有入口、换鞋柜和家长座席。东西两侧留连续通道。</desc>
+  <defs>
+    <marker id="箭头" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 7 3 0 6" fill="none" stroke="#7a4e37" stroke-width="1.4"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #3e4b45; }
+      .label { font-size: 21px; font-weight: 600; }
+      .small { font-size: 16px; }
+      .edge { fill: none; stroke: #56675e; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+      .route { fill: none; stroke: #7a4e37; stroke-width: 2; stroke-dasharray: 5 6; marker-end: url(#箭头); }
+    </style>
+  </defs>
+
+  <rect width="1120" height="900" fill="#fbf5e8"/>
+  <text x="90" y="72" font-size="38" font-weight="700">换鞋进去玩</text>
+  <text x="92" y="111" font-size="21">室内乐园平面图　·　约 15 × 12 米</text>
+  <path d="M1000 106V63l-8 13m8-13 8 13" stroke="#56675e" stroke-width="2" fill="none"/>
+  <text x="1014" y="77" class="small">北</text>
+
+  <rect x="140" y="145" width="840" height="672" rx="8" fill="#f1e9d8"/>
+  <rect x="240" y="165" width="640" height="380" rx="9" fill="#f7edd5" stroke="#9caa85" stroke-width="3"/>
+  <path d="M531 545h59" stroke="#f1e9d8" stroke-width="6"/>
+  <path class="edge" d="M140 754V145H980V295 M980 374V817H320 M195 817H140V754"/>
+  <path d="M980 295v79m-785 443h125" stroke="#d0b064" stroke-width="7" stroke-linecap="round"/>
+  <path d="M430 145h110m140 0h180" stroke="#9bc2be" stroke-width="8"/>
+  <text x="947" y="322" font-size="14" text-anchor="end">东侧</text>
+  <text x="947" y="342" font-size="14" text-anchor="end">出口</text>
+
+  <rect x="257" y="182" width="350" height="201" rx="16" fill="#bbdcd4" stroke="#5b8c84" stroke-width="3"/>
+  <path d="M273 234h107v98H273" fill="#e8b178" stroke="#a5775a" stroke-width="2"/>
+  <path d="M280 256h80l14 19-14 19h-80z" fill="#f5d5a6"/>
+  <circle cx="425" cy="279" r="15" fill="#f0a489"/><circle cx="461" cy="307" r="11" fill="#f7e2a2"/>
+  <circle cx="510" cy="276" r="14" fill="#e8a27f"/><circle cx="536" cy="316" r="10" fill="#94b4d0"/>
+  <circle cx="566" cy="269" r="12" fill="#f7e2a2"/><circle cx="413" cy="320" r="9" fill="#94b4d0"/>
+  <path d="M535 382h49" stroke="#fbf5e8" stroke-width="7" stroke-linecap="round"/>
+  <text x="292" y="216" class="label">滑梯与球池</text>
+  <text x="291" y="360" class="small">滑道落点在池中，右下为走出池的开口</text>
+
+  <rect x="627" y="182" width="232" height="201" rx="15" fill="#dce0b8" stroke="#89946a" stroke-width="3"/>
+  <path d="M648 204h188v45H648z" fill="#a8b77c"/>
+  <circle cx="676" cy="227" r="6" fill="#f4d79e"/><circle cx="716" cy="224" r="7" fill="#e2a177"/>
+  <circle cx="759" cy="232" r="6" fill="#f4d79e"/><circle cx="793" cy="221" r="6" fill="#8da9ac"/>
+  <rect x="655" y="260" width="179" height="91" rx="9" fill="#edf0d6" stroke="#a8b77c" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="745" y="299" text-anchor="middle" class="label">矮攀爬墙</text>
+  <text x="745" y="326" text-anchor="middle" class="small">下方整块软垫</text>
+
+  <rect x="257" y="402" width="602" height="125" rx="12" fill="#f4d6a4" stroke="#c7a372" stroke-width="2"/>
+  <rect x="286" y="450" width="79" height="42" rx="12" fill="#a8c9be"/>
+  <rect x="385" y="467" width="32" height="26" rx="5" fill="#dca087"/>
+  <rect x="434" y="454" width="42" height="38" rx="6" fill="#e8b178"/>
+  <text x="554" y="458" class="label">软包积木和短隧道</text>
+  <text x="554" y="488" class="small">留出从换鞋区走向球池与攀爬墙的空带</text>
+
+  <rect x="170" y="616" width="302" height="155" rx="12" fill="#ebd7ba" stroke="#b6926e" stroke-width="2"/>
+  <rect x="187" y="635" width="34" height="102" rx="5" fill="#cda980"/>
+  <path d="M192 653h24m-24 17h24m-24 17h24m-24 17h24m-24 17h24" stroke="#8e6b4f" stroke-width="1.5"/>
+  <rect x="260" y="703" width="153" height="28" rx="8" fill="#d4ae86"/>
+  <text x="253" y="659" class="label">入口换鞋</text>
+  <text x="252" y="685" class="small">鞋柜靠西墙，长凳靠内</text>
+
+  <rect x="613" y="600" width="289" height="166" rx="12" fill="#dbe7cc" stroke="#8fa281" stroke-width="2"/>
+  <path d="M630 601h190" stroke="#6a9894" stroke-width="5" stroke-dasharray="10 5"/>
+  <rect x="636" y="675" width="235" height="47" rx="12" fill="#afbf95"/>
+  <text x="637" y="645" class="label">家长座席</text>
+  <text x="637" y="742" class="small">朝北看软包区与球池入口</text>
+
+  <path d="M263 811v-57H514V566h49V526" class="route"/>
+  <path d="M500 587h414V349h53" class="route"/>
+  <text x="323" y="799" class="small">沿街入口</text>
+  <text x="530" y="580" class="small">入场口</text>
+  <text x="92" y="860" class="small">北侧自然采光　·　虚线为步行线　·　成人座席与游乐活动面分开</text>
+</svg>
