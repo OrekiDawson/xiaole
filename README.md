@@ -81,7 +81,7 @@
 <p align="center">
   <a href="衣柜/黄色雨装-06.png"><img src="衣柜/黄色雨装-06.webp" width="220" alt="黄色雨装"></a>
   <a href="衣柜/彩星生日装-09.png"><img src="衣柜/彩星生日装-09.webp" width="220" alt="彩星生日装"></a>
-  <a href="衣柜/松针绿冬装-04.png"><img src="衣柜/松针绿冬装-04.png" width="220" alt="松针绿冬装无胸章试穿与平铺"></a>
+  <a href="衣柜/松针绿冬装-04.png"><img src="衣柜/松针绿冬装-04.png" width="220" alt="墨绿冬装无胸章试穿与平铺"></a>
 </p>
 
 [翻开小乐的服装图鉴](衣柜/README.md) · [校园衣柜](衣柜/校园衣柜.md)
