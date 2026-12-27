@@ -246,6 +246,24 @@
       "note": "黑色开框、下托板与两根插脚。"
     },
     {
+      "id": "S20-PIONEERS-BOOKS-03",
+      "path": "学习与校园/一起整理班级图书-03.png",
+      "bytes": 5366159,
+      "sha256": "0e9321f1998e7fb20ee33e3adf0c0b094ef968ae4b9f9e7db60f4178e05c20d1",
+      "status": "双审通过的静态候选",
+      "source": "source/学习与校园/少先队整理图书/README.md",
+      "note": "小乐双手托绿书，固定同学 01 把黄书放上书摞。"
+    },
+    {
+      "id": "S20-PIONEERS-BOOKS-03-PREVIEW",
+      "path": "学习与校园/一起整理班级图书-03.webp",
+      "bytes": 113202,
+      "sha256": "13dee6623f88ac41d402979ef51e3c8619354c92cd1f9afbd56734f927c6f7e6",
+      "status": "对应高清候选的浏览预览",
+      "source": "source/学习与校园/少先队整理图书/README.md",
+      "note": "《一起整理班级图书》03 的 1200 × 900 浏览预览。"
+    },
+    {
       "id": "S19-SIBAI-02",
       "path": "学习与校园/做眼保健操-按揉四白穴-02.png",
       "bytes": 2155598,
