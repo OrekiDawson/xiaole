@@ -284,10 +284,15 @@ def verify_batch(cwd, baseline, config, sent, trace):
     retry_report = cwd / "retry.json.results.json"
     report = json.loads(retry_report.read_text(encoding="utf-8"))
     report[1]["status"] = "pending"
+    report[1]["completed"] = None
     retry_report.write_text(json.dumps(report), encoding="utf-8")
     run([*baseline, "--execute", "batch", retry, "--retry-failed"], cwd)
     assert len(sent) == count + 25
     assert (cwd / "逐项输出/limited.png").is_file()
+    (cwd / "逐项输出/after-limit.png").write_bytes(b"damaged")
+    for _ in range(2):
+        assert "与上次报告不一致" in run([*baseline, "--execute", "batch", retry, "--retry-failed"], cwd, success=False)
+    assert len(sent) == count + 25
     print("通过：任意清单长度、五项硬上限、轮间屏障、共享 Provider 额度、失败隔离、限流和中断恢复。")
 
 

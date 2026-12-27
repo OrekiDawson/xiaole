@@ -381,7 +381,15 @@ fn run(cli: Cli) -> Result<()> {
     let circuits = reliability::Circuits::default();
     for ((job, out), entry) in jobs.into_iter().zip(entries) {
         let mut retries = service::Retries::new(cli.retries, providers.reliability(&job.spec));
-        submit(&cache, &job, &out, cli.network.or(entry.network), &circuits, cli.no_cache, &mut retries)?;
+        submit(
+            &cache,
+            &job,
+            &out,
+            cli.network.or(entry.network),
+            &circuits,
+            cli.no_cache,
+            &mut retries,
+        )?;
     }
     Ok(())
 }
@@ -396,7 +404,9 @@ fn submit(
     retries: &mut service::Retries,
 ) -> Result<()> {
     let request = cache.request(&job.cache_key)?;
-    let resume_key = cache.pending_download(&job.cache_key).map(|_| job.cache_key.as_str());
+    let resume_key = cache
+        .pending_download(&job.cache_key)
+        .map(|_| job.cache_key.as_str());
     out.check_unused(resume_key)?;
     let connection = if resume_key.is_some() || no_cache || cache.result(&job.cache_key).is_none() {
         Some(service::connect(job, network, circuits, retries.policy)?)
@@ -404,7 +414,8 @@ fn submit(
         None
     };
     out.submit(job, resume_key, || {
-        let (bytes, cache_hit) = request.get_or_generate(no_cache, &out.path("attempt"), connection, job, retries)?;
+        let (bytes, cache_hit) =
+            request.get_or_generate(no_cache, &out.path("attempt"), connection, job, retries)?;
         Ok((bytes, cache_hit, retries.events.clone()))
     })
 }

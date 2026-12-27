@@ -58,6 +58,26 @@ struct Row {
     detail: String,
     #[serde(default)]
     retries: Vec<RetryEvent>,
+    #[serde(default)]
+    completed: Option<Completion>,
+}
+
+#[derive(Deserialize, Serialize)]
+struct Completion {
+    key: String,
+    image: PathBuf,
+}
+
+impl Completion {
+    fn read(request: &Prepared, out: &Output) -> Result<Self> {
+        Ok(Self {
+            key: request.cache_key.clone(),
+            image: out
+                .path("png")
+                .canonicalize()
+                .context("找不到已保存的画稿。")?,
+        })
+    }
 }
 
 struct Job {
@@ -151,27 +171,35 @@ fn run_round(
             for job in &active {
                 let worker = thread::Builder::new().spawn_scoped(scope, move || {
                     let mut retries = Retries::new(cli.retries, job.policy);
-                    let result = submit(cache, &job.request, &job.out, job.network, circuits, cli.no_cache, &mut retries);
+                    let result = submit(
+                        cache,
+                        &job.request,
+                        &job.out,
+                        job.network,
+                        circuits,
+                        cli.no_cache,
+                        &mut retries,
+                    )
+                    .and_then(|()| Completion::read(&job.request, &job.out));
                     (result, retries.events)
                 });
                 workers.push((job, worker));
             }
             for (job, worker) in workers {
-                let outcome = worker
-                    .context("无法启动批处理任务。")
-                    .and_then(|handle| {
-                        handle
-                            .join()
-                            .map_err(|_| anyhow::anyhow!("任务线程异常结束。"))
-                    });
+                let outcome = worker.context("无法启动批处理任务。").and_then(|handle| {
+                    handle
+                        .join()
+                        .map_err(|_| anyhow::anyhow!("任务线程异常结束。"))
+                });
                 let row = &mut rows[job.index];
                 let result = outcome.and_then(|(result, retries)| {
                     row.retries = retries;
                     result
                 });
                 match result {
-                    Ok(()) => {
+                    Ok(completed) => {
                         row.status = Status::Succeeded;
+                        row.completed = Some(completed);
                         row.detail = "已保存图稿和生成记录。".into();
                     }
                     Err(error) => failed(row, error),
@@ -185,7 +213,10 @@ fn run_round(
 pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
     let round_size = options.round_size.get();
     let max_concurrency = options.max_concurrency.get();
-    ensure!(!options.retry_failed || cli.execute, "--retry-failed 须同时指定 --execute。");
+    ensure!(
+        !options.retry_failed || cli.execute,
+        "--retry-failed 须同时指定 --execute。"
+    );
     ensure!(round_size <= MAX_ROUND_SIZE, "--round-size 最大为 5。");
     ensure!(
         max_concurrency <= MAX_ROUND_SIZE,
@@ -239,6 +270,7 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
             status: Status::Pending,
             detail: String::new(),
             retries: Vec::new(),
+            completed: None,
         })
         .collect();
     if options.retry_failed {
@@ -253,11 +285,8 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
     }
     if cli.execute {
         for (row, old) in rows.iter_mut().zip(previous) {
-            if old.status == Status::Succeeded {
-                row.status = old.status;
-                row.detail = old.detail;
-                row.retries = old.retries;
-            }
+            row.completed = old.completed;
+            row.retries = old.retries;
         }
         save_report(&report_path, &rows)?;
     }
@@ -280,9 +309,6 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                 .name
                 .as_ref()
                 .is_some_and(|name| !names.insert(name.to_ascii_lowercase()));
-            if row.status == Status::Succeeded {
-                continue;
-            }
             let candidate = (|| -> Result<Option<Job>> {
                 ensure!(!duplicate, "清单内有重复输出名。");
                 let (mut entry, entry_output) = parse_entry(item)?;
@@ -303,7 +329,19 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                     cache,
                     &mut snapshots,
                 )?;
+                if let Some(previous) = &row.completed {
+                    let current = Completion::read(&request, &out)?;
+                    ensure!(
+                        previous.key == current.key
+                            && previous.image == current.image
+                            && out.matches_completed(&request),
+                        "已成功任务的请求或成图与上次报告不一致，请检查原始交付。"
+                    );
+                    row.detail = "已核对原有成图和生成记录。".into();
+                    return Ok(None);
+                }
                 if cli.execute && out.matches_completed(&request) {
+                    row.completed = Some(Completion::read(&request, &out)?);
                     row.detail = "同版成图和生成记录齐全，已跳过。".into();
                     return Ok(None);
                 }

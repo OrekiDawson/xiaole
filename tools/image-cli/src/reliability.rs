@@ -104,7 +104,11 @@ impl Circuits {
 
 impl Permit<'_> {
     pub fn finish(self, health: Health) {
-        let mut states = self.circuits.0.lock().unwrap_or_else(|error| error.into_inner());
+        let mut states = self
+            .circuits
+            .0
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
         let Some(circuit) = states.get_mut(self.endpoint) else {
             return;
         };
@@ -113,7 +117,9 @@ impl Permit<'_> {
         }
         let open = |circuit: &mut Circuit| {
             circuit.generation += 1;
-            circuit.state = State::Open { until: Instant::now() + self.policy.cooldown };
+            circuit.state = State::Open {
+                until: Instant::now() + self.policy.cooldown,
+            };
         };
         match (&mut circuit.state, health) {
             (State::Closed { failures }, Health::Transient) => {
@@ -155,7 +161,10 @@ mod tests {
             };
         };
         let old = circuits.enter(&url, policy).unwrap();
-        circuits.enter(&url, policy).unwrap().finish(Health::Transient);
+        circuits
+            .enter(&url, policy)
+            .unwrap()
+            .finish(Health::Transient);
         old.finish(Health::Success);
         assert!(circuits.enter(&url, policy).is_none());
         expire();
@@ -166,7 +175,10 @@ mod tests {
         second.finish(Health::Success);
         assert!(circuits.enter(&url, policy).is_none());
         expire();
-        circuits.enter(&url, policy).unwrap().finish(Health::Success);
+        circuits
+            .enter(&url, policy)
+            .unwrap()
+            .finish(Health::Success);
         assert!(circuits.enter(&url, policy).is_some());
     }
 }

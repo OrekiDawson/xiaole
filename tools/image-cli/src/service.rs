@@ -8,7 +8,10 @@ use std::time::{Duration, Instant};
 use anyhow::{Context, Result, bail, ensure};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use clap::ValueEnum;
-use reqwest::{Client, ClientBuilder, Proxy, RequestBuilder, Response, StatusCode, Url, header::RETRY_AFTER, multipart, redirect, retry};
+use reqwest::{
+    Client, ClientBuilder, Proxy, RequestBuilder, Response, StatusCode, Url, header::RETRY_AFTER,
+    multipart, redirect, retry,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -31,7 +34,12 @@ pub struct Connection<'a> {
     circuits: &'a Circuits,
 }
 
-pub fn connect<'a>(job: &Prepared, network: Option<Network>, circuits: &'a Circuits, policy: Policy) -> Result<Connection<'a>> {
+pub fn connect<'a>(
+    job: &Prepared,
+    network: Option<Network>,
+    circuits: &'a Circuits,
+    policy: Policy,
+) -> Result<Connection<'a>> {
     let name = job.spec.key_env.as_str();
     let key = credential(
         name,
@@ -45,7 +53,9 @@ pub fn connect<'a>(job: &Prepared, network: Option<Network>, circuits: &'a Circu
         policy.io,
         configured_proxy,
     )?;
-    let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build()
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
         .context("无法初始化网络运行环境。")?;
     Ok(Connection {
         client,
@@ -280,11 +290,17 @@ pub struct Retries {
 
 impl Retries {
     pub fn new(limit: u8, policy: Policy) -> Self {
-        Self { limit, events: Vec::new(), policy, deadline: Instant::now() + policy.task }
+        Self {
+            limit,
+            events: Vec::new(),
+            policy,
+            deadline: Instant::now() + policy.task,
+        }
     }
 
     fn request_timeout(&self) -> Option<Duration> {
-        self.deadline.checked_duration_since(Instant::now())
+        self.deadline
+            .checked_duration_since(Instant::now())
             .map(|remaining| remaining.min(self.policy.request).min(self.policy.io))
             .filter(|duration| !duration.is_zero())
     }
@@ -306,7 +322,11 @@ impl Retries {
             reason: reason.to_owned(),
             wait_ms: delay.as_millis() as u64,
         });
-        eprintln!("{step}：{reason}，等待 {} 毫秒后第 {} 次重试。", delay.as_millis(), count + 1);
+        eprintln!(
+            "{step}：{reason}，等待 {} 毫秒后第 {} 次重试。",
+            delay.as_millis(),
+            count + 1
+        );
         thread::sleep(delay);
         true
     }
@@ -344,10 +364,15 @@ fn retryable_rejection(status: StatusCode, code: &str) -> bool {
             !code.contains("quota")
                 && !code.contains("billing")
                 && !code.contains("balance")
-                && !matches!(code.as_str(), "setlimitexceeded" | "accountoverdue" | "modelaccounttpdratelimitexceeded")
+                && !matches!(
+                    code.as_str(),
+                    "setlimitexceeded" | "accountoverdue" | "modelaccounttpdratelimitexceeded"
+                )
         }
         StatusCode::INTERNAL_SERVER_ERROR => code == "ModelLoading",
-        StatusCode::SERVICE_UNAVAILABLE => matches!(code, "ServiceConnectionRefused" | "NoAvailableService"),
+        StatusCode::SERVICE_UNAVAILABLE => {
+            matches!(code, "ServiceConnectionRefused" | "NoAvailableService")
+        }
         _ => false,
     }
 }
@@ -376,17 +401,27 @@ impl Connection<'_> {
     }
 
     pub fn generate(&self, job: &Prepared, retries: &mut Retries) -> Result<Generated> {
-        self.runtime.as_ref().unwrap().block_on(self.generate_async(job, retries))
+        self.runtime
+            .as_ref()
+            .unwrap()
+            .block_on(self.generate_async(job, retries))
     }
 
     async fn generate_async(&self, job: &Prepared, retries: &mut Retries) -> Result<Generated> {
         let provider = &job.spec.provider;
         let response = loop {
-            let timeout = retries.request_timeout()
+            let timeout = retries
+                .request_timeout()
                 .ok_or_else(|| Rejected("已达单任务总超时，未提交新的生图请求。".into()))?;
             let request = self.request(job)?.timeout(timeout);
-            let permit = self.circuits.enter(&self.endpoint, retries.policy)
-                .ok_or_else(|| Rejected(format!("{provider} 当前处于熔断冷却或探测阶段，本项可稍后重跑。")))?;
+            let permit = self
+                .circuits
+                .enter(&self.endpoint, retries.policy)
+                .ok_or_else(|| {
+                    Rejected(format!(
+                        "{provider} 当前处于熔断冷却或探测阶段，本项可稍后重跑。"
+                    ))
+                })?;
             let mut response = match request.send().await {
                 Ok(response) => response,
                 Err(error) if error.is_connect() => {
@@ -398,7 +433,11 @@ impl Connection<'_> {
                 }
                 Err(error) => {
                     permit.finish(Health::Transient);
-                    let reason = if error.is_timeout() { "请求超时" } else { "传输失败" };
+                    let reason = if error.is_timeout() {
+                        "请求超时"
+                    } else {
+                        "传输失败"
+                    };
                     bail!("{provider} {reason}，提交结果待核实。请检查本次请求回执。");
                 }
             };
@@ -413,11 +452,19 @@ impl Connection<'_> {
             } else {
                 None
             };
-            let code = code.as_ref().and_then(|body| body["error"]["code"].as_str()).unwrap_or_default();
+            let code = code
+                .as_ref()
+                .and_then(|body| body["error"]["code"].as_str())
+                .unwrap_or_default();
             let reason = format!("{provider} 返回 HTTP {}。", status.as_u16());
             let retryable = retryable_rejection(status, code);
-            let transient = retryable || status.is_server_error() || status == StatusCode::REQUEST_TIMEOUT;
-            permit.finish(if transient { Health::Transient } else { Health::Rejected });
+            let transient =
+                retryable || status.is_server_error() || status == StatusCode::REQUEST_TIMEOUT;
+            permit.finish(if transient {
+                Health::Transient
+            } else {
+                Health::Rejected
+            });
             if retryable && retries.wait("提交生图", &reason, retry_delay) {
                 continue;
             }
@@ -434,7 +481,11 @@ impl Connection<'_> {
             }
             Err(error) => {
                 permit.finish(Health::Transient);
-                let reason = if error.is_timeout() { "读取生图回执超时" } else { "无法识别图片回执" };
+                let reason = if error.is_timeout() {
+                    "读取生图回执超时"
+                } else {
+                    "无法识别图片回执"
+                };
                 bail!("{provider} {reason}，提交结果待核实。");
             }
         };
@@ -456,7 +507,10 @@ impl Connection<'_> {
     }
 
     pub fn download(&self, url: Url, retries: &mut Retries) -> Result<Vec<u8>> {
-        self.runtime.as_ref().unwrap().block_on(self.download_async(url, retries))
+        self.runtime
+            .as_ref()
+            .unwrap()
+            .block_on(self.download_async(url, retries))
     }
 
     async fn download_async(&self, url: Url, retries: &mut Retries) -> Result<Vec<u8>> {
@@ -466,14 +520,22 @@ impl Connection<'_> {
         endpoint.set_path("/");
         const LIMIT: usize = 64 * 1024 * 1024;
         loop {
-            let timeout = retries.request_timeout().context("下载尚未完成，已达单任务总超时。")?;
-            let permit = self.circuits.enter(&endpoint, retries.policy)
+            let timeout = retries
+                .request_timeout()
+                .context("下载尚未完成，已达单任务总超时。")?;
+            let permit = self
+                .circuits
+                .enter(&endpoint, retries.policy)
                 .context("下载端点当前处于熔断冷却或探测阶段，可稍后继续下载。")?;
             let mut response = match self.client.get(url.clone()).timeout(timeout).send().await {
                 Ok(response) => response,
                 Err(error) => {
                     permit.finish(Health::Transient);
-                    let reason = if error.is_timeout() { "结果下载超时" } else { "结果下载连接或传输失败" };
+                    let reason = if error.is_timeout() {
+                        "结果下载超时"
+                    } else {
+                        "结果下载连接或传输失败"
+                    };
                     if retries.wait("下载图片", reason, None) {
                         continue;
                     }
@@ -484,7 +546,11 @@ impl Connection<'_> {
             if !status.is_success() {
                 let reason = format!("结果下载返回 HTTP {}。", status.as_u16());
                 let temporary = matches!(status.as_u16(), 408 | 429 | 500 | 502..=504);
-                permit.finish(if temporary { Health::Transient } else { Health::Rejected });
+                permit.finish(if temporary {
+                    Health::Transient
+                } else {
+                    Health::Rejected
+                });
                 if temporary && retries.wait("下载图片", &reason, retry_after(&response)) {
                     continue;
                 }
@@ -505,7 +571,11 @@ impl Connection<'_> {
     }
 }
 
-async fn read_body(response: &mut Response, bytes: &mut Vec<u8>, limit: usize) -> reqwest::Result<()> {
+async fn read_body(
+    response: &mut Response,
+    bytes: &mut Vec<u8>,
+    limit: usize,
+) -> reqwest::Result<()> {
     while let Some(chunk) = response.chunk().await? {
         let copy = chunk.len().min(limit + 1 - bytes.len());
         bytes.extend_from_slice(&chunk[..copy]);
@@ -561,7 +631,9 @@ mod tests {
     #[test]
     fn network_defaults_and_explicit_proxy_route() -> Result<()> {
         let timeout = Duration::from_secs(5);
-        let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build()?;
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()?;
         assert!(build_client(Network::Proxy, timeout, timeout, || None).is_err());
         let (origin, direct) = local_response()?;
         let client = build_client(Network::Direct, timeout, timeout, || {
@@ -569,17 +641,31 @@ mod tests {
         })?;
         assert_eq!(
             runtime.block_on(async {
-                client.get(format!("http://{origin}/direct")).timeout(timeout).send().await?.text().await
+                client
+                    .get(format!("http://{origin}/direct"))
+                    .timeout(timeout)
+                    .send()
+                    .await?
+                    .text()
+                    .await
             })?,
             "OK"
         );
         assert!(direct.join().unwrap().starts_with("GET /direct "));
 
         let (proxy, via_proxy) = local_response()?;
-        let client = build_client(Network::Proxy, timeout, timeout, || Some(format!("http://{proxy}")))?;
+        let client = build_client(Network::Proxy, timeout, timeout, || {
+            Some(format!("http://{proxy}"))
+        })?;
         assert_eq!(
             runtime.block_on(async {
-                client.get("http://example.invalid/via-proxy").timeout(timeout).send().await?.text().await
+                client
+                    .get("http://example.invalid/via-proxy")
+                    .timeout(timeout)
+                    .send()
+                    .await?
+                    .text()
+                    .await
             })?,
             "OK"
         );

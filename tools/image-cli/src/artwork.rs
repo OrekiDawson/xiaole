@@ -546,7 +546,12 @@ impl Output {
             match fs::symlink_metadata(self.path(ext)) {
                 Err(error) if error.kind() == std::io::ErrorKind::NotFound => (),
                 Err(error) => return Err(error.into()),
-                Ok(_) if ext == "attempt" && resume_key.is_some_and(|key| self.is_own_attempt(key)) => (),
+                Ok(_)
+                    if ext == "attempt"
+                        && resume_key.is_some_and(|key| self.is_own_attempt(key)) =>
+                {
+                    ()
+                }
                 Ok(_) => bail!("同名图片、记录或待核实请求已存在（{}）。", self.name),
             }
         }
