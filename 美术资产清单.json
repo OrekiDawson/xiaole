@@ -868,7 +868,7 @@
     },
     {
       "id": "K06-FIRETRUCK-EMPTY-01",
-      "path": "摇摇车/消防车摇摇车空座-01.png",
+      "path": "source/摇摇车/消防车款/小消防车的空座.png",
       "bytes": 5423505,
       "sha256": "cb0c639cc5f220fc2ad76e8f1706cf602a08e0cac62175a2c23acb434a501424",
       "status": "静态候选已双审",
