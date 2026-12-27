@@ -3,6 +3,24 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "D19",
+      "path": "数字娱乐/把树影拍下来.png",
+      "bytes": 2617126,
+      "sha256": "4b79097da7b8db315de773c07f4b97fc5747296471330cf30e45583fea7286b5",
+      "status": "双审通过的静态候选",
+      "source": "source/数字娱乐/拍一张树影/把树影拍下来-生成记录.json",
+      "note": "小乐抬左腕取上方枝叶，右手食指轻点同一只表，沿用社区生活场景。"
+    },
+    {
+      "id": "F02",
+      "path": "source/场景与家具/书桌边/书桌边的小木椅.png",
+      "bytes": 5609011,
+      "sha256": "e4f63a93098df5bb4d0920612df7f3a39f0b45aa7a3bc9e7a6458fad3c1603b9",
+      "status": "正式家具造型参考（已制作验收）",
+      "source": "source/场景与家具/书桌边/书桌边的小木椅-生成记录.json",
+      "note": "学习及电脑桌椅的较高尺寸变体。尺度沿道具与家具分册。"
+    },
+    {
       "id": "K05",
       "path": "source/摇摇车/小巴士/小巴士摇摇车.png",
       "bytes": 5459551,
