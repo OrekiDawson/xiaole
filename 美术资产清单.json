@@ -2409,7 +2409,7 @@
     },
     {
       "id": "BASE-BGPROP-BACKGROUND-01",
-      "path": "技术资料/结构参考/场景与家具/暖纸与背景参考.webp",
+      "path": "source/场景与家具/暖纸与背景参考.webp",
       "bytes": 138846,
       "sha256": "2ff0eeb751b4450d3db6e7879e1418f90cc18e7a930b6f339a44792efced85dc",
       "status": "场景背景纸面制作基准参考图（暖米白目标；非修订定稿）",
@@ -2417,7 +2417,7 @@
     },
     {
       "id": "BASE-BGPROP-FURNITURE-01",
-      "path": "技术资料/结构参考/场景与家具/木色与家具参考.webp",
+      "path": "source/场景与家具/木色与家具参考.webp",
       "bytes": 115354,
       "sha256": "908f1f9a2b12eecc66a562ad73dea411cbc594196a0a05d036dbf4040db3f236",
       "status": "道具与家具木材与造型制作基准参考图（非修订定稿）",
@@ -2845,7 +2845,7 @@
     },
     {
       "id": "BASE-BODYPROP-ARK55-01",
-      "path": "技术资料/结构参考/小乐全身比例标注.png",
+      "path": "source/角色原画/小乐全身比例标注.png",
       "bytes": 5070286,
       "sha256": "2954e0b8a2046b8069256ec483f5bcc3dfb72a246b3acfdd8934636e1c4aeac9",
       "status": "正式全身比例基准的测量标注派生参考（基于 HEAD-ARK55-01 正式全身原画；非新原画，原图不替代；图面140cm为历史标注）",
@@ -2853,7 +2853,7 @@
     },
     {
       "id": "BASE-BODYPROP-MEASURE-01",
-      "path": "技术资料/结构参考/正式全身比例测量.json",
+      "path": "source/角色原画/正式全身比例测量.json",
       "bytes": 1777,
       "sha256": "5b41255e30136e75c9eb3114b198c3c2d421da5f993b08172dbd2483adcc1c9f",
       "status": "正式全身比例基准测量记录（正式原画像素坐标、口径、头身比与说明；现行角色设定11岁/145cm）",
