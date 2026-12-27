@@ -19,6 +19,8 @@ pub struct Providers {
     providers: BTreeMap<String, Provider>,
     #[serde(default)]
     batch_limits: BTreeMap<String, BatchLimit>,
+    #[serde(default)]
+    reliability: BTreeMap<String, crate::reliability::Settings>,
 }
 
 #[derive(Deserialize)]
@@ -147,6 +149,14 @@ impl Providers {
                 error.column()
             )
         })
+    }
+
+    pub fn reliability(&self, spec: &RequestSpec) -> crate::reliability::Policy {
+        self.reliability
+            .get(&spec.provider)
+            .copied()
+            .unwrap_or_default()
+            .policy(matches!(spec.encoding, Encoding::Ark))
     }
 
     pub fn batch_limit(&self, provider: &str) -> Result<usize> {

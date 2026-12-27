@@ -6,7 +6,10 @@ use anyhow::{Context, Result, ensure};
 use sha2::{Digest, Sha256};
 use tempfile::NamedTempFile;
 
-use crate::{artwork::png_dimensions, service::RateLimited};
+use crate::{
+    artwork::{Prepared, png_dimensions},
+    service::{Connection, Generated, Rejected, Retries},
+};
 
 const DATA: [&str; 4] = ["reference", "prompt", "index", "result"];
 
@@ -71,12 +74,21 @@ impl Cache {
         Some(data)
     }
 
+    pub fn pending_download(&self, key: &str) -> Option<reqwest::Url> {
+        if !self.file("pending", key).is_file() {
+            return None;
+        }
+        let bytes = self.read("download", key)?;
+        reqwest::Url::parse(std::str::from_utf8(&bytes).ok()?).ok()
+    }
+
     pub fn request(&self, key: &str) -> Result<Request<'_>> {
         let lock = self.lock_file(key)?;
         lock.try_lock()
             .with_context(|| format!("相同请求正在执行或占用文件无法锁定（{key}）。"))?;
         let pending = self.file("pending", key);
         match fs::symlink_metadata(&pending) {
+            Ok(_) if self.pending_download(key).is_some() => (),
             Ok(_) => anyhow::bail!("相同请求有待核实计费记录（{key}）。请先核对服务回执。"),
             Err(error) if error.kind() == ErrorKind::NotFound => (),
             Err(error) => return Err(error).context("无法检查待核实计费记录。"),
@@ -179,6 +191,7 @@ pub struct Request<'a> {
 
 impl Request<'_> {
     pub fn start(&self, output: &Path) -> Result<()> {
+        self.clear_download()?;
         fs::create_dir_all(self.cache.0.join("pending"))?;
         let mut marker = OpenOptions::new()
             .write(true)
@@ -200,28 +213,56 @@ impl Request<'_> {
         self.cache
             .store("result", &self.key, bytes)
             .context("无法保存已收到的结果，保留待核实请求记录。")?;
-        fs::remove_file(&self.pending).context("无法移除已确认的请求占用。")
+        fs::remove_file(&self.pending).context("无法移除已确认的请求占用。")?;
+        if self.clear_download().is_err() {
+            eprintln!("无法清理已完成任务的本机下载回执。");
+        }
+        Ok(())
+    }
+
+    fn clear_download(&self) -> Result<()> {
+        match fs::remove_file(self.cache.file("download", &self.key)) {
+            Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+            result => result.context("无法清理本机下载回执。"),
+        }
     }
 
     pub fn get_or_generate(
         &self,
         no_cache: bool,
         output: &Path,
-        retry_rejected: bool,
-        generate: impl FnOnce() -> Result<Vec<u8>>,
+        connection: Option<Connection>,
+        job: &Prepared,
+        retries: &mut Retries,
     ) -> Result<(Vec<u8>, bool)> {
-        if !no_cache {
+        let pending_download = self.cache.pending_download(&self.key);
+        if pending_download.is_none() && !no_cache {
             if let Some(bytes) = self.cache.result(&self.key) {
                 return Ok((bytes, true));
             }
         }
-        self.start(output)?;
-        let bytes = match generate() {
-            Err(error) if retry_rejected && error.is::<RateLimited>() => {
-                fs::remove_file(&self.pending).context("无法移除已拒绝的请求占用。")?;
-                return Err(error);
+        let connection = connection.context("缓存已被清理，请重新预检后运行。")?;
+        let generated = if let Some(url) = pending_download {
+            Generated::Download(url)
+        } else {
+            self.start(output)?;
+            match connection.generate(job, retries) {
+                Err(error) if error.is::<Rejected>() => {
+                    fs::remove_file(&self.pending).context("无法移除已拒绝的请求占用。")?;
+                    return Err(error);
+                }
+                Ok(Generated::Download(url)) => {
+                    self.cache
+                        .store("download", &self.key, url.as_str().as_bytes())
+                        .context("无法保存本机下载回执，保留待核实计费记录。")?;
+                    Generated::Download(url)
+                }
+                result => result?,
             }
-            result => result?,
+        };
+        let bytes = match generated {
+            Generated::Bytes(bytes) => bytes,
+            Generated::Download(url) => connection.download(url, retries)?,
         };
         self.finish(&bytes)?;
         Ok((bytes, false))

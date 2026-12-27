@@ -3,6 +3,7 @@ mod batch;
 mod cache;
 mod prompt;
 mod provider;
+mod reliability;
 mod service;
 
 use anyhow::{Context, Result, bail, ensure};
@@ -57,6 +58,9 @@ struct Cli {
     /// 生成新候选，仍受待核实保护。
     #[arg(long, global = true)]
     no_cache: bool,
+    /// 单项任务最多额外重试的次数，0 表示关闭。
+    #[arg(long, global = true, default_value_t = 3)]
+    retries: u8,
     /// 覆盖网络策略，direct 直连，proxy 用本机代理。
     #[arg(long, global = true, value_enum)]
     network: Option<service::Network>,
@@ -228,13 +232,9 @@ fn preflight(
     templates: &Templates,
     cache: &Cache,
     snapshots: &mut ReferenceSnapshots,
-    check_unused: bool,
 ) -> Result<(Prepared, Output)> {
     let task = &entry.task;
     let output = Output::new(out, &task.name)?;
-    if check_unused {
-        output.check_unused()?;
-    }
     let prompt_path = inputs.join(&task.prompt);
     ensure!(
         !prompt_path.is_dir(),
@@ -355,13 +355,13 @@ fn run(cli: Cli) -> Result<()> {
                 &templates,
                 &cache,
                 &mut snapshots,
-                true,
             )
         })
         .collect::<Result<Vec<_>>>()?;
     if !cli.execute {
         let multiple = jobs.len() > 1;
         for (request, out) in jobs {
+            out.check_unused(None)?;
             if cli.print_prompt {
                 if multiple {
                     println!("\n=== {} ===", out.name);
@@ -378,20 +378,10 @@ fn run(cli: Cli) -> Result<()> {
         }
         return Ok(());
     }
-    // 计量前检查网络及凭据，已有完整结果时可离线复用。
-    let connections = jobs
-        .iter()
-        .zip(&entries)
-        .map(|((job, _), entry)| {
-            if !cli.no_cache && cache.result(&job.cache_key).is_some() {
-                Ok(None)
-            } else {
-                Ok(Some(service::connect(job, cli.network.or(entry.network))?))
-            }
-        })
-        .collect::<Result<Vec<_>>>()?;
-    for ((job, out), connection) in jobs.into_iter().zip(connections) {
-        submit(&cache, &job, &out, connection, cli.no_cache, false)?;
+    let circuits = reliability::Circuits::default();
+    for ((job, out), entry) in jobs.into_iter().zip(entries) {
+        let mut retries = service::Retries::new(cli.retries, providers.reliability(&job.spec));
+        submit(&cache, &job, &out, cli.network.or(entry.network), &circuits, cli.no_cache, &mut retries)?;
     }
     Ok(())
 }
@@ -400,23 +390,23 @@ fn submit(
     cache: &Cache,
     job: &Prepared,
     out: &Output,
-    connection: Option<service::Connection>,
+    network: Option<service::Network>,
+    circuits: &reliability::Circuits,
     no_cache: bool,
-    retry_rejected: bool,
+    retries: &mut service::Retries,
 ) -> Result<()> {
     let request = cache.request(&job.cache_key)?;
-    if let Some(connection) = connection {
-        out.submit(job, retry_rejected, || {
-            request.get_or_generate(no_cache, &out.path("attempt"), retry_rejected, || {
-                connection.generate(job)
-            })
-        })
+    let resume_key = cache.pending_download(&job.cache_key).map(|_| job.cache_key.as_str());
+    out.check_unused(resume_key)?;
+    let connection = if resume_key.is_some() || no_cache || cache.result(&job.cache_key).is_none() {
+        Some(service::connect(job, network, circuits, retries.policy)?)
     } else {
-        let bytes = cache
-            .result(&job.cache_key)
-            .context("缓存已被清理，请重新预检后运行。")?;
-        out.submit(job, retry_rejected, || Ok((bytes, true)))
-    }
+        None
+    };
+    out.submit(job, resume_key, || {
+        let (bytes, cache_hit) = request.get_or_generate(no_cache, &out.path("attempt"), connection, job, retries)?;
+        Ok((bytes, cache_hit, retries.events.clone()))
+    })
 }
 
 fn print_runtime_error(error: &anyhow::Error) {

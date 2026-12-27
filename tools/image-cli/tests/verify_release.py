@@ -141,10 +141,12 @@ def server():
         def log_message(self, *_):
             return
 
-        def reply(self, payload, status=200):
+        def reply(self, payload, status=200, retry_after=None):
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(payload)))
+            if retry_after is not None:
+                self.send_header("Retry-After", str(retry_after))
             self.end_headers()
             self.wfile.write(payload)
 
@@ -168,6 +170,15 @@ def server():
                 rejected_once.set()
                 self.reply(b"{}", 429)
                 return
+            if b"always-throttled" in raw:
+                self.reply(b"{}", 429, retry_after=0)
+                return
+            if b"quota-exhausted" in raw:
+                self.reply(b'{"error":{"code":"insufficient_quota"}}', 429)
+                return
+            if b"slow-submission" in raw:
+                time.sleep(2)
+                return
             if "计量失败".encode() in raw:
                 self.reply(b"{}", 503)
                 return
@@ -176,13 +187,17 @@ def server():
                 assert release.wait(10)
             if b'"model":"download-v3"' in raw:
                 origin = f"http://127.0.0.1:{self.server.server_port}"
-                self.reply(json.dumps({"data": [{"url": f"{origin}/image.png"}]}).encode())
+                path = "/retry-image.png" if b"unstable-download" in raw else "/image.png"
+                self.reply(json.dumps({"data": [{"url": origin + path}]}).encode())
             else:
                 self.reply(json.dumps({"data": [{"b64_json": base64.b64encode(PNG).decode()}]}).encode())
 
         def do_GET(self):
-            assert self.path == "/image.png" and "Authorization" not in self.headers
+            assert self.path in ("/image.png", "/retry-image.png") and "Authorization" not in self.headers
             requests.append((self.path, "", b""))
+            if self.path == "/retry-image.png" and sum(path == self.path for path, _, _ in requests) <= 2:
+                self.reply(b"{}", 503, retry_after=0)
+                return
             self.reply(PNG)
 
     http = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
@@ -262,7 +277,7 @@ def verify_batch(cwd, baseline, config, sent, trace):
     limited = dict(jobs[0], name="limited", prompt="rate-limit.txt")
     after = dict(jobs[0], name="after-limit", prompt="after-limit.txt")
     retry.write_text(json.dumps([limited, after]), encoding="utf-8")
-    assert "HTTP 429" in run([*baseline, "--execute", "batch", retry, "--round-size", 1], cwd, success=False)
+    assert "HTTP 429" in run([*baseline, "--execute", "--retries", 0, "batch", retry, "--round-size", 1], cwd, success=False)
     assert (cwd / "逐项输出/after-limit.png").is_file()
     assert not (cwd / "逐项输出/limited.attempt").exists()
     # 模拟落盘后、轮次报告刷新前中断，利用成图记录恢复该项。
@@ -274,6 +289,62 @@ def verify_batch(cwd, baseline, config, sent, trace):
     assert len(sent) == count + 25
     assert (cwd / "逐项输出/limited.png").is_file()
     print("通过：任意清单长度、五项硬上限、轮间屏障、共享 Provider 额度、失败隔离、限流和中断恢复。")
+
+
+def verify_reliability(cwd, baseline, config, sent):
+    options = json.loads(config.read_text(encoding="utf-8"))
+    options["reliability"] = {"first": {"breaker_failures": 1, "breaker_cooldown_seconds": 30,
+                                         "connect_timeout_seconds": 2, "request_timeout_seconds": 4,
+                                         "io_timeout_seconds": 3, "task_timeout_seconds": 1}}
+    prompt = cwd / "reliability.txt"
+    prompt.write_text("always-throttled", encoding="utf-8")
+    (cwd / "healthy.txt").write_text("healthy-provider", encoding="utf-8")
+    jobs = [{"action": "generate", "scope": "assets", "name": name, "prompt": filename, "provider": provider}
+            for name, filename, provider in [("fault", prompt.name, "first"), ("circuit-open", prompt.name, "first"),
+                                             ("healthy", "healthy.txt", "second")]]
+    manifest = cwd / "reliability.json"
+    manifest.write_text(json.dumps(jobs), encoding="utf-8")
+    config.write_text(json.dumps(options), encoding="utf-8")
+    before = len(sent)
+    run([*baseline, "--execute", "batch", manifest, "--round-size", 1], cwd, success=False)
+    assert len(sent) == before + 2, sent[before:]
+    report = json.loads(manifest.with_suffix(".json.results.json").read_text(encoding="utf-8"))
+    assert [row["status"] for row in report] == ["failed", "failed", "succeeded"]
+    assert "熔断" in report[1]["detail"]
+
+    def single(name, *extra):
+        return [*baseline, "--execute", *extra, "generate", "--scope", "assets", "--prompt", prompt, "--name", name]
+
+    prompt.write_text("slow-submission", encoding="utf-8")
+    before = len(sent)
+    assert "待核实" in run(single("timeout"), cwd, success=False)
+    assert len(sent) == before + 1
+    assert (cwd / "out/timeout.attempt").is_file()
+    assert "待核实" in run(single("timeout-other-name"), cwd, success=False)
+    assert len(sent) == before + 1
+
+    options["reliability"] = {}
+    config.write_text(json.dumps(options), encoding="utf-8")
+    prompt.write_text("always-throttled single", encoding="utf-8")
+    before = len(sent)
+    run(single("defaults"), cwd, success=False)
+    assert len(sent) == before + 4
+    assert not (cwd / "out/defaults.attempt").exists()
+
+    prompt.write_text("quota-exhausted", encoding="utf-8")
+    before = len(sent)
+    run(single("quota"), cwd, success=False)
+    assert len(sent) == before + 1
+
+    prompt.write_text("unstable-download", encoding="utf-8")
+    before = len(sent)
+    run(single("download-resume", "--model", "download", "--retries", 0), cwd, success=False)
+    run(single("download-resume", "--model", "download"), cwd)
+    assert len(sent) == before + 4
+    assert [path for path, _, _ in sent[before:] if path == "/retry-image.png"] == ["/retry-image.png"] * 3
+    report = json.loads((cwd / "out/download-resume.json").read_text(encoding="utf-8"))
+    assert len(report["retries"]) == 1 and report["retries"][0]["wait_ms"] == 0
+    print("通过：默认重试、余额错误直报、总超时、防重复提交、续下载与渠道熔断隔离。")
 
 
 def main():
@@ -442,6 +513,7 @@ def main():
         assert "待核实" in execute("still-pending", "--no-cache", success=False)
         assert (cwd / "out/first.png").read_bytes() == PNG and (cwd / "out/first.json").is_file()
         verify_batch(baseline=baseline, cwd=cwd, config=config, sent=sent, trace=batch_trace)
+        verify_reliability(baseline=baseline, cwd=cwd, config=config, sent=sent)
         print("通过：中文帮助、角色与独立素材、模型能力、直接连接、缓存命中和失效、并发及待核实保护。")
 
 

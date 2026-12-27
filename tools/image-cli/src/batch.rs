@@ -5,7 +5,6 @@ use std::{
     num::NonZeroUsize,
     path::{Path, PathBuf},
     thread,
-    time::Duration,
 };
 
 use anyhow::{Context, Result, bail, ensure};
@@ -21,7 +20,8 @@ use crate::{
     preflight,
     prompt::Templates,
     provider::Providers,
-    service::{self, Network, RateLimited},
+    reliability::{Circuits, Policy},
+    service::{Network, Retries, RetryEvent},
     submit,
 };
 
@@ -38,7 +38,7 @@ pub struct Options {
     #[arg(long, default_value = "5")]
     max_concurrency: NonZeroUsize,
     /// 根据同一清单的上次报告重跑失败或尚未完成的任务。
-    #[arg(long, requires = "execute")]
+    #[arg(long)]
     retry_failed: bool,
 }
 
@@ -56,6 +56,8 @@ struct Row {
     round: usize,
     status: Status,
     detail: String,
+    #[serde(default)]
+    retries: Vec<RetryEvent>,
 }
 
 struct Job {
@@ -64,6 +66,7 @@ struct Job {
     out: Output,
     network: Option<Network>,
     limit: usize,
+    policy: Policy,
 }
 
 fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
@@ -117,21 +120,13 @@ fn failed(row: &mut Row, error: anyhow::Error) {
     );
 }
 
-fn run_job(job: &Job, cache: &Cache, no_cache: bool) -> Result<()> {
-    let connection = if !no_cache && cache.result(&job.request.cache_key).is_some() {
-        None
-    } else {
-        Some(service::connect(&job.request, job.network)?)
-    };
-    submit(cache, &job.request, &job.out, connection, no_cache, true)
-}
-
 fn run_round(
     mut pending: Vec<Job>,
     rows: &mut [Row],
     max_concurrency: usize,
     cache: &Cache,
-    no_cache: bool,
+    cli: &Cli,
+    circuits: &Circuits,
 ) {
     while !pending.is_empty() {
         let mut active = Vec::new();
@@ -151,12 +146,14 @@ fn run_round(
                 deferred.push(job);
             }
         }
-        let mut rate_limited = false;
         thread::scope(|scope| {
             let mut workers = Vec::with_capacity(active.len());
             for job in &active {
-                let worker = thread::Builder::new()
-                    .spawn_scoped(scope, move || run_job(job, cache, no_cache));
+                let worker = thread::Builder::new().spawn_scoped(scope, move || {
+                    let mut retries = Retries::new(cli.retries, job.policy);
+                    let result = submit(cache, &job.request, &job.out, job.network, circuits, cli.no_cache, &mut retries);
+                    (result, retries.events)
+                });
                 workers.push((job, worker));
             }
             for (job, worker) in workers {
@@ -166,24 +163,21 @@ fn run_round(
                         handle
                             .join()
                             .map_err(|_| anyhow::anyhow!("任务线程异常结束。"))
-                    })
-                    .and_then(|result| result);
+                    });
                 let row = &mut rows[job.index];
-                match outcome {
+                let result = outcome.and_then(|(result, retries)| {
+                    row.retries = retries;
+                    result
+                });
+                match result {
                     Ok(()) => {
                         row.status = Status::Succeeded;
                         row.detail = "已保存图稿和生成记录。".into();
                     }
-                    Err(error) => {
-                        rate_limited |= error.is::<RateLimited>();
-                        failed(row, error);
-                    }
+                    Err(error) => failed(row, error),
                 }
             }
         });
-        if rate_limited {
-            thread::sleep(Duration::from_secs(1));
-        }
         pending = deferred;
     }
 }
@@ -191,6 +185,7 @@ fn run_round(
 pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
     let round_size = options.round_size.get();
     let max_concurrency = options.max_concurrency.get();
+    ensure!(!options.retry_failed || cli.execute, "--retry-failed 须同时指定 --execute。");
     ensure!(round_size <= MAX_ROUND_SIZE, "--round-size 最大为 5。");
     ensure!(
         max_concurrency <= MAX_ROUND_SIZE,
@@ -243,6 +238,7 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
             round: index / round_size + 1,
             status: Status::Pending,
             detail: String::new(),
+            retries: Vec::new(),
         })
         .collect();
     if options.retry_failed {
@@ -260,12 +256,14 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
             if old.status == Status::Succeeded {
                 row.status = old.status;
                 row.detail = old.detail;
+                row.retries = old.retries;
             }
         }
         save_report(&report_path, &rows)?;
     }
 
     let mut names = HashSet::new();
+    let circuits = Circuits::default();
     let mut snapshots = ReferenceSnapshots::default();
     let mut failures = 0;
     let multiple = items.len() > 1;
@@ -304,14 +302,13 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                     &templates,
                     cache,
                     &mut snapshots,
-                    false,
                 )?;
                 if cli.execute && out.matches_completed(&request) {
                     row.detail = "同版成图和生成记录齐全，已跳过。".into();
                     return Ok(None);
                 }
-                out.check_unused()?;
                 if !cli.execute {
+                    out.check_unused(None)?;
                     if cli.print_prompt {
                         if multiple {
                             println!("\n=== {} ===", out.name);
@@ -331,12 +328,14 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                 if limit == 0 {
                     bail!("{} 本机没有可用并发额度。", request.spec.provider);
                 }
+                let policy = providers.reliability(&request.spec);
                 Ok(Some(Job {
                     index,
                     request,
                     out,
                     network: cli.network.or(entry.network),
                     limit,
+                    policy,
                 }))
             })();
             match candidate {
@@ -345,7 +344,7 @@ pub fn run(options: &Options, cli: &Cli, cache: &Cache) -> Result<()> {
                 Err(error) => failed(row, error),
             }
         }
-        run_round(jobs, &mut rows, max_concurrency, cache, cli.no_cache);
+        run_round(jobs, &mut rows, max_concurrency, cache, cli, &circuits);
         failures += rows[offset..offset + items.len()]
             .iter()
             .filter(|row| row.status == Status::Failed)

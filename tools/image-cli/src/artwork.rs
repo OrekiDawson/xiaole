@@ -535,11 +535,18 @@ impl Output {
             && record["output"]["sha256"].as_str() == Some(sha256(&image).as_str())
     }
 
-    pub fn check_unused(&self) -> Result<()> {
+    fn is_own_attempt(&self, key: &str) -> bool {
+        let path = self.path("attempt");
+        fs::symlink_metadata(&path).is_ok_and(|meta| meta.is_file() && meta.len() < 1024)
+            && fs::read_to_string(path).is_ok_and(|text| text.lines().next() == Some(key))
+    }
+
+    pub fn check_unused(&self, resume_key: Option<&str>) -> Result<()> {
         for ext in ["png", "json", "attempt"] {
             match fs::symlink_metadata(self.path(ext)) {
                 Err(error) if error.kind() == std::io::ErrorKind::NotFound => (),
                 Err(error) => return Err(error.into()),
+                Ok(_) if ext == "attempt" && resume_key.is_some_and(|key| self.is_own_attempt(key)) => (),
                 Ok(_) => bail!("同名图片、记录或待核实请求已存在（{}）。", self.name),
             }
         }
@@ -549,27 +556,28 @@ impl Output {
     pub fn submit(
         &self,
         job: &Prepared,
-        retry_rejected: bool,
-        generate: impl FnOnce() -> Result<(Vec<u8>, bool)>,
+        resume_key: Option<&str>,
+        generate: impl FnOnce() -> Result<(Vec<u8>, bool, Vec<crate::service::RetryEvent>)>,
     ) -> Result<()> {
         fs::create_dir_all(&self.dir)?;
-        self.check_unused()?;
+        self.check_unused(resume_key)?;
         let attempt = self.path("attempt");
         // 在发起请求前原子占用文件名。中断或计量结果不明时保留记录。
-        let mut marker = OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .open(&attempt)
-            .context("无法独占同名生成请求。")?;
-        writeln!(
-            marker,
-            "准备提交 {}。如未生成完整交付，请先核对服务回执。",
-            job.spec.model
-        )?;
-        marker.sync_all()?;
-        drop(marker);
-        let (bytes, cache_hit) = match generate() {
-            Err(error) if retry_rejected && error.is::<crate::service::RateLimited>() => {
+        if !resume_key.is_some_and(|key| self.is_own_attempt(key)) {
+            let mut marker = OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&attempt)
+                .context("无法独占同名生成请求。")?;
+            writeln!(
+                marker,
+                "{}\n准备提交 {}。如未生成完整交付，请先核对服务回执。",
+                job.cache_key, job.spec.model
+            )?;
+            marker.sync_all()?;
+        }
+        let (bytes, cache_hit, retries) = match generate() {
+            Err(error) if error.is::<crate::service::Rejected>() => {
                 fs::remove_file(&attempt).context("无法释放已拒绝请求的输出名称。")?;
                 return Err(error);
             }
@@ -586,6 +594,7 @@ impl Output {
             "cache": {"key": job.cache_key, "hit": cache_hit, "template_version": job.template_version},
             "request": job.fields(),
             "references": job.references.iter().map(|reference| &reference.record).collect::<Vec<_>>(),
+            "retries": retries,
             "output": { "filename": format!("{}.png", self.name), "bytes": bytes.len(),
                 "width": width, "height": height, "sha256": sha256(&bytes) }
         });

@@ -1,19 +1,20 @@
 use std::env;
 use std::fs;
-use std::io::Read;
+use std::hash::{BuildHasher, RandomState};
 use std::path::Path;
-use std::time::Duration;
+use std::thread;
+use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result, bail, ensure};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use clap::ValueEnum;
-use reqwest::blocking::{Client, ClientBuilder, RequestBuilder, multipart};
-use reqwest::{Proxy, Url, redirect, retry};
-use serde::Deserialize;
+use reqwest::{Client, ClientBuilder, Proxy, RequestBuilder, Response, StatusCode, Url, header::RETRY_AFTER, multipart, redirect, retry};
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use crate::artwork::Prepared;
 use crate::provider::{CredentialSource, Encoding, validate_web_url};
+use crate::reliability::{Circuits, Health, Policy};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, ValueEnum, Deserialize)]
 #[serde(rename_all = "kebab-case")]
@@ -22,14 +23,15 @@ pub enum Network {
     Proxy,
 }
 
-pub struct Connection {
+pub struct Connection<'a> {
     client: Client,
     endpoint: Url,
     key: String,
+    runtime: Option<tokio::runtime::Runtime>,
+    circuits: &'a Circuits,
 }
 
-pub fn connect(job: &Prepared, network: Option<Network>) -> Result<Connection> {
-    let ark = matches!(job.spec.encoding, Encoding::Ark);
+pub fn connect<'a>(job: &Prepared, network: Option<Network>, circuits: &'a Circuits, policy: Policy) -> Result<Connection<'a>> {
     let name = job.spec.key_env.as_str();
     let key = credential(
         name,
@@ -37,29 +39,35 @@ pub fn connect(job: &Prepared, network: Option<Network>) -> Result<Connection> {
         || env::var(name).ok(),
         || windows_user_key(name),
     )?;
-    let timeout = if ark { 120 } else { 175 };
     let client = build_client(
         network.unwrap_or(job.spec.network),
-        timeout,
+        policy.connect,
+        policy.io,
         configured_proxy,
     )?;
+    let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build()
+        .context("无法初始化网络运行环境。")?;
     Ok(Connection {
         client,
         endpoint: job.spec.endpoint.clone(),
         key,
+        runtime: Some(runtime),
+        circuits,
     })
 }
 
 fn build_client(
     network: Network,
-    timeout: u64,
+    connect_timeout: Duration,
+    io_timeout: Duration,
     proxy_address: impl FnOnce() -> Option<String>,
 ) -> Result<Client> {
     let mut builder: ClientBuilder = Client::builder()
         .no_proxy()
         .redirect(redirect::Policy::none())
         .retry(retry::never())
-        .timeout(Duration::from_secs(timeout));
+        .connect_timeout(connect_timeout)
+        .read_timeout(io_timeout);
     if network == Network::Proxy {
         let address = proxy_address().context("代理模式找不到本机代理。请检查代理环境或系统配置，也可显式指定 --network direct 排障。")?;
         let proxy = Proxy::all(address).map_err(|_| anyhow::anyhow!("本机代理地址无效。"))?;
@@ -256,18 +264,103 @@ fn image_form(job: &Prepared, field: &str) -> Result<multipart::Form> {
     Ok(form)
 }
 
-#[derive(Debug)]
-pub struct RateLimited(String);
+#[derive(Clone, Deserialize, Serialize)]
+pub struct RetryEvent {
+    step: String,
+    reason: String,
+    wait_ms: u64,
+}
 
-impl std::fmt::Display for RateLimited {
-    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(formatter, "{} 返回 HTTP 429。", self.0)
+pub struct Retries {
+    limit: u8,
+    pub events: Vec<RetryEvent>,
+    pub policy: Policy,
+    deadline: Instant,
+}
+
+impl Retries {
+    pub fn new(limit: u8, policy: Policy) -> Self {
+        Self { limit, events: Vec::new(), policy, deadline: Instant::now() + policy.task }
+    }
+
+    fn request_timeout(&self) -> Option<Duration> {
+        self.deadline.checked_duration_since(Instant::now())
+            .map(|remaining| remaining.min(self.policy.request).min(self.policy.io))
+            .filter(|duration| !duration.is_zero())
+    }
+
+    fn wait(&mut self, step: &'static str, reason: &str, retry_after: Option<Duration>) -> bool {
+        let count = self.events.len();
+        if count >= usize::from(self.limit) {
+            return false;
+        }
+        let base = 500u64 << count.min(5);
+        let jitter = RandomState::new().hash_one(count) % (base / 2 + 1);
+        let delay = retry_after.unwrap_or_else(|| Duration::from_millis(base + jitter));
+        if delay >= self.deadline.saturating_duration_since(Instant::now()) {
+            eprintln!("{step}：退避等待超过单任务剩余时间，本次执行结束。");
+            return false;
+        }
+        self.events.push(RetryEvent {
+            step: step.to_owned(),
+            reason: reason.to_owned(),
+            wait_ms: delay.as_millis() as u64,
+        });
+        eprintln!("{step}：{reason}，等待 {} 毫秒后第 {} 次重试。", delay.as_millis(), count + 1);
+        thread::sleep(delay);
+        true
     }
 }
 
-impl std::error::Error for RateLimited {}
+fn retry_after(response: &Response) -> Option<Duration> {
+    let header = response.headers().get(RETRY_AFTER)?.to_str().ok()?;
+    if let Ok(seconds) = header.parse() {
+        return Some(Duration::from_secs(seconds));
+    }
+    let time = chrono::DateTime::parse_from_rfc2822(header).ok()?;
+    Some((time - chrono::Utc::now()).to_std().unwrap_or_default())
+}
 
-impl Connection {
+#[derive(Debug)]
+pub struct Rejected(String);
+
+impl std::fmt::Display for Rejected {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(&self.0)
+    }
+}
+
+impl std::error::Error for Rejected {}
+
+pub enum Generated {
+    Bytes(Vec<u8>),
+    Download(Url),
+}
+
+fn retryable_rejection(status: StatusCode, code: &str) -> bool {
+    match status {
+        StatusCode::TOO_MANY_REQUESTS => {
+            let code = code.to_ascii_lowercase();
+            !code.contains("quota")
+                && !code.contains("billing")
+                && !code.contains("balance")
+                && !matches!(code.as_str(), "setlimitexceeded" | "accountoverdue" | "modelaccounttpdratelimitexceeded")
+        }
+        StatusCode::INTERNAL_SERVER_ERROR => code == "ModelLoading",
+        StatusCode::SERVICE_UNAVAILABLE => matches!(code, "ServiceConnectionRefused" | "NoAvailableService"),
+        _ => false,
+    }
+}
+
+impl Drop for Connection<'_> {
+    fn drop(&mut self) {
+        if let Some(runtime) = self.runtime.take() {
+            runtime.shutdown_background();
+        }
+    }
+}
+
+impl Connection<'_> {
     fn request(&self, job: &Prepared) -> Result<RequestBuilder> {
         let request = self
             .client
@@ -282,62 +375,145 @@ impl Connection {
         })
     }
 
-    pub fn generate(&self, job: &Prepared) -> Result<Vec<u8>> {
-        let response = self.request(job)?.send().map_err(|error| {
-            let reason = if error.is_timeout() {
-                "请求超时"
-            } else {
-                "连接或传输失败"
+    pub fn generate(&self, job: &Prepared, retries: &mut Retries) -> Result<Generated> {
+        self.runtime.as_ref().unwrap().block_on(self.generate_async(job, retries))
+    }
+
+    async fn generate_async(&self, job: &Prepared, retries: &mut Retries) -> Result<Generated> {
+        let provider = &job.spec.provider;
+        let response = loop {
+            let timeout = retries.request_timeout()
+                .ok_or_else(|| Rejected("已达单任务总超时，未提交新的生图请求。".into()))?;
+            let request = self.request(job)?.timeout(timeout);
+            let permit = self.circuits.enter(&self.endpoint, retries.policy)
+                .ok_or_else(|| Rejected(format!("{provider} 当前处于熔断冷却或探测阶段，本项可稍后重跑。")))?;
+            let mut response = match request.send().await {
+                Ok(response) => response,
+                Err(error) if error.is_connect() => {
+                    permit.finish(Health::Transient);
+                    if retries.wait("建立连接", "未能连接渠道", None) {
+                        continue;
+                    }
+                    return Err(Rejected(format!("{provider} 未能建立连接。")).into());
+                }
+                Err(error) => {
+                    permit.finish(Health::Transient);
+                    let reason = if error.is_timeout() { "请求超时" } else { "传输失败" };
+                    bail!("{provider} {reason}，提交结果待核实。请检查本次请求回执。");
+                }
             };
-            anyhow::anyhow!("{} {reason}。请检查本次请求回执。", job.spec.provider)
-        })?;
-        let status = response.status();
-        if status == reqwest::StatusCode::TOO_MANY_REQUESTS {
-            return Err(RateLimited(job.spec.provider.clone()).into());
-        }
-        ensure!(
-            status.is_success(),
-            "{} 返回 HTTP {}。",
-            job.spec.provider,
-            status.as_u16()
-        );
-        let result: ImageResponse = response
-            .json()
-            .map_err(|_| anyhow::anyhow!("服务返回无法识别的图片回执。"))?;
+            let status = response.status();
+            if status.is_success() {
+                break (response, permit);
+            }
+            let retry_delay = retry_after(&response);
+            let mut bytes = Vec::new();
+            let code = if read_body(&mut response, &mut bytes, 8192).await.is_ok() {
+                serde_json::from_slice::<Value>(&bytes).ok()
+            } else {
+                None
+            };
+            let code = code.as_ref().and_then(|body| body["error"]["code"].as_str()).unwrap_or_default();
+            let reason = format!("{provider} 返回 HTTP {}。", status.as_u16());
+            let retryable = retryable_rejection(status, code);
+            let transient = retryable || status.is_server_error() || status == StatusCode::REQUEST_TIMEOUT;
+            permit.finish(if transient { Health::Transient } else { Health::Rejected });
+            if retryable && retries.wait("提交生图", &reason, retry_delay) {
+                continue;
+            }
+            if retryable || matches!(status.as_u16(), 400..=405 | 413 | 415 | 422 | 429) {
+                return Err(Rejected(reason).into());
+            }
+            bail!("{reason} 提交结果待核实，请检查本次请求回执。");
+        };
+        let (response, permit) = response;
+        let result: ImageResponse = match response.json().await {
+            Ok(result) => {
+                permit.finish(Health::Success);
+                result
+            }
+            Err(error) => {
+                permit.finish(Health::Transient);
+                let reason = if error.is_timeout() { "读取生图回执超时" } else { "无法识别图片回执" };
+                bail!("{provider} {reason}，提交结果待核实。");
+            }
+        };
         let [image] = result.data.as_slice() else {
             bail!("服务未返回恰好一张图片。")
         };
         match (&image.b64_json, &image.url) {
             (Some(encoded), None) => STANDARD
                 .decode(encoded)
+                .map(Generated::Bytes)
                 .map_err(|_| anyhow::anyhow!("服务图片回执 Base64 无效。")),
-            (None, Some(address)) => self.download(address),
+            (None, Some(address)) => {
+                let url = Url::parse(address).map_err(|_| anyhow::anyhow!("结果地址无效。"))?;
+                validate_web_url(&url)?;
+                Ok(Generated::Download(url))
+            }
             _ => bail!("图片回执须包含一项 Base64 或结果地址。"),
         }
     }
 
-    fn download(&self, address: &str) -> Result<Vec<u8>> {
-        let url = Url::parse(address).map_err(|_| anyhow::anyhow!("结果地址无效。"))?;
-        validate_web_url(&url)?;
-        let response = self
-            .client
-            .get(url)
-            .send()
-            .map_err(|_| anyhow::anyhow!("结果下载失败，请核对服务回执。"))?;
-        ensure!(
-            response.status().is_success(),
-            "结果下载返回 HTTP {}。",
-            response.status().as_u16()
-        );
-        const LIMIT: u64 = 64 * 1024 * 1024;
-        let mut bytes = Vec::new();
-        response
-            .take(LIMIT + 1)
-            .read_to_end(&mut bytes)
-            .map_err(|_| anyhow::anyhow!("无法读取下载的图片。"))?;
-        ensure!(bytes.len() as u64 <= LIMIT, "下载结果超过 64 MiB。");
-        Ok(bytes)
+    pub fn download(&self, url: Url, retries: &mut Retries) -> Result<Vec<u8>> {
+        self.runtime.as_ref().unwrap().block_on(self.download_async(url, retries))
     }
+
+    async fn download_async(&self, url: Url, retries: &mut Retries) -> Result<Vec<u8>> {
+        validate_web_url(&url)?;
+        let mut endpoint = url.clone();
+        endpoint.set_query(None);
+        endpoint.set_path("/");
+        const LIMIT: usize = 64 * 1024 * 1024;
+        loop {
+            let timeout = retries.request_timeout().context("下载尚未完成，已达单任务总超时。")?;
+            let permit = self.circuits.enter(&endpoint, retries.policy)
+                .context("下载端点当前处于熔断冷却或探测阶段，可稍后继续下载。")?;
+            let mut response = match self.client.get(url.clone()).timeout(timeout).send().await {
+                Ok(response) => response,
+                Err(error) => {
+                    permit.finish(Health::Transient);
+                    let reason = if error.is_timeout() { "结果下载超时" } else { "结果下载连接或传输失败" };
+                    if retries.wait("下载图片", reason, None) {
+                        continue;
+                    }
+                    bail!("{reason}。");
+                }
+            };
+            let status = response.status();
+            if !status.is_success() {
+                let reason = format!("结果下载返回 HTTP {}。", status.as_u16());
+                let temporary = matches!(status.as_u16(), 408 | 429 | 500 | 502..=504);
+                permit.finish(if temporary { Health::Transient } else { Health::Rejected });
+                if temporary && retries.wait("下载图片", &reason, retry_after(&response)) {
+                    continue;
+                }
+                bail!("{reason}");
+            }
+            let mut bytes = Vec::new();
+            if read_body(&mut response, &mut bytes, LIMIT).await.is_err() {
+                permit.finish(Health::Transient);
+                if retries.wait("下载图片", "图片传输中断", None) {
+                    continue;
+                }
+                bail!("无法读取下载的图片。");
+            }
+            permit.finish(Health::Success);
+            ensure!(bytes.len() <= LIMIT, "下载结果超过 64 MiB。");
+            return Ok(bytes);
+        }
+    }
+}
+
+async fn read_body(response: &mut Response, bytes: &mut Vec<u8>, limit: usize) -> reqwest::Result<()> {
+    while let Some(chunk) = response.chunk().await? {
+        let copy = chunk.len().min(limit + 1 - bytes.len());
+        bytes.extend_from_slice(&chunk[..copy]);
+        if bytes.len() > limit {
+            break;
+        }
+    }
+    Ok(())
 }
 
 #[derive(Deserialize)]
@@ -384,27 +560,27 @@ mod tests {
 
     #[test]
     fn network_defaults_and_explicit_proxy_route() -> Result<()> {
-        assert!(build_client(Network::Proxy, 5, || None).is_err());
+        let timeout = Duration::from_secs(5);
+        let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build()?;
+        assert!(build_client(Network::Proxy, timeout, timeout, || None).is_err());
         let (origin, direct) = local_response()?;
-        let client = build_client(Network::Direct, 5, || {
+        let client = build_client(Network::Direct, timeout, timeout, || {
             panic!("direct must not query proxy configuration")
         })?;
         assert_eq!(
-            client
-                .get(format!("http://{origin}/direct"))
-                .send()?
-                .text()?,
+            runtime.block_on(async {
+                client.get(format!("http://{origin}/direct")).timeout(timeout).send().await?.text().await
+            })?,
             "OK"
         );
         assert!(direct.join().unwrap().starts_with("GET /direct "));
 
         let (proxy, via_proxy) = local_response()?;
-        let client = build_client(Network::Proxy, 5, || Some(format!("http://{proxy}")))?;
+        let client = build_client(Network::Proxy, timeout, timeout, || Some(format!("http://{proxy}")))?;
         assert_eq!(
-            client
-                .get("http://example.invalid/via-proxy")
-                .send()?
-                .text()?,
+            runtime.block_on(async {
+                client.get("http://example.invalid/via-proxy").timeout(timeout).send().await?.text().await
+            })?,
             "OK"
         );
         assert!(
@@ -424,7 +600,8 @@ mod tests {
         );
         let socks = proxy_from_windows_settings("socks=127.0.0.1:1080").unwrap();
         assert_eq!(socks, "socks5h://127.0.0.1:1080");
-        build_client(Network::Proxy, 5, || Some(socks))?;
+        let timeout = Duration::from_secs(5);
+        build_client(Network::Proxy, timeout, timeout, || Some(socks))?;
         Ok(())
     }
 

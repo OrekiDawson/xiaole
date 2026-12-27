@@ -41,6 +41,7 @@
   多值字段名为 references、activities、accessories 和 fixed_characters。手表情境字段为 watch_context。各项可填 provider、model 和 network。
   清单可含任意正整数项，默认每轮 5 项，整轮完成后自动执行下一轮。可用 --round-size 和 --max-concurrency 调低轮大小或并发。
   可逐项指定 output。执行结果保存在清单旁的 .results.json，--retry-failed 恢复失败或未完成的项。
+  --retries 默认为 3，设为 0 可停用自动重试。超时及熔断设置见 tools/seedream/README.md。
 
 渠道、模型和凭据
   未配置默认渠道时，generate 和 edit 用 ark（也可写 seedream），refine 用本机历史 kimiarena 入口。
