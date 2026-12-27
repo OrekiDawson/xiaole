@@ -1735,7 +1735,7 @@
       "sha256": "3f89ad8c8b8238e50801467fe44b579ae11eccfd6668d827653a920d7223c088",
       "status": "透明生活道具候选",
       "note": "布丁睡姿照中的米色浅口窝。含独立卧面，组合前后遮挡层见道具目录。",
-      "source": "技术资料/结构参考/布丁和曲奇原型照片/pudding-sleeping-20261225.jpg",
+      "source": "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
       "verification": "source/布丁和曲奇/猫窝与星星毛毯/exports/layout.json"
     },
     {
@@ -1745,7 +1745,7 @@
       "sha256": "9842bcb0e93d71430d71d88e8d538d1b4b8d4590a07c398199062b9d935a082a",
       "status": "透明生活道具候选",
       "note": "布丁睡姿照中的灰蓝星纹毯。可独立摆放，和猫窝共用画布坐标。",
-      "source": "技术资料/结构参考/布丁和曲奇原型照片/pudding-sleeping-20261225.jpg",
+      "source": "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
       "verification": "source/布丁和曲奇/猫窝与星星毛毯/exports/layout.json"
     },
     {
@@ -2673,7 +2673,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-COOKIE-01",
-      "path": "技术资料/结构参考/布丁和曲奇原型照片/pudding-cookie-prototype-01.jpg",
+      "path": "source/布丁和曲奇/原型照片/pudding-cookie-prototype-01.jpg",
       "bytes": 912846,
       "sha256": "9f5a98ddcaf3612b2c9c510d6c12b410a9337fa86d6491839f76cee87a6ce3fe",
       "status": "布丁与曲奇现实原型同框参考照片（用户提供；非角色定稿/非正式美术）",
@@ -2681,7 +2681,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-01",
-      "path": "技术资料/结构参考/布丁和曲奇原型照片/pudding-prototype-01.jpg",
+      "path": "source/布丁和曲奇/原型照片/pudding-prototype-01.jpg",
       "bytes": 776498,
       "sha256": "3a832fd8a87398787626750536cb617d701d2fc9587fc2c4f349d62250669b57",
       "status": "布丁（小桔宝原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
@@ -2689,7 +2689,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-COOKIE-01",
-      "path": "技术资料/结构参考/布丁和曲奇原型照片/cookie-prototype-01.jpg",
+      "path": "source/布丁和曲奇/原型照片/cookie-prototype-01.jpg",
       "bytes": 606754,
       "sha256": "d876c9ac61636603343c30192e6dd06a4b22c71f1d4c597abb6cd2441cd9000b",
       "status": "曲奇（小狸花原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
@@ -2737,7 +2737,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-SLEEPING-01",
-      "path": "技术资料/结构参考/布丁和曲奇原型照片/pudding-sleeping-20261225.jpg",
+      "path": "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
       "bytes": 883007,
       "sha256": "a9326a9cae455d9092491860e79a02ec74e97ab6e85a2125e96eff17fab646cd",
       "status": "布丁新增生活姿态真实参考照片（用户提供；非角色定稿或正式美术资产）",
@@ -2745,7 +2745,7 @@
     },
     {
       "id": "BASE-PETCAT-REF-COOKIE-CHAIR-RESTING-01",
-      "path": "技术资料/结构参考/布丁和曲奇原型照片/cookie-chair-resting-20261225.jpg",
+      "path": "source/布丁和曲奇/原型照片/cookie-chair-resting-20261225.jpg",
       "bytes": 764061,
       "sha256": "c03ecdd378bdfa07b64d906930c39008a45d30f3f54a881b75274cc59bbae6d1",
       "status": "曲奇新增生活姿态真实参考照片（用户提供；非角色定稿或正式美术资产）",
