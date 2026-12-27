@@ -76,11 +76,14 @@ Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局�
 | 人物活动 | `--activity` 可重复 | `activities` 数组 | `study/toy-play/gymnastics/military-training/military-break/watch-photo/watch-call/watch-pair`。体操用 `pose=` 指定标准示范截图并在正文写明拍位；正式军训与自由休息择一。手表通话与碰一碰使用儿童场景。 |
 | 表情、景别 | `--expression`、`--shot` | `expression`、`shot` | 表情 `neutral/focused/serious/joyful/curious/tired`，景别 `close-up/medium/full-body/wide`。具体眼神、口型、机位仍在正文写。正式军训禁笑，不能同时选 `joyful`。 |
 | 配饰、固定人物 | `--accessory`、`--fixed-character` 可重复，`--cast` | `accessories`、`fixed_characters` 数组，`cast` | 配饰为 `watch-worn/watch-removed/red-scarf`。使用手表时不能同时取下。配角可选 `fixed/extras/mixed`，可列固定人物名称并用 `cast=` 补充正式参考。 |
+| 手表情境例外 | `--watch-context` | `watch_context` | `sleep/bathing/unsuitable-sport`。整画任务在相应情境摘下，局部编辑默认保留原有佩戴状态。若局部编辑确需改动手表，可指定 `--accessory watch-worn` 或 `--accessory watch-removed`。 |
 | 背景和编辑范围 | `--background`、`--edit-mode` | `background`、`edit_mode` | 背景可选 `environment/paper/transparent`。透明选项只影响提示词，成图仍需检查 alpha。编辑默认 `local`，也可显式选 `global-adjustment` 统一处理明确要求的全幅色光或笔触。未经指定的内容保留。 |
 
 通用活动模板按实际参与人物编写，独立素材范围也可描述不含小乐的配角活动。小乐约五岁儿童的娱乐兴趣随正式角色条件注入，其他人物按自己的年龄和设定表现。
 
-参考图最多四张，含身份和自动加载的衣柜图。Seedream 原画在前，GPT Image 的编辑目标在前。角色的 GPT Image 编辑仍需一份具体的设计依据（`prop=` 或衣柜参考）。批量 JSON 是任务数组，表中字段写在每项顶层，路径相对清单目录。未知字段报错，防止参数拼写错误被忽略。
+参考图最多四张，含自动加载的身份、衣柜和手表参考，所选模型可以有更低的上限。Seedream 原画在前，GPT Image 的编辑目标在前。角色的 KimiArena 编辑仍需一份具体的设计依据（`prop=` 或衣柜参考）。批量 JSON 是任务数组，表中字段写在每项顶层，路径相对清单目录。未知字段报错，防止参数拼写错误被忽略。
+
+小乐在原画与适用的整画编辑中默认佩戴同一款儿童手表。D16、D17 经制作验收并登记后，工具从[资产清单](../../美术资产清单.json)读取 D17，校验文件并在有空位时加入参考图。名额已满时，保留已选参考图并采用验收记录中的款式、配色、尺寸和佩戴侧。正式参考尚未启用时，已有底图保留佩戴状态，新画允许暂不出镜。角色任务可用 `--print-prompt` 检查是带参考图、沿用验收文字、保留现状还是按情境摘下。场景分类仍按画面实际活动选择。
 
 临时 CI 离线测试两种场景尺度、视觉身高覆盖、独立素材隔离、正式校服与体操条件、精修保留范围及冲突校验。在两个平台运行实际构建产物，导出完整提示词和中文帮助输出至 CI 日志，供复审方按实际改动查看。
 
