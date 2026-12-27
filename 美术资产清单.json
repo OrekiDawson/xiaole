@@ -2633,7 +2633,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-SCALE-01",
-      "path": "技术资料/结构参考/数字娱乐/数字娱乐设备比例.png",
+      "path": "source/数字娱乐/设备与屏幕/数字娱乐设备比例.png",
       "bytes": 156299,
       "sha256": "b44a04f98e68f60930fb8ee5f87a3a3de1b0124ed9424b1d3f009387776458d2",
       "status": "数字娱乐设备与140cm角色同尺度基准参考图（DeepSeek示意，非定稿美术）",
@@ -2641,7 +2641,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-SETUP-01",
-      "path": "技术资料/结构参考/数字娱乐/数字娱乐桌椅与屏幕布置.png",
+      "path": "source/数字娱乐/设备与屏幕/数字娱乐桌椅与屏幕布置.png",
       "bytes": 226477,
       "sha256": "afc893529886e3b1197484d623f3786e4b081d65ae2a9953042bb6e3ac3270f2",
       "status": "数字娱乐四组布置尺度示意（手机/平板支架/电脑桌椅/电视主机，侧视；电脑38/60～64较高变体已于2026-12-25登记生效）",
@@ -2649,7 +2649,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-UI-01",
-      "path": "技术资料/结构参考/数字娱乐/原创游戏界面参考.png",
+      "path": "source/数字娱乐/设备与屏幕/原创游戏界面参考.png",
       "bytes": 235253,
       "sha256": "4116075973152312c7b4aca127df701735a3ba0cba64239c3797edab24298551",
       "status": "原创屏幕界面方向示意（鲸鱼泡泡/小鲸鱼画板/积木小屋/彩带节拍）",
@@ -2657,7 +2657,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-PARAMS-01",
-      "path": "技术资料/结构参考/数字娱乐/设备与屏幕图板/digital-play-params.json",
+      "path": "source/数字娱乐/设备与屏幕/设备与屏幕图板/digital-play-params.json",
       "bytes": 25500,
       "sha256": "6914ca8f52e1d5bac2e75e71e9299b62bd022bf90964ea93f84ec53c2a259511",
       "status": "现行数字娱乐设备、原创 App 与适龄内容参数 JSON",
@@ -2917,7 +2917,7 @@
     },
     {
       "id": "PROP-HYBRID-GAME-CONSOLE-02",
-      "path": "数字娱乐/混合游戏主机-黑色候选02.png",
+      "path": "source/数字娱乐/混合游戏主机/混合游戏主机-黑色候选02.png",
       "bytes": 5661687,
       "sha256": "2c865889440314be77cb926fea57e7675c84b04c1dbdde32ab783244c5b559cc",
       "status": "现行全黑8英寸修长外观首轮候选（DeepSeek实看：主机主体成立；握把似鼠标/底座过小待局部精修；待用户确认）",
