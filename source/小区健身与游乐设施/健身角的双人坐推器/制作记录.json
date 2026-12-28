@@ -1,0 +1,36 @@
+{
+  "id": "NJ05",
+  "source_model": "LT-JS034",
+  "status": "台式机首审通过，待独立复审",
+  "versions": [
+    {
+      "operation": "原创底稿",
+      "provider": "ark",
+      "model": "doubao-seedream-5-5-261028",
+      "created_at_utc": "2026-12-28T05:04:20.289961200+00:00",
+      "prompt": "双人坐推器画法.txt",
+      "output": {
+        "file": "双人坐推器初稿.png",
+        "width": 2496,
+        "height": 1664,
+        "bytes": 5402010,
+        "sha256": "f44bdb02ad2463ae2fe7a2147cff047bc56d83520a84827c8a3bdb8e0ae76134"
+      }
+    },
+    {
+      "operation": "局部精修",
+      "provider": "kimiarena",
+      "model": "gpt-image-2",
+      "created_at_utc": "2026-12-28T05:10:29.312010600+00:00",
+      "prompt": "握点与转轴画法.txt",
+      "output": {
+        "file": "健身角的双人坐推器.png",
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2163009,
+        "sha256": "691e670e6ee30c62a3937be77a8d602f255b9a3d44754aab8e3144a000ad60cb"
+      },
+      "edit_target": "双人坐推器初稿.png"
+    }
+  ]
+}

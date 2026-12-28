@@ -3,6 +3,14 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "NJ05",
+      "path": "source/小区健身与游乐设施/健身角的双人坐推器/健身角的双人坐推器.png",
+      "bytes": 2163009,
+      "sha256": "691e670e6ee30c62a3937be77a8d602f255b9a3d44754aab8e3144a000ad60cb",
+      "status": "首审通过，待独立复审",
+      "source": "source/小区健身与游乐设施/健身角的双人坐推器/制作记录.json"
+    },
+    {
       "id": "WARDROBE-HOME-WAFFLE-01",
       "path": "source/衣柜/燕麦色居家衣/在家穿燕麦色软衣.png",
       "bytes": 5320428,
