@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 768 744" role="img" aria-labelledby="title desc">
   <title id="title">S21 小乐的教室平面</title>
-  <desc id="desc">教学楼二楼 S21 教室。图上为东，学生朝东看黑板。北墙四组外窗，南墙前后两门通外廊，西墙设黑板报与储物柜。五排，每排九张单人桌。</desc>
+  <desc id="desc">教学楼二楼 S21 教室。图上为东，学生朝东看黑板。北墙四组外窗，南墙前后两门通外廊，西墙设黑板报与储物柜。五排六列，每排三组双人同桌，共三十个学生座位，另设讲桌。</desc>
   <defs>
     <g id="seat">
       <rect width="36" height="24" rx="2" fill="#e8c998" stroke="#806247"/>
       <rect x="7" y="25" width="22" height="20" rx="4" fill="#c6d6db" stroke="#546d7b"/>
       <path d="M9 43h18" stroke="#546d7b" stroke-width="3" stroke-linecap="round"/>
     </g>
-    <g id="three">
-      <use xlink:href="#seat"/><use xlink:href="#seat" x="36"/><use xlink:href="#seat" x="72"/>
+    <g id="pair">
+      <use xlink:href="#seat"/><use xlink:href="#seat" x="36"/>
     </g>
     <g id="row">
-      <use xlink:href="#three" x="45"/><use xlink:href="#three" x="198"/><use xlink:href="#three" x="351"/>
+      <use xlink:href="#pair" x="72"/><use xlink:href="#pair" x="216"/><use xlink:href="#pair" x="360"/>
     </g>
   </defs>
   <rect width="768" height="744" fill="#fbf8f1"/>
@@ -47,6 +47,7 @@
     <text x="352" y="647" text-anchor="middle">西侧黑板报与储物柜</text>
     <path d="M100 692h60m-60-5v10m60-10v10" fill="none" stroke="#4c5350"/>
     <text x="130" y="716" text-anchor="middle">1 米</text>
+    <text x="352" y="702" text-anchor="middle">五排六列 · 30 个学生座位</text>
     <text x="604" y="702" text-anchor="end">室内 8.40 × 8.70 米</text>
   </g>
 </svg>
