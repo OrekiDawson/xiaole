@@ -616,25 +616,28 @@ impl Templates {
             }
         }
         if let Some(scene) = task.scene {
-            include(&mut parts, "scale");
-            let scene_section = key("scene", scene);
-            if !stages.is_empty() && self.sections.contains_key(&scene_section) {
-                include(&mut parts, scene_section);
-            }
-            if stages.len() > 1 && self.sections.contains_key("age.ensemble") {
-                include(&mut parts, "age.ensemble");
-            }
             if stages.is_empty() {
                 let index = references
                     .iter()
                     .position(|reference| reference.role == Role::Identity)
                     .context("缺少已登记的角色正式原画。")?;
                 assign(&mut parts, "character", index + 1);
+            }
+            include(&mut parts, "scale");
+            if stages.is_empty() {
                 include(&mut parts, key("scale", scene));
                 if let Some(height) = task.visual_height {
                     assign(&mut parts, "height.override", height);
                 } else {
                     include(&mut parts, key("height", scene));
+                }
+            } else {
+                let scene_section = key("scene", scene);
+                if self.sections.contains_key(&scene_section) {
+                    include(&mut parts, scene_section);
+                }
+                if stages.len() > 1 && self.sections.contains_key("age.ensemble") {
+                    include(&mut parts, "age.ensemble");
                 }
             }
             if primary_rules {
@@ -766,13 +769,12 @@ impl Templates {
                 stage.config.label, stage.id, stage.barefoot_height(), stage.height, stage.text
             )
         }).collect::<Vec<_>>();
-        let memo_key = digest(&serde_json::to_vec(&json!([
-            self.version,
-            guide,
-            parts,
-            profiles,
-            text
-        ]))?);
+        let memo = if profiles.is_empty() {
+            json!([self.version, guide, parts, text])
+        } else {
+            json!([self.version, guide, parts, profiles, text])
+        };
+        let memo_key = digest(&serde_json::to_vec(&memo)?);
         if let Some(bytes) = cache.and_then(|cache| cache.read("prompt", &memo_key)) {
             if let Ok(prompt) = String::from_utf8(bytes) {
                 return Ok(prompt);

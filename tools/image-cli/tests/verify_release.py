@@ -15,11 +15,12 @@ from zlib import crc32
 
 ROOT = Path(__file__).resolve().parents[3]
 EXE = Path(sys.argv[1]).resolve()
+LEGACY_EXE = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else None
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWZQAAAAASUVORK5CYII=")
 
 
-def run(args, cwd, success=True, display=False):
-    done = subprocess.run([str(EXE), *map(str, args)], cwd=cwd, capture_output=True, timeout=30)
+def run(args, cwd, success=True, display=False, executable=EXE):
+    done = subprocess.run([str(executable), *map(str, args)], cwd=cwd, capture_output=True, timeout=30)
     output = done.stdout.decode("utf-8", errors="strict")
     errors = done.stderr.decode("utf-8", errors="strict")
     assert (done.returncode == 0) == success, (args, done.returncode, output, errors)
@@ -793,12 +794,17 @@ def verify_legacy_receipt(baseline, cwd, repo, sent):
     legacy_project = cwd / "legacy-project.json"
     legacy_project.write_text(json.dumps(project), encoding="utf-8")
     prompt = cwd / "legacy-prompt.txt"
-    prompt.write_text("改动：整理窗台上的画册。\n保留：正式角色。\n", encoding="utf-8")
+    prompt.write_text("改动：整理窗台上的画册。\n保留：正式角色。\n", encoding="utf-8", newline="\n")
     task = ["generate", "--scope", "character", "--scene", "ordinary", "--prompt", prompt,
             "--provider", "first", "--model", "portrait-fixture", "--name", "old-character"]
     old = [*baseline, "--project", legacy_project, "--template", legacy_template]
-    assert run([*old, "--print-prompt", *task], cwd) == run([*baseline, "--print-prompt", *task], cwd)
-    run([*old, "--execute", *task], cwd)
+    old_executable = LEGACY_EXE or EXE
+    old_prompt = run([*old, "--print-prompt", *task], cwd, executable=old_executable)
+    # Captured from the official 152790d2 Linux binary with this exact fixture.
+    pinned_prompt = "51854260f7a0c87e1f3856db86717673233b3103c16a7d8f7dcb73fec5fde619"
+    assert sha256(old_prompt.rstrip("\r\n").encode()).hexdigest() == pinned_prompt
+    assert old_prompt == run([*baseline, "--print-prompt", *task], cwd)
+    run([*old, "--execute", *task], cwd, executable=old_executable)
     receipt = cwd / "out/old-character.json"
     record = json.loads(receipt.read_text(encoding="utf-8"))
     assert "age_stages" not in record

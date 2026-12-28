@@ -21,4 +21,4 @@ jobs:
           git diff --relative -- src | base64 | sed 's/^/RUSTFMT_PATCH:/'
           cargo +stable test --locked
           cargo +stable build --locked --release
-          python tests/verify_release.py target/release/xiaole-image
+          python tests/verify_release.py target/release/xiaole-image bin/x86_64-unknown-linux-gnu/xiaole-image

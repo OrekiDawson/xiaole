@@ -82,7 +82,7 @@ jobs:
           cargo +stable test --locked --target "$TARGET"
           cargo +stable build --locked --release --target "$TARGET"
           "target/$TARGET/release/$EXECUTABLE" --version
-          python tests/verify_release.py "target/$TARGET/release/$EXECUTABLE"
+          python tests/verify_release.py "target/$TARGET/release/$EXECUTABLE" "bin/$TARGET/$EXECUTABLE"
       - name: 通过 Git 暂存本平台的已测二进制
         shell: bash
         run: |
