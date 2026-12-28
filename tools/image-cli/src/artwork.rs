@@ -11,8 +11,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use tempfile::NamedTempFile;
 
+use crate::age::{SelectedStage, WatchAssets};
 use crate::cache::{Cache, digest as sha256};
-use crate::prompt::{Project, Templates, WatchIntent, WatchPrompt};
+use crate::prompt::{Accessory, Activity, Creation, Project, Templates, WatchIntent, WatchPrompt};
 use crate::provider::{Encoding, RequestSpec};
 use crate::{Scope, Task};
 
@@ -22,6 +23,7 @@ const MAX_REFERENCE_BYTES: u64 = 10 * 1024 * 1024;
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Role {
     Identity,
+    Design,
     Edit,
     Prop,
     Device,
@@ -35,6 +37,7 @@ impl Role {
     pub fn label(self) -> &'static str {
         match self {
             Self::Identity => "identity",
+            Self::Design => "design",
             Self::Edit => "edit",
             Self::Prop => "prop",
             Self::Device => "device",
@@ -48,6 +51,7 @@ impl Role {
 
 pub struct Reference {
     pub role: Role,
+    pub age_stage: Option<String>,
     path: PathBuf,
     asset: Option<Asset>,
 }
@@ -57,6 +61,8 @@ struct Asset {
     id: String,
     path: PathBuf,
     sha256: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    age_stages: Vec<String>,
     #[serde(default)]
     status: String,
     #[serde(default, skip_serializing_if = "String::is_empty")]
@@ -116,24 +122,31 @@ impl Reference {
         let (role, path) = spec.split_once('=').context("参考图格式应为 用途=路径。")?;
         let role = match role {
             "edit" => Role::Edit,
+            "design" => Role::Design,
             "prop" => Role::Prop,
             "device" => Role::Device,
             "pose" => Role::Pose,
             "wardrobe" => Role::Wardrobe,
             "cast" => Role::Cast,
-            _ => bail!("参考图用途应为 edit、prop、device、pose、wardrobe 或 cast。"),
+            _ => bail!("参考图用途应为 design、edit、prop、device、pose、wardrobe 或 cast。"),
         };
         ensure!(!path.is_empty(), "参考图路径为空。");
         Ok(Self {
             role,
+            age_stage: None,
             path: inputs.join(path),
             asset: None,
         })
     }
 
-    pub fn wardrobe(root: &Path, project: &Project, style: &str, cache: &Cache) -> Result<Self> {
-        let registry = fs::read(root.join(&project.wardrobe_registry))
-            .context("无法读取正式衣柜编号登记。")?;
+    pub fn wardrobe(
+        root: &Path,
+        project: &Project,
+        registry: &Path,
+        style: &str,
+        cache: &Cache,
+    ) -> Result<Self> {
+        let registry = fs::read(root.join(registry)).context("无法读取正式衣柜编号登记。")?;
         let manifest =
             fs::read(root.join(&project.asset_manifest)).context("无法读取美术资产清单。")?;
         let key = sha256(&serde_json::to_vec(&(
@@ -176,12 +189,13 @@ impl Reference {
         );
         Ok(Self {
             role: Role::Wardrobe,
+            age_stage: None,
             path: root.join(&asset.path),
             asset: Some(asset),
         })
     }
 
-    fn watch(root: &Path, project: &Project) -> Result<Option<Self>> {
+    fn watch(root: &Path, project: &Project, ids: Option<&WatchAssets>) -> Result<Option<Self>> {
         let data =
             fs::read(root.join(&project.asset_manifest)).context("无法读取美术资产清单。")?;
         let manifest: Manifest = serde_json::from_slice(&data).context("美术资产清单无效。")?;
@@ -191,8 +205,10 @@ impl Reference {
             ensure!(matches.next().is_none(), "儿童手表参考资产编号 {id} 重复。");
             Ok(asset.filter(|asset| asset.status == status))
         };
-        let prop = official("D16-WATCH-01", "正式手表道具（已制作验收）")?;
-        let wearing = official("D17-WATCH-01", "正式手表佩戴参考（已制作验收）")?;
+        let prop_id = ids.map_or("D16-WATCH-01", |ids| ids.prop.as_str());
+        let wearing_id = ids.map_or("D17-WATCH-01", |ids| ids.wearing.as_str());
+        let prop = official(prop_id, "正式手表道具（已制作验收）")?;
+        let wearing = official(wearing_id, "正式手表佩戴参考（已制作验收）")?;
         let (Some(_), Some(asset)) = (prop, wearing) else {
             return Ok(None);
         };
@@ -209,6 +225,7 @@ impl Reference {
         );
         Ok(Some(Self {
             role: Role::Watch,
+            age_stage: None,
             path: root.join(&asset.path),
             asset: Some(asset.clone()),
         }))
@@ -235,6 +252,9 @@ impl Reference {
             .into_owned();
         let mut record = json!({ "role": self.role.label(), "filename": name,
             "sha256": digest, "bytes": bytes.len() });
+        if let Some(stage) = &self.age_stage {
+            record["age_stage"] = json!(stage);
+        }
         if let Ok(relative) = path.strip_prefix(root) {
             let segments: Vec<_> = relative.iter().map(|part| part.to_string_lossy()).collect();
             record["repo_path"] = json!(segments.join("/"));
@@ -248,7 +268,7 @@ impl Reference {
             record["asset_id"] = json!(asset.id);
         }
         if let Some(project) = project {
-            if self.role == Role::Identity {
+            if self.role == Role::Identity && self.age_stage.is_none() {
                 ensure!(
                     digest == project.identity_sha256,
                     "正式原画 HEAD-ARK55-01 校验值不符。"
@@ -262,7 +282,7 @@ impl Reference {
                 if cache.read("index", &key).is_none() {
                     cache.memo("index", &key, &serde_json::to_vec(&record)?);
                 }
-            } else {
+            } else if !matches!(self.role, Role::Identity | Role::Design) {
                 ensure!(
                     digest != project.identity_sha256,
                     "正式角色原画应由角色模式自动加入。"
@@ -310,6 +330,8 @@ pub struct Prepared {
     pub references: Vec<ReferenceImage>,
     pub cache_key: String,
     template_version: String,
+    age_stages: Vec<String>,
+    character_conditions: Vec<Value>,
 }
 
 impl Prepared {
@@ -338,7 +360,7 @@ impl Prepared {
             .iter()
             .map(|reference| &reference.digest)
             .collect();
-        Ok(sha256(&serde_json::to_vec(&json!([
+        let mut key = json!([
             "request-v1",
             self.spec.provider,
             self.spec.endpoint.as_str(),
@@ -347,7 +369,13 @@ impl Prepared {
             self.prompt,
             inputs,
             version
-        ]))?))
+        ]);
+        if !self.age_stages.is_empty() {
+            key.as_array_mut()
+                .expect("缓存请求字段是数组")
+                .extend([json!(self.age_stages), json!(self.character_conditions)]);
+        }
+        Ok(sha256(&serde_json::to_vec(&key)?))
     }
 }
 
@@ -367,6 +395,7 @@ pub fn prepare(
     text: &str,
     mut references: Vec<Reference>,
     templates: &Templates,
+    stages: &[SelectedStage<'_>],
     cache: &Cache,
     snapshots: &mut ReferenceSnapshots,
 ) -> Result<Prepared> {
@@ -375,8 +404,16 @@ pub fn prepare(
     let character = project.is_some() && task.scope == Scope::Character;
     ensure!(!text.is_empty(), "提示词不能为空。");
     ensure!(
-        references.len() + usize::from(character) <= MAX_REFERENCES,
+        references.len() + templates.identity_count(task, stages) <= MAX_REFERENCES,
         "每次最多四张参考图，含角色正式原画。"
+    );
+    let designing = task.creation == Some(Creation::CharacterDesign);
+    ensure!(
+        designing
+            == references
+                .iter()
+                .any(|reference| reference.role == Role::Design),
+        "初始角色设计必须提供 design= 参考，普通任务不能使用 design=。"
     );
     let edits = references
         .iter()
@@ -400,19 +437,87 @@ pub fn prepare(
             "角色及编辑任务的提示词须写明‘改动：…’和‘保留：…’。"
         );
     }
-    if let Some(project) = project.filter(|_| character) {
+    if let Some(project) = project.filter(|_| character && stages.is_empty()) {
         let path = root.join(&project.identity_path);
         ensure!(path.is_file(), "缺少正式原画 HEAD-ARK55-01。");
         references.insert(
             0,
             Reference {
                 role: Role::Identity,
+                age_stage: None,
                 path,
                 asset: None,
             },
         );
     }
+    if let Some(project) = project.filter(|_| stages.iter().any(|stage| stage.identity.is_some())) {
+        let manifest: Manifest =
+            serde_json::from_slice(&fs::read(root.join(&project.asset_manifest))?)
+                .context("无法核对正式身份的美术资产清单。")?;
+        for stage in stages.iter().rev() {
+            let Some(identity) = stage.identity else {
+                continue;
+            };
+            ensure!(
+                !identity.path.as_os_str().is_empty()
+                    && identity
+                        .path
+                        .components()
+                        .all(|part| matches!(part, std::path::Component::Normal(_))),
+                "角色阶段 {} 的正式原画须使用仓库内路径。",
+                stage.id
+            );
+            let mut entries = manifest
+                .assets
+                .iter()
+                .filter(|asset| asset.id == identity.asset_id);
+            let asset = entries
+                .next()
+                .with_context(|| format!("角色阶段 {} 的身份参考未登记到资产清单。", stage.id))?;
+            ensure!(
+                entries.next().is_none()
+                    && asset.path == identity.path
+                    && asset.sha256 == identity.sha256,
+                "角色阶段 {} 的身份参考与资产清单不符。",
+                stage.id
+            );
+            references.insert(
+                0,
+                Reference {
+                    role: Role::Identity,
+                    age_stage: Some(stage.id.to_owned()),
+                    path: root.join(&identity.path),
+                    asset: Some(asset.clone()),
+                },
+            );
+        }
+    }
+    if designing {
+        for reference in references
+            .iter_mut()
+            .filter(|reference| reference.role == Role::Design)
+        {
+            reference.age_stage = stages.first().map(|stage| stage.id.to_owned());
+        }
+    }
+    let stage_watch = stages.first().and_then(|stage| stage.config.watch.as_ref());
+    let watch_configured = stages.is_empty() || stage_watch.is_some();
+    if !watch_configured {
+        ensure!(
+            task.watch_context.is_none()
+                && !task
+                    .accessories
+                    .iter()
+                    .any(|item| matches!(item, Accessory::WatchWorn | Accessory::WatchRemoved))
+                && !task.activities.iter().any(|item| matches!(
+                    item,
+                    Activity::WatchPhoto | Activity::WatchCall | Activity::WatchPair
+                )),
+            "当前角色阶段未配置固定手表，请在任务正文说明适用的独立设备。"
+        );
+    }
     let watch = match project
+        .filter(|_| watch_configured)
         .map(|_| WatchIntent::for_task(task, edits > 0))
         .transpose()?
         .unwrap_or(WatchIntent::Ignore)
@@ -422,8 +527,11 @@ pub fn prepare(
         WatchIntent::Remove => WatchPrompt::Remove,
         WatchIntent::Wear {
             expressly_requested,
-        } => match Reference::watch(root, project.context("儿童手表参考需要绘本项目配置。")?)?
-        {
+        } => match Reference::watch(
+            root,
+            project.context("儿童手表参考需要绘本项目配置。")?,
+            stage_watch,
+        )? {
             None => {
                 ensure!(!expressly_requested, "儿童手表须先完成 D16、D17 正式验收。");
                 WatchPrompt::Pending
@@ -463,7 +571,11 @@ pub fn prepare(
     if !base64 {
         references.sort_by_key(|reference| reference.role != Role::Edit);
     }
-    let prompt = templates.compose(task, text, &references, watch, Some(cache))?;
+    let prompt = templates.compose(task, text, &references, watch, stages, Some(cache))?;
+    let edit_target = references
+        .iter()
+        .find(|reference| reference.role == Role::Edit)
+        .map(|ref_| &ref_.path);
     let references = references
         .iter()
         .map(|reference| reference.read(root, project, cache, snapshots, base64))
@@ -475,6 +587,38 @@ pub fn prepare(
             .all(|reference| seen.insert(&reference.digest)),
         "参考图内容重复。"
     );
+    if let Some(project) =
+        project.filter(|_| character && !designing && (!stages.is_empty() || templates.legacy))
+    {
+        let implicit_main = templates.legacy.then_some("primary-upper");
+        let stage_ids: Vec<_> = stages
+            .iter()
+            .map(|stage| stage.id)
+            .chain(implicit_main)
+            .collect();
+        if let Some((path, target)) =
+            edit_target.zip(references.iter().find(|ref_| ref_.record["role"] == "edit"))
+        {
+            ensure_edit_stages(root, project, path, &target.digest, &stage_ids)?;
+        }
+    }
+    let character_conditions = stages
+        .iter()
+        .map(|stage| {
+            let mut record = json!({
+                "age_stage": stage.id, "scene": task.scene,
+                "barefoot_height_cm": stage.barefoot_height(),
+                "visual_height_cm_display": stage.height,
+            });
+            if let Some(grade) = stage.school.grade {
+                record["school_grade"] = json!(grade);
+            }
+            if let Some(status) = stage.school.pioneer_status {
+                record["pioneer_status"] = json!(status);
+            }
+            record
+        })
+        .collect();
     let mut request = Prepared {
         scope: task.scope,
         spec,
@@ -482,9 +626,63 @@ pub fn prepare(
         references,
         cache_key: String::new(),
         template_version: templates.version.clone(),
+        age_stages: stages.iter().map(|stage| stage.id.to_owned()).collect(),
+        character_conditions,
     };
     request.cache_key = request.key_for_template(&request.template_version)?;
     Ok(request)
+}
+
+fn ensure_edit_stages(
+    root: &Path,
+    project: &Project,
+    path: &Path,
+    digest: &str,
+    stages: &[&str],
+) -> Result<()> {
+    let record = fs::read(path.with_extension("json"))
+        .ok()
+        .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
+        .filter(|record| record["output"]["sha256"].as_str() == Some(digest));
+    let receipt_matches = record.is_none_or(|record| {
+        if let Some(previous) = record["age_stages"].as_array() {
+            previous.len() == stages.len()
+                && previous
+                    .iter()
+                    .zip(stages)
+                    .all(|(old, new)| old.as_str() == Some(*new))
+        } else if record["references"].as_array().is_some_and(|references| {
+            references.iter().any(|reference| {
+                reference["role"] == "identity" && reference["sha256"] == project.identity_sha256
+            })
+        }) {
+            stages == ["primary-upper"]
+        } else {
+            true
+        }
+    });
+    let manifest: Manifest = serde_json::from_slice(&fs::read(root.join(&project.asset_manifest))?)
+        .context("无法核对编辑底稿的美术资产清单。")?;
+    let registry_matches = manifest
+        .assets
+        .iter()
+        .filter(|asset| asset.sha256 == digest && !asset.age_stages.is_empty())
+        .all(|asset| {
+            asset.age_stages.len() == stages.len()
+                && asset
+                    .age_stages
+                    .iter()
+                    .zip(stages)
+                    .all(|(old, new)| old.as_str() == *new)
+        });
+    let identity_matches = project
+        .identity_stage(digest)?
+        .is_none_or(|identity| stages == [identity]);
+    ensure!(
+        receipt_matches && registry_matches && identity_matches,
+        "精修任务的角色阶段须与编辑底稿一致；另行设计需使用明确的初始角色设计任务。"
+    );
+    Ok(())
 }
 
 pub fn png_dimensions(data: &[u8]) -> Result<(u32, u32)> {
@@ -616,7 +814,7 @@ impl Output {
             result => result?,
         };
         let (width, height) = png_dimensions(&bytes)?;
-        let record = json!({
+        let mut record = json!({
             "schema": 1,
             "created_at_utc": Utc::now().to_rfc3339(),
             "scope": job.scope.label(),
@@ -630,6 +828,10 @@ impl Output {
             "output": { "filename": format!("{}.png", self.name), "bytes": bytes.len(),
                 "width": width, "height": height, "sha256": sha256(&bytes) }
         });
+        if !job.age_stages.is_empty() {
+            record["age_stages"] = json!(job.age_stages);
+            record["character_conditions"] = json!(job.character_conditions);
+        }
         let image_path = self.path("png");
         let receipt_path = self.path("json");
         let image_exists = resume_key.is_some() && image_path.is_file();
