@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[3] / "室外游乐园" / "攀爬网-01.png"
+SOURCE = HERE / "攀爬网-01.png"
 ANCHORS = json.loads((HERE / "anchors.json").read_text())
 TRACING = json.loads((HERE / "trace.json").read_text())
 
