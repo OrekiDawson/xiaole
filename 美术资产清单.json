@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "PARK-MASTER-PLAN-01",
+      "path": "source/小乐常去的公园/全园总平面尺度底稿.svg",
+      "bytes": 19021,
+      "sha256": "4f7b465c2b61390c7e3f52f5de6aaa05715fb20ade7d11b0585bbf3fce943da7",
+      "status": "正式基础尺度（同版双审通过）",
+      "source": "docs/小乐常去的公园.md",
+      "note": "PK00，东西 180 m、南北 130 m，固定七个功能区、环路及公共服务区步行入口。"
+    },
+    {
       "id": "WARDROBE-HOME-WAFFLE-01",
       "path": "source/衣柜/燕麦色居家衣/在家穿燕麦色软衣.png",
       "bytes": 5320428,
