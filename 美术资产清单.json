@@ -3316,6 +3316,16 @@
       "status": "正式独立素材",
       "source": "source/玩具/手心里的悠悠球/制作与审阅.md",
       "note": "图号 840。方舟 Seedream 5.5 原创固定轴悠悠球，交球体、中缝、中央轴、绳线与指环结构。蜂巢 ts0sjk。"
+    },
+    {
+      "id": "AGE07-FIDGET-SPINNER-01",
+      "age_stages": ["junior-high"],
+      "path": "source/玩具/小乐的指尖陀螺/小乐的指尖陀螺.png",
+      "bytes": 2305192,
+      "sha256": "dabc02f31832a72c25def207bd7b5c8b5077bf5a52986e836474f5d88ee8c78c",
+      "status": "待同版双审的独立动作板（局部修订候选）",
+      "source": "source/玩具/小乐的指尖陀螺/制作与审阅.md",
+      "note": "图号 1080。原创三叶式指尖陀螺动作板，含静止、拨动、旋转、单手平衡和减速状态。方舟 Seedream 原创，GPT Image 2 修订手指接触和短指帽。蜂巢 t71dup。"
     }
   ],
   "baselines": [

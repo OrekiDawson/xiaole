@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "output": {
+    "filename": "小乐的指尖陀螺.png",
+    "bytes": 2305192,
+    "sha256": "dabc02f31832a72c25def207bd7b5c8b5077bf5a52986e836474f5d88ee8c78c",
+    "width": 1536,
+    "height": 1024
+  },
+  "source": {
+    "filename": "age07-spinner-gpt-refine.png",
+    "sha256": "36a145a5005b562f973bdc145aa593c4fae381df78b06d80cf2fb6595549691a",
+    "generation_record": "age07-spinner-gpt-refine.json"
+  },
+  "postprocess": "在右中蓝叶外补两笔浅弧，并按主图统一右中前后两叶的配色。保留右下可见生成标识。"
+}
