@@ -266,6 +266,8 @@ impl Templates {
     ) -> Result<Vec<SelectedStage<'a>>> {
         let explicit = task.age_stage.is_some()
             || !task.co_age_stages.is_empty()
+            || !task.co_characters.is_empty()
+            || !task.stage_contexts.is_empty()
             || task.identity_view.is_some()
             || task.creation == Some(Creation::CharacterDesign);
         let stages = self
@@ -285,15 +287,28 @@ impl Templates {
             .or(project.default_age_stage.as_deref())
             .context("年龄阶段配置缺少默认阶段，请明确指定 --age-stage。")?;
         let designing = task.creation == Some(Creation::CharacterDesign);
+        let activities = task.activities.iter().map(|activity| {
+            activity.to_possible_value().expect("枚举值已登记").get_name().to_owned()
+        }).collect::<Vec<_>>();
         ensure!(
-            !designing || task.co_age_stages.is_empty(),
+            !designing || (task.co_age_stages.is_empty() && task.co_characters.is_empty()),
             "同框任务只使用已验收的身份参考。"
         );
-        let ids = std::iter::once(id).chain(task.co_age_stages.iter().map(String::as_str));
+        let ids = std::iter::once((id, None))
+            .chain(task.co_age_stages.iter().map(|id| (id.as_str(), None)))
+            .chain(task.co_characters.iter().map(|binding| (binding.age_stage.as_str(), Some(binding))));
         let mut used = std::collections::HashSet::new();
         ids.enumerate()
-            .map(|(index, id)| {
+            .map(|(index, (id, binding))| {
                 ensure!(used.insert(id), "同框年龄阶段 {id} 重复。");
+                if let Some(binding) = binding {
+                    ensure!(
+                        [&binding.placement, &binding.action].iter().all(|value| {
+                            !value.trim().is_empty() && !value.contains(['\r', '\n'])
+                        }),
+                        "同框角色的位置和动作须为非空单行文字。"
+                    );
+                }
                 let stage = project
                     .age_stages
                     .get(id)
@@ -303,9 +318,12 @@ impl Templates {
                     id,
                     root,
                     scene,
-                    task.visual_height.filter(|_| principal),
-                    task.identity_view.as_deref().filter(|_| principal),
+                    task.visual_height.filter(|_| principal).or(binding.and_then(|actor| actor.visual_height)),
+                    task.identity_view.as_deref().filter(|_| principal).or(binding.and_then(|actor| actor.identity_view.as_deref())),
                     designing,
+                    if principal { &task.stage_contexts } else { &[] },
+                    if principal { &activities } else { &[] },
+                    binding,
                 )
             })
             .collect()
@@ -515,7 +533,7 @@ impl Templates {
         include(&mut parts, "global");
         for section in [
             ("primary.tools", primary_rules),
-            ("primary.campus", primary_rules && character),
+            ("primary.campus", primary_rules && character && (stages.is_empty() || task.stage_contexts.iter().any(|context| context == "campus"))),
         ] {
             if section.1 && self.sections.contains_key(section.0) {
                 include(&mut parts, section.0);
@@ -654,8 +672,12 @@ impl Templates {
             let purpose = if index == 0 { "主体" } else { "同框人物" };
             let gap = if stage.height.starts_with('约') { "" } else { " " };
             let negative = stage.negative.as_deref().map(|text| format!("\n本阶段画面限制：{text}")).unwrap_or_default();
+            let binding = stage.binding.map(|actor| {
+                let wardrobe = actor.wardrobe_id.as_deref().map(|id| format!("，服装采用已登记款式 {id}")).unwrap_or_default();
+                format!("画面位置：{}；动作：{}{wardrobe}。\n", actor.placement, actor.action)
+            }).unwrap_or_default();
             format!(
-                "{purpose}角色阶段：{}（{}）。{reference}\n标准赤足身高 {} 厘米。\n本画视觉身高倾向{gap}{} 厘米。\n{}{negative}",
+                "{purpose}角色阶段：{}（{}）。{reference}\n{binding}标准赤足身高 {} 厘米。\n本画视觉身高倾向{gap}{} 厘米。\n{}{negative}",
                 stage.config.label, stage.id, stage.barefoot_height(), stage.height, stage.text
             )
         }).collect::<Vec<_>>();

@@ -28,7 +28,12 @@
       "template": "tools/image-cli/prompts/age-stages/preschool.txt",
       "barefoot_height": 110,
       "ordinary_height": 110,
-      "children_height": 110
+      "children_height": 110,
+      "contexts": {
+        "campus": [
+          "使用小乐幼儿园正式固定环境，按学龄前尺度表现活动室、保育、盥洗和游戏设施。"
+        ]
+      }
     },
     "primary-lower": {
       "label": "小学低年级",
@@ -38,7 +43,12 @@
         125,
         130
       ],
-      "children_height": 120
+      "children_height": 120,
+      "contexts": {
+        "campus": [
+          "小学低年级普通教室班额 30 名学生，五排六列双人同桌；课桌按本阶段体型。"
+        ]
+      }
     },
     "primary-upper": {
       "label": "小学高年级",
@@ -60,7 +70,12 @@
         "prop": "D16-WATCH-01",
         "wearing": "D17-WATCH-01"
       },
-      "primary_school_rules": true
+      "primary_school_rules": true,
+      "contexts": {
+        "campus": [
+          "沿用 S21 正式小学教室，30 名学生，五排六列双人同桌；课程参考小学四至五年级。"
+        ]
+      }
     },
     "junior-high": {
       "label": "初中时期",
@@ -70,7 +85,17 @@
         160,
         165
       ],
-      "children_height": 155
+      "children_height": 155,
+      "contexts": {
+        "campus": [
+          "使用正式初中教室参考，班额 30 名学生，五排六列双人同桌。教材、实验器材、课程与晚自习按初中阶段安排。"
+        ]
+      },
+      "activities": {
+        "study": [
+          "学习用具按初中课程与分镜选择；保持笔、纸、器材和读写动作的真实关系。"
+        ]
+      }
     },
     "senior-high": {
       "label": "高中时期",
@@ -80,14 +105,37 @@
         170,
         175
       ],
-      "children_height": 165
+      "children_height": 165,
+      "contexts": {
+        "campus": [
+          "使用正式高中教室参考，班额 35 名学生，五排七列独立课桌。试卷、笔记和倒计时只按实际分镜出现。"
+        ]
+      },
+      "activities": {
+        "study": [
+          "学习用具按高中课程与分镜选择，考试相关物品随实际情节取用。"
+        ]
+      }
     },
     "university": {
       "label": "大学时期",
       "template": "tools/image-cli/prompts/age-stages/university.txt",
       "barefoot_height": 175,
       "ordinary_height": 175,
-      "children_height": 175
+      "children_height": 175,
+      "contexts": {
+        "campus": [
+          "南北大学是绘本世界中的虚构高校，按对应已确认环境及课程布置表现。"
+        ],
+        "dorm": [
+          "按确认的南北大学四人间上床下桌宿舍，画与情节有关的同住、学习、休息及个人收藏。"
+        ]
+      },
+      "activities": {
+        "study": [
+          "按所选课程表现大学生的查阅、笔记、讨论与设备使用。"
+        ]
+      }
     },
     "adult": {
       "label": "成年时期",

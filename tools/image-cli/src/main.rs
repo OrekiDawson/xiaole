@@ -146,6 +146,14 @@ struct Task {
     #[arg(long = "co-age-stage")]
     #[serde(default)]
     co_age_stages: Vec<String>,
+    /// 同框角色的年龄、位置、动作及可选服装绑定，接受 JSON 对象，可重复。
+    #[arg(long = "co-character", value_parser = age::CoCharacter::parse)]
+    #[serde(default)]
+    co_characters: Vec<age::CoCharacter>,
+    /// 显式启用所选阶段的场景条件，例如 campus 或 dorm，可重复。
+    #[arg(long = "stage-context")]
+    #[serde(default)]
+    stage_contexts: Vec<String>,
     /// 选择所用阶段的正式身份参考机位。
     #[arg(long)]
     identity_view: Option<String>,
@@ -305,6 +313,16 @@ fn preflight(
             None => &project.wardrobe_registry,
         };
         references.push(Reference::wardrobe(root, project, registry, id, cache)?);
+    }
+    for stage in &stages {
+        if let Some(id) = stage.binding.and_then(|binding| binding.wardrobe_id.as_deref()) {
+            let registry = stage.config.wardrobe_registry.as_deref()
+                .with_context(|| format!("角色阶段 {} 未登记正式衣柜。", stage.id))?;
+            let project = templates.project.as_ref().context("需要绘本项目配置。")?;
+            let mut reference = Reference::wardrobe(root, project, registry, id, cache)?;
+            reference.age_stage = Some(stage.id.to_owned());
+            references.push(reference);
+        }
     }
     let editing = references
         .iter()

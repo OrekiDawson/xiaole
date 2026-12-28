@@ -58,6 +58,16 @@ def verify_age_stages(baseline, cwd, repo, portrait, props):
     options = ["--age-stage", "adult", "--creation", "character-design", "--reference", "design=pose.png"]
     overridden = run([*base, *options, "--visual-height", 177], cwd)
     assert "标准赤足身高 175 厘米" in overridden and "视觉身高倾向约 177 厘米" in overridden
+    for stage_name, context, expected in [
+        ("senior-high", "campus", "35 名学生"),
+        ("university", "dorm", "四人间上床下桌宿舍"),
+    ]:
+        draft = [*base, "--age-stage", stage_name, "--creation", "character-design", "--reference", "design=pose.png"]
+        assert expected not in run(draft, cwd)
+        assert expected in run([*draft, "--stage-context", context], cwd)
+    junior = [*base, "--age-stage", "junior-high", "--creation", "character-design", "--reference", "design=pose.png"]
+    assert "学习用具按初中课程" not in run(junior, cwd)
+    assert "学习用具按初中课程" in run([*junior, "--activity", "study"], cwd)
     template = repo / "tools/image-cli/prompts/age-stages/adult.txt"
     original = template.read_text(encoding="utf-8")
     template.write_text(original + "\n外部模板即时更新校验。", encoding="utf-8")
@@ -83,6 +93,10 @@ def verify_age_stages(baseline, cwd, repo, portrait, props):
     together = run([*base, "--co-age-stage", "adult"], cwd)
     assert "主体角色阶段：小学高年级" in together and "同框人物角色阶段：成年时期" in together
     assert "图 1：小学高年级" in together and "图 2：成年时期" in together
+    binding = json.dumps({"age_stage": "adult", "placement": "画面右侧", "action": "翻阅相册", "visual_height": 176}, ensure_ascii=False)
+    ensemble = run([*base, "--co-character", binding], cwd)
+    assert "画面位置：画面右侧；动作：翻阅相册" in ensemble
+    assert "视觉身高倾向约 176 厘米" in ensemble and "视觉身高倾向约 140 厘米" in ensemble
     tasks = cwd / "varied-stages.json"
     tasks.write_text(json.dumps([
         {"action": "generate", "scope": "character", "prompt": "task.txt", "name": "adult-batch",

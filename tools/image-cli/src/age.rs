@@ -45,6 +45,27 @@ pub struct AgeStage {
     pub watch: Option<WatchAssets>,
     #[serde(default)]
     pub primary_school_rules: bool,
+    #[serde(default)]
+    pub contexts: BTreeMap<String, Vec<String>>,
+    #[serde(default)]
+    pub activities: BTreeMap<String, Vec<String>>,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CoCharacter {
+    pub age_stage: String,
+    pub placement: String,
+    pub action: String,
+    pub identity_view: Option<String>,
+    pub visual_height: Option<NonZeroU16>,
+    pub wardrobe_id: Option<String>,
+}
+
+impl CoCharacter {
+    pub fn parse(value: &str) -> Result<Self, String> {
+        serde_json::from_str(value).map_err(|error| error.to_string())
+    }
 }
 
 #[derive(Clone, Deserialize)]
@@ -71,6 +92,7 @@ pub struct SelectedStage<'a> {
     pub text: String,
     pub negative: Option<String>,
     pub height: String,
+    pub binding: Option<&'a CoCharacter>,
 }
 
 impl AgeStage {
@@ -82,6 +104,9 @@ impl AgeStage {
         override_height: Option<NonZeroU16>,
         identity_view: Option<&str>,
         designing: bool,
+        contexts: &[String],
+        activities: &[String],
+        binding: Option<&'a CoCharacter>,
     ) -> Result<SelectedStage<'a>> {
         ensure!(
             !self.label.trim().is_empty() && !self.label.contains(['\r', '\n']),
@@ -113,7 +138,20 @@ impl AgeStage {
         if let Some(reference) = identity {
             ensure!(reference.accepted, "角色阶段 {id} 的身份参考尚未验收。");
         }
-        let text = read_template(root, &self.template)?;
+        let active = contexts
+            .iter()
+            .map(|context| self.contexts.get(context).with_context(|| {
+                format!("角色阶段 {id} 未登记场景条件 {context}。")
+            }))
+            .collect::<Result<Vec<_>>>()?;
+        let mut text = read_template(root, &self.template)?;
+        let activity_sections = activities.iter().filter_map(|activity| self.activities.get(activity));
+        for section in active.into_iter().chain(activity_sections).flatten() {
+            if !text.lines().any(|line| line == section) {
+                text.push('\n');
+                text.push_str(section);
+            }
+        }
         let negative = self
             .negative_template
             .as_deref()
@@ -126,6 +164,7 @@ impl AgeStage {
             text,
             negative,
             height,
+            binding,
         })
     }
 }

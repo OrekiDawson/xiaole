@@ -30,6 +30,8 @@
 条件及优先级
   --scene children 注入约 140 厘米，ordinary 注入 145～150 厘米。--visual-height 正整数以厘米覆盖该默认值。
   --co-age-stage 可重复，为同框人物加入对应的正式身份；--identity-view 选择主体的正式机位。
+  --co-character 可为同框阶段指定位置、动作、正式服装、机位及单独的视觉身高。
+  --stage-context 显式启用阶段场景段，例如 campus 或 dorm。
   未验收阶段可用 --creation character-design 与显式 design= 参考建立初始造型。正常故事须具备对应的正式身份参考。
   --creation 可选 illustration、pose-reference、wardrobe-reference（角色），或 asset、prop-sheet、background-plate（独立素材）。
   --season 可选 spring、summer、autumn、winter，--location 填单行文字。

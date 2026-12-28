@@ -241,6 +241,8 @@ xiaole-image --execute batch --report 两项.results.json -- --task generate --s
 
 角色任务以 `--age-stage` 或清单字段 `age_stage` 选择阶段。省略时使用 `project.json` 的 `default_age_stage`。多阶段同框使用可重复的 `--co-age-stage` 或数组 `co_age_stages`，主体和每个同框阶段分别加载正式参考，提示词按图号标明对应关系。
 
+可重复的 `--stage-context` 及清单数组 `stage_contexts` 显式启用当前阶段配置的环境段。高中公园任务省略 `campus`，大学购物任务省略 `dorm`。`--activity` 可以匹配本阶段独立的活动段。跨年龄同框如需区分服装、动作及画面位置，使用 `--co-character` 的 JSON 对象或清单数组 `co_characters`；必填字段为 `age_stage`、`placement`、`action`，可选 `identity_view`、`visual_height`、`wardrobe_id`。使用正式衣柜编号时按每位人物的阶段配置核对，计入模型参考图上限。
+
 尚未验收的阶段用 `--creation character-design --reference design=参考.png` 建立初始形象。普通故事遇到缺少正式身份、指定机位不存在或校验不符时退出。需用同一阶段已登记的正式侧面等机位时，选择 `--identity-view` 或清单字段 `identity_view`。每阶段模板和视觉身高在下次调用时从本机项目配置重新读取，离线预览使用 `--print-prompt`。
 
 - 外部 JSON/YAML/TOML 项目配置定义阶段、模板、身份参考及启用状态、标准赤足身高、ordinary/children 视觉身高（单值或完整范围，不随机取值）、服装、手表、活动及适用条件。建议 CLI --age-stage、清单 age_stage；未指定默认主线，显式未知阶段、缺模板、失效路径或必要参考不足明确报错，不回退。--visual-height 仅覆盖视觉尺度。独立素材不注入角色条件。各批次条目独立，可混合阶段与场景。
