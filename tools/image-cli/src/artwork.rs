@@ -651,9 +651,9 @@ fn ensure_edit_stages(
                 .all(|(old, new)| old.as_str() == Some(*new))
     } else if legacy_identity_sha.is_some_and(|sha| {
         record["references"].as_array().is_some_and(|references| {
-            references.iter().any(|reference| {
-                reference["role"] == "identity" && reference["sha256"] == sha
-            })
+            references
+                .iter()
+                .any(|reference| reference["role"] == "identity" && reference["sha256"] == sha)
         })
     }) {
         stages == ["primary-upper"]

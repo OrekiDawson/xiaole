@@ -153,7 +153,9 @@ def verify_pioneer_scarf(baseline, cwd, repo, portrait, props):
         else:
             assert text.count(marker) == 1 and expected in text, (stage, grade, status, activity)
 
-    legacy = preview("primary-upper", None, None, None, "--accessory", "red-scarf")
+    legacy = run([*base, "--accessory", "red-scarf"], cwd)
+    assert "显式红领巾与当前" in run(
+        [*base, "--age-stage", "preschool", "--accessory", "red-scarf"], cwd, success=False)
     assert "红领巾按现行校园款式参考" in legacy and marker not in legacy
     assert "不适用 7 年级" in run([*base, "--school-grade", "7"], cwd, success=False)
     assert "显式红领巾与当前" in run(
