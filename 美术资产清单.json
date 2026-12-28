@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+        "id":  "HOME-BLUE-STOOL-01",
+        "path":  "source/场景与家具/家里的蓝色小方凳/家里的蓝色小方凳.png",
+        "bytes":  5757147,
+        "sha256":  "34174b79ab5ffb62eaba33a10c39dd6eb5e31cafbd5ac1b86250a410e0274a9c",
+        "status":  "独立道具参考",
+        "source":  "source/场景与家具/家里的蓝色小方凳/制作记录.json",
+        "note":  "蜂巢 tyfl48。方舟原画，座高约 40～45 厘米，用于家中就座与换鞋。"
+    },
+    {
       "id": "NJ05",
       "path": "source/小区健身与游乐设施/健身角的双人坐推器/健身角的双人坐推器.png",
       "bytes": 2163009,
