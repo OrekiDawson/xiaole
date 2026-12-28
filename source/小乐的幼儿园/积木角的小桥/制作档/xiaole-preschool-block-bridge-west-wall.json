@@ -1,0 +1,47 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "900ff51f628a4e876b9aaca56e241137a2a62651cef922aec528e72671ffe508",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-28T20:06:47.631507407+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2418540,
+    "filename": "xiaole-preschool-block-bridge-west-wall.png",
+    "height": 1024,
+    "sha256": "51338f6fc551428d33e9b79c3304750fb9ea007fa7d30b846a48091ccd35c08e",
+    "width": 1536
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 6015105,
+      "filename": "xiaole-preschool-block-bridge.png",
+      "repo_path": "xiaole-preschool-block-bridge.png",
+      "role": "edit",
+      "sha256": "2ed93f4dd37b23a106ff55aefe431ed856a075f319fc0b6154fe57715b8f1ad4"
+    },
+    {
+      "bytes": 83813,
+      "filename": "3170-班级尺度.png",
+      "role": "prop",
+      "sha256": "44ec0353ee02dcabffd9ab4b28c268168b2c29c2b4f148ebe215f84973e03edb"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "图 1 是要做局部调整的原故事，图 2 是定案班级平面。保留原画 3:2 横幅和高潮情节不变。\n改动：只将左上框内看得到的湖蓝色大窗所在墙段画成暖米色西墙和同款浅木墙裙，沿相邻墙的质感。左边矮柜、靠后的小桌和两个孩子原样保留。左上墙角仍有从画外南窗进来的低饱和暖光，不在墙上添加别的门窗或图标。保留现有地面和人物的投影方向，日光由画外南侧照来。局部处理的边缘自然衔接，不让窗框轮廓或玻璃残影留下。\n保留：手和木积木接触、两位前景学龄前孩子、五官、衣服、两块地毯、衣帽通口及门窗以外的画面全部按现有原样。保持水粉纸纹和自然笔触。",
+    "quality": "low",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

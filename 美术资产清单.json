@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "AGE-KG01-BLOCK-STORY",
+      "path": "小乐的过去和未来/幼儿园/学龄前小乐在班里搭积木.png",
+      "bytes": 5591708,
+      "sha256": "4264400d900f0cd07ed4f37ca749fd21db2bff3098ea40ebbf461f5746b9ed11",
+      "status": "幼儿园绘本故事插画",
+      "source": "source/小乐的幼儿园/积木角的小桥/制作与审阅.md",
+      "note": "图号 720。小乐和同伴在小乐班的积木角一起搭木块桥。"
+    },
+    {
       "id": "AGE02-PRESCHOOL-BASE",
       "path": "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
       "bytes": 5192625,
