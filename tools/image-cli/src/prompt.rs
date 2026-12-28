@@ -7,6 +7,7 @@ use clap::ValueEnum;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
+use crate::age::{AgeStage, SelectedStage};
 use crate::artwork::{Reference, Role};
 use crate::cache::{Cache, digest};
 use crate::{Scope, Task};
@@ -18,12 +19,13 @@ pub enum Scene {
     Ordinary,
 }
 
-#[derive(Clone, Copy, ValueEnum, Deserialize, Serialize)]
+#[derive(Clone, Copy, PartialEq, ValueEnum, Deserialize, Serialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Creation {
     Illustration,
     PoseReference,
     WardrobeReference,
+    CharacterDesign,
     Asset,
     PropSheet,
     BackgroundPlate,
@@ -244,6 +246,9 @@ pub struct Project {
     pub identity_sha256: String,
     pub asset_manifest: PathBuf,
     pub wardrobe_registry: PathBuf,
+    default_age_stage: Option<String>,
+    #[serde(default)]
+    age_stages: HashMap<String, AgeStage>,
 }
 
 pub struct Templates {
@@ -254,6 +259,46 @@ pub struct Templates {
 }
 
 impl Templates {
+    pub fn resolve_stages<'a>(&'a self, root: &Path, task: &'a Task) -> Result<Vec<SelectedStage<'a>>> {
+        let explicit = task.age_stage.is_some()
+            || !task.co_age_stages.is_empty()
+            || task.identity_view.is_some()
+            || task.creation == Some(Creation::CharacterDesign);
+        let stages = self.project.as_ref().filter(|project| !project.age_stages.is_empty());
+        let Some(project) = stages.filter(|_| task.scope == Scope::Character) else {
+            ensure!(!explicit, "年龄阶段参数须用于配置了阶段的角色任务。");
+            return Ok(Vec::new());
+        };
+        let scene = task.scene.context("角色任务须明确指定 --scene children 或 ordinary。")?;
+        let id = task.age_stage.as_deref().or(project.default_age_stage.as_deref())
+            .context("年龄阶段配置缺少默认阶段，请明确指定 --age-stage。")?;
+        let designing = task.creation == Some(Creation::CharacterDesign);
+        ensure!(!designing || task.co_age_stages.is_empty(), "同框任务只使用已验收的身份参考。");
+        let ids = std::iter::once(id).chain(task.co_age_stages.iter().map(String::as_str));
+        let mut used = std::collections::HashSet::new();
+        ids.enumerate().map(|(index, id)| {
+            ensure!(used.insert(id), "同框年龄阶段 {id} 重复。");
+            let stage = project.age_stages.get(id).with_context(|| format!("未登记角色阶段 {id}。"))?;
+            let principal = index == 0;
+            stage.select(
+                id,
+                root,
+                scene,
+                task.visual_height.filter(|_| principal),
+                task.identity_view.as_deref().filter(|_| principal),
+                designing,
+            )
+        }).collect()
+    }
+
+    pub fn identity_count(&self, task: &Task, stages: &[SelectedStage<'_>]) -> usize {
+        if stages.is_empty() {
+            usize::from(self.project.is_some() && task.scope == Scope::Character)
+        } else {
+            stages.iter().filter(|stage| stage.identity.is_some()).count()
+        }
+    }
+
     pub fn load(
         root: &Path,
         project_path: Option<&Path>,
@@ -330,6 +375,7 @@ impl Templates {
         text: &str,
         references: &[Reference],
         watch: WatchPrompt,
+        stages: &[SelectedStage<'_>],
         cache: Option<&Cache>,
     ) -> Result<String> {
         if self.project.is_none() {
@@ -341,6 +387,7 @@ impl Templates {
         }
         let has = |role| references.iter().any(|reference| reference.role == role);
         let character = task.scope == Scope::Character;
+        let primary_rules = stages.first().is_none_or(|stage| stage.config.primary_school_rules);
         let editing = has(Role::Edit);
         let formal_drill = task.activities.contains(&Activity::MilitaryTraining);
         let fixed = matches!(task.cast, Some(Cast::Fixed | Cast::Mixed))
@@ -394,14 +441,14 @@ impl Templates {
             ensure!(
                 task.wardrobe_id
                     .as_deref()
-                    .is_none_or(|id| id == "WARDROBE-SCHOOL-SPRING-AUTUMN-01"),
+                    .is_none_or(|id| !primary_rules || id == "WARDROBE-SCHOOL-SPRING-AUTUMN-01"),
                 "广播体操的正式款式编号为 WARDROBE-SCHOOL-SPRING-AUTUMN-01。"
             );
         }
         if let Some(creation) = task.creation {
             let for_character = matches!(
                 creation,
-                Creation::Illustration | Creation::PoseReference | Creation::WardrobeReference
+                Creation::Illustration | Creation::PoseReference | Creation::WardrobeReference | Creation::CharacterDesign
             );
             ensure!(
                 for_character == character,
@@ -414,37 +461,59 @@ impl Templates {
             .iter()
             .enumerate()
             .map(|(index, reference)| {
-                let section = format!("reference.{}", reference.role.label());
+                let section = if !primary_rules && reference.role == Role::Watch {
+                    "reference.stage-watch".to_owned()
+                } else {
+                    format!("reference.{}", reference.role.label())
+                };
                 let label = self
                     .sections
                     .get(&section)
                     .map(|text| text.trim())
                     .filter(|text| !text.is_empty())
                     .with_context(|| format!("提示词模板缺少段落 {section}。"))?;
-                Ok(format!("图 {}：{label}。", index + 1))
+                let age_label = reference.age_stage.as_deref().and_then(|id| {
+                    stages.iter().find(|stage| stage.id == id).map(|stage| stage.config.label.as_str())
+                });
+                Ok(match age_label {
+                    Some(age) => format!("图 {}：{age}的{label}。", index + 1),
+                    None => format!("图 {}：{label}。", index + 1),
+                })
             })
             .collect::<Result<_>>()?;
         include(&mut parts, "global");
-        if let Some(scene) = task.scene {
-            let index = references
-                .iter()
-                .position(|reference| reference.role == Role::Identity)
-                .context("缺少已登记的角色正式原画。")?;
-            assign(&mut parts, "character", index + 1);
-            include(&mut parts, "scale");
-            include(&mut parts, key("scale", scene));
-            if let Some(height) = task.visual_height {
-                assign(&mut parts, "height.override", height);
-            } else {
-                include(&mut parts, key("height", scene));
+        for section in [
+            ("primary.tools", primary_rules),
+            ("primary.campus", primary_rules && character),
+        ] {
+            if section.1 && self.sections.contains_key(section.0) {
+                include(&mut parts, section.0);
             }
-            include(&mut parts, "wardrobe.no-pink");
+        }
+        if let Some(scene) = task.scene {
+            include(&mut parts, "scale");
+            if stages.is_empty() {
+                let index = references
+                    .iter()
+                    .position(|reference| reference.role == Role::Identity)
+                    .context("缺少已登记的角色正式原画。")?;
+                assign(&mut parts, "character", index + 1);
+                include(&mut parts, key("scale", scene));
+                if let Some(height) = task.visual_height {
+                    assign(&mut parts, "height.override", height);
+                } else {
+                    include(&mut parts, key("height", scene));
+                }
+            }
+            if primary_rules {
+                include(&mut parts, "wardrobe.no-pink");
+            }
             if has(Role::Wardrobe) {
                 include(&mut parts, "wardrobe");
                 if let Some(id) = &task.wardrobe_id {
                     assign(&mut parts, "wardrobe.id", id);
                 }
-            } else if !matches!(
+            } else if primary_rules && !matches!(
                 task.creation,
                 Some(Creation::WardrobeReference | Creation::PoseReference)
             ) {
@@ -456,11 +525,12 @@ impl Templates {
         match watch {
             WatchPrompt::Ignore => {}
             WatchPrompt::Preserve => include(&mut parts, "accessory.watch-preserve"),
-            WatchPrompt::Remove => include(&mut parts, "accessory.watch-removed"),
-            WatchPrompt::Pending => include(&mut parts, "accessory.watch-pending"),
-            WatchPrompt::Wear => include(&mut parts, "accessory.watch-worn"),
+            WatchPrompt::Remove => include(&mut parts, if primary_rules { "accessory.watch-removed" } else { "accessory.stage-watch-removed" }),
+            WatchPrompt::Pending => include(&mut parts, if primary_rules { "accessory.watch-pending" } else { "accessory.stage-watch-pending" }),
+            WatchPrompt::Wear => include(&mut parts, if primary_rules { "accessory.watch-worn" } else { "accessory.stage-watch-worn" }),
             WatchPrompt::WearFromDescription(description) => {
-                assign(&mut parts, "accessory.watch-description", description);
+                let section = if primary_rules { "accessory.watch-description" } else { "accessory.stage-watch-description" };
+                assign(&mut parts, section, description);
             }
         }
         if fixed {
@@ -489,8 +559,10 @@ impl Templates {
             include(&mut parts, section);
         }
         for activity in &task.activities {
-            include(&mut parts, key("activity", *activity));
-            if character && *activity == Activity::Gymnastics {
+            if primary_rules || *activity != Activity::Study {
+                include(&mut parts, key("activity", *activity));
+            }
+            if character && primary_rules && *activity == Activity::Gymnastics {
                 include(&mut parts, "character.gymnastics");
             }
         }
@@ -506,10 +578,26 @@ impl Templates {
 
         let mut unique = std::collections::HashSet::new();
         parts.retain(|(section, _)| unique.insert(section.clone()));
+        let profiles = stages.iter().enumerate().map(|(index, stage)| {
+            let camera = references.iter().position(|reference| {
+                reference.role == Role::Identity && reference.age_stage.as_deref() == Some(stage.id)
+            });
+            let reference = match camera {
+                Some(camera) => format!("本阶段的正式身份只以图 {} 为准；其他参考图不得改变角色身份。", camera + 1),
+                None => "显式设计参考仅用于建立本阶段初始造型，关系和比例由本阶段设定确定。".to_owned(),
+            };
+            let purpose = if index == 0 { "主体" } else { "同框人物" };
+            let negative = stage.negative.as_deref().map(|text| format!("\n本阶段画面限制：{text}")).unwrap_or_default();
+            format!(
+                "{purpose}角色阶段：{}（{}）。{reference}\n标准赤足身高 {} 厘米。\n本画视觉身高倾向 {} 厘米。\n{}{negative}",
+                stage.config.label, stage.id, stage.barefoot_height(), stage.height, stage.text
+            )
+        }).collect::<Vec<_>>();
         let memo_key = digest(&serde_json::to_vec(&json!([
             self.version,
             guide,
             parts,
+            profiles,
             text
         ]))?);
         if let Some(bytes) = cache.and_then(|cache| cache.read("prompt", &memo_key)) {
@@ -521,6 +609,7 @@ impl Templates {
         if !guide.is_empty() {
             assembled.push(guide.join("\n"));
         }
+        assembled.extend(profiles);
         for (section, value) in parts {
             let template = self
                 .sections

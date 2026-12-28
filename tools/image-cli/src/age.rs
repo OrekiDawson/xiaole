@@ -1,0 +1,123 @@
+use std::{collections::BTreeMap, fs, num::NonZeroU16, path::{Path, PathBuf}};
+
+use anyhow::{Context, Result, ensure};
+use serde::{Deserialize, Serialize};
+
+use crate::prompt::Scene;
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(untagged)]
+pub enum VisualHeight {
+    Single(NonZeroU16),
+    Range([NonZeroU16; 2]),
+}
+
+impl VisualHeight {
+    pub fn text(&self) -> Result<String> {
+        Ok(match self {
+            Self::Single(height) => format!("约 {height}"),
+            Self::Range([low, high]) => {
+                ensure!(low < high, "视觉身高范围须按升序给出两个不同的值。");
+                format!("{low}～{high}")
+            }
+        })
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AgeStage {
+    pub label: String,
+    template: PathBuf,
+    negative_template: Option<PathBuf>,
+    barefoot_height: NonZeroU16,
+    ordinary_height: VisualHeight,
+    children_height: VisualHeight,
+    pub identity: Option<StageIdentity>,
+    #[serde(default)]
+    pub identity_views: BTreeMap<String, StageIdentity>,
+    pub wardrobe_registry: Option<PathBuf>,
+    pub watch: Option<WatchAssets>,
+    #[serde(default)]
+    pub primary_school_rules: bool,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StageIdentity {
+    pub path: PathBuf,
+    pub sha256: String,
+    pub asset_id: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct WatchAssets {
+    pub prop: String,
+    pub wearing: String,
+}
+
+pub struct SelectedStage<'a> {
+    pub id: &'a str,
+    pub config: &'a AgeStage,
+    pub identity: Option<&'a StageIdentity>,
+    pub text: String,
+    pub negative: Option<String>,
+    pub height: String,
+}
+
+impl AgeStage {
+    pub fn select<'a>(
+        &'a self,
+        id: &'a str,
+        root: &Path,
+        scene: Scene,
+        override_height: Option<NonZeroU16>,
+        identity_view: Option<&str>,
+        designing: bool,
+    ) -> Result<SelectedStage<'a>> {
+        ensure!(
+            !self.label.trim().is_empty() && !self.label.contains(['\r', '\n']),
+            "角色阶段 {id} 须有非空的单行名称。"
+        );
+        let default_height = match scene {
+            Scene::Ordinary => &self.ordinary_height,
+            Scene::Children => &self.children_height,
+        };
+        let height = default_height.text()?;
+        let height = override_height.map_or(height, |value| format!("约 {value}"));
+        let identity = if designing {
+            ensure!(identity_view.is_none(), "初始角色设计不使用正式身份机位参数。");
+            None
+        } else if let Some(view) = identity_view {
+            Some(self.identity_views.get(view).with_context(|| {
+                format!("角色阶段 {id} 未登记正式身份机位 {view}。")
+            })?)
+        } else {
+            Some(self.identity.as_ref().with_context(|| {
+                format!("角色阶段 {id} 尚无正式身份参考。初始设计须显式指定 character-design 和 design= 参考。")
+            })?)
+        };
+        let text = read_template(root, &self.template)?;
+        let negative = self
+            .negative_template
+            .as_deref()
+            .map(|path| read_template(root, path))
+            .transpose()?;
+        Ok(SelectedStage { id, config: self, identity, text, negative, height })
+    }
+}
+
+impl SelectedStage<'_> {
+    pub fn barefoot_height(&self) -> NonZeroU16 {
+        self.config.barefoot_height
+    }
+}
+
+fn read_template(root: &Path, path: &Path) -> Result<String> {
+    let text = fs::read_to_string(root.join(path))
+        .with_context(|| format!("无法读取角色阶段模板 {}。", path.display()))?;
+    let text = text.trim_start_matches('\u{feff}').trim();
+    ensure!(!text.is_empty(), "角色阶段模板 {} 不能为空。", path.display());
+    Ok(text.to_owned())
+}
