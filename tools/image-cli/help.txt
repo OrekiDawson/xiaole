@@ -22,14 +22,20 @@
   --reference 用途=路径 可重复。edit 为编辑目标，最多一张。edit、refine 必须提供该用途。
   prop 是道具结构图，device 是设备图，pose 是动作或构图图，wardrobe 是服装图，cast 是固定配角图。
   每次最多四张参考图，每张不超过 10 MiB，格式为 PNG、JPEG 或 WebP。模型可以有更低的上限。
-  character 自动校验 HEAD-ARK55-01，不接受另传此原画或重复图。方舟身份图在前，兼容编辑的编辑目标在前。
+  character 加入所选阶段的正式身份并校验哈希。默认使用项目的主线阶段。方舟身份图在前，兼容编辑的编辑目标在前。
   --wardrobe-id WARDROBE-SCHOOL-SPRING-AUTUMN-01 自动取正式款式参考并核对哈希，与 wardrobe= 互斥。
   款式优先查美术资产清单中的正式编号。tools/image-cli/wardrobe.json 补充编号别名。未验收的款式先走衣柜制作流程。
   兼容模型只有声明支持对应参考图能力才可用。历史 KimiArena 角色精修另外须提交 prop= 或服装参考。
 
 条件及优先级
   --scene children 注入约 140 厘米，ordinary 注入 145～150 厘米。--visual-height 正整数以厘米覆盖该默认值。
-  实际 11 岁、标准赤足 145 厘米、正式容貌与身份固定。尺度按构图灵活表达，不固定头身比。
+  --co-age-stage 可重复，为同框人物加入对应的正式身份；--identity-view 选择主体的正式机位。
+  --co-character 可为同框阶段指定位置、动作、正式服装、机位及单独的视觉身高。
+  --stage-context 显式启用阶段场景段，例如 campus 或 dorm。
+  --school-grade 使用 1～12 的累计年级，初一为 7，高一为 10。--pioneer-status 可选 not-joined、member、left。
+  按场合选择 --activity pioneer-activity 或 pioneer-leaving-ceremony。年级、队员状态与活动都满足时才生成本人物的佩戴提示。
+  同框 JSON 可为各人物分别设置 school_grade、pioneer_status 和 activities。旧 --accessory red-scarf 仍支持无结构化条件的显式佩戴。
+  未验收阶段可用 --creation character-design 与显式 design= 参考建立初始造型。正常故事须具备对应的正式身份参考。
   --creation 可选 illustration、pose-reference、wardrobe-reference（角色），或 asset、prop-sheet、background-plate（独立素材）。
   --season 可选 spring、summer、autumn、winter，--location 填单行文字。
   --time-of-day 可选 morning、day、evening、night；--shot 可选 close-up、medium、full-body、wide。
@@ -38,7 +44,7 @@
   --activity 可重复，选 study、paper-reading、toy-play、gymnastics、military-training、military-break、watch-photo、watch-call、watch-pair。
   体操用 pose= 提供标准示范截图，正文写节次、拍位和左右。按春秋运动校服表现。
   正式军训与军训休息择一，正式军训禁笑。手表通话和碰一碰请选择儿童场景。
-  小乐默认长期佩戴固定款儿童手表，换装或换场景时仍沿用。衣袖可自然遮挡，场景分类照常选择。
+  项目主线默认长期佩戴固定款儿童手表，换装或换场景时仍沿用。衣袖可自然遮挡，场景分类照常选择。
   正式参考图 D17 有空位时自动加入；参考图已满时改用 D16、D17 的正式文字记录。
   --watch-context 选 sleep、bathing 或 unsuitable-sport，整画任务按该情境摘下，局部编辑保留原样。
   --accessory 可重复，选 watch-worn、watch-removed 或 red-scarf。局部编辑通常保留原佩戴状态；需要修改时显式佩戴或摘下。摘下及不宜佩戴情境与佩戴或使用手表互斥。
