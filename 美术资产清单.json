@@ -165,6 +165,15 @@
       "note": "M08-R1，学校小舞台合唱彩排，穿 W16。"
     },
     {
+      "id": "MUSIC-CHOIR-PERFORMANCE-01",
+      "path": "音乐与乐器/一齐唱到最后一句.png",
+      "bytes": 2752706,
+      "sha256": "4b79ab7759dcf82487b1e1e4a572510fbee0520485118918cf414c6b9c7aa5ef",
+      "status": "静态候选，待独立复核",
+      "source": "source/音乐与乐器/一齐唱到最后一句/演出生成记录.json",
+      "note": "校园艺术节正式演出。十二人两排合唱，老师指挥，小乐在前排靠右。"
+    },
+    {
       "id": "PLAY-CLIMB-NET-STORY-01",
       "path": "室外游乐园/先把脚踩稳.png",
       "bytes": 6705696,
@@ -1390,21 +1399,21 @@
     },
     {
       "id": "WARDROBE-STAGE-CHOIR-01",
-      "path": "source/衣柜/童声合唱演出装/童声合唱演出装-01.png",
-      "bytes": 5430156,
-      "sha256": "6da299e98f9132487963f697003748346c1aa56a030375a190baedd6d4ba4099",
-      "status": "正式服装参考（已制作验收）",
-      "source": "创作归档/衣柜/童声合唱演出装/生成记录.json",
-      "note": "原始全身试穿与同款平铺，包含浅湖蓝短袖、暖黄 V 领边深靛马甲、麦色长裤、米白袜和棕便鞋，供童声合唱与小舞台。"
+      "path": "source/衣柜/童声合唱演出装/合唱上台前.png",
+      "bytes": 4899329,
+      "sha256": "6e25c39635cc48b8a87df76e502483eabcb145a7b0fb94ba6ddefc5beae75ded",
+      "status": "静态候选，待独立复核",
+      "source": "source/衣柜/童声合唱演出装/领巾试穿生成记录.json",
+      "note": "W16 正式校园合唱领巾款。原浅湖蓝短袖、深靛背心暖黄 V 领边、麦色长裤、米白袜及棕便鞋沿用。"
     },
     {
       "id": "W16-CHOIR-STAGE-LAYOUT-01",
-      "path": "source/衣柜/童声合唱演出装/童声合唱演出装平铺-01.png",
-      "bytes": 2448940,
-      "sha256": "2befa7d736cc222103ab688156d3bc16745196fc0f02e958fb7533e8fce31a87",
-      "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/童声合唱演出装/童声合唱演出装-01.png",
-      "note": "与试穿图 01 右栏逐像素一致，保留原生成标识。"
+      "path": "source/衣柜/童声合唱演出装/合唱服与红领巾平铺.png",
+      "bytes": 2477151,
+      "sha256": "8a0e759e767a0858d55609d91f35e632938f24ead28de1a7481055409c24b8f5",
+      "status": "静态候选，待独立复核",
+      "source": "source/衣柜/童声合唱演出装/领巾平铺生成记录.json",
+      "note": "与合唱上台前试穿图右栏逐像素相同。"
     },
     {
       "id": "WARDROBE-SCHOOL-ACTIVITY-01",
