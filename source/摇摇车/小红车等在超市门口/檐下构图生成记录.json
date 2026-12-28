@@ -1,0 +1,37 @@
+{
+  "id": "K01-R2",
+  "task": "t2w3b3",
+  "provider": "kimiarena",
+  "model": "gpt-image-2",
+  "action": "局部构图修订",
+  "created_at_utc": "2026-12-28T03:34:50.485772900+00:00",
+  "references": [
+    {
+      "role": "编辑底稿",
+      "path": "source/摇摇车/小红车等在超市门口/超市门口旧构图.png",
+      "bytes": 5799551,
+      "sha256": "c20a037c4ad385e19caef96c25e4abdc665cb25e1468505184780c2a4130533a"
+    },
+    {
+      "role": "同款空座结构参考",
+      "filename": "经典小汽车.png",
+      "sha256": "7ac4a7f0adc589398206f1be236be955c187012f5323f7094821772502140376"
+    }
+  ],
+  "prompt": "檐下构图画法.txt",
+  "output": {
+    "path": "摇摇车/小红车停在屋檐下.png",
+    "bytes": 2500599,
+    "sha256": "d13107e28f324c06d90ad5ae6fa71b982fc1177668e5deb5d039f3b147b7d5c2",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "note": "高清采用原始回图，展示图从高清缩放导出。"
+  },
+  "display": {
+    "path": "摇摇车/小红车停在屋檐下.webp",
+    "bytes": 195928,
+    "sha256": "dab17e555abb9c5b54e5c132c608f189d83d6e820f14ca08d1b6ded2641568da"
+  }
+}
