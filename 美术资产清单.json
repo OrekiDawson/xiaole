@@ -2816,8 +2816,8 @@
     {
       "id": "BASE-DIGITALPLAY-PARAMS-01",
       "path": "source/数字娱乐/设备与屏幕/设备与屏幕图板/digital-play-params.json",
-      "bytes": 25500,
-      "sha256": "6914ca8f52e1d5bac2e75e71e9299b62bd022bf90964ea93f84ec53c2a259511",
+      "bytes": 25490,
+      "sha256": "81cdf7b48ebe8011210757b21524753569084f5ffe86a56ffcadedfe5b0becc2",
       "status": "现行数字娱乐设备、原创 App 与适龄内容参数 JSON",
       "note": "现行内容与数字娱乐分册同步。早期图板及其动作、尺寸取材保留，旧版参数可从 Git 历史查阅。"
     },
@@ -2864,8 +2864,8 @@
     {
       "id": "BASE-LEARNINGLIFE-PARAMS-01",
       "path": "source/学习与校园/学习角与用品/learning-life-params.json",
-      "bytes": 15544,
-      "sha256": "2745d940f71ad95915262358382488d8847ba2f2aed60fc77e082c3ec9f108b7",
+      "bytes": 15416,
+      "sha256": "c47a2c389349e5dd957e0b16dd798d815c26cca9f2ac01328aec7b49d6f399dc",
       "status": "学习与校园生活43个场景及尺度/动作/分工参数 JSON（参考数据）",
       "note": "15,544 B；约11岁/140cm学习认知定位独立于外貌与娱乐兴趣、家具道具尺寸、43个场景、首批五景、动作节奏、Live2D/像素建议、命名与边界。听雨核对JSON可解析；生成脚本 make_learning_life_reference.py（Pillow，py_compile通过）可复算，未覆盖提交输出。仅基准示意，无正式原画/分层/Live2D/像素，正式客户端NOT RUN。"
     },
@@ -3419,7 +3419,7 @@
     "docs": [
       "docs/美术规范.md 第八节",
       "docs/角色设定.md 第十五节",
-      "docs/历史归档/制作时间线.md"
+      "创作归档/制作时间线.md"
     ],
     "gpt_provider": "KimiArena Provider（当前已经配置）",
     "validation_plan": "Codex扩展Python工具支持KimiArena GPT Image图生图及编辑；先以一次实际图像编辑验证接口可用性，成功后再投入正式制作，避免重复消耗额度",
