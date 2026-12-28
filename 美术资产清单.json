@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WT083-CUBE-STORY-01",
+      "path": "玩具/转出六面彩虹.png",
+      "bytes": 5719576,
+      "sha256": "8b61ac91ae3f792eca38ee2cf3bc81725aa0b902520e040b9411677836d3f60e",
+      "status": "正式插画，同版独立双审通过",
+      "source": "source/玩具/转出六面彩虹/制作与首审.md",
+      "note": "图号 605。11 岁小乐在固定玩具房转动六色三阶魔方。方舟 Seedream 原创，保留方舟原件，按可转出的三阶状态校色。蜂巢 tjmwr7。"
+    },
+    {
       "id": "AGE-KG01-PLAN",
       "path": "source/小乐的幼儿园/走进幼儿园/走进幼儿园－总平面尺度底稿.svg",
       "bytes": 20021,
