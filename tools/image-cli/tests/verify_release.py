@@ -72,11 +72,12 @@ def verify_age_stages(baseline, cwd, repo, portrait, props):
     junior = [*base, "--age-stage", "junior-high", "--creation", "character-design", "--reference", "design=pose.png"]
     assert "学习用具按初中课程" not in run(junior, cwd)
     assert "学习用具按初中课程" in run([*junior, "--activity", "study"], cwd)
+    (cwd / "gymnastics-pose.png").write_bytes(PNG + b"gymnastics-pose")
     for stage_name, routine in [("preschool", "世界真美好"), ("primary-upper", "七彩阳光"),
                                 ("junior-high", "放飞理想")]:
-        options = ["--creation", "character-design", "--reference", "design=pose.png"] if stage_name == "junior-high" else []
-        (cwd / "gymnastics-pose.png").write_bytes(PNG + b"gymnastics-pose")
-        preview = run([*base, "--age-stage", stage_name, *options, "--activity", "gymnastics",
+        gym_options = (["--creation", "character-design", "--reference", "design=pose.png"]
+                       if stage_name == "junior-high" else [])
+        preview = run([*base, "--age-stage", stage_name, *gym_options, "--activity", "gymnastics",
                        "--reference", "pose=gymnastics-pose.png"], cwd)
         assert routine in preview
         assert all(other not in preview for other in ("世界真美好", "七彩阳光", "放飞理想") if other != routine)

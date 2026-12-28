@@ -265,7 +265,10 @@ impl Project {
                 .then_some(id.as_str())
         });
         let result = matches.next();
-        ensure!(matches.next().is_none(), "同一张正式身份图不能登记到多个阶段。");
+        ensure!(
+            matches.next().is_none(),
+            "同一张正式身份图不能登记到多个阶段。"
+        );
         Ok(result)
     }
 }

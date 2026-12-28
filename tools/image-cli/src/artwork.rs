@@ -587,7 +587,9 @@ pub fn prepare(
             .all(|reference| seen.insert(&reference.digest)),
         "参考图内容重复。"
     );
-    if let Some(project) = project.filter(|_| character && !designing && (!stages.is_empty() || templates.legacy)) {
+    if let Some(project) =
+        project.filter(|_| character && !designing && (!stages.is_empty() || templates.legacy))
+    {
         let implicit_main = templates.legacy.then_some("primary-upper");
         let stage_ids: Vec<_> = stages
             .iter()
@@ -667,7 +669,11 @@ fn ensure_edit_stages(
         .filter(|asset| asset.sha256 == digest && !asset.age_stages.is_empty())
         .all(|asset| {
             asset.age_stages.len() == stages.len()
-                && asset.age_stages.iter().zip(stages).all(|(old, new)| old.as_str() == *new)
+                && asset
+                    .age_stages
+                    .iter()
+                    .zip(stages)
+                    .all(|(old, new)| old.as_str() == *new)
         });
     let identity_matches = project
         .identity_stage(digest)?
