@@ -2,9 +2,11 @@
   <title id="title">树荫下的大滑梯 · 户外游乐区尺度底稿</title>
   <desc id="desc">共享游戏场 49 × 18 米，北接三处班级小院，中央组合游乐区缓冲铺装 18 × 13 米。双平台东西相连、两条滑道朝南。西高差小的宽阶，东为低难度攀爬。场外西北和东南为看护位，滑道出口与跑跳场及东西外围步道分开。</desc>
   <style>
-    text { font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #293a37; text-anchor: middle; font-size: 13px }
+    @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"), local("MiSans"); font-weight: 400; }
+    @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"), local("MiSans Medium"); font-weight: 500; }
+    text { font-family: "MiSans Diagram"; font-weight: 400; font-synthesis: none; fill: #293a37; text-anchor: middle; font-size: 13px }
     .note { font-size: 11px }
-    .caption { font-size: 15px; font-weight: 600 }
+    .caption { font-size: 15px; font-weight: 500 }
     .edge { fill: #f2d5a5; stroke: #705945; stroke-width: 1.4 }
     .line { fill: none; stroke: #71553e; stroke-width: 1.4 }
     .route { fill: none; stroke: #665480; stroke-width: 1.8; stroke-dasharray: 5 4; marker-end: url(#arrow) }
@@ -15,7 +17,7 @@
     <g id="drain"><path d="M-6 0h12m-9-3v6m3-6v6m3-6v6" stroke="#63878c" fill="none"/></g>
   </defs>
   <rect width="884" height="447" fill="#faf7ef"/>
-  <text x="394" y="34" style="font-size:23px;font-weight:bold">树荫下的大滑梯 · 户外游乐区尺度底稿</text>
+  <text x="394" y="34" style="font-size:23px;font-weight:500">树荫下的大滑梯 · 户外游乐区尺度底稿</text>
   <text x="394" y="61">接全园总平面南侧 · 图上为北 · 共享游戏场 49 × 18 米</text>
   <!-- 坐标沿用总平面，南侧区域上移 444 个图面单位。 -->
   <g transform="translate(0 -444)">

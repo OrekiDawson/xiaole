@@ -3,6 +3,33 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "AGE-KG01-PLAN",
+      "path": "source/小乐的幼儿园/走进幼儿园/走进幼儿园－总平面尺度底稿.svg",
+      "bytes": 6364,
+      "sha256": "1ec94427e9b9903090dddde7ada649d329ebd1bbc248b74f2df2006d66bb5c85",
+      "status": "幼儿园总平面尺度底稿",
+      "source": "docs/小乐的幼儿园.md",
+      "note": "成长章节 P2，蜂巢 t957ur。"
+    },
+    {
+      "id": "AGE-KG01-OUTDOOR-PLAN",
+      "path": "source/小乐的幼儿园/树荫下的大滑梯/树荫下的大滑梯－户外游乐区尺度底稿.svg",
+      "bytes": 5116,
+      "sha256": "ec8800cd9b716c9b6b2b35c786f3968e51a716194b3ed3942f5df83d8209343a",
+      "status": "幼儿园户外尺度底稿",
+      "source": "docs/小乐的幼儿园.md",
+      "note": "成长章节 P2，蜂巢 t957ur。"
+    },
+    {
+      "id": "AGE-KG01-GOUACHE",
+      "path": "source/小乐的幼儿园/走进幼儿园/走进幼儿园－水粉环境参考.png",
+      "bytes": 2693463,
+      "sha256": "66c6a2d87fa956e6d729808ecc36bd5117ff2f92185d4d94ce4c7d231a06fe43",
+      "status": "幼儿园固定水粉环境参考",
+      "source": "source/小乐的幼儿园/走进幼儿园/制作与取景.md",
+      "note": "成长章节 P2，蜂巢 t957ur。"
+    },
+    {
       "id": "S21-AXON-30",
       "path": "source/学习与校园/固定校园/固定教室/标准小学教室三十座轴测.svg",
       "bytes": 87537,

@@ -2,7 +2,9 @@
   <title id="title">走进幼儿园</title>
   <desc id="desc">北上南下，园界东西 54 米、南北 58 米。北门接送，东侧有独立后勤入口。单层园舍三套保育单元由北边连廊进入，活动室分别通南侧小院，三个小院由小门接共享游戏场，中央为幼儿组合设施，东西两侧为跑跳与沙水种植。</desc>
   <style>
-    text { font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #293a37; text-anchor: middle; font-size: 13px }
+    @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"), local("MiSans"); font-weight: 400; }
+    @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"), local("MiSans Medium"); font-weight: 500; }
+    text { font-family: "MiSans Diagram"; font-weight: 400; font-synthesis: none; fill: #293a37; text-anchor: middle; font-size: 13px }
     .room { stroke: #536259; stroke-width: 1.5 }
     .door { stroke: #fffaf0; stroke-width: 4 }
     .window { stroke: #578491; stroke-width: 3 }
@@ -24,7 +26,7 @@
     <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#6b5383"/></marker>
   </defs>
   <rect width="900" height="850" fill="#faf7ef"/>
-  <text x="394" y="36" style="font-size:24px;font-weight:bold">走进幼儿园 · 总平面尺度底稿</text>
+  <text x="394" y="36" style="font-size:24px;font-weight:500">走进幼儿园 · 总平面尺度底稿</text>
   <text x="394" y="64">北门接送 · 单层保育园舍 · 南侧小院和共享游戏场</text>
   <rect x="70" y="96" width="648" height="696" fill="#e9efd9" stroke="#566552" stroke-width="2"/>
   <path d="M330 96h36v33h-36z M718 139h-36v42h36z" fill="#e8dac1"/>
