@@ -156,6 +156,15 @@
       "note": "麦黄片领抓绒、灰白内搭、藏青软呢裤、燕麦袜和浅棕短靴。"
     },
     {
+      "id": "MUSIC-CHOIR-STORY-01",
+      "path": "音乐与乐器/抬头看指挥.png",
+      "bytes": 2188140,
+      "sha256": "de86e051b913c32bb38ccbb271854130479503699d1b266ccf876a2246a3d2b6",
+      "status": "故事画页",
+      "source": "source/音乐与乐器/抬头看指挥/制作与首审.md",
+      "note": "M08-R1，学校小舞台合唱彩排，穿 W16。"
+    },
+    {
       "id": "PLAY-CLIMB-NET-STORY-01",
       "path": "室外游乐园/先把脚踩稳.png",
       "bytes": 6705696,
