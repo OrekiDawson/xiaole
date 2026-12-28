@@ -40,7 +40,7 @@
 - **Windows 正式 DSH Go 2.3.0+12230019 复验**：导入 `v1.2.0-rc.1` **通过**，活动伙伴变为「小鲸童 Deepy Boy」，`v1.1.0-rc.1` 与 `v1.2.0-rc.1` 都留在伙伴列表中；舞台仍显示「角色加载失败（Null check operator used on a null value），试试重新导入素材包。」，点「重试」仍是同一错误。舞台显示 **FAIL**，状态联动、动作、表情 **NOT RUN**。切回内置鲸鱼娘后活动伙伴恢复，但她的舞台也报同一错误。
 - **Android 正式客户端 NOT RUN**：官方 v2.3.3 APK 只含 `arm64-v8a`，当前 x86_64 AVD 安装返回 `INSTALL_FAILED_NO_MATCHING_ABIS`；m9k8v 手机端 Agent 没有 DSH Go 自身界面的点按/截图权限。需要持 GUI 的验收人在 arm64 真机补跑。Windows 的 Null check 是客户端舞台问题（导入前内置鲸鱼娘也报同一错误），不是本候选包独有。
 
-因此 **`v1.2.0-rc.1` 当时仅作为预发布候选**，不是正式稳定版，也没有经过实体 Android 正式客户端验收。证据见仓库 `技术资料/制作验证/live2d-motion-pack-2026-12-25/`、`技术资料/制作验证/live2d-windows-2026-12-25/recheck-v1.2.0/`、`技术资料/制作验证/live2d-avd-recheck-2026-12-25/` 与 `技术资料/制作验证/live2d-mobile-layout-2026-12-25/`。
+因此 **`v1.2.0-rc.1` 当时仅作为预发布候选**，不是正式稳定版，也没有经过实体 Android 正式客户端验收。证据见仓库 `source/live2d/验收记录/live2d-motion-pack-2026-12-25/`、`source/live2d/验收记录/live2d-windows-2026-12-25/recheck-v1.2.0/`、`source/live2d/验收记录/live2d-avd-recheck-2026-12-25/` 与 `source/live2d/验收记录/live2d-mobile-layout-2026-12-25/`。
 
 ## 动作与状态映射的边界
 
