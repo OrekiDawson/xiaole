@@ -1,7 +1,43 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "repository": "OrekiDawson/xiaole",
   "assets": [
+      {
+        "id": "S50-SHARED-PLAN",
+        "path": "source/学习与校园/固定校园/总平面/从南门走进学校－共用总平面.svg",
+        "bytes": 13733,
+        "sha256": "0cafbd4324fdc73dc8f79aa6b0687ba574266f6fa4ce82f06e8a5db05267b89d",
+        "status": "正式固定参考，同版独立双审通过",
+        "source": "source/学习与校园/固定校园/总平面/制作与取景.md",
+        "note": "图号 335。固定入口、道路、教学楼南外廊、阅览区、旗台与列队、跑道、活动院、食堂收货和树荫座椅。"
+      },
+      {
+        "id": "S50-SHARED-GATE-FRONT",
+        "path": "source/学习与校园/固定校园/校门/九年一贯制学校校门正面.png",
+        "bytes": 2550073,
+        "sha256": "eaad2ec94960a0e253d68523be3faa199cfae49e690e8295d745df73e130eb99",
+        "status": "正式固定参考，同版独立双审通过",
+        "source": "source/学习与校园/固定校园/校门/制作与取景.md",
+        "note": "图号 340。平视正面。左门卫、中部剪叉伸缩门、东侧独立人行门及空白校牌、等候区。"
+      },
+      {
+        "id": "S50-SHARED-AXON",
+        "path": "source/学习与校园/固定校园/总平面/从南门走进学校－基础轴测.svg",
+        "bytes": 35034,
+        "sha256": "8608af69bb72dfae7bfd215c6b1738ba6be927561dbac1eae1d73d297c532217",
+        "status": "正式固定参考，同版独立双审通过",
+        "source": "source/学习与校园/固定校园/总平面/制作与取景.md",
+        "note": "图号 345。共享布局东南向西北的固定轴测，屋顶、门区、南外廊和体育区同总图落位。"
+      },
+      {
+        "id": "S50-SHARED-AXON-ART",
+        "path": "source/学习与校园/固定校园/总平面/从南门走进学校－水粉轴测.png",
+        "bytes": 2595004,
+        "sha256": "4e051a12bc7be41d2f6ee613234c8dc878229d0994ee0c680f9f6782a6dde77a",
+        "status": "正式固定参考，同版独立双审通过",
+        "source": "source/学习与校园/固定校园/总平面/制作与取景.md",
+        "note": "图号 365。同一校园的东南侧俯瞰水粉。高中故事沿总图替换入口外观。"
+      },
     {
       "id": "AGE-KG01-BLOCK-STORY",
       "age_stages": ["preschool"],
