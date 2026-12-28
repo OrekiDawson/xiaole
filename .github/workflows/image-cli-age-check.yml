@@ -1,0 +1,24 @@
+name: Rust 跨年龄适配初检
+on:
+  push:
+    branches: [tool/image-cli-age-check]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: 格式、编译及离线断言
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install stable --profile minimal --component rustfmt --no-self-update
+          cd tools/image-cli
+          cargo +stable fmt
+          git diff --relative -- src | base64 | sed 's/^/RUSTFMT_PATCH:/'
+          cargo +stable test --locked
+          cargo +stable build --locked --release
+          python tests/verify_release.py target/release/xiaole-image
