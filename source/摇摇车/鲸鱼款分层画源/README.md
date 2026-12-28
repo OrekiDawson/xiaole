@@ -2,7 +2,7 @@
 
 该历史水粉乘坐候选以 HEAD-ARK55-01 为唯一人物依据，抱毛绒鲸鱼原画只作笔触参考，旧 D2 提供构图与车壳线索，R2 保留为机构基准。当时画稿以暖纸色表现背景，车体保留青绿鲸鱼轮廓、波纹、尾鳍、投币器、圆按钮、扬声器和灯。孩子双手握同一方向盘，两只运动鞋落在同一脚踏区，远侧鞋部分被车壳和近脚遮挡。
 
-- [全幅候选](../../../摇摇车/小乐坐鲸鱼摇摇车-水粉候选01.png)、[脸部](review/kiddie-ride-gouache-ride-01-face.png)、[90dp](review/kiddie-ride-gouache-ride-01-90dp-1x.png)、[车底](review/kiddie-ride-gouache-ride-01-chassis.png)
+- [全幅候选](小乐握紧鲸鱼的方向盘.png)、[脸部](review/kiddie-ride-gouache-ride-01-face.png)、[90dp](review/kiddie-ride-gouache-ride-01-90dp-1x.png)、[车底](review/kiddie-ride-gouache-ride-01-chassis.png)
 - [Seedream 原始回图](kiddie-ride-gouache-ride-01.png)、[提示词](kiddie-ride-gouache-ride-prompt.txt)及[实际记录](kiddie-ride-gouache-ride-01.json)
 - [GPT Image 2 车尾裁片](kiddie-ride-gouache-rear-finish-01.png)、[编辑目标](kiddie-ride-gouache-rear-target.png)、[提示词](kiddie-ride-gouache-rear-prompt.txt)及[实际记录](kiddie-ride-gouache-rear-finish-01.json)
 - [素材版本关系](kiddie-ride-version-map.md)、[局部合成脚本](compose-kiddie-ride-gouache.py)、[合成允许区](review/kiddie-ride-gouache-ride-01-rear-envelope.png)

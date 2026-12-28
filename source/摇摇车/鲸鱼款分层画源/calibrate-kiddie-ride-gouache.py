@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-BASE = ROOT / "摇摇车/小乐坐鲸鱼摇摇车-水粉候选01.png"
+BASE = HERE / "小乐握紧鲸鱼的方向盘.png"
 MOTION = ROOT / "创作归档/摇摇车/R2运动轨迹与骑乘锚点/review/kiddie-ride-d2-motion-study.json"
 GEOMETRY = ROOT / "source/摇摇车/R2结构与关节校核/kiddie-ride-d2-r2-geometry.py"
 PREFIX = "kiddie-ride-gouache-contacts"
