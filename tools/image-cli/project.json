@@ -13,5 +13,88 @@
   "identity_path": "角色原画/小乐全身正式原画.png",
   "identity_sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
   "asset_manifest": "美术资产清单.json",
-  "wardrobe_registry": "tools/image-cli/wardrobe.json"
+  "wardrobe_registry": "tools/image-cli/wardrobe.json",
+  "default_age_stage": "primary-upper",
+  "age_stages": {
+    "toddler": {
+      "label": "幼儿时期",
+      "template": "tools/image-cli/prompts/age-stages/toddler.txt",
+      "barefoot_height": 90,
+      "ordinary_height": 90,
+      "children_height": 90
+    },
+    "preschool": {
+      "label": "学龄前时期",
+      "template": "tools/image-cli/prompts/age-stages/preschool.txt",
+      "barefoot_height": 110,
+      "ordinary_height": 110,
+      "children_height": 110
+    },
+    "primary-lower": {
+      "label": "小学低年级",
+      "template": "tools/image-cli/prompts/age-stages/primary-lower.txt",
+      "barefoot_height": 125,
+      "ordinary_height": [
+        125,
+        130
+      ],
+      "children_height": 120
+    },
+    "primary-upper": {
+      "label": "小学高年级",
+      "template": "tools/image-cli/prompts/age-stages/primary-upper.txt",
+      "barefoot_height": 145,
+      "ordinary_height": [
+        145,
+        150
+      ],
+      "children_height": 140,
+      "identity": {
+        "path": "角色原画/小乐全身正式原画.png",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+        "asset_id": "CH-PROP-ARK-55-01",
+        "accepted": true
+      },
+      "wardrobe_registry": "tools/image-cli/wardrobe.json",
+      "watch": {
+        "prop": "D16-WATCH-01",
+        "wearing": "D17-WATCH-01"
+      },
+      "primary_school_rules": true
+    },
+    "junior-high": {
+      "label": "初中时期",
+      "template": "tools/image-cli/prompts/age-stages/junior-high.txt",
+      "barefoot_height": 160,
+      "ordinary_height": [
+        160,
+        165
+      ],
+      "children_height": 155
+    },
+    "senior-high": {
+      "label": "高中时期",
+      "template": "tools/image-cli/prompts/age-stages/senior-high.txt",
+      "barefoot_height": 170,
+      "ordinary_height": [
+        170,
+        175
+      ],
+      "children_height": 165
+    },
+    "university": {
+      "label": "大学时期",
+      "template": "tools/image-cli/prompts/age-stages/university.txt",
+      "barefoot_height": 175,
+      "ordinary_height": 175,
+      "children_height": 175
+    },
+    "adult": {
+      "label": "成年时期",
+      "template": "tools/image-cli/prompts/age-stages/adult.txt",
+      "barefoot_height": 175,
+      "ordinary_height": 175,
+      "children_height": 175
+    }
+  }
 }

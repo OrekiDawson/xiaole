@@ -92,7 +92,7 @@ Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局�
 
 | 条件 | CLI 选项 | 批量 JSON 字段 | 取值与组合 |
 | --- | --- | --- | --- |
-| 范围与模式 | `--scope` 和子命令 | `scope`、`action` | `character` 加入并校验 HEAD-ARK55-01，`assets` 用于独立素材。子命令 `generate`、`edit`、`refine`。 |
+| 范围与模式 | `--scope` 和子命令 | `scope`、`action` | `character` 校验并加入所选阶段身份，`assets` 用于独立素材。子命令 `generate`、`edit`、`refine`。 |
 | 场景及视觉身高 | `--scene`、`--visual-height` | `scene`、`visual_height` | 角色必选 `children` 或 `ordinary`，按所选年龄阶段配置取视觉身高；默认主线分别约140及145～150厘米。显式正整数覆盖仅改变视觉尺度，不改变标准身高或身份。独立素材省略两项。场景由 Agent 按[任务书](../../任务书.md#两种场景同一个小乐)选定。 |
 | 创作类型 | `--creation` | `creation` | 角色可选 `illustration`、`pose-reference`、`wardrobe-reference`；独立素材可选 `asset`、`prop-sheet`、`background-plate`。省略时只保留范围规则。 |
 | 季节、地点、时段 | `--season`、`--location`、`--time-of-day` | `season`、`location`、`time_of_day` | 四季可选 `spring/summer/autumn/winter`，地点填具体地点，时段可选 `morning/day/evening/night`。季节和时段影响光线，季节也影响环境及服装适宜性，已选衣柜款和本轮明确要求优先。 |
@@ -237,7 +237,11 @@ xiaole-image --execute batch --report 两项.results.json -- --task generate --s
 
 ## 跨年龄适配要求
 
-以下为本轮待实现及验收的接口契约，未交付前不宣称现有二进制已支持。八阶段模板已在 ../image-cli/prompts/age-stages/，标准及视觉身高以[角色设定](../../docs/角色设定.md#跨年龄成长设定)为准。
+使用已交付相应版本的二进制验证以下接口。八阶段模板已在 ../image-cli/prompts/age-stages/，标准及视觉身高以[角色设定](../../docs/角色设定.md#跨年龄成长设定)为准。
+
+角色任务以 `--age-stage` 或清单字段 `age_stage` 选择阶段。省略时使用 `project.json` 的 `default_age_stage`。多阶段同框使用可重复的 `--co-age-stage` 或数组 `co_age_stages`，主体和每个同框阶段分别加载正式参考，提示词按图号标明对应关系。
+
+尚未验收的阶段用 `--creation character-design --reference design=参考.png` 建立初始形象。普通故事遇到缺少正式身份、指定机位不存在或校验不符时退出。需用同一阶段已登记的正式侧面等机位时，选择 `--identity-view` 或清单字段 `identity_view`。每阶段模板和视觉身高在下次调用时从本机项目配置重新读取，离线预览使用 `--print-prompt`。
 
 - 外部 JSON/YAML/TOML 项目配置定义阶段、模板、身份参考及启用状态、标准赤足身高、ordinary/children 视觉身高（单值或完整范围，不随机取值）、服装、手表、活动及适用条件。建议 CLI --age-stage、清单 age_stage；未指定默认主线，显式未知阶段、缺模板、失效路径或必要参考不足明确报错，不回退。--visual-height 仅覆盖视觉尺度。独立素材不注入角色条件。各批次条目独立，可混合阶段与场景。
 - 条件层：通用画风/人体/光影、阶段身份、正式参考、场景尺度、服装鞋履、随身物品、环境时间、活动认知、构图动作、改动保留及适用负向限制。通过显式配置适用范围及覆盖关系避免重复与冲突，不关键词猜测、不复杂语义分析。校园宿舍等仅适用场景注入；其他阶段不反复提主线年龄或注入其儿童手表、低龄服装、学习限制。模板 UTF-8 外置，下一次调用即时生效；允许 Provider 专属适配而不分裂身份。

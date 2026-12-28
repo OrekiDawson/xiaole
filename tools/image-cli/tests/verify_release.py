@@ -28,6 +28,76 @@ def run(args, cwd, success=True, display=False):
     return output + errors
 
 
+def verify_age_stages(baseline, cwd, repo, portrait, props):
+    expected = {
+        "toddler": (90, "约 90", "约 90"),
+        "preschool": (110, "约 110", "约 110"),
+        "primary-lower": (125, "125～130", "约 120"),
+        "primary-upper": (145, "145～150", "约 140"),
+        "junior-high": (160, "160～165", "约 155"),
+        "senior-high": (170, "170～175", "约 165"),
+        "university": (175, "约 175", "约 175"),
+        "adult": (175, "约 175", "约 175"),
+    }
+    for stage, (barefoot, ordinary, children) in expected.items():
+        for scene, height in (("ordinary", ordinary), ("children", children)):
+            defaults = [*baseline, "--print-prompt", *portrait, "--age-stage", stage, "--scene", scene]
+            options = [] if stage == "primary-upper" else ["--creation", "character-design", "--reference", "design=pose.png"]
+            text = run([*defaults, *options, "--activity", "study"], cwd)
+            assert f"（{stage}）" in text and f"标准赤足身高 {barefoot} 厘米" in text
+            gap = "" if height.startswith("约") else " "
+            assert f"本画视觉身高倾向{gap}{height} 厘米" in text
+            if stage != "primary-upper":
+                assert "HEAD-ARK55-01" not in text and "四至五年级" not in text and "D17" not in text
+                assert "初始角色设计参考" in text
+    base = [*baseline, "--print-prompt", *portrait, "--scene", "children"]
+    assert "尚无正式身份参考" in run([*base, "--age-stage", "adult"], cwd, success=False)
+    assert "未登记角色阶段" in run([*base, "--age-stage", "unknown"], cwd, success=False)
+    assert "用于配置了阶段的角色任务" in run(
+        [*baseline, "--print-prompt", *props, "--name", "age-assets-error", "--age-stage", "adult"], cwd, success=False)
+    options = ["--age-stage", "adult", "--creation", "character-design", "--reference", "design=pose.png"]
+    overridden = run([*base, *options, "--visual-height", 177], cwd)
+    assert "标准赤足身高 175 厘米" in overridden and "视觉身高倾向约 177 厘米" in overridden
+    template = repo / "tools/image-cli/prompts/age-stages/adult.txt"
+    original = template.read_text(encoding="utf-8")
+    template.write_text(original + "\n外部模板即时更新校验。", encoding="utf-8")
+    assert "外部模板即时更新校验" in run([*base, *options], cwd)
+    template.write_text(original, encoding="utf-8")
+    config = repo / "tools/image-cli/project.json"
+    initial = config.read_text(encoding="utf-8")
+    data = json.loads(initial)
+    fixture = PNG + b"adult-identity"
+    (repo / "adult-test.png").write_bytes(fixture)
+    data["age_stages"]["adult"]["identity"] = {
+        "path": "adult-test.png", "sha256": sha256(fixture).hexdigest(), "asset_id": "TEST-ADULT", "accepted": False}
+    config.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    assert "身份参考尚未验收" in run([*base, "--age-stage", "adult"], cwd, success=False)
+    data["age_stages"]["adult"]["identity"]["accepted"] = True
+    config.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    assert "身份参考未登记" in run([*base, "--age-stage", "adult"], cwd, success=False)
+    manifest = repo / "美术资产清单.json"
+    original_manifest = manifest.read_text(encoding="utf-8")
+    registry = json.loads(original_manifest)
+    registry["assets"].append({"path": "adult-test.png", "id": "TEST-ADULT", "sha256": sha256(fixture).hexdigest()})
+    manifest.write_text(json.dumps(registry), encoding="utf-8")
+    together = run([*base, "--co-age-stage", "adult"], cwd)
+    assert "主体角色阶段：小学高年级" in together and "同框人物角色阶段：成年时期" in together
+    assert "图 1：小学高年级" in together and "图 2：成年时期" in together
+    tasks = cwd / "varied-stages.json"
+    tasks.write_text(json.dumps([
+        {"action": "generate", "scope": "character", "prompt": "task.txt", "name": "adult-batch",
+         "age_stage": "adult", "scene": "children", "visual_height": 177},
+        {"action": "generate", "scope": "character", "prompt": "task.txt", "name": "primary-batch",
+         "scene": "ordinary"},
+    ]), encoding="utf-8")
+    both = run([*baseline, "--provider", "ark", "--print-prompt", "batch", tasks], cwd)
+    advanced, established = both.split("=== 2 · primary-batch ===")
+    assert "（adult）" in advanced and "约 177 厘米" in advanced and "HEAD-ARK55-01" not in advanced
+    assert "（primary-upper）" in established and "145～150 厘米" in established and "177 厘米" not in established
+    config.write_text(initial, encoding="utf-8")
+    manifest.write_text(original_manifest, encoding="utf-8")
+
+
 def verify_watch(baseline, cwd, repo, assets):
     manifest = repo / "美术资产清单.json"
     task = cwd / "watch-task.txt"
@@ -726,6 +796,7 @@ def main():
             target = repo / file
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / file, target)
+        shutil.copytree(ROOT / "tools/image-cli/prompts/age-stages", repo / "tools/image-cli/prompts/age-stages")
         asset_manifest = repo / "美术资产清单.json"
         assets = json.loads(asset_manifest.read_text(encoding="utf-8"))["assets"]
         asset_manifest.write_text(json.dumps({"assets": [row for row in assets
@@ -795,6 +866,7 @@ def main():
         assert "=== 1 · plate ===" in batch and "=== 2 · repair ===" in batch and "仅修改任务" in batch and "只以图 2" in batch
         plate_prompt, repair_prompt = batch.split("=== 2 · repair ===", 1)
         assert paper_rule not in plate_prompt and repair_prompt.count(paper_rule) == 1
+        verify_age_stages(baseline, cwd, repo, portrait, props)
         verify_watch(baseline, cwd, repo, assets)
         assert "不能同时使用" in run([*baseline, "--execute", *portrait, "--print-prompt"], cwd, success=False)
         assert "须同时指定" in run([*baseline, *portrait, "--no-cache"], cwd, success=False)

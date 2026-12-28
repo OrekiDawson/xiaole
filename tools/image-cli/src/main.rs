@@ -1,3 +1,4 @@
+mod age;
 mod artwork;
 mod batch;
 mod cache;
@@ -138,6 +139,16 @@ struct Task {
     /// 儿童场景 children 或普通场景 ordinary，角色任务必填。
     #[arg(long, value_enum)]
     scene: Option<Scene>,
+    /// 选择项目配置中的角色阶段。省略时使用项目默认阶段。
+    #[arg(long)]
+    age_stage: Option<String>,
+    /// 同框的其他正式角色阶段，可重复填写。
+    #[arg(long = "co-age-stage")]
+    #[serde(default)]
+    co_age_stages: Vec<String>,
+    /// 选择所用阶段的正式身份参考机位。
+    #[arg(long)]
+    identity_view: Option<String>,
     /// 覆盖默认视觉身高，单位为厘米，使用正整数。
     #[arg(long)]
     visual_height: Option<NonZeroU16>,
@@ -260,6 +271,7 @@ fn preflight(
     snapshots: &mut ReferenceSnapshots,
 ) -> Result<(Prepared, Output)> {
     let task = &entry.task;
+    let stages = templates.resolve_stages(root, task)?;
     let output = Output::new(out, &task.name)?;
     let prompt_path = inputs.join(&task.prompt);
     ensure!(
@@ -284,7 +296,15 @@ fn preflight(
                     .any(|reference| reference.role == Role::Wardrobe),
             "--wardrobe-id 仅用于角色，并与 wardrobe= 参考互斥。"
         );
-        references.push(Reference::wardrobe(root, project, id, cache)?);
+        let registry = match stages.first() {
+            Some(stage) => stage
+                .config
+                .wardrobe_registry
+                .as_deref()
+                .context("当前阶段未登记正式衣柜，可使用适用的 wardrobe= 参考。")?,
+            None => &project.wardrobe_registry,
+        };
+        references.push(Reference::wardrobe(root, project, registry, id, cache)?);
     }
     let editing = references
         .iter()
@@ -301,8 +321,7 @@ fn preflight(
         task,
         default_provider,
         editing,
-        references.len()
-            + usize::from(templates.project.is_some() && task.scope == Scope::Character),
+        references.len() + templates.identity_count(task, &stages),
     )?;
     if let Some(path) = &task.negative_prompt {
         ensure!(spec.negative_prompt, "所选模型未声明支持独立负向提示词。");
@@ -312,8 +331,21 @@ fn preflight(
         ensure!(!negative.is_empty(), "负向提示词不能为空。");
         spec.fields["negative_prompt"] = serde_json::json!(negative);
     }
+    let stage_negative = stages
+        .iter()
+        .filter_map(|stage| stage.negative.as_deref())
+        .collect::<Vec<_>>();
+    if spec.negative_prompt && stages.len() == 1 && !stage_negative.is_empty() {
+        let explicit = spec.fields["negative_prompt"].as_str();
+        let negative = stage_negative
+            .into_iter()
+            .chain(explicit)
+            .collect::<Vec<_>>()
+            .join("\n\n");
+        spec.fields["negative_prompt"] = serde_json::json!(negative);
+    }
     let request = artwork::prepare(
-        root, task, spec, &text, references, templates, cache, snapshots,
+        root, task, spec, &text, references, templates, &stages, cache, snapshots,
     )?;
     Ok((request, output))
 }
