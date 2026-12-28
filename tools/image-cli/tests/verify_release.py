@@ -158,6 +158,9 @@ def verify_pioneer_scarf(baseline, cwd, repo, portrait, props):
     assert "显式红领巾与当前" in run(
         [*base, "--age-stage", "preschool", "--accessory", "red-scarf"], cwd, success=False)
     assert "红领巾按现行校园款式参考" in legacy and marker not in legacy
+    campus_study = preview("primary-upper", 5, "not-joined", "study", "--stage-context", "campus")
+    assert "升旗台" in campus_study and "广播站" in campus_study
+    assert all(cue not in campus_study for cue in (marker, "戴红领巾", "规范红领巾"))
     assert "不适用 7 年级" in run([*base, "--school-grade", "7"], cwd, success=False)
     assert "显式红领巾与当前" in run(
         [*base, "--school-grade", "5", "--pioneer-status", "not-joined", "--accessory", "red-scarf"],
