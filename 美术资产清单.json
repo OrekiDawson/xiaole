@@ -1861,7 +1861,7 @@
     },
     {
       "id": "RIDE-D2-R2-01",
-      "path": "技术资料/结构参考/摇摇车/kiddie-ride-d2-structure-r2.svg",
+      "path": "source/摇摇车/鲸鱼款结构参考/kiddie-ride-d2-structure-r2.svg",
       "bytes": 47459,
       "sha256": "e664f9ef2843410a010f96b59b3a02cf2572467cdf6ec3ed5a492e14d7c7bffe",
       "status": "示意结构基准（通过两位DeepSeek示意审阅；非制造图、非实物/安全验收）",
@@ -1869,7 +1869,7 @@
     },
     {
       "id": "RIDE-D2-R2-REVIEW-PNG",
-      "path": "技术资料/结构参考/摇摇车/kiddie-ride-d2-structure-r2.png",
+      "path": "source/摇摇车/鲸鱼款结构参考/kiddie-ride-d2-structure-r2.png",
       "bytes": 239532,
       "sha256": "ad20d79c52233a2789c808e511b59cc50ae055c237b71a86e59252d7f23cd6a4",
       "status": "R2 的渲染审阅预览（派生文件，非结构源）",
@@ -2061,7 +2061,7 @@
     },
     {
       "id": "EXP-D2R2-GUIDE-02",
-      "path": "技术资料/结构参考/摇摇车/鲸鱼款底盘补绘对照02.png",
+      "path": "source/摇摇车/鲸鱼款结构参考/鲸鱼款底盘补绘对照02.png",
       "bytes": 460498,
       "sha256": "91c35b88c91372fdef911711cd99acc8fb9164cffa760cf0e39be4f2a278ad4b",
       "status": "D2 底盘局部补绘对照修订版（当前采用；非候选、非验收、不替换 R2）",
@@ -2070,14 +2070,14 @@
     {
       "id": "EXP-D2R2-REVIEW-MOBILE-01",
       "path": "source/摇摇车/局部编辑接口样张/鲸鱼款局部编辑手机复核.md",
-      "bytes": 2735,
-      "sha256": "a74ad3052baf59280e9f3528ed886841ad720b6fbf002b987d1b4f6a95b54b58",
+      "bytes": 2695,
+      "sha256": "6b53095d6c42d295b8a15e03e887560062d176e8dc43c848b8e0bcad48b65776",
       "status": "手机侧 KimiArena 单次编辑复核记录（静态机械未通过；与桌面结论一致）",
       "note": "手机Codex复核0eaaf5c的1215×1295编辑样张：接口返回与乘坐动作/外壳PASS，前铰、后驱和防护罩FAIL，角色仍未达定稿要求，身高比例与DSH Go实机NOT RUN；未另发API请求。主分支合并 2465b14，独立分支提交 626c9f6。"
     },
     {
       "id": "EXP-D2GEOM-REF-01",
-      "path": "技术资料/结构参考/摇摇车/R2结构与关节校核/kiddie-ride-d2-perspective-reference.png",
+      "path": "source/摇摇车/R2结构与关节校核/kiddie-ride-d2-perspective-reference.png",
       "bytes": 9010,
       "sha256": "e193713b008adabbfcbafd99e8a667e05047ba48cbb6712e38cf32dbb93b95e8",
       "status": "D2 车底三维透视参考（近似候选02机位，850×370；几何参考，非成品、非放行）",
@@ -2085,7 +2085,7 @@
     },
     {
       "id": "EXP-D2GEOM-REVIEW-01",
-      "path": "技术资料/结构参考/摇摇车/R2结构与关节校核/kiddie-ride-d2-perspective-review.png",
+      "path": "source/摇摇车/R2结构与关节校核/kiddie-ride-d2-perspective-review.png",
       "bytes": 72291,
       "sha256": "75bb1611bd96eaef4affb7e35d659f6dcea198613b0ef8e130cc25f0e61fe064",
       "status": "D2 车底透视与整周运动几何审阅校样（六视图；通过几何参考审阅，非成品）",
@@ -2093,7 +2093,7 @@
     },
     {
       "id": "EXP-D2GEOM-JOINT-01",
-      "path": "技术资料/结构参考/摇摇车/R2结构与关节校核/kiddie-ride-d2-joint-detail.png",
+      "path": "source/摇摇车/R2结构与关节校核/kiddie-ride-d2-joint-detail.png",
       "bytes": 94727,
       "sha256": "686af729e5019d725b822b64621669578db95283ab2fc1fe2e18ae4fe527bbbf",
       "status": "D2 车底局部放大剖示（Q 双叉耳与远侧驱动舱；补充几何参考，非成品）",
@@ -2542,7 +2542,7 @@
     },
     {
       "id": "EXP-R3SWING-08-GIF",
-      "path": "技术资料/结构参考/摇摇车/R3三档摆幅对照/review/ride-swing-r3-8.gif",
+      "path": "source/摇摇车/R3三档摆幅对照/review/ride-swing-r3-8.gif",
       "bytes": 267618,
       "sha256": "53450aafadaff4812c784ad73cef2a28597ef66d6f19825836e2cb5e03565126",
       "status": "摇摇车 R3 ±8° 完整动态预览 GIF（机构示意候选，首推幅度；待用户动态预览确认）",
@@ -2550,7 +2550,7 @@
     },
     {
       "id": "EXP-R3SWING-10-GIF",
-      "path": "技术资料/结构参考/摇摇车/R3三档摆幅对照/review/ride-swing-r3-10.gif",
+      "path": "source/摇摇车/R3三档摆幅对照/review/ride-swing-r3-10.gif",
       "bytes": 281551,
       "sha256": "ddd6aab7dbe03d9bbdbc5c6c60c256f2d28f5583ab5bd80b7c5aef8277509bad",
       "status": "摇摇车 R3 ±10° 完整动态预览 GIF（备选幅度候选；待用户确认）",
@@ -2558,7 +2558,7 @@
     },
     {
       "id": "EXP-R3SWING-12-GIF",
-      "path": "技术资料/结构参考/摇摇车/R3三档摆幅对照/review/ride-swing-r3-12.gif",
+      "path": "source/摇摇车/R3三档摆幅对照/review/ride-swing-r3-12.gif",
       "bytes": 295469,
       "sha256": "3a69ea964ca7b722a0c88b688d982c072c5aedd1c19cbd00be3cf8334d833cf3",
       "status": "摇摇车 R3 ±12° 完整动态预览 GIF（不推荐按现有机构族使用）",
@@ -2566,7 +2566,7 @@
     },
     {
       "id": "EXP-R3SWING-COMPARE-GIF",
-      "path": "技术资料/结构参考/摇摇车/R3三档摆幅对照/review/ride-swing-r3-compare.gif",
+      "path": "source/摇摇车/R3三档摆幅对照/review/ride-swing-r3-compare.gif",
       "bytes": 249161,
       "sha256": "d659518810e181a3d6f57ed34721cf232b026a75f6d265476828babd70f86c2a",
       "status": "摇摇车 R3 ±8°/±10°/±12° 并排动态对照 GIF（稳定段2.4s循环）",
@@ -2574,7 +2574,7 @@
     },
     {
       "id": "EXP-R3SWING-COMPARE-PNG",
-      "path": "技术资料/结构参考/摇摇车/R3三档摆幅对照/review/ride-swing-r3-compare.png",
+      "path": "source/摇摇车/R3三档摆幅对照/review/ride-swing-r3-compare.png",
       "bytes": 64247,
       "sha256": "65f3ccc7548a5deed34d23c46d1607fdec303ce1504e105e3241ba3620bec34c",
       "status": "摇摇车 R3 三档极位对照图（车尾最低/中立/最高，9格静帧）",
@@ -2582,7 +2582,7 @@
     },
     {
       "id": "EXP-R3SWING-PARAMS-01",
-      "path": "技术资料/结构参考/摇摇车/R3三档摆幅对照/ride-swing-r3-params.json",
+      "path": "source/摇摇车/R3三档摆幅对照/ride-swing-r3-params.json",
       "bytes": 7628,
       "sha256": "407f92c696cb17c66a267c68cdd053b4683110c38b3284e0e75d351cc58fe1fd",
       "status": "摇摇车 R3 三档候选参数与1440相位整周检查 JSON（参考数据）",
@@ -2590,7 +2590,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-SCALE-01",
-      "path": "技术资料/结构参考/儿童乐园/蹦床比例与部件.png",
+      "path": "source/室外游乐园/蹦床/蹦床比例与部件.png",
       "bytes": 101998,
       "sha256": "2a22e694853f16c5f9767a6942d8b077137bc47118cc0b5b3f887c8e84b0c0a6",
       "status": "蹦床场景比例与部件基准参考图（DeepSeek示意，不是最终美术稿）",
@@ -2598,7 +2598,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-GUIDE-01",
-      "path": "技术资料/结构参考/儿童乐园/蹦床连续弹跳示意.gif",
+      "path": "source/室外游乐园/蹦床/蹦床连续弹跳示意.gif",
       "bytes": 153345,
       "sha256": "41bd900d35e2414b0df1c2819c00d5ebab22b5add15dc4910a23ec94b8cd5bfa",
       "status": "蹦床连续弹跳动作示意 GIF（DeepSeek基准，不是最终动画）",
@@ -2606,7 +2606,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-PHASES-01",
-      "path": "技术资料/结构参考/儿童乐园/蹦床六相位.png",
+      "path": "source/室外游乐园/蹦床/蹦床六相位.png",
       "bytes": 58787,
       "sha256": "5c271169d8e379a71f0fb807d2253c641fa7d584946d01b4d22f71fe30307312",
       "status": "蹦床六相位关键姿势示意图（0.00/0.12/0.22/0.49/0.62/0.86s，示意）",
@@ -2614,7 +2614,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-PARAMS-01",
-      "path": "技术资料/结构参考/儿童乐园/蹦床图板复算/trampoline-motion-params.json",
+      "path": "source/室外游乐园/蹦床/图板复算/trampoline-motion-params.json",
       "bytes": 1445,
       "sha256": "660530f63b204f2dd72ef9ceb5fdf51a526a1f5103cee64d64f8a37ad545939f",
       "status": "蹦床场景尺寸与动作示意参数 JSON（参考数据）",
@@ -2622,7 +2622,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-SCALE-01",
-      "path": "技术资料/结构参考/儿童乐园/滑板车比例与部件.png",
+      "path": "source/室外游乐园/滑板车/滑板车比例与部件.png",
       "bytes": 102949,
       "sha256": "35a045703b45f6bf7a4502fa0c9a89617184644d99605dc8083a9ad91a9ca2c8",
       "status": "滑板车场景比例与部件基准参考图（DeepSeek示意，不是最终美术稿）",
@@ -2630,7 +2630,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-PHASES-01",
-      "path": "技术资料/结构参考/儿童乐园/滑板车六相位.png",
+      "path": "source/室外游乐园/滑板车/滑板车六相位.png",
       "bytes": 45320,
       "sha256": "806fa7b9858090b7f780d1eead7143be0ac354719b4efda78d407a2be3931d39",
       "status": "滑板车六相位动作示意图（蹬地推进/蹬地末/收脚/滑行/减速/停车，示意）",
@@ -2638,7 +2638,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-PARAMS-01",
-      "path": "技术资料/结构参考/儿童乐园/滑板车图板复算/kick-scooter-motion-params.json",
+      "path": "source/室外游乐园/滑板车/图板复算/kick-scooter-motion-params.json",
       "bytes": 3096,
       "sha256": "098cbe6540b9a18e699ea9b940d93f280f5aa29c6be0356b8612c112a6f68421",
       "status": "滑板车完整位移与原地循环运动参数 JSON（参考数据）",
@@ -2646,7 +2646,7 @@
     },
     {
       "id": "BASE-ROCKHORSE-CAROUSEL-REF-01",
-      "path": "技术资料/结构参考/儿童乐园/摇木马与旋转木马结构.png",
+      "path": "source/室外游乐园/摇木马与旋转木马/摇木马与旋转木马结构.png",
       "bytes": 117670,
       "sha256": "bb9f4a09c1d25904d93706ec1a4891eaf5a84c7adb62728ea9c23e1922e970f5",
       "status": "摇木马与旋转木马结构/比例基准参考图（DeepSeek示意，非定稿美术）",
@@ -2654,7 +2654,7 @@
     },
     {
       "id": "BASE-ROCKHORSE-CAROUSEL-PARAMS-01",
-      "path": "技术资料/结构参考/儿童乐园/摇木马与旋转木马图板复算/params.json",
+      "path": "source/室外游乐园/摇木马与旋转木马/图板复算/params.json",
       "bytes": 1038,
       "sha256": "a574c17dc1e8f54bec4bdb21e4e68d9b1b5f1ad09aa5119a3043e23a950e1802",
       "status": "摇木马与旋转木马尺寸、运动与结构区分参数 JSON（参考数据）",
@@ -2662,7 +2662,7 @@
     },
     {
       "id": "BASE-RCCAR-TRANSFORMING-TOY-REF-01",
-      "path": "技术资料/结构参考/玩具与游戏/遥控车与变形玩具结构.png",
+      "path": "source/玩具/遥控车与变形玩具/遥控车与变形玩具结构.png",
       "bytes": 134468,
       "sha256": "430afd953578c38afa0c90e12e208c5d643685dea3ac80aa47599f4e0e185782",
       "status": "遥控车与变形玩具结构/比例基准参考图（DeepSeek示意，非定稿美术）",
@@ -2670,7 +2670,7 @@
     },
     {
       "id": "BASE-RCCAR-TRANSFORMING-TOY-PARAMS-01",
-      "path": "技术资料/结构参考/玩具与游戏/遥控车与变形玩具/结构图板/params.json",
+      "path": "source/玩具/遥控车与变形玩具/结构图板/params.json",
       "bytes": 1164,
       "sha256": "61c32e925057eb39b1c5589e65be87eda8b3681efb49bfd976ab76c390639f48",
       "status": "遥控车与变形玩具尺寸、动作与变形约束参数 JSON（参考数据）",
