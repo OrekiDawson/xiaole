@@ -3,6 +3,24 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "AGE-KG01-CLASS-AXON",
+      "path": "source/小乐的幼儿园/小柜子和午睡床/幼儿园小乐班整体轴测.png",
+      "bytes": 2424730,
+      "sha256": "7198abbf7d44feece857d328ff15da02847fb57e6e68db4b99bc988d774db98c",
+      "status": "幼儿园正式固定素材",
+      "source": "source/小乐的幼儿园/小柜子和午睡床/小乐班轴测审阅.md",
+      "note": "图号 520。从南侧俯看小乐班同一单元，固定连廊、保育三间、活动室、24 床午睡室与种植小院。"
+    },
+    {
+      "id": "AGE-KG01-PLAY-STRUCTURE",
+      "path": "source/小乐的幼儿园/树荫下的大滑梯/幼儿园三平台组合游乐设施.png",
+      "bytes": 2806181,
+      "sha256": "2555a3037417cf111575598a5ebab1d751a0ba771902312a47d7f0baf8829e22",
+      "status": "幼儿园正式固定素材",
+      "source": "source/小乐的幼儿园/树荫下的大滑梯/三平台组合设施审阅.md",
+      "note": "图号 710。固定西中东三台、两种连桥、三条南向滑道，明确两侧登台开口、低钻爬通路和落地区。"
+    },
+    {
       "id": "AGE-SC02-PLAN",
       "path": "source/学习与校园/固定校园/高中教室/高中教室平面.svg",
       "bytes": 6823,
