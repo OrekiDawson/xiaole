@@ -1102,20 +1102,20 @@
     },
     {
       "id": "K01-AUTO-EMPTY-03",
-      "path": "摇摇车/汽车摇摇车空座-03.png",
+      "path": "source/摇摇车/汽车款生成记录/汽车摇摇车空座-03.png",
       "bytes": 4427185,
       "sha256": "7ac4a7f0adc589398206f1be236be955c187012f5323f7094821772502140376",
       "status": "投币面板修订双审通过的静态候选",
-      "source": "摇摇车/汽车摇摇车空座-02.png",
+      "source": "source/摇摇车/汽车款生成记录/汽车摇摇车空座-02.png",
       "note": "汽车空座，保留灰蓝坐垫、竖槽与扬声孔。"
     },
     {
       "id": "K01-AUTO-RIDE-02",
-      "path": "摇摇车/小乐坐汽车摇摇车-02.png",
+      "path": "source/摇摇车/汽车款生成记录/小乐坐汽车摇摇车-02.png",
       "bytes": 4694832,
       "sha256": "af080c20ccf46f5871c886654f5d033513e4c66591d4f0674fa6ff3cf8c27053",
       "status": "投币面板修订双审通过的静态候选",
-      "source": "摇摇车/小乐坐汽车摇摇车-01.png",
+      "source": "source/摇摇车/汽车款生成记录/小乐坐汽车摇摇车-01.png",
       "note": "汽车骑乘，保留角色、投币口与扬声孔。"
     },
     {
@@ -1237,7 +1237,7 @@
     },
     {
       "id": "R08-CAST-02",
-      "path": "角色原画/固定同学01-参考-02.png",
+      "path": "source/角色原画/固定同学01/固定同学01-参考-02.png",
       "bytes": 5552554,
       "sha256": "8aa25bcc401e8bffc144dcf67d5f0fc0180ce13c25a4dadc2eec02ee63847eae",
       "status": "双审通过的现行参考",
@@ -1246,7 +1246,7 @@
     },
     {
       "id": "R09-CAST-01",
-      "path": "角色原画/固定同学02-参考-01.png",
+      "path": "source/角色原画/固定同学02/固定同学02-参考-01.png",
       "bytes": 5441290,
       "sha256": "3a492f924f9f1081042105134dee67539b8545bb8f483d538d4492ba115fa19c",
       "status": "双审通过的现行参考",
@@ -1255,7 +1255,7 @@
     },
     {
       "id": "R09-CAST-PREVIEW-01",
-      "path": "角色原画/固定同学02-参考-01.webp",
+      "path": "source/角色原画/固定同学02/固定同学02-参考-01.webp",
       "bytes": 82530,
       "sha256": "fec84353ee24df791974af00ff45a4b54e262da98465c7555a5092178e243183",
       "status": "对应现行参考的浏览预览",
@@ -1579,7 +1579,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-01-ART",
-      "path": "学习与校园/广播体操-01-预备节-原画.png",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-01-预备节-原画.png",
       "bytes": 654497,
       "sha256": "2a92fe8ac5ad0cb910d08d1aa3f455aba1d5a97691b0a7087a912f2d30ece750",
       "status": "静态原画候选",
@@ -1588,7 +1588,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-01-BOARD",
-      "path": "学习与校园/广播体操-01-预备节-对照.webp",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-01-预备节-对照.webp",
       "bytes": 93568,
       "sha256": "1341614b4d08e8e7a6cd327f7f7f895257bcf4447afa6a2b01ef4d7a118265c7",
       "status": "节拍对照图板",
@@ -1597,7 +1597,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-02-ART",
-      "path": "学习与校园/广播体操-02-伸展运动-原画.png",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-02-伸展运动-原画.png",
       "bytes": 628731,
       "sha256": "a918299ba95207e8e57b7b9365ae61f922e7af083fcc4bc6dea8bdbcefe1a507",
       "status": "静态原画候选",
@@ -1606,7 +1606,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-02-BOARD",
-      "path": "学习与校园/广播体操-02-伸展运动-对照.webp",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-02-伸展运动-对照.webp",
       "bytes": 111510,
       "sha256": "c5aba25ececfd9817b844fa19ff08c5f2b8e0655eb02790e1850390d93651f99",
       "status": "节拍对照图板",
@@ -1615,7 +1615,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-03-ART",
-      "path": "学习与校园/广播体操-03-扩胸运动-原画.png",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-03-扩胸运动-原画.png",
       "bytes": 635342,
       "sha256": "40ea3278b65b6b0153c104cd37fa352ba7101825ea6b2c0446a45da355b2f70d",
       "status": "静态原画候选",
@@ -1624,7 +1624,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-03-BOARD",
-      "path": "学习与校园/广播体操-03-扩胸运动-对照.webp",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-03-扩胸运动-对照.webp",
       "bytes": 106594,
       "sha256": "dd6640be13fd63ff72ec660403875d76e3594477ee052239181f486a9866a8f5",
       "status": "节拍对照图板",
@@ -1633,7 +1633,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-04-ART",
-      "path": "学习与校园/广播体操-04-踢腿运动-原画.png",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-04-踢腿运动-原画.png",
       "bytes": 623934,
       "sha256": "23a492cf6a0c4f7fcd41c7c3c220ea8b77b1d8a4f7173c409a442d28f433a4e8",
       "status": "静态原画候选",
@@ -1642,7 +1642,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-04-BOARD",
-      "path": "学习与校园/广播体操-04-踢腿运动-对照.webp",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-04-踢腿运动-对照.webp",
       "bytes": 118514,
       "sha256": "1b9ee72ea52d641cb1533f9f1b637148039f92873e84113b484bc46fc340b4a2",
       "status": "节拍对照图板",
@@ -1651,7 +1651,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-05-ART",
-      "path": "学习与校园/广播体操-05-体侧运动-原画.png",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-05-体侧运动-原画.png",
       "bytes": 648197,
       "sha256": "38dd19ade8364b719048a044821c1c4facd3c5a80349a740d58e486222c8f958",
       "status": "静态原画候选",
@@ -1660,7 +1660,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-05-BOARD",
-      "path": "学习与校园/广播体操-05-体侧运动-对照.webp",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-05-体侧运动-对照.webp",
       "bytes": 100942,
       "sha256": "41faeda1d51d2a0b31a7139a08deeee1e53377187b7a726ac5ef7c0099cefb80",
       "status": "节拍对照图板",
@@ -1669,7 +1669,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-06-ART",
-      "path": "学习与校园/广播体操-06-体转运动-原画.png",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-06-体转运动-原画.png",
       "bytes": 601499,
       "sha256": "b33dfb4b07a70b9fe924c7843a123c4b3faab43b1fae682ba0d20ca532343f65",
       "status": "静态原画候选",
@@ -1678,7 +1678,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-06-BOARD",
-      "path": "学习与校园/广播体操-06-体转运动-对照.webp",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-06-体转运动-对照.webp",
       "bytes": 122096,
       "sha256": "dc7132143243ab90b268c809eae47d948d5d0c73f0b49804bffeef7e79309226",
       "status": "节拍对照图板",
@@ -1687,7 +1687,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-07-ART",
-      "path": "学习与校园/广播体操-07-腹背运动-原画.png",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-07-腹背运动-原画.png",
       "bytes": 594983,
       "sha256": "3420977d0aa079119e9f8bb2a898b602e51a8ca8519b8b60dc4c8a4d6e9bb799",
       "status": "静态原画候选",
@@ -1696,7 +1696,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-07-BOARD",
-      "path": "学习与校园/广播体操-07-腹背运动-对照.webp",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-07-腹背运动-对照.webp",
       "bytes": 94186,
       "sha256": "d854762d383166c173a2def5e4a8497aeca1f125d53c2ef69dfe9108c2b993b2",
       "status": "节拍对照图板",
@@ -1705,7 +1705,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-08-ART",
-      "path": "学习与校园/广播体操-08-跳跃运动-原画.png",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-08-跳跃运动-原画.png",
       "bytes": 627311,
       "sha256": "dd8943716e8c18eaa1caf94d1200c308a86309572afb2e812eaec97753e1b63b",
       "status": "静态原画候选",
@@ -1714,7 +1714,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-08-BOARD",
-      "path": "学习与校园/广播体操-08-跳跃运动-对照.webp",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-08-跳跃运动-对照.webp",
       "bytes": 134270,
       "sha256": "370832e100efac3e1045a7abd37c5a3fdcf01c45481e4e13dbaf26edfd4d291f",
       "status": "节拍对照图板",
@@ -1723,7 +1723,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-09-ART",
-      "path": "学习与校园/广播体操-09-整理运动-原画.png",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-09-整理运动-原画.png",
       "bytes": 600971,
       "sha256": "d2805f4a89f83919f90ba824cf0415f47f77470c52017af5423889be1fe80cca",
       "status": "静态原画候选",
@@ -1732,7 +1732,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-09-BOARD",
-      "path": "学习与校园/广播体操-09-整理运动-对照.webp",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操-09-整理运动-对照.webp",
       "bytes": 141008,
       "sha256": "14675875e305a1b685099f5222082bde2634b303bdb7ba014ff32fb15e9a83c2",
       "status": "节拍对照图板",
@@ -1741,7 +1741,7 @@
     },
     {
       "id": "SCHOOL-EXERCISES-POSE-INDEX",
-      "path": "学习与校园/广播体操关键姿势/节拍索引.json",
+      "path": "source/学习与校园/广播体操姿势工程/广播体操关键姿势/节拍索引.json",
       "bytes": 23742,
       "sha256": "56059f8d15aab97bf0fdee4754e2859451711650e08f3d3f7f5b3868b8a9798f",
       "status": "57 张透明关键姿势索引",
@@ -1784,7 +1784,7 @@
     },
     {
       "id": "PET-PROP-LOW-BED-01",
-      "path": "布丁和曲奇/浅口猫窝.png",
+      "path": "source/布丁和曲奇/猫窝与星星毛毯/浅口猫窝.png",
       "bytes": 303880,
       "sha256": "3f89ad8c8b8238e50801467fe44b579ae11eccfd6668d827653a920d7223c088",
       "status": "透明生活道具候选",
@@ -1794,7 +1794,7 @@
     },
     {
       "id": "PET-PROP-STAR-BLANKET-01",
-      "path": "布丁和曲奇/星星毛毯.png",
+      "path": "source/布丁和曲奇/猫窝与星星毛毯/星星毛毯.png",
       "bytes": 343165,
       "sha256": "9842bcb0e93d71430d71d88e8d538d1b4b8d4590a07c398199062b9d935a082a",
       "status": "透明生活道具候选",
@@ -1965,8 +1965,8 @@
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
-        "prompt_file": "玩具/毛绒玩具/plush-whale-prompt.txt",
-        "record_file": "玩具/毛绒玩具/xiaojingtong-plush-whale-idle-01.json"
+        "prompt_file": "source/毛绒玩具/抱鲸鱼原画与动作/plush-whale-prompt.txt",
+        "record_file": "source/毛绒玩具/抱鲸鱼原画与动作/xiaojingtong-plush-whale-idle-01.json"
       }
     },
     {
@@ -2856,7 +2856,7 @@
     },
     {
       "id": "CAND-KIDDIERIDE-CAR-RIDING-01",
-      "path": "摇摇车/小乐坐汽车摇摇车-01.png",
+      "path": "source/摇摇车/汽车款生成记录/小乐坐汽车摇摇车-01.png",
       "bytes": 5383521,
       "sha256": "dc044f1a3cbda6735718e9face0dac4d88299491cfdf794f07e058b4cb26fe6a",
       "status": "经典卡通汽车摇摇车骑乘静态候选（待用户确认；非分层/非动画验收）",
@@ -2864,7 +2864,7 @@
     },
     {
       "id": "CAND-KIDDIERIDE-CAR-EMPTY-01",
-      "path": "摇摇车/汽车款空车-暖红坐垫01.png",
+      "path": "source/摇摇车/汽车款生成记录/汽车款空车-暖红坐垫01.png",
       "bytes": 5303170,
       "sha256": "5e7cf162ab7d905be226fd70ffaae750a4cff6adc5c22fdfa0d7e8b07d2927df",
       "status": "经典卡通汽车摇摇车空车静态候选（暖红坐垫对照稿；无人物无鲸鱼）",
@@ -2872,7 +2872,7 @@
     },
     {
       "id": "CAND-KIDDIERIDE-CAR-EMPTY-02",
-      "path": "摇摇车/汽车摇摇车空座-02.png",
+      "path": "source/摇摇车/汽车款生成记录/汽车摇摇车空座-02.png",
       "bytes": 5141661,
       "sha256": "21135b70663eb20e6b6b9f8f0eee6798a587552f77074a073174e6d15d96a971",
       "status": "经典卡通汽车摇摇车空车静态展示候选（蓝色坐垫统一版；无人物无鲸鱼；待用户确认，非定稿）",
@@ -2888,17 +2888,17 @@
     },
     {
       "id": "CAND-STANDARD-TURNAROUND-03",
-      "path": "角色原画/小乐全身四视角候选-03.png",
+      "path": "source/角色原画/全身四视角/小乐全身四视角候选-03.png",
       "bytes": 5192911,
       "sha256": "09609ba51356545f4d753356a1b189a77b4fb02083267202f53ec493e4e3179b",
       "status": "素衣赤足全身四视角静态参考候选，已实看",
-      "source": "角色原画/全身四视角参考.md",
-      "generation_record": "角色原画/小乐全身四视角候选-03-生成记录.json",
+      "source": "source/角色原画/全身四视角/全身四视角参考.md",
+      "generation_record": "source/角色原画/全身四视角/小乐全身四视角候选-03-生成记录.json",
       "note": "2048×2048，Seedream 四格同画风，按正面、侧面、背面及四分之三前视阅读。台式机原正站候选及校服视角用于体态对照。02 回图和原始生成记录已保存在角色与体态归档，原有 AI 生成标识保留。"
     },
     {
       "id": "CAND-STANDARD-BODY-01",
-      "path": "角色原画/小乐自然正站候选-01.png",
+      "path": "source/角色原画/自然站姿/小乐自然正站候选-01.png",
       "bytes": 5202473,
       "sha256": "ecca8cd4fd14b1566c000e2e5b2df4a779b345a5e642cae4b71013765bc3a568",
       "status": "标准全身比例正站候选；已实看，待用户确认",
@@ -2924,7 +2924,7 @@
     },
     {
       "id": "PLUSH-BEAR-01",
-      "path": "玩具/毛绒玩具/小熊原画01.png",
+      "path": "source/毛绒玩具/小熊/小熊原画01.png",
       "bytes": 6080497,
       "sha256": "29be217e661de9e926a8bb9d4ae8abd9d5a8c9671dea725f0a3da0beb75131b5",
       "status": "毛绒玩具首批独立静态原画候选（待用户确认）",
@@ -2932,7 +2932,7 @@
     },
     {
       "id": "PLUSH-BUNNY-01",
-      "path": "玩具/毛绒玩具/垂耳兔原画01.png",
+      "path": "source/毛绒玩具/垂耳兔/垂耳兔原画01.png",
       "bytes": 5553154,
       "sha256": "49714395becf32e0d0eb9f060edb2f32e5c7a8c9b084e478af79afd1bac5d709",
       "status": "毛绒玩具首批独立静态原画候选（待用户确认）",
@@ -3052,7 +3052,7 @@
     },
     {
       "id": "PROP-GLOCKENSPIEL-02",
-      "path": "玩具/音乐玩具/彩虹八音琴-02b.png",
+      "path": "source/玩具/音乐玩具/彩虹八音琴/彩虹八音琴-02b.png",
       "bytes": 5962528,
       "sha256": "322e8fd19e59647ec70574c8b9908ca5b20270c29e3f58d09567e45905264234",
       "status": "用户附件对齐竖式八音琴首轮候选（DeepSeek+dsh-2独立实看通过：8板彩虹上短下长/16圆木钉/两槌各一红头成立；顶梁小圆孔可选观察非阻断；待用户确认，旧横式层/预演历史）",

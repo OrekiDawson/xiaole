@@ -16,7 +16,7 @@
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
       },
       {
-        "repo_path": "角色原画/固定同学01-参考-02.png",
+        "repo_path": "source/角色原画/固定同学01/固定同学01-参考-02.png",
         "role": "cast",
         "sha256": "8aa25bcc401e8bffc144dcf67d5f0fc0180ce13c25a4dadc2eec02ee63847eae"
       },
@@ -72,7 +72,7 @@
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
       },
       {
-        "repo_path": "角色原画/固定同学01-参考-02.png",
+        "repo_path": "source/角色原画/固定同学01/固定同学01-参考-02.png",
         "role": "cast",
         "sha256": "8aa25bcc401e8bffc144dcf67d5f0fc0180ce13c25a4dadc2eec02ee63847eae"
       },
