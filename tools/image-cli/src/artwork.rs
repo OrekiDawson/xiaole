@@ -61,6 +61,8 @@ struct Asset {
     id: String,
     path: PathBuf,
     sha256: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    age_stages: Vec<String>,
     #[serde(default)]
     status: String,
     #[serde(default, skip_serializing_if = "String::is_empty")]
@@ -585,7 +587,7 @@ pub fn prepare(
             .all(|reference| seen.insert(&reference.digest)),
         "参考图内容重复。"
     );
-    if character && !designing && (!stages.is_empty() || templates.legacy) {
+    if let Some(project) = project.filter(|_| character && !designing && (!stages.is_empty() || templates.legacy)) {
         let implicit_main = templates.legacy.then_some("primary-upper");
         let stage_ids: Vec<_> = stages
             .iter()
@@ -595,8 +597,7 @@ pub fn prepare(
         if let Some((path, target)) =
             edit_target.zip(references.iter().find(|ref_| ref_.record["role"] == "edit"))
         {
-            let legacy_identity_sha = project.map(|config| config.identity_sha256.as_str());
-            ensure_edit_stages(path, &target.digest, &stage_ids, legacy_identity_sha)?;
+            ensure_edit_stages(root, project, path, &target.digest, &stage_ids)?;
         }
     }
     let character_conditions = stages
@@ -631,37 +632,48 @@ pub fn prepare(
 }
 
 fn ensure_edit_stages(
+    root: &Path,
+    project: &Project,
     path: &Path,
     digest: &str,
     stages: &[&str],
-    legacy_identity_sha: Option<&str>,
 ) -> Result<()> {
-    let Some(record) = fs::read(path.with_extension("json"))
+    let record = fs::read(path.with_extension("json"))
         .ok()
         .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
-        .filter(|record| record["output"]["sha256"].as_str() == Some(digest))
-    else {
-        return Ok(());
-    };
-    let matches = if let Some(previous) = record["age_stages"].as_array() {
-        previous.len() == stages.len()
-            && previous
-                .iter()
-                .zip(stages)
-                .all(|(old, new)| old.as_str() == Some(*new))
-    } else if legacy_identity_sha.is_some_and(|sha| {
-        record["references"].as_array().is_some_and(|references| {
-            references
-                .iter()
-                .any(|reference| reference["role"] == "identity" && reference["sha256"] == sha)
-        })
-    }) {
-        stages == ["primary-upper"]
-    } else {
-        true
-    };
+        .filter(|record| record["output"]["sha256"].as_str() == Some(digest));
+    let receipt_matches = record.is_none_or(|record| {
+        if let Some(previous) = record["age_stages"].as_array() {
+            previous.len() == stages.len()
+                && previous
+                    .iter()
+                    .zip(stages)
+                    .all(|(old, new)| old.as_str() == Some(*new))
+        } else if record["references"].as_array().is_some_and(|references| {
+            references.iter().any(|reference| {
+                reference["role"] == "identity" && reference["sha256"] == project.identity_sha256
+            })
+        }) {
+            stages == ["primary-upper"]
+        } else {
+            true
+        }
+    });
+    let manifest: Manifest = serde_json::from_slice(&fs::read(root.join(&project.asset_manifest))?)
+        .context("无法核对编辑底稿的美术资产清单。")?;
+    let registry_matches = manifest
+        .assets
+        .iter()
+        .filter(|asset| asset.sha256 == digest && !asset.age_stages.is_empty())
+        .all(|asset| {
+            asset.age_stages.len() == stages.len()
+                && asset.age_stages.iter().zip(stages).all(|(old, new)| old.as_str() == *new)
+        });
+    let identity_matches = project
+        .identity_stage(digest)?
+        .is_none_or(|identity| stages == [identity]);
     ensure!(
-        matches,
+        receipt_matches && registry_matches && identity_matches,
         "精修任务的角色阶段须与编辑底稿一致；另行设计需使用明确的初始角色设计任务。"
     );
     Ok(())

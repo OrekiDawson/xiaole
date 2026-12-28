@@ -4,6 +4,7 @@
   "assets": [
     {
       "id": "AGE-KG01-BLOCK-STORY",
+      "age_stages": ["preschool"],
       "path": "小乐的过去和未来/幼儿园/学龄前小乐在班里搭积木.png",
       "bytes": 5591708,
       "sha256": "4264400d900f0cd07ed4f37ca749fd21db2bff3098ea40ebbf461f5746b9ed11",
@@ -100,6 +101,15 @@
       "status": "高中固定教室结构参考",
       "source": "source/学习与校园/固定校园/高中教室/制作与取景.md",
       "note": "图号 2923。同一空间的前后及两侧机位、晚自习和灯位组合参考。蜂巢 thzg9v。"
+    },
+    {
+      "id": "T08-HAND-SPUN-TOP-STORY",
+      "path": "玩具/小乐在地面玩手捻陀螺.png",
+      "bytes": 5773729,
+      "sha256": "3293b99445ef3a4285c67515acdf32f03b501f78ac2846b73bbd73d7be85fd00",
+      "status": "正式插画，同版独立双审通过",
+      "source": "source/玩具/小乐在地面玩手捻陀螺/制作与审阅.md",
+      "note": "图号 760。方舟 Seedream 原创，GPT Image 2 精修陀螺与投影并局部合成。蜂巢 t08gmi。"
     },
     {
       "id": "WT083-CUBE-STORY-01",

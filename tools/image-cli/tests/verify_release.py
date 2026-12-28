@@ -72,6 +72,14 @@ def verify_age_stages(baseline, cwd, repo, portrait, props):
     junior = [*base, "--age-stage", "junior-high", "--creation", "character-design", "--reference", "design=pose.png"]
     assert "学习用具按初中课程" not in run(junior, cwd)
     assert "学习用具按初中课程" in run([*junior, "--activity", "study"], cwd)
+    for stage_name, routine in [("preschool", "世界真美好"), ("primary-upper", "七彩阳光"),
+                                ("junior-high", "放飞理想")]:
+        options = ["--creation", "character-design", "--reference", "design=pose.png"] if stage_name == "junior-high" else []
+        (cwd / "gymnastics-pose.png").write_bytes(PNG + b"gymnastics-pose")
+        preview = run([*base, "--age-stage", stage_name, *options, "--activity", "gymnastics",
+                       "--reference", "pose=gymnastics-pose.png"], cwd)
+        assert routine in preview
+        assert all(other not in preview for other in ("世界真美好", "七彩阳光", "放飞理想") if other != routine)
     template = repo / "tools/image-cli/prompts/age-stages/adult.txt"
     original = template.read_text(encoding="utf-8")
     template.write_text(original + "\n外部模板即时更新校验。", encoding="utf-8")
@@ -82,6 +90,16 @@ def verify_age_stages(baseline, cwd, repo, portrait, props):
     data = json.loads(initial)
     fixture = PNG + b"adult-identity"
     (repo / "adult-test.png").write_bytes(fixture)
+    formal = repo / "小乐的过去和未来/幼儿园/学龄前小乐在班里搭积木.png"
+    duplicate = cwd / "moved-edit-target.png"
+    shutil.copyfile(formal, duplicate)
+    for source in (formal, duplicate):
+        assert not source.with_suffix(".json").exists()
+        edit = [*baseline, "--print-prompt", "refine", "--scope", "character", "--scene", "ordinary",
+                "--prompt", "task.txt", "--name", "known-stage-edit", "--provider", "first",
+                "--model", "detail", "--reference", f"edit={source}"]
+        assert "精修任务的角色阶段须与编辑底稿一致" in run(edit, cwd, success=False)
+        assert "主体角色阶段：学龄前时期" in run([*edit, "--age-stage", "preschool"], cwd)
     data["age_stages"]["adult"]["identity"] = {
         "path": "adult-test.png", "sha256": sha256(fixture).hexdigest(), "asset_id": "TEST-ADULT", "accepted": False}
     config.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
@@ -954,6 +972,7 @@ def main():
                      "docs/广播体操.md", "docs/数字娱乐.md", "衣柜/README.md", "docs/校园衣柜.md", "美术资产清单.json",
                      "tools/image-cli/project.json", "tools/image-cli/wardrobe.json",
                      "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
+                     "小乐的过去和未来/幼儿园/学龄前小乐在班里搭积木.png",
                      "source/衣柜/校园校服/校园校服款式-02.png", "角色原画/小乐全身正式原画.png", "source/衣柜/松针绿冬装/松针绿冬装-04.png"]:
             target = repo / file
             target.parent.mkdir(parents=True, exist_ok=True)

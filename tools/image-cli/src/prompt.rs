@@ -254,6 +254,22 @@ pub struct Project {
     age_stages: HashMap<String, AgeStage>,
 }
 
+impl Project {
+    pub fn identity_stage(&self, digest: &str) -> Result<Option<&str>> {
+        let mut matches = self.age_stages.iter().filter_map(|(id, stage)| {
+            stage
+                .identity
+                .iter()
+                .chain(stage.identity_views.values())
+                .any(|identity| identity.accepted && identity.sha256 == digest)
+                .then_some(id.as_str())
+        });
+        let result = matches.next();
+        ensure!(matches.next().is_none(), "同一张正式身份图不能登记到多个阶段。");
+        Ok(result)
+    }
+}
+
 pub struct Templates {
     sections: HashMap<String, String>,
     standalone_prefix: String,
