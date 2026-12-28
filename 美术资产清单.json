@@ -1974,7 +1974,7 @@
     },
     {
       "id": "RIDE-D2-R2-01",
-      "path": "source/摇摇车/鲸鱼款结构参考/kiddie-ride-d2-structure-r2.svg",
+      "path": "source/摇摇车/鲸鱼款结构参考/鲸鱼摇摇车底盘结构图.svg",
       "bytes": 47459,
       "sha256": "e664f9ef2843410a010f96b59b3a02cf2572467cdf6ec3ed5a492e14d7c7bffe",
       "status": "示意结构基准（通过两位DeepSeek示意审阅；非制造图、非实物/安全验收）",
@@ -1982,7 +1982,7 @@
     },
     {
       "id": "RIDE-D2-R2-REVIEW-PNG",
-      "path": "source/摇摇车/鲸鱼款结构参考/kiddie-ride-d2-structure-r2.png",
+      "path": "source/摇摇车/鲸鱼款结构参考/鲸鱼摇摇车底盘结构图.png",
       "bytes": 239532,
       "sha256": "ad20d79c52233a2789c808e511b59cc50ae055c237b71a86e59252d7f23cd6a4",
       "status": "R2 的渲染审阅预览（派生文件，非结构源）",
