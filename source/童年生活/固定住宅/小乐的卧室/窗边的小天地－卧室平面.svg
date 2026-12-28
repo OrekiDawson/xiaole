@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="720" viewBox="0 0 940 720" role="img" aria-labelledby="title description">
+  <title id="title">窗边的小天地 · 卧室平面</title>
+  <desc id="description">小乐的卧室，北窗书桌、南门与奖状墙、西面收纳、东面半高床。按参考样本尺寸保留向西滑道断面与末端净空。</desc>
+  <defs>
+    <style>
+      @font-face {font-family: MiSans; src: local("MiSans Regular"),local("MiSans-Regular"),local("MiSans")}
+      text {font:15px MiSans,sans-serif;fill:#35423b}
+      .title {font-size:30px;font-weight:600}
+      .subtitle {font-size:17px;fill:#5b6a62}
+      .small {font-size:13px}
+      .muted {fill:#64716a}
+      .center {text-anchor:middle;dominant-baseline:central}
+      .wall {fill:none;stroke:#4c5d53;stroke-width:13;stroke-linecap:square}
+      .join {fill:none;stroke:#6e7972;stroke-width:1.4}
+      .furniture {fill:#e5c79d;stroke:#9a7650;stroke-width:1.5}
+      .reserve {fill:#eaf1e8;stroke:#6e9582;stroke-width:1.5;stroke-dasharray:7 4}
+    </style>
+    <marker id="tip" viewBox="0 0 8 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 7 5 1 9" fill="none" stroke="#647b6b" stroke-width="1.2"/></marker>
+  </defs>
+  <rect width="940" height="720" fill="#fbf8ef"/>
+  <text x="64" y="56" class="title">窗边的小天地</text>
+  <text x="66" y="88" class="subtitle">小乐卧室平面与半高床留位</text>
+  <path class="join" d="M110 125v11m0-6h432m0-5v11M72 150h11m-5 0v426m-6 0h11"/>
+  <rect x="286" y="118" width="80" height="24" fill="#fbf8ef"/>
+  <text x="326" y="129" class="center small">3.60 m</text>
+  <rect x="48" y="347" width="56" height="25" fill="#fbf8ef"/>
+  <text x="76" y="359" class="center small">3.55 m</text>
+
+  <g id="room" transform="translate(110 150)">
+    <rect width="432" height="426" fill="#f2e7d2"/>
+    <circle id="landing" class="reserve" cx="135.72" cy="230.4" r="120"/>
+    <path id="door-swing" d="M14.4 426V324A102 102 0 0 1 116.4 426Z" fill="#f8efe3" fill-opacity=".78" stroke="#a78767" stroke-width="1.3"/>
+    <path d="M14.4 426V324" stroke="#9b7652" stroke-width="3"/>
+    <path d="M137 406Q167 366 225 340" fill="none" stroke="#647b6b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#tip)"/>
+    <rect class="furniture" id="wardrobe" x="4.8" y="13.2" width="66" height="88.8" rx="3"/>
+    <path d="M37.8 13.2v88.8" stroke="#af916f"/><path d="M32 52v16m12-16v16" stroke="#8d6b50" stroke-width="1.6"/>
+    <text x="38" y="75" class="center small">衣柜</text>
+    <rect class="furniture" id="desk" x="104.4" y="24" width="133.2" height="58.8" rx="4"/>
+    <rect x="110" y="40" width="43" height="25" rx="3" fill="#f8f1dc" stroke="#ba9e78"/><path d="M132 41v23" stroke="#c0ab84"/>
+    <text x="181" y="53" class="center small">书桌</text>
+    <rect id="chair" x="192" y="77" width="38.4" height="37.2" rx="7" fill="#d6e2c7" stroke="#829174" stroke-width="1.5"/>
+    <path d="M199 108h24" stroke="#899679"/>
+    <rect class="furniture" id="shelf" x="147.6" y="398.4" width="78" height="25.2" rx="3"/>
+    <path d="M158 402v17m18-17v17m17-17v17m18-17v17" stroke="#b08b67"/>
+    <text x="187" y="385" class="center small">低书架</text>
+
+    <rect id="bed" class="furniture" x="312.12" y="117.6" width="119.88" height="251.16" rx="5"/>
+    <rect x="318.6" y="122.8" width="106.5" height="240" rx="6" fill="#aebfc7" stroke="#819da7" stroke-width="1.3"/>
+    <rect x="331" y="134" width="81.5" height="29.5" rx="7" fill="#f5ead2" stroke="#c1aa88" stroke-width="1.2"/>
+    <path d="M320 176h104v180H320Z" fill="#c5d3d7"/>
+    <text x="371" y="211" class="center">半高床</text>
+    <text x="372" y="238" class="center small">床头朝北</text>
+    <rect id="slide" x="135.72" y="207" width="176.4" height="46.8" rx="4" fill="#eee0b9" stroke="#a98c54" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <path d="M291 230.4H157" fill="none" stroke="#647b6b" stroke-width="1.7" marker-end="url(#tip)"/>
+    <text x="210" y="218" class="center small">滑道向西</text>
+    <text x="135.72" y="275" class="center small">落点周围 1 m</text>
+    <text x="135.72" y="297" class="center small muted">保留净空</text>
+    <rect id="ladder" x="286.8" y="316.8" width="25.32" height="48" rx="3" fill="#d4b591" stroke="#947651" stroke-width="1.5"/>
+    <path d="M292 322v36m7-36v36m7-36v36" stroke="#8e6e4f" stroke-width="1.5"/>
+    <rect id="ladder-approach" x="222" y="326.4" width="64.8" height="39.6" rx="3" fill="none" stroke="#779182" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="255" y="346" class="center small">床梯前</text>
+
+    <path class="wall" d="M-6.5 -6.5H69.1M230.9 -6.5H438.5V432.5H122.9M-6.5 -6.5V432.5H7.9"/>
+    <path d="M75.6 -10.5H224.4m-148.8 8h148.8" stroke="#91b7bc" stroke-width="2.6"/>
+    <path d="M152 -2v14" stroke="#6f99a2" stroke-width="2"/>
+    <path d="M151 429h70" stroke="#ac7561" stroke-width="4"/>
+    <text x="187" y="454" class="center small">南墙奖状</text>
+    <text x="62" y="454" class="center small">内过道</text>
+  </g>
+  <path d="M594 176v-41l-6 10m6-10 6 10" fill="none" stroke="#58685f" stroke-width="1.7"/>
+  <text x="594" y="120" class="center">北</text>
+
+  <text x="629" y="166" class="subtitle">沿全屋平面</text>
+  <text x="629" y="195">书桌在北窗下</text>
+  <text x="629" y="221">卧室门通南侧内过道</text>
+  <text x="629" y="247">奖状在南墙，保留上二下一</text>
+  <text x="629" y="273">衣柜靠西，向北收拢</text>
+  <path d="M629 302h239" stroke="#d3c4ab"/>
+  <text x="629" y="339" class="subtitle">留给半高床</text>
+  <text x="629" y="368">床身取 2.093 × 0.999 m</text>
+  <text x="629" y="394">滑道占位 1.47 × 0.39 m</text>
+  <text x="629" y="420">床梯在滑道南侧</text>
+  <text x="629" y="446">梯前可经南侧过道到达</text>
+  <text x="629" y="484" class="small muted">1.47 m 为保守平面占位。</text>
+  <text x="629" y="506" class="small muted">装配后滑道投影及落点待实核。</text>
+  <text x="629" y="528" class="small muted">使用条件由床体参考另行确认。</text>
+  <path d="M110 640h120M110 634v12m60-12v12m60-12v12" stroke="#56675e" stroke-width="1.3"/>
+  <text x="170" y="665" class="center small">比例尺 · 1 m</text>
+</svg>
