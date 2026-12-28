@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="860" viewBox="0 0 260 430" role="img" aria-labelledby="title desc">
+  <title id="title">泡泡航线</title>
+  <desc id="desc">蓝色航线从左下出发，绕过灰岩抵达金色泡泡。剩余三步。</desc>
+  <defs>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#82c1c9"/><stop offset="1" stop-color="#b9e0dc"/></linearGradient>
+    <radialGradient id="gold" cx=".35" cy=".3" r=".73"><stop stop-color="#fff1a5"/><stop offset=".67" stop-color="#f8c452"/><stop offset="1" stop-color="#e49a2a"/></radialGradient>
+  </defs>
+  <path fill="url(#water)" d="M0 0h260v430H0z"/>
+  <g text-anchor="middle" fill="#285363" font-family="Microsoft YaHei, sans-serif" font-weight="700">
+    <text x="130" y="63" font-size="25">泡泡航线</text>
+    <text x="159" y="384" font-size="20">还剩 3 步</text>
+  </g>
+  <g fill="#e1f1eb" fill-opacity=".78" stroke="#f3f9ed" stroke-width="2">
+    <circle cx="34" cy="105" r="13"/>
+    <circle cx="82" cy="105" r="13"/>
+    <circle cx="130" cy="105" r="13"/>
+    <circle cx="178" cy="105" r="13"/>
+    <circle cx="226" cy="105" r="13"/>
+    <circle cx="34" cy="168" r="13"/>
+    <circle cx="82" cy="168" r="13"/>
+    <circle cx="130" cy="168" r="13"/>
+    <circle cx="178" cy="168" r="13"/>
+    <circle cx="226" cy="168" r="13"/>
+    <circle cx="34" cy="230" r="13"/>
+    <circle cx="82" cy="230" r="13"/>
+    <circle cx="130" cy="230" r="13"/>
+    <circle cx="178" cy="230" r="13"/>
+    <circle cx="226" cy="230" r="13"/>
+    <circle cx="34" cy="292" r="13"/>
+    <circle cx="82" cy="292" r="13"/>
+    <circle cx="130" cy="292" r="13"/>
+    <circle cx="178" cy="292" r="13"/>
+    <circle cx="226" cy="292" r="13"/>
+    <circle cx="34" cy="342" r="13"/>
+    <circle cx="82" cy="342" r="13"/>
+    <circle cx="130" cy="342" r="13"/>
+    <circle cx="178" cy="342" r="13"/>
+    <circle cx="226" cy="342" r="13"/>
+  </g>
+  <circle cx="226" cy="168" r="18" fill="url(#gold)" stroke="#fff0a7" stroke-width="3"/>
+  <path d="M217 162q2-5 7-5" fill="none" stroke="#fff9d1" stroke-width="3" stroke-linecap="round"/>
+  <path d="M163 228l9-12 14 1 8 9-5 13-13 6-11-7zM67 166l9-12 14 1 8 9-5 13-13 6-11-7z" fill="#899298" stroke="#6f7c83" stroke-width="2"/>
+  <path d="M166 227l6-9 12 1-8 6zM70 165l6-9 12 1-8 6z" fill="#bbc3c3"/>
+  <path d="M34 342V300Q34 292 42 292H178" fill="none" stroke="#eaf7f0" stroke-width="16" stroke-linecap="round"/>
+  <path d="M34 342V300Q34 292 42 292H178" fill="none" stroke="#3282ae" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="34" cy="342" r="15" fill="#51a5cb" stroke="#ddf5f4" stroke-width="3"/>
+  <circle cx="178" cy="292" r="12" fill="#4ea5c5" stroke="#f6fff7" stroke-width="3"/>
+  <circle cx="226" cy="292" r="16" fill="none" stroke="#397e9e" stroke-width="3" stroke-dasharray="4 5"/>
+  <g fill="#3282ae"><circle cx="140" cy="406" r="5"/><circle cx="159" cy="406" r="5"/><circle cx="178" cy="406" r="5"/></g>
+</svg>
