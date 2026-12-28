@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 768 744" role="img" aria-labelledby="title desc">
+<style>
+  @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"), local("MiSans"); font-weight: 400; }
+  @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"), local("MiSans Medium"); font-weight: 500; }
+</style>
   <title id="title">S21 小乐的教室平面</title>
   <desc id="desc">教学楼二楼 S21 教室。图上为东，学生朝东看黑板。北墙四组外窗，南墙前后两门通外廊，西墙设黑板报与储物柜。五排六列，每排三组双人同桌，共三十个学生座位，另设讲桌。</desc>
   <defs>
@@ -15,8 +19,8 @@
     </g>
   </defs>
   <rect width="768" height="744" fill="#fbf8f1"/>
-  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#25373d">
-    <text x="352" y="40" text-anchor="middle" font-size="23" font-weight="bold">S21 小乐的教室平面</text>
+  <g font-family="MiSans Diagram" font-weight="400" style="font-synthesis:none" font-size="15" fill="#25373d">
+    <text x="352" y="40" text-anchor="middle" font-size="24" font-weight="500">S21 小乐的教室平面</text>
     <text x="352" y="78" text-anchor="middle">东侧前墙 · 国旗居中</text>
     <g aria-label="方向：上东、左北、右南、下西" text-anchor="middle" font-size="12">
       <path d="M668 34v31m-16-15h32m-29-4-4 4 4 4" fill="none" stroke="#536a65" stroke-width="1.5"/>
