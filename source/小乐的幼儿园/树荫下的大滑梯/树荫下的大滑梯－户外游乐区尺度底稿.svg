@@ -1,58 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="884" height="447" viewBox="0 0 884 447" role="img" aria-labelledby="title desc">
-  <title id="title">树荫下的大滑梯 · 户外游乐区尺度底稿</title>
-  <desc id="desc">共享游戏场 49 × 18 米，北接三处班级小院，中央组合游乐区缓冲铺装 18 × 13 米。双平台东西相连、两条滑道朝南。西高差小的宽阶，东为低难度攀爬。场外西北和东南为看护位，滑道出口与跑跳场及东西外围步道分开。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1275" height="650" viewBox="0 0 1275 650" role="img" aria-labelledby="title desc">
+  <title id="title">树荫下的大滑梯 · 户外游乐区尺度底稿</title><desc id="desc">在同一全园坐标中放大南侧共享游戏场。中央三平台以连桥连接，分别向南滑出。独立活动、骑行、步行、看护和沙水自然活动分区。</desc>
   <style>
     @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"), local("MiSans"); font-weight: 400; }
     @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"), local("MiSans Medium"); font-weight: 500; }
-    text { font-family: "MiSans Diagram"; font-weight: 400; font-synthesis: none; fill: #293a37; text-anchor: middle; font-size: 13px }
-    .note { font-size: 11px }
-    .caption { font-size: 15px; font-weight: 500 }
-    .edge { fill: #f2d5a5; stroke: #705945; stroke-width: 1.4 }
-    .line { fill: none; stroke: #71553e; stroke-width: 1.4 }
-    .route { fill: none; stroke: #665480; stroke-width: 1.8; stroke-dasharray: 5 4; marker-end: url(#arrow) }
+    text { font-family: "MiSans Diagram"; font-synthesis: none; font-size: 14px; font-weight: 400; fill: #394c45; text-anchor: middle; dominant-baseline: central; }
+    .note { font-size: 11px; } .tiny { font-size: 10px; } .title { font-size: 26px; font-weight: 500; } .head { font-size: 15px; font-weight: 500; }
   </style>
-  <defs>
-    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#665480"/></marker>
-    <g id="teacher"><circle r="5" fill="#557679"/><path d="M-5 9h10" stroke="#557679" stroke-width="2"/></g>
-    <g id="drain"><path d="M-6 0h12m-9-3v6m3-6v6m3-6v6" stroke="#63878c" fill="none"/></g>
-  </defs>
-  <rect width="884" height="447" fill="#faf7ef"/>
-  <text x="394" y="34" style="font-size:23px;font-weight:500">树荫下的大滑梯 · 户外游乐区尺度底稿</text>
-  <text x="394" y="61">接全园总平面南侧 · 图上为北 · 共享游戏场 49 × 18 米</text>
-  <!-- 坐标沿用总平面，南侧区域上移 444 个图面单位。 -->
-  <g transform="translate(0 -444)">
-    <rect x="100" y="532" width="588" height="216" rx="13" fill="#e9dcc0" stroke="#8b7b61"/>
-    <rect x="112" y="562" width="150" height="156" rx="26" fill="#ccdeb4"/>
-    <rect x="286" y="562" width="216" height="156" rx="14" fill="#e3c4a6" stroke="#9e7959" stroke-dasharray="6 3"/>
-    <rect x="526" y="562" width="150" height="156" rx="14" fill="#d6dfb6"/>
-    <path d="M164 521v26h159 M324 520v27h169 M492 520v27h158v9 M147 733h487" class="route"/>
-    <path d="M271 552v170 M515 725V553" class="route"/>
-    <text class="note" x="164" y="518">西小院</text><text class="note" x="324" y="518">中小院</text><text class="note" x="492" y="518">东小院</text>
-    <text class="caption" x="187" y="631">跑跳草地</text><text class="note" x="187" y="651">与滑道分离</text>
-    <rect x="543" y="585" width="44" height="54" rx="7" fill="#e5d2a5" stroke="#96805b"/>
-    <path d="M611 586h43m-43 7h43m-43 7h43" stroke="#8e9b68" stroke-width="2"/>
-    <text x="602" y="665" class="caption">沙水与种植</text><text class="note" x="602" y="686">洗手点与遮阴</text>
-    <text x="394" y="581" class="note">组合设施及连续缓冲铺装 18 × 13 米</text>
-    <path class="edge" d="M296 601h19v19h-19z M315 594h36v33h-36z M351 601h60v13h-60z M411 594h39v33h-39z M450 601h20v19h-20z"/>
-    <path class="line" d="M302 601v19 M308 601v19 M413 601h35v20h-35z M456 604v13 M464 604v13"/>
-    <path class="edge" d="M322 627h18v49q-9 8-18 0z M420 627h18v49q-9 8-18 0z"/>
-    <path d="M310 681h42v27h-42z M408 681h42v27h-42z" fill="#eddbb9" stroke="#b48c66" stroke-dasharray="3 2"/>
-    <path class="line" d="M366 648h43 M366 646v13 M409 646v13"/>
-    <text class="note" x="386" y="639">连桥</text><text class="note" x="386" y="667">地面游戏板</text>
-    <text class="note" x="331" y="696">滑出</text><text class="note" x="429" y="696">滑出</text>
-    <use href="#teacher" x="270" y="572"/><use href="#teacher" x="515" y="702"/>
-    <use href="#drain" x="298" y="720"/><use href="#drain" x="490" y="720"/><use href="#drain" x="654" y="646"/>
-  </g>
-  <path d="M745 136v-42m-6 11 6-11 6 11" class="line"/><text x="745" y="84">北</text>
-  <text x="778" y="168" class="caption">组合设施分工</text>
-  <text x="778" y="190" class="note">西侧宽阶 · 西台 0.75 米</text>
-  <text x="778" y="209" class="note">护栏连桥 · 东台 1.00 米</text>
-  <text x="778" y="228" class="note">东侧低坡攀爬 · 南向双滑道</text>
-  <text x="778" y="247" class="note">两台有高差，连桥东端设短阶</text>
-  <use href="#teacher" x="730" y="275"/><text class="note" x="790" y="280">教师看护位</text>
-  <use href="#drain" x="730" y="303"/><text class="note" x="790" y="308">铺装边缘排水</text>
-  <path d="M116 342h120m-120-5v10m60-10v10m60-10v10" class="line"/>
-  <text class="note" x="116" y="365">0</text><text class="note" x="176" y="365">5</text><text class="note" x="236" y="365">10 米</text>
-  <text class="note" x="493" y="344">入口与出口分开 · 外围步道连接三处小院</text>
-  <text class="note" x="493" y="366">尺度用于绘本取景和结构连续性</text>
-</svg>
+  <rect width="1275" height="650" fill="#faf7ef"/>
+  <text x="637.5" y="34.0" class="title">树荫下的大滑梯 · 户外游乐区尺度底稿</text>
+  <text x="637.5" y="64.0">共享场地 70 × 29 米 · 上方接三个班级小院 · 北上南下</text>
+  <rect x="92.5" y="120.0" width="875.0" height="362.5" rx="15.0" fill="#ebdfc5" stroke="#a58d6e"/>
+  <rect x="105.0" y="170.0" width="175.0" height="262.5" rx="50.0" fill="#b3c0c0" stroke="#769094"/>
+  <rect x="130.0" y="195.0" width="125.0" height="212.5" rx="30.0" fill="#cbdbb1" stroke="#8fa57c"/>
+  <rect x="117.5" y="182.5" width="150.0" height="237.5" rx="37.5" fill="none" stroke="#f4f0d4" stroke-dasharray="4 3"/>
+  <path d="M180.0,170.0 L205.0,170.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="187.5" y="193.8" class="note">骑行环道</text>
+  <text x="192.5" y="295.0" class="note">跑跳草地</text>
+  <text x="192.5" y="232.5" class="tiny">三轮车与滑步车</text>
+  <text x="192.5" y="382.5" class="tiny">器材归边</text>
+  <rect x="305.0" y="170.0" width="387.5" height="250.0" rx="12.5" fill="#e5c29e" stroke="#a28263" stroke-dasharray="6 4"/>
+  <text x="498.8" y="188.8" class="head">大滑梯和挑战桥</text>
+  <rect x="342.5" y="207.5" width="50.0" height="41.2" rx="3.8" fill="#f3deb0" stroke="#876a48"/>
+  <rect x="442.5" y="207.5" width="56.2" height="41.2" rx="3.8" fill="#f3deb0" stroke="#876a48"/>
+  <rect x="555.0" y="207.5" width="56.2" height="41.2" rx="3.8" fill="#f3deb0" stroke="#876a48"/>
+  <rect x="392.5" y="220.0" width="50.0" height="18.8" rx="1.9" fill="#d7bd8b" stroke="#876a48"/>
+  <rect x="498.8" y="220.0" width="56.2" height="18.8" rx="1.9" fill="#e3c395" stroke="#876a48" stroke-dasharray="3 2"/>
+  <rect x="611.2" y="215.0" width="37.5" height="22.5" rx="1.9" fill="#caa982" stroke="#876a48"/>
+  <rect x="317.5" y="213.8" width="25.0" height="25.0" rx="2.5" fill="#d4bd88" stroke="#876a48"/>
+  <rect x="355.0" y="248.7" width="20.0" height="65.0" rx="3.8" fill="#edb775" stroke="#8a6849"/>
+  <rect x="338.8" y="317.5" width="52.5" height="50.0" rx="5.0" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
+  <path d="M467.5,248.7 L467.5,270.0 L486.2,288.8 L505.0,288.8 L517.5,301.2 L517.5,326.2" fill="none" stroke="#dfb176" stroke-width="18.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M467.5,248.7 L467.5,270.0 L486.2,288.8 L505.0,288.8 L517.5,301.2 L517.5,326.2" fill="none" stroke="#7f684c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="492.5" y="330.0" width="50.0" height="45.0" rx="5.0" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
+  <path d="M580.0,250.0 L580.0,270.0 L598.8,287.5 L605.0,302.5 L605.0,322.5" fill="none" stroke="#ad8060" stroke-width="22.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M580.0,250.0 L580.0,270.0 L598.8,287.5 L605.0,302.5 L605.0,322.5" fill="none" stroke="#f0c681" stroke-width="15.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="580.0" y="327.5" width="50.0" height="47.5" rx="5.0" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
+  <rect x="402.5" y="270.0" width="37.5" height="13.8" rx="6.2" fill="#b6c5a2" stroke="#6d8767"/>
+  <rect x="422.5" y="298.8" width="26.2" height="23.8" rx="3.8" fill="#f0deb2" stroke="#977752"/>
+  <circle cx="292.5" cy="207.5" r="5.4" fill="#477c7a" stroke="none"/>
+  <circle cx="711.2" cy="380.0" r="5.4" fill="#477c7a" stroke="none"/>
+  <path d="M323.8,401.2 L392.5,401.2" fill="none" stroke="#699299" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M605.0,401.2 L673.8,401.2" fill="none" stroke="#699299" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="726.2" cy="270.0" r="10.6" fill="#91ad75" stroke="#789465"/>
+  <circle cx="950.0" cy="357.5" r="10.6" fill="#91ad75" stroke="#789465"/>
+  <circle cx="297.5" cy="457.5" r="10.6" fill="#91ad75" stroke="#789465"/>
+  <circle cx="927.5" cy="455.0" r="10.6" fill="#91ad75" stroke="#789465"/>
+  <rect x="742.5" y="170.0" width="100.0" height="100.0" rx="10.0" fill="#d9d8ba" stroke="#8f916d"/>
+  <rect x="867.5" y="170.0" width="75.0" height="100.0" rx="10.0" fill="#e0d0aa" stroke="#a2836a"/>
+  <rect x="742.5" y="295.0" width="200.0" height="50.0" rx="8.8" fill="#d5dfb7" stroke="#93a271"/>
+  <rect x="742.5" y="370.0" width="200.0" height="87.5" rx="8.8" fill="#c8d8a6" stroke="#879f70"/>
+  <rect x="752.5" y="380.0" width="51.2" height="43.8" rx="6.2" fill="#ead192" stroke="#9d895e"/>
+  <rect x="811.2" y="380.0" width="50.0" height="43.8" rx="6.2" fill="#accdd0" stroke="#6a969e"/>
+  <path d="M880.0,392.5 L922.5,392.5" fill="none" stroke="#819b66" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M880.0,407.5 L922.5,407.5" fill="none" stroke="#819b66" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M880.0,422.5 L922.5,422.5" fill="none" stroke="#819b66" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="792.5" y="195.0" class="note">平衡与感统</text>
+  <text x="905.0" y="188.8" class="note">秋千</text>
+  <text x="842.5" y="321.2" class="note">摇摇马与跷跷板</text>
+  <text x="842.5" y="441.3" class="note">沙水与自然探索</text>
+  <text x="367.5" y="228.8" class="tiny">西台</text>
+  <text x="470.0" y="228.8" class="tiny">中台</text>
+  <text x="582.5" y="228.8" class="tiny">东台</text>
+  <text x="366.2" y="340.0" class="tiny">直滑道</text>
+  <text x="517.5" y="353.8" class="tiny">弯滑道</text>
+  <text x="606.2" y="352.5" class="tiny">筒状道</text>
+  <text x="422.5" y="331.3" class="tiny">地面钻爬</text>
+  <text x="495.0" y="395.0" class="tiny">缓冲铺装</text>
+  <text x="712.5" y="405.0" class="tiny">座椅看护</text>
+  <text x="273.8" y="230.0" class="tiny">西侧看护</text>
+  <text x="792.5" y="242.5" class="tiny">独木桥与梅花桩</text>
+  <text x="905.0" y="241.3" class="tiny">前后净空</text>
+  <text x="777.5" y="398.7" class="tiny">浅沙坑</text>
+  <text x="835.0" y="398.7" class="tiny">浅水台</text>
+  <text x="902.5" y="404.8" class="tiny">种植</text>
+  <text x="417.5" y="203.8" class="tiny">连桥</text>
+  <text x="527.5" y="203.8" class="tiny">绳网桥</text>
+  <text x="650.0" y="260.0" class="tiny">低攀爬墙</text>
+  <text x="321.2" y="265.0" class="tiny">攀爬网</text>
+  <path d="M651.2,253.8 L637.5,237.5" fill="none" stroke="#786a55" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M323.8,257.5 L330.0,238.8" fill="none" stroke="#786a55" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M105.0,145.0 L292.5,145.0 L715.0,145.0 L942.5,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <path d="M292.5,145.0 L292.5,445.0 L698.8,445.0 L715.0,423.7 L715.0,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <path d="M715.0,423.7 L742.5,408.7" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <text x="224.4" y="107.5" class="tiny">小院来路</text>
+  <path d="M224.4,115.0 L224.4,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <text x="474.4" y="107.5" class="tiny">小院来路</text>
+  <path d="M474.4,115.0 L474.4,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <text x="724.4" y="107.5" class="tiny">小院来路</text>
+  <path d="M724.4,115.0 L724.4,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <path d="M105.0,520.0 L230.0,520.0" fill="none" stroke="#394c45" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M105.0,515.6 L105.0,524.4" fill="none" stroke="#394c45" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="105.0" y="540.0" class="note">0</text>
+  <path d="M167.5,515.6 L167.5,524.4" fill="none" stroke="#394c45" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="167.5" y="540.0" class="note">5</text>
+  <path d="M230.0,515.6 L230.0,524.4" fill="none" stroke="#394c45" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="230.0" y="540.0" class="note">10 米</text>
+  <text x="1116.0" y="140.0" class="head">组合设施画稿基准</text>
+  <text x="1116.0" y="171.0" class="note">西台 0.65 米 · 中台 0.85 米</text>
+  <text x="1116.0" y="195.0" class="note">东台 1.10 米</text>
+  <text x="1116.0" y="223.0" class="note">直滑道、弯滑道、筒状道朝南</text>
+  <text x="1116.0" y="247.0" class="note">西侧低攀爬网，东侧低攀爬墙</text>
+  <text x="1116.0" y="271.0" class="note">桥面随平台高差缓接并设连续防护</text>
+  <text x="1116.0" y="295.0" class="note">钻爬隧道走低位，与高台通路分开</text>
+  <text x="1116.0" y="350.0" class="head">通行和看护</text>
+  <text x="1116.0" y="380.0" class="note">蓝绿圆点为教师看护位</text>
+  <text x="1116.0" y="404.0" class="note">短蓝线为铺装边缘排水</text>
+  <text x="1116.0" y="428.0" class="note">滑出留在缓冲区内，不接穿行步道</text>
+  <text x="1116.0" y="452.0" class="note">秋千前后留空，骑行从北侧单点进出</text>
+  <text x="1116.0" y="476.0" class="note">近树荫设种植、沙坑和浅水台</text>
+  <text x="632.0" y="604.0" class="note">场地和平台高度用于绘本连续性；搭建条件与实施尺度须另行核定。</text>
+  </svg>

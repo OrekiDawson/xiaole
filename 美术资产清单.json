@@ -5,29 +5,38 @@
     {
       "id": "AGE-KG01-PLAN",
       "path": "source/小乐的幼儿园/走进幼儿园/走进幼儿园－总平面尺度底稿.svg",
-      "bytes": 6364,
-      "sha256": "1ec94427e9b9903090dddde7ada649d329ebd1bbc248b74f2df2006d66bb5c85",
+      "bytes": 24159,
+      "sha256": "3a7fd8f1b151a24f4c662ebe5ad944cfc6bc65bffd4f45f4e8044c79b676600b",
       "status": "幼儿园总平面尺度底稿",
       "source": "docs/小乐的幼儿园.md",
-      "note": "成长章节 P2，蜂巢 t957ur。"
+      "note": "成长章节 P2，蜂巢 t957ur。总用地 76 × 82 米。"
     },
     {
       "id": "AGE-KG01-OUTDOOR-PLAN",
       "path": "source/小乐的幼儿园/树荫下的大滑梯/树荫下的大滑梯－户外游乐区尺度底稿.svg",
-      "bytes": 5116,
-      "sha256": "ec8800cd9b716c9b6b2b35c786f3968e51a716194b3ed3942f5df83d8209343a",
+      "bytes": 10808,
+      "sha256": "b01a1a0d548bfc45d92dc957fef10c610a25228dc74a72c6e1a58e9d95ce63c2",
       "status": "幼儿园户外尺度底稿",
       "source": "docs/小乐的幼儿园.md",
-      "note": "成长章节 P2，蜂巢 t957ur。"
+      "note": "成长章节 P2，蜂巢 t957ur。共享游乐场 70 × 29 米，三平台组合设施及独立活动区。"
+    },
+    {
+      "id": "AGE-KG01-CLASS-PLAN",
+      "path": "source/小乐的幼儿园/小柜子和午睡床/小柜子和午睡床－班级尺度底稿.svg",
+      "bytes": 10294,
+      "sha256": "01902caf9321091d01fa664ea909b652616e2dfd8f362160c9144af241ffb145",
+      "status": "幼儿园班级尺度底稿",
+      "source": "docs/小乐的幼儿园.md",
+      "note": "成长章节 P2，蜂巢 t957ur。每班 24 张低床，五个活动角。"
     },
     {
       "id": "AGE-KG01-GOUACHE",
       "path": "source/小乐的幼儿园/走进幼儿园/走进幼儿园－水粉环境参考.png",
       "bytes": 2693463,
       "sha256": "66c6a2d87fa956e6d729808ecc36bd5117ff2f92185d4d94ce4c7d231a06fe43",
-      "status": "幼儿园固定水粉环境参考",
+      "status": "幼儿园第一版水粉美术参考",
       "source": "source/小乐的幼儿园/走进幼儿园/制作与取景.md",
-      "note": "成长章节 P2，蜂巢 t957ur。"
+      "note": "保留已审材质与画风，扩充后的布局以 SVG 尺度底稿为准。成长章节 P2，蜂巢 t957ur。"
     },
     {
       "id": "S21-AXON-30",
