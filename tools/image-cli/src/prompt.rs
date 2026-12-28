@@ -264,14 +264,19 @@ pub struct Templates {
 
 fn uses_stage_options(task: &Task) -> bool {
     task.age_stage.is_some()
-            || !task.co_age_stages.is_empty()
-            || !task.co_characters.is_empty()
-            || !task.stage_contexts.is_empty()
-            || task.school_grade.is_some()
-            || task.pioneer_status.is_some()
-            || task.identity_view.is_some()
-            || task.creation == Some(Creation::CharacterDesign)
-        || task.activities.iter().any(|activity| matches!(activity, Activity::PioneerActivity | Activity::PioneerLeavingCeremony))
+        || !task.co_age_stages.is_empty()
+        || !task.co_characters.is_empty()
+        || !task.stage_contexts.is_empty()
+        || task.school_grade.is_some()
+        || task.pioneer_status.is_some()
+        || task.identity_view.is_some()
+        || task.creation == Some(Creation::CharacterDesign)
+        || task.activities.iter().any(|activity| {
+            matches!(
+                activity,
+                Activity::PioneerActivity | Activity::PioneerLeavingCeremony
+            )
+        })
 }
 
 impl Templates {
@@ -716,7 +721,9 @@ impl Templates {
         if task.accessories.contains(&Accessory::RedScarf) {
             if !stages.is_empty() {
                 ensure!(
-                    stages.first().is_some_and(|stage| stage.wears_pioneer_scarf),
+                    stages
+                        .first()
+                        .is_some_and(|stage| stage.wears_pioneer_scarf),
                     "显式红领巾与当前年级、队员状态或活动不符。"
                 );
             } else {

@@ -587,11 +587,16 @@ pub fn prepare(
     );
     if character && !designing && (!stages.is_empty() || templates.legacy) {
         let implicit_main = templates.legacy.then_some("primary-upper");
-        let stage_ids = stages.iter().map(|stage| stage.id).chain(implicit_main);
+        let stage_ids: Vec<_> = stages
+            .iter()
+            .map(|stage| stage.id)
+            .chain(implicit_main)
+            .collect();
         if let Some((path, target)) =
             edit_target.zip(references.iter().find(|ref_| ref_.record["role"] == "edit"))
         {
-            ensure_edit_stages(path, &target.digest, stage_ids)?;
+            let legacy_identity_sha = project.map(|config| config.identity_sha256.as_str());
+            ensure_edit_stages(path, &target.digest, &stage_ids, legacy_identity_sha)?;
         }
     }
     let character_conditions = stages
@@ -625,7 +630,12 @@ pub fn prepare(
     Ok(request)
 }
 
-fn ensure_edit_stages<'a>(path: &Path, digest: &str, stages: impl Iterator<Item = &'a str>) -> Result<()> {
+fn ensure_edit_stages(
+    path: &Path,
+    digest: &str,
+    stages: &[&str],
+    legacy_identity_sha: Option<&str>,
+) -> Result<()> {
     let Some(record) = fs::read(path.with_extension("json"))
         .ok()
         .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
@@ -633,13 +643,27 @@ fn ensure_edit_stages<'a>(path: &Path, digest: &str, stages: impl Iterator<Item 
     else {
         return Ok(());
     };
-    if let Some(previous) = record["age_stages"].as_array() {
-        let current = stages.map(Some);
-        ensure!(
-            previous.iter().map(Value::as_str).eq(current),
-            "精修任务的角色阶段须与编辑底稿一致；另行设计需使用明确的初始角色设计任务。"
-        );
-    }
+    let matches = if let Some(previous) = record["age_stages"].as_array() {
+        previous.len() == stages.len()
+            && previous
+                .iter()
+                .zip(stages)
+                .all(|(old, new)| old.as_str() == Some(*new))
+    } else if legacy_identity_sha.is_some_and(|sha| {
+        record["references"].as_array().is_some_and(|references| {
+            references.iter().any(|reference| {
+                reference["role"] == "identity" && reference["sha256"] == sha
+            })
+        })
+    }) {
+        stages == ["primary-upper"]
+    } else {
+        true
+    };
+    ensure!(
+        matches,
+        "精修任务的角色阶段须与编辑底稿一致；另行设计需使用明确的初始角色设计任务。"
+    );
     Ok(())
 }
 

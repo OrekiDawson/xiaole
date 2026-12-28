@@ -448,7 +448,10 @@ async fn run(cli: Cli) -> Result<()> {
     }
     let template_task = &entries.first().context("缺少生图任务。")?.task;
     let templates = Templates::load_for_task(
-        &root, cli.project.as_deref(), cli.template.as_deref(), Some(template_task),
+        &root,
+        cli.project.as_deref(),
+        cli.template.as_deref(),
+        Some(template_task),
     )?;
     let mut snapshots = ReferenceSnapshots::default();
     let jobs = entries

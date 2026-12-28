@@ -804,7 +804,14 @@ def verify_legacy_receipt(baseline, cwd, repo, sent):
     batch_tasks.write_text(json.dumps([{"action": "generate", "scope": "character", "scene": "ordinary",
         "prompt": prompt.name, "name": "old-character", "provider": "first", "model": "portrait-fixture"}]), encoding="utf-8")
     before = len(sent)
-    assert "同版成图和生成记录齐全" in run([*baseline, "--execute", "batch", batch_tasks], cwd)
+    run([*baseline, "--execute", "batch", batch_tasks], cwd)
+    report = json.loads(batch_tasks.with_suffix(".json.results.json").read_text(encoding="utf-8"))
+    assert report[0]["status"] == "succeeded" and "同版成图和生成记录齐全" in report[0]["detail"]
+    edit = ["refine", "--scope", "character", "--scene", "ordinary", "--prompt", prompt,
+            "--provider", "first", "--model", "detail", "--name", "legacy-edit",
+            "--reference", f"edit={receipt.with_suffix('.png')}"]
+    assert "精修任务的角色阶段须与编辑底稿一致" in run(
+        [*baseline, "--print-prompt", *edit, "--age-stage", "preschool"], cwd, success=False)
     assert len(sent) == before
     attempt = receipt.with_suffix(".attempt")
     attempt.write_text(key, encoding="utf-8")
