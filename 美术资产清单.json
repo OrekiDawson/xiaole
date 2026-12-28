@@ -856,37 +856,37 @@
     {
       "id": "S17-LISTEN-01",
       "path": "学习与校园/数学课上听讲-01.png",
-      "bytes": 5200284,
-      "sha256": "a248114432641cac33116fa3ed11ea0691f396074224301feb78a1a43d00883e",
-      "status": "双审通过的静态候选",
-      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "bytes": 5202151,
+      "sha256": "18fad62a80c8781d842a66f569980ce3f1b3f08e3b2057797227369ad60e9352",
+      "status": "三十座双人同桌背景修订待独立复审",
+      "source": "source/学习与校园/课堂听讲与解题/同桌的空位/制作与首审.md",
       "note": "小乐坐在课桌前望向教室前方，左手搭在练习本上。"
     },
     {
       "id": "S17-LISTEN-PREVIEW-01",
       "path": "学习与校园/数学课上听讲-01.webp",
-      "bytes": 97982,
-      "sha256": "ebf6433c28109bcfea6319bffcca2a52e3227b7480ca7196b44e884ffd194ad0",
-      "status": "对应高清候选的浏览预览",
-      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "bytes": 105938,
+      "sha256": "2f11a0255065307fbc0f2f1480b7a0dfca952636eb4b6520ad8209c8fb1ba4f1",
+      "status": "三十座同桌修订候选的浏览预览",
+      "source": "source/学习与校园/课堂听讲与解题/同桌的空位/制作与首审.md",
       "note": "小乐坐在课桌前望向教室前方，左手搭在练习本上。"
     },
     {
       "id": "S17-RAISE-HAND-01",
       "path": "学习与校园/举手等老师点名-01.png",
-      "bytes": 2241266,
-      "sha256": "80e7ff64fe7b16cc0caaf6bed8a17b8e4e67123414ef8c1548cee20249ef2151",
-      "status": "双审通过的静态候选",
-      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "bytes": 2213368,
+      "sha256": "a4e39c09f610eb18b29ae2fc856331ce012f46e6ccff924e6fe41ed4ce944dad",
+      "status": "三十座双人同桌背景修订待独立复审",
+      "source": "source/学习与校园/课堂听讲与解题/同桌的空位/制作与首审.md",
       "note": "小乐坐在同一张课桌前举起右手，左手压着书页。"
     },
     {
       "id": "S17-RAISE-HAND-PREVIEW-01",
       "path": "学习与校园/举手等老师点名-01.webp",
-      "bytes": 103480,
-      "sha256": "8fcd75447210992dd73006477afdae9e5def52cd35ecf51b1d8a286e113a6678",
-      "status": "对应高清候选的浏览预览",
-      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "bytes": 107548,
+      "sha256": "635c8059a1cfd408f2b9bbabca83748fde77cb3fc06e46fadb513c9e4b6f5aa4",
+      "status": "三十座同桌修订候选的浏览预览",
+      "source": "source/学习与校园/课堂听讲与解题/同桌的空位/制作与首审.md",
       "note": "小乐坐在同一张课桌前举起右手，左手压着书页。"
     },
     {
