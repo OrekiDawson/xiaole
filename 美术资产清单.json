@@ -1,7 +1,16 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "repository": "OrekiDawson/xiaole",
   "assets": [
+      {
+        "id": "SHARED-AUDITORIUM-AXON",
+        "path": "source/公共空间/阶梯式观众厅/报告厅/灯亮起来的报告厅－水粉轴测.png",
+        "bytes": 2163495,
+        "sha256": "ad103aa0718f376dd0589a4ed55972d1bd4907b5aa002f4b47eda5c90aeb53bb",
+        "status": "正式固定参考，同版独立双审通过",
+        "source": "source/公共空间/阶梯式观众厅/报告厅/制作与取景.md",
+        "note": "图号 3031。四学段共用报告厅水粉轴测，依 3030 固定前后各九排、396 常规席、4 机动席及贯通通道。"
+      },
     {
       "id": "AGE-KG01-BLOCK-STORY",
       "age_stages": ["preschool"],
