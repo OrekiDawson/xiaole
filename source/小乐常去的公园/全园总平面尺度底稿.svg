@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1310 858" width="1310" height="858" role="img" aria-labelledby="title desc">
+  <title id="title">小乐常去的公园 · 全园总平面尺度底稿</title>
+  <desc id="desc">北向上，场地东西 180 米、南北 130 米。南主入口与东次入口接内环。北部儿童游乐区及大草坪，东北侧健身，西南侧林荫区及公共服务，中南部花园，东南部生态水景。</desc>
+  <defs>
+    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 10V0H10" fill="none" stroke="#6a806c" stroke-width=".14" opacity=".22"/>
+    </pattern>
+    <pattern id="resilient" width="1.2" height="1.2" patternUnits="userSpaceOnUse">
+      <path d="M0 1.2 1.2 0" stroke="#9b6761" stroke-width=".12" opacity=".3"/>
+    </pattern>
+    <symbol id="tree" overflow="visible">
+      <circle r="2.6" fill="#9fbd89" stroke="#56754f" stroke-width=".28"/>
+      <circle r=".3" fill="#527052"/>
+    </symbol>
+    <symbol id="bench" overflow="visible">
+      <rect x="-1.15" y="-.33" width="2.3" height=".66" rx=".14" fill="#705241"/>
+      <path d="M-1.15 .55H1.15" stroke="#705241" stroke-width=".22"/>
+    </symbol>
+    <symbol id="lamp" overflow="visible">
+      <circle r=".56" fill="#f6d179" stroke="#69532d" stroke-width=".22"/>
+      <circle r=".14" fill="#69532d"/>
+    </symbol>
+    <symbol id="bin" overflow="visible">
+      <rect x="-.43" y="-.43" width=".86" height=".86" rx=".12" fill="#5f756b"/>
+    </symbol>
+    <symbol id="sign" overflow="visible">
+      <path d="M0 -.62.62 0 0 .62-.62 0Z" fill="#f3f8f1" stroke="#375c53" stroke-width=".23"/>
+    </symbol>
+    <style>
+      text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#233b33}
+      .heading{font-size:31px;font-weight:750}
+      .subtitle{font-size:14px;fill:#52645a}
+      .panel-title{font-size:18px;font-weight:750}
+      .panel-name{font-size:15px;font-weight:700}
+      .panel-note{font-size:12px;fill:#52645a}
+      .zone-name{font-size:2.55px;font-weight:750;text-anchor:middle;paint-order:stroke;stroke:#faf7ec;stroke-width:.42;stroke-linejoin:round}
+      .map-note{font-size:1.95px;text-anchor:middle;paint-order:stroke;stroke:#faf7ec;stroke-width:.37;stroke-linejoin:round}
+      .device-note{font-size:1.77px;text-anchor:middle;paint-order:stroke;stroke:#fff2df;stroke-width:.34;stroke-linejoin:round}
+      .bounds{fill:#eaf0de;stroke:#466450;stroke-width:.36}
+      .zone{stroke-width:.38}
+      .dimension{fill:none;stroke:#6b7d70;stroke-width:1}
+      .path-edge{fill:none;stroke:#8e836e;stroke-linejoin:round}
+      .path-fill{fill:none;stroke:#fff8e7;stroke-linejoin:round}
+      .soft{fill:url(#resilient);stroke:#a26b60;stroke-width:.24;stroke-dasharray:.85 .52}
+      .equipment{fill:#a66457;stroke:#764e40;stroke-width:.17}
+      .premises{fill:#cfb494;stroke:#765943;stroke-width:.26}
+    </style>
+  </defs>
+
+  <rect width="1310" height="858" fill="#fbf8ef"/>
+  <text class="heading" x="46" y="51">小乐常去的公园</text>
+  <text class="subtitle" x="47" y="79">全园总平面尺度底稿　·　虚构综合公园　·　平面几何以米为单位</text>
+
+  <path class="dimension" d="M76 105V122 M76 112H994 M994 105V122 M53 130H68 M59 130V793 M53 793H68"/>
+  <rect x="506" y="102" width="58" height="18" fill="#fbf8ef"/>
+  <text class="subtitle" x="535" y="116" text-anchor="middle">180 m</text>
+  <rect x="50" y="431" width="18" height="61" fill="#fbf8ef"/>
+  <text class="subtitle" x="63" y="462" text-anchor="middle" transform="rotate(-90 63 462)">130 m</text>
+
+  <g id="park-plan" transform="translate(76 130) scale(5.1)">
+    <rect class="bounds" x="0" y="0" width="180" height="130"/>
+    <rect width="180" height="130" fill="url(#grid)"/>
+
+    <g id="zones">
+      <rect id="play" class="zone" x="27" y="27" width="57" height="44" rx="2.5" fill="#f4dfca" stroke="#a26b60"/>
+      <rect id="lawn" class="zone" x="91" y="30" width="52" height="41" rx="8" fill="#d5e8ac" stroke="#77945b"/>
+      <path id="woodland" class="zone" d="M26 81Q29 79 36 80H59Q65 81 65 88V102Q64 108 56 108H33Q25 108 25 100V87Q25 83 26 81Z" fill="#d2e4c5" stroke="#6a8a65"/>
+      <path id="garden" class="zone" d="M70 82H99Q103 82 103 87V103Q103 108 98 108H71Q67 108 67 102V88Q67 83 70 82Z" fill="#eedee7" stroke="#9a738d"/>
+      <path id="water-garden" class="zone" d="M108 81H150Q155 82 155 88V103Q153 109 148 109H110Q106 108 106 103V87Q106 83 108 81Z" fill="#d7e7eb" stroke="#60909a"/>
+      <rect id="fitness" class="zone" x="146" y="39" width="15" height="29" rx="2.7" fill="#f1e3b7" stroke="#ac914f"/>
+      <rect id="service" class="zone" x="27" y="117" width="34" height="11" rx="1.3" fill="#e7decb" stroke="#9b8266"/>
+    </g>
+
+    <g id="routes">
+      <path id="loop-bed" class="path-edge" stroke-width="4.38" d="M18 100V43Q18 19 39 19H143Q165 19 165 38V99Q165 113 150 113H32Q18 113 18 100Z"/>
+      <path id="loop" class="path-fill" stroke-width="4" d="M18 100V43Q18 19 39 19H143Q165 19 165 38V99Q165 113 150 113H32Q18 113 18 100Z"/>
+      <path class="path-edge" stroke-width="3.38" d="M18 76H165M87.5 19V76M18 51H29M81 51H87.5"/>
+      <path class="path-fill" stroke-width="3" d="M18 76H165M87.5 19V76M18 51H29M81 51H87.5"/>
+      <path class="path-edge" stroke-width="2.58" d="M44 76V83M112 76V71M84 76V83M109 76V89M154 76V68M47 113V123M42.5 123H49"/>
+      <path class="path-fill" stroke-width="2.2" d="M44 76V83M112 76V71M84 76V83M109 76V89M154 76V68M47 113V123M42.5 123H49"/>
+      <rect x="79.5" y="117.5" width="16" height="10" rx="1.15" fill="#fff8e7" stroke="#8e836e" stroke-width=".38"/>
+      <path class="path-edge" stroke-width="6.38" d="M87.5 131V113"/>
+      <path class="path-fill" stroke-width="6" d="M87.5 131V113"/>
+      <path class="path-edge" stroke-width="4.38" d="M181 86H165"/>
+      <path class="path-fill" stroke-width="4" d="M181 86H165"/>
+      <path d="M19 130V123H27" fill="none" stroke="#f7f1df" stroke-width="3.2"/>
+      <path d="M19 130V123H27" fill="none" stroke="#8b6e57" stroke-width=".24" stroke-dasharray="1.5 .75"/>
+    </g>
+
+    <g id="children-play">
+      <path class="path-edge" d="M29 51H82M29 51V68H81V51" stroke-width="2.25"/>
+      <path class="path-fill" d="M29 51H82M29 51V68H81V51" stroke-width="1.9"/>
+      <path d="M27 48.8V29.5Q27 27 29.5 27H81.5Q84 27 84 29.5V48.8M84 53.2V68.5Q84 71 81.5 71H29.5Q27 71 27 68.5V53.2" fill="none" stroke="#817363" stroke-width=".43" stroke-dasharray=".75 .4"/>
+      <rect id="climbing-envelope" class="soft" x="31" y="31" width="16" height="16" rx="1.12"/>
+      <rect id="slide-envelope" class="soft" x="49" y="31" width="17" height="16" rx="1.12"/>
+      <rect id="swing-envelope" class="soft" x="69" y="29" width="12" height="18" rx="1.12"/>
+      <rect id="balance-envelope" class="soft" x="31" y="54" width="16" height="12" rx="1.12"/>
+      <rect id="seesaw-envelope" class="soft" x="49" y="54" width="13" height="12" rx="1.12"/>
+      <rect id="spring-envelope" class="soft" x="65" y="54" width="13" height="12" rx="1.12"/>
+      <path class="equipment" d="M34.8 37H39.8V41.1H34.8ZM40.1 38H44V41.2H40.1Z"/>
+      <path d="M35.2 37.5 39.5 40.7M35.2 40.7 39.5 37.5" stroke="#f6d9be" stroke-width=".19"/>
+      <path class="equipment" d="M52.5 37.8H58.5V41.5H52.5ZM58.5 38.4H63V39.45H58.5ZM53.35 41.5H54.3V43H53.35Z"/>
+      <path d="M56 37.8V35.8H60.5" fill="none" stroke="#764e40" stroke-width=".42" stroke-dasharray=".42 .24"/>
+      <path class="equipment" d="M71.3 37.3H78.7V37.9H71.3Z"/>
+      <path d="M75 34.5V43" fill="none" stroke="#a26b60" stroke-width=".29" stroke-dasharray=".55 .4"/>
+      <path class="equipment" d="M33.8 58.2H38.8V58.9H33.8Z"/>
+      <path d="M40 58.2H44" stroke="#a66457" stroke-width=".95" stroke-linecap="round" stroke-dasharray=".05 1.12"/>
+      <path class="equipment" d="M52.5 58.5H58.5V59.12H52.5ZM55 57.9H56V59.8H55Z"/>
+      <path class="equipment" d="M69.7 58H71.1V59.45H69.7ZM72.5 58.7H73.9V60.15H72.5Z"/>
+      <use href="#bench" x="35" y="69"/>
+      <use href="#bench" x="49" y="69"/>
+      <use href="#bench" x="65" y="69"/>
+      <use href="#sign" x="28.4" y="53.5"/>
+      <use href="#bin" x="80.5" y="67.4"/>
+      <text class="map-note" x="55" y="25.0">儿童无动力游乐区 · 57 × 44 m</text>
+      <text class="device-note" x="39" y="45">攀爬网与架</text>
+      <text class="device-note" x="57.5" y="45">组合滑梯／隧道</text>
+      <text class="device-note" x="75" y="45">秋千</text>
+      <text class="device-note" x="39" y="63.5">平衡木／梅花桩</text>
+      <text class="device-note" x="55.5" y="63.5">跷跷板</text>
+      <text class="device-note" x="71.5" y="63.5">弹簧摇摇乐</text>
+      <text class="map-note" x="55" y="73.4">南侧看护长椅</text>
+    </g>
+
+    <g id="woodland-paths">
+      <path class="path-edge" d="M44 82Q61 84 60 94Q60 103 48 106Q31 104 31 93Q33 85 44 82Z" stroke-width="2.28"/>
+      <path class="path-fill" d="M44 82Q61 84 60 94Q60 103 48 106Q31 104 31 93Q33 85 44 82Z" stroke-width="1.9"/>
+      <use href="#bench" x="59.6" y="90" transform="rotate(80 59.6 90)"/>
+      <use href="#bench" x="38" y="103" transform="rotate(20 38 103)"/>
+      <text class="zone-name" x="46" y="94.5">林荫休闲区</text>
+      <text class="map-note" x="46" y="98.2">林下步道与座椅</text>
+    </g>
+
+    <g id="flower-garden">
+      <path d="M77 89H95Q98 89 98 93V99Q98 102 95 102H76Q73 102 73 99V93Q73 89 77 89Z" fill="#f8ecf2" stroke="#b8899c" stroke-width=".27"/>
+      <path d="M84 83V89M76 96H95" fill="none" stroke="#fff8e7" stroke-width="2"/>
+      <path d="M77 92H94M77 99.5H94" fill="none" stroke="#b77b98" stroke-width=".57" stroke-dasharray="1 .7"/>
+      <use href="#bench" x="95" y="105"/>
+      <text class="zone-name" x="85.2" y="87.3">花园观赏区</text>
+      <text class="map-note" x="85.2" y="97">花圃观察小径</text>
+    </g>
+
+    <g id="pond">
+      <path d="M124 86Q131 82.5 141 84.7Q150 86.2 151 94Q152 101 142 104Q134 106 123 102Q116 99 117 94Q117 89 124 86Z" fill="#a3cfda" stroke="#65949b" stroke-width=".37"/>
+      <path d="M121 96Q126 101 131 100.7M139 88Q146 89.6 147.3 94.1M138.2 101Q145 99.7 148 96.4" fill="none" stroke="#d0e5d0" stroke-width="1" stroke-linecap="round" stroke-dasharray="1 .45"/>
+      <path d="M113.5 86Q114.9 90 114 92.9L111.6 99" stroke="#98bdc1" stroke-width="1.9" fill="none"/>
+      <path class="path-edge" d="M109 88V93H119" stroke-width="2.55"/>
+      <path class="path-fill" d="M109 88V93H119" stroke-width="2.2"/>
+      <rect x="111.8" y="91.5" width="4.3" height="3" fill="#c8a47c" stroke="#7d6146" stroke-width=".32"/>
+      <path d="M111.8 91.5H116.1M111.8 94.5H116.1" stroke="#7d6146" stroke-width=".4"/>
+      <path class="premises" d="M117 90.8H121.8V95.8H117Z"/>
+      <path d="M117 90.8H121.8V95.8H117" fill="none" stroke="#53747b" stroke-width=".48"/>
+      <path d="M121 84.9Q130 81 142 83.2Q153 85 153 94.5Q153 103 143 105.8Q132 109 122 104Q116 101.4 115.5 96.1" fill="none" stroke="#53747b" stroke-width=".33" stroke-dasharray=".83 .5"/>
+      <use href="#sign" x="108" y="89"/>
+      <text class="zone-name" x="134" y="92.2">生态水景区</text>
+      <text class="map-note" x="134" y="96.3">水生植物与浅岸</text>
+      <text class="map-note" x="115.6" y="100.8">小桥与观察台</text>
+    </g>
+
+    <g id="fitness-and-services">
+      <rect x="148" y="42" width="11" height="23" rx="1.25" fill="#f8edcf" stroke="#b39d63" stroke-width=".24"/>
+      <path d="M150 54H157M153.5 52V63" stroke="#d0b06a" stroke-width=".22" stroke-dasharray=".8 .5"/>
+      <use href="#bench" x="154" y="66.6"/>
+      <text class="zone-name" x="153.5" y="47">健身活动区</text>
+      <text class="map-note" x="153.5" y="51">跳绳／踢毽</text>
+
+      <rect class="premises" x="29" y="118.5" width="13.5" height="8"/>
+      <path d="M38.4 118.5V126.5M32.7 118.5V120" fill="none" stroke="#765943" stroke-width=".22"/>
+      <path class="premises" d="M49 119H58.5V126H49Z"/>
+      <use href="#bench" x="54" y="124.7"/>
+      <path d="M42.5 122V124M49 122V124" stroke="#fff8e7" stroke-width=".47"/>
+      <use href="#bin" x="45" y="126.1"/>
+      <use href="#sign" x="49.5" y="116.7"/>
+      <text class="map-note" x="35.75" y="123.3">卫生间</text>
+      <text class="map-note" x="53.75" y="122.6">饮水与休息</text>
+      <text class="map-note" x="38.7" y="115.8">公共服务区</text>
+      <text class="zone-name" x="117" y="50.5">阳光大草坪</text>
+      <text class="map-note" x="117" y="54.2">春秋游／野餐／开阔活动</text>
+      <text class="map-note" x="117" y="57.3">放风筝沿现场风况和边界安排</text>
+    </g>
+
+    <g id="fixed-trees">
+      <use href="#tree" x="11" y="15"/><use href="#tree" x="12" y="26"/>
+      <use href="#tree" x="10" y="40"/><use href="#tree" x="10" y="58"/>
+      <use href="#tree" x="10" y="77"/><use href="#tree" x="10" y="92"/>
+      <use href="#tree" x="12" y="108"/><use href="#tree" x="22" y="12"/>
+      <use href="#tree" x="36" y="12"/><use href="#tree" x="53" y="12"/>
+      <use href="#tree" x="69" y="12"/><use href="#tree" x="88" y="11"/>
+      <use href="#tree" x="106" y="12"/><use href="#tree" x="122" y="12"/>
+      <use href="#tree" x="142" y="12"/><use href="#tree" x="158" y="14"/>
+      <use href="#tree" x="170" y="21"/><use href="#tree" x="173" y="37"/>
+      <use href="#tree" x="173" y="55"/><use href="#tree" x="173" y="73"/>
+      <use href="#tree" x="173" y="101"/><use href="#tree" x="169" y="116"/>
+      <use href="#tree" x="154" y="123"/><use href="#tree" x="141" y="123"/>
+      <use href="#tree" x="124" y="123"/><use href="#tree" x="109" y="123"/>
+      <use href="#tree" x="69" y="123"/><use href="#tree" x="35" y="92"/>
+      <use href="#tree" x="40" y="88.5"/><use href="#tree" x="49" y="88.5"/>
+      <use href="#tree" x="55.5" y="94.3"/><use href="#tree" x="40" y="100.8"/>
+      <use href="#tree" x="50" y="101.7"/><use href="#tree" x="28" y="85"/>
+      <use href="#tree" x="63" y="103"/><use href="#tree" x="157.8" y="106"/>
+      <use href="#tree" x="144" y="28"/><use href="#tree" x="153" y="32"/>
+      <use href="#tree" x="23" y="37"/><use href="#tree" x="23" y="62"/>
+    </g>
+
+    <g id="fixtures">
+      <use href="#lamp" x="35" y="21.8"/><use href="#lamp" x="60" y="21.8"/>
+      <use href="#lamp" x="95" y="21.8"/><use href="#lamp" x="132" y="21.8"/>
+      <use href="#lamp" x="162.2" y="40"/><use href="#lamp" x="162.2" y="68"/>
+      <use href="#lamp" x="162.2" y="92"/><use href="#lamp" x="160" y="108"/>
+      <use href="#lamp" x="133" y="110.3"/><use href="#lamp" x="102" y="110.3"/>
+      <use href="#lamp" x="73" y="110.3"/><use href="#lamp" x="40" y="110.3"/>
+      <use href="#lamp" x="20.7" y="98"/><use href="#lamp" x="20.7" y="66"/>
+      <use href="#lamp" x="20.7" y="40"/><use href="#lamp" x="86" y="78.3"/>
+      <use href="#sign" x="83.1" y="118.7"/><use href="#sign" x="168.2" y="82.5"/>
+      <use href="#sign" x="89.7" y="73.5"/><use href="#sign" x="156" y="72.5"/>
+      <use href="#bin" x="90.8" y="119.3"/><use href="#bin" x="169" y="89"/>
+      <use href="#bin" x="64" y="78.3"/><use href="#bin" x="156.9" y="79.8"/>
+      <use href="#bench" x="121" y="72.9"/><use href="#bench" x="135" y="72.9"/>
+    </g>
+
+    <g id="entrances">
+      <path d="M84.5 130H90.5M180 84V88" stroke="#fff8e7" stroke-width=".9"/>
+      <path d="M84.15 129V131M90.85 129V131M179 83.6H181M179 88.4H181" fill="none" stroke="#466450" stroke-width=".42"/>
+      <path d="M17.25 130H20.75" stroke="#8b6e57" stroke-width=".37" stroke-dasharray=".55 .38"/>
+      <text class="map-note" x="87.5" y="126">南主入口</text>
+      <text class="map-note" x="173" y="83">东次入口</text>
+      <text class="map-note" x="12.5" y="121">管理入口</text>
+    </g>
+
+    <text class="map-note" x="128" y="17.5">环形步道 · 4 m</text>
+    <text class="map-note" x="133" y="79.4">东西联系园路 · 3 m</text>
+    <path d="M87.5 121V115" stroke="#547866" stroke-width=".37"/>
+    <path d="M86.8 116.4 87.5 115 88.2 116.4" fill="none" stroke="#547866" stroke-width=".37"/>
+  </g>
+
+  <g transform="translate(1037 132)">
+    <path d="M19 55V12M11 25 19 7 27 25 19 20Z" fill="#325d50" stroke="#325d50" stroke-width="1.3"/>
+    <text x="19" y="0" text-anchor="middle" class="panel-name">北</text>
+    <text x="58" y="24" class="panel-note">图面上北、右东</text>
+    <text x="58" y="44" class="panel-note">用地约 2.34 ha</text>
+    <path d="M0 72H220" stroke="#c5cdbb"/>
+    <text class="panel-title" y="105">通行与观察</text>
+    <text class="panel-name" y="141">南主入口</text>
+    <text class="panel-note" y="161">入口广场接内环，支路达卫生间与饮水</text>
+    <text class="panel-name" y="191">东次入口</text>
+    <text class="panel-note" y="211">接内环，沿园路转到水景</text>
+    <text class="panel-name" y="241">4 m 环路 · 3 m 连通路</text>
+    <text class="panel-note" y="261">园内连接不穿过设施使用区</text>
+    <text class="panel-name" y="291">儿童区南侧长椅</text>
+    <text class="panel-note" y="311">隔游乐区内路径观察两排设施</text>
+    <path d="M0 336H220" stroke="#c5cdbb"/>
+    <text class="panel-title" y="368">图例</text>
+    <rect x="0" y="386" width="22" height="13" rx="2" fill="#fff8e7" stroke="#8e836e"/>
+    <text x="33" y="397" class="panel-note">步道及连接线</text>
+    <rect x="0" y="412" width="22" height="13" rx="2" fill="#f4dfca" stroke="#a26b60" stroke-dasharray="4 2"/>
+    <text x="33" y="423" class="panel-note">设施缓冲面预留</text>
+    <rect x="0" y="438" width="22" height="13" rx="2" fill="#a3cfda" stroke="#65949b"/>
+    <text x="33" y="449" class="panel-note">水体与岸线</text>
+    <use href="#tree" transform="translate(11 471) scale(2.4)"/>
+    <text x="33" y="475" class="panel-note">主要树位</text>
+    <use href="#bench" transform="translate(11 496) scale(6)"/>
+    <text x="33" y="501" class="panel-note">长椅</text>
+    <use href="#lamp" transform="translate(11 522) scale(7)"/>
+    <text x="33" y="527" class="panel-note">路灯</text>
+    <use href="#bin" transform="translate(11 549) scale(9)"/>
+    <text x="33" y="553" class="panel-note">垃圾桶</text>
+    <use href="#sign" transform="translate(11 575) scale(8)"/>
+    <text x="33" y="579" class="panel-note">指示牌</text>
+    <path d="M0 602H220" stroke="#c5cdbb"/>
+    <text class="panel-note" y="631">平面用于绘本取景与空间连续性。</text>
+    <text class="panel-note" y="650">选型后核定设施使用区与适龄条件。</text>
+  </g>
+
+  <g transform="translate(77 813)">
+    <rect width="51" height="5" fill="#3e6556"/>
+    <rect x="51" width="51" height="5" fill="#fbf8ef" stroke="#3e6556"/>
+    <rect x="102" width="102" height="5" fill="#3e6556"/>
+    <text class="panel-note" y="22">0</text>
+    <text class="panel-note" x="45" y="22">10</text>
+    <text class="panel-note" x="95" y="22">20</text>
+    <text class="panel-note" x="193" y="22">40 m</text>
+  </g>
+</svg>
