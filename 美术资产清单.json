@@ -3,6 +3,24 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "AGE02-PRESCHOOL-BASE",
+      "path": "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
+      "bytes": 5192625,
+      "sha256": "b73a350b58d73f855d18051c3932663f5b1e79b4b8a2fb79f3dd0bf4ce4a7ba1",
+      "status": "正式固定参考，同版独立双审通过",
+      "source": "source/小乐的成长相册/学龄前/上幼儿园的小乐制作与审阅.md",
+      "note": "图号 160。学龄前全身身份基准，代表赤足身高约 110 厘米。"
+    },
+    {
+      "id": "AGE-KG01-CAMPUS-AXON",
+      "path": "source/小乐的幼儿园/走进幼儿园/小院连着游戏场－全园水粉轴测.png",
+      "bytes": 2508364,
+      "sha256": "af190121534588218a906effc03b53e87bc19de4495cded58f61b534bc664b0b",
+      "status": "正式固定参考，同版独立双审通过",
+      "source": "source/小乐的幼儿园/走进幼儿园/全园水粉轴测制作与审阅.md",
+      "note": "图号 3201。单班范围的全园水粉轴测，北门、连廊、小院和共享游戏场共用同一平面。"
+    },
+    {
       "id": "AGE-KG01-CLASS-AXON",
       "path": "source/小乐的幼儿园/小柜子和午睡床/幼儿园小乐班整体轴测.png",
       "bytes": 2424730,
