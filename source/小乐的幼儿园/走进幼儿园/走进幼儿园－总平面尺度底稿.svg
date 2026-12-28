@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760" role="img" aria-labelledby="title desc">
+  <title id="title">走进幼儿园</title>
+  <desc id="desc">北上南下，园界东西 54 米、南北 48 米。北门接送，东侧有独立后勤入口。单层园舍三套保育单元由北边连廊进入，活动室分别通南侧小院，三个小院由小门接共享游戏场。</desc>
+  <style>
+    text { font-family: 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; fill: #293a37; text-anchor: middle; font-size: 13px }
+    .room { stroke: #536259; stroke-width: 1.5 }
+    .door { stroke: #fffaf0; stroke-width: 4 }
+    .window { stroke: #578491; stroke-width: 3 }
+    .note { font-size: 11px }
+  </style>
+  <defs>
+    <g id="unit">
+      <rect class="room" width="56" height="60" fill="#f2e6cf"/>
+      <rect class="room" x="56" width="56" height="60" fill="#dbe8ec"/>
+      <rect class="room" x="112" width="56" height="60" fill="#ebe6da"/>
+      <rect class="room" y="60" width="96" height="132" fill="#f5e3b7"/>
+      <rect class="room" x="96" y="60" width="72" height="132" fill="#e4deec"/>
+      <path class="door" d="M18 0h20 M18 60h20 M73 60h18 M131 60h18 M96 87v18 M38 192h21"/>
+      <path class="window" d="M6 192h24 M68 192h22 M109 192h18 M138 192h20"/>
+      <text x="28" y="34">衣帽区</text><text x="84" y="26">盥洗</text><text x="84" y="44">与厕所</text><text x="140" y="34">寝具柜</text>
+      <text x="48" y="122">活动室</text><text class="note" x="48" y="143">8 × 11 米</text>
+      <text x="132" y="122">午睡室</text><text class="note" x="132" y="143">6 × 11 米</text>
+    </g>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#6b5383"/></marker>
+  </defs>
+  <rect width="900" height="760" fill="#faf7ef"/>
+  <text x="394" y="36" style="font-size:24px;font-weight:bold">走进幼儿园 · 总平面尺度底稿</text>
+  <text x="394" y="64">北门接送 · 单层保育园舍 · 南侧小院和共享游戏场</text>
+  <rect x="70" y="96" width="648" height="576" fill="#e9efd9" stroke="#566552" stroke-width="2"/>
+  <path d="M330 96h36v33h-36z M718 139h-36v42h36z" fill="#e8dac1"/>
+  <text x="348" y="90" class="note">家长与幼儿入口</text><text x="770" y="155" class="note">后勤入口</text>
+  <rect class="room" x="106" y="108" width="144" height="84" fill="#efd9ca"/>
+  <text x="178" y="145">共用游戏室</text><text class="note" x="178" y="166">绘本、音乐与雨天活动</text>
+  <path class="window" d="M127 108h40 M188 108h40"/>
+  <rect class="room" x="322" y="132" width="144" height="60" fill="#f1dfcb"/>
+  <text x="394" y="155">门厅与接送等候</text><text class="note" x="394" y="175">值守在入口一侧</text>
+  <rect class="room" x="538" y="132" width="72" height="60" fill="#ede4d8"/>
+  <text x="574" y="156" class="note">保健与</text><text x="574" y="174" class="note">教职员用房</text>
+  <rect class="room" x="610" y="144" width="72" height="276" fill="#e4dfd4"/>
+  <path d="M610 192h72 M610 258h72 M610 343h72" fill="none" stroke="#536259" stroke-width="1.5"/>
+  <text x="646" y="175">后勤门厅</text><text x="646" y="238">备餐</text><text x="646" y="307">厨房</text><text x="646" y="383">后勤收纳</text>
+  <path class="door" d="M682 152v20 M656 192h18 M656 258h18 M656 343h18 M341 132h20"/>
+  <rect class="room" x="106" y="192" width="504" height="36" fill="#e9dec7"/>
+  <path class="door" d="M165 192h22 M337 192h23 M562 192h18 M610 204v12"/>
+  <text x="444" y="216">室内连廊与备餐交接口</text>
+  <use href="#unit" x="106" y="228"/><use href="#unit" x="274" y="228"/><use href="#unit" x="442" y="228"/>
+  <rect x="106" y="422" width="504" height="18" fill="#dfd1b5"/>
+  <text x="660" y="436" class="note">檐下过渡带</text>
+  <path d="M106 440h504v92H106Z" fill="#e0eac9"/>
+  <path d="M106 440v92h47m22 0h138m22 0h146m22 0h107v-92M274 422v110M442 422v110" fill="none" stroke="#75915f" stroke-width="2"/>
+  <text x="190" y="482">西边小院</text><text x="358" y="482">中间小院</text><text x="526" y="482">东边小院</text>
+  <rect x="100" y="542" width="588" height="108" rx="13" fill="#e9dcc0"/>
+  <ellipse cx="195" cy="596" rx="74" ry="37" fill="#ccdeb4"/>
+  <rect x="303" y="562" width="175" height="68" rx="27" fill="#e3c4a6"/>
+  <rect x="556" y="562" width="99" height="69" rx="9" fill="#d6dfb6"/>
+  <path d="M330 577h23m-11-5v10m49-8h24l15 8h-39z M570 573h17v10h-17z M621 574h20" fill="none" stroke="#916b51" stroke-width="1.6"/>
+  <text x="195" y="600">跑跳与集体游戏</text><text x="390" y="603">矮滑梯与攀爬</text>
+  <text class="note" x="390" y="620">连续缓冲铺装</text><text x="605" y="603">沙水与种植</text><text class="note" x="605" y="620">遮阴、可排水</text>
+  <g fill="#b4c99d"><circle cx="692" cy="552" r="14"/><circle cx="690" cy="647" r="15"/><circle cx="94" cy="567" r="14"/><circle cx="90" cy="640" r="13"/></g>
+  <g fill="none" stroke="#6b5383" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow)">
+    <path d="M348 98v30 M348 175v30h-47v18 M323 419v41 M324 494v51 M747 270h32"/>
+  </g>
+  <path d="M715 160h-31 M747 298h32" fill="none" stroke="#967651" stroke-width="2" stroke-dasharray="4 3"/>
+  <path class="window" d="M747 326h32"/>
+  <text class="note" x="830" y="275">幼儿动线</text><text class="note" x="830" y="303">后勤动线</text><text class="note" x="830" y="331">主要窗户</text>
+  <path d="M811 212v-46m-7 12 7-12 7 12" fill="none" stroke="#536259" stroke-width="2"/>
+  <text x="811" y="154">北</text>
+  <path d="M100 708h120m-120-5v10m60-10v10m60-10v10" fill="none" stroke="#536259" stroke-width="1.4"/>
+  <text class="note" x="100" y="733">0</text><text class="note" x="160" y="733">5</text><text class="note" x="220" y="733">10 米</text>
+  <text x="394" y="713">园界 54 × 48 米</text><text x="394" y="736" class="note">绘本固定场景尺度</text>
+</svg>
