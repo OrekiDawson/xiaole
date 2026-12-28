@@ -325,11 +325,11 @@
     {
       "id": "PLAY-CLIMB-NET-STORY-01",
       "path": "室外游乐园/先把脚踩稳.png",
-      "bytes": 6705696,
-      "sha256": "e3f592ae9d5dfc7e51e53128030453706a0916ffbae51f0dd040c035d189f81f",
+      "bytes": 2646444,
+      "sha256": "b92bf1192e09be203f2d477ffecac569f350ba756aa4d705840aa44d9d734cb0",
       "status": "故事画页",
-      "source": "source/室外游乐园/攀爬网/先把脚踩稳/制作与首审.md",
-      "note": "V03-R1，秋日室外斜网。正式常服 W28。"
+      "source": "source/室外游乐园/攀爬网/先把脚踩稳/固定公园背景复审.md",
+      "note": "V03-R1，图号 90。沿 PK02 固定公园修订背景，保留 W28 秋装及攀爬动作，最终原图同版双审通过。"
     },
     {
       "id": "RIDE-CAR-GROCERY-STORY-01",
