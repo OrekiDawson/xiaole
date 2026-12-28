@@ -10,7 +10,7 @@
 - **宿主不需要改核心**：DSH Go v2.3.3 的像素包以 `pack.json` 的 `id` 建目录、以 `user-<id>` 保存；Live2D 本地角色身份是安装时生成的不透明随机键，不来自 `character.json.name`、`source` 或文件名。旧包、旧 URL 与旧身份均能保留。
 - **重要限制**：已有用户安装的旧像素宠物不会自动变成新显示名；需要安装新品牌包。标准宠物选择器导入新包后会自动选中新宠物，旧 id 的宠物仍保留在列表，可手动切回。Live2D 本地包再次导入会产生新的本地身份，新包成为当前角色，旧角色留在 shelf，不会自动改名或覆盖。
 
-## 一、仓库与历史链接（已实测）
+## 仓库与历史链接（已实测）
 
 - GitHub 仓库已由 `OrekiDawson/deepy-boy` 重命名为 **`OrekiDawson/xiaole`**，仓库描述已改为小乐品牌表述。默认分支当时为 `master`，后于 2026-12-25 由 GitHub 原生重命名为 **`main`** 并设为默认分支（见[默认分支迁移记录](../../source/制作验证/小乐品牌迁移记录.md)）。
 - `gh repo view OrekiDawson/deepy-boy --json name,url` 返回 `xiaole`；旧 slug 的普通页面、API、release 路径和 Git 操作由 GitHub 重定向。手机侧独立复核：旧 slug `git ls-remote` 可读到 HEAD；旧 slug 下载 `v1.2.0-rc.1` 的附件仍得到 722,337 B、SHA-256 `973a4247…7c8c8`，与发布记录一致。
@@ -18,7 +18,7 @@
 - GitHub 官方说明：重命名后，除 GitHub Pages 站点 URL 外，Issue、Wiki、Star、Follower 及 `git clone/fetch/push` 等旧地址会自动重定向；建议所有本地克隆更新 remote。当前仓库无 GitHub Pages、无 `.github/workflows` CI，仓库迁移没有需要改写的构建/发布配置。
 - 注意：以后不要重新创建名为 `deepy-boy` 的仓库，否则旧 slug 重定向会失效；旧仓库名只作为历史路径保留。
 
-## 二、像素桌宠（pet）标识
+## 像素桌宠（pet）标识
 
 当前已发布 v1.0.0 的 `pack.json`：
 
@@ -40,7 +40,7 @@
 - 小乐新像素包使用新 id **`xiaole`**、显示名 **`小乐 Xiaole`**、新 zip 文件名（例如 `xiaole.zip` 或带版本的 `xiaole-pet-<version>.zip`）。导入后得到独立宠物 `user-xiaole`，与旧宠物并存；标准选择器会自动选中新宠物，旧 `user-xiaojingtong` 不被覆盖、仍可切回。
 - 不建议为了“原地换名”而修改旧 `xiaojingtong` 的 id 或手工重命名已安装目录；这会破坏包 id 与安装目录的一致性。若产品将来坚持原地替换，只能保留同 id 并改 `name` 后重新导入，代价是旧包在当前设备上被替换；历史 zip 仍可保留。当前品牌迁移优先保护已安装旧角色，采用新 id 更稳妥。
 
-## 三、Live2D 伙伴（companion）标识
+## Live2D 伙伴（companion）标识
 
 当前 v1.1.0-rc.1 / v1.2.0-rc.1 的 `character/character.json`：
 
@@ -64,7 +64,7 @@
 - 不手工改已安装包的 `.companion-character.json` 身份键；旧角色仍在伙伴列表中可切换。新包本地导入后成为当前角色，旧角色不会被改名或删除。
 - `author`/`license` 的字段更新属于发布元数据决定（不触发宿主兼容问题）；若按品牌规则不再显示内部成员署名，可在新包制作时改为中性项目署名并保留必要许可信息，旧包元数据不改。
 
-## 四、其他技术标识与构建资产
+## 其他技术标识与构建资产
 
 - 角色基准 `HEAD-ARK55-01`、资产 ID（如 `CH-PROP-ARK-55-01`、`BASE-*`）是历史与美术追溯标识，**不随品牌改名**；新素材使用新 ID/新文件名时保留旧 ID 记录。
 - 历史包生成脚本、检查脚本、`source/live2d` 生成器保留旧路径/旧名，以复现已冻结的 v1.x 历史包；不要通过改旧脚本把历史包重命名为小乐。新版素材应另用新的包标识、版本目录和 zip 文件名。
@@ -72,7 +72,7 @@
 - 现行文档、README 和看板的品牌名更新由各自负责人统一处理；本文件不修改它们。历史发布标题仍为旧名，应作为历史记录保留，新发布使用 `小乐 Xiaole`。
 - DSH Go 上游代码没有本项目的旧品牌/旧仓库硬编码，本次不需要也不应该修改 DSH Go 核心。仓库没有需要改名的 CI/Pages 配置。
 
-## 五、建议的命名矩阵
+## 建议的命名矩阵
 
 | 层级 | 历史/已发布 | 新版建议 | 兼容处理 |
 | --- | --- | --- | --- |
@@ -91,7 +91,7 @@
 
 建议顺序：先冻结旧 Release、旧 tag、旧 id 与旧包文件（已完成）；所有工作克隆改为新 remote；再用 `new id/name` 生成像素与 Live2D 新包（内部模型文件先不改名）；随后在受控设备上实装验证旧角色仍在、新角色可选、旧下载入口可用；最后在后续模型重建时再决定是否改内部文件名。新标志、胸章换代和正式批量动画不阻塞这条技术迁移顺序。
 
-## 六、验收状态与剩余验证
+## 验收状态与剩余验证
 
 - **PASS（已实测）**：旧仓库 slug 的 `gh` 页面查询、旧 slug 的 Git 读取、旧 slug Release 附件下载与 SHA-256 复核；当前包元数据与宿主 v2.3.3 源码规则核对。
 - **PASS（包级）**：从旧 slug 下载并读取旧发行包。v1.0.0 `xiaojingtong.zip` 85,105 B，`pack.json` 仍为 `id: xiaojingtong`、`name: 小鲸童 Deepy Boy`；v1.2.0-rc.1 的 `character.json` 仍为旧 `name` / 旧 `source`；两份发行 ZIP 内都没有 `.companion-character.json`（本地身份只在安装时生成），符合源码规则。
