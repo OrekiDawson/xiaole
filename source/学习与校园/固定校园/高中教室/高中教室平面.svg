@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 1040" role="img" aria-labelledby="title desc">
+  <title id="title">高中教室平面</title>
+  <desc id="desc">图上为东。独立单人桌排成五排七列，共三十五席，教师另计。每排两条主走道贯通全室。北墙三组窗，南墙前后双门，西墙设资料柜和班级板报。九盏顶灯与两盏黑板灯以虚线标示。</desc>
+  <style>
+    @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"), local("MiSans"); font-weight: 400; }
+    @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"), local("MiSans Medium"); font-weight: 500; }
+    text { font-family: "MiSans Diagram", "Microsoft YaHei", sans-serif; font-synthesis: none; fill: #263b3a; }
+    .wall { stroke: #4c5751; stroke-width: 5; fill: none; }
+    .dimension { stroke: #61706b; stroke-width: 1; fill: none; }
+    .lamp { fill: #fff7db; stroke: #a26534; stroke-width: 1.8; stroke-dasharray: 4 3; }
+    .caption { font-size: 14px; fill: #50625c; }
+  </style>
+  <defs>
+    <g id="seat">
+      <rect width="48" height="40" rx="2" fill="#dcb784" stroke="#826649" stroke-width="1.4"/>
+      <rect x="7.2" y="42" width="33.6" height="33.6" rx="5" fill="#c2d1d5" stroke="#546d75" stroke-width="1.3"/>
+      <path d="M11.2 72.6h25.6" fill="none" stroke="#546d75" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="row">
+      <use href="#seat" x="205.6"/><use href="#seat" x="277.6"/>
+      <use href="#seat" x="404"/><use href="#seat" x="476"/><use href="#seat" x="548"/>
+      <use href="#seat" x="674.4"/><use href="#seat" x="746.4"/>
+    </g>
+    <g id="window">
+      <rect x="-5" width="10" height="205" rx="1" fill="#cce5e7" stroke="#558c96" stroke-width="1.6"/>
+      <path d="M0 0v205M-5 68H5m-10 69h10" stroke="#558c96" stroke-width="1.1"/>
+    </g>
+    <g id="door">
+      <path d="M0 0h-80a80 80 0 0 0 80 80" fill="none" stroke="#7c7768" stroke-width="1.5"/>
+      <path d="M0 0h-80" stroke="#526756" stroke-width="2.3"/>
+    </g>
+    <rect id="ceiling-light" class="lamp" x="-22" y="-4" width="44" height="8" rx="2"/>
+    <g id="light-row">
+      <use href="#ceiling-light" x="266"/><use href="#ceiling-light" x="500"/><use href="#ceiling-light" x="734"/>
+    </g>
+  </defs>
+
+  <rect width="1140" height="1040" fill="#f9f5eb"/>
+  <text x="128" y="55" font-size="29" font-weight="500">高中教室平面</text>
+  <text class="caption" x="128" y="83">35 个学生座位 · 五排七列 · 教师另计</text>
+  <g aria-label="方向：上东、左北、右南、下西" text-anchor="middle" font-size="13">
+    <path d="M1007 56v40m-20-20h40m-23-17 3-5 3 5" fill="none" stroke="#61706b" stroke-width="1.6"/>
+    <text x="1007" y="47">东</text><text x="976" y="81">北</text>
+    <text x="1038" y="81">南</text><text x="1007" y="113">西</text>
+  </g>
+
+  <rect x="872" y="135" width="87" height="752" fill="#e9ece3"/>
+  <rect x="128" y="135" width="744" height="752" fill="#fffdf6"/>
+  <path class="wall" d="M872 163v-28H128v752h744v-19m0-80V243"/>
+  <use href="#window" x="128" y="164"/><use href="#window" x="128" y="409"/>
+  <use href="#window" x="128" y="654"/>
+  <text x="105" y="478" text-anchor="middle" font-size="15" transform="rotate(-90 105 478)">北墙三组窗</text>
+  <use href="#door" x="872" y="163"/><use href="#door" x="872" y="788"/>
+  <path d="M872 163v80m0 545v80" stroke="#a8a596" stroke-width="1" stroke-dasharray="3 4"/>
+  <g text-anchor="middle" font-size="15">
+    <text x="913" y="204">前门</text><text x="913" y="834">后门</text>
+    <text x="913" y="478" transform="rotate(90 913 478)">南侧外廊</text>
+  </g>
+
+  <rect x="249" y="138" width="502" height="84" rx="1" fill="#e9e1d1" stroke="#a19987"/>
+  <path d="M304 141h392" stroke="#3d5c51" stroke-width="9" stroke-linecap="round"/>
+  <text x="500" y="173" text-anchor="middle" font-size="15">教学黑板</text>
+  <rect x="265" y="162" width="112" height="48" rx="4" fill="#a58464" stroke="#72583e"/>
+  <text x="321" y="191" text-anchor="middle" font-size="14" style="fill:#fffdf6">多媒体讲桌</text>
+  <rect class="lamp" x="398" y="194" width="90" height="7" rx="2"/>
+  <rect class="lamp" x="512" y="194" width="90" height="7" rx="2"/>
+  <path d="M500 292v-26m-6 7 6-7 6 7" fill="none" stroke="#526756" stroke-width="1.8"/>
+  <text x="518" y="285" font-size="15">学生朝东</text>
+  <text class="caption" x="746" y="285" text-anchor="end">讲台前走道</text>
+
+  <use href="#row" y="338" data-row="1"/><use href="#row" y="425.2" data-row="2"/>
+  <use href="#row" y="512.4" data-row="3"/><use href="#row" y="599.6" data-row="4"/>
+  <use href="#row" y="686.8" data-row="5"/>
+  <use href="#light-row" y="322"/><use href="#light-row" y="507"/><use href="#light-row" y="681"/>
+  <g text-anchor="middle" class="caption">
+    <text x="170" y="384">1</text><text x="170" y="471">2</text><text x="170" y="558">3</text>
+    <text x="170" y="646">4</text><text x="170" y="733">5</text>
+  </g>
+  <rect x="252" y="847" width="496" height="40" rx="2" fill="#e8d7b8" stroke="#927b5e"/>
+  <path d="M314 847v40m62-40v40m62-40v40m62-40v40m62-40v40m62-40v40m62-40v40" stroke="#9a8162"/>
+  <path d="M290 883h420" stroke="#545f55" stroke-width="6" stroke-linecap="round"/>
+  <text x="500" y="829" text-anchor="middle" font-size="15">资料柜与班级板报</text>
+
+  <g aria-label="尺寸及比例" font-size="15" text-anchor="middle">
+    <path class="dimension" d="M72 135v752m-5-752h10m-10 752h10M128 922h744m-744-5v10m744-10v10"/>
+    <text x="55" y="478" transform="rotate(-90 55 478)">9.40 米</text>
+    <text x="500" y="946">9.30 米</text>
+    <path class="dimension" d="M128 982h80m-80-5v10m80-10v10m-40-8v6"/>
+    <text class="caption" x="168" y="1008">1 米</text>
+  </g>
+
+  <g aria-label="图例">
+    <text x="984" y="297" font-size="16" font-weight="500">照明</text>
+    <use href="#ceiling-light" x="1006" y="323"/>
+    <text class="caption" x="984" y="348">九盏顶灯</text>
+    <rect class="lamp" x="984" y="367" width="65" height="7" rx="2"/>
+    <text class="caption" x="984" y="398">两盏黑板灯</text>
+    <text x="984" y="480" font-size="16" font-weight="500">门窗</text>
+    <path d="M985 500h43" stroke="#558c96" stroke-width="5"/>
+    <text class="caption" x="984" y="524">主采光面</text>
+    <path d="M1001 544h-16a16 16 0 0 0 16 16" fill="none" stroke="#7c7768" stroke-width="1.5"/>
+    <text class="caption" x="984" y="580">门扇内开</text>
+    <text x="984" y="662" font-size="16" font-weight="500">纵向通道</text>
+    <text class="caption" x="984" y="688">两条主走道</text>
+    <text class="caption" x="984" y="713">各宽 0.98 米</text>
+    <text class="caption" x="984" y="738">两条边道</text>
+    <text class="caption" x="984" y="763">各宽 0.97 米</text>
+  </g>
+</svg>

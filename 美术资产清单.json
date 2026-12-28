@@ -3,6 +3,33 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "AGE-SC02-PLAN",
+      "path": "source/学习与校园/固定校园/高中教室/高中教室平面.svg",
+      "bytes": 6823,
+      "sha256": "d10955ee02fa3405cc89f6e6e6e8fd870b807e30543156a97b885c58336f0ea7",
+      "status": "高中固定教室结构参考",
+      "source": "source/学习与校园/固定校园/高中教室/制作与取景.md",
+      "note": "图号 2921。35 席、三组北窗、南侧双门和九盏顶灯。蜂巢 thzg9v。"
+    },
+    {
+      "id": "AGE-SC02-AXON",
+      "path": "source/学习与校园/固定校园/高中教室/高中教室轴测结构.svg",
+      "bytes": 221722,
+      "sha256": "4a6e44da61658f03f50ccff958283a7a737cf639205cf0c3f2a5fee402e5f8b7",
+      "status": "高中固定教室结构参考",
+      "source": "source/学习与校园/固定校园/高中教室/制作与取景.md",
+      "note": "图号 2922。依平面绘制西南剖切轴测，显示 35 套独立桌椅和南侧前后双门。蜂巢 thzg9v。"
+    },
+    {
+      "id": "AGE-SC02-VIEWS",
+      "path": "source/学习与校园/固定校园/高中教室/高中教室取景参考.svg",
+      "bytes": 1179905,
+      "sha256": "167116b28e07ed589c077751b1d67ca85e68259c98fafae4ee51aa744a1b8108",
+      "status": "高中固定教室结构参考",
+      "source": "source/学习与校园/固定校园/高中教室/制作与取景.md",
+      "note": "图号 2923。同一空间的前后及两侧机位、晚自习和灯位组合参考。蜂巢 thzg9v。"
+    },
+    {
       "id": "WT083-CUBE-STORY-01",
       "path": "玩具/转出六面彩虹.png",
       "bytes": 5719576,
