@@ -337,20 +337,20 @@
     },
     {
       "id": "D16-WATCH-01",
-      "path": "source/数字娱乐/儿童手表/儿童手表独立道具原画.png",
+      "path": "source/儿童手表/儿童手表独立道具原画.png",
       "bytes": 5067250,
       "sha256": "395cb44f348f435ebf4b6438af1d15ee2a6c0becd7ad06b939a9a74db1499616",
       "status": "正式手表道具（已制作验收）",
-      "source": "source/数字娱乐/儿童手表/制作与验收.md",
+      "source": "source/儿童手表/制作与验收.md",
       "note": "石墨蓝灰圆角方壳，约 36 × 31 毫米；湖蓝硅胶带宽约 16 毫米。一端有调节孔，另一端有针扣和活动套圈。上缘中央单圆镜头与屏幕同向。"
     },
     {
       "id": "D17-WATCH-01",
-      "path": "技术资料/结构参考/儿童手表/小乐儿童手表佩戴参考.png",
+      "path": "source/儿童手表/小乐儿童手表佩戴参考.png",
       "bytes": 2137283,
       "sha256": "c11f216cccc0a7ed44d967a3d8100e2f18bb37a7c7d67dbfdc62fed0b54a648b",
       "status": "正式手表佩戴参考（已制作验收）",
-      "source": "source/数字娱乐/儿童手表/制作与验收.md",
+      "source": "source/儿童手表/制作与验收.md",
       "note": "小乐左腕背面佩戴，石墨蓝灰圆角方壳约 36 × 31 毫米，湖蓝硅胶表带约 16 毫米宽，针扣与活动套圈贴腕，表盘上缘中央的单颗圆形镜头和屏幕同向。"
     },
     {
@@ -1822,7 +1822,7 @@
       "note": "Seedream 5.5 图生图，局部清理墙面。 2026-12-25 dsh-2独立实看：翻页与双手关系、书本/桌面、双脚鞋袜和暖色书房均成立，角色外貌一致，未见阻断问题；胸口蓝白运动服鲸鱼徽章清晰可见，计入含鲸鱼服装出镜，不能当无鲸鱼封面/主图，适合学习生活辅图。",
       "generation_record": "创作归档/学习与校园/study-reading-01.json",
       "source": "创作归档/学习与校园/翻阅绘本·原始回图.png",
-      "verification": "技术资料/制作验证/阅读背景校验.json"
+      "verification": "source/学习与校园/翻阅绘本书页分层工程/阅读背景校验.json"
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-01",
@@ -1833,7 +1833,7 @@
       "note": "Seedream 5.5 图生图，GPT Image 2 局部精修握柄和镜片。 2026-12-25 dsh-2独立实看：握镜姿势、镜片对叶面、另一手压观察本、双脚落地自然，未见阻断问题；胸口同样有鲸鱼徽章，计入鲸鱼服装出镜比例，适合学习生活辅图。",
       "generation_record": "创作归档/学习与校园/study-science-optics-edit-01.json",
       "source": "创作归档/学习与校园/叶脉观察·原始回图.png",
-      "verification": "技术资料/制作验证/镜片局部校验.json"
+      "verification": "source/学习与校园/叶脉观察镜片分层工程/镜片局部校验.json"
     },
     {
       "id": "CH-PROP-ARK-55-01",
@@ -2069,9 +2069,9 @@
     },
     {
       "id": "EXP-D2R2-REVIEW-MOBILE-01",
-      "path": "技术资料/制作验证/摇摇车局部编辑接口样张/鲸鱼款局部编辑手机复核.md",
-      "bytes": 2444,
-      "sha256": "b3cff1f8039f1e0576a66a7501f2d21b53de09d6cb897041795b5a24953e285c",
+      "path": "source/摇摇车/局部编辑接口样张/鲸鱼款局部编辑手机复核.md",
+      "bytes": 2735,
+      "sha256": "a74ad3052baf59280e9f3528ed886841ad720b6fbf002b987d1b4f6a95b54b58",
       "status": "手机侧 KimiArena 单次编辑复核记录（静态机械未通过；与桌面结论一致）",
       "note": "手机Codex复核0eaaf5c的1215×1295编辑样张：接口返回与乘坐动作/外壳PASS，前铰、后驱和防护罩FAIL，角色仍未达定稿要求，身高比例与DSH Go实机NOT RUN；未另发API请求。主分支合并 2465b14，独立分支提交 626c9f6。"
     },
@@ -2357,12 +2357,12 @@
     },
     {
       "id": "EXP-GPTIMG-01",
-      "path": "技术资料/制作验证/摇摇车局部编辑接口样张/鲸鱼款局部编辑接口样张01.png",
+      "path": "source/摇摇车/局部编辑接口样张/鲸鱼款局部编辑接口样张01.png",
       "bytes": 2070205,
       "sha256": "c541bf6637ef0109857a319b5bb5c53b7f80910e08061576e087ef4521c785e2",
       "status": "KimiArena GPT Image 接口验收样张（单次多参考编辑成功；机械未通过、非定稿、含原AI生成标识、不发布）",
       "note": "以 D2 过程稿02为编辑目标，同时带 HEAD-ARK55-01 正式原画与 R2 结构图；KimiArena gpt-image-2 单次 POST /images/edits，n=1、quality=low、size=auto，HTTP 200，1215×1295 PNG。电脑Codex与听雨均已实看；听雨放大复核：橙杆投影虽落入观察窗轮廓内，但 Q 上端销落在贴窗框的绿色螺钉条板上，02 的窗外绿色活动叉耳与窗内紫色活动内裙均消失，Q 端未通过；前横轴远侧支承、内外护罩活动间隙无法确认，P 偏心距未证，140cm 乘坐尺度未复核；与 HEAD-ARK55-01 对照仍延续 02 的描线平涂偏差。输出 1215×1295、quality=low，仅接口验收样张（像素量约 02 的 38.7%），不充高清底稿；原“AI生成”标识保留。不是机械放行、角色新基准、定稿或发行素材。原始JSON作为真实请求记录保持原样，不再次发真实请求。",
-      "generation_record": "技术资料/制作验证/摇摇车局部编辑接口样张/鲸鱼款局部编辑接口样张01.json"
+      "generation_record": "source/摇摇车/局部编辑接口样张/鲸鱼款局部编辑接口样张01.json"
     },
     {
       "id": "EXP-D2MUSIC-LOOP-01",
@@ -2470,7 +2470,7 @@
     },
     {
       "id": "BASE-BGPROP-MEASURE-01",
-      "path": "技术资料/制作验证/暖米白背景取样.json",
+      "path": "source/制作验证/暖米白背景取样.json",
       "bytes": 17918,
       "sha256": "b4853e8c6bc2272cd36d581615361c7cd27c9e676c2fe7e077c215b1be014f8b",
       "status": "场景背景四角取样与纸面测量原始数据（参考）",
@@ -2478,7 +2478,7 @@
     },
     {
       "id": "REV-FURN-CONSISTENCY-COMPARE-01",
-      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/wood-consistency-compare.webp",
+      "path": "source/场景与家具/搭积木与木火车的桌椅木色/wood-consistency-compare.webp",
       "bytes": 191732,
       "sha256": "a42479e1bd9f272c004f8c075f9f447647939f36e98e6f6f84e5bf44e533a64f",
       "status": "搭积木与木火车桌椅材质对照审阅图（检查证据，非修订图）",
@@ -2486,7 +2486,7 @@
     },
     {
       "id": "REV-FURN-PALETTE-01",
-      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/wood-palette.webp",
+      "path": "source/场景与家具/搭积木与木火车的桌椅木色/wood-palette.webp",
       "bytes": 42674,
       "sha256": "06b4b00b13bf7a549b438e8e28599146574129b5d25f34512cfa2348a622e81f",
       "status": "道具与家具共用木材色板色卡（检查证据）",
@@ -2494,7 +2494,7 @@
     },
     {
       "id": "REV-FURN-BLOCKS-MASK-01",
-      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/blocks-furniture-mask.png",
+      "path": "source/场景与家具/搭积木与木火车的桌椅木色/blocks-furniture-mask.png",
       "bytes": 8872,
       "sha256": "05b6b213f9966bfa0319afcebfb09d3df1876545f759db8a3912b9a0c80d083f",
       "status": "搭积木家具局部编辑允许/保护掩膜（白色允许，2368×1776 L；非修订图）",
@@ -2502,7 +2502,7 @@
     },
     {
       "id": "REV-FURN-TRAIN-MASK-01",
-      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/train-furniture-mask.png",
+      "path": "source/场景与家具/搭积木与木火车的桌椅木色/train-furniture-mask.png",
       "bytes": 9342,
       "sha256": "92b909bd46ef83328f8b8d0f66a26c0ecf9bf8c1bd1229f4edfe52fe51b49d99",
       "status": "木火车家具局部编辑允许/保护掩膜（白色允许，2368×1776 L；非修订图）",
@@ -2510,7 +2510,7 @@
     },
     {
       "id": "REV-FURN-BLOCKS-PREVIEW-01",
-      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/blocks-mask-preview.webp",
+      "path": "source/场景与家具/搭积木与木火车的桌椅木色/blocks-mask-preview.webp",
       "bytes": 252400,
       "sha256": "41cf7e781e3836c1791039a3cf86a46f0c5b63af1c78f333323e49e68ec99280",
       "status": "搭积木家具掩膜叠加预览（绿色允许、红色多边形保护；检查证据）",
@@ -2518,7 +2518,7 @@
     },
     {
       "id": "REV-FURN-TRAIN-PREVIEW-01",
-      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/train-mask-preview.webp",
+      "path": "source/场景与家具/搭积木与木火车的桌椅木色/train-mask-preview.webp",
       "bytes": 306542,
       "sha256": "d9a35b360f06dc874df6f09a47aa44426d7d0b0dff73dad159a27fc44f637c67",
       "status": "木火车家具掩膜叠加预览（绿色允许、红色多边形保护；检查证据）",
@@ -2526,7 +2526,7 @@
     },
     {
       "id": "REV-FURN-MASKS-01",
-      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/masks.json",
+      "path": "source/场景与家具/搭积木与木火车的桌椅木色/masks.json",
       "bytes": 7705,
       "sha256": "fbdb03259f06918d3f03570ee5b90d4d88ba0709841482000907be9b5db90a5f",
       "status": "搭积木与木火车家具局部编辑多边形与道具层保护清单（参考数据）",
@@ -2534,7 +2534,7 @@
     },
     {
       "id": "REV-FURN-MEASURE-01",
-      "path": "技术资料/制作验证/搭积木与木火车的桌椅木色/wood-measurements.json",
+      "path": "source/场景与家具/搭积木与木火车的桌椅木色/wood-measurements.json",
       "bytes": 2337,
       "sha256": "05878f5d90f7c26a1bddc6bfda36ad267ff7d2e3aac10801f9b295a7ae4fdbdf",
       "status": "搭积木与木火车木材取样色和纹理对比测量数据（参考）",
@@ -2778,7 +2778,7 @@
       "bytes": 5862305,
       "sha256": "e4b9583b89ee9b397647f92608ed0635e9105def1302abdbeed853ed14e70043",
       "status": "小乐攀爬网原画局部修复高清合成版（tkook7，鞋脚重复问题修复）",
-      "note": "1584×2816 RGB PNG，5,862,305 B，SHA-256 e4b9583b…14e70043。仅把双手、双脚及接触绳四个羽化 ROI 从 GPT 输出放大合成回 Seedream 原图，其他区域保留原图；听雨代为核对、dsh-hpri0 已实际打开原图/raw/终稿审阅：多余裸脚移除、两鞋两脚、鞋底/手部与绳接触、轻微受力形变与角色场景保留（可见范围 PASS；被遮挡手指不下超范围断言）。仍仅为静态修复候选，不是关键姿势/分层/动画；新视觉标志未确认前胸章保留。合成脚本 build_refined_composite.py 在 Windows 重跑得到逐像素一致输出（PNG 字节编码不同，未覆盖提交版）；证据见 技术资料/制作验证/攀爬网脚部修复对照.md。"
+      "note": "1584×2816 RGB PNG，5,862,305 B，SHA-256 e4b9583b…14e70043。仅把双手、双脚及接触绳四个羽化 ROI 从 GPT 输出放大合成回 Seedream 原图，其他区域保留原图；听雨代为核对、dsh-hpri0 已实际打开原图/raw/终稿审阅：多余裸脚移除、两鞋两脚、鞋底/手部与绳接触、轻微受力形变与角色场景保留（可见范围 PASS；被遮挡手指不下超范围断言）。仍仅为静态修复候选，不是关键姿势/分层/动画；新视觉标志未确认前胸章保留。合成脚本 build_refined_composite.py 在 Windows 重跑得到逐像素一致输出（PNG 字节编码不同，未覆盖提交版）；证据见 source/室外游乐园/攀爬网/局部修复/攀爬网脚部修复对照.md。"
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-SLEEPING-01",
@@ -3332,7 +3332,7 @@
         "prop: RIDE-D2-R2-01"
       ],
       "output": {
-        "path": "技术资料/制作验证/摇摇车局部编辑接口样张/鲸鱼款局部编辑接口样张01.png",
+        "path": "source/摇摇车/局部编辑接口样张/鲸鱼款局部编辑接口样张01.png",
         "bytes": 2070205,
         "dimensions": [
           1215,
