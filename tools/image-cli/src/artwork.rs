@@ -137,9 +137,14 @@ impl Reference {
         })
     }
 
-    pub fn wardrobe(root: &Path, project: &Project, registry: &Path, style: &str, cache: &Cache) -> Result<Self> {
-        let registry = fs::read(root.join(registry))
-            .context("无法读取正式衣柜编号登记。")?;
+    pub fn wardrobe(
+        root: &Path,
+        project: &Project,
+        registry: &Path,
+        style: &str,
+        cache: &Cache,
+    ) -> Result<Self> {
+        let registry = fs::read(root.join(registry)).context("无法读取正式衣柜编号登记。")?;
         let manifest =
             fs::read(root.join(&project.asset_manifest)).context("无法读取美术资产清单。")?;
         let key = sha256(&serde_json::to_vec(&(
@@ -402,7 +407,10 @@ pub fn prepare(
     );
     let designing = task.creation == Some(Creation::CharacterDesign);
     ensure!(
-        designing == references.iter().any(|reference| reference.role == Role::Design),
+        designing
+            == references
+                .iter()
+                .any(|reference| reference.role == Role::Design),
         "初始角色设计必须提供 design= 参考，普通任务不能使用 design=。"
     );
     let edits = references
@@ -440,26 +448,44 @@ pub fn prepare(
             },
         );
     }
-    for stage in stages.iter().rev() {
-        if let Some(identity) = stage.identity {
+    if let Some(project) = project.filter(|_| stages.iter().any(|stage| stage.identity.is_some())) {
+        let manifest: Manifest = serde_json::from_slice(&fs::read(root.join(&project.asset_manifest))?)
+            .context("无法核对正式身份的美术资产清单。")?;
+        for stage in stages.iter().rev() {
+            let Some(identity) = stage.identity else { continue };
             ensure!(
                 !identity.path.as_os_str().is_empty()
-                    && identity.path.components().all(|part| matches!(part, std::path::Component::Normal(_))),
-                "角色阶段 {} 的正式原画须使用仓库内路径。", stage.id
+                    && identity
+                        .path
+                        .components()
+                        .all(|part| matches!(part, std::path::Component::Normal(_))),
+                "角色阶段 {} 的正式原画须使用仓库内路径。",
+                stage.id
             );
-            references.insert(0, Reference {
-                role: Role::Identity,
-                age_stage: Some(stage.id.to_owned()),
-                path: root.join(&identity.path),
-                asset: Some(Asset {
-                    id: identity.asset_id.clone(), path: identity.path.clone(), sha256: identity.sha256.clone(),
-                    status: String::new(), note: String::new(),
-                }),
-            });
+            let mut entries = manifest.assets.iter().filter(|asset| asset.id == identity.asset_id);
+            let asset = entries.next().with_context(|| {
+                format!("角色阶段 {} 的身份参考未登记到资产清单。", stage.id)
+            })?;
+            ensure!(
+                entries.next().is_none() && asset.path == identity.path && asset.sha256 == identity.sha256,
+                "角色阶段 {} 的身份参考与资产清单不符。", stage.id
+            );
+            references.insert(
+                0,
+                Reference {
+                    role: Role::Identity,
+                    age_stage: Some(stage.id.to_owned()),
+                    path: root.join(&identity.path),
+                    asset: Some(asset.clone()),
+                },
+            );
         }
     }
     if designing {
-        for reference in references.iter_mut().filter(|reference| reference.role == Role::Design) {
+        for reference in references
+            .iter_mut()
+            .filter(|reference| reference.role == Role::Design)
+        {
             reference.age_stage = stages.first().map(|stage| stage.id.to_owned());
         }
     }
@@ -468,8 +494,14 @@ pub fn prepare(
     if !watch_configured {
         ensure!(
             task.watch_context.is_none()
-                && !task.accessories.iter().any(|item| matches!(item, Accessory::WatchWorn | Accessory::WatchRemoved))
-                && !task.activities.iter().any(|item| matches!(item, Activity::WatchPhoto | Activity::WatchCall | Activity::WatchPair)),
+                && !task
+                    .accessories
+                    .iter()
+                    .any(|item| matches!(item, Accessory::WatchWorn | Accessory::WatchRemoved))
+                && !task.activities.iter().any(|item| matches!(
+                    item,
+                    Activity::WatchPhoto | Activity::WatchCall | Activity::WatchPair
+                )),
             "当前角色阶段未配置固定手表，请在任务正文说明适用的独立设备。"
         );
     }
@@ -484,8 +516,11 @@ pub fn prepare(
         WatchIntent::Remove => WatchPrompt::Remove,
         WatchIntent::Wear {
             expressly_requested,
-        } => match Reference::watch(root, project.context("儿童手表参考需要绘本项目配置。")?, stage_watch)?
-        {
+        } => match Reference::watch(
+            root,
+            project.context("儿童手表参考需要绘本项目配置。")?,
+            stage_watch,
+        )? {
             None => {
                 ensure!(!expressly_requested, "儿童手表须先完成 D16、D17 正式验收。");
                 WatchPrompt::Pending
@@ -526,7 +561,10 @@ pub fn prepare(
         references.sort_by_key(|reference| reference.role != Role::Edit);
     }
     let prompt = templates.compose(task, text, &references, watch, stages, Some(cache))?;
-    let edit_target = references.iter().find(|reference| reference.role == Role::Edit).map(|ref_| &ref_.path);
+    let edit_target = references
+        .iter()
+        .find(|reference| reference.role == Role::Edit)
+        .map(|ref_| &ref_.path);
     let references = references
         .iter()
         .map(|reference| reference.read(root, project, cache, snapshots, base64))
@@ -539,7 +577,9 @@ pub fn prepare(
         "参考图内容重复。"
     );
     if !stages.is_empty() && !designing {
-        if let Some((path, target)) = edit_target.zip(references.iter().find(|ref_| ref_.record["role"] == "edit")) {
+        if let Some((path, target)) =
+            edit_target.zip(references.iter().find(|ref_| ref_.record["role"] == "edit"))
+        {
             ensure_edit_stages(path, &target.digest, stages)?;
         }
     }
@@ -571,7 +611,10 @@ fn ensure_edit_stages(path: &Path, digest: &str, stages: &[SelectedStage<'_>]) -
     };
     if let Some(previous) = record["age_stages"].as_array() {
         let current = stages.iter().map(|stage| Some(stage.id));
-        ensure!(previous.iter().map(Value::as_str).eq(current), "精修任务的角色阶段须与编辑底稿一致；另行设计需使用明确的初始角色设计任务。");
+        ensure!(
+            previous.iter().map(Value::as_str).eq(current),
+            "精修任务的角色阶段须与编辑底稿一致；另行设计需使用明确的初始角色设计任务。"
+        );
     }
     Ok(())
 }

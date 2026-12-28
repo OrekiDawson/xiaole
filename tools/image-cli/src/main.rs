@@ -321,8 +321,7 @@ fn preflight(
         task,
         default_provider,
         editing,
-        references.len()
-            + templates.identity_count(task, &stages),
+        references.len() + templates.identity_count(task, &stages),
     )?;
     if let Some(path) = &task.negative_prompt {
         ensure!(spec.negative_prompt, "所选模型未声明支持独立负向提示词。");

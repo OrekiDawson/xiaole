@@ -1,4 +1,9 @@
-use std::{collections::BTreeMap, fs, num::NonZeroU16, path::{Path, PathBuf}};
+use std::{
+    collections::BTreeMap,
+    fs,
+    num::NonZeroU16,
+    path::{Path, PathBuf},
+};
 
 use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize};
@@ -48,6 +53,8 @@ pub struct StageIdentity {
     pub path: PathBuf,
     pub sha256: String,
     pub asset_id: String,
+    #[serde(default)]
+    pub accepted: bool,
 }
 
 #[derive(Deserialize)]
@@ -87,24 +94,39 @@ impl AgeStage {
         let height = default_height.text()?;
         let height = override_height.map_or(height, |value| format!("约 {value}"));
         let identity = if designing {
-            ensure!(identity_view.is_none(), "初始角色设计不使用正式身份机位参数。");
+            ensure!(
+                identity_view.is_none(),
+                "初始角色设计不使用正式身份机位参数。"
+            );
             None
         } else if let Some(view) = identity_view {
-            Some(self.identity_views.get(view).with_context(|| {
-                format!("角色阶段 {id} 未登记正式身份机位 {view}。")
-            })?)
+            Some(
+                self.identity_views
+                    .get(view)
+                    .with_context(|| format!("角色阶段 {id} 未登记正式身份机位 {view}。"))?,
+            )
         } else {
             Some(self.identity.as_ref().with_context(|| {
                 format!("角色阶段 {id} 尚无正式身份参考。初始设计须显式指定 character-design 和 design= 参考。")
             })?)
         };
+        if let Some(reference) = identity {
+            ensure!(reference.accepted, "角色阶段 {id} 的身份参考尚未验收。");
+        }
         let text = read_template(root, &self.template)?;
         let negative = self
             .negative_template
             .as_deref()
             .map(|path| read_template(root, path))
             .transpose()?;
-        Ok(SelectedStage { id, config: self, identity, text, negative, height })
+        Ok(SelectedStage {
+            id,
+            config: self,
+            identity,
+            text,
+            negative,
+            height,
+        })
     }
 }
 
@@ -118,6 +140,10 @@ fn read_template(root: &Path, path: &Path) -> Result<String> {
     let text = fs::read_to_string(root.join(path))
         .with_context(|| format!("无法读取角色阶段模板 {}。", path.display()))?;
     let text = text.trim_start_matches('\u{feff}').trim();
-    ensure!(!text.is_empty(), "角色阶段模板 {} 不能为空。", path.display());
+    ensure!(
+        !text.is_empty(),
+        "角色阶段模板 {} 不能为空。",
+        path.display()
+    );
     Ok(text.to_owned())
 }

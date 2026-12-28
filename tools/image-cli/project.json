@@ -52,7 +52,8 @@
       "identity": {
         "path": "角色原画/小乐全身正式原画.png",
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
-        "asset_id": "CH-PROP-ARK-55-01"
+        "asset_id": "CH-PROP-ARK-55-01",
+        "accepted": true
       },
       "wardrobe_registry": "tools/image-cli/wardrobe.json",
       "watch": {
