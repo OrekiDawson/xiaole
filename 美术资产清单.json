@@ -544,7 +544,7 @@
     },
     {
       "id": "M10-CONTACT-SHEET-03",
-      "path": "音乐与乐器/电子琴与钢琴练习-接触校样-03.png",
+      "path": "source/音乐与乐器/键盘练习/电子琴与钢琴练习-接触校样-03.png",
       "bytes": 2415798,
       "sha256": "5b16a326b84881dd24e06effce4c442ddc4c2615ed70763f83535a917df2fde5",
       "status": "双审通过的接触校样",
@@ -553,7 +553,7 @@
     },
     {
       "id": "M10-CONTACT-SHEET-PREVIEW-03",
-      "path": "音乐与乐器/电子琴与钢琴练习-接触校样-03.webp",
+      "path": "source/音乐与乐器/键盘练习/电子琴与钢琴练习-接触校样-03.webp",
       "bytes": 259178,
       "sha256": "184cc274e16b48eed2966b258267ba612170fcaff5a6251e50b27902693ae261",
       "status": "对应高清校样的浏览预览",
@@ -562,7 +562,7 @@
     },
     {
       "id": "M10-KEYBOARD-KEYBED-01",
-      "path": "音乐与乐器/电子琴61键床-01.png",
+      "path": "source/音乐与乐器/键盘练习/电子琴61键床-01.png",
       "bytes": 499724,
       "sha256": "82633d047d04fbf5dc4a1c915b2bd436079fc1442c07e21fa535f163dacd49ba",
       "status": "双审通过的可复用参考",
@@ -571,7 +571,7 @@
     },
     {
       "id": "M10-PIANO-KEYBED-01",
-      "path": "音乐与乐器/钢琴88键床-01.png",
+      "path": "source/音乐与乐器/键盘练习/钢琴88键床-01.png",
       "bytes": 722261,
       "sha256": "67fd69de91f251deecc245cf1cd8ef722ce3b4c47f86a974e4cb45616407de79",
       "status": "双审通过的可复用参考",
@@ -580,7 +580,7 @@
     },
     {
       "id": "M10-KEYBOARD-MUSIC-REST-01",
-      "path": "音乐与乐器/电子琴插接谱架-01.png",
+      "path": "source/音乐与乐器/键盘练习/电子琴插接谱架-01.png",
       "bytes": 5342,
       "sha256": "70d5da7a6f4df968f6ec1fb1d61cd71381185e8d05ec8f70d965b3bcb9a2c687",
       "status": "双审通过的可复用参考",
@@ -1868,7 +1868,7 @@
     },
     {
       "id": "CH-PROP-ARK-55-02",
-      "path": "音乐与乐器/小乐捧歌本-01.png",
+      "path": "source/音乐与乐器/捧歌本姿势/小乐捧歌本-01.png",
       "bytes": 5525305,
       "sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
       "status": "静态候选（双端实际看图认可：电脑DeepSeek看高清PNG；手机DeepSeek看压缩WebP校样；未定稿、不发布；不批量动画）",
@@ -1883,7 +1883,7 @@
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
-        "prompt_file": "音乐与乐器/双手托歌本提示词.txt",
+        "prompt_file": "source/音乐与乐器/捧歌本姿势/双手托歌本提示词.txt",
         "dimensions": [
           1664,
           2496
@@ -2937,7 +2937,7 @@
     },
     {
       "id": "PROP-MELODICA-01",
-      "path": "音乐与乐器/口风琴-01.png",
+      "path": "source/音乐与乐器/口风琴/口风琴-01.png",
       "bytes": 6419087,
       "sha256": "e943b1b98d48410ec9dc02abb7f09f6565509c8bbd8b36bd1512884f9f722357",
       "status": "首轮静态稿不通过待局部精修：键床仅约12黑键/非标准2+3组序，非32/37键；琴盒内长不足；仅其余散件材质/造型通过，不作合格资产或指法依据",
