@@ -5,16 +5,16 @@
     {
       "id": "S21-AXON-30",
       "path": "source/学习与校园/固定校园/固定教室/标准小学教室三十座轴测.svg",
-      "bytes": 87273,
-      "sha256": "145ac6cd835f711c9076c218cf117b83e72921b183c82dce807b1b98b1e7a851",
+      "bytes": 87537,
+      "sha256": "42d37aa9170177eb1d52f2fbb7fd2ffc13b8caaa541f9e2b6ec9a2171e236529",
       "status": "三十座教室结构参考",
       "source": "source/学习与校园/固定校园/固定教室/标准教室与校园建筑参考.md"
     },
     {
       "id": "S21-VIEWS-30",
       "path": "source/学习与校园/固定校园/固定教室/标准小学教室取景参考.svg",
-      "bytes": 259807,
-      "sha256": "32bba611f09b28191425f77cd572c4da689b453ee0cca8b2a07cdce8ac627df8",
+      "bytes": 260071,
+      "sha256": "e8181c15e198d5915d6a781f0acf6dbcb716ff3d5f17fe8f3b900a9f042f186e",
       "status": "三十座教室结构参考",
       "source": "source/学习与校园/固定校园/固定教室/标准教室与校园建筑参考.md"
     },
@@ -118,8 +118,8 @@
     {
       "id": "S21-CLASSROOM-PLAN-01",
       "path": "source/学习与校园/固定校园/固定教室/标准小学教室平面.svg",
-      "bytes": 3791,
-      "sha256": "820bf779bb726e18d5caa76969ed7e24438d42d0f23e6026868bdfa770709ad3",
+      "bytes": 4054,
+      "sha256": "f90fd0c411610ea77ee4dbd11e06ad812a70198d00698029938172ae607862db",
       "status": "小学教室平面（30 座修订）",
       "source": "source/学习与校园/固定校园/固定教室/标准教室与校园建筑参考.md",
       "note": "S21 二楼，8.40 × 8.70 米，东黑板、北四窗、南双门，五排六列，每排三组双人同桌。旧 45 座版沿 Git 历史追溯。"

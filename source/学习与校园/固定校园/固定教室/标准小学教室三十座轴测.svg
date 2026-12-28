@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 545" role="img" aria-labelledby="title">
+<style>
+  @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"), local("MiSans"); font-weight: 400; }
+  @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"), local("MiSans Medium"); font-weight: 500; }
+</style>
 <title id="title">S21 三十座小学教室轴测</title>
 <rect width="740" height="545" fill="#fbf8f1"/>
-<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2e3e3b">
-<text x="370" y="30" text-anchor="middle" font-size="22" font-weight="700">S21 · 小学教室轴测</text>
+<g font-family="MiSans Diagram" font-weight="400" style="font-synthesis:none" fill="#2e3e3b">
+<text x="370" y="30" text-anchor="middle" font-size="24" font-weight="500">S21 · 小学教室轴测</text>
 <g transform="translate(0 40)">
 <polygon points="370.0,168.0 672.4,302.4 359.2,441.6 56.8,307.2" fill="#f2e5ca" stroke="#7a7161" stroke-width="1"/>
 <polygon points="370.0,168.0 672.4,302.4 672.4,155.2 370.0,20.8" fill="#fff4df" stroke="#7a7161" stroke-width="1"/>

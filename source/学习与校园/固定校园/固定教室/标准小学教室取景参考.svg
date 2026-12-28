@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 395" role="img" aria-labelledby="title">
+<style>
+  @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"), local("MiSans"); font-weight: 400; }
+  @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"), local("MiSans Medium"); font-weight: 500; }
+</style>
 <title id="title">S21 小学教室取景结构参考</title>
 <rect width="1110" height="395" fill="#fbf8f1"/>
-<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2e3e3b">
-<g transform="translate(0 40) scale(.5)">
-<text x="370" y="30" text-anchor="middle" font-size="22" font-weight="700">讲台方向看向西侧储物</text>
+<g font-family="MiSans Diagram" font-weight="400" style="font-synthesis:none" fill="#2e3e3b">
+<g transform="translate(0 60) scale(.5)">
 <g transform="translate(0 40)">
 <polygon points="56.8,307.2 359.2,441.6 672.4,302.4 370.0,168.0" fill="#f2e5ca" stroke="#7a7161" stroke-width="1"/>
 <polygon points="370.0,168.0 672.4,302.4 672.4,155.2 370.0,20.8" fill="#fff4df" stroke="#7a7161" stroke-width="1"/>
@@ -748,8 +751,7 @@
 <polygon points="411.0,377.0 412.7,377.7 412.7,348.7 411.0,348.0" fill="#849496" stroke="#7a7161" stroke-width="1"/>
 </g>
 </g>
-<g transform="translate(370 40) scale(.5)">
-<text x="370" y="30" text-anchor="middle" font-size="22" font-weight="700">窗侧方向看向南侧前后门</text>
+<g transform="translate(370 60) scale(.5)">
 <g transform="translate(0 40)">
 <polygon points="672.4,302.4 370.0,168.0 56.8,307.2 359.2,441.6" fill="#f2e5ca" stroke="#7a7161" stroke-width="1"/>
 <polygon points="672.4,302.4 370.0,168.0 370.0,20.8 672.4,155.2" fill="#fff4df" stroke="#7a7161" stroke-width="1"/>
@@ -1488,8 +1490,7 @@
 <polygon points="283.6,408.0 132.4,340.8 132.4,302.6 283.6,369.8" fill="#b09063" stroke="#7a7161" stroke-width="1"/>
 </g>
 </g>
-<g transform="translate(740 40) scale(.5)">
-<text x="370" y="30" text-anchor="middle" font-size="22" font-weight="700">从东北侧回看教室后方</text>
+<g transform="translate(740 60) scale(.5)">
 <g transform="translate(0 40)">
 <polygon points="359.2,441.6 56.8,307.2 370.0,168.0 672.4,302.4" fill="#f2e5ca" stroke="#7a7161" stroke-width="1"/>
 <polygon points="672.4,302.4 370.0,168.0 370.0,20.8 672.4,155.2" fill="#fff4df" stroke="#7a7161" stroke-width="1"/>
@@ -2228,7 +2229,10 @@
 <polygon points="299.8,415.2 116.2,333.6 116.2,324.4 299.8,406.0" fill="#b8a28b" stroke="#7a7161" stroke-width="1"/>
 </g>
 </g>
-<text x="555" y="34" text-anchor="middle" font-size="24" font-weight="700">S21 · 三个取景方向</text>
+<text x="555" y="34" text-anchor="middle" font-size="24" font-weight="500">S21 · 三个取景方向</text>
+<text x="185" y="66" text-anchor="middle" font-size="16" font-weight="500">讲台方向看向西侧储物</text>
+<text x="555" y="66" text-anchor="middle" font-size="16" font-weight="500">窗侧方向看向南侧前后门</text>
+<text x="925" y="66" text-anchor="middle" font-size="16" font-weight="500">从东北侧回看教室后方</text>
 <text x="555" y="354" text-anchor="middle" font-size="16">近侧墙体作剖切展示 · 门窗、前后墙与三组同桌位置沿同一平面</text>
 </g>
 </svg>
