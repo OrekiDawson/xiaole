@@ -1,6 +1,6 @@
 {
   "template": "tools/image-cli/prompts/constraints.txt",
-  "legacy_template": "tools/image-cli/prompts/constraints-legacy.txt",
+  "stage_template": "tools/image-cli/prompts/constraints-stages.txt",
   "version_sources": [
     "任务书.md",
     "docs/角色设定.md",

@@ -242,7 +242,7 @@ pub const PROJECT_FILE: &str = "tools/image-cli/project.json";
 #[derive(Deserialize)]
 pub struct Project {
     template: PathBuf,
-    legacy_template: Option<PathBuf>,
+    stage_template: Option<PathBuf>,
     #[serde(default)]
     version_sources: Vec<PathBuf>,
     pub identity_path: PathBuf,
@@ -260,6 +260,32 @@ pub struct Templates {
     pub project: Option<Project>,
     pub version: String,
     pub legacy: bool,
+}
+
+fn parse_sections(source: &str) -> Result<HashMap<String, String>> {
+    let mut sections = HashMap::<String, String>::new();
+    let mut current = None;
+    for line in source.trim_start_matches('\u{feff}').lines() {
+        let heading = line
+            .trim()
+            .strip_prefix('[')
+            .and_then(|name| name.strip_suffix(']'));
+        if let Some(name) = heading {
+            ensure!(
+                !name.is_empty() && !sections.contains_key(name),
+                "提示词模板含空名称或重复段落 {name}。"
+            );
+            current = Some(name);
+            sections.insert(name.to_owned(), String::new());
+        } else if let Some(name) = current {
+            let section = sections.get_mut(name).expect("标题已登记");
+            section.push_str(line);
+            section.push('\n');
+        } else {
+            ensure!(line.trim().is_empty(), "提示词模板正文须在段落标题之后。");
+        }
+    }
+    Ok(sections)
 }
 
 fn uses_stage_options(task: &Task) -> bool {
@@ -416,42 +442,26 @@ impl Templates {
         let data = fs::read_to_string(project_path).context("无法读取 UTF-8 绘本项目配置。")?;
         let project: Project =
             crate::parse_document(project_path, &data).context("绘本项目配置无效。")?;
-        let legacy_path = project.legacy_template.as_deref().filter(|_| {
-            task.is_some_and(|task| {
+        let legacy = project.stage_template.is_some()
+            && task.is_some_and(|task| {
                 !uses_stage_options(task)
                     && (task.scope == Scope::Assets
                         || project.default_age_stage.as_deref() == Some("primary-upper"))
-            })
-        });
-        let template = template_override.map_or_else(
-            || root.join(legacy_path.unwrap_or(&project.template)),
-            Path::to_path_buf,
-        );
+            });
+        let template =
+            template_override.map_or_else(|| root.join(&project.template), Path::to_path_buf);
         let source = fs::read_to_string(&template)
             .with_context(|| format!("无法读取提示词模板 {}。", template.display()))?;
-        let mut sections = HashMap::<String, String>::new();
-        let mut current = None;
-        for line in source.trim_start_matches('\u{feff}').lines() {
-            let heading = line
-                .trim()
-                .strip_prefix('[')
-                .and_then(|name| name.strip_suffix(']'));
-            if let Some(name) = heading {
-                ensure!(
-                    !name.is_empty() && !sections.contains_key(name),
-                    "提示词模板含空名称或重复段落 {name}。"
-                );
-                current = Some(name);
-                sections.insert(name.to_owned(), String::new());
-            } else if let Some(name) = current {
-                let section = sections.get_mut(name).expect("标题已登记");
-                section.push_str(line);
-                section.push('\n');
-            } else {
-                ensure!(line.trim().is_empty(), "提示词模板正文须在段落标题之后。");
+        let mut sections = parse_sections(&source)?;
+        let mut version = vec![(&project.template, digest(source.as_bytes()))];
+        if !legacy && template_override.is_none() {
+            if let Some(path) = &project.stage_template {
+                let source = fs::read_to_string(root.join(path))
+                    .with_context(|| format!("无法读取阶段提示词模板 {}。", path.display()))?;
+                sections.extend(parse_sections(&source)?);
+                version.push((path, digest(source.as_bytes())));
             }
         }
-        let mut version = vec![(&project.template, digest(source.as_bytes()))];
         for file in &project.version_sources {
             let content = fs::read(root.join(file))
                 .with_context(|| format!("无法读取提示词依据 {}。", file.display()))?;
@@ -461,7 +471,7 @@ impl Templates {
         Ok(Self {
             sections,
             standalone_prefix: String::new(),
-            legacy: legacy_path.is_some(),
+            legacy,
             project: Some(project),
             version,
         })

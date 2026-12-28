@@ -784,7 +784,8 @@ def verify_local_preview(cwd, config, sent):
 
 def verify_legacy_receipt(baseline, cwd, repo, sent):
     project = json.loads((repo / "tools/image-cli/project.json").read_text(encoding="utf-8"))
-    legacy_template = repo / project.pop("legacy_template")
+    legacy_template = repo / project["template"]
+    project.pop("stage_template")
     project.pop("age_stages")
     project.pop("default_age_stage")
     legacy_project = cwd / "legacy-project.json"
