@@ -102,6 +102,15 @@
       "note": "图号 2923。同一空间的前后及两侧机位、晚自习和灯位组合参考。蜂巢 thzg9v。"
     },
     {
+      "id": "T08-HAND-SPUN-TOP-ASSET",
+      "path": "source/玩具/传统手捻陀螺/传统手捻陀螺.png",
+      "bytes": 767214,
+      "sha256": "14eafe72df13c2c7d02f37c46493da221c6b81d64a7753da2abb2f46b7379c4f",
+      "status": "正式独立素材",
+      "source": "source/玩具/传统手捻陀螺/制作与审阅.md",
+      "note": "图号 920。GPT Image 2 以图号 760 正文原图为输入，保留捻柄、红黄同心环及圆钝转尖。蜂巢 t08gmi。"
+    },
+    {
       "id": "T08-HAND-SPUN-TOP-STORY",
       "path": "玩具/小乐在地面玩手捻陀螺.png",
       "bytes": 5773729,
