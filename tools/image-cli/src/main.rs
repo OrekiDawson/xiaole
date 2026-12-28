@@ -1,3 +1,4 @@
+mod age;
 mod artwork;
 mod batch;
 mod cache;
@@ -15,7 +16,7 @@ use provider::Providers;
 use serde::Deserialize;
 use std::{
     fs,
-    num::NonZeroU16,
+    num::{NonZeroU8, NonZeroU16},
     path::{Path, PathBuf},
     process::ExitCode,
 };
@@ -138,6 +139,30 @@ struct Task {
     /// 儿童场景 children 或普通场景 ordinary，角色任务必填。
     #[arg(long, value_enum)]
     scene: Option<Scene>,
+    /// 选择项目配置中的角色阶段。省略时使用项目默认阶段。
+    #[arg(long)]
+    age_stage: Option<String>,
+    /// 同框的其他正式角色阶段，可重复填写。
+    #[arg(long = "co-age-stage")]
+    #[serde(default)]
+    co_age_stages: Vec<String>,
+    /// 同框角色的年龄、位置、动作及可选服装绑定，接受 JSON 对象，可重复。
+    #[arg(long = "co-character", value_parser = age::CoCharacter::parse)]
+    #[serde(default)]
+    co_characters: Vec<age::CoCharacter>,
+    /// 显式启用所选阶段的场景条件，例如 campus 或 dorm，可重复。
+    #[arg(long = "stage-context")]
+    #[serde(default)]
+    stage_contexts: Vec<String>,
+    /// 当前累计年级。初一至初三用 7～9，高一至高三用 10～12。
+    #[arg(long)]
+    school_grade: Option<NonZeroU8>,
+    /// 当前队员状态：not-joined、member 或 left。
+    #[arg(long, value_enum)]
+    pioneer_status: Option<age::PioneerStatus>,
+    /// 选择所用阶段的正式身份参考机位。
+    #[arg(long)]
+    identity_view: Option<String>,
     /// 覆盖默认视觉身高，单位为厘米，使用正整数。
     #[arg(long)]
     visual_height: Option<NonZeroU16>,
@@ -260,6 +285,7 @@ fn preflight(
     snapshots: &mut ReferenceSnapshots,
 ) -> Result<(Prepared, Output)> {
     let task = &entry.task;
+    let stages = templates.resolve_stages(root, task)?;
     let output = Output::new(out, &task.name)?;
     let prompt_path = inputs.join(&task.prompt);
     ensure!(
@@ -284,7 +310,31 @@ fn preflight(
                     .any(|reference| reference.role == Role::Wardrobe),
             "--wardrobe-id 仅用于角色，并与 wardrobe= 参考互斥。"
         );
-        references.push(Reference::wardrobe(root, project, id, cache)?);
+        let registry = match stages.first() {
+            Some(stage) => stage
+                .config
+                .wardrobe_registry
+                .as_deref()
+                .context("当前阶段未登记正式衣柜，可使用适用的 wardrobe= 参考。")?,
+            None => &project.wardrobe_registry,
+        };
+        references.push(Reference::wardrobe(root, project, registry, id, cache)?);
+    }
+    for stage in &stages {
+        if let Some(id) = stage
+            .binding
+            .and_then(|binding| binding.wardrobe_id.as_deref())
+        {
+            let registry = stage
+                .config
+                .wardrobe_registry
+                .as_deref()
+                .with_context(|| format!("角色阶段 {} 未登记正式衣柜。", stage.id))?;
+            let project = templates.project.as_ref().context("需要绘本项目配置。")?;
+            let mut reference = Reference::wardrobe(root, project, registry, id, cache)?;
+            reference.age_stage = Some(stage.id.to_owned());
+            references.push(reference);
+        }
     }
     let editing = references
         .iter()
@@ -301,8 +351,7 @@ fn preflight(
         task,
         default_provider,
         editing,
-        references.len()
-            + usize::from(templates.project.is_some() && task.scope == Scope::Character),
+        references.len() + templates.identity_count(task, &stages),
     )?;
     if let Some(path) = &task.negative_prompt {
         ensure!(spec.negative_prompt, "所选模型未声明支持独立负向提示词。");
@@ -312,8 +361,21 @@ fn preflight(
         ensure!(!negative.is_empty(), "负向提示词不能为空。");
         spec.fields["negative_prompt"] = serde_json::json!(negative);
     }
+    let stage_negative = stages
+        .iter()
+        .filter_map(|stage| stage.negative.as_deref())
+        .collect::<Vec<_>>();
+    if spec.negative_prompt && stages.len() == 1 && !stage_negative.is_empty() {
+        let explicit = spec.fields["negative_prompt"].as_str();
+        let negative = stage_negative
+            .into_iter()
+            .chain(explicit)
+            .collect::<Vec<_>>()
+            .join("\n\n");
+        spec.fields["negative_prompt"] = serde_json::json!(negative);
+    }
     let request = artwork::prepare(
-        root, task, spec, &text, references, templates, cache, snapshots,
+        root, task, spec, &text, references, templates, &stages, cache, snapshots,
     )?;
     Ok((request, output))
 }
@@ -349,7 +411,6 @@ async fn run(cli: Cli) -> Result<()> {
     let root = locate_root(cli.repo.as_deref(), &cwd)?;
     let output = cli.output.unwrap_or_else(|| root.join("tmp/seedream"));
     let providers = Providers::load(cli.config.as_deref())?;
-    let templates = Templates::load(&root, cli.project.as_deref(), cli.template.as_deref())?;
     let (mut entries, inputs) = match command {
         Command::Generate(task) => (
             vec![Entry {
@@ -385,6 +446,10 @@ async fn run(cli: Cli) -> Result<()> {
             entry.task.model = Some(value.clone());
         }
     }
+    let template_task = &entries.first().context("缺少生图任务。")?.task;
+    let templates = Templates::load_for_task(
+        &root, cli.project.as_deref(), cli.template.as_deref(), Some(template_task),
+    )?;
     let mut snapshots = ReferenceSnapshots::default();
     let jobs = entries
         .iter()

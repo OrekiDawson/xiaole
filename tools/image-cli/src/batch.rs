@@ -525,7 +525,9 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                 let project = resolve_path(task.project, cli.project.as_deref());
                 let template = resolve_path(task.template, cli.template.as_deref());
                 let providers = Providers::load(config.as_deref())?;
-                let templates = Templates::load(&root, project.as_deref(), template.as_deref())?;
+                let templates = Templates::load_for_task(
+                    &root, project.as_deref(), template.as_deref(), Some(&entry.task),
+                )?;
                 // 清单原有的逐项输出路径优先于批次的默认输出目录。
                 let output = task
                     .output
