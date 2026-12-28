@@ -148,6 +148,14 @@
   <rect x="113.8" y="652.8" width="98.0" height="166.6" rx="23.5" fill="#cbdbb1" stroke="#8fa57c"/>
   <rect x="104.0" y="643.0" width="117.6" height="186.2" rx="29.4" fill="none" stroke="#f4f0d4" stroke-dasharray="4 3"/>
   <path d="M153.0,633.2 L172.6,633.2" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="189.3" y="632.7" width="14.2" height="22.1" rx="1.2" fill="#c8d2c3" stroke="#718783"/>
+  <rect x="190.7" y="634.0" width="11.3" height="1.8" rx="0.0" fill="#fff5de" stroke="none"/>
+  <rect x="190.7" y="638.1" width="11.3" height="1.8" rx="0.0" fill="#fff5de" stroke="none"/>
+  <rect x="190.7" y="642.2" width="11.3" height="1.8" rx="0.0" fill="#fff5de" stroke="none"/>
+  <rect x="190.7" y="646.3" width="11.3" height="1.8" rx="0.0" fill="#fff5de" stroke="none"/>
+  <rect x="190.7" y="650.4" width="11.3" height="1.8" rx="0.0" fill="#fff5de" stroke="none"/>
+  <path d="M196.1,613.6 L196.1,632.2" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <path d="M196.1,653.8 L196.1,672.4" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
   <text x="158.9" y="651.8" class="note">骑行环道</text>
   <text x="162.8" y="731.2" class="note">跑跳草地</text>
   <rect x="251.0" y="633.2" width="303.8" height="196.0" rx="9.8" fill="#e5c29e" stroke="#a28263" stroke-dasharray="6 4"/>
@@ -159,14 +167,14 @@
   <rect x="402.9" y="672.4" width="44.1" height="14.7" rx="1.5" fill="#e3c395" stroke="#876a48" stroke-dasharray="3 2"/>
   <rect x="491.1" y="668.5" width="29.4" height="17.6" rx="1.5" fill="#caa982" stroke="#876a48"/>
   <rect x="260.8" y="667.5" width="19.6" height="19.6" rx="2.0" fill="#d4bd88" stroke="#876a48"/>
-  <rect x="290.2" y="694.9" width="15.7" height="51.0" rx="2.9" fill="#edb775" stroke="#8a6849"/>
-  <rect x="277.5" y="748.8" width="41.2" height="39.2" rx="3.9" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
-  <path d="M378.4,694.9 L378.4,711.6 L393.1,726.3 L407.8,726.3 L417.6,736.1 L417.6,755.7" fill="none" stroke="#dfb176" stroke-width="14.700000000000001" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M378.4,694.9 L378.4,711.6 L393.1,726.3 L407.8,726.3 L417.6,736.1 L417.6,755.7" fill="none" stroke="#7f684c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="398.0" y="758.6" width="39.2" height="35.3" rx="3.9" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
-  <path d="M466.6,695.9 L466.6,711.6 L481.3,725.3 L486.2,737.1 L486.2,752.8" fill="none" stroke="#ad8060" stroke-width="17.64" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M466.6,695.9 L466.6,711.6 L481.3,725.3 L486.2,737.1 L486.2,752.8" fill="none" stroke="#f0c681" stroke-width="11.76" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="466.6" y="756.7" width="39.2" height="37.2" rx="3.9" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
+  <rect x="290.2" y="694.9" width="15.7" height="22.1" rx="2.9" fill="#edb775" stroke="#8a6849"/>
+  <rect x="277.5" y="719.9" width="41.2" height="39.2" rx="3.9" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
+  <path d="M378.4,694.9 L378.4,702.3 L383.8,708.2 L390.7,709.8 L394.4,715.1 L394.4,719.4" fill="none" stroke="#dfb176" stroke-width="14.700000000000001" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M378.4,694.9 L378.4,702.3 L383.8,708.2 L390.7,709.8 L394.4,715.1 L394.4,719.4" fill="none" stroke="#7f684c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="376.9" y="723.4" width="36.3" height="40.2" rx="3.9" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
+  <path d="M466.6,695.9 L466.6,705.0 L471.5,711.8 L474.4,719.4 L474.4,726.8" fill="none" stroke="#ad8060" stroke-width="17.64" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M466.6,695.9 L466.6,705.0 L471.5,711.8 L474.4,719.4 L474.4,726.8" fill="none" stroke="#f0c681" stroke-width="11.76" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="455.8" y="731.7" width="37.2" height="39.7" rx="3.9" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
   <rect x="327.4" y="711.6" width="29.4" height="10.8" rx="4.9" fill="#b6c5a2" stroke="#6d8767"/>
   <rect x="343.1" y="734.1" width="20.6" height="18.6" rx="2.9" fill="#f0deb2" stroke="#977752"/>
   <circle cx="241.2" cy="662.6" r="4.2" fill="#477c7a" stroke="none"/>
@@ -230,7 +238,7 @@
   <text x="965.0" y="440.0" class="note">三个小院南门接共享游戏场</text>
   <text x="965.0" y="603.0" class="head">游乐场</text>
   <text x="965.0" y="633.0" class="note">中央组合设施与缓冲铺装</text>
-  <text x="965.0" y="660.0" class="note">环道围合西侧跑跳草地</text>
+  <text x="965.0" y="660.0" class="note">环道北侧设步行横道，骑行让行</text>
   <text x="965.0" y="687.0" class="note">东侧摆动区与沙水区分开</text>
   <text x="965.0" y="714.0" class="note">详见户外游乐区尺度底稿</text>
   </svg>

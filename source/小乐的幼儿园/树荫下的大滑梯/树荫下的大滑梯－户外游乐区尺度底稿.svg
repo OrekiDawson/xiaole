@@ -14,6 +14,14 @@
   <rect x="130.0" y="195.0" width="125.0" height="212.5" rx="30.0" fill="#cbdbb1" stroke="#8fa57c"/>
   <rect x="117.5" y="182.5" width="150.0" height="237.5" rx="37.5" fill="none" stroke="#f4f0d4" stroke-dasharray="4 3"/>
   <path d="M180.0,170.0 L205.0,170.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="226.2" y="169.4" width="18.1" height="28.1" rx="1.5" fill="#c8d2c3" stroke="#718783"/>
+  <rect x="228.1" y="171.0" width="14.4" height="2.2" rx="0.0" fill="#fff5de" stroke="none"/>
+  <rect x="228.1" y="176.2" width="14.4" height="2.2" rx="0.0" fill="#fff5de" stroke="none"/>
+  <rect x="228.1" y="181.5" width="14.4" height="2.2" rx="0.0" fill="#fff5de" stroke="none"/>
+  <rect x="228.1" y="186.8" width="14.4" height="2.2" rx="0.0" fill="#fff5de" stroke="none"/>
+  <rect x="228.1" y="192.0" width="14.4" height="2.2" rx="0.0" fill="#fff5de" stroke="none"/>
+  <path d="M235.0,145.0 L235.0,168.8" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <path d="M235.0,196.2 L235.0,220.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
   <text x="187.5" y="193.8" class="note">骑行环道</text>
   <text x="192.5" y="295.0" class="note">跑跳草地</text>
   <text x="192.5" y="232.5" class="tiny">三轮车与滑步车</text>
@@ -27,14 +35,14 @@
   <rect x="498.8" y="220.0" width="56.2" height="18.8" rx="1.9" fill="#e3c395" stroke="#876a48" stroke-dasharray="3 2"/>
   <rect x="611.2" y="215.0" width="37.5" height="22.5" rx="1.9" fill="#caa982" stroke="#876a48"/>
   <rect x="317.5" y="213.8" width="25.0" height="25.0" rx="2.5" fill="#d4bd88" stroke="#876a48"/>
-  <rect x="355.0" y="248.7" width="20.0" height="65.0" rx="3.8" fill="#edb775" stroke="#8a6849"/>
-  <rect x="338.8" y="317.5" width="52.5" height="50.0" rx="5.0" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
-  <path d="M467.5,248.7 L467.5,270.0 L486.2,288.8 L505.0,288.8 L517.5,301.2 L517.5,326.2" fill="none" stroke="#dfb176" stroke-width="18.75" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M467.5,248.7 L467.5,270.0 L486.2,288.8 L505.0,288.8 L517.5,301.2 L517.5,326.2" fill="none" stroke="#7f684c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="492.5" y="330.0" width="50.0" height="45.0" rx="5.0" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
-  <path d="M580.0,250.0 L580.0,270.0 L598.8,287.5 L605.0,302.5 L605.0,322.5" fill="none" stroke="#ad8060" stroke-width="22.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M580.0,250.0 L580.0,270.0 L598.8,287.5 L605.0,302.5 L605.0,322.5" fill="none" stroke="#f0c681" stroke-width="15.0" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="580.0" y="327.5" width="50.0" height="47.5" rx="5.0" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
+  <rect x="355.0" y="248.7" width="20.0" height="28.1" rx="3.8" fill="#edb775" stroke="#8a6849"/>
+  <rect x="338.8" y="280.6" width="52.5" height="50.0" rx="5.0" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
+  <path d="M467.5,248.7 L467.5,258.1 L474.4,265.6 L483.1,267.8 L487.9,274.5 L487.9,280.0" fill="none" stroke="#dfb176" stroke-width="18.75" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M467.5,248.7 L467.5,258.1 L474.4,265.6 L483.1,267.8 L487.9,274.5 L487.9,280.0" fill="none" stroke="#7f684c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="465.6" y="285.0" width="46.2" height="51.2" rx="5.0" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
+  <path d="M580.0,250.0 L580.0,261.6 L586.2,270.2 L590.0,280.0 L590.0,289.4" fill="none" stroke="#ad8060" stroke-width="22.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M580.0,250.0 L580.0,261.6 L586.2,270.2 L590.0,280.0 L590.0,289.4" fill="none" stroke="#f0c681" stroke-width="15.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="566.2" y="295.6" width="47.5" height="50.6" rx="5.0" fill="none" stroke="#a38364" stroke-dasharray="3 2"/>
   <rect x="402.5" y="270.0" width="37.5" height="13.8" rx="6.2" fill="#b6c5a2" stroke="#6d8767"/>
   <rect x="422.5" y="298.8" width="26.2" height="23.8" rx="3.8" fill="#f0deb2" stroke="#977752"/>
   <circle cx="292.5" cy="207.5" r="5.4" fill="#477c7a" stroke="none"/>
@@ -61,13 +69,13 @@
   <text x="367.5" y="228.8" class="tiny">西台</text>
   <text x="470.0" y="228.8" class="tiny">中台</text>
   <text x="582.5" y="228.8" class="tiny">东台</text>
-  <text x="366.2" y="340.0" class="tiny">直滑道</text>
-  <text x="517.5" y="353.8" class="tiny">弯滑道</text>
-  <text x="606.2" y="352.5" class="tiny">筒状道</text>
+  <text x="366.2" y="298.8" class="tiny">直滑道</text>
+  <text x="488.8" y="303.8" class="tiny">弯滑道</text>
+  <text x="590.0" y="311.2" class="tiny">筒状道</text>
   <text x="422.5" y="331.3" class="tiny">地面钻爬</text>
   <text x="495.0" y="395.0" class="tiny">缓冲铺装</text>
   <text x="712.5" y="405.0" class="tiny">座椅看护</text>
-  <text x="273.8" y="230.0" class="tiny">西侧看护</text>
+  <text x="324.4" y="160.6" class="tiny">西侧看护</text>
   <text x="792.5" y="242.5" class="tiny">独木桥与梅花桩</text>
   <text x="905.0" y="241.3" class="tiny">前后净空</text>
   <text x="777.5" y="398.7" class="tiny">浅沙坑</text>
@@ -77,6 +85,7 @@
   <text x="527.5" y="203.8" class="tiny">绳网桥</text>
   <text x="650.0" y="260.0" class="tiny">低攀爬墙</text>
   <text x="321.2" y="265.0" class="tiny">攀爬网</text>
+  <path d="M318.8,166.9 L295.0,201.9" fill="none" stroke="#527574" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M651.2,253.8 L637.5,237.5" fill="none" stroke="#786a55" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M323.8,257.5 L330.0,238.8" fill="none" stroke="#786a55" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M105.0,145.0 L292.5,145.0 L715.0,145.0 L942.5,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
@@ -101,12 +110,12 @@
   <text x="1116.0" y="223.0" class="note">直滑道、弯滑道、筒状道朝南</text>
   <text x="1116.0" y="247.0" class="note">西侧低攀爬网，东侧低攀爬墙</text>
   <text x="1116.0" y="271.0" class="note">桥面随平台高差缓接并设连续防护</text>
-  <text x="1116.0" y="295.0" class="note">钻爬隧道走低位，与高台通路分开</text>
+  <text x="1116.0" y="295.0" class="note">直槽总长约 2.25 米，含低缓出口</text>
   <text x="1116.0" y="350.0" class="head">通行和看护</text>
   <text x="1116.0" y="380.0" class="note">蓝绿圆点为教师看护位</text>
   <text x="1116.0" y="404.0" class="note">短蓝线为铺装边缘排水</text>
   <text x="1116.0" y="428.0" class="note">滑出留在缓冲区内，不接穿行步道</text>
-  <text x="1116.0" y="452.0" class="note">秋千前后留空，骑行从北侧单点进出</text>
-  <text x="1116.0" y="476.0" class="note">近树荫设种植、沙坑和浅水台</text>
-  <text x="632.0" y="604.0" class="note">场地和平台高度用于绘本连续性；搭建条件与实施尺度须另行核定。</text>
+  <text x="1116.0" y="452.0" class="note">秋千前后留空，草地走北侧横道</text>
+  <text x="1116.0" y="476.0" class="note">骑行在横道前减速、让行步行幼儿</text>
+  <text x="632.0" y="604.0" class="note">三条滑道的槽体为平面落位，轴测表现坡段及低缓出口。实施尺度须另行核定。</text>
   </svg>

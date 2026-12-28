@@ -5,8 +5,8 @@
     {
       "id": "AGE-KG01-PLAN",
       "path": "source/小乐的幼儿园/走进幼儿园/走进幼儿园－总平面尺度底稿.svg",
-      "bytes": 24159,
-      "sha256": "3a7fd8f1b151a24f4c662ebe5ad944cfc6bc65bffd4f45f4e8044c79b676600b",
+      "bytes": 25055,
+      "sha256": "0d6bfbc638a1310b789006a4cf9dd112551a54d508195cac2cfa728e6334785c",
       "status": "幼儿园总平面尺度底稿",
       "source": "docs/小乐的幼儿园.md",
       "note": "成长章节 P2，蜂巢 t957ur。总用地 76 × 82 米。"
@@ -14,8 +14,8 @@
     {
       "id": "AGE-KG01-OUTDOOR-PLAN",
       "path": "source/小乐的幼儿园/树荫下的大滑梯/树荫下的大滑梯－户外游乐区尺度底稿.svg",
-      "bytes": 10808,
-      "sha256": "b01a1a0d548bfc45d92dc957fef10c610a25228dc74a72c6e1a58e9d95ce63c2",
+      "bytes": 11837,
+      "sha256": "2c70face62a3b5c458c397b167410bc4fd69838222779cd7b073312b2a2fd83c",
       "status": "幼儿园户外尺度底稿",
       "source": "docs/小乐的幼儿园.md",
       "note": "成长章节 P2，蜂巢 t957ur。共享游乐场 70 × 29 米，三平台组合设施及独立活动区。"
