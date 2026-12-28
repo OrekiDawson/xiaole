@@ -28,10 +28,10 @@ Windows 与 Linux 的 Codex 都可以使用本机已授权的火山方舟 SDK �
 
 从[绘本水粉提示词模板](gouache-storybook-prompt.txt)开始，填写动作、道具、接触点、机位、光线和本轮改动范围。对照[正式风格参考集](../../docs/参考资料/水粉绘本画风参考.md)选择切题的场景参考。现有工具可用 `pose=` 传入兼作构图与笔触参考的一张图，并在提示词里说明用途；含角色的请求仍由工具载入唯一身份基准。摇摇车另带正式结构图，优先保留结构与身份所需的参考位置。
 
-- 每次有小乐出现都使用 `--scope character`。脚本会从正式仓库取 `HEAD-ARK55-01` 高清 PNG、核对 SHA-256，并把原画放在输入图 1。缺原画或校验不符时停止；上一轮出图不能替代身份基准。
+- 这组旧 Python 示例的角色模式固定使用 HEAD-ARK55-01，并核对原画 SHA-256。Rust 的角色任务按实际阶段取正式身份，见[统一 Rust 工具的提示词与中文帮助](#统一-rust-工具的提示词与中文帮助)。
 - 保留模板中的学习用品限制段，角色、场景和独立道具模式均适用，实际看图按[全项目学习用具规则](../../docs/学习与校园.md#学习用具与画面边界)复核。
 - 提示词文件须分别写明 `改动：…` 和 `保留：…`。保留所选阶段正式头部、体态和绘本气质；仅默认主线实际 11 岁、赤足 145 cm、面部视觉约 7～8 岁、服装审美约 5～7 岁且符合 145 cm 体型。年龄设定是对原画的说明，不要求模型重新设计外观。
-- 可重复使用 `--reference 用途=路径`：`edit` 是局部编辑目标（最多一张），`prop` 是道具结构图，`device` 是已获授权的设备图，`pose` 是姿态与构图图。工具最多接收四张图，角色模式的四张包括原画。角色身份用图 1，道具结构用对应的道具图；只有已授权的参考图可送至方舟。
+- 旧 Python 角色示例中的 edit、prop、device 和 pose 保持原用途。参考位置沿脚本的实际预览核对。Rust 的初始阶段设计使用 character-design 和 design=，文件和参考上限以当前命令为准。
 - 无角色的独立道具、背景、原创素材用 `--scope assets`。只有这个模式允许不提供参考图。它不能用于小乐的脸、头发、角色分层或剪影；这里由提交者如实选择，脚本不做语义识别。
 
 ### 离线检查与提交
@@ -92,12 +92,15 @@ Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局�
 
 | 条件 | CLI 选项 | 批量 JSON 字段 | 取值与组合 |
 | --- | --- | --- | --- |
-| 范围与模式 | `--scope` 和子命令 | `scope`、`action` | `character` 加入并校验 HEAD-ARK55-01，`assets` 用于独立素材。子命令 `generate`、`edit`、`refine`。 |
+| 范围与模式 | `--scope` 和子命令 | `scope`、`action`  角色任务按阶段加入并核对已验收身份，独立素材不加入人物身份。编辑目标在相应编辑接口的首位，正式身份图号按预览核对。 |
 | 场景及视觉身高 | `--scene`、`--visual-height` | `scene`、`visual_height` | 角色必选 `children` 或 `ordinary`，按所选年龄阶段配置取视觉身高；默认主线分别约140及145～150厘米。显式正整数覆盖仅改变视觉尺度，不改变标准身高或身份。独立素材省略两项。场景由 Agent 按[任务书](../../任务书.md#两种场景同一个小乐)选定。 |
-| 创作类型 | `--creation` | `creation` | 角色可选 `illustration`、`pose-reference`、`wardrobe-reference`；独立素材可选 `asset`、`prop-sheet`、`background-plate`。省略时只保留范围规则。 |
+| 年龄阶段与机位 | --age-stage、--identity-view、--stage-context | age_stage、identity_view、stage_contexts | 选择已配置阶段和正式身份机位，可显式带入校园或宿舍条件。未指定时沿默认小学高年级。 |
+| 同框阶段 | --co-age-stage、--co-character | co_age_stages、co_characters | 每位正式角色按阶段绑定各自参考。结构化同框人物可写画面位置、动作、服装和身份机位。 |
+| 创作类型 | `--creation` | `creation`  角色可选 illustration、pose-reference、wardrobe-reference 和 character-design。初始设计需显式给 design= 参考。独立素材可选 asset、prop-sheet 和 background-plate。省略时按范围组合。 |
 | 季节、地点、时段 | `--season`、`--location`、`--time-of-day` | `season`、`location`、`time_of_day` | 四季可选 `spring/summer/autumn/winter`，地点填具体地点，时段可选 `morning/day/evening/night`。季节和时段影响光线，季节也影响环境及服装适宜性，已选衣柜款和本轮明确要求优先。 |
 | 正式服装 | `--wardrobe-id` | `wardrobe_id` | 稳定款式编号直接查[资产清单](../../美术资产清单.json)中标为已制作验收的正式服装参考。[衣柜映射](../image-cli/wardrobe.json)补充正式编号与既有款式图资产号不同的情况。自动核对参考图哈希。单次无编号可显式提交 `wardrobe=`，二者择一；无编号或参考时按任务正文所指复用合规格服装。新服装先登记，用 `wardrobe-reference` 制作。 |
 | 人物活动 | `--activity` 可重复 | `activities` 数组 | `study/toy-play/gymnastics/military-training/military-break/watch-photo/watch-call/watch-pair`。体操用 `pose=` 指定标准示范截图并在正文写明拍位；正式军训与自由休息择一。手表通话与碰一碰使用儿童场景。 |
+| 少先队条件 | --school-grade、--pioneer-status | school_grade、pioneer_status | 结合活动 pioneer-activity 或 pioneer-leaving-ceremony，按学段、年级和队员状态配置红领巾。 |
 | 表情、景别 | `--expression`、`--shot` | `expression`、`shot` | 表情 `neutral/focused/serious/joyful/curious/tired`，景别 `close-up/medium/full-body/wide`。具体眼神、口型、机位仍在正文写。正式军训禁笑，不能同时选 `joyful`。 |
 | 配饰、固定人物 | `--accessory`、`--fixed-character` 可重复，`--cast` | `accessories`、`fixed_characters` 数组，`cast` | 配饰为 `watch-worn/watch-removed/red-scarf`。使用手表时不能同时取下。配角可选 `fixed/extras/mixed`，可列固定人物名称并用 `cast=` 补充正式参考。 |
 | 手表情境例外 | `--watch-context` | `watch_context` | `sleep/bathing/unsuitable-sport`。整画任务在相应情境摘下，局部编辑默认保留原有佩戴状态。若局部编辑确需改动手表，可指定 `--accessory watch-worn` 或 `--accessory watch-removed`。 |

@@ -101,6 +101,14 @@ def verify_age_stages(baseline, cwd, repo, portrait, props):
                 "--model", "detail", "--reference", f"edit={source}"]
         assert "精修任务的角色阶段须与编辑底稿一致" in run(edit, cwd, success=False)
         assert "主体角色阶段：学龄前时期" in run([*edit, "--age-stage", "preschool"], cwd)
+    formal_main = repo / "玩具/小乐在地面玩手捻陀螺.png"
+    assert not formal_main.with_suffix(".json").exists()
+    primary_edit = [*baseline, "--print-prompt", "refine", "--scope", "character", "--scene", "ordinary",
+                    "--prompt", "task.txt", "--name", "primary-stage-edit", "--provider", "first",
+                    "--model", "detail", "--reference", f"edit={formal_main}"]
+    assert "HEAD-ARK55-01" in run(primary_edit, cwd)
+    assert "精修任务的角色阶段须与编辑底稿一致" in run(
+        [*primary_edit, "--age-stage", "preschool"], cwd, success=False)
     data["age_stages"]["adult"]["identity"] = {
         "path": "adult-test.png", "sha256": sha256(fixture).hexdigest(), "asset_id": "TEST-ADULT", "accepted": False}
     config.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
@@ -973,7 +981,7 @@ def main():
                      "docs/广播体操.md", "docs/数字娱乐.md", "衣柜/README.md", "docs/校园衣柜.md", "美术资产清单.json",
                      "tools/image-cli/project.json", "tools/image-cli/wardrobe.json",
                      "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
-                     "小乐的过去和未来/幼儿园/学龄前小乐在班里搭积木.png",
+                     "小乐的过去和未来/幼儿园/学龄前小乐在班里搭积木.png", "玩具/小乐在地面玩手捻陀螺.png",
                      "source/衣柜/校园校服/校园校服款式-02.png", "角色原画/小乐全身正式原画.png", "source/衣柜/松针绿冬装/松针绿冬装-04.png"]:
             target = repo / file
             target.parent.mkdir(parents=True, exist_ok=True)
