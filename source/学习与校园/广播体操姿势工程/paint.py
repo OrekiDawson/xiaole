@@ -199,7 +199,7 @@ def sampled(source, points):
 
 @lru_cache
 def uniform_parts(root):
-    source = Image.open(Path(root) / "衣柜/春秋校服正视-01.png").convert("RGBA")
+    source = Image.open(Path(root) / "source/衣柜/校园校服/春秋校服正视-01.png").convert("RGBA")
     head = sampled(
         source,
         [
@@ -306,7 +306,7 @@ def uniform_parts(root):
             (199, 644),
         ],
     )
-    side_source = Image.open(Path(root) / "衣柜/夏季校服侧背-03.png").convert("RGBA")
+    side_source = Image.open(Path(root) / "source/衣柜/校园校服/夏季校服侧背-03.png").convert("RGBA")
     side_head = sampled(
         side_source,
         [

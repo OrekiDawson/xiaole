@@ -8,18 +8,19 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-DESIGN = REPO
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=DESIGN / "衣柜")
+    parser.add_argument("--output", type=Path, help="Write all crops to this directory instead of beside their originals.")
     output = parser.parse_args().output
-    output.mkdir(parents=True, exist_ok=True)
     settings = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
     width = settings["display_width_px"]
     for name, record in settings["images"].items():
-        with Image.open(REPO / record["source"]) as source:
+        original = REPO / record["source"]
+        destination = output if output is not None else original.parent
+        destination.mkdir(parents=True, exist_ok=True)
+        with Image.open(original) as source:
             left, top, right, bottom = record["crop_xyxy"]
             if not (0 <= left < right <= source.width and 0 <= top < bottom <= source.height):
                 raise ValueError(f"Crop exceeds the source canvas: {name}")
@@ -28,7 +29,7 @@ def main():
             image = source.convert("RGB").crop((left, top, right, bottom))
         height = round(image.height * width / image.width)
         image.resize((width, height), Image.Resampling.LANCZOS).save(
-            output / f"{name}.webp", quality=88, method=6,
+            destination / f"{name}.webp", quality=88, method=6,
         )
 
 
