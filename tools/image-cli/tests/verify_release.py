@@ -15,17 +15,220 @@ from zlib import crc32
 
 ROOT = Path(__file__).resolve().parents[3]
 EXE = Path(sys.argv[1]).resolve()
+LEGACY_EXE = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else None
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWZQAAAAASUVORK5CYII=")
 
 
-def run(args, cwd, success=True, display=False):
-    done = subprocess.run([str(EXE), *map(str, args)], cwd=cwd, capture_output=True, timeout=30)
+def run(args, cwd, success=True, display=False, executable=EXE):
+    done = subprocess.run([str(executable), *map(str, args)], cwd=cwd, capture_output=True, timeout=30)
     output = done.stdout.decode("utf-8", errors="strict")
     errors = done.stderr.decode("utf-8", errors="strict")
     assert (done.returncode == 0) == success, (args, done.returncode, output, errors)
     if display:
         print(output or errors, end="")
     return output + errors
+
+
+def verify_age_stages(baseline, cwd, repo, portrait, props):
+    expected = {
+        "toddler": (90, "约 90", "约 90"),
+        "preschool": (110, "约 110", "约 110"),
+        "primary-lower": (125, "125～130", "约 120"),
+        "primary-upper": (145, "145～150", "约 140"),
+        "junior-high": (160, "160～165", "约 155"),
+        "senior-high": (170, "170～175", "约 165"),
+        "university": (175, "约 175", "约 175"),
+        "adult": (175, "约 175", "约 175"),
+    }
+    for stage, (barefoot, ordinary, children) in expected.items():
+        for scene, height in (("ordinary", ordinary), ("children", children)):
+            defaults = [*baseline, "--print-prompt", *portrait, "--age-stage", stage, "--scene", scene]
+            formal = stage in {"preschool", "primary-upper"}
+            options = [] if formal else ["--creation", "character-design", "--reference", "design=pose.png"]
+            text = run([*defaults, *options, "--activity", "study"], cwd)
+            assert f"（{stage}）" in text and f"标准赤足身高 {barefoot} 厘米" in text
+            gap = "" if height.startswith("约") else " "
+            assert f"本画视觉身高倾向{gap}{height} 厘米" in text
+            if stage != "primary-upper":
+                assert "HEAD-ARK55-01" not in text and "四至五年级" not in text and "D17" not in text
+                assert ("初始角色设计参考" in text) == (not formal)
+            if stage == "preschool":
+                assert "学龄前时期的唯一正式角色身份" in text
+    base = [*baseline, "--print-prompt", *portrait, "--scene", "children"]
+    assert "尚无正式身份参考" in run([*base, "--age-stage", "adult"], cwd, success=False)
+    assert "未登记角色阶段" in run([*base, "--age-stage", "unknown"], cwd, success=False)
+    assert "用于配置了阶段的角色任务" in run(
+        [*baseline, "--print-prompt", *props, "--name", "age-assets-error", "--age-stage", "adult"], cwd, success=False)
+    options = ["--age-stage", "adult", "--creation", "character-design", "--reference", "design=pose.png"]
+    overridden = run([*base, *options, "--visual-height", 177], cwd)
+    assert "标准赤足身高 175 厘米" in overridden and "视觉身高倾向约 177 厘米" in overridden
+    for stage_name, context, expected in [
+        ("senior-high", "campus", "35 名学生"),
+        ("university", "dorm", "四人间上床下桌宿舍"),
+    ]:
+        draft = [*base, "--age-stage", stage_name, "--creation", "character-design", "--reference", "design=pose.png"]
+        assert expected not in run(draft, cwd)
+        assert expected in run([*draft, "--stage-context", context], cwd)
+    junior = [*base, "--age-stage", "junior-high", "--creation", "character-design", "--reference", "design=pose.png"]
+    assert "学习用具按初中课程" not in run(junior, cwd)
+    assert "学习用具按初中课程" in run([*junior, "--activity", "study"], cwd)
+    (cwd / "gymnastics-pose.png").write_bytes(PNG + b"gymnastics-pose")
+    for stage_name, routine in [("preschool", "世界真美好"), ("primary-upper", "七彩阳光"),
+                                ("junior-high", "放飞理想")]:
+        gym_options = (["--creation", "character-design", "--reference", "design=pose.png"]
+                       if stage_name == "junior-high" else [])
+        preview = run([*base, "--age-stage", stage_name, *gym_options, "--activity", "gymnastics",
+                       "--reference", "pose=gymnastics-pose.png"], cwd)
+        assert routine in preview
+        assert all(other not in preview for other in ("世界真美好", "七彩阳光", "放飞理想") if other != routine)
+    template = repo / "tools/image-cli/prompts/age-stages/adult.txt"
+    original = template.read_text(encoding="utf-8")
+    template.write_text(original + "\n外部模板即时更新校验。", encoding="utf-8")
+    assert "外部模板即时更新校验" in run([*base, *options], cwd)
+    template.write_text(original, encoding="utf-8")
+    config = repo / "tools/image-cli/project.json"
+    initial = config.read_text(encoding="utf-8")
+    data = json.loads(initial)
+    fixture = PNG + b"adult-identity"
+    (repo / "adult-test.png").write_bytes(fixture)
+    formal = repo / "小乐的过去和未来/幼儿园/学龄前小乐在班里搭积木.png"
+    duplicate = cwd / "moved-edit-target.png"
+    shutil.copyfile(formal, duplicate)
+    for source in (formal, duplicate):
+        assert not source.with_suffix(".json").exists()
+        edit = [*baseline, "--print-prompt", "refine", "--scope", "character", "--scene", "ordinary",
+                "--prompt", "task.txt", "--name", "known-stage-edit", "--provider", "first",
+                "--model", "detail", "--reference", f"edit={source}"]
+        assert "精修任务的角色阶段须与编辑底稿一致" in run(edit, cwd, success=False)
+        assert "主体角色阶段：学龄前时期" in run([*edit, "--age-stage", "preschool"], cwd)
+    formal_main = repo / "玩具/小乐在地面玩手捻陀螺.png"
+    assert not formal_main.with_suffix(".json").exists()
+    primary_edit = [*baseline, "--print-prompt", "refine", "--scope", "character", "--scene", "ordinary",
+                    "--prompt", "task.txt", "--name", "primary-stage-edit", "--provider", "first",
+                    "--model", "detail", "--reference", f"edit={formal_main}"]
+    assert "HEAD-ARK55-01" in run(primary_edit, cwd)
+    assert "精修任务的角色阶段须与编辑底稿一致" in run(
+        [*primary_edit, "--age-stage", "preschool"], cwd, success=False)
+    data["age_stages"]["adult"]["identity"] = {
+        "path": "adult-test.png", "sha256": sha256(fixture).hexdigest(), "asset_id": "TEST-ADULT", "accepted": False}
+    config.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    assert "身份参考尚未验收" in run([*base, "--age-stage", "adult"], cwd, success=False)
+    data["age_stages"]["adult"]["identity"]["accepted"] = True
+    config.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    assert "身份参考未登记" in run([*base, "--age-stage", "adult"], cwd, success=False)
+    manifest = repo / "美术资产清单.json"
+    original_manifest = manifest.read_text(encoding="utf-8")
+    registry = json.loads(original_manifest)
+    registry["assets"].append({"path": "adult-test.png", "id": "TEST-ADULT", "sha256": sha256(fixture).hexdigest()})
+    manifest.write_text(json.dumps(registry), encoding="utf-8")
+    together = run([*base, "--co-age-stage", "adult"], cwd)
+    assert "主体角色阶段：小学高年级" in together and "同框人物角色阶段：成年时期" in together
+    assert "图 1：小学高年级" in together and "图 2：成年时期" in together
+    binding = json.dumps({"age_stage": "adult", "placement": "画面右侧", "action": "翻阅相册", "visual_height": 176}, ensure_ascii=False)
+    ensemble = run([*base, "--co-character", binding], cwd)
+    assert "画面位置：画面右侧；动作：翻阅相册" in ensemble
+    assert "视觉身高倾向约 176 厘米" in ensemble and "视觉身高倾向约 140 厘米" in ensemble
+    tasks = cwd / "varied-stages.json"
+    tasks.write_text(json.dumps([
+        {"action": "generate", "scope": "character", "prompt": "task.txt", "name": "adult-batch",
+         "age_stage": "adult", "scene": "children", "visual_height": 177},
+        {"action": "generate", "scope": "character", "prompt": "task.txt", "name": "primary-batch",
+         "scene": "ordinary"},
+    ]), encoding="utf-8")
+    both = run([*baseline, "--provider", "ark", "--print-prompt", "batch", tasks], cwd)
+    advanced, established = both.split("=== 2 · primary-batch ===")
+    assert "（adult）" in advanced and "约 177 厘米" in advanced and "HEAD-ARK55-01" not in advanced
+    assert "HEAD-ARK55-01" in established and "145～150 厘米" in established and "177 厘米" not in established
+    config.write_text(initial, encoding="utf-8")
+    manifest.write_text(original_manifest, encoding="utf-8")
+
+
+def verify_pioneer_scarf(baseline, cwd, repo, portrait, props):
+    base = [*baseline, "--print-prompt", *portrait, "--scene", "ordinary"]
+    marker = "本人物在此活动佩戴"
+    small = marker + "小号红领巾"
+    large = marker + "大号红领巾"
+
+    def preview(stage, grade=None, status=None, activity=None, *extra):
+        options = ["--age-stage", stage]
+        if stage not in {"preschool", "primary-upper"}:
+            options += ["--creation", "character-design", "--reference", "design=pose.png"]
+        for key, value in [("school-grade", grade), ("pioneer-status", status), ("activity", activity)]:
+            if value is not None:
+                options += [f"--{key}", value]
+        return run([*base, *options, *extra], cwd)
+
+    for stage, grade, status, activity, expected in [
+        ("preschool", None, None, None, None),
+        ("primary-lower", 2, "not-joined", "pioneer-activity", None),
+        ("primary-lower", 2, "member", "pioneer-activity", small),
+        ("primary-upper", 5, "member", "pioneer-activity", large),
+        ("primary-upper", None, "member", "pioneer-activity", None),
+        ("primary-upper", 5, None, "pioneer-activity", None),
+        ("primary-upper", 5, "member", "study", None),
+        ("junior-high", 7, "member", "pioneer-activity", large),
+        ("junior-high", 8, "member", "pioneer-activity", large),
+        ("junior-high", 7, "member", "pioneer-leaving-ceremony", None),
+        ("junior-high", 8, "member", "pioneer-leaving-ceremony", large),
+        ("junior-high", 8, "left", "pioneer-leaving-ceremony", None),
+        ("junior-high", 8, "left", None, None),
+        ("junior-high", 9, "member", "pioneer-activity", None),
+        ("senior-high", 10, "left", "pioneer-activity", None),
+    ]:
+        text = preview(stage, grade, status, activity)
+        if expected is None:
+            assert marker not in text, (stage, grade, status, activity)
+        else:
+            assert text.count(marker) == 1 and expected in text, (stage, grade, status, activity)
+
+    legacy = run([*base, "--accessory", "red-scarf"], cwd)
+    assert "显式红领巾与当前" in run(
+        [*base, "--age-stage", "preschool", "--accessory", "red-scarf"], cwd, success=False)
+    assert "红领巾按现行校园款式参考" in legacy and marker not in legacy
+    campus_study = preview("primary-upper", 5, "not-joined", "study", "--stage-context", "campus")
+    assert "升旗台" in campus_study and "广播站" in campus_study
+    assert all(cue not in campus_study for cue in (marker, "戴红领巾", "规范红领巾"))
+    assert "不适用 7 年级" in run([*base, "--school-grade", "7"], cwd, success=False)
+    assert "显式红领巾与当前" in run(
+        [*base, "--school-grade", "5", "--pioneer-status", "not-joined", "--accessory", "red-scarf"],
+        cwd, success=False)
+    assert "用于配置了阶段的角色任务" in run(
+        [*baseline, "--print-prompt", *props, "--name", "scarf-assets-error", "--school-grade", "5"],
+        cwd, success=False)
+
+    manifest = cwd / "pioneer-batch.json"
+    manifest.write_text(json.dumps({
+        "defaults": {"action": "generate", "scope": "character", "prompt": "task.txt", "scene": "ordinary",
+                     "school_grade": 5, "activities": ["pioneer-activity"]},
+        "tasks": [{"name": "pioneer-member", "pioneer_status": "member"},
+                  {"name": "pioneer-left", "pioneer_status": "left"}],
+    }), encoding="utf-8")
+    result = run([*baseline, "--provider", "ark", "--print-prompt", "batch", manifest], cwd)
+    member, left = result.split("=== 2 · pioneer-left ===")
+    assert large in member and marker not in left
+
+    config = repo / "tools/image-cli/project.json"
+    registry = repo / "美术资产清单.json"
+    original_config = config.read_text(encoding="utf-8")
+    original_registry = registry.read_text(encoding="utf-8")
+    data = json.loads(original_config)
+    assets = json.loads(original_registry)
+    identity = PNG + b"junior-scarf-test"
+    (repo / "junior-scarf-test.png").write_bytes(identity)
+    sample = {"path": "junior-scarf-test.png", "sha256": sha256(identity).hexdigest()}
+    data["age_stages"]["junior-high"]["identity"] = {**sample, "asset_id": "JUNIOR-TEST", "accepted": True}
+    assets["assets"].append({**sample, "id": "JUNIOR-TEST"})
+    config.write_text(json.dumps(data), encoding="utf-8")
+    registry.write_text(json.dumps(assets), encoding="utf-8")
+    actor = json.dumps({
+        "age_stage": "junior-high", "placement": "画面右侧", "action": "参加集中离队仪式",
+        "school_grade": 8, "pioneer_status": "member", "activities": ["pioneer-leaving-ceremony"],
+    }, ensure_ascii=False)
+    both = run([*base, "--school-grade", "5", "--pioneer-status", "left", "--co-character", actor], cwd)
+    principal, secondary = both.split("同框人物角色阶段：初中时期")
+    assert marker not in principal and secondary.count(large) == 1
+    config.write_text(original_config, encoding="utf-8")
+    registry.write_text(original_registry, encoding="utf-8")
 
 
 def verify_watch(baseline, cwd, repo, assets):
@@ -612,6 +815,59 @@ def verify_local_preview(cwd, config, sent):
     print("通过：无密钥的只读预览，按输入顺序展示实际正负向请求，无网络或状态写入。")
 
 
+def verify_legacy_receipt(baseline, cwd, repo, sent):
+    project = json.loads((repo / "tools/image-cli/project.json").read_text(encoding="utf-8"))
+    legacy_template = repo / project["template"]
+    project.pop("stage_template")
+    project.pop("age_stages")
+    project.pop("default_age_stage")
+    legacy_project = cwd / "legacy-project.json"
+    legacy_project.write_text(json.dumps(project), encoding="utf-8")
+    prompt = cwd / "legacy-prompt.txt"
+    prompt.write_text("改动：整理窗台上的画册。\n保留：正式角色。\n", encoding="utf-8", newline="\n")
+    task = ["generate", "--scope", "character", "--scene", "ordinary", "--prompt", prompt,
+            "--provider", "first", "--model", "portrait-fixture", "--name", "old-character"]
+    old = [*baseline, "--project", legacy_project, "--template", legacy_template]
+    old_executable = LEGACY_EXE or EXE
+    old_prompt = run([*old, "--print-prompt", *task], cwd, executable=old_executable)
+    # Captured from the official 152790d2 Linux binary with this exact fixture.
+    pinned_prompt = "51854260f7a0c87e1f3856db86717673233b3103c16a7d8f7dcb73fec5fde619"
+    assert sha256(old_prompt.rstrip("\r\n").encode()).hexdigest() == pinned_prompt
+    assert old_prompt == run([*baseline, "--print-prompt", *task], cwd)
+    run([*old, "--execute", *task], cwd, executable=old_executable)
+    receipt = cwd / "out/old-character.json"
+    record = json.loads(receipt.read_text(encoding="utf-8"))
+    assert "age_stages" not in record
+    key = record["cache"]["key"]
+    batch_tasks = cwd / "legacy-batch.json"
+    batch_tasks.write_text(json.dumps([{"action": "generate", "scope": "character", "scene": "ordinary",
+        "prompt": prompt.name, "name": "old-character", "provider": "first", "model": "portrait-fixture"}]), encoding="utf-8")
+    before = len(sent)
+    run([*baseline, "--execute", "batch", batch_tasks], cwd)
+    report = json.loads(batch_tasks.with_suffix(".json.results.json").read_text(encoding="utf-8"))
+    assert report[0]["status"] == "succeeded" and "同版成图和生成记录齐全" in report[0]["detail"]
+    edit = ["refine", "--scope", "character", "--scene", "ordinary", "--prompt", prompt,
+            "--provider", "first", "--model", "detail", "--name", "legacy-edit",
+            "--reference", f"edit={receipt.with_suffix('.png')}"]
+    assert "精修任务的角色阶段须与编辑底稿一致" in run(
+        [*baseline, "--print-prompt", *edit, "--age-stage", "preschool"], cwd, success=False)
+    assert len(sent) == before
+    attempt = receipt.with_suffix(".attempt")
+    attempt.write_text(key, encoding="utf-8")
+    cache = cwd / "cache"
+    for folder in ("pending", "paid"):
+        (cache / folder).mkdir(exist_ok=True)
+    (cache / "pending" / key).write_text(json.dumps(str(attempt)), encoding="utf-8")
+    (cache / "paid" / key).write_bytes(sha256(PNG).hexdigest().encode() + PNG)
+    receipt.with_suffix(".png").unlink()
+    receipt.unlink()
+    run([*baseline, "--execute", *task], cwd)
+    assert len(sent) == before and receipt.with_suffix(".png").read_bytes() == PNG
+    assert json.loads(receipt.read_text(encoding="utf-8"))["cache"]["key"] == key
+    assert not attempt.exists() and not (cache / "pending" / key).exists()
+    print("通过：启用阶段配置后，旧主线成品可跳过，旧已付费请求可离线恢复。")
+
+
 def verify_reliability(cwd, baseline, config, sent):
     options = json.loads(config.read_text(encoding="utf-8"))
     options["reliability"] = {"first": {"breaker_failures": 1, "breaker_cooldown_seconds": 30,
@@ -711,6 +967,8 @@ def main():
             "detail": {"id": "detail-v2", "edit": True, "max_references": 4, "image_field": "array",
                        "qualities": ["low", "high"], "default_quality": "low"},
             "limited": {"id": "detail-limited", "edit": True, "max_references": 2, "image_field": "array"},
+            "portrait-fixture": {"id": "portrait-v1", "generate": True, "max_references": 2,
+                                 "generate_reference_field": "image"},
             "download": {"id": "download-v3", "generate": True, "response_format": "url"},
         }
         config = cwd / "providers.json"
@@ -721,11 +979,14 @@ def main():
         repo = cwd / "repo"
         for file in ["任务书.md", "docs/制作规范.md", "docs/角色设定.md", "docs/美术规范.md", "docs/学习与校园.md",
                      "docs/广播体操.md", "docs/数字娱乐.md", "衣柜/README.md", "docs/校园衣柜.md", "美术资产清单.json",
-                     "tools/image-cli/project.json", "tools/image-cli/prompts/constraints.txt", "tools/image-cli/wardrobe.json",
+                     "tools/image-cli/project.json", "tools/image-cli/wardrobe.json",
+                     "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
+                     "小乐的过去和未来/幼儿园/学龄前小乐在班里搭积木.png", "玩具/小乐在地面玩手捻陀螺.png",
                      "source/衣柜/校园校服/校园校服款式-02.png", "角色原画/小乐全身正式原画.png", "source/衣柜/松针绿冬装/松针绿冬装-04.png"]:
             target = repo / file
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / file, target)
+        shutil.copytree(ROOT / "tools/image-cli/prompts", repo / "tools/image-cli/prompts")
         asset_manifest = repo / "美术资产清单.json"
         assets = json.loads(asset_manifest.read_text(encoding="utf-8"))["assets"]
         asset_manifest.write_text(json.dumps({"assets": [row for row in assets
@@ -739,6 +1000,7 @@ def main():
                         "--reference", "pose=pose.png", "--wardrobe-id", "WARDROBE-SCHOOL-SPRING-AUTUMN-01",
                         "--season", "autumn", "--time-of-day", "morning", "--cast", "mixed", "--fixed-character", "同学甲",
                         "--shot", "full-body", "--location", "校园操场", "--background", "environment"], cwd, display=True)
+        assert "主体角色阶段" not in ordinary and "只以图 1 中的 HEAD-ARK55-01 为准" in ordinary
         for expected in ["145～150 厘米", "图 1", "图 2", "春秋运动校服", "WARDROBE-SCHOOL", "同学甲", "秋季", "校园操场", "不得改变角色身份", "不要求重新定龄", "标准赤足身高 145 厘米"]:
             assert expected in ordinary, expected
         children = run([*baseline, "--print-prompt", *portrait, "--scene", "children", "--activity", "toy-play"], cwd, display=True)
@@ -795,10 +1057,14 @@ def main():
         assert "=== 1 · plate ===" in batch and "=== 2 · repair ===" in batch and "仅修改任务" in batch and "只以图 2" in batch
         plate_prompt, repair_prompt = batch.split("=== 2 · repair ===", 1)
         assert paper_rule not in plate_prompt and repair_prompt.count(paper_rule) == 1
+        verify_age_stages(baseline, cwd, repo, portrait, props)
+        verify_pioneer_scarf(baseline, cwd, repo, portrait, props)
         verify_watch(baseline, cwd, repo, assets)
         assert "不能同时使用" in run([*baseline, "--execute", *portrait, "--print-prompt"], cwd, success=False)
         assert "须同时指定" in run([*baseline, *portrait, "--no-cache"], cwd, success=False)
         assert not sent
+        verify_legacy_receipt(baseline, cwd, repo, sent)
+        sent.clear()
 
         def execute(name, *extra, success=True):
             return run([*baseline, "--execute", *props, "--name", name, *extra], cwd, success, True)
