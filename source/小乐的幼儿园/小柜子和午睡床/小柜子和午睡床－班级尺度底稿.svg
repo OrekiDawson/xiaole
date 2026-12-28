@@ -1,107 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="850" height="655" viewBox="0 0 850 655" role="img" aria-labelledby="title desc">
-  <title id="title">小柜子和午睡床 · 一个班级的尺度底稿</title><desc id="desc">放大一个室内保育单元。活动室五个活动角、饮水与展示、衣帽区、低龄盥洗以及 24 张可叠低床。南面出门接小院。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="930" viewBox="0 0 780 930" role="img" aria-labelledby="title desc">
+  <title id="title">小柜子和午睡床 · 一个班级的尺度底稿</title><desc id="desc">在相同尺度下放大小乐班。北接公共连廊，中间是活动、盥洗、收纳和二十四床午睡室，南接檐下、种植观察小院及共享游戏场。</desc>
   <style>
     @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"), local("MiSans"); font-weight: 400; }
     @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"), local("MiSans Medium"); font-weight: 500; }
     text { font-family: "MiSans Diagram"; font-synthesis: none; font-size: 14px; font-weight: 400; fill: #394c45; text-anchor: middle; dominant-baseline: central; }
     .note { font-size: 11px; } .tiny { font-size: 10px; } .title { font-size: 26px; font-weight: 500; } .head { font-size: 15px; font-weight: 500; }
   </style>
-  <rect width="850" height="655" fill="#faf7ef"/>
-  <text x="425.0" y="34.0" class="title">小柜子和午睡床 · 一个班级的尺度底稿</text>
-  <text x="425.0" y="64.0">三个保育单元采用同一室内结构 · 图上为北 · 三个小院各有特色</text>
-  <rect x="70.0" y="105.0" width="96.0" height="120.0" rx="0.0" fill="#eedcc7" stroke="#394c45"/>
-  <text x="118.0" y="165.0" class="note">衣帽与书包柜</text>
-  <rect x="166.0" y="105.0" width="168.0" height="120.0" rx="0.0" fill="#d9e9eb" stroke="#394c45"/>
-  <text x="250.0" y="165.0" class="note">盥洗与厕所</text>
-  <rect x="334.0" y="105.0" width="216.0" height="120.0" rx="0.0" fill="#e8dfd3" stroke="#394c45"/>
-  <text x="442.0" y="165.0" class="note">寝具与个人物品</text>
-  <rect x="70.0" y="225.0" width="264.0" height="312.0" rx="0.0" fill="#f4e4bd" stroke="#394c45"/>
-  <rect x="334.0" y="225.0" width="216.0" height="312.0" rx="0.0" fill="#e7deec" stroke="#394c45"/>
-  <rect x="70.0" y="537.0" width="480.0" height="48.0" rx="0.0" fill="#e0cfad" stroke="none"/>
-  <text x="310.0" y="561.0">檐下通向班级小院</text>
-  <path d="M98.8,537.0 L158.8,537.0" fill="none" stroke="#4d8690" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M245.2,537.0 L302.8,537.0" fill="none" stroke="#4d8690" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M362.8,537.0 L422.8,537.0" fill="none" stroke="#4d8690" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M463.6,537.0 L521.2,537.0" fill="none" stroke="#4d8690" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M94.0,225.0 L142.0,225.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M214.0,225.0 L262.0,225.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M396.4,225.0 L439.6,225.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M94.0,105.0 L142.0,105.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M185.2,537.0 L228.4,537.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M334.0,263.4 L334.0,304.2" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect x="86.8" y="253.8" width="72.0" height="62.4" rx="7.2" fill="#ebd4a7" stroke="#a8916b"/>
-  <text x="122.8" y="285.0" class="tiny">积木区</text>
-  <rect x="86.8" y="325.8" width="72.0" height="72.0" rx="7.2" fill="#ebd4a7" stroke="#a8916b"/>
-  <text x="122.8" y="361.8" class="tiny">角色扮演</text>
-  <rect x="86.8" y="417.0" width="86.4" height="64.8" rx="7.2" fill="#ebd4a7" stroke="#a8916b"/>
-  <text x="130.0" y="449.4" class="tiny">感统玩具</text>
-  <rect x="242.8" y="436.2" width="79.2" height="74.4" rx="7.2" fill="#ebd4a7" stroke="#a8916b"/>
-  <text x="282.4" y="473.4" class="tiny">绘本阅读</text>
-  <rect x="226.0" y="330.6" width="96.0" height="74.4" rx="7.2" fill="#ebd4a7" stroke="#a8916b"/>
-  <text x="274.0" y="367.8" class="tiny">绘画手工</text>
-  <rect x="178.0" y="239.4" width="40.8" height="24.0" rx="7.2" fill="#aeced3" stroke="#76949a"/>
-  <text x="198.4" y="251.4" class="tiny">饮水</text>
-  <rect x="242.8" y="239.4" width="69.6" height="19.2" rx="3.4" fill="#d4b38d" stroke="#9c8361"/>
-  <text x="277.6" y="249.0" class="tiny">玩具柜</text>
-  <text x="194.8" y="383.4" class="tiny">中间留空</text>
-  <text x="113.2" y="517.8" class="tiny">作品墙</text>
-  <rect x="172.0" y="113.4" width="85.2" height="13.2" rx="2.4" fill="#b8d5d6" stroke="#859ca0"/>
-  <circle cx="182.8" cy="119.9" r="3.8" fill="#e6eeea" stroke="none"/>
-  <circle cx="207.3" cy="119.9" r="3.8" fill="#e6eeea" stroke="none"/>
-  <circle cx="231.8" cy="119.9" r="3.8" fill="#e6eeea" stroke="none"/>
-  <rect x="294.4" y="115.8" width="36.0" height="14.4" rx="1.9" fill="#ecede4" stroke="#a5b9b1"/>
-  <rect x="294.4" y="132.8" width="36.0" height="14.4" rx="1.9" fill="#ecede4" stroke="#a5b9b1"/>
-  <rect x="294.4" y="149.9" width="36.0" height="14.4" rx="1.9" fill="#ecede4" stroke="#a5b9b1"/>
-  <rect x="361.6" y="292.2" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="363.8" y="294.4" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="395.2" y="292.2" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="397.4" y="294.4" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="466.0" y="292.2" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="468.2" y="294.4" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="499.6" y="292.2" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="501.8" y="294.4" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="361.6" y="331.8" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="363.8" y="334.0" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="395.2" y="331.8" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="397.4" y="334.0" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="466.0" y="331.8" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="468.2" y="334.0" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="499.6" y="331.8" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="501.8" y="334.0" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="361.6" y="371.4" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="363.8" y="373.6" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="395.2" y="371.4" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="397.4" y="373.6" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="466.0" y="371.4" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="468.2" y="373.6" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="499.6" y="371.4" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="501.8" y="373.6" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="361.6" y="411.0" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="363.8" y="413.2" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="395.2" y="411.0" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="397.4" y="413.2" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="466.0" y="411.0" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="468.2" y="413.2" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="499.6" y="411.0" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="501.8" y="413.2" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="361.6" y="450.6" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="363.8" y="452.8" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="395.2" y="450.6" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="397.4" y="452.8" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="466.0" y="450.6" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="468.2" y="452.8" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="499.6" y="450.6" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="501.8" y="452.8" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="361.6" y="490.2" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="363.8" y="492.4" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="395.2" y="490.2" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="397.4" y="492.4" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="466.0" y="490.2" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="468.2" y="492.4" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <rect x="499.6" y="490.2" width="16.8" height="31.7" rx="1.9" fill="#f3e5d5" stroke="#a58f81"/>
-  <rect x="501.8" y="492.4" width="12.5" height="6.7" rx="1.2" fill="#dbd7c7" stroke="none"/>
-  <text x="443.2" y="253.8" class="note">午睡室 · 24 张可叠低床</text>
-  <text x="435.8" y="409.8" class="tiny">巡视通道</text>
-  <text x="425.0" y="612.0" class="note">每班 24 名幼儿为本册创作设定。床位按 4 列 × 6 床落图，中间保留巡视路线。</text>
-  <text x="425.0" y="635.0" class="note">低柜、可转用桌椅和活动用品按活动收放，门口与通行带留空。</text>
+  <rect width="780" height="930" fill="#faf7ef"/>
+  <text x="390.0" y="34.0" class="title">小柜子和午睡床 · 一个班级的尺度底稿</text>
+  <text x="390.0" y="64.0">小乐班标准模块 · 北接公共连廊 · 南接种植观察小院</text>
+  <rect x="100.0" y="110.0" width="420.0" height="84.0" rx="0.0" fill="#ebdfc5" stroke="#394c45"/>
+  <text x="310.0" y="152.0" class="note">东西公共连廊</text>
+  <rect x="100.0" y="194.0" width="84.0" height="105.0" rx="0.0" fill="#eedcc7" stroke="#394c45"/>
+  <text x="142.0" y="246.5" class="note">衣帽与书包柜</text>
+  <rect x="184.0" y="194.0" width="147.0" height="105.0" rx="0.0" fill="#d9e9eb" stroke="#394c45"/>
+  <text x="257.5" y="246.5" class="note">盥洗与厕所</text>
+  <rect x="331.0" y="194.0" width="189.0" height="105.0" rx="0.0" fill="#e8dfd3" stroke="#394c45"/>
+  <text x="425.5" y="246.5" class="note">寝具与个人物品</text>
+  <rect x="100.0" y="299.0" width="231.0" height="273.0" rx="0.0" fill="#f4e4bd" stroke="#394c45"/>
+  <rect x="331.0" y="299.0" width="189.0" height="273.0" rx="0.0" fill="#e7deec" stroke="#394c45"/>
+  <rect x="100.0" y="572.0" width="420.0" height="42.0" rx="0.0" fill="#e0cfad" stroke="none"/>
+  <text x="310.0" y="593.0">檐下通向班级小院</text>
+  <rect x="100.0" y="614.0" width="420.0" height="252.0" rx="0.0" fill="#e0eacb" stroke="#85976b"/>
+  <rect x="129.4" y="698.0" width="126.0" height="105.0" rx="8.4" fill="#bdd09c" stroke="none"/>
+  <rect x="352.0" y="698.0" width="105.0" height="30.4" rx="4.2" fill="#add1a4" stroke="#789469"/>
+  <rect x="388.8" y="782.0" width="63.0" height="31.5" rx="6.3" fill="#dfbc8e" stroke="#937e5e"/>
+  <circle cx="471.7" cy="660.2" r="18.9" fill="#91ad75" stroke="#789465"/>
+  <text x="192.4" y="750.5" class="note">自由活动</text>
+  <text x="404.5" y="713.8" class="tiny">矮种植箱</text>
+  <text x="420.2" y="798.8" class="tiny">观察桌</text>
+  <path d="M276.4,866.0 L324.7,866.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M219.7,614.0 L219.7,635.0 L300.6,635.0 L300.6,876.5" fill="none" stroke="#585e87" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="300.6" y="891.2" class="note">小院南门通共享游戏场</text>
+  <path d="M125.2,572.0 L177.7,572.0" fill="none" stroke="#4d8690" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M253.3,572.0 L303.7,572.0" fill="none" stroke="#4d8690" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M356.2,572.0 L408.7,572.0" fill="none" stroke="#4d8690" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M444.4,572.0 L494.8,572.0" fill="none" stroke="#4d8690" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121.0,299.0 L163.0,299.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M226.0,299.0 L268.0,299.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M385.6,299.0 L423.4,299.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M121.0,194.0 L163.0,194.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M200.8,572.0 L238.6,572.0" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M331.0,332.6 L331.0,368.3" fill="none" stroke="#fffff5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="114.7" y="324.2" width="63.0" height="54.6" rx="6.3" fill="#ebd4a7" stroke="#a8916b"/>
+  <text x="146.2" y="351.5" class="tiny">积木区</text>
+  <rect x="114.7" y="387.2" width="63.0" height="63.0" rx="6.3" fill="#ebd4a7" stroke="#a8916b"/>
+  <text x="146.2" y="418.7" class="tiny">角色扮演</text>
+  <rect x="114.7" y="467.0" width="75.6" height="56.7" rx="6.3" fill="#ebd4a7" stroke="#a8916b"/>
+  <text x="152.5" y="495.4" class="tiny">感统玩具</text>
+  <rect x="251.2" y="483.8" width="69.3" height="65.1" rx="6.3" fill="#ebd4a7" stroke="#a8916b"/>
+  <text x="285.9" y="516.4" class="tiny">绘本阅读</text>
+  <rect x="236.5" y="391.4" width="84.0" height="65.1" rx="6.3" fill="#ebd4a7" stroke="#a8916b"/>
+  <text x="278.5" y="423.9" class="tiny">绘画手工</text>
+  <rect x="194.5" y="311.6" width="35.7" height="21.0" rx="6.3" fill="#aeced3" stroke="#76949a"/>
+  <text x="212.3" y="322.1" class="tiny">饮水</text>
+  <rect x="251.2" y="311.6" width="60.9" height="16.8" rx="2.9" fill="#d4b38d" stroke="#9c8361"/>
+  <text x="281.6" y="320.0" class="tiny">玩具柜</text>
+  <text x="209.2" y="437.6" class="tiny">中间留空</text>
+  <text x="137.8" y="555.2" class="tiny">作品墙</text>
+  <rect x="189.2" y="201.4" width="74.5" height="11.6" rx="2.1" fill="#b8d5d6" stroke="#859ca0"/>
+  <circle cx="198.7" cy="207.0" r="3.4" fill="#e6eeea" stroke="none"/>
+  <circle cx="220.1" cy="207.0" r="3.4" fill="#e6eeea" stroke="none"/>
+  <circle cx="241.5" cy="207.0" r="3.4" fill="#e6eeea" stroke="none"/>
+  <rect x="296.4" y="203.4" width="31.5" height="12.6" rx="1.7" fill="#ecede4" stroke="#a5b9b1"/>
+  <rect x="296.4" y="218.4" width="31.5" height="12.6" rx="1.7" fill="#ecede4" stroke="#a5b9b1"/>
+  <rect x="296.4" y="233.3" width="31.5" height="12.6" rx="1.7" fill="#ecede4" stroke="#a5b9b1"/>
+  <rect x="355.1" y="357.8" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="357.0" y="359.7" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="384.6" y="357.8" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="386.4" y="359.7" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="446.5" y="357.8" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="448.4" y="359.7" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="475.9" y="357.8" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="477.8" y="359.7" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="355.1" y="392.4" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="357.0" y="394.3" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="384.6" y="392.4" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="386.4" y="394.3" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="446.5" y="392.4" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="448.4" y="394.3" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="475.9" y="392.4" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="477.8" y="394.3" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="355.1" y="427.1" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="357.0" y="429.0" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="384.6" y="427.1" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="386.4" y="429.0" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="446.5" y="427.1" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="448.4" y="429.0" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="475.9" y="427.1" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="477.8" y="429.0" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="355.1" y="461.8" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="357.0" y="463.6" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="384.6" y="461.8" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="386.4" y="463.6" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="446.5" y="461.8" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="448.4" y="463.6" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="475.9" y="461.8" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="477.8" y="463.6" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="355.1" y="496.4" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="357.0" y="498.3" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="384.6" y="496.4" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="386.4" y="498.3" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="446.5" y="496.4" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="448.4" y="498.3" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="475.9" y="496.4" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="477.8" y="498.3" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="355.1" y="531.0" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="357.0" y="532.9" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="384.6" y="531.0" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="386.4" y="532.9" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="446.5" y="531.0" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="448.4" y="532.9" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <rect x="475.9" y="531.0" width="14.7" height="27.7" rx="1.7" fill="#f3e5d5" stroke="#a58f81"/>
+  <rect x="477.8" y="532.9" width="10.9" height="5.9" rx="1.1" fill="#dbd7c7" stroke="none"/>
+  <text x="426.6" y="324.2" class="note">午睡室 · 24 张可叠低床</text>
+  <text x="420.0" y="460.7" class="tiny">巡视通道</text>
+  <text x="650.0" y="370.0" class="note">每班 24 名幼儿，床位按 4 列 × 6 床落图。</text>
+  <text x="650.0" y="394.0" class="note">活动室中央留出集体活动空间。</text>
+  <text x="650.0" y="430.0" class="note">班级朝向与总平面图一致。</text>
+  <text x="650.0" y="454.0" class="note">本图只绘小乐班的固定空间。</text>
+  <path d="M646.0,173.0 L646.0,141.5 L640.8,149.9 L646.0,141.5 L651.2,149.9" fill="none" stroke="#394c45" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="646.0" y="131.0" class="note">北</text>
+  <path d="M604.0,773.6 L709.0,773.6 L709.0,778.2 L709.0,769.0" fill="none" stroke="#394c45" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M604.0,769.0 L604.0,778.2" fill="none" stroke="#394c45" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="604.0" y="792.5" class="note">0</text>
+  <text x="709.0" y="792.5" class="note">5 米</text>
+  <text x="390.0" y="916.0" class="note">小乐班的种植箱和观察桌位于东侧，自由活动地在西侧。</text>
   </svg>

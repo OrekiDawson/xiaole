@@ -8,7 +8,7 @@
   </style>
   <rect width="1275" height="650" fill="#faf7ef"/>
   <text x="637.5" y="34.0" class="title">树荫下的大滑梯 · 户外游乐区尺度底稿</text>
-  <text x="637.5" y="64.0">共享场地 70 × 29 米 · 上方接三个班级小院 · 北上南下</text>
+  <text x="637.5" y="64.0">共享场地 70 × 29 米 · 北接小乐班小院及公共步道</text>
   <rect x="92.5" y="120.0" width="875.0" height="362.5" rx="15.0" fill="#ebdfc5" stroke="#a58d6e"/>
   <rect x="105.0" y="170.0" width="175.0" height="262.5" rx="50.0" fill="#b3c0c0" stroke="#769094"/>
   <rect x="130.0" y="195.0" width="125.0" height="212.5" rx="30.0" fill="#cbdbb1" stroke="#8fa57c"/>
@@ -91,12 +91,12 @@
   <path d="M105.0,145.0 L292.5,145.0 L715.0,145.0 L942.5,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
   <path d="M292.5,145.0 L292.5,445.0 L698.8,445.0 L715.0,423.7 L715.0,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
   <path d="M715.0,423.7 L742.5,408.7" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
-  <text x="224.4" y="107.5" class="tiny">小院来路</text>
-  <path d="M224.4,115.0 L224.4,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
-  <text x="474.4" y="107.5" class="tiny">小院来路</text>
+  <text x="207.5" y="107.5" class="tiny">西公共步道</text>
+  <path d="M207.5,115.0 L207.5,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <text x="474.4" y="107.5" class="tiny">小乐班小院</text>
   <path d="M474.4,115.0 L474.4,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
-  <text x="724.4" y="107.5" class="tiny">小院来路</text>
-  <path d="M724.4,115.0 L724.4,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <text x="767.5" y="107.5" class="tiny">东公共步道</text>
+  <path d="M767.5,115.0 L767.5,145.0" fill="none" stroke="#585e87" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
   <path d="M105.0,520.0 L230.0,520.0" fill="none" stroke="#394c45" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M105.0,515.6 L105.0,524.4" fill="none" stroke="#394c45" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
   <text x="105.0" y="540.0" class="note">0</text>
