@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "V01-STRAIGHT-SLIDE-01",
+      "path": "source/室外游乐园/顺着黄滑道滑下来/顺着黄滑道滑下来.png",
+      "bytes": 6549606,
+      "sha256": "c07f41f2009838db66b58d0bc95d8fb7d0890d5b84423bb0e7ee963188ac172c",
+      "status": "独立设施原画",
+      "source": "source/室外游乐园/顺着黄滑道滑下来/制作与取材.md",
+      "note": "V01 首幅无人物直滑梯结构参考。小乐攀阶、坐滑及秋千留在原任务。"
+    },
+    {
       "id": "NJ05",
       "path": "source/小区健身与游乐设施/健身角的双人坐推器/健身角的双人坐推器.png",
       "bytes": 2163009,
