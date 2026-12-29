@@ -627,16 +627,16 @@
       "bytes": 5459551,
       "sha256": "f274782796d239a9b3735d868bfb5b58c7e48ac57b1c0ed94e88c25db0441392",
       "status": "正式摇摇车空座参考（已制作验收）",
-      "source": "source/日常生活/住宅与社区的制作记录/小巴士摇摇车生成记录.json",
+      "source": "source/小乐的日常生活/住宅与社区的制作记录/小巴士摇摇车生成记录.json",
       "note": "苔绿奶白车身，三分之四视角交代门洞、脚踏、座椅、方向盘、投币器与底座。"
     },
     {
       "id": "L26-ENTRY-01",
-      "path": "source/日常生活/小区门口/从家门走到小区门口.png",
+      "path": "source/小乐的日常生活/小区门口/从家门走到小区门口.png",
       "bytes": 7167099,
       "sha256": "485fd126853971f797e2e6d149072f741a7d26a1be6a997b3df59c5fd1d5cbe6",
       "status": "正式社区环境参考（已制作验收）",
-      "source": "source/日常生活/住宅与社区的制作记录/从家门走到小区门口生成记录.json",
+      "source": "source/小乐的日常生活/住宅与社区的制作记录/从家门走到小区门口生成记录.json",
       "note": "从东侧人行门向西回望，主步道接住宅楼东门厅，北侧为树荫长凳。"
     },
     {
@@ -677,38 +677,38 @@
     },
     {
       "id": "HR02",
-      "path": "source/日常生活/固定住宅/小乐家的全屋轴测图.png",
+      "path": "source/小乐的日常生活/固定住宅/小乐家的全屋轴测图.png",
       "bytes": 5498156,
       "sha256": "e8f18a27cd226ab0253c074d3c8d3731b55a8f653e13b3689a452aba0d701a28",
       "status": "正式住宅环境参考（已制作验收）",
-      "source": "source/日常生活/固定住宅/全屋轴测图制作与审阅.md",
+      "source": "source/小乐的日常生活/固定住宅/全屋轴测图制作与审阅.md",
       "note": "与 HR00 尺度底稿和 HR01 二维平面配套，用于各房间的固定取景。"
     },
     {
       "id": "HR03-DOORWAY-01",
-      "path": "source/日常生活/固定住宅/爸爸妈妈的房间/从门口看爸爸妈妈的房间.png",
+      "path": "source/小乐的日常生活/固定住宅/爸爸妈妈的房间/从门口看爸爸妈妈的房间.png",
       "bytes": 2665032,
       "sha256": "a5585404db0ddd59a6622168cfb243f4eb1096cd2d5c381fa4679ee21cf33461",
       "status": "正式住宅环境参考（首机位双审通过）",
-      "source": "source/日常生活/固定住宅/爸爸妈妈的房间/房门视角的制作与首审.md",
+      "source": "source/小乐的日常生活/固定住宅/爸爸妈妈的房间/房门视角的制作与首审.md",
       "note": "西南房门眼平参考。北窗、床与东南衣柜沿用 HR01、HR02 的固定位置。"
     },
     {
       "id": "L26",
-      "path": "source/日常生活/小区门口/小区步行动线底稿.svg",
+      "path": "source/小乐的日常生活/小区门口/小区步行动线底稿.svg",
       "bytes": 7137,
       "sha256": "508b79636c3452913095cdd09c316c8d8b807ff2e49875f89171191e768aabbf",
       "status": "正式社区动线参考（已制作验收）",
-      "source": "source/日常生活/小区门口/小区步行动线说明.md",
+      "source": "source/小乐的日常生活/小区门口/小区步行动线说明.md",
       "note": "沿住宅楼东门厅、园内步道、人行门及街道连接，车行入口独立。"
     },
     {
       "id": "HR01",
-      "path": "source/日常生活/固定住宅/小乐家的二维平面图.png",
+      "path": "source/小乐的日常生活/固定住宅/小乐家的二维平面图.png",
       "bytes": 2286184,
       "sha256": "4e6c8e8224500a91e3b88291e7b7f8fcc60d67d30469cb987dc5c22304353c32",
       "status": "正式住宅环境参考（已制作验收）",
-      "source": "source/日常生活/固定住宅/HR01首审.md",
+      "source": "source/小乐的日常生活/固定住宅/HR01首审.md",
       "note": "东侧入户、北侧三间独立房、南侧厨卫与客餐厅阳台。用 HR00 尺度底稿定位门窗及家具。"
     },
     {
@@ -749,128 +749,128 @@
     },
     {
       "id": "L01-STRETCH-02",
-      "path": "日常生活/被窝里伸个懒腰.png",
+      "path": "小乐的日常生活/被窝里伸个懒腰.png",
       "bytes": 2657743,
       "sha256": "495f18c1b95ecda45a96f41ed144ae2529feec14604410c6161a123e07871603",
       "status": "固定卧室精修首审通过，待独立复审",
-      "source": "source/日常生活/晨起洗漱与穿戴/清晨伸懒腰/制作与首审.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/清晨伸懒腰/制作与首审.md",
       "note": "坐在床上舒展双臂，穿天蓝格纹睡衣。"
     },
     {
       "id": "L01-STRETCH-02-PREVIEW",
-      "path": "日常生活/被窝里伸个懒腰.webp",
+      "path": "小乐的日常生活/被窝里伸个懒腰.webp",
       "bytes": 351406,
       "sha256": "9470ad9e1b383650d87aa0095b27d33ee4c48ef5bf75302feab74fa8e2efd8d1",
       "status": "对应高清图的浏览预览",
-      "source": "source/日常生活/晨起洗漱与穿戴/清晨伸懒腰/制作与首审.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/清晨伸懒腰/制作与首审.md",
       "note": "坐在床上舒展双臂，穿天蓝格纹睡衣。"
     },
     {
       "id": "L01-BRUSH-04",
-      "path": "日常生活/早起先刷牙.png",
+      "path": "小乐的日常生活/早起先刷牙.png",
       "bytes": 5119069,
       "sha256": "914975ce444b8cd3d2814630df4eb7126d4200e41cfeae5d047a77b3aa9bbf0f",
       "status": "双审通过的静态候选",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "刷毛朝内贴牙面，左手扶盆沿，双脚在柜侧落地。"
     },
     {
       "id": "L01-BRUSH-04-PREVIEW",
-      "path": "日常生活/早起先刷牙.webp",
+      "path": "小乐的日常生活/早起先刷牙.webp",
       "bytes": 368990,
       "sha256": "dfae6841219b6d53b2e8c741ce86eeed0951c284e85a9441758fedd38fd8c1d0",
       "status": "对应高清图的浏览预览",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "刷毛朝内贴牙面，左手扶盆沿，双脚在柜侧落地。"
     },
     {
       "id": "L01-TOWEL-01",
-      "path": "日常生活/小毛巾擦擦脸.png",
+      "path": "小乐的日常生活/小毛巾擦擦脸.png",
       "bytes": 5843055,
       "sha256": "be2de3230012fa769e71896515dae00e17ec78d3621e6b24defad94df9c56c43",
       "status": "双审通过的静态候选",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "双手托起毛巾贴脸，牙刷放回灰绿漱口杯。"
     },
     {
       "id": "L01-TOWEL-01-PREVIEW",
-      "path": "日常生活/小毛巾擦擦脸.webp",
+      "path": "小乐的日常生活/小毛巾擦擦脸.webp",
       "bytes": 397720,
       "sha256": "e77c96895b42e003a914f2399cddd4405c8110a3a888bf2509541db14b0476a3",
       "status": "对应高清图的浏览预览",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "双手托起毛巾贴脸，牙刷放回灰绿漱口杯。"
     },
     {
       "id": "L01-COMB-03",
-      "path": "日常生活/把翘起来的头发梳顺.png",
+      "path": "小乐的日常生活/把翘起来的头发梳顺.png",
       "bytes": 5283825,
       "sha256": "9368fea15a19c37dcfb0e19ec5fef8c55565ffbcb92633c10d97bd36f319f2bf",
       "status": "双审通过的静态候选",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "梳齿贴住额侧发束，杯前沿遮住牙刷柄下端。"
     },
     {
       "id": "L01-COMB-03-PREVIEW",
-      "path": "日常生活/把翘起来的头发梳顺.webp",
+      "path": "小乐的日常生活/把翘起来的头发梳顺.webp",
       "bytes": 393718,
       "sha256": "a9b6c568d19951f188be9ae41b65a4a9b741e3b600a5b4e99bf183507cb622da",
       "status": "对应高清图的浏览预览",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "梳齿贴住额侧发束，杯前沿遮住牙刷柄下端。"
     },
     {
       "id": "L01-ZIP-01",
-      "path": "日常生活/拉好拉链，准备出门.png",
+      "path": "小乐的日常生活/拉好拉链，准备出门.png",
       "bytes": 5455205,
       "sha256": "9f9890ff3a22f8a6a113419c8f957c97edc01eb2856f9bad8bf49b2661e1d443",
       "status": "双审通过的静态候选",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "右手捏住校服拉片，左手搁在口袋。"
     },
     {
       "id": "L01-ZIP-01-PREVIEW",
-      "path": "日常生活/拉好拉链，准备出门.webp",
+      "path": "小乐的日常生活/拉好拉链，准备出门.webp",
       "bytes": 304940,
       "sha256": "ff377743c6a3457663ee2a85b6a391281f41b313a6984bd685b6dfb83de02306",
       "status": "对应高清图的浏览预览",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "右手捏住校服拉片，左手搁在口袋。"
     },
     {
       "id": "L01-LACE-02",
-      "path": "日常生活/出门前系好鞋带.png",
+      "path": "小乐的日常生活/出门前系好鞋带.png",
       "bytes": 5516211,
       "sha256": "952795672d96846b959bf8d95c841318656fea31e32772756f195c399666fc55",
       "status": "双审通过的静态候选",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "双手牵同一鞋结，鞋底有支撑，胸口无徽。"
     },
     {
       "id": "L01-LACE-02-PREVIEW",
-      "path": "日常生活/出门前系好鞋带.webp",
+      "path": "小乐的日常生活/出门前系好鞋带.webp",
       "bytes": 463658,
       "sha256": "b099b7005f51442acc2d631400aaaf1e60cff529bcb578fc4389c8a95eebfa39",
       "status": "对应高清图的浏览预览",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "双手牵同一鞋结，鞋底有支撑，胸口无徽。"
     },
     {
       "id": "L01-CONTACT-SHEET-02",
-      "path": "source/日常生活/晨起洗漱与穿戴/小乐的早晨-六幅姿势校样-02.png",
+      "path": "source/小乐的日常生活/晨起洗漱与穿戴/小乐的早晨-六幅姿势校样-02.png",
       "bytes": 2366918,
       "sha256": "991698e0bef15fdd1468d2e8e31e5beef3885ac20668b3a0c06d5a0a19b27f8b",
       "status": "双审通过的姿势校样",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "六幅画按晨起顺序排列。"
     },
     {
       "id": "L01-CONTACT-SHEET-02-PREVIEW",
-      "path": "source/日常生活/晨起洗漱与穿戴/小乐的早晨-六幅姿势校样-02.webp",
+      "path": "source/小乐的日常生活/晨起洗漱与穿戴/小乐的早晨-六幅姿势校样-02.webp",
       "bytes": 236678,
       "sha256": "73f457c1a5cde7722876c02cc961d13efaf45c3972ca45b2f37c2ffe451c3d4e",
       "status": "对应高清图的浏览预览",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "六幅画按晨起顺序排列。"
     },
     {
@@ -879,7 +879,7 @@
       "bytes": 5956348,
       "sha256": "bf86017f0793bb2c8f4c73f0b37209e9f1fdd1f3dbe67fb24bbb5d69a0fc030c",
       "status": "双审通过的衣柜正式参考",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "格纹长袖上衣、长裤、米白短袜与浅蓝包跟室内鞋。"
     },
     {
@@ -888,7 +888,7 @@
       "bytes": 474638,
       "sha256": "db6b53626784915a886eff3d05d9659489e70f351fbbfc168e1aeb7562425ef6",
       "status": "对应高清图的浏览预览",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "格纹长袖上衣、长裤、米白短袜与浅蓝包跟室内鞋。"
     },
     {
@@ -897,7 +897,7 @@
       "bytes": 4952051,
       "sha256": "2b2917762f3af5995129e2983edd1b546f05e933ec4296c8a9662f5e6b231ff8",
       "status": "双审通过的衣柜正式参考",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "全身试穿 03，长袖垂至手腕，保留滚边和完整鞋袜搭配。"
     },
     {
@@ -906,7 +906,7 @@
       "bytes": 344798,
       "sha256": "b820b5b16b9acb5561ba29904892c07a36ae78de6a27e917e0954a717aa9a0a0",
       "status": "对应高清图的浏览预览",
-      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
+      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "全身试穿 03，长袖垂至手腕，保留滚边和完整鞋袜搭配。"
     },
     {
@@ -1748,38 +1748,38 @@
     },
     {
       "id": "STUDY-READING-TEXTBOOK-02",
-      "path": "日常生活/窗边读到下一行.png",
+      "path": "小乐的日常生活/窗边读到下一行.png",
       "bytes": 5970859,
       "sha256": "b7da9f0ebd53f9b627ad466a2397a64f12dc68ca0255a482a63cf260a0ccc2de",
       "status": "已迁移的换装底稿",
-      "generation_record": "创作归档/日常生活/公共图书馆阅读/窗边默读课文-02生成记录.json",
+      "generation_record": "创作归档/小乐的日常生活/公共图书馆阅读/窗边默读课文-02生成记录.json",
       "note": "公共图书馆默读画面的换装底稿。指腹沿页读，另一手压页，跨页完整。"
     },
     {
       "id": "SCHOOL-LIBRARY-READING-01",
-      "path": "日常生活/书页翻到下一篇.png",
+      "path": "小乐的日常生活/书页翻到下一篇.png",
       "bytes": 5695360,
       "sha256": "8dbc6675eac1081842c518905a376ad82596d75bc0d49984acc088a32c1ef052",
       "status": "已迁移的换装底稿",
-      "generation_record": "创作归档/日常生活/公共图书馆阅读/图书馆翻阅课外书-01生成记录.json",
+      "generation_record": "创作归档/小乐的日常生活/公共图书馆阅读/图书馆翻阅课外书-01生成记录.json",
       "note": "公共图书馆翻页画面的换装底稿。留存一手压页、一手捏页抬起的代表姿势。"
     },
     {
       "id": "PUBLIC-LIBRARY-READ-01",
-      "path": "日常生活/长桌边静静读书.png",
+      "path": "小乐的日常生活/长桌边静静读书.png",
       "bytes": 5280699,
       "sha256": "2ce3ef9b5ae5081a4943338487b6d7ecbaa38bccc0984cdfabe116c0bdbed8d9",
       "status": "静态候选，待独立复核",
-      "generation_record": "创作归档/日常生活/公共图书馆阅读/公共图书馆默读-换装生成记录.json",
+      "generation_record": "创作归档/小乐的日常生活/公共图书馆阅读/公共图书馆默读-换装生成记录.json",
       "note": "普通生活与成长场景，柑橘夏装。指尖沿行轻放，另一手托住书页，窗光落在纸面上。"
     },
     {
       "id": "PUBLIC-LIBRARY-TURN-01",
-      "path": "日常生活/在图书馆翻一页.png",
+      "path": "小乐的日常生活/在图书馆翻一页.png",
       "bytes": 4954468,
       "sha256": "942aaba9d9029cd11b9a15d06a64b514909bd72272c0857773f5d31a621fb254",
       "status": "静态候选，待独立复核",
-      "generation_record": "创作归档/日常生活/公共图书馆阅读/公共图书馆翻页-换装生成记录.json",
+      "generation_record": "创作归档/小乐的日常生活/公共图书馆阅读/公共图书馆翻页-换装生成记录.json",
       "note": "普通生活与成长场景，柑橘夏装。一手捏起页角，一手压住摊开的书页，书脊仍贴着长桌。"
     },
     {
@@ -3473,11 +3473,11 @@
     },
     {
       "id": "BR02-BED-SLIDE",
-      "path": "source/日常生活/固定住宅/小乐的卧室/床边的小滑梯.png",
+      "path": "source/小乐的日常生活/固定住宅/小乐的卧室/床边的小滑梯.png",
       "bytes": 2334234,
       "sha256": "59b4f1209b7f84bef29675171a8ff1ad6ee654ef618f4f43c18fe194551fd332",
       "status": "固定卧室的滑梯床绘本取景参考，同版双审通过",
-      "source": "source/日常生活/固定住宅/小乐的卧室/床边的小滑梯/制作与首审.md",
+      "source": "source/小乐的日常生活/固定住宅/小乐的卧室/床边的小滑梯/制作与首审.md",
       "note": "P1 图 15，蜂巢 trle0r。原画 1254 × 1254。沿 BR01 平面取景，两轮精修的过程图及回执随原图留存。"
     }
   ],
