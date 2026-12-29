@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "IC01-MINI-RIDES-1F-VIEW",
+      "path": "source/小乐常去的室内游乐中心/一楼的电玩世界/一楼低龄摇摇车区取景.png",
+      "bytes": 2452426,
+      "sha256": "7030dd02f554b1bad2f48b5a217e49de643d91609580f98c9bf56b36d405fb12",
+      "status": "取景稿，笔记本首审通过，待独立复审",
+      "source": "source/小乐常去的室内游乐中心/一楼的电玩世界/制作与取景.md",
+      "note": "图号 140。南侧前厅看向一楼低龄区，左鸭右车。实送 120、3290 和 3300。"
+    },
+    {
       "id": "IC01-FIRST-FLOOR-PLAN",
       "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/一楼电玩世界平面图.svg",
       "bytes": 32369,
