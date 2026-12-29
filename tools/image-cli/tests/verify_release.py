@@ -987,6 +987,14 @@ def main():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / file, target)
         shutil.copytree(ROOT / "tools/image-cli/prompts", repo / "tools/image-cli/prompts")
+        # The fixture exercises design mode for stages without accepted portraits.
+        # Keep those cases stable as the real project adds completed portraits.
+        fixture_config = repo / "tools/image-cli/project.json"
+        project = json.loads(fixture_config.read_text(encoding="utf-8"))
+        for stage, settings in project["age_stages"].items():
+            if stage not in {"preschool", "primary-upper"}:
+                settings.pop("identity", None)
+        fixture_config.write_text(json.dumps(project, ensure_ascii=False), encoding="utf-8")
         asset_manifest = repo / "美术资产清单.json"
         assets = json.loads(asset_manifest.read_text(encoding="utf-8"))["assets"]
         asset_manifest.write_text(json.dumps({"assets": [row for row in assets
