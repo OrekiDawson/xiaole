@@ -1,7 +1,61 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "repository": "OrekiDawson/xiaole",
   "assets": [
+    {
+      "id": "AGE01-TODDLER-BASE",
+      "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
+      "bytes": 5397101,
+      "sha256": "2152169d5f0a0abc9d1055ded41d14ee4e37c5fcc57a22724aa7ba1b51ea4bab",
+      "status": "正式固定参考，同版独立双审通过",
+      "source": "source/小乐的成长相册/幼儿/刚学会走稳的小乐制作与审阅.md",
+      "note": "图号 120。幼儿全身身份基准，代表赤足身高 90 厘米。"
+    },
+    {
+      "id": "AGE03-PRIMARY-LOWER-BASE",
+      "path": "source/小乐的成长相册/小学低年级/背上新书包的小乐.png",
+      "bytes": 5227983,
+      "sha256": "ea2e461eb6c517f86c0b0b0d478b0426be7303047bf9f2bf0e54a9ce2f153379",
+      "status": "正式固定参考，同版独立双审通过",
+      "source": "source/小乐的成长相册/小学低年级/背上新书包的小乐制作与审阅.md",
+      "note": "图号 30。小学低年级全身身份基准，代表赤足身高 125 厘米。"
+    },
+    {
+      "id": "AGE-JUNIOR-HIGH-BASE",
+      "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
+      "bytes": 5421693,
+      "sha256": "bd5d4be82f94e05ad328a4a5d6ac7bc88aab53728e49448738951cedaa38e2f7",
+      "status": "正式固定参考，同版独立双审通过",
+      "source": "source/小乐的成长相册/初中/升上初中的小乐制作与审阅.md",
+      "note": "图号 70。初中全身身份基准，代表赤足身高 160 厘米。"
+    },
+    {
+      "id": "AGE04-SENIOR-HIGH-BASE",
+      "path": "source/小乐的成长相册/高中/读高中的小乐.png",
+      "bytes": 5380306,
+      "sha256": "a8bd9597053e9f07b962482e7d1130dea82cf29697a4f451fceaed253da23a4f",
+      "status": "正式固定参考，同版独立双审通过",
+      "source": "source/小乐的成长相册/高中/读高中的小乐制作与审阅.md",
+      "note": "图号 100。高中全身身份基准，代表赤足身高 170 厘米。"
+    },
+    {
+      "id": "AGE05-UNIVERSITY-BASE",
+      "path": "source/小乐的成长相册/大学/上大学的小乐.png",
+      "bytes": 5379944,
+      "sha256": "d7fe7737cb25f753adcb6520604fe0e298b1768328c00fd82e4bc3cb898be89f",
+      "status": "正式固定参考，同版独立双审通过",
+      "source": "source/小乐的成长相册/大学/上大学的小乐制作与审阅.md",
+      "note": "图号 50。大学全身身份基准，代表赤足身高 175 厘米。"
+    },
+    {
+      "id": "AGE06-ADULT-BASE",
+      "path": "source/小乐的成长相册/成年/长大后的小乐.png",
+      "bytes": 5421973,
+      "sha256": "76e205958608f3ffef3d0a88a6219fddeea90d00adb94058caab84e91dfab59a",
+      "status": "正式固定参考，同版独立双审通过",
+      "source": "source/小乐的成长相册/成年/长大后的小乐制作与审阅.md",
+      "note": "图号 110。成年全身身份基准，代表赤足身高 175 厘米。"
+    },
     {
       "id": "FM02-XIAOLE-MOTHER-FULL",
       "path": "source/家庭成员/小乐的妈妈/小乐的妈妈.png",
