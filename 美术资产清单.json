@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "FM01-XIAOLE-FATHER-FULL",
+      "path": "source/家庭成员/小乐的爸爸/小乐的爸爸.png",
+      "bytes": 5898399,
+      "sha256": "7982e1aab82537554c6f0993d698ce7599c231689c7edf9c138f708d93e39bc0",
+      "status": "小乐爸爸全身身份候选，笔记本首审完成",
+      "source": "source/家庭成员/小乐的爸爸/制作与首审.md",
+      "note": "图号 10，蜂巢 tf51i4。实际身高 175 厘米按赤足登记。同源面部参考只裁切，不另占名额。"
+    },
+    {
       "id": "IC01-MINI-RIDES-1F-VIEW",
       "path": "source/小乐常去的室内游乐中心/一楼的电玩世界/一楼低龄摇摇车区取景.png",
       "bytes": 2452426,
