@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
@@ -23,29 +23,47 @@
     {
       "id": "AGE-JUNIOR-HIGH-BASE",
       "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
-      "bytes": 5421693,
-      "sha256": "bd5d4be82f94e05ad328a4a5d6ac7bc88aab53728e49448738951cedaa38e2f7",
-      "status": "正式固定参考，同版独立双审通过",
+      "bytes": 5311584,
+      "sha256": "333247f62ee24a32b6dd4164b763042ce23dde768d82bc7d3de4104af0b78a01",
+      "status": "修订版正式固定参考；Codex 初审、作者终审通过",
       "source": "source/小乐的成长相册/初中/升上初中的小乐制作与审阅.md",
       "note": "图号 70。初中全身身份基准，代表赤足身高 160 厘米。"
     },
     {
       "id": "AGE04-SENIOR-HIGH-BASE",
       "path": "source/小乐的成长相册/高中/读高中的小乐.png",
-      "bytes": 5380306,
-      "sha256": "a8bd9597053e9f07b962482e7d1130dea82cf29697a4f451fceaed253da23a4f",
-      "status": "正式固定参考，同版独立双审通过",
+      "bytes": 5458549,
+      "sha256": "5ec22ff6579a64246ce1ccad74cd39ce9b8fe25762aee8644ce945f24a473e6b",
+      "status": "修订版正式固定参考；Codex 初审、作者终审通过",
       "source": "source/小乐的成长相册/高中/读高中的小乐制作与审阅.md",
       "note": "图号 100。高中全身身份基准，代表赤足身高 170 厘米。"
     },
     {
       "id": "AGE05-UNIVERSITY-BASE",
       "path": "source/小乐的成长相册/大学/上大学的小乐.png",
-      "bytes": 5379944,
-      "sha256": "d7fe7737cb25f753adcb6520604fe0e298b1768328c00fd82e4bc3cb898be89f",
-      "status": "正式固定参考，同版独立双审通过",
+      "bytes": 5376209,
+      "sha256": "c76696e7af24384fcc5db95a5918086b954d993c7bbaf77cd9476d8059ddb287",
+      "status": "复用 Ark 正式画稿；Codex 初审、作者终审通过",
       "source": "source/小乐的成长相册/大学/上大学的小乐制作与审阅.md",
       "note": "图号 50。大学全身身份基准，代表赤足身高 175 厘米。"
+    },
+    {
+      "id": "HOLIDAY-2027-NEWYEAR-BODY",
+      "path": "节日篇/2027新年快乐/小乐，2027快乐！.png",
+      "bytes": 6723283,
+      "sha256": "9cd58ac0553a7b0ba2be84636435225432d650594397d23b6c345b4d1353a991",
+      "status": "公众号正文插画；作者终审通过",
+      "source": "source/节日篇/2027新年快乐/制作与审阅.md",
+      "note": "任务 tmwrjc。节日篇开篇作品，保留公众号正文用途。"
+    },
+    {
+      "id": "HOLIDAY-2027-NEWYEAR-COVER",
+      "path": "节日篇/2027新年快乐/公众号封面缩略图.png",
+      "bytes": 2098640,
+      "sha256": "7a4bb1288977df9059ae7a9922554a4d840a011b57e4d88e709fdbeb048c2b58",
+      "status": "公众号封面缩略图；作者终审通过",
+      "source": "source/节日篇/2027新年快乐/制作与审阅.md",
+      "note": "任务 tc3cng。中心方形裁切保留整脸及指定文字。"
     },
     {
       "id": "AGE06-ADULT-BASE",

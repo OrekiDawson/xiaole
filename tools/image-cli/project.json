@@ -116,7 +116,7 @@
       "template": "tools/image-cli/prompts/age-stages/junior-high.txt",
       "identity": {
         "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
-        "sha256": "bd5d4be82f94e05ad328a4a5d6ac7bc88aab53728e49448738951cedaa38e2f7",
+        "sha256": "333247f62ee24a32b6dd4164b763042ce23dde768d82bc7d3de4104af0b78a01",
         "asset_id": "AGE-JUNIOR-HIGH-BASE",
         "accepted": true
       },
@@ -151,7 +151,7 @@
       "template": "tools/image-cli/prompts/age-stages/senior-high.txt",
       "identity": {
         "path": "source/小乐的成长相册/高中/读高中的小乐.png",
-        "sha256": "a8bd9597053e9f07b962482e7d1130dea82cf29697a4f451fceaed253da23a4f",
+        "sha256": "5ec22ff6579a64246ce1ccad74cd39ce9b8fe25762aee8644ce945f24a473e6b",
         "asset_id": "AGE04-SENIOR-HIGH-BASE",
         "accepted": true
       },
@@ -178,7 +178,7 @@
       "template": "tools/image-cli/prompts/age-stages/university.txt",
       "identity": {
         "path": "source/小乐的成长相册/大学/上大学的小乐.png",
-        "sha256": "d7fe7737cb25f753adcb6520604fe0e298b1768328c00fd82e4bc3cb898be89f",
+        "sha256": "c76696e7af24384fcc5db95a5918086b954d993c7bbaf77cd9476d8059ddb287",
         "asset_id": "AGE05-UNIVERSITY-BASE",
         "accepted": true
       },
