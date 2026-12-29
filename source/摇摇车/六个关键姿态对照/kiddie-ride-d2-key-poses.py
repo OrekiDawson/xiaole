@@ -129,7 +129,7 @@ def main():
     canvas = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1020" viewBox="0 0 1120 1020">
 <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#273e46}.pose{font-size:21px;font-weight:bold}.note{font-size:15px}</style>
 <rect width="1120" height="1020" fill="#e7efea"/>
-<text x="30" y="45" font-size="32" font-weight="bold">小鲸童坐摇摇车</text>
+<text x="30" y="45" font-size="32" font-weight="bold">小鲸童玩摇摇车</text>
 <text x="30" y="77" font-size="17">关键姿态与接触点校样</text>
 <g stroke-linecap="round" stroke-linejoin="round">''']
     for index, pose in enumerate(POSES):

@@ -278,7 +278,7 @@ def verify_watch(baseline, cwd, repo, assets):
         ("小乐吃早饭。", "ordinary", []),
         ("小乐穿春秋校服进校园。", "ordinary", ["--wardrobe-id", "WARDROBE-SCHOOL-SPRING-AUTUMN-01"]),
         ("小乐穿童趣常服玩玩具。", "children", ["--activity", "toy-play"]),
-        ("小乐乘坐摇摇车。", "children", ["--reference", "prop=pose.png"]),
+        ("小乐玩摇摇车。", "children", ["--reference", "prop=pose.png"]),
         ("小乐在儿童乐园排队。", "children", []),
     ]:
         text = preview(body, *options, scene=scene)
@@ -307,7 +307,7 @@ def verify_watch(baseline, cwd, repo, assets):
                    action="refine", provider="first")
     assert wearable in text and watch["note"] in text and reference not in text
     (cwd / "structure.png").write_bytes(PNG + b"structure")
-    text = preview("小乐穿校服乘坐摇摇车。", "--wardrobe-id", "WARDROBE-SCHOOL-SPRING-AUTUMN-01",
+    text = preview("小乐穿校服玩摇摇车。", "--wardrobe-id", "WARDROBE-SCHOOL-SPRING-AUTUMN-01",
                    "--reference", "prop=structure.png", "--reference", "pose=pose.png", scene="children")
     assert "图 4：服装款式与配色参考" in text and "图 5：" not in text
     assert wearable in text and watch["note"] in text and reference not in text
