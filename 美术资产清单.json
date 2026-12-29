@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "D16-WATCH-FACE-DEFAULT",
+      "path": "source/儿童手表/儿童手表默认表盘.svg",
+      "bytes": 4487,
+      "sha256": "b0020f04fd999493ccaea8b37511319d247dc1fd3ecc9e13b1e427e2041fb456",
+      "status": "儿童手表正式默认表盘",
+      "source": "source/儿童手表/制作与验收.md",
+      "note": "图号 45。D16、D17 的屏幕补充基准，编辑时间、日期和电量后可用于局部合成。蜂巢 tdl7yh。"
+    },
+    {
       "id": "IC01-FIRST-FLOOR-PLAN",
       "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/一楼电玩世界平面图.svg",
       "bytes": 32369,
