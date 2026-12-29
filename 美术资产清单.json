@@ -3,6 +3,24 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "FM02-XIAOLE-MOTHER-FULL",
+      "path": "source/家庭成员/小乐的妈妈/小乐的妈妈.png",
+      "bytes": 5886626,
+      "sha256": "93c349351a9655126cc67da18eb743e594d1d475a099dbc6539f8785ca1cf032",
+      "status": "小乐妈妈全身身份原画，同版双审通过",
+      "source": "source/家庭成员/小乐的妈妈/制作与首审.md",
+      "note": "图号 20，蜂巢 tlzdvw。标准赤足身高 170 厘米。同源面部参考随图 20 登记。"
+    },
+    {
+      "id": "FM02-XIAOLE-MOTHER-FACE",
+      "path": "source/家庭成员/小乐的妈妈/妈妈面部参考.png",
+      "bytes": 321114,
+      "sha256": "62bf8028f27377008093dce6a05ff9d753ef73d24f9c829e6f7047dfadc40485",
+      "status": "小乐妈妈面部参考，同版双审通过",
+      "source": "source/家庭成员/小乐的妈妈/小乐的妈妈.png",
+      "note": "从图 20 全身原画逐像素裁切。"
+    },
+    {
       "id": "FM01-XIAOLE-FATHER-FULL",
       "path": "source/家庭成员/小乐的爸爸/小乐的爸爸.png",
       "bytes": 5898399,
