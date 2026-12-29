@@ -20,14 +20,14 @@
       "baseline_id": "HEAD-ARK55-01",
       "bytes": 5639781,
       "filename": "小乐全身正式原画.png",
-      "repo_path": "source/角色原画/小乐全身正式原画.png",
+      "repo_path": "source/认识小乐/小乐全身正式原画.png",
       "role": "identity",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
     },
     {
       "bytes": 5695360,
       "filename": "书页翻到下一篇.png",
-      "repo_path": "小乐的一天/书页翻到下一篇.png",
+      "repo_path": "日常生活/书页翻到下一篇.png",
       "role": "edit",
       "sha256": "8dbc6675eac1081842c518905a376ad82596d75bc0d49984acc088a32c1ef052"
     },
@@ -35,7 +35,7 @@
       "asset_id": "WARDROBE-SUMMER-CITRUS-01",
       "bytes": 4928763,
       "filename": "柑橘夏装-02.png",
-      "repo_path": "source/衣柜/柑橘夏装/柑橘夏装-02.png",
+      "repo_path": "source/小乐的衣柜/柑橘夏装/柑橘夏装-02.png",
       "role": "wardrobe",
       "sha256": "24371a878ec831042d558689e2848e5ae540f37a680b7f3281ba0368f7d0f070"
     }

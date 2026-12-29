@@ -58,38 +58,38 @@
     },
     {
       "id": "FM02-XIAOLE-MOTHER-FULL",
-      "path": "source/家庭成员/小乐的妈妈/小乐的妈妈.png",
+      "path": "source/小乐和家人/小乐的妈妈/小乐的妈妈.png",
       "bytes": 5886626,
       "sha256": "93c349351a9655126cc67da18eb743e594d1d475a099dbc6539f8785ca1cf032",
       "status": "小乐妈妈全身身份原画，同版双审通过",
-      "source": "source/家庭成员/小乐的妈妈/制作与首审.md",
+      "source": "source/小乐和家人/小乐的妈妈/制作与首审.md",
       "note": "图号 20，蜂巢 tlzdvw。标准赤足身高 170 厘米。同源面部参考随图 20 登记。"
     },
     {
       "id": "FM02-XIAOLE-MOTHER-FACE",
-      "path": "source/家庭成员/小乐的妈妈/妈妈面部参考.png",
+      "path": "source/小乐和家人/小乐的妈妈/妈妈面部参考.png",
       "bytes": 321114,
       "sha256": "62bf8028f27377008093dce6a05ff9d753ef73d24f9c829e6f7047dfadc40485",
       "status": "小乐妈妈面部参考，同版双审通过",
-      "source": "source/家庭成员/小乐的妈妈/小乐的妈妈.png",
+      "source": "source/小乐和家人/小乐的妈妈/小乐的妈妈.png",
       "note": "从图 20 全身原画逐像素裁切。"
     },
     {
       "id": "FM01-XIAOLE-FATHER-FULL",
-      "path": "source/家庭成员/小乐的爸爸/小乐的爸爸.png",
+      "path": "source/小乐和家人/小乐的爸爸/小乐的爸爸.png",
       "bytes": 5898399,
       "sha256": "7982e1aab82537554c6f0993d698ce7599c231689c7edf9c138f708d93e39bc0",
       "status": "小乐爸爸全身身份原画，同版双审通过",
-      "source": "source/家庭成员/小乐的爸爸/制作与首审.md",
+      "source": "source/小乐和家人/小乐的爸爸/制作与首审.md",
       "note": "图号 10，蜂巢 tf51i4。实际身高 175 厘米按赤足登记。同源面部参考只裁切，不另占名额。"
     },
     {
       "id": "FM01-XIAOLE-FATHER-FACE",
-      "path": "source/家庭成员/小乐的爸爸/爸爸面部参考.png",
+      "path": "source/小乐和家人/小乐的爸爸/爸爸面部参考.png",
       "bytes": 363692,
       "sha256": "54a3006d82350203b5a7f9113d96c9e2c4738d358fb222889f4c667e88983bda",
       "status": "小乐爸爸面部参考，同版双审通过",
-      "source": "source/家庭成员/小乐的爸爸/小乐的爸爸.png",
+      "source": "source/小乐和家人/小乐的爸爸/小乐的爸爸.png",
       "note": "来自图 10 全身原画的逐像素裁切，随图 10 登记。"
     },
     {
@@ -125,7 +125,7 @@
       "bytes": 5707457,
       "sha256": "301c727e60e9a1d74a0c66ef0590de5b667ff22eaa11c569a6ed49a92b44f54c",
       "status": "外湖地域精修候选，笔记本首审完成",
-      "source": "source/城市旅行/杭州/小船划过西湖/制作与首审.md",
+      "source": "source/小乐的旅行本/杭州/小船划过西湖/制作与首审.md",
       "note": "图号 1290。湖上同框入画三潭石塔与远岸雷峰塔，复用原故事及同一美术名额。首稿保存在 8867d9be。蜂巢 tyn32w。"
     },
     {
@@ -194,65 +194,65 @@
     },
     {
       "id": "AGE-SC01-PLAN",
-      "path": "source/学习与校园/固定校园/初中教室/初中教室平面.svg",
+      "path": "source/小乐的小书桌/固定校园/初中教室/初中教室平面.svg",
       "bytes": 6476,
       "sha256": "49222b9d07f0e85618a2058fc7f564dffc5b57aff673258475dc4eabe1b73362",
       "status": "固定初中教室环境素材",
-      "source": "source/学习与校园/固定校园/初中教室/制作与取景.md",
+      "source": "source/小乐的小书桌/固定校园/初中教室/制作与取景.md",
       "note": "图号 2924，蜂巢 tssspw。30 席，五排六列，供初中课堂故事取景。"
     },
     {
       "id": "AGE-SC01-AXON",
-      "path": "source/学习与校园/固定校园/初中教室/初中教室轴测结构.svg",
+      "path": "source/小乐的小书桌/固定校园/初中教室/初中教室轴测结构.svg",
       "bytes": 193057,
       "sha256": "97dce33307f657782720cd2482d59387d6133245ffc0a44104da8104a47146ac",
       "status": "固定初中教室环境素材",
-      "source": "source/学习与校园/固定校园/初中教室/制作与取景.md",
+      "source": "source/小乐的小书桌/固定校园/初中教室/制作与取景.md",
       "note": "图号 2925，蜂巢 tssspw。30 席，五排六列，供初中课堂故事取景。"
     },
     {
       "id": "AGE-SC01-VIEWS",
-      "path": "source/学习与校园/固定校园/初中教室/初中教室取景参考.svg",
+      "path": "source/小乐的小书桌/固定校园/初中教室/初中教室取景参考.svg",
       "bytes": 1020839,
       "sha256": "6bc7d074ee9f80cef44bcef4b853a5c8cb35e415ec0b9a25a2dc499aa2ba8b28",
       "status": "固定初中教室环境素材",
-      "source": "source/学习与校园/固定校园/初中教室/制作与取景.md",
+      "source": "source/小乐的小书桌/固定校园/初中教室/制作与取景.md",
       "note": "图号 2926，蜂巢 tssspw。30 席，五排六列，供初中课堂故事取景。"
     },
     {
       "id": "AGE-SC02-PLAN",
-      "path": "source/学习与校园/固定校园/高中教室/高中教室平面.svg",
+      "path": "source/小乐的小书桌/固定校园/高中教室/高中教室平面.svg",
       "bytes": 6823,
       "sha256": "d10955ee02fa3405cc89f6e6e6e8fd870b807e30543156a97b885c58336f0ea7",
       "status": "高中固定教室结构参考",
-      "source": "source/学习与校园/固定校园/高中教室/制作与取景.md",
+      "source": "source/小乐的小书桌/固定校园/高中教室/制作与取景.md",
       "note": "图号 2921。35 席、三组北窗、南侧双门和九盏顶灯。蜂巢 thzg9v。"
     },
     {
       "id": "AGE-SC02-AXON",
-      "path": "source/学习与校园/固定校园/高中教室/高中教室轴测结构.svg",
+      "path": "source/小乐的小书桌/固定校园/高中教室/高中教室轴测结构.svg",
       "bytes": 221722,
       "sha256": "4a6e44da61658f03f50ccff958283a7a737cf639205cf0c3f2a5fee402e5f8b7",
       "status": "高中固定教室结构参考",
-      "source": "source/学习与校园/固定校园/高中教室/制作与取景.md",
+      "source": "source/小乐的小书桌/固定校园/高中教室/制作与取景.md",
       "note": "图号 2922。依平面绘制西南剖切轴测，显示 35 套独立桌椅和南侧前后双门。蜂巢 thzg9v。"
     },
     {
       "id": "AGE-SC02-VIEWS",
-      "path": "source/学习与校园/固定校园/高中教室/高中教室取景参考.svg",
+      "path": "source/小乐的小书桌/固定校园/高中教室/高中教室取景参考.svg",
       "bytes": 1179905,
       "sha256": "167116b28e07ed589c077751b1d67ca85e68259c98fafae4ee51aa744a1b8108",
       "status": "高中固定教室结构参考",
-      "source": "source/学习与校园/固定校园/高中教室/制作与取景.md",
+      "source": "source/小乐的小书桌/固定校园/高中教室/制作与取景.md",
       "note": "图号 2923。同一空间的前后及两侧机位、晚自习和灯位组合参考。蜂巢 thzg9v。"
     },
     {
       "id": "T08-HAND-SPUN-TOP-ASSET",
-      "path": "source/玩具/传统手捻陀螺/传统手捻陀螺.png",
+      "path": "source/小乐的玩具箱/传统手捻陀螺/传统手捻陀螺.png",
       "bytes": 767214,
       "sha256": "14eafe72df13c2c7d02f37c46493da221c6b81d64a7753da2abb2f46b7379c4f",
       "status": "正式独立素材",
-      "source": "source/玩具/传统手捻陀螺/制作与审阅.md",
+      "source": "source/小乐的玩具箱/传统手捻陀螺/制作与审阅.md",
       "note": "图号 920。GPT Image 2 以图号 760 正文原图为输入，保留捻柄、红黄同心环及圆钝转尖。蜂巢 t08gmi。"
     },
     {
@@ -262,7 +262,7 @@
       "bytes": 5773729,
       "sha256": "3293b99445ef3a4285c67515acdf32f03b501f78ac2846b73bbd73d7be85fd00",
       "status": "正式插画，同版独立双审通过",
-      "source": "source/玩具/小乐在地面玩手捻陀螺/制作与审阅.md",
+      "source": "source/小乐的玩具箱/小乐在地面玩手捻陀螺/制作与审阅.md",
       "note": "图号 760。方舟 Seedream 原创，GPT Image 2 精修陀螺与投影并局部合成。蜂巢 t08gmi。"
     },
     {
@@ -271,7 +271,7 @@
       "bytes": 5719576,
       "sha256": "8b61ac91ae3f792eca38ee2cf3bc81725aa0b902520e040b9411677836d3f60e",
       "status": "正式插画，同版独立双审通过",
-      "source": "source/玩具/转出六面彩虹/制作与首审.md",
+      "source": "source/小乐的玩具箱/转出六面彩虹/制作与首审.md",
       "note": "图号 605。11 岁小乐在固定玩具房转动六色三阶魔方。方舟 Seedream 原创，保留方舟原件，按可转出的三阶状态校色。蜂巢 tjmwr7。"
     },
     {
@@ -312,45 +312,45 @@
     },
     {
       "id": "S21-AXON-30",
-      "path": "source/学习与校园/固定校园/固定教室/标准小学教室三十座轴测.svg",
+      "path": "source/小乐的小书桌/固定校园/固定教室/标准小学教室三十座轴测.svg",
       "bytes": 87537,
       "sha256": "42d37aa9170177eb1d52f2fbb7fd2ffc13b8caaa541f9e2b6ec9a2171e236529",
       "status": "三十座教室结构参考",
-      "source": "source/学习与校园/固定校园/固定教室/标准教室与校园建筑参考.md"
+      "source": "source/小乐的小书桌/固定校园/固定教室/标准教室与校园建筑参考.md"
     },
     {
       "id": "S21-VIEWS-30",
-      "path": "source/学习与校园/固定校园/固定教室/标准小学教室取景参考.svg",
+      "path": "source/小乐的小书桌/固定校园/固定教室/标准小学教室取景参考.svg",
       "bytes": 260071,
       "sha256": "e8181c15e198d5915d6a781f0acf6dbcb716ff3d5f17fe8f3b900a9f042f186e",
       "status": "三十座教室结构参考",
-      "source": "source/学习与校园/固定校园/固定教室/标准教室与校园建筑参考.md"
+      "source": "source/小乐的小书桌/固定校园/固定教室/标准教室与校园建筑参考.md"
     },
     {
       "id": "V01-STRAIGHT-SLIDE-01",
-      "path": "source/室外游乐园/顺着黄滑道滑下来/顺着黄滑道滑下来.png",
+      "path": "source/到户外去玩/顺着黄滑道滑下来/顺着黄滑道滑下来.png",
       "bytes": 6549606,
       "sha256": "c07f41f2009838db66b58d0bc95d8fb7d0890d5b84423bb0e7ee963188ac172c",
       "status": "独立设施原画",
-      "source": "source/室外游乐园/顺着黄滑道滑下来/制作与取材.md",
+      "source": "source/到户外去玩/顺着黄滑道滑下来/制作与取材.md",
       "note": "V01 首幅无人物直滑梯结构参考。小乐攀阶、坐滑及秋千留在原任务。"
     },
     {
       "id": "HOME-BLUE-STOOL-01",
-      "path": "source/场景与家具/家里的蓝色小方凳/家里的蓝色小方凳.png",
+      "path": "source/小乐家的角落/家里的蓝色小方凳/家里的蓝色小方凳.png",
       "bytes": 5757147,
       "sha256": "34174b79ab5ffb62eaba33a10c39dd6eb5e31cafbd5ac1b86250a410e0274a9c",
       "status": "独立道具参考",
-      "source": "source/场景与家具/家里的蓝色小方凳/制作记录.json",
+      "source": "source/小乐家的角落/家里的蓝色小方凳/制作记录.json",
       "note": "蜂巢 tyfl48。方舟原画，座高约 40～45 厘米，用于家中就座与换鞋。"
     },
     {
       "id": "NJ05",
-      "path": "source/小区健身与游乐设施/健身角的双人坐推器/健身角的双人坐推器.png",
+      "path": "source/在小区玩一圈/健身角的双人坐推器/健身角的双人坐推器.png",
       "bytes": 2163009,
       "sha256": "691e670e6ee30c62a3937be77a8d602f255b9a3d44754aab8e3144a000ad60cb",
       "status": "同版双审通过",
-      "source": "source/小区健身与游乐设施/健身角的双人坐推器/制作记录.json"
+      "source": "source/在小区玩一圈/健身角的双人坐推器/制作记录.json"
     },
     {
       "id": "PARK-MASTER-PLAN-01",
@@ -390,47 +390,47 @@
     },
     {
       "id": "WARDROBE-HOME-WAFFLE-01",
-      "path": "source/衣柜/燕麦色居家衣/在家穿燕麦色软衣.png",
+      "path": "source/小乐的衣柜/燕麦色居家衣/在家穿燕麦色软衣.png",
       "bytes": 5320428,
       "sha256": "836082d837e7483a8d9991da1f761c4af5e25f1fac53c0c823f07be14d6b4e0d",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/燕麦色居家衣/生成记录.json",
+      "source": "source/小乐的衣柜/燕麦色居家衣/生成记录.json",
       "note": "燕麦罗纹长袖、墨青束口裤、灰棉袜和棕色包跟拖鞋。"
     },
     {
       "id": "WARDROBE-FESTIVAL-SPRING-01",
-      "path": "source/衣柜/新年的盘扣衣裳/穿上朱红盘扣去拜年.png",
+      "path": "source/小乐的衣柜/新年的盘扣衣裳/穿上朱红盘扣去拜年.png",
       "bytes": 5344536,
       "sha256": "11e21d015023eb484dd81e5fb9120dd55dd07b850d9d78390db0154ddc7e997b",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/新年的盘扣衣裳/生成记录.json",
+      "source": "source/小乐的衣柜/新年的盘扣衣裳/生成记录.json",
       "note": "朱红斜襟盘扣衣、袖边云纹、深靛裤、浅灰袜和棕红圆头布鞋。"
     },
     {
       "id": "WARDROBE-FESTIVAL-CHILDRENS-DAY-01",
-      "path": "source/衣柜/六一的积木背带裤/六一的积木背带裤.png",
+      "path": "source/小乐的衣柜/六一的积木背带裤/六一的积木背带裤.png",
       "bytes": 5438116,
       "sha256": "0dee097c5d4804b888be1cf5dc19a697efa9b55d6db78a347287c5b4b7ea7800",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/六一的积木背带裤/制作记录.json",
+      "source": "source/小乐的衣柜/六一的积木背带裤/制作记录.json",
       "note": "米白蓝袖拼色短袖、草绿积木贴袋背带长裤、黄条白袜和蓝白搭扣鞋。"
     },
     {
       "id": "WARDROBE-SUMMER-POLO-01",
-      "path": "source/衣柜/穿着藏蓝翻领衫去出游/穿着藏蓝翻领衫去出游.png",
+      "path": "source/小乐的衣柜/穿着藏蓝翻领衫去出游/穿着藏蓝翻领衫去出游.png",
       "bytes": 4772262,
       "sha256": "ac7064eee5b31b25c54c3fce748e036bcf8164fdd3501ccb075e022a83fab133",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/穿着藏蓝翻领衫去出游/制作记录.json",
+      "source": "source/小乐的衣柜/穿着藏蓝翻领衫去出游/制作记录.json",
       "note": "藏蓝白领衫、麦色短裤、蓝灰船袜和藏蓝网面鞋。"
     },
     {
       "id": "WARDROBE-AUTUMN-CORDUROY-01",
-      "path": "source/衣柜/穿着栗格衫去书店/穿着栗格衫去书店.png",
+      "path": "source/小乐的衣柜/穿着栗格衫去书店/穿着栗格衫去书店.png",
       "bytes": 4838399,
       "sha256": "08633624b3a5156c11ce702928980d0dfeb7defe06641868f2d4db6dd7d7d504",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/穿着栗格衫去书店/制作记录.json",
+      "source": "source/小乐的衣柜/穿着栗格衫去书店/制作记录.json",
       "note": "栗格衬衫、米色高领、深赭灯芯绒长裤、米白袜和棕搭扣鞋。"
     },
     {
@@ -439,7 +439,7 @@
       "bytes": 2123452,
       "sha256": "90acf12bb08f994ce53d3a3de7c48684e6d45e314bd8a9a9b3f975b70da729e7",
       "status": "绘本故事画页",
-      "source": "source/数字娱乐/泡泡航线/制作记录.json"
+      "source": "source/屏幕里的小天地/泡泡航线/制作记录.json"
     },
     {
       "id": "D02",
@@ -447,79 +447,79 @@
       "bytes": 5609849,
       "sha256": "50129a6d32bdf9ccdc51d4c010188703b7d75c4444a15f9c7ce6d236355458ba",
       "status": "双审通过的静态候选",
-      "source": "source/数字娱乐/给小猫添一笔/制作记录.json",
+      "source": "source/屏幕里的小天地/给小猫添一笔/制作记录.json",
       "note": "在普通平板上自由画猫，笔尖接触尾巴，左腕保留同款手表。"
     },
     {
       "id": "S21-CLASSROOM-PLAN-01",
-      "path": "source/学习与校园/固定校园/固定教室/标准小学教室平面.svg",
+      "path": "source/小乐的小书桌/固定校园/固定教室/标准小学教室平面.svg",
       "bytes": 4054,
       "sha256": "f90fd0c411610ea77ee4dbd11e06ad812a70198d00698029938172ae607862db",
       "status": "小学教室平面（30 座修订）",
-      "source": "source/学习与校园/固定校园/固定教室/标准教室与校园建筑参考.md",
+      "source": "source/小乐的小书桌/固定校园/固定教室/标准教室与校园建筑参考.md",
       "note": "S21 二楼，8.40 × 8.70 米，东黑板、北四窗、南双门，五排六列，每排三组双人同桌。旧 45 座版沿 Git 历史追溯。"
     },
     {
       "id": "WARDROBE-SPRING-KNIT-01",
-      "path": "source/衣柜/春日的蓝条开衫/春风里的蓝条开衫.png",
+      "path": "source/小乐的衣柜/春日的蓝条开衫/春风里的蓝条开衫.png",
       "bytes": 5613538,
       "sha256": "526506e31c6da4446e83da57ae24edb131d60ae4096c14a6b1831a40712e921f",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/春日的蓝条开衫/生成记录.json",
+      "source": "source/小乐的衣柜/春日的蓝条开衫/生成记录.json",
       "note": "奶油底蓝条开衫、白圆领内搭、茶色七分裤、藏蓝袜和米色圆头鞋。"
     },
     {
       "id": "WARDROBE-WINTER-SNOW-01",
-      "path": "source/衣柜/雪天出门/雪天穿上蓝棉衣.png",
+      "path": "source/小乐的衣柜/雪天出门/雪天穿上蓝棉衣.png",
       "bytes": 5608855,
       "sha256": "3338e8dfa11ecb57c42af2ae8a52d9e3b20aea728801ccafa6ca39338479610a",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/雪天出门/生成记录.json",
+      "source": "source/小乐的衣柜/雪天出门/生成记录.json",
       "note": "雪蓝连帽长棉服、暖灰背带棉裤、深灰绒袜、深蓝雪靴和条纹手套。"
     },
     {
       "id": "WARDROBE-WINTER-DINO-PAJAMA-01",
-      "path": "source/衣柜/恐龙睡衣/小乐的恐龙睡衣.png",
+      "path": "source/小乐的衣柜/恐龙睡衣/小乐的恐龙睡衣.png",
       "bytes": 5098156,
       "sha256": "81d2e9a861b0e8c963907a95c34466aa53f0571d9409c7cc8978bc7052edc3f7",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/恐龙睡衣/恐龙睡衣的首审.md",
+      "source": "source/小乐的衣柜/恐龙睡衣/恐龙睡衣的首审.md",
       "note": "浅苔绿珊瑚绒连体睡衣，圆眼软齿帽、浅黄软背鳍、短软尾和前襟拉链。"
     },
     {
       "id": "WARDROBE-WINTER-DINO-PAJAMA-01-BACK",
-      "path": "source/衣柜/恐龙睡衣/小恐龙转过身/小恐龙转过身.png",
+      "path": "source/小乐的衣柜/恐龙睡衣/小恐龙转过身/小恐龙转过身.png",
       "bytes": 2136516,
       "sha256": "6b644476387ae6bdf98f9baec37e00e259de0e571bffb70da4f33cb2d9ae7180",
       "status": "正式服装侧后参考（已制作验收）",
-      "source": "source/衣柜/恐龙睡衣/小恐龙转过身/生成记录.json",
+      "source": "source/小乐的衣柜/恐龙睡衣/小恐龙转过身/生成记录.json",
       "note": "同款 W37 侧后方视角，记录软布背鳍、短软尾和袖腿收口。"
     },
     {
       "id": "WARDROBE-SPRING-PICNIC-01",
-      "path": "source/衣柜/春天的野餐马甲/穿着草绿马甲去野餐.png",
+      "path": "source/小乐的衣柜/春天的野餐马甲/穿着草绿马甲去野餐.png",
       "bytes": 5945838,
       "sha256": "f423bb46d178f93a0691af8696c35cda730be4bb3ae48c9a933def36defce72c",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/春天的野餐马甲/生成记录.json",
+      "source": "source/小乐的衣柜/春天的野餐马甲/生成记录.json",
       "note": "草绿多袋马甲、蓝白条纹长袖、沙色长裤、棕袜和苔绿包头鞋。"
     },
     {
       "id": "WARDROBE-AUTUMN-RAIN-01",
-      "path": "source/衣柜/秋雨出门/秋雨里的海蓝外套.png",
+      "path": "source/小乐的衣柜/秋雨出门/秋雨里的海蓝外套.png",
       "bytes": 6249019,
       "sha256": "10f1f34d5e12a647d6385f04f2c80ad95fe7d5ff9b654c774dc704b1dab54e44",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/秋雨出门/生成记录.json",
+      "source": "source/小乐的衣柜/秋雨出门/生成记录.json",
       "note": "及臀海蓝防雨外套、灰绿内搭、深灰防水长裤和蓝灰雨靴。厚袜收在靴中。"
     },
     {
       "id": "t58hh6",
-      "path": "source/学习与校园/固定校园/走进教学楼/走进教学楼.png",
+      "path": "source/小乐的小书桌/固定校园/走进教学楼/走进教学楼.png",
       "bytes": 2414333,
       "sha256": "82cd22b68cee828d9e0f6a1ddfe77f50ea838cf1cbf484acb5d1db989eeb4535",
       "status": "正式校园空间参考（已制作验收）",
-      "source": "source/学习与校园/固定校园/走进教学楼/制作与首审.md",
+      "source": "source/小乐的小书桌/固定校园/走进教学楼/制作与首审.md",
       "note": "三层，南外廊及中门、两端楼梯。二楼 S21 北窗、东墙黑板和南双门，五排桌椅朝东。"
     },
     {
@@ -528,25 +528,25 @@
       "bytes": 2326892,
       "sha256": "5948aa29c702e240adbdef4825250d6dc9f161b807d2f8f0a9b909deaa69b60f",
       "status": "故事画页",
-      "source": "source/数字娱乐/树荫下笑一个/屏幕里的笑容.md",
+      "source": "source/屏幕里的小天地/树荫下笑一个/屏幕里的笑容.md",
       "note": "左腕前置镜头的实时自拍预览经局部修订，与当下笑容及取景方向对应。原交付图保留于制作档，P0 修订沿蜂巢 tx8img。"
     },
     {
       "id": "WARDROBE-SUMMER-COURT-01",
-      "path": "source/衣柜/橘白球场装/小乐穿上橘白球衣.png",
+      "path": "source/小乐的衣柜/橘白球场装/小乐穿上橘白球衣.png",
       "bytes": 5370997,
       "sha256": "5b45b0e6f4750b2e42f5c0b5a1a33dddf297098ba75a08759dcb0a0f3bc451db",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/橘白球场装/生成记录.json",
+      "source": "source/小乐的衣柜/橘白球场装/生成记录.json",
       "note": "橘白球衣、炭灰运动短裤、米白棉袜与灰橘球鞋，适合球类和户外运动。"
     },
     {
       "id": "WARDROBE-WINTER-FLEECE-01",
-      "path": "source/衣柜/初冬的抓绒衫/初冬的麦黄抓绒衫.png",
+      "path": "source/小乐的衣柜/初冬的抓绒衫/初冬的麦黄抓绒衫.png",
       "bytes": 6369473,
       "sha256": "ac3ea2e8328e215fdea76d528acf09260dceebe23e7429ecb75c001193ab1918",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/初冬的抓绒衫/生成记录.json",
+      "source": "source/小乐的衣柜/初冬的抓绒衫/生成记录.json",
       "note": "麦黄片领抓绒、灰白内搭、藏青软呢裤、燕麦袜和浅棕短靴。"
     },
     {
@@ -555,7 +555,7 @@
       "bytes": 2188140,
       "sha256": "de86e051b913c32bb38ccbb271854130479503699d1b266ccf876a2246a3d2b6",
       "status": "故事画页",
-      "source": "source/音乐与乐器/抬头看指挥/制作与首审.md",
+      "source": "source/琴声和歌声/抬头看指挥/制作与首审.md",
       "note": "M08-R1，学校小舞台合唱彩排，穿 W16。"
     },
     {
@@ -564,7 +564,7 @@
       "bytes": 2646444,
       "sha256": "b92bf1192e09be203f2d477ffecac569f350ba756aa4d705840aa44d9d734cb0",
       "status": "故事画页",
-      "source": "source/室外游乐园/攀爬网/先把脚踩稳/固定公园背景复审.md",
+      "source": "source/到户外去玩/攀爬网/先把脚踩稳/固定公园背景复审.md",
       "note": "V03-R1，图号 90。沿 PK02 固定公园修订背景，保留 W28 秋装及攀爬动作，最终原图同版双审通过。"
     },
     {
@@ -587,20 +587,20 @@
     },
     {
       "id": "WARDROBE-SUMMER-DINO-01",
-      "path": "source/衣柜/恐龙背带裤/穿着恐龙背带裤去玩.png",
+      "path": "source/小乐的衣柜/恐龙背带裤/穿着恐龙背带裤去玩.png",
       "bytes": 5387613,
       "sha256": "2c33d72f52864d510ff1e9479f72b283e25edbc796a177b7204cd8ca38c0245f",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/恐龙背带裤/穿着恐龙背带裤去玩-生成记录.json",
+      "source": "source/小乐的衣柜/恐龙背带裤/穿着恐龙背带裤去玩-生成记录.json",
       "note": "薄荷短袖、墨绿背带短裤、米白袜、深绿包头凉鞋和卡其渔夫帽齐全。背带、金属扣和软布恐龙贴袋自然相连。"
     },
     {
       "id": "WARDROBE-AUTUMN-DENIM-01",
-      "path": "source/衣柜/秋天的牛仔夹克/秋日里的牛仔夹克.png",
+      "path": "source/小乐的衣柜/秋天的牛仔夹克/秋日里的牛仔夹克.png",
       "bytes": 5556250,
       "sha256": "f4cefa6dc654fa7fc6100f320417e9557ddeb5a0931fad283ba77a21ffe9b61c",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/秋天的牛仔夹克/秋日里的牛仔夹克-生成记录.json",
+      "source": "source/小乐的衣柜/秋天的牛仔夹克/秋日里的牛仔夹克-生成记录.json",
       "note": "靛蓝牛仔夹克、奶黄积木长袖、橄榄绿束口长裤、黄条袜和蓝灰系带鞋齐全。牛仔缝线、袖口与内搭层次清楚。"
     },
     {
@@ -609,16 +609,16 @@
       "bytes": 2617126,
       "sha256": "4b79097da7b8db315de773c07f4b97fc5747296471330cf30e45583fea7286b5",
       "status": "双审通过的静态候选",
-      "source": "source/数字娱乐/拍一张树影/把树影拍下来-生成记录.json",
+      "source": "source/屏幕里的小天地/拍一张树影/把树影拍下来-生成记录.json",
       "note": "小乐抬左腕取上方枝叶，右手食指轻点同一只表，沿用社区生活场景。"
     },
     {
       "id": "F02",
-      "path": "source/场景与家具/书桌边/书桌边的小木椅.png",
+      "path": "source/小乐家的角落/书桌边/书桌边的小木椅.png",
       "bytes": 5609011,
       "sha256": "e4f63a93098df5bb4d0920612df7f3a39f0b45aa7a3bc9e7a6458fad3c1603b9",
       "status": "正式家具造型参考（已制作验收）",
-      "source": "source/场景与家具/书桌边/书桌边的小木椅-生成记录.json",
+      "source": "source/小乐家的角落/书桌边/书桌边的小木椅-生成记录.json",
       "note": "学习及电脑桌椅的较高尺寸变体。尺度沿道具与家具分册。"
     },
     {
@@ -627,106 +627,106 @@
       "bytes": 5459551,
       "sha256": "f274782796d239a9b3735d868bfb5b58c7e48ac57b1c0ed94e88c25db0441392",
       "status": "正式摇摇车空座参考（已制作验收）",
-      "source": "source/童年生活/住宅与社区的制作记录/小巴士摇摇车生成记录.json",
+      "source": "source/日常生活/住宅与社区的制作记录/小巴士摇摇车生成记录.json",
       "note": "苔绿奶白车身，三分之四视角交代门洞、脚踏、座椅、方向盘、投币器与底座。"
     },
     {
       "id": "L26-ENTRY-01",
-      "path": "source/童年生活/小区门口/从家门走到小区门口.png",
+      "path": "source/日常生活/小区门口/从家门走到小区门口.png",
       "bytes": 7167099,
       "sha256": "485fd126853971f797e2e6d149072f741a7d26a1be6a997b3df59c5fd1d5cbe6",
       "status": "正式社区环境参考（已制作验收）",
-      "source": "source/童年生活/住宅与社区的制作记录/从家门走到小区门口生成记录.json",
+      "source": "source/日常生活/住宅与社区的制作记录/从家门走到小区门口生成记录.json",
       "note": "从东侧人行门向西回望，主步道接住宅楼东门厅，北侧为树荫长凳。"
     },
     {
       "id": "t9v167",
-      "path": "source/室内儿童乐园/换鞋进去玩/换鞋进去玩-室内乐园平面图.svg",
+      "path": "source/换鞋进去玩/换鞋进去玩/换鞋进去玩-室内乐园平面图.svg",
       "bytes": 5137,
       "sha256": "c98442ddb03a7b63ad0b6962224db57538e8d02d9d76c17f1152192748e7851e",
       "status": "正式室内乐园环境参考（已制作验收）",
-      "source": "source/室内儿童乐园/换鞋进去玩/换鞋进去玩.md",
+      "source": "source/换鞋进去玩/换鞋进去玩/换鞋进去玩.md",
       "note": "原创常去乐园的俯视布局。南侧入场换鞋、西北球池、东北矮攀爬墙、东侧独立出口。"
     },
     {
       "id": "F01",
-      "path": "source/场景与家具/玩具角/玩具角的小木桌.png",
+      "path": "source/小乐家的角落/玩具角/玩具角的小木桌.png",
       "bytes": 5796565,
       "sha256": "5fff2a5b59250479b43418a5af4491ced335200ee106c61e9d7201112178b393",
       "status": "正式家具造型参考（已制作验收）",
-      "source": "source/场景与家具/玩具角/玩具角的小木桌-生成记录.json",
+      "source": "source/小乐家的角落/玩具角/玩具角的小木桌-生成记录.json",
       "note": "圆角低款玩桌、木椅、矮凳、两层敞口玩具架全形同图。尺度沿道具与家具分册。"
     },
     {
       "id": "W18",
-      "path": "source/衣柜/校园军训/小乐穿上迷彩服.png",
+      "path": "source/小乐的衣柜/校园军训/小乐穿上迷彩服.png",
       "bytes": 2190648,
       "sha256": "c20a48f6cc582d5793fe7d1bf179c3424d5a20538f6828beddc55c04e0835319",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/校园军训/小乐穿上迷彩服-生成记录.json",
+      "source": "source/小乐的衣柜/校园军训/小乐穿上迷彩服-生成记录.json",
       "note": "儿童合身绿与卡其数码迷彩，帽履齐全，左腕表自然藏在袖口内。供九项校园画复用。"
     },
     {
       "id": "WARDROBE-SPRING-BASEBALL-01",
-      "path": "source/衣柜/春天出门玩/春风里的砖红夹克.png",
+      "path": "source/小乐的衣柜/春天出门玩/春风里的砖红夹克.png",
       "bytes": 5258660,
       "sha256": "55d22b04f4e5b27564bc903375bd9a02ac72ca2dbb2510fb9235213229e9f655",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/春天出门玩/春风里的砖红夹克-生成记录.json",
+      "source": "source/小乐的衣柜/春天出门玩/春风里的砖红夹克-生成记录.json",
       "note": "砖红按扣夹克、奶白小火车短袖、墨蓝束脚裤、浅灰短袜及米白帆布鞋。"
     },
     {
       "id": "HR02",
-      "path": "source/童年生活/固定住宅/小乐家的全屋轴测图.png",
+      "path": "source/日常生活/固定住宅/小乐家的全屋轴测图.png",
       "bytes": 5498156,
       "sha256": "e8f18a27cd226ab0253c074d3c8d3731b55a8f653e13b3689a452aba0d701a28",
       "status": "正式住宅环境参考（已制作验收）",
-      "source": "source/童年生活/固定住宅/全屋轴测图制作与审阅.md",
+      "source": "source/日常生活/固定住宅/全屋轴测图制作与审阅.md",
       "note": "与 HR00 尺度底稿和 HR01 二维平面配套，用于各房间的固定取景。"
     },
     {
       "id": "HR03-DOORWAY-01",
-      "path": "source/童年生活/固定住宅/爸爸妈妈的房间/从门口看爸爸妈妈的房间.png",
+      "path": "source/日常生活/固定住宅/爸爸妈妈的房间/从门口看爸爸妈妈的房间.png",
       "bytes": 2665032,
       "sha256": "a5585404db0ddd59a6622168cfb243f4eb1096cd2d5c381fa4679ee21cf33461",
       "status": "正式住宅环境参考（首机位双审通过）",
-      "source": "source/童年生活/固定住宅/爸爸妈妈的房间/房门视角的制作与首审.md",
+      "source": "source/日常生活/固定住宅/爸爸妈妈的房间/房门视角的制作与首审.md",
       "note": "西南房门眼平参考。北窗、床与东南衣柜沿用 HR01、HR02 的固定位置。"
     },
     {
       "id": "L26",
-      "path": "source/童年生活/小区门口/小区步行动线底稿.svg",
+      "path": "source/日常生活/小区门口/小区步行动线底稿.svg",
       "bytes": 7137,
       "sha256": "508b79636c3452913095cdd09c316c8d8b807ff2e49875f89171191e768aabbf",
       "status": "正式社区动线参考（已制作验收）",
-      "source": "source/童年生活/小区门口/小区步行动线说明.md",
+      "source": "source/日常生活/小区门口/小区步行动线说明.md",
       "note": "沿住宅楼东门厅、园内步道、人行门及街道连接，车行入口独立。"
     },
     {
       "id": "HR01",
-      "path": "source/童年生活/固定住宅/小乐家的二维平面图.png",
+      "path": "source/日常生活/固定住宅/小乐家的二维平面图.png",
       "bytes": 2286184,
       "sha256": "4e6c8e8224500a91e3b88291e7b7f8fcc60d67d30469cb987dc5c22304353c32",
       "status": "正式住宅环境参考（已制作验收）",
-      "source": "source/童年生活/固定住宅/HR01首审.md",
+      "source": "source/日常生活/固定住宅/HR01首审.md",
       "note": "东侧入户、北侧三间独立房、南侧厨卫与客餐厅阳台。用 HR00 尺度底稿定位门窗及家具。"
     },
     {
       "id": "S50-CAMPUS-PLAN-01",
-      "path": "source/学习与校园/固定校园/校园总平面-方位与动线.png",
+      "path": "source/小乐的小书桌/固定校园/校园总平面-方位与动线.png",
       "bytes": 63073,
       "sha256": "8efdc7153aba3848407c873f5d2ebd86f912e5dcf4cf6667cc6798b2a5c25021",
       "status": "双审通过的正式校园参考",
-      "source": "source/学习与校园/固定校园/校园总平面参考.md",
+      "source": "source/小乐的小书桌/固定校园/校园总平面参考.md",
       "note": "校门及门卫、教学楼、食堂、活动院、操场和升旗区域的方位及主步行路线。"
     },
     {
       "id": "S50-CAMPUS-ART-01",
-      "path": "source/学习与校园/固定校园/校园总平面-水粉参考.png",
+      "path": "source/小乐的小书桌/固定校园/校园总平面-水粉参考.png",
       "bytes": 6237063,
       "sha256": "b243e70ac18bc0f156b7e739ad0a63201fb6d58e84458c40d96b8bc56a6d7b95",
       "status": "双审通过的正式校园参考",
-      "source": "source/学习与校园/固定校园/校园总平面参考.md",
+      "source": "source/小乐的小书桌/固定校园/校园总平面参考.md",
       "note": "暖色水粉俯瞰，供屋顶、外廊、铺装与树荫取景。固定位置沿方位与动线底稿。"
     },
     {
@@ -749,164 +749,164 @@
     },
     {
       "id": "L01-STRETCH-02",
-      "path": "小乐的一天/被窝里伸个懒腰.png",
+      "path": "日常生活/被窝里伸个懒腰.png",
       "bytes": 2657743,
       "sha256": "495f18c1b95ecda45a96f41ed144ae2529feec14604410c6161a123e07871603",
       "status": "固定卧室精修首审通过，待独立复审",
-      "source": "source/童年生活/晨起洗漱与穿戴/清晨伸懒腰/制作与首审.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/清晨伸懒腰/制作与首审.md",
       "note": "坐在床上舒展双臂，穿天蓝格纹睡衣。"
     },
     {
       "id": "L01-STRETCH-02-PREVIEW",
-      "path": "小乐的一天/被窝里伸个懒腰.webp",
+      "path": "日常生活/被窝里伸个懒腰.webp",
       "bytes": 351406,
       "sha256": "9470ad9e1b383650d87aa0095b27d33ee4c48ef5bf75302feab74fa8e2efd8d1",
       "status": "对应高清图的浏览预览",
-      "source": "source/童年生活/晨起洗漱与穿戴/清晨伸懒腰/制作与首审.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/清晨伸懒腰/制作与首审.md",
       "note": "坐在床上舒展双臂，穿天蓝格纹睡衣。"
     },
     {
       "id": "L01-BRUSH-04",
-      "path": "小乐的一天/早起先刷牙.png",
+      "path": "日常生活/早起先刷牙.png",
       "bytes": 5119069,
       "sha256": "914975ce444b8cd3d2814630df4eb7126d4200e41cfeae5d047a77b3aa9bbf0f",
       "status": "双审通过的静态候选",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "刷毛朝内贴牙面，左手扶盆沿，双脚在柜侧落地。"
     },
     {
       "id": "L01-BRUSH-04-PREVIEW",
-      "path": "小乐的一天/早起先刷牙.webp",
+      "path": "日常生活/早起先刷牙.webp",
       "bytes": 368990,
       "sha256": "dfae6841219b6d53b2e8c741ce86eeed0951c284e85a9441758fedd38fd8c1d0",
       "status": "对应高清图的浏览预览",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "刷毛朝内贴牙面，左手扶盆沿，双脚在柜侧落地。"
     },
     {
       "id": "L01-TOWEL-01",
-      "path": "小乐的一天/小毛巾擦擦脸.png",
+      "path": "日常生活/小毛巾擦擦脸.png",
       "bytes": 5843055,
       "sha256": "be2de3230012fa769e71896515dae00e17ec78d3621e6b24defad94df9c56c43",
       "status": "双审通过的静态候选",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "双手托起毛巾贴脸，牙刷放回灰绿漱口杯。"
     },
     {
       "id": "L01-TOWEL-01-PREVIEW",
-      "path": "小乐的一天/小毛巾擦擦脸.webp",
+      "path": "日常生活/小毛巾擦擦脸.webp",
       "bytes": 397720,
       "sha256": "e77c96895b42e003a914f2399cddd4405c8110a3a888bf2509541db14b0476a3",
       "status": "对应高清图的浏览预览",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "双手托起毛巾贴脸，牙刷放回灰绿漱口杯。"
     },
     {
       "id": "L01-COMB-03",
-      "path": "小乐的一天/把翘起来的头发梳顺.png",
+      "path": "日常生活/把翘起来的头发梳顺.png",
       "bytes": 5283825,
       "sha256": "9368fea15a19c37dcfb0e19ec5fef8c55565ffbcb92633c10d97bd36f319f2bf",
       "status": "双审通过的静态候选",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "梳齿贴住额侧发束，杯前沿遮住牙刷柄下端。"
     },
     {
       "id": "L01-COMB-03-PREVIEW",
-      "path": "小乐的一天/把翘起来的头发梳顺.webp",
+      "path": "日常生活/把翘起来的头发梳顺.webp",
       "bytes": 393718,
       "sha256": "a9b6c568d19951f188be9ae41b65a4a9b741e3b600a5b4e99bf183507cb622da",
       "status": "对应高清图的浏览预览",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "梳齿贴住额侧发束，杯前沿遮住牙刷柄下端。"
     },
     {
       "id": "L01-ZIP-01",
-      "path": "小乐的一天/拉好拉链，准备出门.png",
+      "path": "日常生活/拉好拉链，准备出门.png",
       "bytes": 5455205,
       "sha256": "9f9890ff3a22f8a6a113419c8f957c97edc01eb2856f9bad8bf49b2661e1d443",
       "status": "双审通过的静态候选",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "右手捏住校服拉片，左手搁在口袋。"
     },
     {
       "id": "L01-ZIP-01-PREVIEW",
-      "path": "小乐的一天/拉好拉链，准备出门.webp",
+      "path": "日常生活/拉好拉链，准备出门.webp",
       "bytes": 304940,
       "sha256": "ff377743c6a3457663ee2a85b6a391281f41b313a6984bd685b6dfb83de02306",
       "status": "对应高清图的浏览预览",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "右手捏住校服拉片，左手搁在口袋。"
     },
     {
       "id": "L01-LACE-02",
-      "path": "小乐的一天/出门前系好鞋带.png",
+      "path": "日常生活/出门前系好鞋带.png",
       "bytes": 5516211,
       "sha256": "952795672d96846b959bf8d95c841318656fea31e32772756f195c399666fc55",
       "status": "双审通过的静态候选",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "双手牵同一鞋结，鞋底有支撑，胸口无徽。"
     },
     {
       "id": "L01-LACE-02-PREVIEW",
-      "path": "小乐的一天/出门前系好鞋带.webp",
+      "path": "日常生活/出门前系好鞋带.webp",
       "bytes": 463658,
       "sha256": "b099b7005f51442acc2d631400aaaf1e60cff529bcb578fc4389c8a95eebfa39",
       "status": "对应高清图的浏览预览",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "双手牵同一鞋结，鞋底有支撑，胸口无徽。"
     },
     {
       "id": "L01-CONTACT-SHEET-02",
-      "path": "source/童年生活/晨起洗漱与穿戴/小乐的早晨-六幅姿势校样-02.png",
+      "path": "source/日常生活/晨起洗漱与穿戴/小乐的早晨-六幅姿势校样-02.png",
       "bytes": 2366918,
       "sha256": "991698e0bef15fdd1468d2e8e31e5beef3885ac20668b3a0c06d5a0a19b27f8b",
       "status": "双审通过的姿势校样",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "六幅画按晨起顺序排列。"
     },
     {
       "id": "L01-CONTACT-SHEET-02-PREVIEW",
-      "path": "source/童年生活/晨起洗漱与穿戴/小乐的早晨-六幅姿势校样-02.webp",
+      "path": "source/日常生活/晨起洗漱与穿戴/小乐的早晨-六幅姿势校样-02.webp",
       "bytes": 236678,
       "sha256": "73f457c1a5cde7722876c02cc961d13efaf45c3972ca45b2f37c2ffe451c3d4e",
       "status": "对应高清图的浏览预览",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "六幅画按晨起顺序排列。"
     },
     {
       "id": "WARDROBE-HOME-PAJAMA-FLAT-01",
-      "path": "source/衣柜/天蓝格纹睡衣/天蓝格纹睡衣平铺-01.png",
+      "path": "source/小乐的衣柜/天蓝格纹睡衣/天蓝格纹睡衣平铺-01.png",
       "bytes": 5956348,
       "sha256": "bf86017f0793bb2c8f4c73f0b37209e9f1fdd1f3dbe67fb24bbb5d69a0fc030c",
       "status": "双审通过的衣柜正式参考",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "格纹长袖上衣、长裤、米白短袜与浅蓝包跟室内鞋。"
     },
     {
       "id": "WARDROBE-HOME-PAJAMA-FLAT-01-PREVIEW",
-      "path": "source/衣柜/天蓝格纹睡衣/天蓝格纹睡衣平铺-01.webp",
+      "path": "source/小乐的衣柜/天蓝格纹睡衣/天蓝格纹睡衣平铺-01.webp",
       "bytes": 474638,
       "sha256": "db6b53626784915a886eff3d05d9659489e70f351fbbfc168e1aeb7562425ef6",
       "status": "对应高清图的浏览预览",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "格纹长袖上衣、长裤、米白短袜与浅蓝包跟室内鞋。"
     },
     {
       "id": "WARDROBE-HOME-PAJAMA-01",
-      "path": "source/衣柜/天蓝格纹睡衣/天蓝格纹睡衣试穿-03.png",
+      "path": "source/小乐的衣柜/天蓝格纹睡衣/天蓝格纹睡衣试穿-03.png",
       "bytes": 4952051,
       "sha256": "2b2917762f3af5995129e2983edd1b546f05e933ec4296c8a9662f5e6b231ff8",
       "status": "双审通过的衣柜正式参考",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "全身试穿 03，长袖垂至手腕，保留滚边和完整鞋袜搭配。"
     },
     {
       "id": "WARDROBE-HOME-PAJAMA-01-PREVIEW",
-      "path": "source/衣柜/天蓝格纹睡衣/天蓝格纹睡衣试穿-03.webp",
+      "path": "source/小乐的衣柜/天蓝格纹睡衣/天蓝格纹睡衣试穿-03.webp",
       "bytes": 344798,
       "sha256": "b820b5b16b9acb5561ba29904892c07a36ae78de6a27e917e0954a717aa9a0a0",
       "status": "对应高清图的浏览预览",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/日常生活/晨起洗漱与穿戴/README.md",
       "note": "全身试穿 03，长袖垂至手腕，保留滚边和完整鞋袜搭配。"
     },
     {
@@ -915,7 +915,7 @@
       "bytes": 5672038,
       "sha256": "926024540a72c84f922249f633a9fdca47a64935741a8a6ef7d951c199f5c810",
       "status": "双审通过的静态候选",
-      "source": "source/音乐与乐器/键盘练习/README.md",
+      "source": "source/琴声和歌声/键盘练习/README.md",
       "note": "春秋校服场景。双手落在不同键区，脚下有支撑。"
     },
     {
@@ -924,7 +924,7 @@
       "bytes": 583838,
       "sha256": "a587f2e23a25475caf9e25955b940dcfa275d74b93066431724a896af51cd990",
       "status": "对应高清候选的浏览预览",
-      "source": "source/音乐与乐器/键盘练习/README.md",
+      "source": "source/琴声和歌声/键盘练习/README.md",
       "note": "音乐教室练电子琴 03 的浏览预览。"
     },
     {
@@ -933,7 +933,7 @@
       "bytes": 5563945,
       "sha256": "acaf3229f2e0b488fbec5e71d5c6042df2a9f3117988ddf63ec4524429445ad2",
       "status": "双审通过的静态候选",
-      "source": "source/音乐与乐器/键盘练习/README.md",
+      "source": "source/琴声和歌声/键盘练习/README.md",
       "note": "柑橘夏装场景。近手以弯曲指尖触键；木质立式琴有三个踏板。"
     },
     {
@@ -942,52 +942,52 @@
       "bytes": 534456,
       "sha256": "ab5f27905ad8b8cd6dd98c9b0e9ea609e6530269160703a9caed7e601fc54d1b",
       "status": "对应高清候选的浏览预览",
-      "source": "source/音乐与乐器/键盘练习/README.md",
+      "source": "source/琴声和歌声/键盘练习/README.md",
       "note": "家里练立式钢琴 03 的浏览预览。"
     },
     {
       "id": "M10-CONTACT-SHEET-03",
-      "path": "source/音乐与乐器/键盘练习/电子琴与钢琴练习-接触校样-03.png",
+      "path": "source/琴声和歌声/键盘练习/电子琴与钢琴练习-接触校样-03.png",
       "bytes": 2415798,
       "sha256": "5b16a326b84881dd24e06effce4c442ddc4c2615ed70763f83535a917df2fde5",
       "status": "双审通过的接触校样",
-      "source": "source/音乐与乐器/键盘练习/README.md",
+      "source": "source/琴声和歌声/键盘练习/README.md",
       "note": "并排查看两幅全图、双手与键面、坐姿和脚托、谱页朝向。"
     },
     {
       "id": "M10-CONTACT-SHEET-PREVIEW-03",
-      "path": "source/音乐与乐器/键盘练习/电子琴与钢琴练习-接触校样-03.webp",
+      "path": "source/琴声和歌声/键盘练习/电子琴与钢琴练习-接触校样-03.webp",
       "bytes": 259178,
       "sha256": "184cc274e16b48eed2966b258267ba612170fcaff5a6251e50b27902693ae261",
       "status": "对应高清校样的浏览预览",
-      "source": "source/音乐与乐器/键盘练习/README.md",
+      "source": "source/琴声和歌声/键盘练习/README.md",
       "note": "电子琴与钢琴练习接触校样 03 的浏览预览。"
     },
     {
       "id": "M10-KEYBOARD-KEYBED-01",
-      "path": "source/音乐与乐器/键盘练习/电子琴61键床-01.png",
+      "path": "source/琴声和歌声/键盘练习/电子琴61键床-01.png",
       "bytes": 499724,
       "sha256": "82633d047d04fbf5dc4a1c915b2bd436079fc1442c07e21fa535f163dacd49ba",
       "status": "双审通过的可复用参考",
-      "source": "source/音乐与乐器/键盘练习/README.md",
+      "source": "source/琴声和歌声/键盘练习/README.md",
       "note": "透明键床，36 枚白键和 25 枚黑键。"
     },
     {
       "id": "M10-PIANO-KEYBED-01",
-      "path": "source/音乐与乐器/键盘练习/钢琴88键床-01.png",
+      "path": "source/琴声和歌声/键盘练习/钢琴88键床-01.png",
       "bytes": 722261,
       "sha256": "67fd69de91f251deecc245cf1cd8ef722ce3b4c47f86a974e4cb45616407de79",
       "status": "双审通过的可复用参考",
-      "source": "source/音乐与乐器/键盘练习/README.md",
+      "source": "source/琴声和歌声/键盘练习/README.md",
       "note": "透明键床，52 枚白键和 36 枚黑键。"
     },
     {
       "id": "M10-KEYBOARD-MUSIC-REST-01",
-      "path": "source/音乐与乐器/键盘练习/电子琴插接谱架-01.png",
+      "path": "source/琴声和歌声/键盘练习/电子琴插接谱架-01.png",
       "bytes": 5342,
       "sha256": "70d5da7a6f4df968f6ec1fb1d61cd71381185e8d05ec8f70d965b3bcb9a2c687",
       "status": "双审通过的可复用参考",
-      "source": "source/音乐与乐器/键盘练习/README.md",
+      "source": "source/琴声和歌声/键盘练习/README.md",
       "note": "黑色开框、下托板与两根插脚。"
     },
     {
@@ -996,7 +996,7 @@
       "bytes": 5366159,
       "sha256": "0e9321f1998e7fb20ee33e3adf0c0b094ef968ae4b9f9e7db60f4178e05c20d1",
       "status": "双审通过的静态候选",
-      "source": "source/学习与校园/少先队整理图书/README.md",
+      "source": "source/小乐的小书桌/少先队整理图书/README.md",
       "note": "小乐双手托绿书，固定同学 01 把黄书放上书摞。"
     },
     {
@@ -1005,7 +1005,7 @@
       "bytes": 113202,
       "sha256": "13dee6623f88ac41d402979ef51e3c8619354c92cd1f9afbd56734f927c6f7e6",
       "status": "对应高清候选的浏览预览",
-      "source": "source/学习与校园/少先队整理图书/README.md",
+      "source": "source/小乐的小书桌/少先队整理图书/README.md",
       "note": "《一起整理班级图书》03 的 1200 × 900 浏览预览。"
     },
     {
@@ -1014,7 +1014,7 @@
       "bytes": 2155598,
       "sha256": "f0e28ebe5f09d18d92422aefa3ad83724780f047b6febd6aa4ba950bdf3c3936",
       "status": "双审通过的静态候选",
-      "source": "source/学习与校园/眼保健操/README.md",
+      "source": "source/小乐的小书桌/眼保健操/README.md",
       "note": "上颊触点与闭合眼睑分离，双肘落桌。"
     },
     {
@@ -1023,7 +1023,7 @@
       "bytes": 165748,
       "sha256": "34bef77e7c439c5323a50665feed8456eef5861bf4a48ffd58778fcc52b2245d",
       "status": "对应高清候选的浏览预览",
-      "source": "source/学习与校园/眼保健操/README.md",
+      "source": "source/小乐的小书桌/眼保健操/README.md",
       "note": "四白穴 02 的浏览预览。"
     },
     {
@@ -1032,7 +1032,7 @@
       "bytes": 2135896,
       "sha256": "e2a7bb964bae22e0926d1ef18912d13602a3fc4ddc5dbafe04eef2db5e4c4ce9",
       "status": "双审通过的静态候选",
-      "source": "source/学习与校园/眼保健操/README.md",
+      "source": "source/小乐的小书桌/眼保健操/README.md",
       "note": "小乐闭眼，双手指腹在耳垂处相对。"
     },
     {
@@ -1041,16 +1041,16 @@
       "bytes": 175720,
       "sha256": "5d1ee3ec20415517f9695f9372fead9803c731e4a2f58fb1d63c12411d27b01b",
       "status": "对应高清候选的浏览预览",
-      "source": "source/学习与校园/眼保健操/README.md",
+      "source": "source/小乐的小书桌/眼保健操/README.md",
       "note": "揉捏耳垂 01 的浏览预览。"
     },
     {
       "id": "S19-HAND-POSITIONS-02",
-      "path": "source/学习与校园/眼保健操/眼保健操手位对照-02.webp",
+      "path": "source/小乐的小书桌/眼保健操/眼保健操手位对照-02.webp",
       "bytes": 115622,
       "sha256": "cc4e8795f9f2dadb11b04f80bab4d130b9781d1acdbd8f20f3c5900612c0fadf",
       "status": "双审通过的手位对照",
-      "source": "source/学习与校园/眼保健操/README.md",
+      "source": "source/小乐的小书桌/眼保健操/README.md",
       "note": "双审通过的四白穴 02 与揉捏耳垂 01 并排校样。"
     },
     {
@@ -1059,7 +1059,7 @@
       "bytes": 5658585,
       "sha256": "659037ba0e022fdcf3992ad77b80b67d5b89357818e0d9066d2adf8473a2cbe4",
       "status": "双审通过的静态候选",
-      "source": "source/学习与校园/课间活动与体育课/README.md",
+      "source": "source/小乐的小书桌/课间活动与体育课/README.md",
       "note": "小乐和同学穿春秋校服走过操场边，同学抬手指向树梢间的白云。"
     },
     {
@@ -1068,7 +1068,7 @@
       "bytes": 129880,
       "sha256": "f7f718ad3ad4eb646db7f081d4ff53e70f492c4fea433b25dbd864e6a59ecc0a",
       "status": "对应高清候选的浏览预览",
-      "source": "source/学习与校园/课间活动与体育课/README.md",
+      "source": "source/小乐的小书桌/课间活动与体育课/README.md",
       "note": "小乐和同学穿春秋校服走过操场边，同学抬手指向树梢间的白云。"
     },
     {
@@ -1077,7 +1077,7 @@
       "bytes": 6019068,
       "sha256": "8617e621feaf3215fb2f755bb7ad348b4232add37c504fa865b3a0889cfb5ecf",
       "status": "双审通过的静态候选",
-      "source": "source/学习与校园/课间活动与体育课/README.md",
+      "source": "source/小乐的小书桌/课间活动与体育课/README.md",
       "note": "小乐穿经典蓝白运动装，双手各握一柄并脚跳绳。同学站在白线外竖指计数。"
     },
     {
@@ -1086,7 +1086,7 @@
       "bytes": 113784,
       "sha256": "8e697b9eb94b9964171cf2fed6b743e115096d2c5cd2693461e0147d2bd29e51",
       "status": "对应高清候选的浏览预览",
-      "source": "source/学习与校园/课间活动与体育课/README.md",
+      "source": "source/小乐的小书桌/课间活动与体育课/README.md",
       "note": "小乐穿经典蓝白运动装，双手各握一柄并脚跳绳。同学站在白线外竖指计数。"
     },
     {
@@ -1095,7 +1095,7 @@
       "bytes": 5202151,
       "sha256": "18fad62a80c8781d842a66f569980ce3f1b3f08e3b2057797227369ad60e9352",
       "status": "三十座双人同桌背景修订待独立复审",
-      "source": "source/学习与校园/课堂听讲与解题/同桌的空位/制作与首审.md",
+      "source": "source/小乐的小书桌/课堂听讲与解题/同桌的空位/制作与首审.md",
       "note": "小乐坐在课桌前望向教室前方，左手搭在练习本上。"
     },
     {
@@ -1104,7 +1104,7 @@
       "bytes": 105938,
       "sha256": "2f11a0255065307fbc0f2f1480b7a0dfca952636eb4b6520ad8209c8fb1ba4f1",
       "status": "三十座同桌修订候选的浏览预览",
-      "source": "source/学习与校园/课堂听讲与解题/同桌的空位/制作与首审.md",
+      "source": "source/小乐的小书桌/课堂听讲与解题/同桌的空位/制作与首审.md",
       "note": "小乐坐在课桌前望向教室前方，左手搭在练习本上。"
     },
     {
@@ -1113,7 +1113,7 @@
       "bytes": 2213368,
       "sha256": "a4e39c09f610eb18b29ae2fc856331ce012f46e6ccff924e6fe41ed4ce944dad",
       "status": "三十座双人同桌背景修订待独立复审",
-      "source": "source/学习与校园/课堂听讲与解题/同桌的空位/制作与首审.md",
+      "source": "source/小乐的小书桌/课堂听讲与解题/同桌的空位/制作与首审.md",
       "note": "小乐坐在同一张课桌前举起右手，左手压着书页。"
     },
     {
@@ -1122,7 +1122,7 @@
       "bytes": 107548,
       "sha256": "635c8059a1cfd408f2b9bbabca83748fde77cb3fc06e46fadb513c9e4b6f5aa4",
       "status": "三十座同桌修订候选的浏览预览",
-      "source": "source/学习与校园/课堂听讲与解题/同桌的空位/制作与首审.md",
+      "source": "source/小乐的小书桌/课堂听讲与解题/同桌的空位/制作与首审.md",
       "note": "小乐坐在同一张课桌前举起右手，左手压着书页。"
     },
     {
@@ -1131,7 +1131,7 @@
       "bytes": 5065991,
       "sha256": "9588e5a5066212a7acc0f2f247ebe905a0a76322532e5c431ada6ec2a0863661",
       "status": "计算画页同版双审通过",
-      "source": "source/学习与校园/数学计算与尺具/README.md",
+      "source": "source/小乐的小书桌/数学计算与尺具/README.md",
       "note": "春秋校服，左腕正式手表，左手托腮、右手握铅笔。纸面三角形底 8 米、高 3 米。"
     },
     {
@@ -1140,7 +1140,7 @@
       "bytes": 266334,
       "sha256": "9b55882ed1beb5f3ed44db5a6eb5befd7517e7a6a0f20b79f523636ddae83707",
       "status": "对应双审画页的浏览预览",
-      "source": "source/学习与校园/数学计算与尺具/README.md",
+      "source": "source/小乐的小书桌/数学计算与尺具/README.md",
       "note": "同版 1800×1200 浏览图。"
     },
     {
@@ -1149,7 +1149,7 @@
       "bytes": 5204969,
       "sha256": "5305a86308a0a41895090c3606e2145da24946ff199f155b9fd0461627d9f264",
       "status": "作图近景同版双审通过",
-      "source": "source/学习与校园/数学计算与尺具/README.md",
+      "source": "source/小乐的小书桌/数学计算与尺具/README.md",
       "note": "小乐左手按住贴纸的三角尺，右手沿长边画出底边。"
     },
     {
@@ -1158,16 +1158,16 @@
       "bytes": 221762,
       "sha256": "c0b8f2fd9e1b08251c64f9f2c66793cfb6d1e7e2c2774fef3e01ab86e0ad55c3",
       "status": "对应双审画页的浏览预览",
-      "source": "source/学习与校园/数学计算与尺具/README.md",
+      "source": "source/小乐的小书桌/数学计算与尺具/README.md",
       "note": "小乐左手按住贴纸的三角尺，右手沿长边画出底边。"
     },
     {
       "id": "S02-TRIANGLE-SHEET-01",
-      "path": "source/学习与校园/数学计算与尺具/三角形面积题面-01.png",
+      "path": "source/小乐的小书桌/数学计算与尺具/三角形面积题面-01.png",
       "bytes": 15339,
       "sha256": "e2f93c4003c5c9fc188d3dcb9fd353b44e149554dd1276373a90d637c6879340",
       "status": "可复算的原创数学题面母版",
-      "source": "source/学习与校园/数学计算与尺具/README.md",
+      "source": "source/小乐的小书桌/数学计算与尺具/README.md",
       "note": "含底、高、垂直标记及 8 m × 3 m ÷ 2 = 12 m²。"
     },
     {
@@ -1176,7 +1176,7 @@
       "bytes": 2103321,
       "sha256": "7d2088d397044fc4f6f4cb961c5f5c5afc06bc0abc2d86552aa6714ca85d1190",
       "status": "双审通过的静态候选",
-      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "source": "source/小乐的小书桌/课堂听讲与解题/README.md",
       "note": "小乐站在低讲台上，左手扶板槽，右手用粉笔指出面积算式的首项。"
     },
     {
@@ -1185,16 +1185,16 @@
       "bytes": 99530,
       "sha256": "3a2b274b5506d84ce059ff41912162f7de5fbdb1099db1bd2d7a5841cb0e25c4",
       "status": "对应高清候选的浏览预览",
-      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "source": "source/小乐的小书桌/课堂听讲与解题/README.md",
       "note": "小乐站在低讲台上，左手扶板槽，右手用粉笔指出面积算式的首项。"
     },
     {
       "id": "S17-TRIANGLE-BOARD-LAYER-02",
-      "path": "source/学习与校园/课堂听讲与解题/三角形面积·板书层.png",
+      "path": "source/小乐的小书桌/课堂听讲与解题/三角形面积·板书层.png",
       "bytes": 20150,
       "sha256": "303e55bca73ac587c1baead306ba388741513010f976ee5d45bf8dbff1bab173",
       "status": "可复用的透明板书层",
-      "source": "source/学习与校园/课堂听讲与解题/README.md",
+      "source": "source/小乐的小书桌/课堂听讲与解题/README.md",
       "note": "对应板演 02 的底图，含原创三角形面积题、垂线、直角标记和对准粉笔尖的短线。"
     },
     {
@@ -1203,7 +1203,7 @@
       "bytes": 5450126,
       "sha256": "adb4c94155440d166fa1f5f369ea4fef85a3413b95f0440ad5404afb2813f699",
       "status": "双审通过的静态候选",
-      "source": "source/学习与校园/上学与放学回家/README.md",
+      "source": "source/小乐的小书桌/上学与放学回家/README.md",
       "note": "春秋校服和同款藏蓝书包。胸片已恢复为素蓝布面，步行的前脚跟和后脚前掌均有承托。"
     },
     {
@@ -1212,7 +1212,7 @@
       "bytes": 347318,
       "sha256": "9759b39c82ecdd01cf4d252ca8189c24c021886ca5dd418eed28b8117f8d5c56",
       "status": "对应高清候选的浏览预览",
-      "source": "source/学习与校园/上学与放学回家/README.md",
+      "source": "source/小乐的小书桌/上学与放学回家/README.md",
       "note": "春秋校服和同款藏蓝书包。胸片已恢复为素蓝布面，步行的前脚跟和后脚前掌均有承托。"
     },
     {
@@ -1221,7 +1221,7 @@
       "bytes": 5712605,
       "sha256": "0eeb21e9688af42b48a74c09b71c8b53e9ba1bda35d2b23d56e5d90385eb29b4",
       "status": "双审通过的静态候选",
-      "source": "source/学习与校园/上学与放学回家/README.md",
+      "source": "source/小乐的小书桌/上学与放学回家/README.md",
       "note": "春秋校服和同款藏蓝书包。手握短提手，包底落在玄关矮凳。"
     },
     {
@@ -1230,25 +1230,25 @@
       "bytes": 288624,
       "sha256": "c6c54ec4e5f5fd218d2ddc49dd17fc974ae3485dbe062cda57e6eee38b908e57",
       "status": "对应高清候选的浏览预览",
-      "source": "source/学习与校园/上学与放学回家/README.md",
+      "source": "source/小乐的小书桌/上学与放学回家/README.md",
       "note": "春秋校服和同款藏蓝书包。手握短提手，包底落在玄关矮凳。"
     },
     {
       "id": "SCHOOL-COMMUTE-BACKPACK-01",
-      "path": "source/学习与校园/上学与放学回家/藏蓝双肩书包参考-01.png",
+      "path": "source/小乐的小书桌/上学与放学回家/藏蓝双肩书包参考-01.png",
       "bytes": 5730197,
       "sha256": "857c5e36b903fe5db84a7e3dce3904670425b8f47ae58a869643420397a3270a",
       "status": "双审通过的静态候选",
-      "source": "source/学习与校园/上学与放学回家/README.md",
+      "source": "source/小乐的小书桌/上学与放学回家/README.md",
       "note": "正背两视图，记录前袋、双肩带、侧袋、提手和拉链。"
     },
     {
       "id": "SCHOOL-COMMUTE-BACKPACK-PREVIEW-01",
-      "path": "source/学习与校园/上学与放学回家/藏蓝双肩书包参考-01.webp",
+      "path": "source/小乐的小书桌/上学与放学回家/藏蓝双肩书包参考-01.webp",
       "bytes": 340704,
       "sha256": "608bfff0e0b71fd3705a474c6eb2cf6c2a8193603f91e72cbf86d8e56793a966",
       "status": "对应高清候选的浏览预览",
-      "source": "source/学习与校园/上学与放学回家/README.md",
+      "source": "source/小乐的小书桌/上学与放学回家/README.md",
       "note": "正背两视图，记录前袋、双肩带、侧袋、提手和拉链。"
     },
     {
@@ -1257,7 +1257,7 @@
       "bytes": 5994612,
       "sha256": "5ca724582e541a60c1534ea02f087e5ece1db72ce83d554e70ea5cac94407582",
       "status": "原版中文副标复原，同版独立双审通过",
-      "source": "source/同人创作/莫莉幻想/游艺区/README.md",
+      "source": "source/小乐的跨世界奇遇/莫莉幻想/游艺区/README.md",
       "note": "图号 40。已从用户提供的原版 Logo 提取「莫莉幻想」，以原画副标位置等比合成。"
     },
     {
@@ -1266,7 +1266,7 @@
       "bytes": 6345407,
       "sha256": "0372cfaab48c6750054d6751130d2bfc01304be446af49abd44181158723b39b",
       "status": "双审通过的非官方同人静态候选",
-      "source": "source/同人创作/幻贝家/门口留影生成记录-02.json",
+      "source": "source/小乐的跨世界奇遇/幻贝家/门口留影生成记录-02.json",
       "note": "杭州远洋乐堤港三楼商场侧节庆陈列，松针绿冬装。"
     },
     {
@@ -1275,7 +1275,7 @@
       "bytes": 5236504,
       "sha256": "cbcedb18129be85425aa4edfdf2d8c40c14009a5e70f6bb2c83d023fd81e525a",
       "status": "双审通过的非官方同人静态候选",
-      "source": "source/同人创作/幻贝家/海洋球池生成记录-02.json",
+      "source": "source/小乐的跨世界奇遇/幻贝家/海洋球池生成记录-02.json",
       "note": "杭州远洋乐堤港三楼蓝白球池，柑橘夏装，双手捧蓝球。"
     },
     {
@@ -1284,16 +1284,16 @@
       "bytes": 6319933,
       "sha256": "f435535bb277dfbe34726df9e5ada96a3b1a10b596c34fb4901e6db923c1cf0a",
       "status": "双审通过的非官方同人静态候选",
-      "source": "source/同人创作/幻贝家/船形组合滑梯生成记录-02.json",
+      "source": "source/小乐的跨世界奇遇/幻贝家/船形组合滑梯生成记录-02.json",
       "note": "杭州远洋乐堤港三楼船形蓝色直滑道，W17 经典蓝白运动装，脚先下滑。"
     },
     {
       "id": "FC13-FANPEKKA-TONTTU-COSTUME-02",
-      "path": "source/同人创作/幻贝家/幻贝家童童人偶服参考-02.png",
+      "path": "source/小乐的跨世界奇遇/幻贝家/幻贝家童童人偶服参考-02.png",
       "bytes": 5291220,
       "sha256": "d3e2162ffd723dfa95bfeddc6501617dd37c9407fc01d2ecd94fb43962fd1eb7",
       "status": "双审通过的非官方同人静态参考",
-      "source": "source/同人创作/幻贝家/童童人偶服生成记录-02.json",
+      "source": "source/小乐的跨世界奇遇/幻贝家/童童人偶服生成记录-02.json",
       "note": "童童正面与四分之三侧面。FC14–FC18 共用，杭州人偶服实物尺寸及缝线待核。"
     },
     {
@@ -1302,7 +1302,7 @@
       "bytes": 5911919,
       "sha256": "7c33fe3b7f04dcded9883708092dcb4a203166880a62a997282a3beeb80ebe5c",
       "status": "双审通过的静态原画候选",
-      "source": "source/学习与校园/折剪纸和手工模型/paper-craft-cut-03.json",
+      "source": "source/小乐的小书桌/折剪纸和手工模型/paper-craft-cut-03.json",
       "note": "右手持圆头剪刀，左手捏住折纸。"
     },
     {
@@ -1311,7 +1311,7 @@
       "bytes": 5928401,
       "sha256": "e3e0dbeebc00e075eddd07256026bf3d9597433617ba7265219175053843b569",
       "status": "双审通过的静态原画候选",
-      "source": "source/学习与校园/折剪纸和手工模型/paper-craft-cut-02.json",
+      "source": "source/小乐的小书桌/折剪纸和手工模型/paper-craft-cut-02.json",
       "note": "双手展开纸叶，剪刀已放在桌上。"
     },
     {
@@ -1320,7 +1320,7 @@
       "bytes": 5901174,
       "sha256": "cc635e1092f25ce7dd181fe104e7264df1145f24d1f67316ee7a8765251c43e5",
       "status": "双审通过的静态原画候选",
-      "source": "source/学习与校园/折剪纸和手工模型/paper-craft-assembly-02.json",
+      "source": "source/小乐的小书桌/折剪纸和手工模型/paper-craft-assembly-02.json",
       "note": "一手扶盒，另一手将树干舌片插进盒面开槽。"
     },
     {
@@ -1329,7 +1329,7 @@
       "bytes": 5374803,
       "sha256": "b56bacb52c68b025970743a26065cb0dfe08dfc64b89e0c0837746662e51bc1e",
       "status": "双审通过的静态原画候选",
-      "source": "source/学习与校园/图形化编程/README.md",
+      "source": "source/小乐的小书桌/图形化编程/README.md",
       "note": "普通家庭学习场景，画面使用重复 3 次的纸飞机路线。"
     },
     {
@@ -1338,43 +1338,43 @@
       "bytes": 250804,
       "sha256": "6a87505bf672edd1a252d1581b891d2f918bc2fea06bde3836d3384070c3424a",
       "status": "对应高清候选的浏览预览",
-      "source": "source/学习与校园/图形化编程/README.md",
+      "source": "source/小乐的小书桌/图形化编程/README.md",
       "note": "全幅预览。"
     },
     {
       "id": "STUDY-CODING-PAPER-PLANE-BASE-01",
-      "path": "source/学习与校园/图形化编程/纸飞机路线空屏底图-01.png",
+      "path": "source/小乐的小书桌/图形化编程/纸飞机路线空屏底图-01.png",
       "bytes": 6057133,
       "sha256": "0e4b3c18ba6776a20f3d2dc3e564a65b014f046e40d1605ea74139ecada98182",
       "status": "可换屏空屏底图",
-      "source": "source/学习与校园/图形化编程/README.md",
+      "source": "source/小乐的小书桌/图形化编程/README.md",
       "note": "台式电脑、键鼠和小乐坐姿可复用。"
     },
     {
       "id": "STUDY-CODING-PAPER-PLANE-SCREEN-02",
-      "path": "source/学习与校园/图形化编程/纸飞机路线屏幕-重复2次.png",
+      "path": "source/小乐的小书桌/图形化编程/纸飞机路线屏幕-重复2次.png",
       "bytes": 60921,
       "sha256": "4756958b8c7a63489744644705c597122e6f3ff4f58e40721ffa7b1d2caba07e",
       "status": "双审核对的原创屏幕贴图",
-      "source": "source/学习与校园/图形化编程/README.md",
+      "source": "source/小乐的小书桌/图形化编程/README.md",
       "note": "从第 1 列右移两步，停在第 3 列。"
     },
     {
       "id": "STUDY-CODING-PAPER-PLANE-SCREEN-03",
-      "path": "source/学习与校园/图形化编程/纸飞机路线屏幕-重复3次.png",
+      "path": "source/小乐的小书桌/图形化编程/纸飞机路线屏幕-重复3次.png",
       "bytes": 61656,
       "sha256": "89c6cc797e3ad2f73b67f88fe92841db4988851889d4b8146f4b5b5badd48593",
       "status": "双审核对的原创屏幕贴图",
-      "source": "source/学习与校园/图形化编程/README.md",
+      "source": "source/小乐的小书桌/图形化编程/README.md",
       "note": "从第 1 列右移三步，停在第 4 列。"
     },
     {
       "id": "STUDY-CODING-PAPER-PLANE-PROJECTION-01",
-      "path": "source/学习与校园/图形化编程/纸飞机路线屏幕投影层.png",
+      "path": "source/小乐的小书桌/图形化编程/纸飞机路线屏幕投影层.png",
       "bytes": 117969,
       "sha256": "923c38857b0868552a09091725744b0ec3b2c4e92c4e0493d1b12ca59a1224bd",
       "status": "原画屏幕投影层",
-      "source": "source/学习与校园/图形化编程/README.md",
+      "source": "source/小乐的小书桌/图形化编程/README.md",
       "note": "与空屏底图等大，可直接叠放。"
     },
     {
@@ -1383,25 +1383,25 @@
       "bytes": 5838700,
       "sha256": "b462714d9475351001091e56d79259c78cfdcaec6b111fec09da15f592b10465",
       "status": "双审通过的静态原画候选",
-      "source": "source/学习与校园/折剪纸和手工模型/paper-craft-display-02.json",
+      "source": "source/小乐的小书桌/折剪纸和手工模型/paper-craft-display-02.json",
       "note": "双手扶住盒两端展示纸树，舌片露出短段。"
     },
     {
       "id": "SCHOOL-CRAFT-POSES-01",
-      "path": "source/学习与校园/折剪纸和手工模型/窗边手工课-关键姿势校样-01.webp",
+      "path": "source/小乐的小书桌/折剪纸和手工模型/窗边手工课-关键姿势校样-01.webp",
       "bytes": 346364,
       "sha256": "75575bf1d1557eafe218b8df0bac8f14533af01c10f54f5576cce8ad47fc173e",
       "status": "双审通过的参考校样",
-      "source": "source/学习与校园/折剪纸和手工模型/导出校样.py",
+      "source": "source/小乐的小书桌/折剪纸和手工模型/导出校样.py",
       "note": "原画局部按剪纸、展叶、插装、展示顺序排版。"
     },
     {
       "id": "SCHOOL-CRAFT-PROPS-01",
-      "path": "source/学习与校园/折剪纸和手工模型/窗边手工课-纸叶与纸树成品参考-01.webp",
+      "path": "source/小乐的小书桌/折剪纸和手工模型/窗边手工课-纸叶与纸树成品参考-01.webp",
       "bytes": 105166,
       "sha256": "1e9a8878d1965e6589305158dffc2af233216b21ea6e53d9cbc9047220f88e7e",
       "status": "双审通过的参考校样",
-      "source": "source/学习与校园/折剪纸和手工模型/导出校样.py",
+      "source": "source/小乐的小书桌/折剪纸和手工模型/导出校样.py",
       "note": "保留青绿色折冠、棕色树干与牛皮纸底盒，供 L16 取用。"
     },
     {
@@ -1410,7 +1410,7 @@
       "bytes": 5089445,
       "sha256": "1e65ad2220b3eb05065673a91ab9125686f5f4a3dbe9c7fa220c259d4f4b51d9",
       "status": "双审通过的静态原画候选",
-      "source": "source/学习与校园/数字学习/README.md",
+      "source": "source/小乐的小书桌/数字学习/README.md",
       "note": "右手持笔指示叶脉科普，左手搭在观察纸边。"
     },
     {
@@ -1419,7 +1419,7 @@
       "bytes": 5089600,
       "sha256": "dd4f7398b21faeb8907ca9531b1573fcd03117ada50e0b530f2b5dfeb18a239b",
       "status": "双审通过的静态原画候选",
-      "source": "source/学习与校园/数字学习/README.md",
+      "source": "source/小乐的小书桌/数字学习/README.md",
       "note": "查阅 vein、音标、释义及原创例句。"
     },
     {
@@ -1428,52 +1428,52 @@
       "bytes": 2167961,
       "sha256": "b18df198858427b3927f7041951a632bffc229d6ac125118b39693cee603e8ce",
       "status": "双审通过的静态原画候选",
-      "source": "source/学习与校园/数字学习/README.md",
+      "source": "source/小乐的小书桌/数字学习/README.md",
       "note": "右手举起，触控笔放在桌上，视线朝向线上课件。"
     },
     {
       "id": "S15-TABLET-POINTING-BASE-01",
-      "path": "source/学习与校园/数字学习/s15-pose01-可换屏.png",
+      "path": "source/小乐的小书桌/数字学习/s15-pose01-可换屏.png",
       "bytes": 5112121,
       "sha256": "5641d70ad62872613c7b6ed4ed0f5b67563913ea4956659ba2d5453d28b74bc1",
       "status": "双审通过的可换屏姿势底图",
-      "source": "source/学习与校园/数字学习/README.md",
+      "source": "source/小乐的小书桌/数字学习/README.md",
       "note": "持笔指示姿势，投影屏幕保留笔尖遮挡。"
     },
     {
       "id": "S15-TABLET-RAISE-HAND-BASE-01",
-      "path": "source/学习与校园/数字学习/s15-pose02-可换屏.png",
+      "path": "source/小乐的小书桌/数字学习/s15-pose02-可换屏.png",
       "bytes": 2170378,
       "sha256": "a60abad35d38344b9f614c2c2a09cb04ba4f2f139c4c74f0cfb4c00afa2d9897",
       "status": "双审通过的可换屏姿势底图",
-      "source": "source/学习与校园/数字学习/README.md",
+      "source": "source/小乐的小书桌/数字学习/README.md",
       "note": "右手举起姿势，触控笔平放在桌上。"
     },
     {
       "id": "S15-SCREEN-VIDEO-01",
-      "path": "source/学习与校园/数字学习/观看叶脉科普·屏幕.png",
+      "path": "source/小乐的小书桌/数字学习/观看叶脉科普·屏幕.png",
       "bytes": 30754,
       "sha256": "6f76e0bdda311ed7dfc3991401f4e63a4c1b12fabec53ba233953bc1bfdaa342",
       "status": "双审通过的原创屏幕贴图",
-      "source": "source/学习与校园/数字学习/README.md",
+      "source": "source/小乐的小书桌/数字学习/README.md",
       "note": "叶脉短片的主脉、侧脉图示与播放条。"
     },
     {
       "id": "S15-SCREEN-DICTIONARY-01",
-      "path": "source/学习与校园/数字学习/用电子词典查叶脉·屏幕.png",
+      "path": "source/小乐的小书桌/数字学习/用电子词典查叶脉·屏幕.png",
       "bytes": 38420,
       "sha256": "0fa6f729972fc4b4a5043187797b1dfddc35ccf2f29899ba75f1d511f65cda72",
       "status": "双审通过的原创屏幕贴图",
-      "source": "source/学习与校园/数字学习/README.md",
+      "source": "source/小乐的小书桌/数字学习/README.md",
       "note": "原创词典排版，含 vein、/veɪn/、叶脉释义及英文例句。"
     },
     {
       "id": "S15-SCREEN-ONLINE-01",
-      "path": "source/学习与校园/数字学习/线上课举手观察叶脉·屏幕.png",
+      "path": "source/小乐的小书桌/数字学习/线上课举手观察叶脉·屏幕.png",
       "bytes": 44594,
       "sha256": "cabb5deca3d7719fa3e548bc9eaf9ff14ca5827fd62d40b24dd6e8dc4232fa59",
       "status": "双审通过的原创屏幕贴图",
-      "source": "source/学习与校园/数字学习/README.md",
+      "source": "source/小乐的小书桌/数字学习/README.md",
       "note": "原创老师插画、叶脉课件与提问。"
     },
     {
@@ -1536,7 +1536,7 @@
       "bytes": 6165239,
       "sha256": "e06f5eba084d7f9357ac8323e5ec344bbce1e506b19666dcf93f44a22d483a61",
       "status": "双审通过的静态原画候选",
-      "source": "source/学习与校园/学校绘画课/school-art-draw-01.json",
+      "source": "source/小乐的小书桌/学校绘画课/school-art-draw-01.json",
       "note": "右手握绿彩铅给盆栽叶片上色，左手压纸。"
     },
     {
@@ -1545,16 +1545,16 @@
       "bytes": 5449244,
       "sha256": "2241aaca21ba86c6e1bcfc7d721999d11b3662c4163b3b741977e38a240e71e6",
       "status": "双审通过的静态原画候选",
-      "source": "source/学习与校园/学校绘画课/school-art-view-01.json",
+      "source": "source/小乐的小书桌/学校绘画课/school-art-view-01.json",
       "note": "彩铅平放在桌上，视线落在已上色的盆栽画。"
     },
     {
       "id": "SCHOOL-ART-DETAIL-01",
-      "path": "source/学习与校园/学校绘画课/窗边的盆栽-姿势与画具校样-01.webp",
+      "path": "source/小乐的小书桌/学校绘画课/窗边的盆栽-姿势与画具校样-01.webp",
       "bytes": 2558432,
       "sha256": "efe869478cb3662619d6a9b4eb8966f55b1dea2839100c98986bb25daf951571",
       "status": "双审核对的局部校样",
-      "source": "source/学习与校园/学校绘画课/README.md",
+      "source": "source/小乐的小书桌/学校绘画课/README.md",
       "note": "两幅候选的原像素局部，核对落笔、扶纸、停笔和画具。"
     },
     {
@@ -1563,12 +1563,12 @@
       "bytes": 5097314,
       "sha256": "4800de1f606645a60a26193f0900b7e126334c8b32ebad00a5b24fe334d3c1b6",
       "status": "双审通过的现行纯蓝版本",
-      "source": "source/学习与校园/地球仪观察/README.md",
+      "source": "source/小乐的小书桌/地球仪观察/README.md",
       "note": "只重绘球面，右侧受光、左侧背光，指尖接触背光面。"
     },
     {
       "id": "SCHOOL-GLOBE-POINT-02",
-      "path": "source/学习与校园/地球仪观察/地球仪指示姿势-02.webp",
+      "path": "source/小乐的小书桌/地球仪观察/地球仪指示姿势-02.webp",
       "bytes": 92226,
       "sha256": "053bd8235cce16f42f7fdc610af746d18acff50f828809a3470aec805d653308",
       "status": "双审通过的现行纯蓝版本",
@@ -1577,38 +1577,38 @@
     },
     {
       "id": "SCHOOL-GLOBE-PROP-02",
-      "path": "source/学习与校园/地球仪观察/桌面地球仪-02.png",
+      "path": "source/小乐的小书桌/地球仪观察/桌面地球仪-02.png",
       "bytes": 575116,
       "sha256": "32a45e10ca1b9d04ed4185766f4158d7b59c7dd42ec74e02986f608276df267d",
       "status": "双审通过的现行纯蓝版本",
-      "source": "source/学习与校园/地球仪观察/纯蓝球面.py",
+      "source": "source/小乐的小书桌/地球仪观察/纯蓝球面.py",
       "note": "透明通道和支架沿用 01，球面为纯蓝水粉。"
     },
     {
       "id": "SCHOOL-GLOBE-SCENE-01",
-      "path": "source/学习与校园/地球仪观察/地球仪的两面-01.png",
+      "path": "source/小乐的小书桌/地球仪观察/地球仪的两面-01.png",
       "bytes": 5158227,
       "sha256": "763162c016d149067571b8781801b5192a605cf1a27c8666489fc931889c0327",
       "status": "原始候选已双审，由纯蓝 02 接续",
-      "source": "source/学习与校园/地球仪观察/README.md",
+      "source": "source/小乐的小书桌/地球仪观察/README.md",
       "note": "课后天文观察。用同一自然海陆底图重绘球面，保留小乐两手与球面的关系及原有生成标识。"
     },
     {
       "id": "SCHOOL-GLOBE-POINT-01",
-      "path": "source/学习与校园/地球仪观察/地球仪指示姿势-01.webp",
+      "path": "source/小乐的小书桌/地球仪观察/地球仪指示姿势-01.webp",
       "bytes": 506962,
       "sha256": "ec8761b13169ccc91293416e5c298fae543ca8118299392a7f3e311062db8c11",
       "status": "01 版指示姿势校样，由纯蓝 02 接续",
-      "source": "source/学习与校园/地球仪观察/地球仪的两面-01.png",
+      "source": "source/小乐的小书桌/地球仪观察/地球仪的两面-01.png",
       "note": "由画幅原像素裁切，指尖接球面，另一手扶支架。"
     },
     {
       "id": "SCHOOL-GLOBE-PROP-01",
-      "path": "source/学习与校园/地球仪观察/桌面地球仪-01.png",
+      "path": "source/小乐的小书桌/地球仪观察/桌面地球仪-01.png",
       "bytes": 685205,
       "sha256": "f53e9ce4dff2133745ae3a154d08d55ff02806b3cb55bfdb02991d0b2cbb33f8",
       "status": "原始透明道具已双审，由纯蓝 02 接续",
-      "source": "source/学习与校园/地球仪观察/paint_globe.py",
+      "source": "source/小乐的小书桌/地球仪观察/paint_globe.py",
       "note": "880 × 1040 RGBA。自然海陆轮廓、淡经纬线、青灰半环和圆底座。"
     },
     {
@@ -1631,47 +1631,47 @@
     },
     {
       "id": "R08-CAST-02",
-      "path": "source/角色原画/固定同学01/固定同学01-参考-02.png",
+      "path": "source/认识小乐/固定同学01/固定同学01-参考-02.png",
       "bytes": 5552554,
       "sha256": "8aa25bcc401e8bffc144dcf67d5f0fc0180ce13c25a4dadc2eec02ee63847eae",
       "status": "双审通过的现行参考",
-      "source": "source/角色原画/固定同学01/生成记录-02.json",
+      "source": "source/认识小乐/固定同学01/生成记录-02.json",
       "note": "首位固定同学，全身正面及四分之三侧脸。源自《课桌前背诵古诗》03 左侧同学的发型与脸型。"
     },
     {
       "id": "R09-CAST-01",
-      "path": "source/角色原画/固定同学02/固定同学02-参考-01.png",
+      "path": "source/认识小乐/固定同学02/固定同学02-参考-01.png",
       "bytes": 5441290,
       "sha256": "3a492f924f9f1081042105134dee67539b8545bb8f483d538d4492ba115fa19c",
       "status": "双审通过的现行参考",
-      "source": "source/角色原画/固定同学02/生成记录-01.json",
+      "source": "source/认识小乐/固定同学02/生成记录-01.json",
       "note": "第二位固定同学的全身正面与四分之三侧脸。齐耳短发、左侧琥珀发卡和雾蓝绿针织背心。"
     },
     {
       "id": "R09-CAST-PREVIEW-01",
-      "path": "source/角色原画/固定同学02/固定同学02-参考-01.webp",
+      "path": "source/认识小乐/固定同学02/固定同学02-参考-01.webp",
       "bytes": 82530,
       "sha256": "fec84353ee24df791974af00ff45a4b54e262da98465c7555a5092178e243183",
       "status": "对应现行参考的浏览预览",
-      "source": "source/角色原画/固定同学02/生成记录-01.json",
+      "source": "source/认识小乐/固定同学02/生成记录-01.json",
       "note": "第二位固定同学的全身正面与四分之三侧脸。齐耳短发、左侧琥珀发卡和雾蓝绿针织背心。"
     },
     {
       "id": "R10-CAST-01",
-      "path": "source/角色原画/固定同学03/固定同学03-参考-01.png",
+      "path": "source/认识小乐/固定同学03/固定同学03-参考-01.png",
       "bytes": 5458355,
       "sha256": "a03f3defe2839cd1ed355fdcce4f8b6a8a2d108c86208f15597f5330bad9e3a6",
       "status": "现行角色参考",
-      "source": "source/角色原画/固定同学03/生成记录-01.json",
+      "source": "source/认识小乐/固定同学03/生成记录-01.json",
       "note": "第三位固定同学的全身正面与四分之三侧脸。短卷发、略长脸型、深蓝圆角方框眼镜，便装为陶土橘立领衫。"
     },
     {
       "id": "R10-CAST-PREVIEW-01",
-      "path": "source/角色原画/固定同学03/固定同学03-参考-01.webp",
+      "path": "source/认识小乐/固定同学03/固定同学03-参考-01.webp",
       "bytes": 79442,
       "sha256": "5d132bd8bb36eace7f10aa0b319d19bd97df194f9956d0a331ccee51ebff31fa",
       "status": "对应现行参考的浏览预览",
-      "source": "source/角色原画/固定同学03/生成记录-01.json",
+      "source": "source/认识小乐/固定同学03/生成记录-01.json",
       "note": "第三位固定同学的全身正面与四分之三侧脸。短卷发、略长脸型、深蓝圆角方框眼镜，便装为陶土橘立领衫。"
     },
     {
@@ -1680,12 +1680,12 @@
       "bytes": 5652700,
       "sha256": "409f66c651ffaba5fb8725fb260cd0e7e17a62148dffdc925914e6b127ef797a",
       "status": "S08 原初候选，修订对照",
-      "source": "source/学习与校园/显微镜观察/study-microscope-02.json",
+      "source": "source/小乐的小书桌/显微镜观察/study-microscope-02.json",
       "note": "普通科学课。预制植物装片，右手接触调焦旋钮，左手扶镜架。"
     },
     {
       "id": "SCHOOL-MICROSCOPE-CONTACT-02",
-      "path": "source/学习与校园/显微镜观察/显微镜观察与调焦接触-02.webp",
+      "path": "source/小乐的小书桌/显微镜观察/显微镜观察与调焦接触-02.webp",
       "bytes": 149266,
       "sha256": "c2d7489f5835658be5a730781f4a0f15cf47f44fb0bd21f1f54670adc9fed5de",
       "status": "S08 原初候选，修订对照",
@@ -1698,12 +1698,12 @@
       "bytes": 2250493,
       "sha256": "7209417b803ee161475cb7df211febb67c10b6cf2221cbd6c811dd61f1624683",
       "status": "双审通过的静态原画候选",
-      "source": "source/学习与校园/显微镜观察/study-microscope-04.json",
+      "source": "source/小乐的小书桌/显微镜观察/study-microscope-04.json",
       "note": "小学科学专用教室，静态水粉原画，1448 × 1086。斜目镜对准观察眼，近手接调焦轮外缘，远手扶镜臂，低倍短物镜与预制装片留有间隙。"
     },
     {
       "id": "SCHOOL-MICROSCOPE-CONTACT-04",
-      "path": "source/学习与校园/显微镜观察/科学教室显微镜视线与接触-04.webp",
+      "path": "source/小乐的小书桌/显微镜观察/科学教室显微镜视线与接触-04.webp",
       "bytes": 307848,
       "sha256": "032cad67b7f0c44a6f345995ac70e1a21106a47708052a20085547592e63b7dc",
       "status": "双审核对的局部校样",
@@ -1748,43 +1748,43 @@
     },
     {
       "id": "STUDY-READING-TEXTBOOK-02",
-      "path": "小乐的一天/窗边读到下一行.png",
+      "path": "日常生活/窗边读到下一行.png",
       "bytes": 5970859,
       "sha256": "b7da9f0ebd53f9b627ad466a2397a64f12dc68ca0255a482a63cf260a0ccc2de",
       "status": "已迁移的换装底稿",
-      "generation_record": "创作归档/童年生活/公共图书馆阅读/窗边默读课文-02生成记录.json",
+      "generation_record": "创作归档/日常生活/公共图书馆阅读/窗边默读课文-02生成记录.json",
       "note": "公共图书馆默读画面的换装底稿。指腹沿页读，另一手压页，跨页完整。"
     },
     {
       "id": "SCHOOL-LIBRARY-READING-01",
-      "path": "小乐的一天/书页翻到下一篇.png",
+      "path": "日常生活/书页翻到下一篇.png",
       "bytes": 5695360,
       "sha256": "8dbc6675eac1081842c518905a376ad82596d75bc0d49984acc088a32c1ef052",
       "status": "已迁移的换装底稿",
-      "generation_record": "创作归档/童年生活/公共图书馆阅读/图书馆翻阅课外书-01生成记录.json",
+      "generation_record": "创作归档/日常生活/公共图书馆阅读/图书馆翻阅课外书-01生成记录.json",
       "note": "公共图书馆翻页画面的换装底稿。留存一手压页、一手捏页抬起的代表姿势。"
     },
     {
       "id": "PUBLIC-LIBRARY-READ-01",
-      "path": "小乐的一天/长桌边静静读书.png",
+      "path": "日常生活/长桌边静静读书.png",
       "bytes": 5280699,
       "sha256": "2ce3ef9b5ae5081a4943338487b6d7ecbaa38bccc0984cdfabe116c0bdbed8d9",
       "status": "静态候选，待独立复核",
-      "generation_record": "创作归档/童年生活/公共图书馆阅读/公共图书馆默读-换装生成记录.json",
+      "generation_record": "创作归档/日常生活/公共图书馆阅读/公共图书馆默读-换装生成记录.json",
       "note": "普通生活与成长场景，柑橘夏装。指尖沿行轻放，另一手托住书页，窗光落在纸面上。"
     },
     {
       "id": "PUBLIC-LIBRARY-TURN-01",
-      "path": "小乐的一天/在图书馆翻一页.png",
+      "path": "日常生活/在图书馆翻一页.png",
       "bytes": 4954468,
       "sha256": "942aaba9d9029cd11b9a15d06a64b514909bd72272c0857773f5d31a621fb254",
       "status": "静态候选，待独立复核",
-      "generation_record": "创作归档/童年生活/公共图书馆阅读/公共图书馆翻页-换装生成记录.json",
+      "generation_record": "创作归档/日常生活/公共图书馆阅读/公共图书馆翻页-换装生成记录.json",
       "note": "普通生活与成长场景，柑橘夏装。一手捏起页角，一手压住摊开的书页，书脊仍贴着长桌。"
     },
     {
       "id": "WARDROBE-STAGE-CHOIR-01",
-      "path": "source/衣柜/童声合唱演出装/童声合唱演出装-01.png",
+      "path": "source/小乐的衣柜/童声合唱演出装/童声合唱演出装-01.png",
       "bytes": 5430156,
       "sha256": "6da299e98f9132487963f697003748346c1aa56a030375a190baedd6d4ba4099",
       "status": "正式服装参考（已制作验收）",
@@ -1793,16 +1793,16 @@
     },
     {
       "id": "W16-CHOIR-STAGE-LAYOUT-01",
-      "path": "source/衣柜/童声合唱演出装/童声合唱演出装平铺-01.png",
+      "path": "source/小乐的衣柜/童声合唱演出装/童声合唱演出装平铺-01.png",
       "bytes": 2448940,
       "sha256": "2befa7d736cc222103ab688156d3bc16745196fc0f02e958fb7533e8fce31a87",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/童声合唱演出装/童声合唱演出装-01.png",
+      "source": "source/小乐的衣柜/童声合唱演出装/童声合唱演出装-01.png",
       "note": "与试穿图 01 右栏逐像素一致，保留原生成标识。"
     },
     {
       "id": "WARDROBE-SCHOOL-ACTIVITY-01",
-      "path": "source/衣柜/校园校服/校园活动装试穿与平铺-02.png",
+      "path": "source/小乐的衣柜/校园校服/校园活动装试穿与平铺-02.png",
       "bytes": 5425244,
       "sha256": "bd23ba7680cbcbe88fae53f5f0e5c847c9d2fa5c7857bb0194ea8e39733d545d",
       "status": "正式服装参考（已制作验收）",
@@ -1811,7 +1811,7 @@
     },
     {
       "id": "WARDROBE-SPORT-CLASSIC-01",
-      "path": "source/衣柜/校园校服/经典蓝白运动装-01.png",
+      "path": "source/小乐的衣柜/校园校服/经典蓝白运动装-01.png",
       "bytes": 5028852,
       "sha256": "7954a769eac5c1d01f2637856c319d4c23c700dde9beaaac32964c84c834f467",
       "status": "正式服装参考（已制作验收）",
@@ -1820,70 +1820,70 @@
     },
     {
       "id": "W17-CLASSIC-SPORT-LAYOUT-01",
-      "path": "source/衣柜/校园校服/经典蓝白运动装平铺-01.png",
+      "path": "source/小乐的衣柜/校园校服/经典蓝白运动装平铺-01.png",
       "bytes": 2562294,
       "sha256": "267d24dfd0af42763a4fc563bda1832120fe6aa148ea93426eae7ac52f251bda",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/校园校服/经典蓝白运动装-01.png",
+      "source": "source/小乐的衣柜/校园校服/经典蓝白运动装-01.png",
       "note": "与 01 右栏像素一致的独立平铺。"
     },
     {
       "id": "W17-CLASSIC-SPORT-JACKET-01",
-      "path": "source/衣柜/校园校服/经典蓝白运动装夹克-01.png",
+      "path": "source/小乐的衣柜/校园校服/经典蓝白运动装夹克-01.png",
       "bytes": 887835,
       "sha256": "2465e9420e4f491c86e07ac3402c3fada2dca3fc87d23600d29995319716ed81",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/校园校服/经典蓝白运动装-01.png",
+      "source": "source/小乐的衣柜/校园校服/经典蓝白运动装-01.png",
       "note": "中蓝立领、白肩袖、米白拉链、深蓝罗纹。"
     },
     {
       "id": "W17-CLASSIC-SPORT-SHORTS-01",
-      "path": "source/衣柜/校园校服/经典蓝白运动装短裤-01.png",
+      "path": "source/小乐的衣柜/校园校服/经典蓝白运动装短裤-01.png",
       "bytes": 359014,
       "sha256": "f8d0306f41cc5cb7322c03d8509d80de1107cf7991cd1306576f7437b4490991",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/校园校服/经典蓝白运动装-01.png",
+      "source": "source/小乐的衣柜/校园校服/经典蓝白运动装-01.png",
       "note": "深蓝短裤，两侧白边。"
     },
     {
       "id": "W17-CLASSIC-SPORT-SOCKS-01",
-      "path": "source/衣柜/校园校服/经典蓝白运动装条纹白袜-01.png",
+      "path": "source/小乐的衣柜/校园校服/经典蓝白运动装条纹白袜-01.png",
       "bytes": 191516,
       "sha256": "0f5def7602c47023466153442974e348cf603869dd38d4c3c33bb0f2025cba14",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/校园校服/经典蓝白运动装-01.png",
+      "source": "source/小乐的衣柜/校园校服/经典蓝白运动装-01.png",
       "note": "双蓝条罗纹白袜。"
     },
     {
       "id": "W17-CLASSIC-SPORT-SHOES-01",
-      "path": "source/衣柜/校园校服/经典蓝白运动装蓝白运动鞋-01.png",
+      "path": "source/小乐的衣柜/校园校服/经典蓝白运动装蓝白运动鞋-01.png",
       "bytes": 531245,
       "sha256": "ee62e57ba8e3ff8d66a944d035f041057f098e9c35778f05d26f0caabe344524",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/校园校服/经典蓝白运动装-01.png",
+      "source": "source/小乐的衣柜/校园校服/经典蓝白运动装-01.png",
       "note": "蓝白系带运动鞋，保留裁切范围内的原生成标识。"
     },
     {
       "id": "WARDROBE-WINTER-PINE-01",
-      "path": "source/衣柜/松针绿冬装/松针绿冬装-04.png",
+      "path": "source/小乐的衣柜/松针绿冬装/松针绿冬装-04.png",
       "bytes": 5119803,
       "sha256": "9dc66dcd461f36a8055b8d4b0541935860cab9f98f5402db62563e85c59a3d84",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/松针绿冬装/松针绿冬装-03.png",
+      "source": "source/小乐的衣柜/松针绿冬装/松针绿冬装-03.png",
       "note": "试穿与平铺整版。只补绘两处鲸鱼胸章下的外套布纹。原图保留，人物、绗缝、配饰、纸面及生成标识像素一致。"
     },
     {
       "id": "W04-PINE-WINTER-LAYOUT-02",
-      "path": "source/衣柜/松针绿冬装/松针绿冬装平铺-02.png",
+      "path": "source/小乐的衣柜/松针绿冬装/松针绿冬装平铺-02.png",
       "bytes": 2466956,
       "sha256": "3663b33ffb0dc470bdfdf8aea4a7f77369b9bcc63b9769752785bf617d17ecec",
       "status": "正式服装参考（已制作验收）",
-      "source": "source/衣柜/松针绿冬装/松针绿冬装平铺.png",
+      "source": "source/小乐的衣柜/松针绿冬装/松针绿冬装平铺.png",
       "note": "无胸章独立平铺，与试穿 04 的右侧平铺像素一致。外套、围巾、手套、长裤及鞋袜可直接对照。"
     },
     {
       "id": "WARDROBE-SUMMER-CITRUS-01",
-      "path": "source/衣柜/柑橘夏装/柑橘夏装-02.png",
+      "path": "source/小乐的衣柜/柑橘夏装/柑橘夏装-02.png",
       "bytes": 4928763,
       "sha256": "24371a878ec831042d558689e2848e5ae540f37a680b7f3281ba0368f7d0f070",
       "status": "正式服装参考（已制作验收）",
@@ -1892,7 +1892,7 @@
     },
     {
       "id": "WARDROBE-RAIN-YELLOW-01",
-      "path": "source/衣柜/黄色雨装比例精修/黄色雨装-06.png",
+      "path": "source/小乐的衣柜/黄色雨装比例精修/黄色雨装-06.png",
       "bytes": 4554053,
       "sha256": "94ed4a2e79653dbd02dccea2ae214f8640ffdc0b213c29b8c13cd8b80875ed2e",
       "status": "正式服装参考（已制作验收）",
@@ -1901,7 +1901,7 @@
     },
     {
       "id": "WARDROBE-FESTIVAL-STARS-01",
-      "path": "source/衣柜/彩星生日装/彩星生日装-09.png",
+      "path": "source/小乐的衣柜/彩星生日装/彩星生日装-09.png",
       "bytes": 4315707,
       "sha256": "8b6062a2f65cbb20626927f3aaa7abbdfe5fcc10d1254e05961e2676613d765e",
       "status": "正式服装参考（已制作验收）",
@@ -1973,173 +1973,173 @@
     },
     {
       "id": "SCHOOL-EXERCISES-01-ART",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-01-预备节-原画.png",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-01-预备节-原画.png",
       "bytes": 654497,
       "sha256": "2a92fe8ac5ad0cb910d08d1aa3f455aba1d5a97691b0a7087a912f2d30ece750",
       "status": "静态原画候选",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "预备节，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "预备节，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-01-BOARD",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-01-预备节-对照.webp",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-01-预备节-对照.webp",
       "bytes": 93568,
       "sha256": "1341614b4d08e8e7a6cd327f7f7f895257bcf4447afa6a2b01ef4d7a118265c7",
       "status": "节拍对照图板",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "预备节，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "预备节，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-02-ART",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-02-伸展运动-原画.png",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-02-伸展运动-原画.png",
       "bytes": 628731,
       "sha256": "a918299ba95207e8e57b7b9365ae61f922e7af083fcc4bc6dea8bdbcefe1a507",
       "status": "静态原画候选",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "伸展运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "伸展运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-02-BOARD",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-02-伸展运动-对照.webp",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-02-伸展运动-对照.webp",
       "bytes": 111510,
       "sha256": "c5aba25ececfd9817b844fa19ff08c5f2b8e0655eb02790e1850390d93651f99",
       "status": "节拍对照图板",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "伸展运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "伸展运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-03-ART",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-03-扩胸运动-原画.png",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-03-扩胸运动-原画.png",
       "bytes": 635342,
       "sha256": "40ea3278b65b6b0153c104cd37fa352ba7101825ea6b2c0446a45da355b2f70d",
       "status": "静态原画候选",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "扩胸运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "扩胸运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-03-BOARD",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-03-扩胸运动-对照.webp",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-03-扩胸运动-对照.webp",
       "bytes": 106594,
       "sha256": "dd6640be13fd63ff72ec660403875d76e3594477ee052239181f486a9866a8f5",
       "status": "节拍对照图板",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "扩胸运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "扩胸运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-04-ART",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-04-踢腿运动-原画.png",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-04-踢腿运动-原画.png",
       "bytes": 623934,
       "sha256": "23a492cf6a0c4f7fcd41c7c3c220ea8b77b1d8a4f7173c409a442d28f433a4e8",
       "status": "静态原画候选",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "踢腿运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "踢腿运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-04-BOARD",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-04-踢腿运动-对照.webp",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-04-踢腿运动-对照.webp",
       "bytes": 118514,
       "sha256": "1b9ee72ea52d641cb1533f9f1b637148039f92873e84113b484bc46fc340b4a2",
       "status": "节拍对照图板",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "踢腿运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "踢腿运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-05-ART",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-05-体侧运动-原画.png",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-05-体侧运动-原画.png",
       "bytes": 648197,
       "sha256": "38dd19ade8364b719048a044821c1c4facd3c5a80349a740d58e486222c8f958",
       "status": "静态原画候选",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "体侧运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "体侧运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-05-BOARD",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-05-体侧运动-对照.webp",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-05-体侧运动-对照.webp",
       "bytes": 100942,
       "sha256": "41faeda1d51d2a0b31a7139a08deeee1e53377187b7a726ac5ef7c0099cefb80",
       "status": "节拍对照图板",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "体侧运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "体侧运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-06-ART",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-06-体转运动-原画.png",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-06-体转运动-原画.png",
       "bytes": 601499,
       "sha256": "b33dfb4b07a70b9fe924c7843a123c4b3faab43b1fae682ba0d20ca532343f65",
       "status": "静态原画候选",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "体转运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "体转运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-06-BOARD",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-06-体转运动-对照.webp",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-06-体转运动-对照.webp",
       "bytes": 122096,
       "sha256": "dc7132143243ab90b268c809eae47d948d5d0c73f0b49804bffeef7e79309226",
       "status": "节拍对照图板",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "体转运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "体转运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-07-ART",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-07-腹背运动-原画.png",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-07-腹背运动-原画.png",
       "bytes": 594983,
       "sha256": "3420977d0aa079119e9f8bb2a898b602e51a8ca8519b8b60dc4c8a4d6e9bb799",
       "status": "静态原画候选",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "腹背运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "腹背运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-07-BOARD",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-07-腹背运动-对照.webp",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-07-腹背运动-对照.webp",
       "bytes": 94186,
       "sha256": "d854762d383166c173a2def5e4a8497aeca1f125d53c2ef69dfe9108c2b993b2",
       "status": "节拍对照图板",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "腹背运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "腹背运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-08-ART",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-08-跳跃运动-原画.png",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-08-跳跃运动-原画.png",
       "bytes": 627311,
       "sha256": "dd8943716e8c18eaa1caf94d1200c308a86309572afb2e812eaec97753e1b63b",
       "status": "静态原画候选",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "跳跃运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "跳跃运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-08-BOARD",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-08-跳跃运动-对照.webp",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-08-跳跃运动-对照.webp",
       "bytes": 134270,
       "sha256": "370832e100efac3e1045a7abd37c5a3fdcf01c45481e4e13dbaf26edfd4d291f",
       "status": "节拍对照图板",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "跳跃运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "跳跃运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-09-ART",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-09-整理运动-原画.png",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-09-整理运动-原画.png",
       "bytes": 600971,
       "sha256": "d2805f4a89f83919f90ba824cf0415f47f77470c52017af5423889be1fe80cca",
       "status": "静态原画候选",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "整理运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "整理运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-09-BOARD",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操-09-整理运动-对照.webp",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操-09-整理运动-对照.webp",
       "bytes": 141008,
       "sha256": "14675875e305a1b685099f5222082bde2634b303bdb7ba014ff32fb15e9a83c2",
       "status": "节拍对照图板",
-      "source": "source/学习与校园/广播体操姿势工程/README.md",
-      "note": "整理运动，动作拍位与透明姿势见 docs/广播体操.md。"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md",
+      "note": "整理运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
     },
     {
       "id": "SCHOOL-EXERCISES-POSE-INDEX",
-      "path": "source/学习与校园/广播体操姿势工程/广播体操关键姿势/节拍索引.json",
+      "path": "source/小乐的小书桌/广播体操姿势工程/广播体操关键姿势/节拍索引.json",
       "bytes": 23742,
       "sha256": "56059f8d15aab97bf0fdee4754e2859451711650e08f3d3f7f5b3868b8a9798f",
       "status": "57 张透明关键姿势索引",
-      "source": "source/学习与校园/广播体操姿势工程/README.md"
+      "source": "source/小乐的小书桌/广播体操姿势工程/README.md"
     },
     {
       "id": "CH-PROP-RIDE-WHALE-GOUACHE-01",
@@ -2151,16 +2151,16 @@
     },
     {
       "id": "WARDROBE-SCHOOL-REFERENCE-V2",
-      "path": "source/衣柜/校园校服/校园校服款式-02.png",
+      "path": "source/小乐的衣柜/校园校服/校园校服款式-02.png",
       "bytes": 132484,
       "sha256": "f16fc1327d1ad4723a0e0d2b0bc87602d406af7a19929d5800f262c7cd3b5510",
       "status": "现行款式参考",
       "note": "四款校园服装及红领巾佩戴示意，第二版修正平铺与肩背三角。",
-      "source": "source/衣柜/校园校服/校园校服款式-02.svg"
+      "source": "source/小乐的衣柜/校园校服/校园校服款式-02.svg"
     },
     {
       "id": "WARDROBE-SCHOOL-SUMMER-FRONT-01",
-      "path": "source/衣柜/校园校服/夏季校服正视-01.png",
+      "path": "source/小乐的衣柜/校园校服/夏季校服正视-01.png",
       "bytes": 5391214,
       "sha256": "a439c0dfb6215bf2b9341b5c7c497a8947856ddf605d525c8f4a141317d46ff3",
       "status": "夏装正视候选",
@@ -2169,7 +2169,7 @@
     },
     {
       "id": "WARDROBE-SCHOOL-SUMMER-BACK-03",
-      "path": "source/衣柜/校园校服/夏季校服侧背-03.png",
+      "path": "source/小乐的衣柜/校园校服/夏季校服侧背-03.png",
       "bytes": 4412751,
       "sha256": "b505b68bc0ffd2014785b2949727b59b9375c4d9ee02443c4985ba03ccec4de5",
       "status": "夏装侧背合成候选；用户已确认其身高观感为跨视角参考",
@@ -2204,7 +2204,7 @@
       "status": "可见分层与抬页校样，待独立审阅",
       "note": "纸页与捏页手共用接触点，书脊固定，压书手保持原位。3.5 秒无声循环。",
       "source": "小乐的小书桌/再翻一页绘本.png",
-      "verification": "source/学习与校园/翻阅绘本书页分层工程/exports/verification.json"
+      "verification": "source/小乐的小书桌/翻阅绘本书页分层工程/exports/verification.json"
     },
     {
       "id": "STUDY-SCIENCE-LEAF-STORY-01",
@@ -2212,7 +2212,7 @@
       "bytes": 2433878,
       "sha256": "50ef5a28f8b43dd3d9a56eafa0a9f485740b063ff673fa45684c982a6a4b5824",
       "status": "故事画页",
-      "source": "source/学习与校园/一片叶子的路/制作与首审.md",
+      "source": "source/小乐的小书桌/一片叶子的路/制作与首审.md",
       "note": "S07-R1 科学课观察叶片，沿 S21 教室。旧观察候选和镜片分层沿用历史记录。"
     },
     {
@@ -2222,8 +2222,8 @@
       "sha256": "073fbb3538d9b7efdd6758b0e1db9856985b15a7fd5887dac34db08b65daa25f",
       "status": "局部分层与无声校样，待独立审阅",
       "note": "握镜手和叶柄位置保持固定，镜圈倾转与镜内叶脉取样同步。72 帧、3 秒。六层中位合成逐像素还原原画。",
-      "source": "source/学习与校园/叶脉观察镜片分层工程/放大镜看叶脉-坐姿参考.png",
-      "verification": "source/学习与校园/叶脉观察镜片分层工程/exports/verification.json"
+      "source": "source/小乐的小书桌/叶脉观察镜片分层工程/放大镜看叶脉-坐姿参考.png",
+      "verification": "source/小乐的小书桌/叶脉观察镜片分层工程/exports/verification.json"
     },
     {
       "id": "STUDY-READING-01",
@@ -2234,22 +2234,22 @@
       "note": "Seedream 5.5 图生图，局部清理墙面。 2026-12-25 dsh-2独立实看：翻页与双手关系、书本/桌面、双脚鞋袜和暖色书房均成立，角色外貌一致，未见阻断问题；胸口蓝白运动服鲸鱼徽章清晰可见，计入含鲸鱼服装出镜，不能当无鲸鱼封面/主图，适合学习生活辅图。",
       "generation_record": "创作归档/学习与校园/study-reading-01.json",
       "source": "创作归档/学习与校园/翻阅绘本·原始回图.png",
-      "verification": "source/学习与校园/翻阅绘本书页分层工程/阅读背景校验.json"
+      "verification": "source/小乐的小书桌/翻阅绘本书页分层工程/阅读背景校验.json"
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-01",
-      "path": "source/学习与校园/叶脉观察镜片分层工程/放大镜看叶脉-坐姿参考.png",
+      "path": "source/小乐的小书桌/叶脉观察镜片分层工程/放大镜看叶脉-坐姿参考.png",
       "bytes": 5230771,
       "sha256": "c0edfcf3e487146c25ba84ef0fec341995aaa3739b7176da08c665c1c3e3f54c",
       "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
       "note": "Seedream 5.5 图生图，GPT Image 2 局部精修握柄和镜片。 2026-12-25 dsh-2独立实看：握镜姿势、镜片对叶面、另一手压观察本、双脚落地自然，未见阻断问题；胸口同样有鲸鱼徽章，计入鲸鱼服装出镜比例，适合学习生活辅图。",
       "generation_record": "创作归档/学习与校园/study-science-optics-edit-01.json",
       "source": "创作归档/学习与校园/叶脉观察·原始回图.png",
-      "verification": "source/学习与校园/叶脉观察镜片分层工程/镜片局部校验.json"
+      "verification": "source/小乐的小书桌/叶脉观察镜片分层工程/镜片局部校验.json"
     },
     {
       "id": "CH-PROP-ARK-55-01",
-      "path": "source/角色原画/小乐全身正式原画.png",
+      "path": "source/认识小乐/小乐全身正式原画.png",
       "bytes": 5639781,
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "status": "原始高清原画；用户已确认的正式美术基准原画；整个头部形象正式确定为头部美术基准 HEAD-ARK55-01；其他未确认设计继续推进",
@@ -2289,22 +2289,22 @@
     },
     {
       "id": "CH-PROP-ARK-55-02",
-      "path": "source/音乐与乐器/捧歌本姿势/小乐捧歌本-01.png",
+      "path": "source/琴声和歌声/捧歌本姿势/小乐捧歌本-01.png",
       "bytes": 5525305,
       "sha256": "21442f84c533bbc3d4ae492f07c5a1c4c4a1516198986b23a4ddf81746b7a0b7",
       "status": "静态候选（双端实际看图认可：电脑DeepSeek看高清PNG；手机DeepSeek看压缩WebP校样；未定稿、不发布；不批量动画）",
-      "note": "Seedream 5.5 单张参考编辑，基于 HEAD-ARK55-01 原始高清原画；1664×2496。电脑DeepSeek实看高清PNG；手机DeepSeek实际打开全身和细节压缩WebP校样（非高清原PNG）。双方认可头部一致性、歌唱神态、双手托书与胸章可读；均指出缩小后歌谱识别偏弱，记为下一版道具细节改进、不阻塞本张静态候选，不改头部或原画。无需重出。提示词：source/音乐与乐器/捧歌本姿势/双手托歌本提示词.txt（1241 B，SHA-256 81c7f4eb0602ad31f3981c886fba55a525e38adc5fc7f2b129acd93682804198）。",
+      "note": "Seedream 5.5 单张参考编辑，基于 HEAD-ARK55-01 原始高清原画；1664×2496。电脑DeepSeek实看高清PNG；手机DeepSeek实际打开全身和细节压缩WebP校样（非高清原PNG）。双方认可头部一致性、歌唱神态、双手托书与胸章可读；均指出缩小后歌谱识别偏弱，记为下一版道具细节改进、不阻塞本张静态候选，不改头部或原画。无需重出。提示词：source/琴声和歌声/捧歌本姿势/双手托歌本提示词.txt（1241 B，SHA-256 81c7f4eb0602ad31f3981c886fba55a525e38adc5fc7f2b129acd93682804198）。",
       "generation": {
         "mode": "单张参考图编辑（图生图）",
         "model": "doubao-seedream-5-5-261028",
         "reference_images": [
           {
             "asset_id": "CH-PROP-ARK-55-01",
-            "path": "source/角色原画/小乐全身正式原画.png",
+            "path": "source/认识小乐/小乐全身正式原画.png",
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
-        "prompt_file": "source/音乐与乐器/捧歌本姿势/双手托歌本提示词.txt",
+        "prompt_file": "source/琴声和歌声/捧歌本姿势/双手托歌本提示词.txt",
         "dimensions": [
           1664,
           2496
@@ -2355,7 +2355,7 @@
         "reference_images": [
           {
             "asset_id": "CH-PROP-ARK-55-01",
-            "path": "source/角色原画/小乐全身正式原画.png",
+            "path": "source/认识小乐/小乐全身正式原画.png",
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
@@ -2866,7 +2866,7 @@
     },
     {
       "id": "BASE-BGPROP-BACKGROUND-01",
-      "path": "source/场景与家具/暖纸与背景参考.webp",
+      "path": "source/小乐家的角落/暖纸与背景参考.webp",
       "bytes": 138846,
       "sha256": "2ff0eeb751b4450d3db6e7879e1418f90cc18e7a930b6f339a44792efced85dc",
       "status": "场景背景纸面制作基准参考图（暖米白目标；非修订定稿）",
@@ -2874,7 +2874,7 @@
     },
     {
       "id": "BASE-BGPROP-FURNITURE-01",
-      "path": "source/场景与家具/木色与家具参考.webp",
+      "path": "source/小乐家的角落/木色与家具参考.webp",
       "bytes": 115354,
       "sha256": "908f1f9a2b12eecc66a562ad73dea411cbc594196a0a05d036dbf4040db3f236",
       "status": "道具与家具木材与造型制作基准参考图（非修订定稿）",
@@ -2890,7 +2890,7 @@
     },
     {
       "id": "REV-FURN-CONSISTENCY-COMPARE-01",
-      "path": "source/场景与家具/搭积木与木火车的桌椅木色/wood-consistency-compare.webp",
+      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/wood-consistency-compare.webp",
       "bytes": 191732,
       "sha256": "a42479e1bd9f272c004f8c075f9f447647939f36e98e6f6f84e5bf44e533a64f",
       "status": "搭积木与木火车桌椅材质对照审阅图（检查证据，非修订图）",
@@ -2898,7 +2898,7 @@
     },
     {
       "id": "REV-FURN-PALETTE-01",
-      "path": "source/场景与家具/搭积木与木火车的桌椅木色/wood-palette.webp",
+      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/wood-palette.webp",
       "bytes": 42674,
       "sha256": "06b4b00b13bf7a549b438e8e28599146574129b5d25f34512cfa2348a622e81f",
       "status": "道具与家具共用木材色板色卡（检查证据）",
@@ -2906,7 +2906,7 @@
     },
     {
       "id": "REV-FURN-BLOCKS-MASK-01",
-      "path": "source/场景与家具/搭积木与木火车的桌椅木色/blocks-furniture-mask.png",
+      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/blocks-furniture-mask.png",
       "bytes": 8872,
       "sha256": "05b6b213f9966bfa0319afcebfb09d3df1876545f759db8a3912b9a0c80d083f",
       "status": "搭积木家具局部编辑允许/保护掩膜（白色允许，2368×1776 L；非修订图）",
@@ -2914,7 +2914,7 @@
     },
     {
       "id": "REV-FURN-TRAIN-MASK-01",
-      "path": "source/场景与家具/搭积木与木火车的桌椅木色/train-furniture-mask.png",
+      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/train-furniture-mask.png",
       "bytes": 9342,
       "sha256": "92b909bd46ef83328f8b8d0f66a26c0ecf9bf8c1bd1229f4edfe52fe51b49d99",
       "status": "木火车家具局部编辑允许/保护掩膜（白色允许，2368×1776 L；非修订图）",
@@ -2922,7 +2922,7 @@
     },
     {
       "id": "REV-FURN-BLOCKS-PREVIEW-01",
-      "path": "source/场景与家具/搭积木与木火车的桌椅木色/blocks-mask-preview.webp",
+      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/blocks-mask-preview.webp",
       "bytes": 252400,
       "sha256": "41cf7e781e3836c1791039a3cf86a46f0c5b63af1c78f333323e49e68ec99280",
       "status": "搭积木家具掩膜叠加预览（绿色允许、红色多边形保护；检查证据）",
@@ -2930,7 +2930,7 @@
     },
     {
       "id": "REV-FURN-TRAIN-PREVIEW-01",
-      "path": "source/场景与家具/搭积木与木火车的桌椅木色/train-mask-preview.webp",
+      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/train-mask-preview.webp",
       "bytes": 306542,
       "sha256": "d9a35b360f06dc874df6f09a47aa44426d7d0b0dff73dad159a27fc44f637c67",
       "status": "木火车家具掩膜叠加预览（绿色允许、红色多边形保护；检查证据）",
@@ -2938,7 +2938,7 @@
     },
     {
       "id": "REV-FURN-MASKS-01",
-      "path": "source/场景与家具/搭积木与木火车的桌椅木色/masks.json",
+      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/masks.json",
       "bytes": 7705,
       "sha256": "fbdb03259f06918d3f03570ee5b90d4d88ba0709841482000907be9b5db90a5f",
       "status": "搭积木与木火车家具局部编辑多边形与道具层保护清单（参考数据）",
@@ -2946,7 +2946,7 @@
     },
     {
       "id": "REV-FURN-MEASURE-01",
-      "path": "source/场景与家具/搭积木与木火车的桌椅木色/wood-measurements.json",
+      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/wood-measurements.json",
       "bytes": 2337,
       "sha256": "05878f5d90f7c26a1bddc6bfda36ad267ff7d2e3aac10801f9b295a7ae4fdbdf",
       "status": "搭积木与木火车木材取样色和纹理对比测量数据（参考）",
@@ -3002,7 +3002,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-SCALE-01",
-      "path": "source/室外游乐园/蹦床/蹦床比例与部件.png",
+      "path": "source/到户外去玩/蹦床/蹦床比例与部件.png",
       "bytes": 101998,
       "sha256": "2a22e694853f16c5f9767a6942d8b077137bc47118cc0b5b3f887c8e84b0c0a6",
       "status": "蹦床场景比例与部件基准参考图（DeepSeek示意，不是最终美术稿）",
@@ -3010,7 +3010,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-GUIDE-01",
-      "path": "source/室外游乐园/蹦床/蹦床连续弹跳示意.gif",
+      "path": "source/到户外去玩/蹦床/蹦床连续弹跳示意.gif",
       "bytes": 153345,
       "sha256": "41bd900d35e2414b0df1c2819c00d5ebab22b5add15dc4910a23ec94b8cd5bfa",
       "status": "蹦床连续弹跳动作示意 GIF（DeepSeek基准，不是最终动画）",
@@ -3018,7 +3018,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-PHASES-01",
-      "path": "source/室外游乐园/蹦床/蹦床六相位.png",
+      "path": "source/到户外去玩/蹦床/蹦床六相位.png",
       "bytes": 58787,
       "sha256": "5c271169d8e379a71f0fb807d2253c641fa7d584946d01b4d22f71fe30307312",
       "status": "蹦床六相位关键姿势示意图（0.00/0.12/0.22/0.49/0.62/0.86s，示意）",
@@ -3026,7 +3026,7 @@
     },
     {
       "id": "BASE-TRAMPOLINE-PARAMS-01",
-      "path": "source/室外游乐园/蹦床/图板复算/trampoline-motion-params.json",
+      "path": "source/到户外去玩/蹦床/图板复算/trampoline-motion-params.json",
       "bytes": 1445,
       "sha256": "660530f63b204f2dd72ef9ceb5fdf51a526a1f5103cee64d64f8a37ad545939f",
       "status": "蹦床场景尺寸与动作示意参数 JSON（参考数据）",
@@ -3034,7 +3034,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-SCALE-01",
-      "path": "source/室外游乐园/滑板车/滑板车比例与部件.png",
+      "path": "source/到户外去玩/滑板车/滑板车比例与部件.png",
       "bytes": 102949,
       "sha256": "35a045703b45f6bf7a4502fa0c9a89617184644d99605dc8083a9ad91a9ca2c8",
       "status": "滑板车场景比例与部件基准参考图（DeepSeek示意，不是最终美术稿）",
@@ -3042,7 +3042,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-PHASES-01",
-      "path": "source/室外游乐园/滑板车/滑板车六相位.png",
+      "path": "source/到户外去玩/滑板车/滑板车六相位.png",
       "bytes": 45320,
       "sha256": "806fa7b9858090b7f780d1eead7143be0ac354719b4efda78d407a2be3931d39",
       "status": "滑板车六相位动作示意图（蹬地推进/蹬地末/收脚/滑行/减速/停车，示意）",
@@ -3050,7 +3050,7 @@
     },
     {
       "id": "BASE-KICKSCOOTER-PARAMS-01",
-      "path": "source/室外游乐园/滑板车/图板复算/kick-scooter-motion-params.json",
+      "path": "source/到户外去玩/滑板车/图板复算/kick-scooter-motion-params.json",
       "bytes": 3096,
       "sha256": "098cbe6540b9a18e699ea9b940d93f280f5aa29c6be0356b8612c112a6f68421",
       "status": "滑板车完整位移与原地循环运动参数 JSON（参考数据）",
@@ -3058,7 +3058,7 @@
     },
     {
       "id": "BASE-ROCKHORSE-CAROUSEL-REF-01",
-      "path": "source/室外游乐园/摇马与旋转木马/摇马与旋转木马结构.png",
+      "path": "source/到户外去玩/摇马与旋转木马/摇马与旋转木马结构.png",
       "bytes": 117670,
       "sha256": "bb9f4a09c1d25904d93706ec1a4891eaf5a84c7adb62728ea9c23e1922e970f5",
       "status": "摇马与旋转木马结构/比例基准参考图（DeepSeek示意，非定稿美术）",
@@ -3066,7 +3066,7 @@
     },
     {
       "id": "BASE-ROCKHORSE-CAROUSEL-PARAMS-01",
-      "path": "source/室外游乐园/摇马与旋转木马/图板复算/params.json",
+      "path": "source/到户外去玩/摇马与旋转木马/图板复算/params.json",
       "bytes": 1035,
       "sha256": "7ef2be4e0aeec4c28815e991de90581d0379339b14063505757922d726906054",
       "status": "摇马与旋转木马尺寸、运动与结构区分参数 JSON（参考数据）",
@@ -3074,7 +3074,7 @@
     },
     {
       "id": "BASE-RCCAR-TRANSFORMING-TOY-REF-01",
-      "path": "source/玩具/遥控车与变形玩具/遥控车与变形玩具结构.png",
+      "path": "source/小乐的玩具箱/遥控车与变形玩具/遥控车与变形玩具结构.png",
       "bytes": 134468,
       "sha256": "430afd953578c38afa0c90e12e208c5d643685dea3ac80aa47599f4e0e185782",
       "status": "遥控车与变形玩具结构/比例基准参考图（DeepSeek示意，非定稿美术）",
@@ -3082,7 +3082,7 @@
     },
     {
       "id": "BASE-RCCAR-TRANSFORMING-TOY-PARAMS-01",
-      "path": "source/玩具/遥控车与变形玩具/结构图板/params.json",
+      "path": "source/小乐的玩具箱/遥控车与变形玩具/结构图板/params.json",
       "bytes": 1164,
       "sha256": "61c32e925057eb39b1c5589e65be87eda8b3681efb49bfd976ab76c390639f48",
       "status": "遥控车与变形玩具尺寸、动作与变形约束参数 JSON（参考数据）",
@@ -3090,7 +3090,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-SCALE-01",
-      "path": "source/数字娱乐/设备与屏幕/数字娱乐设备比例.png",
+      "path": "source/屏幕里的小天地/设备与屏幕/数字娱乐设备比例.png",
       "bytes": 156299,
       "sha256": "b44a04f98e68f60930fb8ee5f87a3a3de1b0124ed9424b1d3f009387776458d2",
       "status": "数字娱乐设备与140cm角色同尺度基准参考图（DeepSeek示意，非定稿美术）",
@@ -3098,7 +3098,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-SETUP-01",
-      "path": "source/数字娱乐/设备与屏幕/数字娱乐桌椅与屏幕布置.png",
+      "path": "source/屏幕里的小天地/设备与屏幕/数字娱乐桌椅与屏幕布置.png",
       "bytes": 226477,
       "sha256": "afc893529886e3b1197484d623f3786e4b081d65ae2a9953042bb6e3ac3270f2",
       "status": "数字娱乐四组布置尺度示意（手机/平板支架/电脑桌椅/电视主机，侧视；电脑38/60～64较高变体已于2026-12-25登记生效）",
@@ -3106,7 +3106,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-UI-01",
-      "path": "source/数字娱乐/设备与屏幕/原创游戏界面参考.png",
+      "path": "source/屏幕里的小天地/设备与屏幕/原创游戏界面参考.png",
       "bytes": 235253,
       "sha256": "4116075973152312c7b4aca127df701735a3ba0cba64239c3797edab24298551",
       "status": "原创屏幕界面方向示意（鲸鱼泡泡/小鲸鱼画板/积木小屋/彩带节拍）",
@@ -3114,7 +3114,7 @@
     },
     {
       "id": "BASE-DIGITALPLAY-PARAMS-01",
-      "path": "source/数字娱乐/设备与屏幕/设备与屏幕图板/digital-play-params.json",
+      "path": "source/屏幕里的小天地/设备与屏幕/设备与屏幕图板/digital-play-params.json",
       "bytes": 25490,
       "sha256": "81cdf7b48ebe8011210757b21524753569084f5ffe86a56ffcadedfe5b0becc2",
       "status": "现行数字娱乐设备、原创 App 与适龄内容参数 JSON",
@@ -3154,7 +3154,7 @@
     },
     {
       "id": "BASE-LEARNINGLIFE-REF-01",
-      "path": "source/学习与校园/学习角与用品/学习角与用品参考.png",
+      "path": "source/小乐的小书桌/学习角与用品/学习角与用品参考.png",
       "bytes": 323973,
       "sha256": "48be7d38f61264fbf5ac2817a87ddfb07e863a7d6c5dd8d5965be7d021262ac9",
       "status": "学习与校园生活基准参考图（DeepSeek示意，非定稿美术/非教材课程标准）",
@@ -3162,7 +3162,7 @@
     },
     {
       "id": "BASE-LEARNINGLIFE-PARAMS-01",
-      "path": "source/学习与校园/学习角与用品/learning-life-params.json",
+      "path": "source/小乐的小书桌/学习角与用品/learning-life-params.json",
       "bytes": 15416,
       "sha256": "c47a2c389349e5dd957e0b16dd798d815c26cca9f2ac01328aec7b49d6f399dc",
       "status": "学习与校园生活43个场景及尺度/动作/分工参数 JSON（参考数据）",
@@ -3170,7 +3170,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-ORIG",
-      "path": "source/室外游乐园/攀爬网/局部合成/playground-climbing-original.png",
+      "path": "source/到户外去玩/攀爬网/局部合成/playground-climbing-original.png",
       "bytes": 6634803,
       "sha256": "91aa0fbd7a2f8b518c356c0d034f4e33ce054cd98530e3124e36c0652e78e0ef",
       "status": "小乐攀爬网原画（本地 Seedream 5.5 原图，tkook7 局部修复前）",
@@ -3178,7 +3178,7 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-RAWGPT",
-      "path": "source/室外游乐园/攀爬网/局部合成/playground-climbing-gpt-raw.png",
+      "path": "source/到户外去玩/攀爬网/局部合成/playground-climbing-gpt-raw.png",
       "bytes": 2363688,
       "sha256": "1123ccab843284e94fd7a84f75e86cb2828e4385d4e4d53add3e013f56b58d09",
       "status": "攀爬网原画 GPT Image 局部修复原始输出（非高清终稿）",
@@ -3186,11 +3186,11 @@
     },
     {
       "id": "WPARK-CLIMB-STATIC-01-REFINED",
-      "path": "source/室外游乐园/攀爬网/动作校样/攀爬网-01.png",
+      "path": "source/到户外去玩/攀爬网/动作校样/攀爬网-01.png",
       "bytes": 5862305,
       "sha256": "e4b9583b89ee9b397647f92608ed0635e9105def1302abdbeed853ed14e70043",
       "status": "小乐攀爬网原画局部修复高清合成版（tkook7，鞋脚重复问题修复）",
-      "note": "1584×2816 RGB PNG，5,862,305 B，SHA-256 e4b9583b…14e70043。仅把双手、双脚及接触绳四个羽化 ROI 从 GPT 输出放大合成回 Seedream 原图，其他区域保留原图；听雨代为核对、dsh-hpri0 已实际打开原图/raw/终稿审阅：多余裸脚移除、两鞋两脚、鞋底/手部与绳接触、轻微受力形变与角色场景保留（可见范围 PASS；被遮挡手指不下超范围断言）。仍仅为静态修复候选，不是关键姿势/分层/动画；新视觉标志未确认前胸章保留。合成脚本 build_refined_composite.py 在 Windows 重跑得到逐像素一致输出（PNG 字节编码不同，未覆盖提交版）；证据见 source/室外游乐园/攀爬网/局部修复/攀爬网脚部修复对照.md。"
+      "note": "1584×2816 RGB PNG，5,862,305 B，SHA-256 e4b9583b…14e70043。仅把双手、双脚及接触绳四个羽化 ROI 从 GPT 输出放大合成回 Seedream 原图，其他区域保留原图；听雨代为核对、dsh-hpri0 已实际打开原图/raw/终稿审阅：多余裸脚移除、两鞋两脚、鞋底/手部与绳接触、轻微受力形变与角色场景保留（可见范围 PASS；被遮挡手指不下超范围断言）。仍仅为静态修复候选，不是关键姿势/分层/动画；新视觉标志未确认前胸章保留。合成脚本 build_refined_composite.py 在 Windows 重跑得到逐像素一致输出（PNG 字节编码不同，未覆盖提交版）；证据见 source/到户外去玩/攀爬网/局部修复/攀爬网脚部修复对照.md。"
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-SLEEPING-01",
@@ -3274,7 +3274,7 @@
     },
     {
       "id": "WARDROBE-SCHOOL-SPRING-AUTUMN-FRONT-01",
-      "path": "source/衣柜/校园校服/春秋校服正视-01.png",
+      "path": "source/小乐的衣柜/校园校服/春秋校服正视-01.png",
       "bytes": 5358886,
       "sha256": "bfd3b0f4bb70d468e7d6f7765463bf85a05d311943b27d3856452cf39a8f131d",
       "status": "春秋校服正视试穿静态候选（tivevy，台式机DeepSeek生成并实看；待用户确认，非定稿）",
@@ -3282,27 +3282,27 @@
     },
     {
       "id": "CAND-STANDARD-TURNAROUND-03",
-      "path": "source/角色原画/全身四视角/小乐全身四视角候选-03.png",
+      "path": "source/认识小乐/全身四视角/小乐全身四视角候选-03.png",
       "bytes": 5192911,
       "sha256": "09609ba51356545f4d753356a1b189a77b4fb02083267202f53ec493e4e3179b",
       "status": "素衣赤足全身四视角静态参考候选，已实看",
-      "source": "source/角色原画/全身四视角/全身四视角参考.md",
-      "generation_record": "source/角色原画/全身四视角/小乐全身四视角候选-03-生成记录.json",
+      "source": "source/认识小乐/全身四视角/全身四视角参考.md",
+      "generation_record": "source/认识小乐/全身四视角/小乐全身四视角候选-03-生成记录.json",
       "note": "2048×2048，Seedream 四格同画风，按正面、侧面、背面及四分之三前视阅读。台式机原正站候选及校服视角用于体态对照。02 回图和原始生成记录已保存在角色与体态归档，原有 AI 生成标识保留。"
     },
     {
       "id": "CAND-STANDARD-BODY-01",
-      "path": "source/角色原画/自然站姿/小乐自然正站候选-01.png",
+      "path": "source/认识小乐/自然站姿/小乐自然正站候选-01.png",
       "bytes": 5202473,
       "sha256": "ecca8cd4fd14b1566c000e2e5b2df4a779b345a5e642cae4b71013765bc3a568",
       "status": "标准全身比例正站候选；已实看，待用户确认",
-      "source": "source/角色原画/小乐全身正式原画.png",
+      "source": "source/认识小乐/小乐全身正式原画.png",
       "generation_record": "创作归档/角色与体态/xiaole-standard-body-candidate-01.json",
       "note": "Seedream 5.5 单图参考编辑，1664×2496。候选投影约 5.0 头身，正式原画约 5.1。保留 AI 生成标识。"
     },
     {
       "id": "BASE-BODYPROP-ARK55-01",
-      "path": "source/角色原画/小乐全身比例标注.png",
+      "path": "source/认识小乐/小乐全身比例标注.png",
       "bytes": 5070286,
       "sha256": "2954e0b8a2046b8069256ec483f5bcc3dfb72a246b3acfdd8934636e1c4aeac9",
       "status": "正式全身比例基准的测量标注派生参考（基于 HEAD-ARK55-01 正式全身原画；非新原画，原图不替代；图面140cm为历史标注）",
@@ -3310,7 +3310,7 @@
     },
     {
       "id": "BASE-BODYPROP-MEASURE-01",
-      "path": "source/角色原画/正式全身比例测量.json",
+      "path": "source/认识小乐/正式全身比例测量.json",
       "bytes": 1777,
       "sha256": "5b41255e30136e75c9eb3114b198c3c2d421da5f993b08172dbd2483adcc1c9f",
       "status": "正式全身比例基准测量记录（正式原画像素坐标、口径、头身比与说明；现行角色设定11岁/145cm）",
@@ -3322,7 +3322,7 @@
       "bytes": 6080497,
       "sha256": "29be217e661de9e926a8bb9d4ae8abd9d5a8c9671dea725f0a3da0beb75131b5",
       "status": "毛绒玩具首批独立静态原画候选（待用户确认）",
-      "note": "小熊：暖棕短绒、圆耳、软腹、经典泰迪；独立静态原画候选。2048×2048 水粉纸面，无人物/猫/文字/品牌；与垂耳兔同等普通收藏成员，已有毛绒鲸鱼保留普通成员。现行规范 docs/毛绒玩具.md；毛绒短绒/缝线/填充软感成立，DeepSeek实看通过候选。合规AI标识保留；透明分层与场景动画待后续。"
+      "note": "小熊：暖棕短绒、圆耳、软腹、经典泰迪；独立静态原画候选。2048×2048 水粉纸面，无人物/猫/文字/品牌；与垂耳兔同等普通收藏成员，已有毛绒鲸鱼保留普通成员。现行规范 docs/毛绒伙伴.md；毛绒短绒/缝线/填充软感成立，DeepSeek实看通过候选。合规AI标识保留；透明分层与场景动画待后续。"
     },
     {
       "id": "PLUSH-BUNNY-01",
@@ -3330,7 +3330,7 @@
       "bytes": 5553154,
       "sha256": "49714395becf32e0d0eb9f060edb2f32e5c7a8c9b084e478af79afd1bac5d709",
       "status": "毛绒玩具首批独立静态原画候选（待用户确认）",
-      "note": "垂耳兔：奶油白短绒、长垂耳、软四肢、原创柔软毛绒设计；独立静态原画候选。2048×2048 水粉纸面，无人物/猫/文字/品牌；与垂耳兔同等普通收藏成员，已有毛绒鲸鱼保留普通成员。现行规范 docs/毛绒玩具.md；毛绒短绒/缝线/填充软感成立，DeepSeek实看通过候选。合规AI标识保留；透明分层与场景动画待后续。"
+      "note": "垂耳兔：奶油白短绒、长垂耳、软四肢、原创柔软毛绒设计；独立静态原画候选。2048×2048 水粉纸面，无人物/猫/文字/品牌；与垂耳兔同等普通收藏成员，已有毛绒鲸鱼保留普通成员。现行规范 docs/毛绒伙伴.md；毛绒短绒/缝线/填充软感成立，DeepSeek实看通过候选。合规AI标识保留；透明分层与场景动画待后续。"
     },
     {
       "id": "CH-PROP-BODYSTANDARD-01",
@@ -3346,7 +3346,7 @@
       "bytes": 5677419,
       "sha256": "2b921cd2be7c837db7b062a56be5022af3b368c82e4c7e7e573d4254745d238f",
       "status": "历史横式木箱初稿：与用户2026-12-25附件（竖式八音琴）外观不符，不采用为现行外观/最终交互基准；原图、旧层/预演保留历史",
-      "note": "彩虹八音手敲琴 eight-note-glockenspiel：原木梯形底架/共鸣箱、八片不同长度彩虹金属音板由低到高（红橙黄绿青蓝靛紫）、双钉+毡垫振动空间、两根原木琴槌圆彩头；Seedream assets首轮2496×1664，DeepSeek实际实看通过首轮候选，无人物猫文字品牌；未分层/动画/音频验收。规范docs/音乐玩具.md。 2026-12-25用户提供竖式婴儿八音手敲琴实拍附件后，本横式稿仍保留历史，不继续作现行外观；新对齐候选见PROP-GLOCKENSPIEL-02。"
+      "note": "彩虹八音手敲琴 eight-note-glockenspiel：原木梯形底架/共鸣箱、八片不同长度彩虹金属音板由低到高（红橙黄绿青蓝靛紫）、双钉+毡垫振动空间、两根原木琴槌圆彩头；Seedream assets首轮2496×1664，DeepSeek实际实看通过首轮候选，无人物猫文字品牌；未分层/动画/音频验收。规范docs/玩具房里的小乐队.md。 2026-12-25用户提供竖式婴儿八音手敲琴实拍附件后，本横式稿仍保留历史，不继续作现行外观；新对齐候选见PROP-GLOCKENSPIEL-02。"
     },
     {
       "id": "PROP-GLOCKENSPIEL-EMPTY-BODY-01",
@@ -3358,11 +3358,11 @@
     },
     {
       "id": "PROP-MELODICA-01",
-      "path": "source/音乐与乐器/口风琴/口风琴-01.png",
+      "path": "source/琴声和歌声/口风琴/口风琴-01.png",
       "bytes": 6419087,
       "sha256": "e943b1b98d48410ec9dc02abb7f09f6565509c8bbd8b36bd1512884f9f722357",
       "status": "首轮静态稿不通过待局部精修：键床仅约12黑键/非标准2+3组序，非32/37键；琴盒内长不足；仅其余散件材质/造型通过，不作合格资产或指法依据",
-      "note": "melodica首轮：dsh-2独立逐键实看黑键约12、排列2-2-3-2-3、白键约19–20未精确；既非37键(22白+15黑)也非32键(19白+13黑)，此前疑似37键级已撤回；须选定32/37后GPT局部重排键床；琴盒内长明显小于琴体需放大/内衬槽；其余蓝色琴身/短嘴/盘曲导管长嘴/谱架简谱/笔记本铅笔橡皮/暖纸水粉成立无品牌。原稿保留历史，不作动画/指法依据。规范docs/音乐与乐器.md。"
+      "note": "melodica首轮：dsh-2独立逐键实看黑键约12、排列2-2-3-2-3、白键约19–20未精确；既非37键(22白+15黑)也非32键(19白+13黑)，此前疑似37键级已撤回；须选定32/37后GPT局部重排键床；琴盒内长明显小于琴体需放大/内衬槽；其余蓝色琴身/短嘴/盘曲导管长嘴/谱架简谱/笔记本铅笔橡皮/暖纸水粉成立无品牌。原稿保留历史，不作动画/指法依据。规范docs/琴声和歌声.md。"
     },
     {
       "id": "PROP-HYBRID-GAME-CONSOLE-01",
@@ -3374,11 +3374,11 @@
     },
     {
       "id": "PROP-HYBRID-GAME-CONSOLE-02",
-      "path": "source/数字娱乐/混合游戏主机/混合游戏主机-黑色候选02.png",
+      "path": "source/屏幕里的小天地/混合游戏主机/混合游戏主机-黑色候选02.png",
       "bytes": 5661687,
       "sha256": "2c865889440314be77cb926fea57e7675c84b04c1dbdde32ab783244c5b559cc",
       "status": "现行全黑8英寸修长外观首轮候选（DeepSeek实看：主机主体成立；握把似鼠标/底座过小待局部精修；待用户确认）",
-      "note": "全黑修长混合主机修订首稿：机身+左右手柄+包/充电/底座/握把大体黑色；薄边大屏屏占主体、双柄窄，优于旧01；原创卡丁车屏幕无品牌；问题：下中握把像鼠标无滑轨、右下TV底座过小不像能容纳27cm主机、支架细节未现；不视为定稿。规范docs/混合游戏主机.md；旧01历史不采用。"
+      "note": "全黑修长混合主机修订首稿：机身+左右手柄+包/充电/底座/握把大体黑色；薄边大屏屏占主体、双柄窄，优于旧01；原创卡丁车屏幕无品牌；问题：下中握把像鼠标无滑轨、右下TV底座过小不像能容纳27cm主机、支架细节未现；不视为定稿。规范docs/客厅里的游戏机.md；旧01历史不采用。"
     },
     {
       "id": "S05-CALLIGRAPHY-ART-03",
@@ -3390,11 +3390,11 @@
     },
     {
       "id": "S05-CALLIGRAPHY-SHEET-02",
-      "path": "source/学习与校园/硬笔字与汉字练习/春风吹柳-硬笔字例.png",
+      "path": "source/小乐的小书桌/硬笔字与汉字练习/春风吹柳-硬笔字例.png",
       "bytes": 64905,
       "sha256": "e7d6cfea12e90bd941068d441c95ca6dc4bca9521bbe99a09ac92ebf0569f832",
       "status": "硬笔临写字帖",
-      "note": "春风吹柳，含深色楷书范字、同字形浅红描红与空白临写三行。可编辑源见 source/学习与校园/硬笔字与汉字练习/春风吹柳-硬笔字例.svg。"
+      "note": "春风吹柳，含深色楷书范字、同字形浅红描红与空白临写三行。可编辑源见 source/小乐的小书桌/硬笔字与汉字练习/春风吹柳-硬笔字例.svg。"
     },
     {
       "id": "S06-ENGLISH-READING-ART-01",
@@ -3406,7 +3406,7 @@
     },
     {
       "id": "STUDY-ENGLISH-TEXTBOOK-01",
-      "path": "source/学习与校园/英语课本/原创英语课本跨页.png",
+      "path": "source/小乐的小书桌/英语课本/原创英语课本跨页.png",
       "bytes": 47535,
       "sha256": "79b59d308f03b0c6e173099f0be9c9c28f46cfd3228de2deb06a545ae7cf0225",
       "status": "原创教材版式参考",
@@ -3414,7 +3414,7 @@
     },
     {
       "id": "STUDY-HOME-AWARD-WALL-01",
-      "path": "source/学习与校园/学习角与用品/家庭学习角奖状墙.png",
+      "path": "source/小乐的小书桌/学习角与用品/家庭学习角奖状墙.png",
       "bytes": 30574,
       "sha256": "185150d92f9250f7994b26e338a1ccdf33a683a513b8abc17b911ef4b4e1a820",
       "status": "家庭学习空间参考",
@@ -3438,7 +3438,7 @@
     },
     {
       "id": "S06-SPEECH-AND-GAZE-POSE-01",
-      "path": "source/学习与校园/英语课本/英语朗读与古诗背诵-口型视线校样.webp",
+      "path": "source/小乐的小书桌/英语课本/英语朗读与古诗背诵-口型视线校样.webp",
       "bytes": 90184,
       "sha256": "ed843f11c038fda17be8f8dc4f445bbc29002396131507567e8971010049b145",
       "status": "口型与视线静态校样",
@@ -3446,7 +3446,7 @@
     },
     {
       "id": "PROP-GLOCKENSPIEL-02",
-      "path": "source/玩具/音乐玩具/彩虹八音琴/彩虹八音琴-02b.png",
+      "path": "source/小乐的玩具箱/音乐玩具/彩虹八音琴/彩虹八音琴-02b.png",
       "bytes": 5962528,
       "sha256": "322e8fd19e59647ec70574c8b9908ca5b20270c29e3f58d09567e45905264234",
       "status": "用户附件对齐竖式八音琴首轮候选（DeepSeek+dsh-2独立实看通过：8板彩虹上短下长/16圆木钉/两槌各一红头成立；顶梁小圆孔可选观察非阻断；待用户确认，旧横式层/预演历史）",
@@ -3454,30 +3454,30 @@
     },
     {
       "id": "T09-YOYO-ASSET",
-      "path": "source/玩具/手心里的悠悠球/手心里的悠悠球.png",
+      "path": "source/小乐的玩具箱/手心里的悠悠球/手心里的悠悠球.png",
       "bytes": 2103871,
       "sha256": "817e6804b96e49f3668b2a5dca15cf81962eade4422a9ef6b2ab0260b1ffb5c2",
       "status": "正式独立素材",
-      "source": "source/玩具/手心里的悠悠球/制作与审阅.md",
+      "source": "source/小乐的玩具箱/手心里的悠悠球/制作与审阅.md",
       "note": "图号 840。方舟 Seedream 5.5 原创固定轴悠悠球，交球体、中缝、中央轴、绳线与指环结构。蜂巢 ts0sjk。"
     },
     {
       "id": "AGE07-FIDGET-SPINNER-01",
       "age_stages": ["junior-high"],
-      "path": "source/玩具/小乐的指尖陀螺/小乐的指尖陀螺.png",
+      "path": "source/小乐的玩具箱/小乐的指尖陀螺/小乐的指尖陀螺.png",
       "bytes": 2305192,
       "sha256": "dabc02f31832a72c25def207bd7b5c8b5077bf5a52986e836474f5d88ee8c78c",
       "status": "正式固定参考，同版独立双审通过",
-      "source": "source/玩具/小乐的指尖陀螺/制作与审阅.md",
+      "source": "source/小乐的玩具箱/小乐的指尖陀螺/制作与审阅.md",
       "note": "图号 1080。原创三叶式指尖陀螺动作板，含静止、拨动、旋转、单手平衡和减速状态。方舟 Seedream 原创，GPT Image 2 修订手指接触和短指帽。蜂巢 t71dup。"
     },
     {
       "id": "BR02-BED-SLIDE",
-      "path": "source/童年生活/固定住宅/小乐的卧室/床边的小滑梯.png",
+      "path": "source/日常生活/固定住宅/小乐的卧室/床边的小滑梯.png",
       "bytes": 2334234,
       "sha256": "59b4f1209b7f84bef29675171a8ff1ad6ee654ef618f4f43c18fe194551fd332",
       "status": "固定卧室的滑梯床绘本取景参考，同版双审通过",
-      "source": "source/童年生活/固定住宅/小乐的卧室/床边的小滑梯/制作与首审.md",
+      "source": "source/日常生活/固定住宅/小乐的卧室/床边的小滑梯/制作与首审.md",
       "note": "P1 图 15，蜂巢 trle0r。原画 1254 × 1254。沿 BR01 平面取景，两轮精修的过程图及回执随原图留存。"
     }
   ],
@@ -3526,7 +3526,7 @@
         "Live2D分层、模型绑定及像素桌宠制作"
       ],
       "original_asset": {
-        "path": "source/角色原画/小乐全身正式原画.png",
+        "path": "source/认识小乐/小乐全身正式原画.png",
         "bytes": 5639781,
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
         "dimensions": [
@@ -3605,7 +3605,7 @@
     "mode": "Seedream 5.5 图生图、参考图编辑、多参考图生成；结束以纯文生图为主的角色探索阶段",
     "identity_reference": {
       "asset_id": "CH-PROP-ARK-55-01",
-      "path": "source/角色原画/小乐全身正式原画.png",
+      "path": "source/认识小乐/小乐全身正式原画.png",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "role": "唯一正式角色身份基准"
     },
@@ -3745,7 +3745,7 @@
     "fallback": "若GPT Image接口暂不可用，继续推进其他可执行任务，不购买额外服务，不阻塞项目",
     "docs": [
       "docs/美术规范.md 第八节",
-      "docs/角色设定.md 第十五节",
+      "docs/认识小乐.md 第十五节",
       "创作归档/制作时间线.md"
     ],
     "gpt_provider": "KimiArena Provider（当前已经配置）",

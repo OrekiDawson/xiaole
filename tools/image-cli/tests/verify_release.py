@@ -977,12 +977,12 @@ def main():
                    "default_model": "paint", "models": models} for name in ["first", "second"]}}), encoding="utf-8")
         # 用可修改的临时工作区验证规范、模板与素材变化；原仓库只读。
         repo = cwd / "repo"
-        for file in ["任务书.md", "docs/制作规范.md", "docs/角色设定.md", "docs/美术规范.md", "docs/学习与校园.md",
-                     "docs/广播体操.md", "docs/数字娱乐.md", "小乐的衣柜/README.md", "docs/校园衣柜.md", "美术资产清单.json",
+        for file in ["任务书.md", "docs/制作规范.md", "docs/认识小乐.md", "docs/美术规范.md", "docs/小乐的小书桌.md",
+                     "docs/小乐学做广播体操.md", "docs/屏幕里的小天地.md", "小乐的衣柜/README.md", "docs/小乐的校园衣柜.md", "美术资产清单.json",
                      "tools/image-cli/project.json", "tools/image-cli/wardrobe.json",
                      "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
                      "小乐的过去和未来/上幼儿园的日子/积木角的小桥.png", "小乐的玩具箱/看它能转多久.png",
-                     "source/衣柜/校园校服/校园校服款式-02.png", "source/角色原画/小乐全身正式原画.png", "source/衣柜/松针绿冬装/松针绿冬装-04.png"]:
+                     "source/小乐的衣柜/校园校服/校园校服款式-02.png", "source/认识小乐/小乐全身正式原画.png", "source/小乐的衣柜/松针绿冬装/松针绿冬装-04.png"]:
             target = repo / file
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / file, target)

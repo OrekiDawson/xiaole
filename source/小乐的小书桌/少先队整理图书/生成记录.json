@@ -1,0 +1,60 @@
+[
+  {
+    "原稿": "s20-books-01.png",
+    "模型": "doubao-seedream-5-5-261028",
+    "提示词": "s20-books.txt",
+    "生成时间": "2026-12-27T04:33:41.308330+00:00",
+    "宽度": 2368,
+    "高度": 1776,
+    "SHA-256": "be61caa9d65991af4d9617bbb583d4a4a6e0098c9904e0ffea19abbcb2a86ba5",
+    "参考": [
+      {
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "repo_path": "source/认识小乐/小乐全身正式原画.png",
+        "role": "identity",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "repo_path": "source/认识小乐/固定同学01/固定同学01-参考-02.png",
+        "role": "cast",
+        "sha256": "8aa25bcc401e8bffc144dcf67d5f0fc0180ce13c25a4dadc2eec02ee63847eae"
+      },
+      {
+        "asset_id": "WARDROBE-SCHOOL-ACTIVITY-01",
+        "repo_path": "source/小乐的衣柜/校园校服/校园活动装试穿与平铺-02.png",
+        "role": "wardrobe",
+        "sha256": "bd23ba7680cbcbe88fae53f5f0e5c847c9d2fa5c7857bb0194ea8e39733d545d"
+      }
+    ]
+  },
+  {
+    "原稿": "s20-books-02.png",
+    "模型": "gpt-image-2",
+    "提示词": "s20-books-edit.txt",
+    "生成时间": "2026-12-27T04:36:30.589566500+00:00",
+    "宽度": 1448,
+    "高度": 1086,
+    "SHA-256": "cf5e5050a23503dd23556977bc25ce28f0c3ff84ec52f68cfb64f56cd4040254",
+    "参考": [
+      {
+        "role": "edit",
+        "sha256": "be61caa9d65991af4d9617bbb583d4a4a6e0098c9904e0ffea19abbcb2a86ba5",
+        "source": "s20-books-01.png"
+      },
+      {
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "repo_path": "source/认识小乐/小乐全身正式原画.png",
+        "role": "identity",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "asset_id": "WARDROBE-SCHOOL-ACTIVITY-01",
+        "repo_path": "source/小乐的衣柜/校园校服/校园活动装试穿与平铺-02.png",
+        "role": "wardrobe",
+        "sha256": "bd23ba7680cbcbe88fae53f5f0e5c847c9d2fa5c7857bb0194ea8e39733d545d"
+      }
+    ]
+  }
+]

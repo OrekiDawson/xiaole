@@ -44,23 +44,23 @@ jobs:
           sparse-checkout: |
             /tools/image-cli/
             /角色原画/小乐全身正式原画.png
-            /source/衣柜/校园校服/校园校服款式-02.png
+            /source/小乐的衣柜/校园校服/校园校服款式-02.png
             /source/儿童手表/小乐儿童手表佩戴参考.png
             /source/儿童手表/儿童手表独立道具原画.png
-            /source/衣柜/松针绿冬装/松针绿冬装-04.png
+            /source/小乐的衣柜/松针绿冬装/松针绿冬装-04.png
             /source/小乐的成长相册/学龄前/上幼儿园的小乐.png
             /小乐的过去和未来/幼儿园/学龄前小乐在班里搭积木.png
             /玩具/小乐在地面玩手捻陀螺.png
             /衣柜/README.md
-            /docs/校园衣柜.md
+            /docs/小乐的校园衣柜.md
             /美术资产清单.json
             /任务书.md
             /docs/制作规范.md
             /docs/美术规范.md
-            /docs/角色设定.md
-            /docs/学习与校园.md
-            /docs/广播体操.md
-            /docs/数字娱乐.md
+            /docs/认识小乐.md
+            /docs/小乐的小书桌.md
+            /docs/小乐学做广播体操.md
+            /docs/屏幕里的小天地.md
       - name: 编译并执行离线测试
         shell: bash
         run: |

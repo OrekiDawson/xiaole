@@ -17,7 +17,7 @@
     {
       "role": "identity",
       "filename": "小乐全身正式原画.png",
-      "repo_path": "source/角色原画/小乐全身正式原画.png",
+      "repo_path": "source/认识小乐/小乐全身正式原画.png",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "bytes": 5639781,
       "asset_id": "CH-PROP-ARK-55-01",
@@ -26,21 +26,21 @@
     {
       "role": "pose",
       "filename": "小乐自然正站候选-01.png",
-      "repo_path": "source/角色原画/自然站姿/小乐自然正站候选-01.png",
+      "repo_path": "source/认识小乐/自然站姿/小乐自然正站候选-01.png",
       "sha256": "ecca8cd4fd14b1566c000e2e5b2df4a779b345a5e642cae4b71013765bc3a568",
       "bytes": 5202473
     },
     {
       "role": "pose",
       "filename": "夏季校服侧背-03.png",
-      "repo_path": "source/衣柜/校园校服/夏季校服侧背-03.png",
+      "repo_path": "source/小乐的衣柜/校园校服/夏季校服侧背-03.png",
       "sha256": "b505b68bc0ffd2014785b2949727b59b9375c4d9ee02443c4985ba03ccec4de5",
       "bytes": 4412751
     },
     {
       "role": "pose",
       "filename": "春秋校服正视-01.png",
-      "repo_path": "source/衣柜/校园校服/春秋校服正视-01.png",
+      "repo_path": "source/小乐的衣柜/校园校服/春秋校服正视-01.png",
       "sha256": "bfd3b0f4bb70d468e7d6f7765463bf85a05d311943b27d3856452cf39a8f131d",
       "bytes": 5358886
     }
