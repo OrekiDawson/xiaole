@@ -20,6 +20,12 @@
     "toddler": {
       "label": "幼儿时期",
       "template": "tools/image-cli/prompts/age-stages/toddler.txt",
+      "identity": {
+        "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
+        "sha256": "2152169d5f0a0abc9d1055ded41d14ee4e37c5fcc57a22724aa7ba1b51ea4bab",
+        "asset_id": "AGE01-TODDLER-BASE",
+        "accepted": true
+      },
       "barefoot_height": 90,
       "ordinary_height": 90,
       "children_height": 90
@@ -50,6 +56,12 @@
     "primary-lower": {
       "label": "小学低年级",
       "template": "tools/image-cli/prompts/age-stages/primary-lower.txt",
+      "identity": {
+        "path": "source/小乐的成长相册/小学低年级/背上新书包的小乐.png",
+        "sha256": "ea2e461eb6c517f86c0b0b0d478b0426be7303047bf9f2bf0e54a9ce2f153379",
+        "asset_id": "AGE03-PRIMARY-LOWER-BASE",
+        "accepted": true
+      },
       "barefoot_height": 125,
       "ordinary_height": [
         125,
@@ -102,6 +114,12 @@
     "junior-high": {
       "label": "初中时期",
       "template": "tools/image-cli/prompts/age-stages/junior-high.txt",
+      "identity": {
+        "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
+        "sha256": "bd5d4be82f94e05ad328a4a5d6ac7bc88aab53728e49448738951cedaa38e2f7",
+        "asset_id": "AGE-JUNIOR-HIGH-BASE",
+        "accepted": true
+      },
       "barefoot_height": 160,
       "ordinary_height": [
         160,
@@ -131,6 +149,12 @@
     "senior-high": {
       "label": "高中时期",
       "template": "tools/image-cli/prompts/age-stages/senior-high.txt",
+      "identity": {
+        "path": "source/小乐的成长相册/高中/读高中的小乐.png",
+        "sha256": "a8bd9597053e9f07b962482e7d1130dea82cf29697a4f451fceaed253da23a4f",
+        "asset_id": "AGE04-SENIOR-HIGH-BASE",
+        "accepted": true
+      },
       "barefoot_height": 170,
       "ordinary_height": [
         170,
@@ -152,6 +176,12 @@
     "university": {
       "label": "大学时期",
       "template": "tools/image-cli/prompts/age-stages/university.txt",
+      "identity": {
+        "path": "source/小乐的成长相册/大学/上大学的小乐.png",
+        "sha256": "d7fe7737cb25f753adcb6520604fe0e298b1768328c00fd82e4bc3cb898be89f",
+        "asset_id": "AGE05-UNIVERSITY-BASE",
+        "accepted": true
+      },
       "barefoot_height": 175,
       "ordinary_height": 175,
       "children_height": 175,
@@ -172,6 +202,12 @@
     "adult": {
       "label": "成年时期",
       "template": "tools/image-cli/prompts/age-stages/adult.txt",
+      "identity": {
+        "path": "source/小乐的成长相册/成年/长大后的小乐.png",
+        "sha256": "76e205958608f3ffef3d0a88a6219fddeea90d00adb94058caab84e91dfab59a",
+        "asset_id": "AGE06-ADULT-BASE",
+        "accepted": true
+      },
       "barefoot_height": 175,
       "ordinary_height": 175,
       "children_height": 175
