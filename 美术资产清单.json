@@ -696,19 +696,19 @@
     {
       "id": "L01-STRETCH-02",
       "path": "童年生活/小乐在床上伸懒腰-02.png",
-      "bytes": 4891969,
-      "sha256": "7e08978ef1861f919334f2dce67d7ffb04e76151371033d9c0b7f63ac33d5545",
-      "status": "双审通过的静态候选",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "bytes": 2657743,
+      "sha256": "495f18c1b95ecda45a96f41ed144ae2529feec14604410c6161a123e07871603",
+      "status": "固定卧室精修首审通过，待独立复审",
+      "source": "source/童年生活/晨起洗漱与穿戴/清晨伸懒腰/制作与首审.md",
       "note": "坐在床上舒展双臂，穿天蓝格纹睡衣。"
     },
     {
       "id": "L01-STRETCH-02-PREVIEW",
       "path": "童年生活/小乐在床上伸懒腰-02.webp",
-      "bytes": 323628,
-      "sha256": "8ef06898aa8e8f6134d30f671b66fdddfeb61c0a11321ce74263721c304c27b7",
+      "bytes": 351406,
+      "sha256": "9470ad9e1b383650d87aa0095b27d33ee4c48ef5bf75302feab74fa8e2efd8d1",
       "status": "对应高清图的浏览预览",
-      "source": "source/童年生活/晨起洗漱与穿戴/README.md",
+      "source": "source/童年生活/晨起洗漱与穿戴/清晨伸懒腰/制作与首审.md",
       "note": "坐在床上舒展双臂，穿天蓝格纹睡衣。"
     },
     {
