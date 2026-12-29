@@ -36,7 +36,7 @@
   按场合选择 --activity pioneer-activity 或 pioneer-leaving-ceremony。年级、队员状态与活动都满足时才生成本人物的佩戴提示。
   同框 JSON 可为各人物分别设置 school_grade、pioneer_status 和 activities。旧 --accessory red-scarf 仍支持无结构化条件的显式佩戴。
   未验收阶段可用 --creation character-design 与显式 design= 参考建立初始造型。正常故事须具备对应的正式身份参考。
-  --creation 可选 illustration、pose-reference、wardrobe-reference（角色），或 asset、prop-sheet、background-plate（独立素材）。
+  --creation 可选 illustration、pose-reference、wardrobe-reference、character-portrait（角色正式全身原画），或 asset、prop-sheet、background-plate（独立素材）。
   --season 可选 spring、summer、autumn、winter，--location 填单行文字。
   --time-of-day 可选 morning、day、evening、night；--shot 可选 close-up、medium、full-body、wide。
   --expression 可选 neutral、focused、serious、joyful、curious、tired。

@@ -25,6 +25,7 @@ pub enum Creation {
     Illustration,
     PoseReference,
     WardrobeReference,
+    CharacterPortrait,
     CharacterDesign,
     Asset,
     PropSheet,
@@ -315,7 +316,10 @@ fn uses_stage_options(task: &Task) -> bool {
         || task.school_grade.is_some()
         || task.pioneer_status.is_some()
         || task.identity_view.is_some()
-        || task.creation == Some(Creation::CharacterDesign)
+        || matches!(
+            task.creation,
+            Some(Creation::CharacterDesign | Creation::CharacterPortrait)
+        )
         || task.activities.iter().any(|activity| {
             matches!(
                 activity,
@@ -351,6 +355,15 @@ impl Templates {
             .or(project.default_age_stage.as_deref())
             .context("年龄阶段配置缺少默认阶段，请明确指定 --age-stage。")?;
         let designing = task.creation == Some(Creation::CharacterDesign);
+        let all_stages = 1 + task.co_age_stages.len() + task.co_characters.len();
+        let standard_height = matches!(
+            task.creation,
+            Some(
+                Creation::CharacterDesign
+                    | Creation::CharacterPortrait
+                    | Creation::WardrobeReference
+            )
+        ) || (all_stages > 1 && all_stages == project.age_stages.len());
         ensure!(
             !designing || (task.co_age_stages.is_empty() && task.co_characters.is_empty()),
             "同框任务只使用已验收的身份参考。"
@@ -402,6 +415,7 @@ impl Templates {
                     id,
                     root,
                     scene,
+                    standard_height,
                     task.visual_height
                         .filter(|_| principal)
                         .or(binding.and_then(|actor| actor.visual_height)),
@@ -580,6 +594,7 @@ impl Templates {
                 Creation::Illustration
                     | Creation::PoseReference
                     | Creation::WardrobeReference
+                    | Creation::CharacterPortrait
                     | Creation::CharacterDesign
             );
             ensure!(
@@ -777,15 +792,20 @@ impl Templates {
                 None => "显式设计参考仅用于建立本阶段初始造型，关系和比例由本阶段设定确定。".to_owned(),
             };
             let purpose = if index == 0 { "主体" } else { "同框人物" };
-            let gap = if stage.height.starts_with('约') { "" } else { " " };
+            let scale = if stage.standard_height {
+                "采用标准赤足身高为全身比例基准。".to_owned()
+            } else {
+                let gap = if stage.height.starts_with('约') { "" } else { " " };
+                format!("本画视觉身高倾向{gap}{} 厘米。", stage.height)
+            };
             let negative = stage.negative.as_deref().map(|text| format!("\n本阶段画面限制：{text}")).unwrap_or_default();
             let binding = stage.binding.map(|actor| {
                 let wardrobe = actor.wardrobe_id.as_deref().map(|id| format!("，服装采用已登记款式 {id}")).unwrap_or_default();
                 format!("画面位置：{}；动作：{}{wardrobe}。\n", actor.placement, actor.action)
             }).unwrap_or_default();
             format!(
-                "{purpose}角色阶段：{}（{}）。{reference}\n{binding}标准赤足身高 {} 厘米。\n本画视觉身高倾向{gap}{} 厘米。\n{}{negative}",
-                stage.config.label, stage.id, stage.barefoot_height(), stage.height, stage.text
+                "{purpose}角色阶段：{}（{}）。{reference}\n{binding}标准赤足身高 {} 厘米。\n{scale}\n{}{negative}",
+                stage.config.label, stage.id, stage.barefoot_height(), stage.text
             )
         }).collect::<Vec<_>>();
         let memo = if profiles.is_empty() {

@@ -121,6 +121,7 @@ pub struct SelectedStage<'a> {
     pub text: String,
     pub negative: Option<String>,
     pub height: String,
+    pub standard_height: bool,
     pub binding: Option<&'a CoCharacter>,
     pub school: SchoolContext,
     pub wears_pioneer_scarf: bool,
@@ -160,6 +161,7 @@ impl AgeStage {
         id: &'a str,
         root: &Path,
         scene: Scene,
+        standard_height: bool,
         override_height: Option<NonZeroU16>,
         identity_view: Option<&str>,
         designing: bool,
@@ -172,12 +174,20 @@ impl AgeStage {
             !self.label.trim().is_empty() && !self.label.contains(['\r', '\n']),
             "角色阶段 {id} 须有非空的单行名称。"
         );
-        let default_height = match scene {
-            Scene::Ordinary => &self.ordinary_height,
-            Scene::Children => &self.children_height,
+        let height = if standard_height {
+            ensure!(
+                override_height.is_none_or(|height| height == self.barefoot_height),
+                "正式原画及全阶段同框须采用 {id} 的标准赤足身高。"
+            );
+            self.barefoot_height.to_string()
+        } else {
+            let default_height = match scene {
+                Scene::Ordinary => &self.ordinary_height,
+                Scene::Children => &self.children_height,
+            };
+            let height = default_height.text()?;
+            override_height.map_or(height, |value| format!("约 {value}"))
         };
-        let height = default_height.text()?;
-        let height = override_height.map_or(height, |value| format!("约 {value}"));
         let identity = if designing {
             ensure!(
                 identity_view.is_none(),
@@ -234,6 +244,7 @@ impl AgeStage {
             text,
             negative,
             height,
+            standard_height,
             binding,
             school,
             wears_pioneer_scarf: scarf_template.is_some(),

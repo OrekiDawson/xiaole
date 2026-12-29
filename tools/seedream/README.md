@@ -104,7 +104,7 @@ Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局�
 | 场景及视觉身高 | `--scene`、`--visual-height` | `scene`、`visual_height` | 角色必选 `children` 或 `ordinary`，按所选年龄阶段配置取视觉身高；默认主线分别约140及145～150厘米。显式正整数覆盖仅改变视觉尺度，不改变标准身高或身份。独立素材省略两项。场景由 Agent 按[任务书](../../任务书.md#两种场景同一个小乐)选定。 |
 | 年龄阶段与机位 | `--age-stage`、`--identity-view`、`--stage-context` | `age_stage`、`identity_view`、`stage_contexts` | 选择已配置阶段和正式身份机位，可显式带入校园或宿舍条件。未指定时沿默认小学高年级。 |
 | 同框阶段 | `--co-age-stage`、`--co-character` | `co_age_stages`、`co_characters` | 每位正式角色按阶段绑定各自参考。结构化同框人物可写画面位置、动作、服装和身份机位。 |
-| 创作类型 | `--creation` | `creation` | 角色可选 illustration、pose-reference、wardrobe-reference 和 character-design。初始设计需显式给 design= 参考。独立素材可选 asset、prop-sheet 和 background-plate。省略时按范围组合。 |
+| 创作类型 | `--creation` | `creation` | 角色可选 illustration、pose-reference、wardrobe-reference、character-portrait 和 character-design。正式全身原画选 character-portrait；正式原画、试穿及八阶段同框按标准赤足身高。初始设计需显式给 design= 参考。独立素材可选 asset、prop-sheet 和 background-plate。省略时按范围组合。 |
 | 季节、地点、时段 | `--season`、`--location`、`--time-of-day` | `season`、`location`、`time_of_day` | 四季可选 `spring/summer/autumn/winter`，地点填具体地点，时段可选 `morning/day/evening/night`。季节和时段影响光线，季节也影响环境及服装适宜性，已选衣柜款和本轮明确要求优先。 |
 | 正式服装 | `--wardrobe-id` | `wardrobe_id` | 稳定款式编号直接查[资产清单](../../美术资产清单.json)中标为已制作验收的正式服装参考。[衣柜映射](../image-cli/wardrobe.json)补充正式编号与既有款式图资产号不同的情况。自动核对参考图哈希。单次无编号可显式提交 `wardrobe=`，二者择一；无编号或参考时按任务正文所指复用合规格服装。新服装先登记，用 `wardrobe-reference` 制作。 |
 | 人物活动 | `--activity` 可重复 | `activities` 数组 | `study/toy-play/gymnastics/military-training/military-break/watch-photo/watch-call/watch-pair`。体操用 `pose=` 指定标准示范截图并在正文写明拍位；正式军训与自由休息择一。手表通话与碰一碰使用儿童场景。 |
