@@ -1,4 +1,4 @@
-"""摇木马与旋转木马的结构/比例示意（非定稿美术）。Pillow。"""
+"""摇马与旋转木马的结构/比例示意（非定稿美术）。Pillow。"""
 import json
 from math import cos, pi, sin
 from pathlib import Path
@@ -18,10 +18,10 @@ def font(n):
 
 W, H = 1280, 810
 img = Image.new("RGB", (W, H), C["paper"]); d = ImageDraw.Draw(img)
-d.text((30, 18), "小鲸童 · 摇木马与旋转木马 结构/比例示意（非定稿美术）", fill=C["ink"], font=font(30))
-d.text((30, 60), "左：传统摇木马 rocking-horse（人力重心摇摆）；右：旋转木马 carousel（平台旋转 + 立杆/木马上下）。二者都不是投币摇摇车。", fill=C["sub"], font=font(17))
+d.text((30, 18), "小鲸童 · 摇马与旋转木马 结构/比例示意（非定稿美术）", fill=C["ink"], font=font(30))
+d.text((30, 60), "左：摇马 rocking-horse（人力重心摇摆）；右：旋转木马 carousel（平台旋转 + 立杆/木马上下）。二者都不是投币摇摇车。", fill=C["sub"], font=font(17))
 
-# 左：摇木马，比例 2.2 px/cm，地面 y=640，原点 x=330
+# 左：摇马，比例 2.2 px/cm，地面 y=640，原点 x=330
 s = 2.2; gx = 330; gy = 640
 def P(x, y): return (gx + x * s, gy - y * s)
 def E(x, y, rx, ry, **kw): d.ellipse([P(x-rx, y+ry)[0], P(x-rx, y+ry)[1], P(x+rx, y-ry)[0], P(x+rx, y-ry)[1]], **kw)
@@ -111,6 +111,6 @@ params = {
                  "pole_height_cm": 180, "seat_above_platform_cm": 85, "horses": 6,
                  "rise_cm": 12, "rotation_rpm": [3, 5], "revolution_s": [12, 20],
                  "bob_per_revolution": 1, "drive": "电机经中心轴带动平台；顶棚曲柄/凸轮驱动木马和立杆上下"},
-    "distinction": "摇木马无电机/投币/旋转；旋转木马平台绕中心轴旋转且木马上下；投币摇摇车为固定底座、单车身俯仰、曲柄连杆，不旋转平台。",
+    "distinction": "摇马无电机/投币/旋转；旋转木马平台绕中心轴旋转且木马上下；投币摇摇车为固定底座、单车身俯仰、曲柄连杆，不旋转平台。",
 }
 (ROOT / "params.json").write_text(json.dumps(params, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
