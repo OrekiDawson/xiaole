@@ -27,7 +27,7 @@
           "role": "identity",
           "asset_id": "CH-PROP-ARK-55-01",
           "baseline_id": "HEAD-ARK55-01",
-          "repo_path": "角色原画/小乐全身正式原画.png",
+          "repo_path": "source/角色原画/小乐全身正式原画.png",
           "filename": "小乐全身正式原画.png",
           "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
         },
@@ -66,7 +66,7 @@
           "role": "identity",
           "asset_id": "CH-PROP-ARK-55-01",
           "baseline_id": "HEAD-ARK55-01",
-          "repo_path": "角色原画/小乐全身正式原画.png",
+          "repo_path": "source/角色原画/小乐全身正式原画.png",
           "filename": "小乐全身正式原画.png",
           "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
         },
@@ -100,7 +100,7 @@
           "role": "identity",
           "asset_id": "CH-PROP-ARK-55-01",
           "baseline_id": "HEAD-ARK55-01",
-          "repo_path": "角色原画/小乐全身正式原画.png",
+          "repo_path": "source/角色原画/小乐全身正式原画.png",
           "filename": "小乐全身正式原画.png",
           "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
         },
@@ -137,28 +137,28 @@
   },
   "outputs": [
     {
-      "filename": "背着书包去上学-02.png",
+      "filename": "背着书包去上学.png",
       "bytes": 5450126,
       "sha256": "adb4c94155440d166fa1f5f369ea4fef85a3413b95f0440ad5404afb2813f699",
       "width": 1664,
       "height": 2496
     },
     {
-      "filename": "背着书包去上学-02.webp",
+      "filename": "背着书包去上学.webp",
       "bytes": 347318,
       "sha256": "9759b39c82ecdd01cf4d252ca8189c24c021886ca5dd418eed28b8117f8d5c56",
       "width": 1200,
       "height": 1800
     },
     {
-      "filename": "放学到家放下书包-01.png",
+      "filename": "书包在木凳上歇一歇.png",
       "bytes": 5712605,
       "sha256": "0eeb21e9688af42b48a74c09b71c8b53e9ba1bda35d2b23d56e5d90385eb29b4",
       "width": 1664,
       "height": 2496
     },
     {
-      "filename": "放学到家放下书包-01.webp",
+      "filename": "书包在木凳上歇一歇.webp",
       "bytes": 288624,
       "sha256": "c6c54ec4e5f5fd218d2ddc49dd17fc974ae3485dbe062cda57e6eee38b908e57",
       "width": 1200,

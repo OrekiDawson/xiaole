@@ -67,7 +67,7 @@
     },
     {
       "id": "CT01-WEST-LAKE-BOAT-STORY",
-      "path": "城市旅行/杭州/小船划过西湖.png",
+      "path": "小乐的旅行本/杭州/小船划过西湖.png",
       "bytes": 5707457,
       "sha256": "301c727e60e9a1d74a0c66ef0590de5b667ff22eaa11c569a6ed49a92b44f54c",
       "status": "外湖地域精修候选，笔记本首审完成",
@@ -95,7 +95,7 @@
     {
       "id": "AGE-KG01-BLOCK-STORY",
       "age_stages": ["preschool"],
-      "path": "小乐的过去和未来/幼儿园/学龄前小乐在班里搭积木.png",
+      "path": "小乐的过去和未来/上幼儿园的日子/积木角的小桥.png",
       "bytes": 5591708,
       "sha256": "4264400d900f0cd07ed4f37ca749fd21db2bff3098ea40ebbf461f5746b9ed11",
       "status": "幼儿园绘本故事插画",
@@ -204,7 +204,7 @@
     {
       "id": "T08-HAND-SPUN-TOP-STORY",
       "age_stages": ["primary-upper"],
-      "path": "玩具/小乐在地面玩手捻陀螺.png",
+      "path": "小乐的玩具箱/看它能转多久.png",
       "bytes": 5773729,
       "sha256": "3293b99445ef3a4285c67515acdf32f03b501f78ac2846b73bbd73d7be85fd00",
       "status": "正式插画，同版独立双审通过",
@@ -213,7 +213,7 @@
     },
     {
       "id": "WT083-CUBE-STORY-01",
-      "path": "玩具/转出六面彩虹.png",
+      "path": "小乐的玩具箱/转出六面彩虹.png",
       "bytes": 5719576,
       "sha256": "8b61ac91ae3f792eca38ee2cf3bc81725aa0b902520e040b9411677836d3f60e",
       "status": "正式插画，同版独立双审通过",
@@ -381,7 +381,7 @@
     },
     {
       "id": "D01",
-      "path": "数字娱乐/把泡泡连成一条线.png",
+      "path": "屏幕里的小天地/把泡泡连成一条线.png",
       "bytes": 2123452,
       "sha256": "90acf12bb08f994ce53d3a3de7c48684e6d45e314bd8a9a9b3f975b70da729e7",
       "status": "绘本故事画页",
@@ -389,7 +389,7 @@
     },
     {
       "id": "D02",
-      "path": "数字娱乐/给小猫添一笔.png",
+      "path": "屏幕里的小天地/给小猫添一笔.png",
       "bytes": 5609849,
       "sha256": "50129a6d32bdf9ccdc51d4c010188703b7d75c4444a15f9c7ce6d236355458ba",
       "status": "双审通过的静态候选",
@@ -470,7 +470,7 @@
     },
     {
       "id": "D20",
-      "path": "数字娱乐/树荫下笑一个.png",
+      "path": "屏幕里的小天地/树荫下笑一个.png",
       "bytes": 2326892,
       "sha256": "5948aa29c702e240adbdef4825250d6dc9f161b807d2f8f0a9b909deaa69b60f",
       "status": "故事画页",
@@ -497,7 +497,7 @@
     },
     {
       "id": "MUSIC-CHOIR-STORY-01",
-      "path": "音乐与乐器/抬头看指挥.png",
+      "path": "琴声和歌声/抬头看指挥.png",
       "bytes": 2188140,
       "sha256": "de86e051b913c32bb38ccbb271854130479503699d1b266ccf876a2246a3d2b6",
       "status": "故事画页",
@@ -506,7 +506,7 @@
     },
     {
       "id": "PLAY-CLIMB-NET-STORY-01",
-      "path": "室外游乐园/先把脚踩稳.png",
+      "path": "到户外去玩/先把脚踩稳.png",
       "bytes": 2646444,
       "sha256": "b92bf1192e09be203f2d477ffecac569f350ba756aa4d705840aa44d9d734cb0",
       "status": "故事画页",
@@ -551,7 +551,7 @@
     },
     {
       "id": "D19",
-      "path": "数字娱乐/把树影拍下来.png",
+      "path": "屏幕里的小天地/把树影拍下来.png",
       "bytes": 2617126,
       "sha256": "4b79097da7b8db315de773c07f4b97fc5747296471330cf30e45583fea7286b5",
       "status": "双审通过的静态候选",
@@ -695,7 +695,7 @@
     },
     {
       "id": "L01-STRETCH-02",
-      "path": "童年生活/小乐在床上伸懒腰-02.png",
+      "path": "小乐的一天/被窝里伸个懒腰.png",
       "bytes": 2657743,
       "sha256": "495f18c1b95ecda45a96f41ed144ae2529feec14604410c6161a123e07871603",
       "status": "固定卧室精修首审通过，待独立复审",
@@ -704,7 +704,7 @@
     },
     {
       "id": "L01-STRETCH-02-PREVIEW",
-      "path": "童年生活/小乐在床上伸懒腰-02.webp",
+      "path": "小乐的一天/被窝里伸个懒腰.webp",
       "bytes": 351406,
       "sha256": "9470ad9e1b383650d87aa0095b27d33ee4c48ef5bf75302feab74fa8e2efd8d1",
       "status": "对应高清图的浏览预览",
@@ -713,7 +713,7 @@
     },
     {
       "id": "L01-BRUSH-04",
-      "path": "童年生活/小乐在洗面盆前刷牙-04.png",
+      "path": "小乐的一天/早起先刷牙.png",
       "bytes": 5119069,
       "sha256": "914975ce444b8cd3d2814630df4eb7126d4200e41cfeae5d047a77b3aa9bbf0f",
       "status": "双审通过的静态候选",
@@ -722,7 +722,7 @@
     },
     {
       "id": "L01-BRUSH-04-PREVIEW",
-      "path": "童年生活/小乐在洗面盆前刷牙-04.webp",
+      "path": "小乐的一天/早起先刷牙.webp",
       "bytes": 368990,
       "sha256": "dfae6841219b6d53b2e8c741ce86eeed0951c284e85a9441758fedd38fd8c1d0",
       "status": "对应高清图的浏览预览",
@@ -731,7 +731,7 @@
     },
     {
       "id": "L01-TOWEL-01",
-      "path": "童年生活/小乐用毛巾擦脸-01.png",
+      "path": "小乐的一天/小毛巾擦擦脸.png",
       "bytes": 5843055,
       "sha256": "be2de3230012fa769e71896515dae00e17ec78d3621e6b24defad94df9c56c43",
       "status": "双审通过的静态候选",
@@ -740,7 +740,7 @@
     },
     {
       "id": "L01-TOWEL-01-PREVIEW",
-      "path": "童年生活/小乐用毛巾擦脸-01.webp",
+      "path": "小乐的一天/小毛巾擦擦脸.webp",
       "bytes": 397720,
       "sha256": "e77c96895b42e003a914f2399cddd4405c8110a3a888bf2509541db14b0476a3",
       "status": "对应高清图的浏览预览",
@@ -749,7 +749,7 @@
     },
     {
       "id": "L01-COMB-03",
-      "path": "童年生活/小乐把头发梳顺-03.png",
+      "path": "小乐的一天/把翘起来的头发梳顺.png",
       "bytes": 5283825,
       "sha256": "9368fea15a19c37dcfb0e19ec5fef8c55565ffbcb92633c10d97bd36f319f2bf",
       "status": "双审通过的静态候选",
@@ -758,7 +758,7 @@
     },
     {
       "id": "L01-COMB-03-PREVIEW",
-      "path": "童年生活/小乐把头发梳顺-03.webp",
+      "path": "小乐的一天/把翘起来的头发梳顺.webp",
       "bytes": 393718,
       "sha256": "a9b6c568d19951f188be9ae41b65a4a9b741e3b600a5b4e99bf183507cb622da",
       "status": "对应高清图的浏览预览",
@@ -767,7 +767,7 @@
     },
     {
       "id": "L01-ZIP-01",
-      "path": "童年生活/小乐拉好校服拉链-01.png",
+      "path": "小乐的一天/拉好拉链，准备出门.png",
       "bytes": 5455205,
       "sha256": "9f9890ff3a22f8a6a113419c8f957c97edc01eb2856f9bad8bf49b2661e1d443",
       "status": "双审通过的静态候选",
@@ -776,7 +776,7 @@
     },
     {
       "id": "L01-ZIP-01-PREVIEW",
-      "path": "童年生活/小乐拉好校服拉链-01.webp",
+      "path": "小乐的一天/拉好拉链，准备出门.webp",
       "bytes": 304940,
       "sha256": "ff377743c6a3457663ee2a85b6a391281f41b313a6984bd685b6dfb83de02306",
       "status": "对应高清图的浏览预览",
@@ -785,7 +785,7 @@
     },
     {
       "id": "L01-LACE-02",
-      "path": "童年生活/小乐坐在玄关系鞋带-02.png",
+      "path": "小乐的一天/出门前系好鞋带.png",
       "bytes": 5516211,
       "sha256": "952795672d96846b959bf8d95c841318656fea31e32772756f195c399666fc55",
       "status": "双审通过的静态候选",
@@ -794,7 +794,7 @@
     },
     {
       "id": "L01-LACE-02-PREVIEW",
-      "path": "童年生活/小乐坐在玄关系鞋带-02.webp",
+      "path": "小乐的一天/出门前系好鞋带.webp",
       "bytes": 463658,
       "sha256": "b099b7005f51442acc2d631400aaaf1e60cff529bcb578fc4389c8a95eebfa39",
       "status": "对应高清图的浏览预览",
@@ -803,7 +803,7 @@
     },
     {
       "id": "L01-CONTACT-SHEET-02",
-      "path": "童年生活/小乐的早晨-六幅姿势校样-02.png",
+      "path": "source/童年生活/晨起洗漱与穿戴/小乐的早晨-六幅姿势校样-02.png",
       "bytes": 2366918,
       "sha256": "991698e0bef15fdd1468d2e8e31e5beef3885ac20668b3a0c06d5a0a19b27f8b",
       "status": "双审通过的姿势校样",
@@ -812,7 +812,7 @@
     },
     {
       "id": "L01-CONTACT-SHEET-02-PREVIEW",
-      "path": "童年生活/小乐的早晨-六幅姿势校样-02.webp",
+      "path": "source/童年生活/晨起洗漱与穿戴/小乐的早晨-六幅姿势校样-02.webp",
       "bytes": 236678,
       "sha256": "73f457c1a5cde7722876c02cc961d13efaf45c3972ca45b2f37c2ffe451c3d4e",
       "status": "对应高清图的浏览预览",
@@ -857,7 +857,7 @@
     },
     {
       "id": "M10-KEYBOARD-03",
-      "path": "音乐与乐器/音乐教室练电子琴-03.png",
+      "path": "琴声和歌声/教室窗边的电子琴.png",
       "bytes": 5672038,
       "sha256": "926024540a72c84f922249f633a9fdca47a64935741a8a6ef7d951c199f5c810",
       "status": "双审通过的静态候选",
@@ -866,7 +866,7 @@
     },
     {
       "id": "M10-KEYBOARD-PREVIEW-03",
-      "path": "音乐与乐器/音乐教室练电子琴-03.webp",
+      "path": "琴声和歌声/教室窗边的电子琴.webp",
       "bytes": 583838,
       "sha256": "a587f2e23a25475caf9e25955b940dcfa275d74b93066431724a896af51cd990",
       "status": "对应高清候选的浏览预览",
@@ -875,7 +875,7 @@
     },
     {
       "id": "M10-PIANO-03",
-      "path": "音乐与乐器/家里练立式钢琴-03.png",
+      "path": "琴声和歌声/琴声响到窗边.png",
       "bytes": 5563945,
       "sha256": "acaf3229f2e0b488fbec5e71d5c6042df2a9f3117988ddf63ec4524429445ad2",
       "status": "双审通过的静态候选",
@@ -884,7 +884,7 @@
     },
     {
       "id": "M10-PIANO-PREVIEW-03",
-      "path": "音乐与乐器/家里练立式钢琴-03.webp",
+      "path": "琴声和歌声/琴声响到窗边.webp",
       "bytes": 534456,
       "sha256": "ab5f27905ad8b8cd6dd98c9b0e9ea609e6530269160703a9caed7e601fc54d1b",
       "status": "对应高清候选的浏览预览",
@@ -938,7 +938,7 @@
     },
     {
       "id": "S20-PIONEERS-BOOKS-03",
-      "path": "学习与校园/一起整理班级图书-03.png",
+      "path": "小乐的小书桌/一起整理班级图书.png",
       "bytes": 5366159,
       "sha256": "0e9321f1998e7fb20ee33e3adf0c0b094ef968ae4b9f9e7db60f4178e05c20d1",
       "status": "双审通过的静态候选",
@@ -947,7 +947,7 @@
     },
     {
       "id": "S20-PIONEERS-BOOKS-03-PREVIEW",
-      "path": "学习与校园/一起整理班级图书-03.webp",
+      "path": "小乐的小书桌/一起整理班级图书.webp",
       "bytes": 113202,
       "sha256": "13dee6623f88ac41d402979ef51e3c8619354c92cd1f9afbd56734f927c6f7e6",
       "status": "对应高清候选的浏览预览",
@@ -956,7 +956,7 @@
     },
     {
       "id": "S19-SIBAI-02",
-      "path": "学习与校园/做眼保健操-按揉四白穴-02.png",
+      "path": "小乐的小书桌/闭上眼，揉揉脸颊.png",
       "bytes": 2155598,
       "sha256": "f0e28ebe5f09d18d92422aefa3ad83724780f047b6febd6aa4ba950bdf3c3936",
       "status": "双审通过的静态候选",
@@ -965,7 +965,7 @@
     },
     {
       "id": "S19-SIBAI-PREVIEW-02",
-      "path": "学习与校园/做眼保健操-按揉四白穴-02.webp",
+      "path": "小乐的小书桌/闭上眼，揉揉脸颊.webp",
       "bytes": 165748,
       "sha256": "34bef77e7c439c5323a50665feed8456eef5861bf4a48ffd58778fcc52b2245d",
       "status": "对应高清候选的浏览预览",
@@ -974,7 +974,7 @@
     },
     {
       "id": "S19-EARLOBES-01",
-      "path": "学习与校园/做眼保健操-揉捏耳垂-01.png",
+      "path": "小乐的小书桌/闭着眼揉揉耳垂.png",
       "bytes": 2135896,
       "sha256": "e2a7bb964bae22e0926d1ef18912d13602a3fc4ddc5dbafe04eef2db5e4c4ce9",
       "status": "双审通过的静态候选",
@@ -983,7 +983,7 @@
     },
     {
       "id": "S19-EARLOBES-PREVIEW-01",
-      "path": "学习与校园/做眼保健操-揉捏耳垂-01.webp",
+      "path": "小乐的小书桌/闭着眼揉揉耳垂.webp",
       "bytes": 175720,
       "sha256": "5d1ee3ec20415517f9695f9372fead9803c731e4a2f58fb1d63c12411d27b01b",
       "status": "对应高清候选的浏览预览",
@@ -992,7 +992,7 @@
     },
     {
       "id": "S19-HAND-POSITIONS-02",
-      "path": "学习与校园/眼保健操手位对照-02.webp",
+      "path": "source/学习与校园/眼保健操/眼保健操手位对照-02.webp",
       "bytes": 115622,
       "sha256": "cc4e8795f9f2dadb11b04f80bab4d130b9781d1acdbd8f20f3c5900612c0fadf",
       "status": "双审通过的手位对照",
@@ -1001,7 +1001,7 @@
     },
     {
       "id": "S18-RECESS-CLOUDS-03",
-      "path": "学习与校园/课间一起看云-03.png",
+      "path": "小乐的小书桌/课间一起看云.png",
       "bytes": 5658585,
       "sha256": "659037ba0e022fdcf3992ad77b80b67d5b89357818e0d9066d2adf8473a2cbe4",
       "status": "双审通过的静态候选",
@@ -1010,7 +1010,7 @@
     },
     {
       "id": "S18-RECESS-CLOUDS-PREVIEW-03",
-      "path": "学习与校园/课间一起看云-03.webp",
+      "path": "小乐的小书桌/课间一起看云.webp",
       "bytes": 129880,
       "sha256": "f7f718ad3ad4eb646db7f081d4ff53e70f492c4fea433b25dbd864e6a59ecc0a",
       "status": "对应高清候选的浏览预览",
@@ -1019,7 +1019,7 @@
     },
     {
       "id": "S18-PE-JUMP-ROPE-01",
-      "path": "学习与校园/体育课单人跳绳-01.png",
+      "path": "小乐的小书桌/跳绳飞过脚尖.png",
       "bytes": 6019068,
       "sha256": "8617e621feaf3215fb2f755bb7ad348b4232add37c504fa865b3a0889cfb5ecf",
       "status": "双审通过的静态候选",
@@ -1028,7 +1028,7 @@
     },
     {
       "id": "S18-PE-JUMP-ROPE-PREVIEW-01",
-      "path": "学习与校园/体育课单人跳绳-01.webp",
+      "path": "小乐的小书桌/跳绳飞过脚尖.webp",
       "bytes": 113784,
       "sha256": "8e697b9eb94b9964171cf2fed6b743e115096d2c5cd2693461e0147d2bd29e51",
       "status": "对应高清候选的浏览预览",
@@ -1037,7 +1037,7 @@
     },
     {
       "id": "S17-LISTEN-01",
-      "path": "学习与校园/数学课上听讲-01.png",
+      "path": "小乐的小书桌/听老师讲三角形.png",
       "bytes": 5202151,
       "sha256": "18fad62a80c8781d842a66f569980ce3f1b3f08e3b2057797227369ad60e9352",
       "status": "三十座双人同桌背景修订待独立复审",
@@ -1046,7 +1046,7 @@
     },
     {
       "id": "S17-LISTEN-PREVIEW-01",
-      "path": "学习与校园/数学课上听讲-01.webp",
+      "path": "小乐的小书桌/听老师讲三角形.webp",
       "bytes": 105938,
       "sha256": "2f11a0255065307fbc0f2f1480b7a0dfca952636eb4b6520ad8209c8fb1ba4f1",
       "status": "三十座同桌修订候选的浏览预览",
@@ -1055,7 +1055,7 @@
     },
     {
       "id": "S17-RAISE-HAND-01",
-      "path": "学习与校园/举手等老师点名-01.png",
+      "path": "小乐的小书桌/举手等老师点名.png",
       "bytes": 2213368,
       "sha256": "a4e39c09f610eb18b29ae2fc856331ce012f46e6ccff924e6fe41ed4ce944dad",
       "status": "三十座双人同桌背景修订待独立复审",
@@ -1064,7 +1064,7 @@
     },
     {
       "id": "S17-RAISE-HAND-PREVIEW-01",
-      "path": "学习与校园/举手等老师点名-01.webp",
+      "path": "小乐的小书桌/举手等老师点名.webp",
       "bytes": 107548,
       "sha256": "635c8059a1cfd408f2b9bbabca83748fde77cb3fc06e46fadb513c9e4b6f5aa4",
       "status": "三十座同桌修订候选的浏览预览",
@@ -1073,7 +1073,7 @@
     },
     {
       "id": "S02-TRIANGLE-STUDY-01",
-      "path": "学习与校园/课桌前算三角形面积-01.png",
+      "path": "小乐的小书桌/在本子上算三角形.png",
       "bytes": 5065991,
       "sha256": "9588e5a5066212a7acc0f2f247ebe905a0a76322532e5c431ada6ec2a0863661",
       "status": "计算画页同版双审通过",
@@ -1082,7 +1082,7 @@
     },
     {
       "id": "S02-TRIANGLE-STUDY-PREVIEW-01",
-      "path": "学习与校园/课桌前算三角形面积-01.webp",
+      "path": "小乐的小书桌/在本子上算三角形.webp",
       "bytes": 266334,
       "sha256": "9b55882ed1beb5f3ed44db5a6eb5befd7517e7a6a0f20b79f523636ddae83707",
       "status": "对应双审画页的浏览预览",
@@ -1091,7 +1091,7 @@
     },
     {
       "id": "S02-RULER-DETAIL-01",
-      "path": "学习与校园/沿着三角尺画底边-01.png",
+      "path": "小乐的小书桌/沿着三角尺画底边.png",
       "bytes": 5204969,
       "sha256": "5305a86308a0a41895090c3606e2145da24946ff199f155b9fd0461627d9f264",
       "status": "作图近景同版双审通过",
@@ -1100,7 +1100,7 @@
     },
     {
       "id": "S02-RULER-DETAIL-PREVIEW-01",
-      "path": "学习与校园/沿着三角尺画底边-01.webp",
+      "path": "小乐的小书桌/沿着三角尺画底边.webp",
       "bytes": 221762,
       "sha256": "c0b8f2fd9e1b08251c64f9f2c66793cfb6d1e7e2c2774fef3e01ab86e0ad55c3",
       "status": "对应双审画页的浏览预览",
@@ -1118,7 +1118,7 @@
     },
     {
       "id": "S17-BOARDWORK-02",
-      "path": "学习与校园/黑板前解三角形面积-02.png",
+      "path": "小乐的小书桌/先指给大家看这个八.png",
       "bytes": 2103321,
       "sha256": "7d2088d397044fc4f6f4cb961c5f5c5afc06bc0abc2d86552aa6714ca85d1190",
       "status": "双审通过的静态候选",
@@ -1127,7 +1127,7 @@
     },
     {
       "id": "S17-BOARDWORK-PREVIEW-02",
-      "path": "学习与校园/黑板前解三角形面积-02.webp",
+      "path": "小乐的小书桌/先指给大家看这个八.webp",
       "bytes": 99530,
       "sha256": "3a2b274b5506d84ce059ff41912162f7de5fbdb1099db1bd2d7a5841cb0e25c4",
       "status": "对应高清候选的浏览预览",
@@ -1145,7 +1145,7 @@
     },
     {
       "id": "SCHOOL-COMMUTE-02",
-      "path": "学习与校园/背着书包去上学-02.png",
+      "path": "小乐的小书桌/背着书包去上学.png",
       "bytes": 5450126,
       "sha256": "adb4c94155440d166fa1f5f369ea4fef85a3413b95f0440ad5404afb2813f699",
       "status": "双审通过的静态候选",
@@ -1154,7 +1154,7 @@
     },
     {
       "id": "SCHOOL-COMMUTE-PREVIEW-02",
-      "path": "学习与校园/背着书包去上学-02.webp",
+      "path": "小乐的小书桌/背着书包去上学.webp",
       "bytes": 347318,
       "sha256": "9759b39c82ecdd01cf4d252ca8189c24c021886ca5dd418eed28b8117f8d5c56",
       "status": "对应高清候选的浏览预览",
@@ -1163,7 +1163,7 @@
     },
     {
       "id": "SCHOOL-COMMUTE-HOME-01",
-      "path": "学习与校园/放学到家放下书包-01.png",
+      "path": "小乐的小书桌/书包在木凳上歇一歇.png",
       "bytes": 5712605,
       "sha256": "0eeb21e9688af42b48a74c09b71c8b53e9ba1bda35d2b23d56e5d90385eb29b4",
       "status": "双审通过的静态候选",
@@ -1172,7 +1172,7 @@
     },
     {
       "id": "SCHOOL-COMMUTE-HOME-PREVIEW-01",
-      "path": "学习与校园/放学到家放下书包-01.webp",
+      "path": "小乐的小书桌/书包在木凳上歇一歇.webp",
       "bytes": 288624,
       "sha256": "c6c54ec4e5f5fd218d2ddc49dd17fc974ae3485dbe062cda57e6eee38b908e57",
       "status": "对应高清候选的浏览预览",
@@ -1181,7 +1181,7 @@
     },
     {
       "id": "SCHOOL-COMMUTE-BACKPACK-01",
-      "path": "学习与校园/藏蓝双肩书包参考-01.png",
+      "path": "source/学习与校园/上学与放学回家/藏蓝双肩书包参考-01.png",
       "bytes": 5730197,
       "sha256": "857c5e36b903fe5db84a7e3dce3904670425b8f47ae58a869643420397a3270a",
       "status": "双审通过的静态候选",
@@ -1190,7 +1190,7 @@
     },
     {
       "id": "SCHOOL-COMMUTE-BACKPACK-PREVIEW-01",
-      "path": "学习与校园/藏蓝双肩书包参考-01.webp",
+      "path": "source/学习与校园/上学与放学回家/藏蓝双肩书包参考-01.webp",
       "bytes": 340704,
       "sha256": "608bfff0e0b71fd3705a474c6eb2cf6c2a8193603f91e72cbf86d8e56793a966",
       "status": "对应高清候选的浏览预览",
@@ -1199,7 +1199,7 @@
     },
     {
       "id": "FC01-MOLLYFANTASY-ENTRANCE-02",
-      "path": "同人创作/莫莉幻想/游艺区/莫莉幻想门口留影-02.png",
+      "path": "小乐的跨世界奇遇/莫莉幻想/树冠招牌下/在树冠招牌下挥挥手.png",
       "bytes": 5994612,
       "sha256": "5ca724582e541a60c1534ea02f087e5ece1db72ce83d554e70ea5cac94407582",
       "status": "原版中文副标复原，同版独立双审通过",
@@ -1208,7 +1208,7 @@
     },
     {
       "id": "FC06-FANPEKKA-ENTRANCE-02",
-      "path": "同人创作/幻贝家/幻贝家门口留影-02.png",
+      "path": "小乐的跨世界奇遇/幻贝家/蓝色门廊下的礼物盒.png",
       "bytes": 6345407,
       "sha256": "0372cfaab48c6750054d6751130d2bfc01304be446af49abd44181158723b39b",
       "status": "双审通过的非官方同人静态候选",
@@ -1217,7 +1217,7 @@
     },
     {
       "id": "FC07-FANPEKKA-BALL-PIT-02",
-      "path": "同人创作/幻贝家/幻贝家海洋球池-02.png",
+      "path": "小乐的跨世界奇遇/幻贝家/捧起一颗蓝色小球.png",
       "bytes": 5236504,
       "sha256": "cbcedb18129be85425aa4edfdf2d8c40c14009a5e70f6bb2c83d023fd81e525a",
       "status": "双审通过的非官方同人静态候选",
@@ -1226,7 +1226,7 @@
     },
     {
       "id": "FC08-FANPEKKA-SHIP-SLIDE-02",
-      "path": "同人创作/幻贝家/幻贝家船形组合滑梯-02.png",
+      "path": "小乐的跨世界奇遇/幻贝家/顺着蓝滑道滑下来.png",
       "bytes": 6319933,
       "sha256": "f435535bb277dfbe34726df9e5ada96a3b1a10b596c34fb4901e6db923c1cf0a",
       "status": "双审通过的非官方同人静态候选",
@@ -1244,7 +1244,7 @@
     },
     {
       "id": "SCHOOL-CRAFT-CUT-03",
-      "path": "学习与校园/窗边手工课-剪纸叶-03.png",
+      "path": "小乐的小书桌/剪出一片绿叶.png",
       "bytes": 5911919,
       "sha256": "7c33fe3b7f04dcded9883708092dcb4a203166880a62a997282a3beeb80ebe5c",
       "status": "双审通过的静态原画候选",
@@ -1253,7 +1253,7 @@
     },
     {
       "id": "SCHOOL-CRAFT-UNFOLD-02",
-      "path": "学习与校园/窗边手工课-展开叶样-02.png",
+      "path": "小乐的小书桌/把绿叶轻轻展开.png",
       "bytes": 5928401,
       "sha256": "e3e0dbeebc00e075eddd07256026bf3d9597433617ba7265219175053843b569",
       "status": "双审通过的静态原画候选",
@@ -1262,7 +1262,7 @@
     },
     {
       "id": "SCHOOL-CRAFT-ASSEMBLY-02",
-      "path": "学习与校园/窗边手工课-插装纸树-02.png",
+      "path": "小乐的小书桌/让纸树站起来.png",
       "bytes": 5901174,
       "sha256": "cc635e1092f25ce7dd181fe104e7264df1145f24d1f67316ee7a8765251c43e5",
       "status": "双审通过的静态原画候选",
@@ -1271,7 +1271,7 @@
     },
     {
       "id": "STUDY-CODING-PAPER-PLANE-01",
-      "path": "学习与校园/纸飞机再飞一格-01.png",
+      "path": "小乐的小书桌/纸飞机再飞一格.png",
       "bytes": 5374803,
       "sha256": "b56bacb52c68b025970743a26065cb0dfe08dfc64b89e0c0837746662e51bc1e",
       "status": "双审通过的静态原画候选",
@@ -1280,7 +1280,7 @@
     },
     {
       "id": "STUDY-CODING-PAPER-PLANE-PREVIEW-01",
-      "path": "学习与校园/纸飞机再飞一格-01.webp",
+      "path": "小乐的小书桌/纸飞机再飞一格.webp",
       "bytes": 250804,
       "sha256": "6a87505bf672edd1a252d1581b891d2f918bc2fea06bde3836d3384070c3424a",
       "status": "对应高清候选的浏览预览",
@@ -1325,7 +1325,7 @@
     },
     {
       "id": "SCHOOL-CRAFT-DISPLAY-02",
-      "path": "学习与校园/窗边手工课-展示纸树-02.png",
+      "path": "小乐的小书桌/看，我的小树.png",
       "bytes": 5838700,
       "sha256": "b462714d9475351001091e56d79259c78cfdcaec6b111fec09da15f592b10465",
       "status": "双审通过的静态原画候选",
@@ -1334,7 +1334,7 @@
     },
     {
       "id": "SCHOOL-CRAFT-POSES-01",
-      "path": "学习与校园/窗边手工课-关键姿势校样-01.webp",
+      "path": "source/学习与校园/折剪纸和手工模型/窗边手工课-关键姿势校样-01.webp",
       "bytes": 346364,
       "sha256": "75575bf1d1557eafe218b8df0bac8f14533af01c10f54f5576cce8ad47fc173e",
       "status": "双审通过的参考校样",
@@ -1343,7 +1343,7 @@
     },
     {
       "id": "SCHOOL-CRAFT-PROPS-01",
-      "path": "学习与校园/窗边手工课-纸叶与纸树成品参考-01.webp",
+      "path": "source/学习与校园/折剪纸和手工模型/窗边手工课-纸叶与纸树成品参考-01.webp",
       "bytes": 105166,
       "sha256": "1e9a8878d1965e6589305158dffc2af233216b21ea6e53d9cbc9047220f88e7e",
       "status": "双审通过的参考校样",
@@ -1352,7 +1352,7 @@
     },
     {
       "id": "S15-TABLET-VIDEO-01",
-      "path": "学习与校园/观看叶脉科普-01.png",
+      "path": "小乐的小书桌/屏幕里的叶脉也有岔路.png",
       "bytes": 5089445,
       "sha256": "1e65ad2220b3eb05065673a91ab9125686f5f4a3dbe9c7fa220c259d4f4b51d9",
       "status": "双审通过的静态原画候选",
@@ -1361,7 +1361,7 @@
     },
     {
       "id": "S15-TABLET-DICTIONARY-01",
-      "path": "学习与校园/用电子词典查叶脉-01.png",
+      "path": "小乐的小书桌/叶脉用英语怎么说.png",
       "bytes": 5089600,
       "sha256": "dd4f7398b21faeb8907ca9531b1573fcd03117ada50e0b530f2b5dfeb18a239b",
       "status": "双审通过的静态原画候选",
@@ -1370,7 +1370,7 @@
     },
     {
       "id": "S15-TABLET-ONLINE-01",
-      "path": "学习与校园/线上课举手观察叶脉-01.png",
+      "path": "小乐的小书桌/我想说说这片叶子.png",
       "bytes": 2167961,
       "sha256": "b18df198858427b3927f7041951a632bffc229d6ac125118b39693cee603e8ce",
       "status": "双审通过的静态原画候选",
@@ -1478,7 +1478,7 @@
     },
     {
       "id": "SCHOOL-ART-DRAW-01",
-      "path": "学习与校园/窗边的盆栽-彩铅写生-01.png",
+      "path": "小乐的小书桌/给叶子涂上绿颜色.png",
       "bytes": 6165239,
       "sha256": "e06f5eba084d7f9357ac8323e5ec344bbce1e506b19666dcf93f44a22d483a61",
       "status": "双审通过的静态原画候选",
@@ -1487,7 +1487,7 @@
     },
     {
       "id": "SCHOOL-ART-VIEW-02",
-      "path": "学习与校园/窗边的盆栽-停笔看画-02.png",
+      "path": "小乐的小书桌/画完了，再看一眼.png",
       "bytes": 5449244,
       "sha256": "2241aaca21ba86c6e1bcfc7d721999d11b3662c4163b3b741977e38a240e71e6",
       "status": "双审通过的静态原画候选",
@@ -1496,7 +1496,7 @@
     },
     {
       "id": "SCHOOL-ART-DETAIL-01",
-      "path": "学习与校园/窗边的盆栽-姿势与画具校样-01.webp",
+      "path": "source/学习与校园/学校绘画课/窗边的盆栽-姿势与画具校样-01.webp",
       "bytes": 2558432,
       "sha256": "efe869478cb3662619d6a9b4eb8966f55b1dea2839100c98986bb25daf951571",
       "status": "双审核对的局部校样",
@@ -1505,7 +1505,7 @@
     },
     {
       "id": "SCHOOL-GLOBE-SCENE-02",
-      "path": "学习与校园/地球仪的两面-02.png",
+      "path": "小乐的小书桌/地球仪上，一边亮一边暗.png",
       "bytes": 5097314,
       "sha256": "4800de1f606645a60a26193f0900b7e126334c8b32ebad00a5b24fe334d3c1b6",
       "status": "双审通过的现行纯蓝版本",
@@ -1514,16 +1514,16 @@
     },
     {
       "id": "SCHOOL-GLOBE-POINT-02",
-      "path": "学习与校园/地球仪指示姿势-02.webp",
+      "path": "source/学习与校园/地球仪观察/地球仪指示姿势-02.webp",
       "bytes": 92226,
       "sha256": "053bd8235cce16f42f7fdc610af746d18acff50f828809a3470aec805d653308",
       "status": "双审通过的现行纯蓝版本",
-      "source": "学习与校园/地球仪的两面-02.png",
+      "source": "小乐的小书桌/地球仪上，一边亮一边暗.png",
       "note": "左侧指尖、右侧实验光源、支架与底座的同版局部。"
     },
     {
       "id": "SCHOOL-GLOBE-PROP-02",
-      "path": "学习与校园/桌面地球仪-02.png",
+      "path": "source/学习与校园/地球仪观察/桌面地球仪-02.png",
       "bytes": 575116,
       "sha256": "32a45e10ca1b9d04ed4185766f4158d7b59c7dd42ec74e02986f608276df267d",
       "status": "双审通过的现行纯蓝版本",
@@ -1532,7 +1532,7 @@
     },
     {
       "id": "SCHOOL-GLOBE-SCENE-01",
-      "path": "学习与校园/地球仪的两面-01.png",
+      "path": "source/学习与校园/地球仪观察/地球仪的两面-01.png",
       "bytes": 5158227,
       "sha256": "763162c016d149067571b8781801b5192a605cf1a27c8666489fc931889c0327",
       "status": "原始候选已双审，由纯蓝 02 接续",
@@ -1541,16 +1541,16 @@
     },
     {
       "id": "SCHOOL-GLOBE-POINT-01",
-      "path": "学习与校园/地球仪指示姿势-01.webp",
+      "path": "source/学习与校园/地球仪观察/地球仪指示姿势-01.webp",
       "bytes": 506962,
       "sha256": "ec8761b13169ccc91293416e5c298fae543ca8118299392a7f3e311062db8c11",
       "status": "01 版指示姿势校样，由纯蓝 02 接续",
-      "source": "学习与校园/地球仪的两面-01.png",
+      "source": "source/学习与校园/地球仪观察/地球仪的两面-01.png",
       "note": "由画幅原像素裁切，指尖接球面，另一手扶支架。"
     },
     {
       "id": "SCHOOL-GLOBE-PROP-01",
-      "path": "学习与校园/桌面地球仪-01.png",
+      "path": "source/学习与校园/地球仪观察/桌面地球仪-01.png",
       "bytes": 685205,
       "sha256": "f53e9ce4dff2133745ae3a154d08d55ff02806b3cb55bfdb02991d0b2cbb33f8",
       "status": "原始透明道具已双审，由纯蓝 02 接续",
@@ -1622,7 +1622,7 @@
     },
     {
       "id": "SCHOOL-MICROSCOPE-02",
-      "path": "学习与校园/课桌前用显微镜-02.png",
+      "path": "小乐的小书桌/课桌前凑近目镜.png",
       "bytes": 5652700,
       "sha256": "409f66c651ffaba5fb8725fb260cd0e7e17a62148dffdc925914e6b127ef797a",
       "status": "S08 原初候选，修订对照",
@@ -1631,16 +1631,16 @@
     },
     {
       "id": "SCHOOL-MICROSCOPE-CONTACT-02",
-      "path": "学习与校园/显微镜观察与调焦接触-02.webp",
+      "path": "source/学习与校园/显微镜观察/显微镜观察与调焦接触-02.webp",
       "bytes": 149266,
       "sha256": "c2d7489f5835658be5a730781f4a0f15cf47f44fb0bd21f1f54670adc9fed5de",
       "status": "S08 原初候选，修订对照",
-      "source": "学习与校园/课桌前用显微镜-02.png",
+      "source": "小乐的小书桌/课桌前凑近目镜.png",
       "note": "由候选 02 原像素范围裁切的操作姿势校样，核对观察视线、调焦、扶镜与物镜对装片的位置。"
     },
     {
       "id": "SCHOOL-MICROSCOPE-04",
-      "path": "学习与校园/科学教室观察植物装片-04.png",
+      "path": "小乐的小书桌/凑近看看叶子里的秘密.png",
       "bytes": 2250493,
       "sha256": "7209417b803ee161475cb7df211febb67c10b6cf2221cbd6c811dd61f1624683",
       "status": "双审通过的静态原画候选",
@@ -1649,16 +1649,16 @@
     },
     {
       "id": "SCHOOL-MICROSCOPE-CONTACT-04",
-      "path": "学习与校园/科学教室显微镜视线与接触-04.webp",
+      "path": "source/学习与校园/显微镜观察/科学教室显微镜视线与接触-04.webp",
       "bytes": 307848,
       "sha256": "032cad67b7f0c44a6f345995ac70e1a21106a47708052a20085547592e63b7dc",
       "status": "双审核对的局部校样",
-      "source": "学习与校园/科学教室观察植物装片-04.png",
+      "source": "小乐的小书桌/凑近看看叶子里的秘密.png",
       "note": "来自候选 04 的原像素无损裁切，用于核对显微观察、调焦与扶镜。"
     },
     {
       "id": "SCENE-STUDY-HOMEWORK-01",
-      "path": "学习与校园/书桌作业-02.png",
+      "path": "小乐的小书桌/阳光落在作业本上.png",
       "bytes": 5282425,
       "sha256": "385a061e1bcbc86c3c14b59d04bfaefe7f94e616790e7ff77d8f5b53000c6738",
       "status": "局部精修已实看",
@@ -1667,7 +1667,7 @@
     },
     {
       "id": "POSE-STUDY-NOTES-01",
-      "path": "学习与校园/在家认真写作业-01.png",
+      "path": "小乐的小书桌/在家认真写作业.png",
       "bytes": 2761911,
       "sha256": "378206bab71511998a60d099d78ce5846f2dcef3831962b8909e627ecc315ae7",
       "status": "局部精修已实看",
@@ -1676,7 +1676,7 @@
     },
     {
       "id": "POSE-STUDY-CORRECTION-01",
-      "path": "学习与校园/擦改订正-01.png",
+      "path": "创作归档/学习与校园/书桌作业与订正/擦改订正-01.png",
       "bytes": 2767076,
       "sha256": "2ce9e70423aa7d935dda1bc188f268a17772c8f383d1d7fda6dfe02da6ceb023",
       "status": "静态制作已实看",
@@ -1685,16 +1685,16 @@
     },
     {
       "id": "POSE-STUDY-CORRECTION-02",
-      "path": "学习与校园/擦改订正-02.png",
+      "path": "创作归档/学习与校园/书桌作业与订正/擦改订正-02.png",
       "bytes": 2754938,
       "sha256": "00b89d6f3c73356caadf7c7981c700bf5801d5f8aa2a14a35114c41c16b3da70",
       "status": "局部精修已双审",
-      "source": "学习与校园/擦改订正-01.png",
+      "source": "创作归档/学习与校园/书桌作业与订正/擦改订正-01.png",
       "note": "右手用橡皮订正草稿，左手压纸。两个红勾和右页短划与小乐所读作业内容同向。"
     },
     {
       "id": "STUDY-READING-TEXTBOOK-02",
-      "path": "童年生活/窗边默读课文-02.png",
+      "path": "小乐的一天/窗边读到下一行.png",
       "bytes": 5970859,
       "sha256": "b7da9f0ebd53f9b627ad466a2397a64f12dc68ca0255a482a63cf260a0ccc2de",
       "status": "已迁移的换装底稿",
@@ -1703,7 +1703,7 @@
     },
     {
       "id": "SCHOOL-LIBRARY-READING-01",
-      "path": "童年生活/图书馆翻阅课外书-01.png",
+      "path": "小乐的一天/书页翻到下一篇.png",
       "bytes": 5695360,
       "sha256": "8dbc6675eac1081842c518905a376ad82596d75bc0d49984acc088a32c1ef052",
       "status": "已迁移的换装底稿",
@@ -1712,7 +1712,7 @@
     },
     {
       "id": "PUBLIC-LIBRARY-READ-01",
-      "path": "童年生活/公共图书馆默读-01.png",
+      "path": "小乐的一天/长桌边静静读书.png",
       "bytes": 5280699,
       "sha256": "2ce3ef9b5ae5081a4943338487b6d7ecbaa38bccc0984cdfabe116c0bdbed8d9",
       "status": "静态候选，待独立复核",
@@ -1721,7 +1721,7 @@
     },
     {
       "id": "PUBLIC-LIBRARY-TURN-01",
-      "path": "童年生活/公共图书馆翻页-01.png",
+      "path": "小乐的一天/在图书馆翻一页.png",
       "bytes": 4954468,
       "sha256": "942aaba9d9029cd11b9a15d06a64b514909bd72272c0857773f5d31a621fb254",
       "status": "静态候选，待独立复核",
@@ -1833,7 +1833,7 @@
       "bytes": 4928763,
       "sha256": "24371a878ec831042d558689e2848e5ae540f37a680b7f3281ba0368f7d0f070",
       "status": "正式服装参考（已制作验收）",
-      "source": "衣柜/README.md",
+      "source": "小乐的衣柜/README.md",
       "note": "夏日外出与室内游乐。复用 02、独立平铺和四组部件。角色身份继续以 HEAD-ARK55-01 为准。"
     },
     {
@@ -1842,7 +1842,7 @@
       "bytes": 4554053,
       "sha256": "94ed4a2e79653dbd02dccea2ae214f8640ffdc0b213c29b8c13cd8b80875ed2e",
       "status": "正式服装参考（已制作验收）",
-      "source": "衣柜/README.md",
+      "source": "小乐的衣柜/README.md",
       "note": "06 以正式全身原画及春秋校服正视 02 校准约 5.1 头身并收回过长腿段。供普通场景暖季雨天外出。原平铺及原有生成标识保留。"
     },
     {
@@ -1851,7 +1851,7 @@
       "bytes": 4315707,
       "sha256": "8b6062a2f65cbb20626927f3aaa7abbdfe5fcc10d1254e05961e2676613d765e",
       "status": "正式服装参考（已制作验收）",
-      "source": "衣柜/README.md",
+      "source": "小乐的衣柜/README.md",
       "note": "09 独立以正式全身原画及春秋校服正视 02 校准约 5.1 头身，供生日、家庭聚会等普通场景取用。浅蓝衬衫、卡其背带短裤、三色星星、鞋袜和右栏原平铺保留。"
     },
     {
@@ -2149,12 +2149,12 @@
       "sha256": "12c8d68515c396b1514eb82e05b801415b8416677709458a5079f3646cc03423",
       "status": "可见分层与抬页校样，待独立审阅",
       "note": "纸页与捏页手共用接触点，书脊固定，压书手保持原位。3.5 秒无声循环。",
-      "source": "学习与校园/翻阅绘本.png",
+      "source": "小乐的小书桌/再翻一页绘本.png",
       "verification": "source/学习与校园/翻阅绘本书页分层工程/exports/verification.json"
     },
     {
       "id": "STUDY-SCIENCE-LEAF-STORY-01",
-      "path": "学习与校园/一片叶子的路.png",
+      "path": "小乐的小书桌/一片叶子的路.png",
       "bytes": 2433878,
       "sha256": "50ef5a28f8b43dd3d9a56eafa0a9f485740b063ff673fa45684c982a6a4b5824",
       "status": "故事画页",
@@ -2173,7 +2173,7 @@
     },
     {
       "id": "STUDY-READING-01",
-      "path": "学习与校园/翻阅绘本.png",
+      "path": "小乐的小书桌/再翻一页绘本.png",
       "bytes": 4927101,
       "sha256": "15fadeca98c49ea33aeb286090f3021c8e8364c9461ad6c4987a08d8e21300fb",
       "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
@@ -2195,7 +2195,7 @@
     },
     {
       "id": "CH-PROP-ARK-55-01",
-      "path": "角色原画/小乐全身正式原画.png",
+      "path": "source/角色原画/小乐全身正式原画.png",
       "bytes": 5639781,
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "status": "原始高清原画；用户已确认的正式美术基准原画；整个头部形象正式确定为头部美术基准 HEAD-ARK55-01；其他未确认设计继续推进",
@@ -2246,7 +2246,7 @@
         "reference_images": [
           {
             "asset_id": "CH-PROP-ARK-55-01",
-            "path": "角色原画/小乐全身正式原画.png",
+            "path": "source/角色原画/小乐全身正式原画.png",
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
@@ -2285,7 +2285,7 @@
     },
     {
       "id": "CH-PROP-ARK-55-03",
-      "path": "玩具/毛绒玩具/xiaojingtong-plush-whale-idle-01.png",
+      "path": "小乐的玩具箱/毛绒玩具/抱着我的小鲸鱼.png",
       "bytes": 5476634,
       "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
       "status": "抱鲸鱼待机静态推荐候选（电脑DeepSeek实看推荐保留；待用户最终审美确认；未定稿，未做分层、绑定、动画或客户端试播）",
@@ -2301,7 +2301,7 @@
         "reference_images": [
           {
             "asset_id": "CH-PROP-ARK-55-01",
-            "path": "角色原画/小乐全身正式原画.png",
+            "path": "source/角色原画/小乐全身正式原画.png",
             "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
           }
         ],
@@ -3068,7 +3068,7 @@
     },
     {
       "id": "BASE-HEAD-DETAIL-01",
-      "path": "角色原画/小乐表情特写.webp",
+      "path": "认识小乐/小乐笑了.webp",
       "bytes": 45810,
       "sha256": "0dcf54ac6fbbaaf0a8f51a3c2741d8a48d4ec696dc66fbe8d85543f858de8ef5",
       "status": "HEAD-ARK55-01 正式全身原画的文档派生面部裁切（528×512 RGB WebP；非新基准、非新生成稿、非定稿）",
@@ -3156,7 +3156,7 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-03",
-      "path": "布丁和曲奇/曲奇在椅上休息-03.png",
+      "path": "布丁和曲奇/曲奇躺在椅子上.png",
       "bytes": 2430631,
       "sha256": "11753089e3657c81fad653e62bc7831b92a5dacce4b423508ccc21456386e0e7",
       "status": "曲奇放松表情精调候选（README 当前展示，待用户确认）",
@@ -3164,7 +3164,7 @@
     },
     {
       "id": "CAND-PET-PUDDING-SLEEPING-01",
-      "path": "布丁和曲奇/布丁午睡·睡脸可见.png",
+      "path": "source/布丁和曲奇/呼吸与摆尾工程/布丁午睡·睡脸可见.png",
       "bytes": 5799102,
       "sha256": "bdaa3e9fba4e8f4016452e77d1c9ac92c87fdbed88b113ac8d5c50132c044796",
       "status": "布丁睡姿 Seedream 独立原画备选候选（睡脸可见、前爪未遮眼；非定稿）",
@@ -3172,7 +3172,7 @@
     },
     {
       "id": "CAND-PET-PUDDING-SLEEPING-02",
-      "path": "布丁和曲奇/布丁午睡-02.png",
+      "path": "布丁和曲奇/布丁在星星毯里打盹.png",
       "bytes": 5580404,
       "sha256": "3ca2a818c7c6c07ad7af78976f3d63122e0bb99c07129d2978f815bffc258958",
       "status": "布丁睡姿 Seedream 独立原画首选候选（前爪遮住眼睛；待用户确认，非定稿）",
@@ -3180,7 +3180,7 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-01",
-      "path": "布丁和曲奇/曲奇椅上小憩·闭眼.png",
+      "path": "source/布丁和曲奇/呼吸与摆尾工程/曲奇椅上小憩·闭眼.png",
       "bytes": 6102202,
       "sha256": "0500a70306f64014256599fe6ad19eb555617cfebc22267723291d91d65d334c",
       "status": "曲奇椅上休息 Seedream 独立原画闭眼休息备选（-02半眯首选；待用户确认，非定稿）",
@@ -3188,7 +3188,7 @@
     },
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-02",
-      "path": "布丁和曲奇/曲奇椅上小憩·半眯.png",
+      "path": "source/布丁和曲奇/呼吸与摆尾工程/曲奇椅上小憩·半眯.png",
       "bytes": 5872370,
       "sha256": "18e108548e3bf38c3fe65502d5a1b3938208aeb79e82d0d4ea335d3b9fca2ed5",
       "status": "曲奇椅上休息 Seedream 独立原画半眯首选候选（已独立复核；眼神略严肃；待用户确认，非定稿）",
@@ -3242,7 +3242,7 @@
       "bytes": 5202473,
       "sha256": "ecca8cd4fd14b1566c000e2e5b2df4a779b345a5e642cae4b71013765bc3a568",
       "status": "标准全身比例正站候选；已实看，待用户确认",
-      "source": "角色原画/小乐全身正式原画.png",
+      "source": "source/角色原画/小乐全身正式原画.png",
       "generation_record": "创作归档/角色与体态/xiaole-standard-body-candidate-01.json",
       "note": "Seedream 5.5 单图参考编辑，1664×2496。候选投影约 5.0 头身，正式原画约 5.1。保留 AI 生成标识。"
     },
@@ -3328,7 +3328,7 @@
     },
     {
       "id": "S05-CALLIGRAPHY-ART-03",
-      "path": "学习与校园/课桌前临写硬笔字-03.png",
+      "path": "小乐的小书桌/在田字格里写下一横.png",
       "bytes": 5176688,
       "sha256": "15c595766751f1b12c841c423c5aa44eee4b553b864fa54f802ecc235a9c4c30",
       "status": "三十座教室背景修订同版独立双审通过",
@@ -3336,7 +3336,7 @@
     },
     {
       "id": "S05-CALLIGRAPHY-SHEET-02",
-      "path": "学习与校园/春风吹柳-硬笔字例.png",
+      "path": "source/学习与校园/硬笔字与汉字练习/春风吹柳-硬笔字例.png",
       "bytes": 64905,
       "sha256": "e7d6cfea12e90bd941068d441c95ca6dc4bca9521bbe99a09ac92ebf0569f832",
       "status": "硬笔临写字帖",
@@ -3344,7 +3344,7 @@
     },
     {
       "id": "S06-ENGLISH-READING-ART-01",
-      "path": "学习与校园/书桌前轻声读英语-01.png",
+      "path": "小乐的小书桌/跟着课本轻声读英语.png",
       "bytes": 5578779,
       "sha256": "8c8fe567bae217fc2351cd1297f9fe9fc352e73ce8aa85d4ae0fad6b81b35ca7",
       "status": "英语朗读静态候选",
@@ -3376,7 +3376,7 @@
     },
     {
       "id": "S06-POETRY-RECITATION-ART-03",
-      "path": "学习与校园/课桌前背诵古诗-03.png",
+      "path": "小乐的小书桌/想起古诗的下一句.png",
       "bytes": 5256708,
       "sha256": "d53ce755d57b4653bc296427890d34f7a55c87c19f780da4fba7845437ded303",
       "status": "S06-R3 双机实看通过，现行原画",
@@ -3384,7 +3384,7 @@
     },
     {
       "id": "S06-SPEECH-AND-GAZE-POSE-01",
-      "path": "学习与校园/英语朗读与古诗背诵-口型视线校样.webp",
+      "path": "source/学习与校园/英语课本/英语朗读与古诗背诵-口型视线校样.webp",
       "bytes": 90184,
       "sha256": "ed843f11c038fda17be8f8dc4f445bbc29002396131507567e8971010049b145",
       "status": "口型与视线静态校样",
@@ -3472,7 +3472,7 @@
         "Live2D分层、模型绑定及像素桌宠制作"
       ],
       "original_asset": {
-        "path": "角色原画/小乐全身正式原画.png",
+        "path": "source/角色原画/小乐全身正式原画.png",
         "bytes": 5639781,
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
         "dimensions": [
@@ -3527,7 +3527,7 @@
       "usage": "以140 cm身高作为统一空间尺度，合理设计摇摇车、玩具、儿童座椅及其他游乐设施；保持真实合理的空间关系、乘坐姿态及机械运动逻辑",
       "applies_to": [
         "摇摇车",
-        "玩具",
+        "小乐的玩具箱",
         "儿童座椅",
         "其他游乐设施"
       ]
@@ -3551,7 +3551,7 @@
     "mode": "Seedream 5.5 图生图、参考图编辑、多参考图生成；结束以纯文生图为主的角色探索阶段",
     "identity_reference": {
       "asset_id": "CH-PROP-ARK-55-01",
-      "path": "角色原画/小乐全身正式原画.png",
+      "path": "source/角色原画/小乐全身正式原画.png",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "role": "唯一正式角色身份基准"
     },

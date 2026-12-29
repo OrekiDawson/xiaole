@@ -8,7 +8,7 @@ from PIL import Image, PngImagePlugin
 
 
 ROOT = Path(__file__).resolve().parents[3]
-WARDROBE = ROOT / "衣柜"
+WARDROBE = ROOT / "source" / "衣柜" / "校园校服"
 ARCHIVE = ROOT / "创作归档/衣柜/校服局部修正"
 
 

@@ -91,7 +91,7 @@ def verify_age_stages(baseline, cwd, repo, portrait, props):
     data = json.loads(initial)
     fixture = PNG + b"adult-identity"
     (repo / "adult-test.png").write_bytes(fixture)
-    formal = repo / "小乐的过去和未来/幼儿园/学龄前小乐在班里搭积木.png"
+    formal = repo / "小乐的过去和未来/上幼儿园的日子/积木角的小桥.png"
     duplicate = cwd / "moved-edit-target.png"
     shutil.copyfile(formal, duplicate)
     for source in (formal, duplicate):
@@ -101,7 +101,7 @@ def verify_age_stages(baseline, cwd, repo, portrait, props):
                 "--model", "detail", "--reference", f"edit={source}"]
         assert "精修任务的角色阶段须与编辑底稿一致" in run(edit, cwd, success=False)
         assert "主体角色阶段：学龄前时期" in run([*edit, "--age-stage", "preschool"], cwd)
-    formal_main = repo / "玩具/小乐在地面玩手捻陀螺.png"
+    formal_main = repo / "小乐的玩具箱/看它能转多久.png"
     assert not formal_main.with_suffix(".json").exists()
     primary_edit = [*baseline, "--print-prompt", "refine", "--scope", "character", "--scene", "ordinary",
                     "--prompt", "task.txt", "--name", "primary-stage-edit", "--provider", "first",
@@ -978,11 +978,11 @@ def main():
         # 用可修改的临时工作区验证规范、模板与素材变化；原仓库只读。
         repo = cwd / "repo"
         for file in ["任务书.md", "docs/制作规范.md", "docs/角色设定.md", "docs/美术规范.md", "docs/学习与校园.md",
-                     "docs/广播体操.md", "docs/数字娱乐.md", "衣柜/README.md", "docs/校园衣柜.md", "美术资产清单.json",
+                     "docs/广播体操.md", "docs/数字娱乐.md", "小乐的衣柜/README.md", "docs/校园衣柜.md", "美术资产清单.json",
                      "tools/image-cli/project.json", "tools/image-cli/wardrobe.json",
                      "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
-                     "小乐的过去和未来/幼儿园/学龄前小乐在班里搭积木.png", "玩具/小乐在地面玩手捻陀螺.png",
-                     "source/衣柜/校园校服/校园校服款式-02.png", "角色原画/小乐全身正式原画.png", "source/衣柜/松针绿冬装/松针绿冬装-04.png"]:
+                     "小乐的过去和未来/上幼儿园的日子/积木角的小桥.png", "小乐的玩具箱/看它能转多久.png",
+                     "source/衣柜/校园校服/校园校服款式-02.png", "source/角色原画/小乐全身正式原画.png", "source/衣柜/松针绿冬装/松针绿冬装-04.png"]:
             target = repo / file
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / file, target)

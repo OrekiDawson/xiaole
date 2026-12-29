@@ -20,7 +20,7 @@
       "baseline_id": "HEAD-ARK55-01",
       "bytes": 5639781,
       "filename": "小乐全身正式原画.png",
-      "repo_path": "角色原画/小乐全身正式原画.png",
+      "repo_path": "source/角色原画/小乐全身正式原画.png",
       "role": "identity",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
     },
@@ -33,8 +33,8 @@
     },
     {
       "bytes": 2250493,
-      "filename": "科学教室观察植物装片-04.png",
-      "repo_path": "学习与校园/科学教室观察植物装片-04.png",
+      "filename": "凑近看看叶子里的秘密.png",
+      "repo_path": "小乐的小书桌/凑近看看叶子里的秘密.png",
       "role": "pose",
       "sha256": "7209417b803ee161475cb7df211febb67c10b6cf2221cbd6c811dd61f1624683"
     },

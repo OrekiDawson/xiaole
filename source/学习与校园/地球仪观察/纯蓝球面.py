@@ -3,7 +3,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[3]
-ASSETS = ROOT / '学习与校园'
+ASSETS = Path(__file__).resolve().parent
 OUTPUT = ROOT / 'tmp/globe-blue'
 
 
@@ -53,8 +53,8 @@ mask = Image.fromarray(np.uint8(255 * (1 - (1 - paint) * skin)))
 blue = repaint(patch, (273.75, 284), (219.3, 225.2), (0.84, 0.04, 0.54), (40,83,115), (116,173,208), 91, mask, True)
 new = old.copy()
 new.paste(blue,box[:2])
-new.save(OUTPUT/'地球仪的两面-02.png')
-new.resize((1184,888),Image.Resampling.LANCZOS).save(OUTPUT/'地球仪的两面-02.webp',quality=90,method=6)
+new.save(OUTPUT/'地球仪上，一边亮一边暗.png')
+new.resize((1184,888),Image.Resampling.LANCZOS).save(OUTPUT/'地球仪上，一边亮一边暗.webp',quality=90,method=6)
 new.crop((1080,605,1935,1355)).save(OUTPUT/'地球仪指示姿势-02.webp',quality=93,method=6)
 new.crop((1230,590,1750,1145)).save(OUTPUT/'球面局部.png')
 prop = Image.open(ASSETS/'桌面地球仪-01.png').convert('RGBA')

@@ -18,7 +18,7 @@
     {
       "bytes": 6705696,
       "filename": "先把脚踩稳.png",
-      "repo_path": "室外游乐园/先把脚踩稳.png",
+      "repo_path": "到户外去玩/先把脚踩稳.png",
       "role": "edit",
       "sha256": "e3f592ae9d5dfc7e51e53128030453706a0916ffbae51f0dd040c035d189f81f"
     },
@@ -27,7 +27,7 @@
       "baseline_id": "HEAD-ARK55-01",
       "bytes": 5639781,
       "filename": "小乐全身正式原画.png",
-      "repo_path": "角色原画/小乐全身正式原画.png",
+      "repo_path": "source/角色原画/小乐全身正式原画.png",
       "role": "identity",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
     },

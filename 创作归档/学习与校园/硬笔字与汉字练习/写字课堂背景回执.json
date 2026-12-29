@@ -17,8 +17,8 @@
   "references": [
     {
       "bytes": 5295639,
-      "filename": "课桌前临写硬笔字-03.png",
-      "repo_path": "学习与校园/课桌前临写硬笔字-03.png",
+      "filename": "在田字格里写下一横.png",
+      "repo_path": "小乐的小书桌/在田字格里写下一横.png",
       "role": "edit",
       "sha256": "d2afdc8b763c3618e37e57e29ed95249f5553f43fd2f48e88acc43c8a6460ee4"
     },
@@ -27,7 +27,7 @@
       "baseline_id": "HEAD-ARK55-01",
       "bytes": 5639781,
       "filename": "小乐全身正式原画.png",
-      "repo_path": "角色原画/小乐全身正式原画.png",
+      "repo_path": "source/角色原画/小乐全身正式原画.png",
       "role": "identity",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
     },

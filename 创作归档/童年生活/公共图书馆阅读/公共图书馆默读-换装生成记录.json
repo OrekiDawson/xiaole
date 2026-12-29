@@ -20,14 +20,14 @@
       "baseline_id": "HEAD-ARK55-01",
       "bytes": 5639781,
       "filename": "小乐全身正式原画.png",
-      "repo_path": "角色原画/小乐全身正式原画.png",
+      "repo_path": "source/角色原画/小乐全身正式原画.png",
       "role": "identity",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
     },
     {
       "bytes": 5970859,
-      "filename": "窗边默读课文-02.png",
-      "repo_path": "童年生活/窗边默读课文-02.png",
+      "filename": "窗边读到下一行.png",
+      "repo_path": "小乐的一天/窗边读到下一行.png",
       "role": "edit",
       "sha256": "b7da9f0ebd53f9b627ad466a2397a64f12dc68ca0255a482a63cf260a0ccc2de"
     },

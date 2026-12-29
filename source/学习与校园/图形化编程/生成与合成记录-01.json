@@ -13,14 +13,14 @@
         "baseline_id": "HEAD-ARK55-01",
         "bytes": 5639781,
         "filename": "小乐全身正式原画.png",
-        "repo_path": "角色原画/小乐全身正式原画.png",
+        "repo_path": "source/角色原画/小乐全身正式原画.png",
         "role": "identity",
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
       },
       {
         "bytes": 5282425,
-        "filename": "书桌作业-02.png",
-        "repo_path": "学习与校园/书桌作业-02.png",
+        "filename": "阳光落在作业本上.png",
+        "repo_path": "小乐的小书桌/阳光落在作业本上.png",
         "role": "pose",
         "sha256": "385a061e1bcbc86c3c14b59d04bfaefe7f94e616790e7ff77d8f5b53000c6738"
       },
@@ -90,14 +90,14 @@
   },
   "output": [
     {
-      "filename": "纸飞机再飞一格-01.png",
+      "filename": "纸飞机再飞一格.png",
       "width": 2816,
       "height": 1584,
       "bytes": 5374803,
       "sha256": "b56bacb52c68b025970743a26065cb0dfe08dfc64b89e0c0837746662e51bc1e"
     },
     {
-      "filename": "纸飞机再飞一格-01.webp",
+      "filename": "纸飞机再飞一格.webp",
       "width": 1920,
       "height": 1080,
       "bytes": 250804,

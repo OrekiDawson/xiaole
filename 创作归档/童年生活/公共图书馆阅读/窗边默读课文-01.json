@@ -20,14 +20,14 @@
       "baseline_id": "HEAD-ARK55-01",
       "bytes": 5639781,
       "filename": "小乐全身正式原画.png",
-      "repo_path": "角色原画/小乐全身正式原画.png",
+      "repo_path": "source/角色原画/小乐全身正式原画.png",
       "role": "identity",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
     },
     {
       "bytes": 92132,
-      "filename": "翻阅绘本.webp",
-      "repo_path": "学习与校园/翻阅绘本.webp",
+      "filename": "再翻一页绘本.webp",
+      "repo_path": "小乐的小书桌/再翻一页绘本.webp",
       "role": "pose",
       "sha256": "adea6f5e5b9c1b006f7c51b3f10171f110a748749dbcb82be397dd5fbe9d0d19"
     },
