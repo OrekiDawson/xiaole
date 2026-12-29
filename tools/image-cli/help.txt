@@ -98,8 +98,8 @@
 
 常用命令
   PowerShell（仓库根目录）
-    & '.\tools\image-cli\bin\x86_64-pc-windows-msvc\xiaole-image.exe' --print-prompt generate --scope character --scene ordinary --prompt '.\task.txt' --name example
-    & '.\tools\image-cli\bin\x86_64-pc-windows-msvc\xiaole-image.exe' --provider studio --model detail --execute refine --scope assets --prompt '.\edit.txt' --name example-edit --reference 'edit=.\target.png'
+    & '.\tools\image-cli\bin\x86_64-pc-windows-gnu\xiaole-image.exe' --print-prompt generate --scope character --scene ordinary --prompt '.\task.txt' --name example
+    & '.\tools\image-cli\bin\x86_64-pc-windows-gnu\xiaole-image.exe' --provider studio --model detail --execute refine --scope assets --prompt '.\edit.txt' --name example-edit --reference 'edit=.\target.png'
   Bash（仓库根目录）
     ./tools/image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image --print-prompt generate --scope character --scene children --activity toy-play --prompt ./task.txt --name example
     ./tools/image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image --provider studio --model detail --execute refine --scope assets --prompt ./edit.txt --name example-edit --reference edit=./target.png

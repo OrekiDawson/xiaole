@@ -1,6 +1,6 @@
 # 小乐的图生图工具
 
-当前制作入口为统一 Rust CLI。通过 Git 同步仓库后，Windows 使用 [xiaole-image.exe](../image-cli/bin/x86_64-pc-windows-msvc/xiaole-image.exe)，Linux 使用 [xiaole-image](../image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image)。运行 `--help` 查看命令、渠道配置和双平台示例；开画前用 `--print-prompt` 离线核对。现有正式文件仍可使用，后续采用本地同源码构建交付，运行无需本地 Rust 环境。现行配置见[提示词与中文帮助](#统一-rust-工具的提示词与中文帮助)。
+当前制作入口为统一 Rust CLI。通过 Git 同步仓库后，Windows 使用 [xiaole-image.exe](../image-cli/bin/x86_64-pc-windows-gnu/xiaole-image.exe)，Linux 使用 [xiaole-image](../image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image)。运行 `--help` 查看命令、渠道配置和双平台示例；开画前用 `--print-prompt` 离线核对。两端正式文件采用本地同源码构建。运行无需安装 MSYS2 或 Rust。现行配置见[提示词与中文帮助](#统一-rust-工具的提示词与中文帮助)。
 
 ## 在独立目录使用
 
@@ -138,11 +138,35 @@ Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局�
 
 ### 构建与候选提取
 
-**本地原生工具链与构建。** 台式机 Windows 允许安装 MSYS2 UCRT64、MinGW-w64 GNU 工具链及 Rust/Cargo，优先验证 `x86_64-pc-windows-gnu`；笔记本 Ubuntu 允许安装 Rust/Cargo 和必要 GNU 构建依赖，使用 `x86_64-unknown-linux-gnu`。两端基于同一源码本地构建、离线测试及原生实跑，独立复审后通过 Git 交付对应平台二进制。Windows GNU 兼容性确认前保留现有 MSVC 正式产物及入口，确认后同步切换路径和调用说明。不要求安装 MSVC Build Tools，不再将 GitHub Actions 作为日常构建或交付前置；CI 仅按实际需要备用。保留共用工具链，不反复安装清理，不扩大工具开发范围。
+**本地原生工具链与构建。** 台式机 Windows 允许安装 MSYS2 UCRT64、MinGW-w64 GNU 工具链及 Rust/Cargo，使用 `x86_64-pc-windows-gnu`；笔记本 Ubuntu 允许安装 Rust/Cargo 和必要 GNU 构建依赖，使用 `x86_64-unknown-linux-gnu`。两端基于同一源码本地构建、离线测试及原生实跑，独立复审后通过 Git 交付对应平台二进制。不要求安装 MSVC Build Tools，不再将 GitHub Actions 作为日常构建或交付前置；CI 仅按实际需要备用。保留共用工具链，不反复安装清理，不扩大工具开发范围。
+
+在仓库根目录运行以下构建命令。Windows 示例采用 MSYS2 默认安装位置，工具链设置仅在当前 PowerShell 会话生效。
+
+```powershell
+$ucrtBin = 'C:/msys64/ucrt64/bin'
+$env:Path = "$ucrtBin;$env:USERPROFILE/.cargo/bin;$env:Path"
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER = "$ucrtBin/gcc.exe"
+$env:CC_x86_64_pc_windows_gnu = "$ucrtBin/gcc.exe"
+$env:AR_x86_64_pc_windows_gnu = "$ucrtBin/ar.exe"
+$env:CARGO_PROFILE_RELEASE_STRIP = 'symbols'
+$manifest = 'tools/image-cli/Cargo.toml'
+cargo +stable-x86_64-pc-windows-gnu test --locked --release --target x86_64-pc-windows-gnu --manifest-path $manifest
+cargo +stable-x86_64-pc-windows-gnu build --locked --release --target x86_64-pc-windows-gnu --manifest-path $manifest
+```
+
+```bash
+export CARGO_PROFILE_RELEASE_STRIP=symbols
+manifest=tools/image-cli/Cargo.toml
+cargo +stable-x86_64-unknown-linux-gnu test --locked --release --target x86_64-unknown-linux-gnu --manifest-path "$manifest"
+cargo +stable-x86_64-unknown-linux-gnu build --locked --release --target x86_64-unknown-linux-gnu --manifest-path "$manifest"
+```
+
+两端可先用 `cargo fetch --locked` 准备锁定依赖，再为构建和测试加上 `--offline`。构建结果默认位于 `tools/image-cli/target/<目标>/release/`，也可用 `CARGO_TARGET_DIR` 指定仓库外的目录。用 `tools/image-cli/tests/verify_release.py` 在本机验证新二进制，可传入现行正式二进制作为第二个参数作兼容性对照。Windows 在移除 MSYS2 路径的普通 CMD 和 PowerShell 中验收并记录 PE 导入的 DLL，Ubuntu 记录 ELF 的 GLIBC 符号版本。完成双审后，将同版二进制提交到对应的 `bin/<目标>/` 目录。旧的 CI 构建模板仅供查阅此前的 MSVC 构建流程。
+
 
 ### Windows 原生终端验收
 
-每次验收通过 Git 同步或本地构建获取同源码候选，提取其中的 `xiaole-image.exe`（迁移期间沿用 MSVC，GNU 验证通过后切换），记录候选提交及二进制的 SHA-256。在实体 Windows 上分别打开原生 CMD（`cmd.exe`）和 PowerShell，以同一份可执行文件运行无参数、`--help`、`-h`、`/h`，以及 `generate`、`edit`、`refine`、`batch` 和 `cache` 的独立帮助。仅当改动涉及对应入口时，补验其他子命令，含 `cache status --help`、`cache list --help` 和 `cache clean --help`。
+每次验收通过 Git 同步或本地构建获取同源码候选，提取其中的 `xiaole-image.exe`，记录候选提交及二进制的 SHA-256。在实体 Windows 上分别打开原生 CMD（`cmd.exe`）和 PowerShell，以同一份可执行文件运行无参数、`--help`、`-h`、`/h`，以及 `generate`、`edit`、`refine`、`batch` 和 `cache` 的独立帮助。仅当改动涉及对应入口时，补验其他子命令，含 `cache status --help`、`cache list --help` 和 `cache clean --help`。
 
 CMD 中直接传入 `/h`，确认收到完整的简体中文根帮助，和 `--help`、`-h`、无参数输出一致，无乱码或参数解析错误，退出码为 `0`。PowerShell 也核对同一组结果。帮助必须在没有仓库和渠道配置的测试目录中正常运行，且不读取凭据、不发起网络请求。查看两种终端实际显示的中文，再用按 UTF-8 解码的捕获输出核对完整性。每次执行后立即记录退出码，CMD 用 `echo %ERRORLEVEL%`，PowerShell 用 `$LASTEXITCODE`。
 
