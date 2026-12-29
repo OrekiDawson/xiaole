@@ -18,7 +18,7 @@
     {
       "bytes": 6765365,
       "filename": "小船划过西湖.png",
-      "repo_path": "城市旅行/杭州/小船划过西湖.png",
+      "repo_path": "小乐的旅行本/杭州/小船划过西湖.png",
       "role": "edit",
       "sha256": "ae55e4efa32a03a3287c5d496c24621d9f6710f669b4316f0c028eb761642787"
     },
@@ -27,7 +27,7 @@
       "baseline_id": "HEAD-ARK55-01",
       "bytes": 5639781,
       "filename": "小乐全身正式原画.png",
-      "repo_path": "角色原画/小乐全身正式原画.png",
+      "repo_path": "source/角色原画/小乐全身正式原画.png",
       "role": "identity",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
     },

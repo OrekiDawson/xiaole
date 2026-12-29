@@ -17,8 +17,8 @@
   "references": [
     {
       "bytes": 5476634,
-      "filename": "xiaojingtong-plush-whale-idle-01.png",
-      "repo_path": "玩具/毛绒玩具/xiaojingtong-plush-whale-idle-01.png",
+      "filename": "抱着我的小鲸鱼.png",
+      "repo_path": "小乐的玩具箱/毛绒玩具/抱着我的小鲸鱼.png",
       "role": "edit",
       "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f"
     },
@@ -27,7 +27,7 @@
       "baseline_id": "HEAD-ARK55-01",
       "bytes": 5639781,
       "filename": "小乐全身正式原画.png",
-      "repo_path": "角色原画/小乐全身正式原画.png",
+      "repo_path": "source/角色原画/小乐全身正式原画.png",
       "role": "identity",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
     },

@@ -17,15 +17,15 @@
   "references": [
     {
       "bytes": 5580404,
-      "filename": "布丁午睡-02.png",
-      "repo_path": "布丁和曲奇/布丁午睡-02.png",
+      "filename": "布丁在星星毯里打盹.png",
+      "repo_path": "布丁和曲奇/布丁在星星毯里打盹.png",
       "role": "prop",
       "sha256": "3ca2a818c7c6c07ad7af78976f3d63122e0bb99c07129d2978f815bffc258958"
     },
     {
       "bytes": 2430631,
-      "filename": "曲奇在椅上休息-03.png",
-      "repo_path": "布丁和曲奇/曲奇在椅上休息-03.png",
+      "filename": "曲奇躺在椅子上.png",
+      "repo_path": "布丁和曲奇/曲奇躺在椅子上.png",
       "role": "prop",
       "sha256": "11753089e3657c81fad653e62bc7831b92a5dacce4b423508ccc21456386e0e7"
     },

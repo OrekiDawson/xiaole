@@ -6,8 +6,8 @@ from PIL import Image, ImageDraw, ImageFilter, PngImagePlugin
 
 SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parents[2]
-ART = ROOT / '童年生活'
-WARDROBE = ROOT / '衣柜'
+ART = ROOT / '小乐的一天'
+WARDROBE = ROOT / 'source' / '衣柜' / '天蓝格纹睡衣'
 
 
 def local_overlay(original, revision, patches, feather=2):
@@ -168,21 +168,21 @@ def start():
     stretch = local_overlay(original, Image.open(SOURCE / 'stretch-r2.png'), [
         [(0,658),(175,637),(335,609),(476,591),(613,549),(724,566),(893,610),(1050,648),(1200,645),(1200,709),(1023,711),(1023,800),(0,800)]
     ], 5.2)
-    stretch = export('小乐在床上伸懒腰-02', ART, stretch, original)
+    stretch = export('被窝里伸个懒腰', ART, stretch, original)
     original = Image.open(SOURCE / 'brush-r2.png')
     brush = local_overlay(original, Image.open(SOURCE / 'brush-feet.png'), [
         [(293,665),(383,660),(482,664),(511,703),(509,769),(440,784),(296,783)],
     ], 3.2)
-    brush = export('小乐在洗面盆前刷牙-04', ART, turn_toothbrush_head(brush), original)
-    face = export('小乐用毛巾擦脸-01', ART, None, SOURCE / 'face.png')
+    brush = export('早起先刷牙', ART, turn_toothbrush_head(brush), original)
+    face = export('小毛巾擦擦脸', ART, None, SOURCE / 'face.png')
     original = Image.open(SOURCE / 'comb.png')
-    comb = export('小乐把头发梳顺-03', ART, add_brush_to_comb(original, face), original)
-    zipper = export('小乐拉好校服拉链-01', ART, None, SOURCE / 'zip.png')
+    comb = export('把翘起来的头发梳顺', ART, add_brush_to_comb(original, face), original)
+    zipper = export('拉好拉链，准备出门', ART, None, SOURCE / 'zip.png')
     original = Image.open(SOURCE / 'lace.png')
-    lace = export('小乐坐在玄关系鞋带-02', ART, remove_lace_badge(original), original)
+    lace = export('出门前系好鞋带', ART, remove_lace_badge(original), original)
     sheet = contact_sheet((stretch, brush, face, comb, zipper, lace))
-    sheet.save(ART / '小乐的早晨-六幅姿势校样-02.png')
-    sheet.save(ART / '小乐的早晨-六幅姿势校样-02.webp', quality=90, method=6)
+    sheet.save(SOURCE / '小乐的早晨-六幅姿势校样-02.png')
+    sheet.save(SOURCE / '小乐的早晨-六幅姿势校样-02.webp', quality=90, method=6)
 
 
 if __name__ == '__main__':

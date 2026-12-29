@@ -17,7 +17,7 @@
     {
       "role": "identity",
       "filename": "小乐全身正式原画.png",
-      "repo_path": "角色原画/小乐全身正式原画.png",
+      "repo_path": "source/角色原画/小乐全身正式原画.png",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
       "bytes": 5639781,
       "asset_id": "CH-PROP-ARK-55-01",
@@ -25,8 +25,8 @@
     },
     {
       "role": "pose",
-      "filename": "小乐表情特写.webp",
-      "repo_path": "角色原画/小乐表情特写.webp",
+      "filename": "小乐笑了.webp",
+      "repo_path": "认识小乐/小乐笑了.webp",
       "sha256": "0dcf54ac6fbbaaf0a8f51a3c2741d8a48d4ec696dc66fbe8d85543f858de8ef5",
       "bytes": 45810
     }

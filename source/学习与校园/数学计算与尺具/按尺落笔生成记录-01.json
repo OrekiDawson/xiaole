@@ -20,14 +20,14 @@
       "baseline_id": "HEAD-ARK55-01",
       "bytes": 5639781,
       "filename": "小乐全身正式原画.png",
-      "repo_path": "角色原画/小乐全身正式原画.png",
+      "repo_path": "source/角色原画/小乐全身正式原画.png",
       "role": "identity",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
     },
     {
       "bytes": 266334,
-      "filename": "课桌前算三角形面积-01.webp",
-      "repo_path": "学习与校园/课桌前算三角形面积-01.webp",
+      "filename": "在本子上算三角形.webp",
+      "repo_path": "小乐的小书桌/在本子上算三角形.webp",
       "role": "pose",
       "sha256": "9b55882ed1beb5f3ed44db5a6eb5befd7517e7a6a0f20b79f523636ddae83707"
     },

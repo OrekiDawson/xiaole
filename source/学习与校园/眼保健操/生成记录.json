@@ -11,7 +11,7 @@
           "role": "identity",
           "asset_id": "CH-PROP-ARK-55-01",
           "baseline_id": "HEAD-ARK55-01",
-          "repo_path": "角色原画/小乐全身正式原画.png",
+          "repo_path": "source/角色原画/小乐全身正式原画.png",
           "filename": "小乐全身正式原画.png",
           "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
         },
@@ -23,8 +23,8 @@
         },
         {
           "role": "pose",
-          "repo_path": "学习与校园/课桌前背诵古诗-03.png",
-          "filename": "课桌前背诵古诗-03.png",
+          "repo_path": "小乐的小书桌/想起古诗的下一句.png",
+          "filename": "想起古诗的下一句.png",
           "sha256": "d53ce755d57b4653bc296427890d34f7a55c87c19f780da4fba7845437ded303"
         }
       ],
@@ -52,7 +52,7 @@
           "role": "identity",
           "asset_id": "CH-PROP-ARK-55-01",
           "baseline_id": "HEAD-ARK55-01",
-          "repo_path": "角色原画/小乐全身正式原画.png",
+          "repo_path": "source/角色原画/小乐全身正式原画.png",
           "filename": "小乐全身正式原画.png",
           "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
         },
@@ -65,14 +65,14 @@
       ],
       "output": [
         {
-          "filename": "做眼保健操-揉捏耳垂-01.png",
+          "filename": "闭着眼揉揉耳垂.png",
           "bytes": 2135896,
           "sha256": "e2a7bb964bae22e0926d1ef18912d13602a3fc4ddc5dbafe04eef2db5e4c4ce9",
           "width": 1448,
           "height": 1086
         },
         {
-          "filename": "做眼保健操-揉捏耳垂-01.webp",
+          "filename": "闭着眼揉揉耳垂.webp",
           "bytes": 175720,
           "sha256": "5d1ee3ec20415517f9695f9372fead9803c731e4a2f58fb1d63c12411d27b01b",
           "width": 1448,
@@ -97,7 +97,7 @@
           "baseline_id": "HEAD-ARK55-01",
           "bytes": 5639781,
           "filename": "小乐全身正式原画.png",
-          "repo_path": "角色原画/小乐全身正式原画.png",
+          "repo_path": "source/角色原画/小乐全身正式原画.png",
           "role": "identity",
           "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
         },
@@ -111,14 +111,14 @@
       ],
       "output": [
         {
-          "filename": "做眼保健操-按揉四白穴-02.png",
+          "filename": "闭上眼，揉揉脸颊.png",
           "bytes": 2155598,
           "sha256": "f0e28ebe5f09d18d92422aefa3ad83724780f047b6febd6aa4ba950bdf3c3936",
           "width": 1448,
           "height": 1086
         },
         {
-          "filename": "做眼保健操-按揉四白穴-02.webp",
+          "filename": "闭上眼，揉揉脸颊.webp",
           "bytes": 165748,
           "sha256": "34bef77e7c439c5323a50665feed8456eef5861bf4a48ffd58778fcc52b2245d",
           "width": 1448,

@@ -68,14 +68,14 @@
   "composite": "02 仅合入双脚蓝条棉袜、脚底及其相邻接触影，原始像素改动范围为左 1417、上 865、右 1646、下 1045，右下边界不含。范围外人物、场景、生成标识与初稿像素一致。",
   "output": [
     {
-      "filename": "幻贝家船形组合滑梯-02.png",
+      "filename": "顺着蓝滑道滑下来.png",
       "width": 2368,
       "height": 1776,
       "bytes": 6319933,
       "sha256": "f435535bb277dfbe34726df9e5ada96a3b1a10b596c34fb4901e6db923c1cf0a"
     },
     {
-      "filename": "幻贝家船形组合滑梯-02.webp",
+      "filename": "顺着蓝滑道滑下来.webp",
       "width": 1920,
       "height": 1440,
       "bytes": 479014,

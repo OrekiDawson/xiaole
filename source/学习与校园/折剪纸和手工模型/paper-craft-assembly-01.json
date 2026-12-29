@@ -20,14 +20,14 @@
       "baseline_id": "HEAD-ARK55-01",
       "bytes": 5639781,
       "filename": "小乐全身正式原画.png",
-      "repo_path": "角色原画/小乐全身正式原画.png",
+      "repo_path": "source/角色原画/小乐全身正式原画.png",
       "role": "identity",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
     },
     {
       "bytes": 5449244,
-      "filename": "窗边的盆栽-停笔看画-02.png",
-      "repo_path": "学习与校园/窗边的盆栽-停笔看画-02.png",
+      "filename": "画完了，再看一眼.png",
+      "repo_path": "小乐的小书桌/画完了，再看一眼.png",
       "role": "pose",
       "sha256": "2241aaca21ba86c6e1bcfc7d721999d11b3662c4163b3b741977e38a240e71e6"
     },

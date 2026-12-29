@@ -17,8 +17,8 @@
   "references": [
     {
       "bytes": 5652700,
-      "filename": "课桌前用显微镜-02.png",
-      "repo_path": "学习与校园/课桌前用显微镜-02.png",
+      "filename": "课桌前凑近目镜.png",
+      "repo_path": "小乐的小书桌/课桌前凑近目镜.png",
       "role": "edit",
       "sha256": "409f66c651ffaba5fb8725fb260cd0e7e17a62148dffdc925914e6b127ef797a"
     },
@@ -27,7 +27,7 @@
       "baseline_id": "HEAD-ARK55-01",
       "bytes": 5639781,
       "filename": "小乐全身正式原画.png",
-      "repo_path": "角色原画/小乐全身正式原画.png",
+      "repo_path": "source/角色原画/小乐全身正式原画.png",
       "role": "identity",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
     },

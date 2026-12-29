@@ -11,7 +11,7 @@
       {
         "asset_id": "CH-PROP-ARK-55-01",
         "baseline_id": "HEAD-ARK55-01",
-        "repo_path": "角色原画/小乐全身正式原画.png",
+        "repo_path": "source/角色原画/小乐全身正式原画.png",
         "role": "identity",
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
       },
@@ -44,7 +44,7 @@
       {
         "asset_id": "CH-PROP-ARK-55-01",
         "baseline_id": "HEAD-ARK55-01",
-        "repo_path": "角色原画/小乐全身正式原画.png",
+        "repo_path": "source/角色原画/小乐全身正式原画.png",
         "role": "identity",
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
       },
@@ -56,7 +56,7 @@
     ]
   },
   {
-    "原稿": "../../../学习与校园/体育课单人跳绳-01.png",
+    "原稿": "../../../小乐的小书桌/跳绳飞过脚尖.png",
     "模型": "doubao-seedream-5-5-261028",
     "提示词": "s18-pe.txt",
     "生成时间": "2026-12-27T04:14:14.874749400+00:00",
@@ -67,7 +67,7 @@
       {
         "asset_id": "CH-PROP-ARK-55-01",
         "baseline_id": "HEAD-ARK55-01",
-        "repo_path": "角色原画/小乐全身正式原画.png",
+        "repo_path": "source/角色原画/小乐全身正式原画.png",
         "role": "identity",
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
       },

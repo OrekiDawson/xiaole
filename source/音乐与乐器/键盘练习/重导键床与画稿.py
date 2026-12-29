@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, PngImagePlugin
 
 SOURCE = Path(__file__).resolve().parent
-OUTPUT = SOURCE.parents[2] / '音乐与乐器'
+OUTPUT = SOURCE.parents[2] / '琴声和歌声'
 BLACK = {1, 3, 6, 8, 10}
 
 
@@ -128,7 +128,7 @@ def export_keys(name, top, face):
     canvas = Image.new('RGBA', (width + 56, depth + face.height + 48))
     canvas.alpha_composite(top, (28, 24))
     canvas.alpha_composite(face, (28, depth + 24))
-    canvas.save(OUTPUT / f'{name}.png')
+    canvas.save(SOURCE / f'{name}.png')
 
 
 def music_rest():
@@ -146,7 +146,7 @@ def music_rest():
     draw.polygon([(138,432),(890,432),(906,461),(116,461)], fill=(77,81,81))
     draw.polygon([(116,461),(906,461),(906,484),(116,484)], fill=rail)
     draw.line((119,462,903,462), fill=(124,129,126), width=4)
-    canvas.save(OUTPUT / '电子琴插接谱架-01.png')
+    canvas.save(SOURCE / '电子琴插接谱架-01.png')
 
 
 def contact_sheet(keyboard, piano):
@@ -164,8 +164,8 @@ def contact_sheet(keyboard, piano):
             crop = art.crop(tuple(round(v * scale) for v in limits))
             crop.thumbnail((width, height), Image.Resampling.LANCZOS)
             canvas.paste(crop, (left + (width-crop.width)//2, y + (height-crop.height)//2))
-    canvas.save(OUTPUT / '电子琴与钢琴练习-接触校样-03.png')
-    canvas.save(OUTPUT / '电子琴与钢琴练习-接触校样-03.webp', quality=88, method=6)
+    canvas.save(SOURCE / '电子琴与钢琴练习-接触校样-03.png')
+    canvas.save(SOURCE / '电子琴与钢琴练习-接触校样-03.webp', quality=88, method=6)
 
 def main():
     keyboard, keyboard_face, white, black = keybed(36, 96, (244, 237, 222), 10)
@@ -176,7 +176,7 @@ def main():
     export_keys('钢琴88键床-01', piano, piano_face)
     music_rest()
     keyboard_art = composite(
-        'keyboard', '音乐教室练电子琴-03', keyboard, keyboard_face,
+        'keyboard', '教室窗边的电子琴', keyboard, keyboard_face,
         [(554, 253), (833, 568), (707, 598), (481, 269)],
         [(481, 269), (707, 598), (704, 616), (482, 285)],
         [[(470,305),(536,304),(561,335),(553,355),(479,352)],
@@ -187,7 +187,7 @@ def main():
         [[(704,600),(830,569),(837,571),(830,586),(705,621),(698,615)]],
     )
     piano_art = composite(
-        'piano', '家里练立式钢琴-03', piano, piano_face,
+        'piano', '琴声响到窗边', piano, piano_face,
         [(236, 479), (642, 313), (706, 332), (321, 519)],
         [(321, 519), (706, 332), (703, 345), (321, 536)],
         [[(501,419),(514,394),(540,385),(576,393),(620,405),(671,414),(674,443),(613,450),(559,440),(529,440),(504,434)],

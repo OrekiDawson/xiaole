@@ -20,14 +20,14 @@
       "baseline_id": "HEAD-ARK55-01",
       "bytes": 5639781,
       "filename": "小乐全身正式原画.png",
-      "repo_path": "角色原画/小乐全身正式原画.png",
+      "repo_path": "source/角色原画/小乐全身正式原画.png",
       "role": "identity",
       "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
     },
     {
       "bytes": 97982,
-      "filename": "数学课上听讲-01.webp",
-      "repo_path": "学习与校园/数学课上听讲-01.webp",
+      "filename": "听老师讲三角形.webp",
+      "repo_path": "小乐的小书桌/听老师讲三角形.webp",
       "role": "pose",
       "sha256": "ebf6433c28109bcfea6319bffcca2a52e3227b7480ca7196b44e884ffd194ad0"
     },

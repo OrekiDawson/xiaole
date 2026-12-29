@@ -63,14 +63,14 @@
   "composite": "将局部精修返回图中的后方栏网与外侧通道合入 2672×1504 原稿，保留原图的字符、人物、前景设施和颜色元数据。",
   "output": [
     {
-      "filename": "幻贝家海洋球池-02.png",
+      "filename": "捧起一颗蓝色小球.png",
       "width": 2672,
       "height": 1504,
       "bytes": 5236504,
       "sha256": "cbcedb18129be85425aa4edfdf2d8c40c14009a5e70f6bb2c83d023fd81e525a"
     },
     {
-      "filename": "幻贝家海洋球池-02.webp",
+      "filename": "捧起一颗蓝色小球.webp",
       "width": 1920,
       "height": 1081,
       "bytes": 232668,

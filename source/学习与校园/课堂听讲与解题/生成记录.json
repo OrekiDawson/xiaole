@@ -11,7 +11,7 @@
       {
         "asset_id": "CH-PROP-ARK-55-01",
         "baseline_id": "HEAD-ARK55-01",
-        "repo_path": "角色原画/小乐全身正式原画.png",
+        "repo_path": "source/角色原画/小乐全身正式原画.png",
         "role": "identity",
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
       },
@@ -21,7 +21,7 @@
         "sha256": "2c316b075f26ef0563295b079905b8ae7a34c753840e51a79f5750ad7c830702"
       },
       {
-        "repo_path": "学习与校园/课桌前背诵古诗-03.png",
+        "repo_path": "小乐的小书桌/想起古诗的下一句.png",
         "role": "pose",
         "sha256": "d53ce755d57b4653bc296427890d34f7a55c87c19f780da4fba7845437ded303"
       }
@@ -44,7 +44,7 @@
       {
         "asset_id": "CH-PROP-ARK-55-01",
         "baseline_id": "HEAD-ARK55-01",
-        "repo_path": "角色原画/小乐全身正式原画.png",
+        "repo_path": "source/角色原画/小乐全身正式原画.png",
         "role": "identity",
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
       },
@@ -67,7 +67,7 @@
       {
         "asset_id": "CH-PROP-ARK-55-01",
         "baseline_id": "HEAD-ARK55-01",
-        "repo_path": "角色原画/小乐全身正式原画.png",
+        "repo_path": "source/角色原画/小乐全身正式原画.png",
         "role": "identity",
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
       },
@@ -100,7 +100,7 @@
       {
         "asset_id": "CH-PROP-ARK-55-01",
         "baseline_id": "HEAD-ARK55-01",
-        "repo_path": "角色原画/小乐全身正式原画.png",
+        "repo_path": "source/角色原画/小乐全身正式原画.png",
         "role": "identity",
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
       },
@@ -128,7 +128,7 @@
       {
         "asset_id": "CH-PROP-ARK-55-01",
         "baseline_id": "HEAD-ARK55-01",
-        "repo_path": "角色原画/小乐全身正式原画.png",
+        "repo_path": "source/角色原画/小乐全身正式原画.png",
         "role": "identity",
         "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
       },
