@@ -16,28 +16,23 @@ ROOT = Path(__file__).resolve().parents[3]
 CHANNELS = Path.home() / ".dsh-go/agents/backends/codex/channels.json"
 MODEL = "gpt-image-2"
 AGES = (
-    ("toddler", "幼儿，90 厘米，黄色上衣和蓝背带裤"),
-    ("preschool", "学龄前，110 厘米，橘色卫衣"),
-    ("primary-lower", "小学低年级，125 厘米，浅蓝夹克"),
-    ("primary-upper", "小学高年级，145 厘米，主线 11 岁，蓝白外套"),
-    ("junior-high", "初中，160 厘米，青绿夹克"),
-    ("senior-high", "高中，170 厘米，酒红夹克"),
-    ("university", "大学，175 厘米，深蓝外套"),
-    ("adult", "成年，175 厘米，橄榄绿开衫"),
+    ("toddler", "幼儿。圆脸、短肢和幼儿体态，黄色上衣、蓝色背带裤。"),
+    ("preschool", "学龄前。脸颊圆润，肩窄，身体比幼儿修长，穿橘色卫衣。"),
+    ("primary-lower", "小学低年级。童颜，躯干和腿比学龄前稍长，穿浅蓝夹克与深蓝裤。"),
+    ("primary-upper", "小学高年级，11 岁。保留约 7～8 岁的童稚眉眼及 11 岁体态，穿蓝白运动上衣。"),
+    ("junior-high", "初中。肩颈和腿开始拉长，脸颊仍圆润，穿青绿色夹克。"),
+    ("senior-high", "高中。肩颈进一步长开，腿部修长，脸仍柔和，穿酒红夹克。"),
+    ("university", "大学。成年身量，清秀童颜，穿深蓝外套与灰色内搭。"),
+    ("adult", "成年。与大学阶段同高，肩颈骨架更成熟，眉眼柔和，穿橄榄绿开衫。"),
 )
 TITLE = "在童年的乐园里相遇"
-PICTURE = """画一张约 2.6:1 的高清横向水粉绘本长卷《在童年的乐园里相遇》。
-同一座适龄儿童乐园、同一午后、同一连续地面和透视。暖阳穿过树荫，低篱笆与弯曲小径贯穿，
-草木、树影、纸纹和水粉笔触连成一个有前后景的空间。画面留有呼吸，颜色温润清亮。
-画面从左至右出现恰好八个小乐：幼儿蹲着伸手拨木陀螺，学龄前小乐坐稳木马握住扶手；
-小学低年级在小红摇摇车里握方向盘，十一岁的小乐刚从有护栏的低滑梯下来，回头笑；
-初中小乐侧着身绕起悠悠球线，回望十一岁的自己；高中小乐沿同一条路走来，摊手示意；
-大学小乐坐在长椅边低头翻一本旧绘本，成年小乐站在椅旁弯腰，小心接住他递来的乐园门票。
-动作、表情、视线和接触自然，八人可分组互动，姿态有起伏，轮廓与五官仍容易分辨。
-以同场地透视表现成长差别，小学生保留童稚面容，大学与成年同高并有相近但可辨的成熟体态。
-延续各阶段发型、呆毛、眉眼、轮廓及代表衣色；十一岁上衣胸口用同色净布，左腕露出时戴正式深蓝儿童表。
-大孩子和成人使用适合自己体型的地面空间、玩具或座椅。完成一张连贯长卷，
-没有拼贴边框、分栏、序号、标签、标题字、额外人物、原画站姿陈列或重复人物。"""
+PICTURE = """画一张约 2.6:1 的高清横向绘本长卷《在童年的乐园里相遇》。八个小乐是同一个人不同时期的模样，每个阶段出现一次。用相同的黑色短发、微翘的发梢和眉眼延续身份，用骨架、四肢、面容与衣着区分年龄。参考原画中的衣色方便辨认，动作和随身物品由下文的故事决定。
+
+取同一座儿童乐园的宽视野。低篱笆从树荫里伸出来，一条弯曲的小径从左边木马旁经过，绕过低滑梯，再通向右边树下的长椅。八个小乐沿路从幼儿到成年依序展开，聚散随场景，不同年龄的自己可以回头、弯腰或彼此对视。草木、地面接触和午后光影沿同一空间延伸，远近据同一视点。参考儿童乐园中的视觉尺度，站直并处在同一景深时从幼儿约 90 厘米逐渐长高至大学和成年约 175 厘米。学龄前约 110、小学低年级约 120、11 岁主线约 140、初中约 155、高中约 165 厘米。坐姿、蹲姿、鞋底、台阶和远近自然影响画面中的高度，身量和肢体发育仍按各阶段。
+
+左边的幼儿蹲在木马旁，皱着一点眉头，伸手碰一只刚停下的木陀螺。坐稳木马的学龄前小乐握着扶手，低头笑着看它。低年级小乐在小红摇摇车里握住方向盘，抬眼朝滑梯那边望。十一岁的小乐刚滑到低滑梯末端，双脚着地，侧脸笑着看初中的自己。初中小乐站在滑道旁边的空地上，侧身绕起悠悠球的线。高中小乐沿小径慢下脚步，好奇地看他怎样收绳。长椅边，大学小乐坐着翻开旧绘本，举起夹在书页中的小小乐园门票。成年小乐从右边倾身伸手去接，眉眼里带着认出来的惊喜。木马、摇摇车和滑梯都按适龄使用画清支撑与接触。十一岁小乐的蓝白上衣胸口保持净色，左腕在自然可见时戴深蓝儿童表。
+
+用不透明水粉色块、柔软边缘和可见纸纹画出暖阳与树影。让孩子的手势、笑容和目光把旁边的人连在一起，右端门票的相认呼应左端最小的小乐望向玩具的好奇。各人轮廓和神情清楚，树荫和路径留出空间。交一幅连续完整的插画，画面不加文字、标题、分格线或拼贴边框。"""
 
 
 def png_bytes(image, **options):
@@ -135,10 +130,11 @@ def integrate_region(base, box, edited):
 def run(args):
     boards, references = identity_boards()
     inputs = [("childhood-anchors.png", boards[0]), ("later-anchors.png", boards[1])]
-    guide = "两张身份参考板都按从左到右排列。" + "；".join(
-        f"第{index // 4 + 1}板第{index % 4 + 1}格：{description}"
+    first_board = 2 if args.source else 1
+    guide = "身份参考来自两张图板，每张均从左到右排列：" + " ".join(
+        f"输入图 {first_board + index // 4} 第 {index % 4 + 1} 格：{description}"
         for index, (_, description) in enumerate(AGES)
-    ) + "。参考板仅作人物身份和画风依据。"
+    ) + " 图板只用于辨认各年龄身份和水粉风格。"
     source = None
     if args.source:
         source = original_png(args.source.read_bytes())
@@ -148,23 +144,29 @@ def run(args):
             raise ValueError("局修框须在原画内部且宽高各至少 128 像素。")
         inputs.insert(0, ("existing-scene-crop.png", png_bytes(source.crop(args.region))))
         prompt = ("第一张是长卷现有局部，按原画裁切比例和视角返回这块画面，保持四周构图、"
-                  "光线、色彩和接缝。第二、三张分别是下面说的第一、二张身份参考板。" + guide + "具体只修：" + args.note)
+                  "光线、色彩和接缝。输入图 2、3 是年龄阶段参考板。" + guide + "具体只修：" + args.note)
     else:
         prompt = guide + "\n\n" + PICTURE
+
+    evidence = {
+        "title": TITLE, "model": MODEL, "provider": "kimiarena", "prompt": prompt,
+        "size": "auto", "quality": "high", "output_format": "png", "n": 1, "key_env": args.key_env,
+        "references": references, "inputs": {name: sha256(data).hexdigest() for name, data in inputs},
+        "program_sha256": sha256(Path(__file__).read_text(encoding="utf-8").encode("utf-8")).hexdigest(),
+        "status": "prepared",
+    }
+    if source:
+        evidence["region"] = args.region
+        evidence["source_sha256"] = sha256(args.source.read_bytes()).hexdigest()
+    if args.render:
+        reviewed = json.loads(args.reviewed_plan.read_text(encoding="utf-8"))
+        if reviewed != evidence:
+            raise ValueError("程序、完整提示词或参考图与同版审查记录不一致。")
 
     out = args.output_dir
     out.mkdir(exist_ok=False)
     for name, data in inputs:
         (out / name).write_bytes(data)
-    evidence = {
-        "title": TITLE, "model": MODEL, "provider": "kimiarena", "prompt": prompt,
-        "size": "auto", "quality": "high", "references": references,
-        "inputs": {name: sha256(data).hexdigest() for name, data in inputs},
-    }
-    if source:
-        evidence["region"] = args.region
-        evidence["source_sha256"] = sha256(args.source.read_bytes()).hexdigest()
-    evidence["status"] = "prepared"
     receipt = out / "制作记录.json"
 
     def record():
@@ -199,10 +201,13 @@ def main():
     parser.add_argument("--render", action="store_true", help="程序同版双审通过后，实际调用一次 GPT Image")
     parser.add_argument("--key-env", choices=("DSH_TUI_CODEX_CHANNEL_TOKEN", "KIMIARENA_API_KEY"),
                         default="DSH_TUI_CODEX_CHANNEL_TOKEN", help="现有渠道的凭据环境变量名")
+    parser.add_argument("--reviewed-plan", type=Path, help="带完整提示词和参考图摘要的同版审查记录")
     parser.add_argument("--source", type=Path, help="局部精修时使用的完整长卷 PNG")
     parser.add_argument("--region", nargs=4, type=int, metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"))
     parser.add_argument("--note", help="指明局部需要修改的画面细节")
     args = parser.parse_args()
+    if args.render and not args.reviewed_plan:
+        parser.error("正式生图须传入已完成双审的 --reviewed-plan。")
     if any((args.source, args.region, args.note)) and not all((args.source, args.region, args.note)):
         parser.error("局部精修须同时指定 --source、--region 和 --note。")
     try:
