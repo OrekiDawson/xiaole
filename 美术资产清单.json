@@ -3,6 +3,15 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "CT01-WEST-LAKE-BOAT-STORY",
+      "path": "城市旅行/杭州/小船划过西湖.png",
+      "bytes": 6765365,
+      "sha256": "ae55e4efa32a03a3287c5d496c24621d9f6710f669b4316f0c028eb761642787",
+      "status": "双机同版双审通过的杭州故事插画",
+      "source": "source/城市旅行/杭州/小船划过西湖/制作与首审.md",
+      "note": "图号 130。舟中小乐回头看邻船摇橹散开的水纹。方舟原件保留。蜂巢 tyn32w。"
+    },
+    {
       "id": "IC01-FIRST-FLOOR-PLAN",
       "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/一楼电玩世界平面图.svg",
       "bytes": 32369,
