@@ -1,0 +1,62 @@
+{
+  "original": {
+    "path": "换鞋进去玩/小乐常去的室内游乐中心/从海绵块里探出头.png",
+    "sha256": "cad1fd2894385b5d740ec003e59923e07d5b58e4d614e0059f395ba6242fa236",
+    "size": [
+      2368,
+      1664
+    ]
+  },
+  "source_crop": {
+    "file": "精修输入.png",
+    "box": [
+      1728,
+      930,
+      2368,
+      1570
+    ],
+    "sha256": "d3de2f8845984a78cff580bfe0773c62b29e58651e7f949f92bc956101a59292"
+  },
+  "raw_edit": {
+    "file": "p1-980-socks.png",
+    "sha256": "ded161e28e083eb1e718a74b7e0a74d583973ecfb62d3d5a88ce7b29aa65f2a8",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "alignment": {
+    "inverse_affine": [
+      [
+        1.0023819208145142,
+        0.0006353951757773757,
+        -0.5510928630828857
+      ],
+      [
+        1.3664326615980826e-05,
+        1.001866102218628,
+        -0.4605613350868225
+      ]
+    ],
+    "correlation": 0.9917727047257491
+  },
+  "alpha_mask": {
+    "file": "合成遮罩.png",
+    "sha256": "3fa02b76308ea9bd9ac76c521c1d76e1500672d8e7d0e8d9ca8e14c02186c7c4"
+  },
+  "result": {
+    "file": "从海绵块里探出头.png",
+    "sha256": "109e641baccdb0eb3fcfa5ab98eea9bcc5ae447871a2dc0ddd3bb1ff26ba702a",
+    "changed_box": [
+      1934,
+      1113,
+      2206,
+      1323
+    ],
+    "outside_mask_pixel_match": true,
+    "size": [
+      2368,
+      1664
+    ]
+  }
+}

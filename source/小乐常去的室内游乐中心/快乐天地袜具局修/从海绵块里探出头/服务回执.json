@@ -1,0 +1,62 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "3f71bd6bd9861bb168c7d7b6caa55bf7f70fbe1eb4a5ed103bb1b4b6e5fd8748",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-30T17:42:29.285038958+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2492249,
+    "filename": "p1-980-socks.png",
+    "height": 1254,
+    "sha256": "ded161e28e083eb1e718a74b7e0a74d583973ecfb62d3d5a88ce7b29aa65f2a8",
+    "width": 1254
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 563750,
+      "filename": "精修输入.png",
+      "repo_path": "980/精修输入.png",
+      "role": "edit",
+      "sha256": "d3de2f8845984a78cff580bfe0773c62b29e58651e7f949f92bc956101a59292"
+    },
+    {
+      "bytes": 647688,
+      "filename": "W38.png",
+      "repo_path": "W38.png",
+      "role": "wardrobe",
+      "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+    },
+    {
+      "bytes": 5625338,
+      "filename": "原图.png",
+      "repo_path": "980/原图.png",
+      "role": "pose",
+      "sha256": "cad1fd2894385b5d740ec003e59923e07d5b58e4d614e0059f395ba6242fa236"
+    },
+    {
+      "bytes": 3515680,
+      "filename": "快乐天地场景参考.png",
+      "repo_path": "快乐天地场景参考.png",
+      "role": "device",
+      "sha256": "f2626fab36938676484302bcda54ced001b049d24ec1645c270a39a536745bfd"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "图1是原画的原像素裁切，编辑目标。图2是宝蓝色针织防滑短袜外观，仅作颜色与材质基准。图3为同一幅正式全图，核对人物、接触和位置。图4为快乐天地固定场景，供地垫、软包和灯光参照。输出与图1相同机位、宽高比、画面范围的完整局部图片，保留水粉纸纹。\n改动：把画面右侧橙上衣小乐身后、灰裤脚露出的米白袜改成宝蓝。画面左侧女孩的白袜照原图。袜子沿原光照有受光与暗部，仅在实际可见的袜底前掌或后跟布置细小防滑点。\n保留：除上述脚上袜具和必要的边缘接触影外，原图人物比例、肤色、裤脚、动作、地垫、设备及所有内容逐处保留。沿用现有裁切分辨率和构图。不要新增脚、放大袜子、改变承托位置、画袜面点胶或添加文字。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
