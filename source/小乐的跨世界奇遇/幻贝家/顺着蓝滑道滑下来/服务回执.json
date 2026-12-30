@@ -1,0 +1,55 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "556ec06e970a6bc949256400d56e7aa20634be239e9ba0b2405b1aa0cf41e5ad",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-30T18:21:54.904361700+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2548103,
+    "filename": "fc08-grip-socks.png",
+    "height": 1073,
+    "sha256": "edb41ee4baf8e903b1853fc998fcaf58a5a5f4e1e3786c6f1dba95e6041b5684",
+    "width": 1466
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 445167,
+      "filename": "fc08-edit.png",
+      "repo_path": "inputs/fc08-edit.png",
+      "role": "edit",
+      "sha256": "cd2999fbdfc0343917d9f9a7476c2dc8178d66b6d7bd1bdb268455c80a38772f"
+    },
+    {
+      "bytes": 647688,
+      "filename": "W38.png",
+      "repo_path": "inputs/W38.png",
+      "role": "wardrobe",
+      "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+    },
+    {
+      "bytes": 124011,
+      "filename": "hangzhou-slide-reference.png",
+      "repo_path": "inputs/hangzhou-slide-reference.png",
+      "role": "device",
+      "sha256": "c2900c9be390d0d23ab251e2748a05577f8488bf32f3d8434efe415531bc2354"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "图1是杭州远洋乐堤港幻贝家蓝色船形滑道的已审插画裁切。只把两只蓝条白袜改成图2的纯宝蓝色、贴脚的软针织防滑袜，沿用各自原来的袜口、脚尖朝向、脚掌轮廓、滑行位置和大小。袜筒、脚背、袜尖及可见侧面为纯织纹，无装饰或凸点；实际接触滑面的袜底被遮挡，袜面不画任何防滑点。完全保留双腿、裤脚、两只手、蓝色直滑道、原落脚位置与顺滑面向右下的接触影。图3是杭州同店船形滑梯实景，只作设施参考。只返回与图1边界和宽高比一致的局部。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
