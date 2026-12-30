@@ -25,7 +25,7 @@
   character 加入所选阶段的正式身份并校验哈希。默认使用项目的主线阶段。方舟身份图在前，兼容编辑的编辑目标在前。
   --wardrobe-id WARDROBE-SCHOOL-SPRING-AUTUMN-01 自动取正式款式参考并核对哈希，与 wardrobe= 互斥。
   款式优先查美术资产清单中的正式编号。tools/image-cli/wardrobe.json 补充编号别名。未验收的款式先走衣柜制作流程。
-  兼容模型只有声明支持对应参考图能力才可用。历史 KimiArena 角色精修另外须提交 prop= 或服装参考。
+  兼容模型只有声明支持对应参考图能力才可用。Codex Server 参考图通过 localImage 输入。
 
 条件及优先级
   --scene children 注入约 140 厘米，ordinary 注入 145～150 厘米。--visual-height 正整数以厘米覆盖该默认值。
@@ -63,8 +63,10 @@
   --retries 默认为 3，设为 0 可停用自动重试。超时及熔断设置见 tools/seedream/README.md。
 
 渠道、模型和凭据
-  未配置默认渠道时，generate 和 edit 用 ark（也可写 seedream），refine 用本机历史 kimiarena 入口。
-  方舟默认直连且不继承代理环境，使用 ARK_API_KEY（Windows 也读取用户环境设置）。
+  当前临时策略：新图及大幅重绘通过 Rust 调用火山方舟；局部精修及小幅修改通过 Rust 调用本机 Codex Server（app-server），复用 ChatGPT 登录状态。KimiArena 暂停调用，代码及配置保留。八阶段同框长卷走专用 Python + 本机 app-server，不使用本 Rust CLI 或外部付费接口；见任务书。
+  以下 Provider 参数说明保留现有后端兼容性，不扩大当前渠道范围。不得用 KimiArena 路由执行当前任务。
+  未配置默认渠道时，generate 用 ark（也可写 seedream），edit 与 refine 用 codex-server。Codex Server 通过官方 launcher 启动 app-server，复用本机 Codex ChatGPT 登录；不读取、保存或转交令牌。Codex Server 参考图使用 localImage。
+  方舟默认直连且不继承代理环境，使用 ARK_API_KEY（Windows 也读取用户环境设置）。Codex Server 接口目前为实验性接口，行为可能随 Codex CLI 版本变化。可用 XIAOLE_CODEX_CLI 指定官方 launcher 路径；默认从 PATH 查找 codex。
   OpenAI 兼容渠道默认读取本机代理。--network direct|proxy 临时覆盖。代理模式检查 HTTPS_PROXY、
   ALL_PROXY、HTTP_PROXY 及其小写形式，Windows 可取系统静态代理。缺少代理配置会报错。
   --config 可指定本机 JSON、YAML 或 TOML，默认系统配置目录下的 xiaole-image/providers.json。
@@ -105,7 +107,7 @@
     ./tools/image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image --provider studio --model detail --execute refine --scope assets --prompt ./edit.txt --name example-edit --reference edit=./target.png
 
 结果、错误及缓存
-  --output 覆盖路径基准下的默认目录 tmp/seedream。交付同名 PNG 和 JSON，记录请求、参考及校验值。
+  --output 覆盖路径基准下的默认目录 tmp/seedream。可按项目原有规则将正式作品写入正式素材或交付目录，不限于 temp。交付同名 PNG 和 JSON，记录请求、参考及校验值。
   同名产物须改用新名称。超时、中断或结果不明时，先核对服务回执和计量，再处理本机待核实记录及对应的 .attempt。
   缓存默认在系统用户缓存目录下的 xiaole-image，使用 --cache-dir 指向本机独立目录。
   cache status 查看数量与空间，cache list 查看键，cache clean 清理安全数据；保留输出文件和待核实状态。

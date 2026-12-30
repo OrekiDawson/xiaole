@@ -68,7 +68,10 @@
         130
       ],
       "children_height": 120,
-      "school_grades": [1, 3],
+      "school_grades": [
+        1,
+        3
+      ],
       "pioneer_scarf": {
         "template": "tools/image-cli/prompts/pioneer-scarf-small.txt",
         "last_grade": 3
@@ -88,7 +91,10 @@
         150
       ],
       "children_height": 140,
-      "school_grades": [4, 6],
+      "school_grades": [
+        4,
+        6
+      ],
       "pioneer_scarf": {
         "template": "tools/image-cli/prompts/pioneer-scarf-large.txt",
         "last_grade": 6
@@ -126,7 +132,10 @@
         165
       ],
       "children_height": 155,
-      "school_grades": [7, 9],
+      "school_grades": [
+        7,
+        9
+      ],
       "pioneer_scarf": {
         "template": "tools/image-cli/prompts/pioneer-scarf-large.txt",
         "last_grade": 8,
@@ -161,7 +170,10 @@
         175
       ],
       "children_height": 165,
-      "school_grades": [10, 12],
+      "school_grades": [
+        10,
+        12
+      ],
       "contexts": {
         "campus": [
           "使用正式高中教室参考，班额 35 名学生，五排七列独立课桌。试卷、笔记和倒计时只按实际分镜出现。"
@@ -204,7 +216,7 @@
       "template": "tools/image-cli/prompts/age-stages/adult.txt",
       "identity": {
         "path": "source/小乐的成长相册/成年/长大后的小乐.png",
-        "sha256": "76e205958608f3ffef3d0a88a6219fddeea90d00adb94058caab84e91dfab59a",
+        "sha256": "5deafbe720acebe5df6742ac5536836ee3874e066a644dede2cc359d6a4b6b48",
         "asset_id": "AGE06-ADULT-BASE",
         "accepted": true
       },

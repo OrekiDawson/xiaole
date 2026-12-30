@@ -68,11 +68,11 @@
     {
       "id": "AGE06-ADULT-BASE",
       "path": "source/小乐的成长相册/成年/长大后的小乐.png",
-      "bytes": 5421973,
-      "sha256": "76e205958608f3ffef3d0a88a6219fddeea90d00adb94058caab84e91dfab59a",
-      "status": "正式固定参考，同版独立双审通过",
+      "bytes": 2001320,
+      "sha256": "5deafbe720acebe5df6742ac5536836ee3874e066a644dede2cc359d6a4b6b48",
+      "status": "作者定稿正式固定参考；黄色积木 T 恤版；冻结保护",
       "source": "source/小乐的成长相册/成年/长大后的小乐制作与审阅.md",
-      "note": "图号 110。成年全身身份基准，代表赤足身高 175 厘米。"
+      "note": "图号 110。成年全身身份基准，代表赤足身高 175 厘米。未经作者再次明确要求不得修改或重新审阅。"
     },
     {
       "id": "FM02-XIAOLE-MOTHER-FULL",
@@ -166,7 +166,9 @@
     },
     {
       "id": "AGE-KG01-BLOCK-STORY",
-      "age_stages": ["preschool"],
+      "age_stages": [
+        "preschool"
+      ],
       "path": "小乐的过去和未来/上幼儿园的日子/积木角的小桥.png",
       "bytes": 5591708,
       "sha256": "4264400d900f0cd07ed4f37ca749fd21db2bff3098ea40ebbf461f5746b9ed11",
@@ -275,7 +277,9 @@
     },
     {
       "id": "T08-HAND-SPUN-TOP-STORY",
-      "age_stages": ["primary-upper"],
+      "age_stages": [
+        "primary-upper"
+      ],
       "path": "小乐的玩具箱/看它能转多久.png",
       "bytes": 5773729,
       "sha256": "3293b99445ef3a4285c67515acdf32f03b501f78ac2846b73bbd73d7be85fd00",
@@ -3481,7 +3485,9 @@
     },
     {
       "id": "AGE07-FIDGET-SPINNER-01",
-      "age_stages": ["junior-high"],
+      "age_stages": [
+        "junior-high"
+      ],
       "path": "source/小乐的玩具箱/小乐的指尖陀螺/小乐的指尖陀螺.png",
       "bytes": 2305192,
       "sha256": "dabc02f31832a72c25def207bd7b5c8b5077bf5a52986e836474f5d88ee8c78c",

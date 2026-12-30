@@ -1,5 +1,9 @@
 # 小乐的图生图工具
 
+## 当前阶段渠道规则（临时）
+
+新图及大幅重绘通过 Rust 工具调用火山方舟；既有画稿的局部精修及小幅修改通过 Rust 工具调用本机 Codex Server（`app-server`），复用本机 ChatGPT 登录状态。KimiArena 暂停调用，保留实现及配置。八阶段同框长卷例外沿用专用 Python 程序调用本机 Codex Server（app-server），允许多张测试候选，不用 Rust 或外部付费接口。详细构图与审核流程见任务书。生图输出目录、参考素材管理、批量组织、审核及正式交付沿用项目原规则，不限于 `temp/`。以下 Provider 与 KimiArena 接口章节记录现有后端实现；与上述调用范围冲突的命令不用于当前制作。
+
 当前制作入口为统一 Rust CLI。通过 Git 同步仓库后，Windows 使用 [xiaole-image.exe](../image-cli/bin/x86_64-pc-windows-gnu/xiaole-image.exe)，Linux 使用 [xiaole-image](../image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image)。运行 `--help` 查看命令、渠道配置和双平台示例；开画前用 `--print-prompt` 离线核对。两端正式文件采用本地同源码构建。运行无需安装 MSYS2 或 Rust。现行配置见[提示词与中文帮助](#统一-rust-工具的提示词与中文帮助)。
 
 ## 在独立目录使用
@@ -30,7 +34,7 @@ Windows 在 PowerShell `-NoProfile` 中运行 `xiaole-image.exe`，参数相同�
 
 下文的 Python 命令和验收记录保留供历史画稿追溯。新任务使用上面的 Rust 工具。
 
-Windows 与 Linux 的 Codex 都可以使用本机已授权的火山方舟 SDK 调用 Seedream 5.5（`doubao-seedream-5-5-261028`），或用已配置的 KimiArena 做 GPT Image 精调。复用已有 Python 环境中的 `arkruntime` 和 `httpx`。Windows 使用现有用户环境变量，Linux 在已加载 `.bashrc` 的交互式 Bash 中运行，脚本从进程环境继承凭据。凭据留在各自设备，由工具直接读取。
+历史 Python 后端支持火山方舟 Seedream 5.5（`doubao-seedream-5-5-261028`）和 KimiArena GPT Image。当前新图及大幅重绘走 Rust-方舟；小幅精修走 Rust-Codex Server。KimiArena 暂停调用。下方旧脚本和配置只说明保留的实现，不改变当前渠道规则。
 
 ### 角色编辑
 
@@ -72,9 +76,9 @@ Linux 在已加载 `.bashrc` 的 Bash 中执行同一脚本。
 - 离线测试：`tests/seedream/test_ark_image.py`。
 - 六项 Seedream 离线测试已通过；正式 `HEAD-ARK55-01` 高清原 PNG、D2 压缩校样、R2 结构图三图离线预检通过；`arkruntime` 0.30.0 的参数签名核对通过。本节记录当时的离线预检范围。实际出图记录见各作品的 PNG 与同名 JSON。
 
-### KimiArena GPT Image 精修
+### KimiArena GPT Image 精修（暂停调用）
 
-原有方舟命令不变。精修使用 --provider kimiarena，固定走已通过**单次实际多参考编辑验证**的 `gpt-image-2` 与现有渠道的 `/images/edits`。加 `edit=` 指定编辑对象；有小乐时自动校验并加入正式原画，还须加 `prop=` 道具设计图。提示词分别写「改动」与「保留」，不重新设计角色。
+该后端、配置及测试记录保留。当前制作不得按本节命令调用 KimiArena；局部精修及小幅修改改由 Rust 调用本机 Codex Server。参考图和编辑目标仍按各任务的既有制作规范组织。
 
 默认只做离线检查。本机已配置 `KIMIARENA_API_KEY` 时，实际请求加 `--execute --use-kimiarena-env`。Windows 的内置 KimiArena 优先读取进程中的同名变量。若长驻 Agent 启动时未继承该变量，工具读取当前 Windows 用户持久环境中同名的设置。Linux 和自定义 Provider 沿用进程环境。由现有 KimiArena 渠道注入凭据的进程可加 `--execute --use-active-kimiarena-channel`。两种方式均沿用现有的 KimiArena 编辑地址。若提交后失败，留存本地 `.attempt` 防同名重发；先核对本次请求是否出图或计量，再决定下一步。
 
@@ -272,7 +276,7 @@ xiaole-image --execute batch --report 两项.results.json -- --task generate --s
 
 ## 故事素材反向提取
 
-故事、服装、玩具、设备或环境中已确认设计的独立提取和同款视角衍生用 GPT Image 2。按 Rust 素材提取专项执行，通过 GPT Image 2 实际提交已确认原图。专项入口以已双端验收的正式版本为准，未验收时保留队列依赖与实际状态。制作记录保留源图编号、路径和本次回执。模型不可用时保留任务，继续其他可执行工作。确定性裁剪、导出和 SVG 使用适合的本地工具。
+故事、服装、玩具、设备或环境中已确认设计的独立提取和同款视角新素材由 Rust 调用火山方舟完成；基于既有画稿的局部修改由 Rust 调用本机 Codex Server 完成。按 Rust 素材提取专项执行，实际提交适用的已确认原图。专项入口以已双端验收的正式版本为准，未验收时保留队列依赖与实际状态。制作记录保留源图编号、路径和本次回执。沿用项目当前生图渠道及素材交接规则。确定性裁剪、导出和 SVG 使用适合的本地工具。
 
 ## 跨年龄适配要求
 
