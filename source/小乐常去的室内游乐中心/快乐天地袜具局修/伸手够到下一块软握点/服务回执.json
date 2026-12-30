@@ -1,0 +1,62 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "2ac377b93187c5b3e31ff76b0b2245305df36dd207139a1ea9a5427c6c8d1934",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-30T17:45:43.489437912+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2473874,
+    "filename": "p1-1050-socks.png",
+    "height": 925,
+    "sha256": "5511084057c115ec119732ce6bf7d0dc90b1791f7c7066537e7d247e2602354e",
+    "width": 1701
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 1583485,
+      "filename": "精修输入.png",
+      "repo_path": "1050/精修输入.png",
+      "role": "edit",
+      "sha256": "ccf7e3f657755d1a121640e12e051504f030903f9c9d654d970206c2c15d6b65"
+    },
+    {
+      "bytes": 647688,
+      "filename": "W38.png",
+      "repo_path": "W38.png",
+      "role": "wardrobe",
+      "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+    },
+    {
+      "bytes": 6117739,
+      "filename": "原图.png",
+      "repo_path": "1050/原图.png",
+      "role": "pose",
+      "sha256": "ada1986bae86d868dfee7f227bde3920c7eb50e3dbf0b2cbae5bb4c6541e8eec"
+    },
+    {
+      "bytes": 3515680,
+      "filename": "快乐天地场景参考.png",
+      "repo_path": "快乐天地场景参考.png",
+      "role": "device",
+      "sha256": "f2626fab36938676484302bcda54ced001b049d24ec1645c270a39a536745bfd"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "图1是原画的原像素裁切，编辑目标。图2是宝蓝色针织防滑短袜外观，仅作颜色与材质基准。图3为同一幅正式全图，核对人物、接触和位置。图4为快乐天地固定场景，供地垫、软包和灯光参照。输出与图1相同机位、宽高比、画面范围的完整局部图片，保留水粉纸纹。\n改动：近景橙色上衣小乐两只白袜改为宝蓝针织防滑袜。靠左脚保留与蓝色攀爬握点的踩踏，另一脚保留垫上的位置和受力。背景攀玩者靠右的裸足补一只合脚的浅灰防滑短袜，保留原腿、另一只已有袜及两组动作。袜子沿原光照有受光与暗部，仅在实际可见的袜底前掌或后跟布置细小防滑点。\n保留：除上述脚上袜具和必要的边缘接触影外，原图人物比例、肤色、裤脚、动作、地垫、设备及所有内容逐处保留。沿用现有裁切分辨率和构图。不要新增脚、放大袜子、改变承托位置、画袜面点胶或添加文字。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

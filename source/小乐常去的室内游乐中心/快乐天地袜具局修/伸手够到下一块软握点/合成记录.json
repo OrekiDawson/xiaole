@@ -1,0 +1,63 @@
+{
+  "original": {
+    "path": "换鞋进去玩/小乐常去的室内游乐中心/伸手够到下一块软握点.png",
+    "sha256": "ada1986bae86d868dfee7f227bde3920c7eb50e3dbf0b2cbae5bb4c6541e8eec",
+    "size": [
+      2368,
+      1776
+    ]
+  },
+  "source_crop": {
+    "file": "精修输入.png",
+    "box": [
+      660,
+      855,
+      2132,
+      1655
+    ],
+    "sha256": "ccf7e3f657755d1a121640e12e051504f030903f9c9d654d970206c2c15d6b65"
+  },
+  "raw_edit": {
+    "file": "p1-1050-socks.png",
+    "sha256": "5511084057c115ec119732ce6bf7d0dc90b1791f7c7066537e7d247e2602354e",
+    "size": [
+      1701,
+      925
+    ]
+  },
+  "alignment": {
+    "inverse_affine": [
+      [
+        0.9584639072418213,
+        0.01745649240911007,
+        -6.979948043823242
+      ],
+      [
+        0.0013159281807020307,
+        0.9669510126113892,
+        -4.541196823120117
+      ]
+    ],
+    "correlation": 0.9742548242356753
+  },
+  "edge_color_harmonization": null,
+  "alpha_mask": {
+    "file": "合成遮罩.png",
+    "sha256": "72171293dc719f1e810dab73c354f0df5c38db5ecd11fd38237f86a68390fb9d"
+  },
+  "result": {
+    "file": "伸手够到下一块软握点.png",
+    "sha256": "5c3c64746d233619f0468f802ebf7b49ba2e6fafc35c61b287421b0eca94c8d6",
+    "changed_box": [
+      732,
+      1041,
+      2081,
+      1607
+    ],
+    "outside_mask_pixel_match": true,
+    "size": [
+      2368,
+      1776
+    ]
+  }
+}

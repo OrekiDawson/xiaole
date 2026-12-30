@@ -1,0 +1,63 @@
+{
+  "original": {
+    "path": "换鞋进去玩/小乐常去的室内游乐中心/沿弯弯的平衡木走过去.png",
+    "sha256": "0c1d4c1078f9632c3a4b98db70bb41d782c01d661aa8f58a5ecef781c6762528",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "source_crop": {
+    "file": "精修输入.png",
+    "box": [
+      590,
+      305,
+      1102,
+      817
+    ],
+    "sha256": "c64ee1b45d3f10b1b63148718ef37fe2d33c41bbb847708f365d038d17196251"
+  },
+  "raw_edit": {
+    "file": "p1-1120-socks.png",
+    "sha256": "372b673691355cfedb08ba67842fd611f0f961f19ef954ffbf68c1bb04d720bf",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "alignment": {
+    "inverse_affine": [
+      [
+        1.0004018545150757,
+        -0.000328913884004578,
+        0.005364249460399151
+      ],
+      [
+        0.0006581085617654026,
+        1.001051664352417,
+        -0.2511477768421173
+      ]
+    ],
+    "correlation": 0.9919364129182401
+  },
+  "edge_color_harmonization": null,
+  "alpha_mask": {
+    "file": "合成遮罩.png",
+    "sha256": "01f7b8117adb8410d568966a2869488c44e9ac2af1d6f8e84b2726d8d64753e6"
+  },
+  "result": {
+    "file": "沿弯弯的平衡木走过去.png",
+    "sha256": "3b9e228ed7544a26e162f63f168169083cd812fb6d8bca37a6426bd48e7aca71",
+    "changed_box": [
+      743,
+      542,
+      913,
+      653
+    ],
+    "outside_mask_pixel_match": true,
+    "size": [
+      1672,
+      941
+    ]
+  }
+}

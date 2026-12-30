@@ -1,0 +1,126 @@
+{
+  "original": {
+    "path": "换鞋进去玩/小乐常去的室内游乐中心/从两只软滚筒中钻出来.png",
+    "sha256": "1588d215c8bddfb487f592093c266b7d1ccec08c9576514057ebf2bc15f9865a",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "source_crop": {
+    "file": "精修输入.png",
+    "box": [
+      535,
+      270,
+      1095,
+      830
+    ],
+    "sha256": "b2ceb75105937dd811e4e3a9f4fa8b15081f70963735b98659b82e4fff6776ae"
+  },
+  "raw_edit": {
+    "file": "p1-1070-socks.png",
+    "sha256": "53883b8a36cd3ff07cd81ffba0531ddc621f0488351609dad253638237a86312",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "alignment": {
+    "inverse_affine": [
+      [
+        1.0010484457015991,
+        -0.0006071411771699786,
+        -0.029144342988729477
+      ],
+      [
+        0.00047336568241007626,
+        1.0011520385742188,
+        -0.2998659014701843
+      ]
+    ],
+    "correlation": 0.9948426426356913
+  },
+  "edge_color_harmonization": null,
+  "sock_upper_cleanup": {
+    "method": "inpaint bright dots within the two indicated zones",
+    "zones": [
+      [
+        [
+          157,
+          236
+        ],
+        [
+          165,
+          233
+        ],
+        [
+          170,
+          234
+        ],
+        [
+          172,
+          244
+        ],
+        [
+          160,
+          245
+        ],
+        [
+          157,
+          242
+        ]
+      ],
+      [
+        [
+          187,
+          366
+        ],
+        [
+          193,
+          364
+        ],
+        [
+          200,
+          365
+        ],
+        [
+          202,
+          373
+        ],
+        [
+          198,
+          376
+        ],
+        [
+          190,
+          376
+        ],
+        [
+          187,
+          371
+        ]
+      ]
+    ],
+    "mask": "袜面清点遮罩.png",
+    "mask_sha256": "9d328263825d28390342b340a2b51c13bff2933495ef9c160a066d0a394f01d9"
+  },
+  "alpha_mask": {
+    "file": "合成遮罩.png",
+    "sha256": "fd2de16bab6f6ffee9660ddbaeef8cb96af9a7cc0c1a4f417979b31c3133944d"
+  },
+  "result": {
+    "file": "从两只软滚筒中钻出来.png",
+    "sha256": "b9f2a16841932eeedc2398a212b90f2cfc6cae1803cff11169e63c7c7a4b0d65",
+    "changed_box": [
+      676,
+      449,
+      804,
+      669
+    ],
+    "outside_mask_pixel_match": true,
+    "size": [
+      1448,
+      1086
+    ]
+  }
+}
