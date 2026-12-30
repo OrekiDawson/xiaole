@@ -5,45 +5,45 @@
     {
       "id": "AGE01-TODDLER-BASE",
       "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
-      "bytes": 5397101,
-      "sha256": "2152169d5f0a0abc9d1055ded41d14ee4e37c5fcc57a22724aa7ba1b51ea4bab",
-      "status": "正式固定参考，同版独立双审通过",
+      "bytes": 4892047,
+      "sha256": "5348fb8d2fc99e7a78bd071f045bbe08e71daa4ab62fa2569f863d4d81b4dce2",
+      "status": "正式固定参考；八阶段统一整改版",
       "source": "source/小乐的成长相册/幼儿/刚学会走稳的小乐制作与审阅.md",
       "note": "图号 120。幼儿全身身份基准，代表赤足身高 90 厘米。"
     },
     {
       "id": "AGE03-PRIMARY-LOWER-BASE",
       "path": "source/小乐的成长相册/小学低年级/背上新书包的小乐.png",
-      "bytes": 5227983,
-      "sha256": "ea2e461eb6c517f86c0b0b0d478b0426be7303047bf9f2bf0e54a9ce2f153379",
-      "status": "正式固定参考，同版独立双审通过",
+      "bytes": 4611892,
+      "sha256": "bd8cf8008e0c3e47ceb39ab5a2994a4717e27cbabc50496ac05ac89b85faecd5",
+      "status": "正式固定参考；八阶段统一整改版",
       "source": "source/小乐的成长相册/小学低年级/背上新书包的小乐制作与审阅.md",
       "note": "图号 30。小学低年级全身身份基准，代表赤足身高 125 厘米。"
     },
     {
       "id": "AGE-JUNIOR-HIGH-BASE",
       "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
-      "bytes": 5311584,
-      "sha256": "333247f62ee24a32b6dd4164b763042ce23dde768d82bc7d3de4104af0b78a01",
-      "status": "修订版正式固定参考；Codex 初审、作者终审通过",
+      "bytes": 4724254,
+      "sha256": "b961770e605bd01c0668b5f391420e761397322fbf27e91854cee77b711ed654",
+      "status": "正式固定参考；八阶段统一整改版",
       "source": "source/小乐的成长相册/初中/升上初中的小乐制作与审阅.md",
       "note": "图号 70。初中全身身份基准，代表赤足身高 160 厘米。"
     },
     {
       "id": "AGE04-SENIOR-HIGH-BASE",
       "path": "source/小乐的成长相册/高中/读高中的小乐.png",
-      "bytes": 5458549,
-      "sha256": "5ec22ff6579a64246ce1ccad74cd39ce9b8fe25762aee8644ce945f24a473e6b",
-      "status": "修订版正式固定参考；Codex 初审、作者终审通过",
+      "bytes": 4851809,
+      "sha256": "8536a647b3fcd8ef02356baf15256e996138eb3868de0a5d1a7f7d9939a4dba9",
+      "status": "正式固定参考；八阶段统一整改版",
       "source": "source/小乐的成长相册/高中/读高中的小乐制作与审阅.md",
       "note": "图号 100。高中全身身份基准，代表赤足身高 170 厘米。"
     },
     {
       "id": "AGE05-UNIVERSITY-BASE",
       "path": "source/小乐的成长相册/大学/上大学的小乐.png",
-      "bytes": 5376209,
-      "sha256": "c76696e7af24384fcc5db95a5918086b954d993c7bbaf77cd9476d8059ddb287",
-      "status": "复用 Ark 正式画稿；Codex 初审、作者终审通过",
+      "bytes": 4769356,
+      "sha256": "0fa682dbda8558c952db419bfa825f5ad814320d672206a97cff095746e5d361",
+      "status": "正式固定参考；八阶段统一整改版",
       "source": "source/小乐的成长相册/大学/上大学的小乐制作与审阅.md",
       "note": "图号 50。大学全身身份基准，代表赤足身高 175 厘米。"
     },
@@ -68,9 +68,9 @@
     {
       "id": "AGE06-ADULT-BASE",
       "path": "source/小乐的成长相册/成年/长大后的小乐.png",
-      "bytes": 2001320,
-      "sha256": "5deafbe720acebe5df6742ac5536836ee3874e066a644dede2cc359d6a4b6b48",
-      "status": "作者定稿正式固定参考；黄色积木 T 恤版；冻结保护",
+      "bytes": 1825742,
+      "sha256": "3e6c01b0ba878bb92c4787b4adea8701e612df1a5f7fd3c0a99960b909fc04a2",
+      "status": "正式固定参考；八阶段统一整改版；黄色积木 T 恤版",
       "source": "source/小乐的成长相册/成年/长大后的小乐制作与审阅.md",
       "note": "图号 110。成年全身身份基准，代表赤足身高 175 厘米。未经作者再次明确要求不得修改或重新审阅。"
     },
@@ -170,9 +170,9 @@
     {
       "id": "AGE02-PRESCHOOL-BASE",
       "path": "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
-      "bytes": 5192625,
-      "sha256": "b73a350b58d73f855d18051c3932663f5b1e79b4b8a2fb79f3dd0bf4ce4a7ba1",
-      "status": "正式固定参考，同版独立双审通过",
+      "bytes": 4573303,
+      "sha256": "6023d5a29210c146d3d081c6a4e13a003e4ee3dfb5d3b451122a9052f6fb49d8",
+      "status": "正式固定参考；八阶段统一整改版",
       "source": "source/小乐的成长相册/学龄前/上幼儿园的小乐制作与审阅.md",
       "note": "图号 160。学龄前全身身份基准，代表赤足身高约 110 厘米。"
     },
@@ -2263,10 +2263,10 @@
     {
       "id": "CH-PROP-ARK-55-01",
       "path": "source/认识小乐/小乐全身正式原画.png",
-      "bytes": 5639781,
-      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
-      "status": "原始高清原画；用户已确认的正式美术基准原画；整个头部形象正式确定为头部美术基准 HEAD-ARK55-01；其他未确认设计继续推进",
-      "note": "方舟 Seedream 5.5 Python SDK 真实生成；1664×2496；原字节5,639,781 B，SHA-256 1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb。电脑DeepSeek已实际查看原图；手机DeepSeek已实际查看压缩全身/脸部WebP校样并初评，未看全分辨率原PNG。用户已确认整个头部形象为固定基准 HEAD-ARK55-01；其他设计未整体确认；不含摇摇车。"
+      "bytes": 4955361,
+      "sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
+      "status": "正式美术与头部基准 HEAD-ARK55-01；11 岁无鲸胸徽版",
+      "note": "方舟 Seedream 5.5 底稿。现行原件与首页无鲸展示版同字节，仅胸口鲸鱼图案作局部处理。原始方舟版 SHA-256 1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb，历史生成输入保留原哈希。"
     },
     {
       "id": "CH-PROP-C2-REVIEW-01",
@@ -3630,7 +3630,7 @@
     "identity_reference": {
       "asset_id": "CH-PROP-ARK-55-01",
       "path": "source/认识小乐/小乐全身正式原画.png",
-      "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+      "sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
       "role": "唯一正式角色身份基准"
     },
     "mandatory_identity_reference": true,

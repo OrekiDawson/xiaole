@@ -12,7 +12,7 @@
     "docs/小乐的校园衣柜.md"
   ],
   "identity_path": "source/认识小乐/小乐全身正式原画.png",
-  "identity_sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+  "identity_sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
   "asset_manifest": "美术资产清单.json",
   "wardrobe_registry": "tools/image-cli/wardrobe.json",
   "default_age_stage": "primary-upper",
@@ -22,7 +22,7 @@
       "template": "tools/image-cli/prompts/age-stages/toddler.txt",
       "identity": {
         "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
-        "sha256": "2152169d5f0a0abc9d1055ded41d14ee4e37c5fcc57a22724aa7ba1b51ea4bab",
+        "sha256": "5348fb8d2fc99e7a78bd071f045bbe08e71daa4ab62fa2569f863d4d81b4dce2",
         "asset_id": "AGE01-TODDLER-BASE",
         "accepted": true
       },
@@ -38,7 +38,7 @@
       "children_height": 110,
       "identity": {
         "path": "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
-        "sha256": "b73a350b58d73f855d18051c3932663f5b1e79b4b8a2fb79f3dd0bf4ce4a7ba1",
+        "sha256": "6023d5a29210c146d3d081c6a4e13a003e4ee3dfb5d3b451122a9052f6fb49d8",
         "asset_id": "AGE02-PRESCHOOL-BASE",
         "accepted": true
       },
@@ -58,7 +58,7 @@
       "template": "tools/image-cli/prompts/age-stages/primary-lower.txt",
       "identity": {
         "path": "source/小乐的成长相册/小学低年级/背上新书包的小乐.png",
-        "sha256": "ea2e461eb6c517f86c0b0b0d478b0426be7303047bf9f2bf0e54a9ce2f153379",
+        "sha256": "bd8cf8008e0c3e47ceb39ab5a2994a4717e27cbabc50496ac05ac89b85faecd5",
         "asset_id": "AGE03-PRIMARY-LOWER-BASE",
         "accepted": true
       },
@@ -101,7 +101,7 @@
       },
       "identity": {
         "path": "source/认识小乐/小乐全身正式原画.png",
-        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+        "sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
         "asset_id": "CH-PROP-ARK-55-01",
         "accepted": true
       },
@@ -122,7 +122,7 @@
       "template": "tools/image-cli/prompts/age-stages/junior-high.txt",
       "identity": {
         "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
-        "sha256": "333247f62ee24a32b6dd4164b763042ce23dde768d82bc7d3de4104af0b78a01",
+        "sha256": "b961770e605bd01c0668b5f391420e761397322fbf27e91854cee77b711ed654",
         "asset_id": "AGE-JUNIOR-HIGH-BASE",
         "accepted": true
       },
@@ -160,7 +160,7 @@
       "template": "tools/image-cli/prompts/age-stages/senior-high.txt",
       "identity": {
         "path": "source/小乐的成长相册/高中/读高中的小乐.png",
-        "sha256": "5ec22ff6579a64246ce1ccad74cd39ce9b8fe25762aee8644ce945f24a473e6b",
+        "sha256": "8536a647b3fcd8ef02356baf15256e996138eb3868de0a5d1a7f7d9939a4dba9",
         "asset_id": "AGE04-SENIOR-HIGH-BASE",
         "accepted": true
       },
@@ -190,7 +190,7 @@
       "template": "tools/image-cli/prompts/age-stages/university.txt",
       "identity": {
         "path": "source/小乐的成长相册/大学/上大学的小乐.png",
-        "sha256": "c76696e7af24384fcc5db95a5918086b954d993c7bbaf77cd9476d8059ddb287",
+        "sha256": "0fa682dbda8558c952db419bfa825f5ad814320d672206a97cff095746e5d361",
         "asset_id": "AGE05-UNIVERSITY-BASE",
         "accepted": true
       },
@@ -216,7 +216,7 @@
       "template": "tools/image-cli/prompts/age-stages/adult.txt",
       "identity": {
         "path": "source/小乐的成长相册/成年/长大后的小乐.png",
-        "sha256": "5deafbe720acebe5df6742ac5536836ee3874e066a644dede2cc359d6a4b6b48",
+        "sha256": "3e6c01b0ba878bb92c4787b4adea8701e612df1a5f7fd3c0a99960b909fc04a2",
         "asset_id": "AGE06-ADULT-BASE",
         "accepted": true
       },

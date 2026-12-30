@@ -1,0 +1,55 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "bbb67c99c82eea99a35dfedcc7d1732e36dab6805da7596efb197ff5a83a34c6",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-30T19:51:08.192781369+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2380512,
+    "filename": "face-light-junior-high.png",
+    "height": 1254,
+    "sha256": "f4bf5a12f61aa2302c80590f3b781d220d7cf64f66c4322c913c569eae946925",
+    "width": 1254
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 604595,
+      "filename": "头部局修输入.png",
+      "repo_path": "junior-high/头部局修输入.png",
+      "role": "edit",
+      "sha256": "6db681cfa4dcd75997a6c4fd61408daa9d005333c54d7188dc7a825afd9b7b35"
+    },
+    {
+      "bytes": 609415,
+      "filename": "头部局修输入.png",
+      "repo_path": "primary-upper/头部局修输入.png",
+      "role": "prop",
+      "sha256": "d98e080f178836bbe9ae2cff2d66dea6c5cd79398e8ef2ded273214788fc6ef3"
+    },
+    {
+      "bytes": 5311584,
+      "filename": "正式原画.png",
+      "repo_path": "junior-high/正式原画.png",
+      "role": "pose",
+      "sha256": "333247f62ee24a32b6dd4164b763042ce23dde768d82bc7d3de4104af0b78a01"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "图1是目标人物正式全身原画的原像素头部裁切。图2为同一人物11岁原画的照明基准，仅取清透暖红肤色、自然柔光和纸上水粉受光。图3是目标阶段已有正式全身原画，供核对同一人和现有设定。按图1的机位、边界和纸纹输出完整头部局部。\n改动：轻提额头、颧部及鼻梁侧的受光，颊部由暗橙回到清透暖红，保留脸颊原阴影及微张嘴的表情。受光温和、皮肤立体、有微微红润，暗部随原轮廓渐变。\n保留：原眼睛、鼻子、嘴、眉、耳位、下颌、发际线、头发、表情、年龄、颈部、衣领及图1其余所有内容。原纸纹和皮肤微小笔触保留。不要磨皮、重绘造型、把脸变成图2的年龄、加入反光高亮或将皮肤漂成白色。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

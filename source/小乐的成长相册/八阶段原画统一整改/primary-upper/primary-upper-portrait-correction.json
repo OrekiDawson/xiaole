@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "2cfdfec85bad473f6f5d390689d8b6bcb75208962c0877d9381748306e5508b5",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-30T20:07:19.449811+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2541024,
+    "filename": "primary-upper-portrait-correction.png",
+    "height": 1046,
+    "sha256": "6def4b9cb358391324dd189217480baa47f8c760f0cf3c24754d3caff1581f9b",
+    "width": 1503
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 145719,
+      "filename": "11岁蓝胸片局修输入.png",
+      "repo_path": "11岁蓝胸片局修输入.png",
+      "role": "edit",
+      "sha256": "6bd9e8addbb495d94d78cff36de42e68411156a9f38b2c8a3e1e4362d83dd735"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "只编辑图 1 蓝白运动上衣胸前的深蓝鲸鱼图标及紧挨的白色水滴。移除图形并以周围同一块蓝色布料的水粉笔触、明暗和纹理自然接合。保持面料的褶皱明暗方向。同色蓝布恢复为素面。画上原有蓝白拼接、白边、拉链、乐谱本及周边所有元素的位置和外观都保持原状。输出同款构图和画幅的局部 PNG。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

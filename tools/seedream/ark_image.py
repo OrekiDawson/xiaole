@@ -20,7 +20,7 @@ HOST = "ark.cn-beijing.volces.com"
 BASE = f"https://{HOST}/api/v3"
 BASELINE_ID = "HEAD-ARK55-01"
 BASELINE_PATH = Path("source/认识小乐/小乐全身正式原画.png")
-BASELINE_SHA256 = "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+BASELINE_SHA256 = "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9"
 ROLE_LABELS = {"edit": "局部编辑目标", "prop": "道具结构参考", "device": "真实设备参考", "pose": "姿态与构图参考"}
 MAX_REFERENCES = 4  # 项目执行上限；包含正式身份基准。
 

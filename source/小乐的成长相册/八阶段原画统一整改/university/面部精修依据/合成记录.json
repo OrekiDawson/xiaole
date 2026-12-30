@@ -1,0 +1,144 @@
+{
+  "stage": "university",
+  "source": {
+    "path": "source/小乐的成长相册/大学/上大学的小乐.png",
+    "sha256": "c76696e7af24384fcc5db95a5918086b954d993c7bbaf77cd9476d8059ddb287",
+    "size": [
+      1664,
+      2496
+    ]
+  },
+  "reference_stage": "primary-upper",
+  "reference_sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
+  "crop": [
+    440,
+    45,
+    1140,
+    745
+  ],
+  "input_sha256": "3578cdd9801bc7bb514bb1ae1a4229a140a77cf576d0a69f35b7b6bc49ce8774",
+  "shape_polygon": [
+    [
+      223,
+      257
+    ],
+    [
+      255,
+      228
+    ],
+    [
+      285,
+      210
+    ],
+    [
+      326,
+      206
+    ],
+    [
+      367,
+      213
+    ],
+    [
+      395,
+      233
+    ],
+    [
+      423,
+      257
+    ],
+    [
+      437,
+      243
+    ],
+    [
+      452,
+      249
+    ],
+    [
+      462,
+      276
+    ],
+    [
+      456,
+      302
+    ],
+    [
+      430,
+      318
+    ],
+    [
+      410,
+      355
+    ],
+    [
+      381,
+      379
+    ],
+    [
+      345,
+      403
+    ],
+    [
+      316,
+      406
+    ],
+    [
+      283,
+      392
+    ],
+    [
+      257,
+      368
+    ],
+    [
+      237,
+      341
+    ],
+    [
+      214,
+      314
+    ],
+    [
+      210,
+      288
+    ]
+  ],
+  "returned_size": [
+    1254,
+    1254
+  ],
+  "returned_sha256": "722b5f4dced0ad6eeb75250a56dcbc72a569f23403b35197ee87d48b3e5d50ce",
+  "service_receipt_sha256": "cedf86e597b3bdba0b16ff9309e67a744955bc9e11f5a452c1ec146b21adef12",
+  "alignment": [
+    [
+      0.9990687966346741,
+      -0.0005983493756502867,
+      0.7301242351531982
+    ],
+    [
+      0.0006267616408877075,
+      1.0010169744491577,
+      -0.8689197301864624
+    ]
+  ],
+  "alignment_score": 0.9955368006790248,
+  "mask_sha256": "14f44581b19a84bb367f4fdc37ec1ef7124a5d0789638fd8b9957e78341254da",
+  "method": "transfer the smooth lighting and chroma difference from the edited reference to the original brushwork inside the skin mask",
+  "mean_highlight_delta_lstar": 3.37,
+  "target_highlight_lstar_adjustment": 3.6,
+  "changed_bbox": [
+    655,
+    254,
+    900,
+    450
+  ],
+  "outside_mask_pixel_match": true,
+  "output": {
+    "file": "上大学的小乐.png",
+    "sha256": "1aefb2e849d4db8305de9ae4e9a2604168c9b46961b3534289e45e03e46e4d39",
+    "size": [
+      1664,
+      2496
+    ]
+  }
+}

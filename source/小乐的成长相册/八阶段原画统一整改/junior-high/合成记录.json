@@ -1,0 +1,34 @@
+{
+  "method": "沿原画几何与纸纹转移 KimiArena 回图的低频纸面色差和分区皮肤明度色差，后四阶段脸部采用既有同源 KimiArena 色调合成。",
+  "changed_bbox": [
+    0,
+    0,
+    1664,
+    2496
+  ],
+  "pixel_count": 2214467,
+  "alignment_score": 0.989205131998752,
+  "alignment": [
+    [
+      0.9998010993003845,
+      4.3578151235124096e-05,
+      -0.06906277686357498
+    ],
+    [
+      -0.0023005048278719187,
+      1.000540018081665,
+      0.551880419254303
+    ]
+  ],
+  "mask_sha256": "38a1c86ab15b09604c0c0d13ea940fe9354e0e036b9e5c69cdc3c35229f98c29",
+  "stage": "junior-high",
+  "original": "source/小乐的成长相册/初中/升上初中的小乐.png",
+  "original_sha256": "333247f62ee24a32b6dd4164b763042ce23dde768d82bc7d3de4104af0b78a01",
+  "provider_output_sha256": "1a0aa907139c48563644d528ae66786c7ca85bdbe8cc6abf71fc376d6a4bf240",
+  "provider_receipt_sha256": "6c90a8749b89053fc488085c948e36a39e7036891e79c92c23d3d6b4514934f4",
+  "final_sha256": "b961770e605bd01c0668b5f391420e761397322fbf27e91854cee77b711ed654",
+  "final_size": [
+    1664,
+    2496
+  ]
+}
