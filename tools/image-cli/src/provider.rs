@@ -59,6 +59,9 @@ struct Model {
     #[serde(default)]
     qualities: Vec<String>,
     default_quality: Option<String>,
+    #[serde(default)]
+    reasoning_efforts: Vec<String>,
+    default_reasoning_effort: Option<String>,
     response_format: Option<ResponseFormat>,
     #[serde(default)]
     send_png_format: bool,
@@ -241,6 +244,12 @@ impl Providers {
             !(task.use_kimiarena_env && task.use_active_kimiarena_channel),
             "KimiArena 凭据来源只能选一种。"
         );
+        if matches!(name, "ark" | "seedream" | "codex-server") {
+            ensure!(
+                task.reasoning_effort.is_none(),
+                "所选渠道未登记图像推理强度。"
+            );
+        }
         if name == "codex-server" {
             ensure!(
                 task.size.is_none(),
@@ -313,6 +322,30 @@ impl Providers {
             let home = dirs::home_dir().context("找不到本机用户目录。")?;
             let path = home.join(".dsh-go/agents/backends/codex/channels.json");
             if editing {
+                let default_model = Model {
+                    id: "gpt-image-2".into(),
+                    generate: false,
+                    edit: true,
+                    max_references: 4,
+                    image_field: Some(ImageField::Array),
+                    generate_reference_field: None,
+                    sizes: vec!["auto".into()],
+                    default_size: Some("auto".into()),
+                    qualities: ["low", "medium", "high"].map(String::from).to_vec(),
+                    default_quality: Some("high".into()),
+                    reasoning_efforts: Vec::new(),
+                    default_reasoning_effort: None,
+                    response_format: None,
+                    send_png_format: true,
+                    negative_prompt: false,
+                };
+                let sunburst = Model {
+                    id: "gpt-image-2.6-sunburst".into(),
+                    max_references: 3,
+                    qualities: vec!["high".into()],
+                    reasoning_efforts: vec!["high".into()],
+                    ..default_model.clone()
+                };
                 legacy = Provider {
                     base_url: kimi_base(&path)?.to_string(),
                     key_env: if task.use_active_kimiarena_channel {
@@ -323,24 +356,10 @@ impl Providers {
                     .into(),
                     network: Some(Network::Direct),
                     default_model: Some("gpt-image-2".into()),
-                    models: BTreeMap::from([(
-                        "gpt-image-2".into(),
-                        Model {
-                            id: "gpt-image-2".into(),
-                            generate: false,
-                            edit: true,
-                            max_references: 4,
-                            image_field: Some(ImageField::Array),
-                            generate_reference_field: None,
-                            sizes: vec!["auto".into()],
-                            default_size: Some("auto".into()),
-                            qualities: ["low", "medium", "high"].map(String::from).to_vec(),
-                            default_quality: Some("high".into()),
-                            response_format: None,
-                            send_png_format: true,
-                            negative_prompt: false,
-                        },
-                    )]),
+                    models: BTreeMap::from([
+                        (default_model.id.clone(), default_model),
+                        (sunburst.id.clone(), sunburst),
+                    ]),
                 };
                 let source = if task.use_active_kimiarena_channel {
                     CredentialSource::Process
@@ -403,6 +422,7 @@ impl Providers {
                                 | "output_format"
                                 | "response_format"
                                 | "negative_prompt"
+                                | "reasoning_effort"
                         ),
                     "生成参考图扩展字段无效或与常规字段冲突。"
                 );
@@ -443,6 +463,12 @@ impl Providers {
                 task.quality.as_deref(),
                 model.default_quality.as_deref(),
                 &model.qualities,
+            ),
+            (
+                "reasoning_effort",
+                task.reasoning_effort.as_deref(),
+                model.default_reasoning_effort.as_deref(),
+                &model.reasoning_efforts,
             ),
         ] {
             if let Some(value) = chosen.or(default) {

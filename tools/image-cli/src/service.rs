@@ -7,10 +7,14 @@ use std::time::{Duration, Instant};
 use std::{ffi::OsString, path::PathBuf, process::Stdio};
 
 use anyhow::{Context, Result, anyhow, bail, ensure};
+use async_openai::{
+    Client as OpenAiClient, config::OpenAIConfig, error::OpenAIError,
+    middleware::HttpRequestFactory, traits::AsyncTryFrom,
+};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use clap::ValueEnum;
 use reqwest::{
-    Client, ClientBuilder, Proxy, RequestBuilder, Response, StatusCode, Url,
+    Client, ClientBuilder, Proxy, Response, StatusCode, Url,
     header::{HeaderMap, RETRY_AFTER},
     multipart, redirect, retry,
 };
@@ -292,23 +296,38 @@ fn image_payload(job: &Prepared, field: Option<&str>) -> Value {
     payload
 }
 
-fn image_form(job: &Prepared, field: &str) -> Result<multipart::Form> {
-    let fields = job.fields();
-    let mut form = multipart::Form::new();
-    for (name, value) in fields.as_object().context("编辑请求参数无效。")? {
-        let value = value
-            .as_str()
-            .map_or_else(|| value.to_string(), ToOwned::to_owned);
-        form = form.text(name.clone(), value);
+// The compatible gateways accept provider-specific scalar fields and either multipart image key.
+#[derive(Clone)]
+struct EditForm {
+    fields: Value,
+    image_field: &'static str,
+    images: Vec<(Arc<[u8]>, String, &'static str)>,
+}
+
+impl AsyncTryFrom<EditForm> for multipart::Form {
+    type Error = OpenAIError;
+
+    async fn try_from(edit: EditForm) -> Result<Self, Self::Error> {
+        let fields = edit
+            .fields
+            .as_object()
+            .ok_or_else(|| OpenAIError::InvalidArgument("编辑请求参数无效。".into()))?;
+        let mut form = Self::new();
+        for (name, value) in fields {
+            let value = value
+                .as_str()
+                .map_or_else(|| value.to_string(), ToOwned::to_owned);
+            form = form.text(name.clone(), value);
+        }
+        for (bytes, name, mime) in edit.images {
+            let part = multipart::Part::bytes(bytes.to_vec())
+                .file_name(name)
+                .mime_str(mime)
+                .map_err(|_| OpenAIError::InvalidArgument("参考图格式无效。".into()))?;
+            form = form.part(edit.image_field, part);
+        }
+        Ok(form)
     }
-    for image in &job.references {
-        let part = multipart::Part::bytes(image.bytes.to_vec())
-            .file_name(image.name.clone())
-            .mime_str(image.mime)
-            .map_err(|_| anyhow::anyhow!("参考图格式无效。"))?;
-        form = form.part(field.to_owned(), part);
-    }
-    Ok(form)
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1210,20 +1229,105 @@ fn image_bytes(item: &Value) -> Result<Vec<u8>> {
     bail!("Codex Server imageGeneration 没有可读取的 savedPath 或 inline result。")
 }
 
+#[derive(Debug)]
+struct ImageApiRejection {
+    status: StatusCode,
+    detail: ApiErrorDetail,
+    retry_delay: Option<Duration>,
+}
+
+impl std::fmt::Display for ImageApiRejection {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(formatter, "图片渠道返回 HTTP {}", self.status)
+    }
+}
+
+impl std::error::Error for ImageApiRejection {}
+
+async fn check_image_response(mut response: Response) -> Result<Response, OpenAIError> {
+    let status = response.status();
+    if status.is_success() {
+        return Ok(response);
+    }
+    let retry_delay = retry_after(&response);
+    let mut bytes = Vec::new();
+    let _ = read_body(&mut response, &mut bytes, 8192).await;
+    let detail = parse_api_error(response.headers(), &bytes);
+    Err(OpenAIError::Boxed(Box::new(ImageApiRejection {
+        status,
+        detail,
+        retry_delay,
+    })))
+}
+
 impl Connection<'_> {
-    fn request(&self, job: &Prepared) -> Result<RequestBuilder> {
-        let request = self
-            .client
-            .post(self.endpoint.clone())
-            .bearer_auth(&self.key);
-        Ok(match &job.spec.encoding {
-            Encoding::Ark => request.json(&image_payload(job, Some("image"))),
-            Encoding::Json { reference_field } => {
-                request.json(&image_payload(job, reference_field.as_deref()))
+    async fn submit(
+        &self,
+        job: &Prepared,
+        timeout: Duration,
+    ) -> Result<ImageResponse, OpenAIError> {
+        if matches!(job.spec.encoding, Encoding::Ark) {
+            // Ark uses its own route, inline reference JSON and provider-specific options.
+            let response = self
+                .client
+                .post(self.endpoint.clone())
+                .bearer_auth(&self.key)
+                .json(&image_payload(job, Some("image")))
+                .timeout(timeout)
+                .send()
+                .await?;
+            return check_image_response(response)
+                .await?
+                .json()
+                .await
+                .map_err(Into::into);
+        }
+        let (base, _) = self
+            .endpoint
+            .as_str()
+            .rsplit_once("/images/")
+            .ok_or_else(|| OpenAIError::InvalidArgument("兼容渠道缺少图片接口路径。".into()))?;
+        let config = OpenAIConfig::new()
+            .with_api_base(base)
+            .with_api_key(&self.key)
+            .with_org_id("")
+            .with_project_id("");
+        let http = self.client.clone();
+        // Existing project policy owns retries and the submission deadline.
+        let service = tower::service_fn(move |factory: HttpRequestFactory| {
+            let http = http.clone();
+            async move {
+                let mut request = factory.build().await?;
+                *request.timeout_mut() = Some(timeout);
+                check_image_response(http.execute(request).await?).await
             }
-            Encoding::Multipart { image_field } => request.multipart(image_form(job, image_field)?),
-            Encoding::CodexServer => bail!("Codex Server 不使用 HTTP 生图请求。"),
-        })
+        });
+        let client = OpenAiClient::build(self.client.clone(), config).with_http_service(service);
+        let images = client.images();
+        match &job.spec.encoding {
+            Encoding::Json { reference_field } => {
+                images
+                    .generate_byot(image_payload(job, reference_field.as_deref()))
+                    .await
+            }
+            Encoding::Multipart { image_field } => {
+                let images_to_upload = job
+                    .references
+                    .iter()
+                    .map(|image| (image.bytes.clone(), image.name.clone(), image.mime))
+                    .collect();
+                images
+                    .edit_byot(EditForm {
+                        fields: job.fields(),
+                        image_field,
+                        images: images_to_upload,
+                    })
+                    .await
+            }
+            _ => Err(OpenAIError::InvalidArgument(
+                "所选渠道不使用兼容图片接口。".into(),
+            )),
+        }
     }
 
     async fn acquire(&self, retries: &Retries) -> Result<Option<RequestPermit<'_>>> {
@@ -1252,7 +1356,7 @@ impl Connection<'_> {
             return Ok(Generated::Codex { bytes, session });
         }
         let provider = &job.spec.provider;
-        let (response, permit, slots) = loop {
+        let result = loop {
             let slots = match initial.take() {
                 Some(permit) => Some(permit),
                 None => self
@@ -1263,7 +1367,6 @@ impl Connection<'_> {
             let timeout = retries
                 .request_timeout()
                 .ok_or_else(|| Rejected("已达单任务总超时，未提交新的生图请求。".into()))?;
-            let request = self.request(job)?.timeout(timeout);
             let permit = self
                 .circuits
                 .enter(&self.endpoint, retries.policy)
@@ -1272,9 +1375,12 @@ impl Connection<'_> {
                         "{provider} 当前处于熔断冷却或探测阶段，本项可稍后重跑。"
                     ))
                 })?;
-            let mut response = match request.send().await {
-                Ok(response) => response,
-                Err(error) if error.is_connect() => {
+            let rejection = match self.submit(job, timeout).await {
+                Ok(result) => {
+                    permit.finish(Health::Success);
+                    break result;
+                }
+                Err(OpenAIError::Reqwest(error)) if error.is_connect() => {
                     permit.finish(Health::Transient);
                     drop(slots);
                     if retries.wait("建立连接", "未能连接渠道", None).await {
@@ -1282,24 +1388,28 @@ impl Connection<'_> {
                     }
                     return Err(Rejected(format!("{provider} 未能建立连接。")).into());
                 }
+                Err(OpenAIError::InvalidArgument(message)) => {
+                    permit.finish(Health::Rejected);
+                    return Err(Rejected(message).into());
+                }
+                Err(OpenAIError::Boxed(error)) if error.is::<ImageApiRejection>() => *error
+                    .downcast::<ImageApiRejection>()
+                    .expect("checked image API rejection"),
                 Err(error) => {
                     permit.finish(Health::Transient);
-                    let reason = if error.is_timeout() {
-                        "请求超时"
-                    } else {
-                        "传输失败"
+                    let reason = match error {
+                        OpenAIError::Reqwest(error) if error.is_timeout() => "请求或读取回执超时",
+                        OpenAIError::Reqwest(error) if !error.is_decode() => "传输失败",
+                        _ => "无法识别图片回执",
                     };
                     bail!("{provider} {reason}，提交结果待核实。请检查本次请求回执。");
                 }
             };
-            let status = response.status();
-            if status.is_success() {
-                break (response, permit, slots);
-            }
-            let retry_delay = retry_after(&response);
-            let mut bytes = Vec::new();
-            let _ = read_body(&mut response, &mut bytes, 8192).await;
-            let detail = parse_api_error(response.headers(), &bytes);
+            let ImageApiRejection {
+                status,
+                detail,
+                retry_delay,
+            } = rejection;
             let reason = format_api_error(provider, status, &detail);
             let retryable = if provider == "ark" {
                 ark_retryable(status, detail.code.as_deref())
@@ -1316,7 +1426,6 @@ impl Connection<'_> {
             } else {
                 Health::Rejected
             });
-            drop(response);
             drop(slots);
             if retryable && retries.wait("提交生图", &reason, retry_delay).await {
                 continue;
@@ -1329,23 +1438,15 @@ impl Connection<'_> {
             }
             bail!("{reason} 提交结果待核实，请检查本次请求回执。");
         };
-        let result = response.json::<ImageResponse>().await;
-        drop(slots);
-        let result = match result {
-            Ok(result) => {
-                permit.finish(Health::Success);
-                result
+        if let Some(requested_effort) = job.spec.fields["reasoning_effort"].as_str() {
+            if result.reasoning_effort.as_deref() == Some(requested_effort)
+                && result.model.as_deref() == Some(job.spec.model.as_str())
+            {
+                eprintln!("{provider} 回执确认所选模型及推理强度 {requested_effort}。");
+            } else {
+                eprintln!("{provider} 回执未确认所选模型及推理强度，无法核实推理参数是否生效。");
             }
-            Err(error) => {
-                permit.finish(Health::Transient);
-                let reason = if error.is_timeout() {
-                    "读取生图回执超时"
-                } else {
-                    "无法识别图片回执"
-                };
-                bail!("{provider} {reason}，提交结果待核实。");
-            }
-        };
+        }
         let [image] = result.data.as_slice() else {
             bail!("服务未返回恰好一张图片。")
         };
@@ -1454,6 +1555,8 @@ async fn read_body(
 #[derive(Deserialize)]
 struct ImageResponse {
     data: Vec<EncodedImage>,
+    model: Option<String>,
+    reasoning_effort: Option<String>,
 }
 
 #[derive(Deserialize)]

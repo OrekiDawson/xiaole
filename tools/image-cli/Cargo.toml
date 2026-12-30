@@ -6,17 +6,19 @@ license = "MIT"
 
 [dependencies]
 anyhow = "1"
+async-openai = { version = "0.43.0", default-features = false, features = ["byot", "image", "middleware", "rustls"] }
 base64 = "0.22"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 clap = { version = "4.5", features = ["derive"] }
 dirs = "6"
-reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "multipart", "rustls-tls", "socks"] }
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "multipart", "rustls", "socks"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 serde_yaml_ng = "0.10"
 sha2 = "0.10"
 tempfile = "3"
 toml = "1"
+tower = { version = "0.5", features = ["util"] }
 tokio = { version = "1", features = ["io-util", "process", "rt", "sync", "time"] }
 
 [target.'cfg(windows)'.dependencies]
