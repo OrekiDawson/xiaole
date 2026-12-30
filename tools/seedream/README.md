@@ -142,9 +142,9 @@ Rust 的 `edit` 和 `refine` 默认通过既有 KimiArena `/images/edits` 适配
 
 ## 可配置的 OpenAI 兼容渠道
 
-用 `--config` 指定本机 JSON，默认读取系统用户配置目录下的 `xiaole-image/providers.json`。配置记录 Provider 名称、API Base URL、凭据环境变量名、网络策略和各模型能力，凭据继续由本机环境提供。保留 `ark`（`seedream`）原生协议及默认直连。当前 `generate` 默认走 Ark，`edit` 与 `refine` 默认走 KimiArena，内置配置为 `gpt-image-2`、`size=auto`、`quality=high`，并输出 PNG。可显式指定 `--provider codex-server` 使用备用。其他兼容 Provider 的既有代码与配置继续留存，但不改变当前分工。
+用 `--config` 指定本机 JSON，默认读取系统用户配置目录下的 `xiaole-image/providers.json`。配置记录 Provider 名称、API Base URL、凭据环境变量名、网络策略和各模型能力，凭据继续由本机环境提供。保留 `ark`（`seedream`）原生协议及默认直连。当前 `generate` 默认走 Ark，`edit` 与 `refine` 默认走 KimiArena，内置配置为 `gpt-image-2`、`size=auto`、`quality=high`，并输出 PNG。可显式指定 `--provider codex-server` 使用备用。兼容生成及编辑请求由 async-openai 发送，方舟原生 JSON 继续走专用适配。
 
-根级 `default_provider` 和 `default_model` 可为匹配的渠道指定模型，每个 Provider 可分别定义具名模型及自己的 `default_model`。`--provider`、`--model` 和 `--network` 临时覆盖。模型声明 API 模型 ID 和支持的生成、编辑、参考图、尺寸及质量能力，详见内置帮助。能力不符在预检直接报错。配置更新无需重新编译。
+根级 `default_provider` 和 `default_model` 可为匹配的渠道指定模型，每个 Provider 可分别定义具名模型及自己的 `default_model`。`--provider`、`--model` 和 `--network` 临时覆盖。模型可声明 `complexities` 和 `default_complexity`，分别指定允许档位和默认档位。显式选择 `--model gpt-image-2.6-sunburst` 时默认发送 `complexity=high`，用 `--complexity` 覆盖，`--quality` 单独设置。长卷专项 Python 同样支持 `--model`、`--complexity` 及 `XIAOLE_LONGSCROLL_MODEL`、`XIAOLE_LONGSCROLL_COMPLEXITY`。能力不符在预检直接报错。配置更新无需重新编译。
 
 结果下载继续使用对应渠道的网络客户端，向结果地址下载时不发送渠道 API Key。缓存键区分 Provider、服务端点、模型和实际参数。用本地模拟请求验证不同渠道和模型、参数校验、路由和缓存隔离，不使用真实额度。
 
@@ -290,7 +290,7 @@ xiaole-image --execute batch --report 两项.results.json -- --task generate --s
 
 ## 故事素材反向提取
 
-故事、服装、玩具、设备或环境中已确认设计的小幅衍生与画稿局修默认用 Rust 调用 KimiArena。范围较大的新视角用 Seedream-5.5。实际输入已确认原图。正式交付给出可定位的成图；源文件和回执在确有续作、排查或计费需要时保留。确定性裁剪、导出和 SVG 使用相应本地工具。
+故事、服装、玩具、设备或环境中已确认设计的小幅衍生与画稿局修默认用 Rust 调用 KimiArena。固定场景的新机位使用 KimiArena，实送已审基准、同版平面和相关正式设备。实际输入已确认原图。正式交付给出可定位的成图；源文件和回执在确有续作、排查或计费需要时保留。确定性裁剪、导出和 SVG 使用相应本地工具。
 
 ## 跨年龄适配要求
 

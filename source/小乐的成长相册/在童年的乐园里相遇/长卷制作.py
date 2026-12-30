@@ -20,7 +20,9 @@ PROGRAM_DIR = Path(__file__).resolve().parent
 APP_SERVER = os.environ.get("XIAOLE_CODEX_CLI") or shutil.which("codex") or "codex"
 PROVIDER = "kimiarena"
 ENDPOINT = "/images/edits"
-MODEL = "gpt-image-2"
+DEFAULT_MODEL = "gpt-image-2"
+SUNBURST_MODEL = "gpt-image-2.6-sunburst"
+COMPLEXITIES = ("none", "low", "medium", "high")
 ADAPTER = Path("tools/seedream/ark_image.py")
 AGES = (
     ("toddler", "幼儿。圆脸、短肢和幼儿体态，参考 1～3 岁男童穿搭，黄色上衣、蓝色背带裤。"),
@@ -42,7 +44,8 @@ FLOOR_PLAN = VENUE / "游乐中心的全貌/室内游乐中心单层平面图.pn
 LAYOUT_VERSION = "ic01-3f-single-floor"
 BODY_BOARD = "eight-identity-portraits.png"
 FACE_BOARD = "four-older-faces.png"
-SETTINGS = {"model": MODEL, "size": "auto", "quality": "high", "output_format": "png", "n": 1}
+COMBINED_IDENTITY_BOARD = "eight-identity-and-faces.png"
+IMAGE_SETTINGS = {"size": "auto", "quality": "high", "output_format": "png", "n": 1}
 COMPOSITIONS = {
     "A-入口斜览": "从 3F 公共走廊朝北略带斜角地看入，左侧电玩顺着错落机台延展，服务台和换鞋前厅接到右侧淘气堡。十一岁小乐在中心偏右的滑道前景。",
     "B-馆内横览": "机位在开放门厅的内侧，近景交代两组不同体量的摇摇车，沿连续通道横向展开右边的无动力设施。十一岁小乐在滑梯坡面，画面中线附近。",
@@ -260,6 +263,20 @@ def write_json(path, record):
     path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def identity_uploads(model, bodies, faces):
+    if model != SUNBURST_MODEL:
+        return ([(BODY_BOARD, bodies), (FACE_BOARD, faces)],
+                "图 2 是八阶段全身原画，先上后下、每排从左向右按年龄递增。图 3 是后四阶段脸部。", 4)
+    portraits = original_png(bodies).convert("RGB")
+    closeups = original_png(faces).convert("RGB")
+    divider = 24
+    board = Image.new("RGB", (portraits.width + divider + closeups.width, max(portraits.height, closeups.height)), "#f4ecdf")
+    board.paste(portraits, (0, 0))
+    board.paste(closeups, (portraits.width + divider, 0))
+    return ([(COMBINED_IDENTITY_BOARD, png_bytes(board))],
+            "图 2 左半是八阶段全身原画，先上后下、每排从左向右按年龄递增；右半是后四阶段脸部。", 3)
+
+
 def prepare(args):
     bodies, faces, refs, crops = identity_boards(args.repo)
     contexts, context_refs = venue_references(args.repo)
@@ -273,17 +290,32 @@ def prepare(args):
     board = Image.new("RGB", (max(layout.width, rides.width), layout.height + rides.height), "#f4ecdf")
     board.paste(layout, (0, 0))
     board.paste(rides, (0, layout.height))
+    portraits, identity_note, equipment_figure = identity_uploads(args.model, bodies, faces)
     images = [("existing-scene-crop.png", png_bytes(source.crop(args.region))),
-              (BODY_BOARD, bodies), (FACE_BOARD, faces), ("ic01-and-rockers.png", png_bytes(board))]
+              *portraits, ("ic01-and-rockers.png", png_bytes(board))]
     prompt = ("图 1 是长卷的局部。保留原裁切边界、视角、画法、人物和分辨率。只修：" + args.note
-              + "\n图 2 是八阶段正式原画，图 3 是后四阶段脸部参考，图 4 是 IC01 商场 3F 同层场馆和相关设备。")
+              + f"\n{identity_note}图 {equipment_figure} 是 IC01 商场 3F 同层场馆和相关设备。")
     name = "已审长卷原件.png"
     write_plan(args, prompt, refs, context_refs, images, crops,
                refinement={"region": args.region, "source": name, "sha256": sha256(source_data).hexdigest()})
     (args.output_dir / name).write_bytes(source_data)
 
 
+def request_settings(model, complexity):
+    if not isinstance(model, str) or not model or any(c.isspace() for c in model):
+        raise ValueError("模型 ID 须为不含空白的非空字符串。")
+    if complexity not in COMPLEXITIES:
+        raise ValueError("构图复杂度须为 " + "、".join(COMPLEXITIES) + "。")
+    if model == DEFAULT_MODEL and complexity != "none":
+        raise ValueError(f"{DEFAULT_MODEL} 保留已验证的设置，请省略构图复杂度。")
+    settings = {"model": model, **IMAGE_SETTINGS}
+    if complexity != "none":
+        settings["complexity"] = complexity
+    return settings
+
+
 def write_plan(args, prompt, refs, context_refs, images, crops, **extra):
+    settings = request_settings(args.model, args.complexity)
     out = args.output_dir
     out.mkdir(exist_ok=False)
     for name, data in images:
@@ -293,7 +325,7 @@ def write_plan(args, prompt, refs, context_refs, images, crops, **extra):
     plan = {
         "title": TITLE, "provider": PROVIDER, "endpoint": ENDPOINT,
         "program_sha256": program_sha(), "adapter_sha256": script_sha(args.repo / ADAPTER),
-        "request": {**SETTINGS, "prompt": prompt},
+        "request": {**settings, "prompt": prompt},
         "references": refs, "context_references": context_refs,
         "face_crops": [{"file": name, "box": box, "sha256": sha256(data).hexdigest()} for name, data, box in crops],
         "uploads": [{"file": name, "sha256": sha256(data).hexdigest()} for name, data in images],
@@ -306,12 +338,13 @@ def write_plan(args, prompt, refs, context_refs, images, crops, **extra):
 def prepare_panorama(args):
     bodies, faces, references, crops = identity_boards(args.repo)
     context_uploads, context_references = venue_references(args.repo)
-    uploads = [context_uploads[0], (BODY_BOARD, bodies), (FACE_BOARD, faces), context_uploads[1]]
+    portraits, identity_note, equipment_figure = identity_uploads(args.model, bodies, faces)
+    uploads = [context_uploads[0], *portraits, context_uploads[1]]
     instructions = (
         "绘制《在童年的乐园里相遇》，温暖明快、自然细致的原创水粉绘本，约 2.45:1 横向全景。"
         "图 1 左上是 IC01 正式整体场景，左下是快乐天地综合淘气堡，右边是同版单层平面与设备路线。"
-        "图 2 的八张正式人物原画先上后下、每排由左向右按年龄递增；图 3 是后四阶段的脸部；"
-        "图 4 是画面用到的车型和无动力设备参照。完整画入八个小乐及参与动作所需的设备，保持同一透视和阶段相对身高。"
+        f"{identity_note}"
+        f"图 {equipment_figure} 是画面用到的车型和无动力设备参照。完整画入八个小乐及参与动作所需的设备，保持同一透视和阶段相对身高。"
         "在商场 3F 同一营业楼面横向展开左侧电玩世界与右侧快乐天地。电玩世界面向 3F 公共走廊开放，"
         "共享服务台与奖品侧柜衔接换鞋与检票闸口。公共扶梯在场馆外；馆内保留电玩世界与快乐天地的经营标识，柱墙、设施与导视省去楼层号。"
         "窗外按商场三楼高度。画出淘气堡连续网围、内部通道和 +1.35 米、+2.70 米设备平台，保留两条滑道与独立落地区。"
@@ -401,7 +434,8 @@ def render(args):
         raise ValueError("本地请求与同版审查的请求摘要不一致。")
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     parameters = plan["request"]
-    if ({key: value for key, value in parameters.items() if key != "prompt"} != SETTINGS
+    voted_settings = request_settings(parameters.get("model"), parameters.get("complexity", "none"))
+    if ({key: value for key, value in parameters.items() if key != "prompt"} != voted_settings
             or plan["provider"] != PROVIDER or plan["endpoint"] != ENDPOINT
             or plan["program_sha256"] != program_sha()
             or plan["adapter_sha256"] != script_sha(args.repo / ADAPTER)):
@@ -415,13 +449,15 @@ def render(args):
     directory = plan_path.parent
     inputs = [checked_file(directory, item) for item in plan["uploads"]]
     refinement = plan.get("refinement")
+    identities = ((COMBINED_IDENTITY_BOARD,) if parameters["model"] == SUNBURST_MODEL
+                  else (BODY_BOARD, FACE_BOARD))
     if refinement:
-        expected = ("existing-scene-crop.png", BODY_BOARD, FACE_BOARD, "ic01-and-rockers.png")
+        expected = ("existing-scene-crop.png", *identities, "ic01-and-rockers.png")
     else:
         panorama = plan.get("panorama", {})
         if panorama.get("layout") != LAYOUT_VERSION or panorama.get("candidate") not in COMPOSITIONS:
             raise ValueError("正式候选须使用商场 3F 单层构图请求。")
-        expected = ("ic01-layout-and-scene.png", BODY_BOARD, FACE_BOARD, "ic01-play-equipment.png")
+        expected = ("ic01-layout-and-scene.png", *identities, "ic01-play-equipment.png")
     if tuple(name for name, _ in inputs) != expected:
         raise ValueError("实际上传参考的数量、名称或次序与专项配置不同。")
     source = None if refinement is None else original_png(checked_file(directory, refinement, key="source")[1])
@@ -429,7 +465,9 @@ def render(args):
     out = args.output_dir
     out.mkdir(exist_ok=False)
     receipt = {"reviewed_plan_sha256": args.approved_sha256, "provider": PROVIDER, "endpoint": ENDPOINT,
-               "model": MODEL, "status": "submitted"}
+               "model": parameters["model"],
+               "requested_complexity": parameters.get("complexity"),
+               "status": "submitted"}
     receipt_path = out / "制作回执.json"
     write_receipt(receipt_path, receipt)
     try:
@@ -464,14 +502,21 @@ def main():
     parser.add_argument("--region", nargs=4, type=int, metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"))
     parser.add_argument("--note", help="指明局部需要修改的画面细节")
     parser.add_argument("--candidate", choices=COMPOSITIONS, help="离线准备 3F 同层横向全景的构图")
+    parser.add_argument("--model", help=f"准备请求时覆盖模型，默认 {DEFAULT_MODEL}，可从 XIAOLE_LONGSCROLL_MODEL 配置")
+    parser.add_argument("--complexity", choices=COMPLEXITIES,
+                        help="准备请求时设置构图复杂度。Sunburst 默认 high，其他模型默认省略；可用 XIAOLE_LONGSCROLL_COMPLEXITY 配置")
     args = parser.parse_args()
     recover_pending_sessions(args.output_dir.parent)
     if args.repo is None:
         parser.error("准备送审材料需要小乐绘本项目配置，请指定 --repo。")
     if args.render and not (args.reviewed_plan and args.approved_sha256):
         parser.error("正式生图须传入同版双审的 --reviewed-plan 和 --approved-sha256。")
-    if args.render and any((args.source, args.region, args.note)):
-        parser.error("正式调用只读取固定请求；局修参数须在准备阶段写入请求。")
+    if args.render and any((args.source, args.region, args.note, args.model, args.complexity)):
+        parser.error("正式调用只读取同版请求。请在准备阶段设置模型、构图复杂度及局修参数。")
+    if not args.render:
+        args.model = args.model or os.environ.get("XIAOLE_LONGSCROLL_MODEL", DEFAULT_MODEL)
+        model_complexity = "high" if args.model == SUNBURST_MODEL else "none"
+        args.complexity = args.complexity or os.environ.get("XIAOLE_LONGSCROLL_COMPLEXITY", model_complexity)
     if args.candidate and (args.render or args.source):
         parser.error("--candidate 用于离线准备全景构图。")
     if any((args.source, args.region, args.note)) and not all((args.source, args.region, args.note)):
