@@ -6,7 +6,7 @@
 
 ## 原图
 
-- [高清 PNG](xiaojingtong-toy-train-01.png) 为 Seedream 5.5 单次图生图的原始回图，2368 × 1776 像素。右下有淡色“AI生成”标记，原图完整保留。
+- [高清 PNG](xiaojingtong-toy-train-01.png) 为 Seedream 5.5 单次图生图的原始回图，2368 × 1776 像素，原图完整保留。
 - 使用 [HEAD-ARK55-01](../../../认识小乐/README.md) 作为唯一身份与笔触参考。实际提示词、模型、参考哈希与输出哈希见[提示词](toy-train-prompt.txt)和[生成记录](xiaojingtong-toy-train-01.json)。
 
 ## 画面复核
