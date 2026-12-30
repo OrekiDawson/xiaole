@@ -1,0 +1,50 @@
+{
+  "source": {
+    "path": "workspace/temp/p1-220-music-box/p1-220-music-box-r1.png",
+    "sha256": "b0b34b0917374619f96afb3d158fe263f955b15b400bee99971a30e171388c47"
+  },
+  "provider": "kimiarena",
+  "endpoint": "/images/edits",
+  "model": "gpt-image-2",
+  "service_receipt": {
+    "file": "p1-220-wrists.json",
+    "sha256": "6dff9d630cb804328a7be614d0240a588b25cd12ffdc0d012b57a93a34d880e3"
+  },
+  "crop": [
+    1152,
+    888,
+    2688,
+    1912
+  ],
+  "wrists_in_crop": [
+    [
+      172,
+      550,
+      524,
+      856
+    ],
+    [
+      1130,
+      360,
+      1414,
+      656
+    ]
+  ],
+  "mask_inset_px": 22,
+  "mask_radius_px": 16,
+  "mask_blur_px": 7,
+  "changed_bounding_box": [
+    1330,
+    1254,
+    2561,
+    1737
+  ],
+  "output": {
+    "file": "转出一串小音符.png",
+    "size": [
+      3456,
+      2304
+    ],
+    "sha256": "b0528bb16a01257a5e3db4c5bdcc2088802fc22172526a97b7880b58f5c6ffab"
+  }
+}
