@@ -232,6 +232,7 @@ fn parse_entry(item: &Item) -> Result<(Entry, Overrides)> {
             };
             task.provider = parsed.provider;
             task.model = parsed.model;
+            task.reasoning_effort = parsed.reasoning_effort;
             return Ok((
                 Entry {
                     action,
@@ -512,6 +513,11 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                 entry.task.provider =
                     prefer(file_task, entry.task.provider.take(), cli.provider.clone());
                 entry.task.model = prefer(file_task, entry.task.model.take(), cli.model.clone());
+                entry.task.reasoning_effort = prefer(
+                    file_task,
+                    entry.task.reasoning_effort.take(),
+                    cli.reasoning_effort.clone(),
+                );
                 let resolve_path = |local: Option<PathBuf>, global: Option<&Path>| {
                     prefer(
                         file_task,
