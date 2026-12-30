@@ -60,8 +60,8 @@ struct Model {
     qualities: Vec<String>,
     default_quality: Option<String>,
     #[serde(default)]
-    reasoning_efforts: Vec<String>,
-    default_reasoning_effort: Option<String>,
+    complexities: Vec<String>,
+    default_complexity: Option<String>,
     response_format: Option<ResponseFormat>,
     #[serde(default)]
     send_png_format: bool,
@@ -246,8 +246,8 @@ impl Providers {
         );
         if matches!(name, "ark" | "seedream" | "codex-server") {
             ensure!(
-                task.reasoning_effort.is_none(),
-                "所选渠道未登记图像推理强度。"
+                task.complexity.is_none(),
+                "所选渠道未登记图像构图复杂度。"
             );
         }
         if name == "codex-server" {
@@ -333,8 +333,8 @@ impl Providers {
                     default_size: Some("auto".into()),
                     qualities: ["low", "medium", "high"].map(String::from).to_vec(),
                     default_quality: Some("high".into()),
-                    reasoning_efforts: Vec::new(),
-                    default_reasoning_effort: None,
+                    complexities: Vec::new(),
+                    default_complexity: None,
                     response_format: None,
                     send_png_format: true,
                     negative_prompt: false,
@@ -342,8 +342,8 @@ impl Providers {
                 let sunburst = Model {
                     id: "gpt-image-2.6-sunburst".into(),
                     max_references: 3,
-                    qualities: vec!["high".into()],
-                    reasoning_efforts: vec!["high".into()],
+                    complexities: ["low", "medium", "high"].map(String::from).to_vec(),
+                    default_complexity: Some("high".into()),
                     ..default_model.clone()
                 };
                 legacy = Provider {
@@ -422,7 +422,7 @@ impl Providers {
                                 | "output_format"
                                 | "response_format"
                                 | "negative_prompt"
-                                | "reasoning_effort"
+                                | "complexity"
                         ),
                     "生成参考图扩展字段无效或与常规字段冲突。"
                 );
@@ -465,10 +465,10 @@ impl Providers {
                 &model.qualities,
             ),
             (
-                "reasoning_effort",
-                task.reasoning_effort.as_deref(),
-                model.default_reasoning_effort.as_deref(),
-                &model.reasoning_efforts,
+                "complexity",
+                task.complexity.as_deref(),
+                model.default_complexity.as_deref(),
+                &model.complexities,
             ),
         ] {
             if let Some(value) = chosen.or(default) {

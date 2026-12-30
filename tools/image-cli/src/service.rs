@@ -1438,13 +1438,13 @@ impl Connection<'_> {
             }
             bail!("{reason} 提交结果待核实，请检查本次请求回执。");
         };
-        if let Some(requested_effort) = job.spec.fields["reasoning_effort"].as_str() {
-            if result.reasoning_effort.as_deref() == Some(requested_effort)
+        if let Some(requested_complexity) = job.spec.fields["complexity"].as_str() {
+            if result.complexity.as_deref() == Some(requested_complexity)
                 && result.model.as_deref() == Some(job.spec.model.as_str())
             {
-                eprintln!("{provider} 回执确认所选模型及推理强度 {requested_effort}。");
+                eprintln!("{provider} 回执确认所选模型及构图复杂度 {requested_complexity}。");
             } else {
-                eprintln!("{provider} 回执未确认所选模型及推理强度，无法核实推理参数是否生效。");
+                eprintln!("{provider} 回执未确认所选模型及构图复杂度，无法核实构图复杂度参数是否生效。");
             }
         }
         let [image] = result.data.as_slice() else {
@@ -1556,7 +1556,7 @@ async fn read_body(
 struct ImageResponse {
     data: Vec<EncodedImage>,
     model: Option<String>,
-    reasoning_effort: Option<String>,
+    complexity: Option<String>,
 }
 
 #[derive(Deserialize)]

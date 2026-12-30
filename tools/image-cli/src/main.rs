@@ -53,9 +53,9 @@ struct Cli {
     /// 覆盖模型别名或方舟模型 ID。
     #[arg(long, global = true)]
     model: Option<String>,
-    /// 覆盖兼容模型的推理强度，独立于图像质量。
+    /// 覆盖兼容模型的构图复杂度，独立于图像质量。
     #[arg(long, global = true)]
-    reasoning_effort: Option<String>,
+    complexity: Option<String>,
     /// 指定本机缓存目录。
     #[arg(long, global = true)]
     cache_dir: Option<PathBuf>,
@@ -266,7 +266,7 @@ struct Task {
     #[arg(long)]
     quality: Option<String>,
     #[arg(skip)]
-    reasoning_effort: Option<String>,
+    complexity: Option<String>,
     /// 显式沿用既有 DSH KimiArena 渠道凭据。
     #[arg(long, conflicts_with = "use_kimiarena_env")]
     #[serde(default)]
@@ -488,8 +488,8 @@ async fn run(cli: Cli) -> Result<()> {
         if let Some(value) = &cli.model {
             entry.task.model = Some(value.clone());
         }
-        if let Some(value) = &cli.reasoning_effort {
-            entry.task.reasoning_effort = Some(value.clone());
+        if let Some(value) = &cli.complexity {
+            entry.task.complexity = Some(value.clone());
         }
     }
     let template_task = &entries.first().context("缺少生图任务。")?.task;

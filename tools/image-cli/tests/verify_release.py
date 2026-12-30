@@ -590,16 +590,16 @@ def verify_standalone(cwd, config, sent):
                      "--name", "template-error"], standalone, success=False)
         assert "无法读取 UTF-8 通用提示词模板" in error and name in error
     assert len(sent) == before + 4
-    (standalone / "推理强度.json").write_text(json.dumps([
+    (standalone / "构图复杂度.json").write_text(json.dumps([
         {"action": "edit", "scope": "assets", "name": "effort", "prompt": "提示词.txt",
-         "model": "detail", "references": ["edit=参考图.png"], "reasoning_effort": "low"}
+         "model": "detail", "references": ["edit=参考图.png"], "complexity": "low"}
     ]), encoding="utf-8")
-    run([*args, "--execute", "--reasoning-effort", "high", "batch", "推理强度.json"], standalone)
-    assert b'name="reasoning_effort"\r\n\r\nhigh\r\n' in sent[-1][2]
-    run([*args, "--execute", "--reasoning-effort", "high", "batch", "--", "--task",
+    run([*args, "--execute", "--complexity", "high", "batch", "构图复杂度.json"], standalone)
+    assert b'name="complexity"\r\n\r\nhigh\r\n' in sent[-1][2]
+    run([*args, "--execute", "--complexity", "high", "batch", "--", "--task",
          "edit", *prompt, "--name", "group-effort", "--model", "detail",
-         "--reference", "edit=参考图.png", "--reasoning-effort", "low"], standalone)
-    assert b'name="reasoning_effort"\r\n\r\nlow\r\n' in sent[-1][2]
+         "--reference", "edit=参考图.png", "--complexity", "low"], standalone)
+    assert b'name="complexity"\r\n\r\nlow\r\n' in sent[-1][2]
     print("通过：独立目录生成、精修及批处理，外部模板即时更新和缓存匹配。")
 
 
@@ -976,7 +976,7 @@ def main():
             "paint": {"id": "picture-v1", "generate": True, "sizes": ["1024x1024"], "default_size": "1024x1024"},
             "detail": {"id": "detail-v2", "edit": True, "max_references": 4, "image_field": "array",
                        "qualities": ["low", "high"], "default_quality": "low",
-                       "reasoning_efforts": ["low", "high"]},
+                       "complexities": ["low", "high"]},
             "limited": {"id": "detail-limited", "edit": True, "max_references": 2, "image_field": "array"},
             "portrait-fixture": {"id": "portrait-v1", "generate": True, "max_references": 2,
                                  "generate_reference_field": "image"},
