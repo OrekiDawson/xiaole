@@ -1,0 +1,55 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "0426916733e3799abd845787c8e2dc50fa2bbcabda3694ae7a21e7f2adc929a8",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-30T19:19:29.590399949+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 1697584,
+    "filename": "r07-cockpit.png",
+    "height": 1036,
+    "sha256": "6e8ebb8f59bd824f4de5699e5b987ef3ba361e81f6f3b8f510d4b302111904dd",
+    "width": 1518
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 282596,
+      "filename": "整块俯视图.png",
+      "repo_path": "整块俯视图.png",
+      "role": "edit",
+      "sha256": "d51cb39f037cd1e8fb56dc18b3fef0da2705782e2abb65d646a67f4622c8234a"
+    },
+    {
+      "bytes": 924443,
+      "filename": "正式式样主视参考.png",
+      "repo_path": "正式式样主视参考.png",
+      "role": "device",
+      "sha256": "97c79868d4604db1a6bb2b502a65e8f5338e50394f8960c7923cb24b06a60bec"
+    },
+    {
+      "bytes": 1929302,
+      "filename": "飞向童年的小飞机原稿.png",
+      "repo_path": "飞向童年的小飞机原稿.png",
+      "role": "pose",
+      "sha256": "0a074756f440aba5a5cf2fae90a1803f62280ec032c28ca1f1b257ca6d881422"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "图1是需要编辑的飞机摇摇车俯视图，机头朝上。图2是同一车型大幅主视图，用作座舱唯一结构基准；图3是完整原图，仅核对构图和画风。\n改动：沿图2把图1中央的开放座舱改为并排两张独立蓝色座垫与两个分开的独立蓝色靠背，两个座位面向上方机头，中间有窄蓝扶手，后方两个靠背与各自座垫连贯。驾驶位左侧画一个方向盘，右侧另一位是乘客位，原右方向盘的位置用简洁平整的蓝色内侧面板替换。保持两人脚部的黑灰色地板和上下车开口。\n保留：严格保留图1的垂直俯视、飞机在画面中的尺寸、外轮廓、机头方向、珊瑚红壳体、蓝色机翼与尾翼、底座、背景、木浆纸纹与水粉笔触。局部编辑只改座舱内像素，不改原比例和边框，不增添角色、字样或第二方向盘。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
