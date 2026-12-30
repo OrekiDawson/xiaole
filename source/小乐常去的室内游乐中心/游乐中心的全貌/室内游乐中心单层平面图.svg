@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1050" viewBox="0 0 1520 1050" role="img" aria-labelledby="title description">
 <title id="title">IC01 同一层楼里的快乐天地 · 3F 单层总平面与淘气堡路线</title>
-<desc id="description">左侧是开放的电玩世界，右侧为检票换鞋的快乐天地，两区同在商场三楼并共用服务台。右栏画出淘气堡三层设备平台内的循环路线。</desc>
+<desc id="description">左侧是开放的电玩世界，右侧为检票换鞋的快乐天地，两区同在商场三楼并共用服务台。营业区为外围承重的大跨度空间，馆内无独立建筑立柱。右栏画出淘气堡三层设备平台内的循环路线。</desc>
 <style>text{font-family:MiSans,"Noto Sans CJK SC",sans-serif}</style>
 <defs><marker id="route" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#32675f"/></marker><pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7M7 0L0 7" stroke="#666759" stroke-opacity=".28" stroke-width=".6"/></pattern></defs>
 <rect x="0" y="0" width="1520" height="1050" rx="0" fill="#fcf7ee" stroke="none" />
@@ -35,24 +35,6 @@
 <rect x="642.6" y="224" width="316.8" height="252" rx="5" fill="url(#mesh)" stroke="#7e947e" />
 <rect x="746.1" y="475.1" width="117.9" height="69.3" rx="5" fill="#9acbd5" stroke="#7199a2" />
 <rect x="873.9" y="475.1" width="81" height="69.3" rx="5" fill="#efd6a5" stroke="#bd9967" />
-<rect x="210.24" y="308.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="354.24" y="308.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="498.24" y="308.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="210.24" y="452.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="354.24" y="452.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="498.24" y="452.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="210.24" y="596.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="354.24" y="596.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="498.24" y="596.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="642.24" y="308.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="786.24" y="308.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="930.24" y="308.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="642.24" y="452.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="786.24" y="452.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="930.24" y="452.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="642.24" y="596.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="786.24" y="596.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
-<rect x="930.24" y="596.24" width="11.52" height="11.52" rx="5" fill="#6b7269" stroke="#fcf7ee" />
 <path d="M72 726.1999999999999V170H1008V562.4000000000001 M1008 605.5999999999999V746H414 M151.2 746H72V746" fill="none" stroke="#293630" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M531.0 170V602H666V642.5M666 680.3V746" fill="none" stroke="#32675f" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M666 642.5V680.3" fill="none" stroke="#a8684e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
@@ -440,7 +422,7 @@
 <text x="1048" y="913" text-anchor="start" fill="#293630" font-size="14" font-weight="400">快乐天地先换防滑袜，检票后进入看护区。</text>
 <text x="74" y="906" text-anchor="start" fill="#32675f" font-size="17" font-weight="650">读图</text>
 <text x="74" y="936" text-anchor="start" fill="#293630" font-size="15" font-weight="400">R 摇摇车   ·   V 电玩   ·   T 淘气堡   ·   设备箭头表示车头或操作面</text>
-<text x="74" y="966" text-anchor="start" fill="#58635c" font-size="14" font-weight="400">绿虚线为主要步行路线；深色方柱用于机位与透视校对。</text>
+<text x="74" y="966" text-anchor="start" fill="#58635c" font-size="14" font-weight="400">绿虚线为主要步行路线。馆内为大跨度开放空间，承重结构沿外围。</text>
 <path d="M750 930H930M750 924V936M840 924V936M930 924V936" fill="none" stroke="#32675f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <text x="750" y="955" text-anchor="middle" fill="#293630" font-size="12" font-weight="400">0</text>
 <text x="840" y="955" text-anchor="middle" fill="#293630" font-size="12" font-weight="400">5</text>
