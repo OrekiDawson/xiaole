@@ -1,0 +1,54 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "9a002f969a3b404e85d35d2cdb393120d999a064ff7bbddbcbe9e96378658772",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-30T17:44:27.653461800+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2210036,
+    "filename": "p1-850-grip-socks.png",
+    "height": 1062,
+    "sha256": "2086384637a0adceee910a6d93a004bf050ffb9fa667aca0d1e8212f8f00c5b8",
+    "width": 1480
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 505303,
+      "filename": "p1-850-feet-input.png",
+      "repo_path": "inputs/p1-850-feet-input.png",
+      "role": "edit",
+      "sha256": "b1ead34fa3c6f27e495855d564550b65d491ae58dfa1ebcb483de911b64ab375"
+    },
+    {
+      "bytes": 647688,
+      "filename": "W38宝蓝色与针织外观参考.png",
+      "role": "wardrobe",
+      "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+    },
+    {
+      "bytes": 295917,
+      "filename": "p1-850-venue-detail.jpg",
+      "repo_path": "inputs/p1-850-venue-detail.jpg",
+      "role": "device",
+      "sha256": "18b08167dbc36797f9163ebe8a47d278527a6a78d8b5027a3e931c2a682a1b1a"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：图1中左边橙衣小乐悬在织网鸟巢前的两只灰袜凉鞋改成图2那种鲜明宝蓝罗纹针织防滑袜，去掉凉鞋帮、鞋底和鞋带。袜筒紧贴原袜位置。画面右侧站在软垫上的男孩两只系带鞋与红袜口改为中灰色贴脚防滑袜。维持每只脚的位置、脚尖朝向、接触影。图3仅为同馆鸟巢和软包关系。\r\n保留：图1是唯一编辑目标。保持原裁切边界、透视、四肢、画法及所有非袜区域。袜子要软、服帖，接地颗粒只放在画面实际露出的袜底。不要增加字样、鞋样硬底或装饰。只返回图1的原裁切范围。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

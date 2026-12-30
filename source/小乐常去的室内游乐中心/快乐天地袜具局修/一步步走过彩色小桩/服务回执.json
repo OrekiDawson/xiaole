@@ -1,0 +1,47 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "1adf7384427ebee33a6e9e5709cc8984f270e5754bef478cf7ac8da735f4346b",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-30T17:47:00.079124800+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2027847,
+    "filename": "p1-940-grip-socks.png",
+    "height": 1064,
+    "sha256": "a56d916b6bafc65e867a69821238ae0f35876e4c8b1d7ce5dabcfe12dda90165",
+    "width": 1478
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 191224,
+      "filename": "p1-940-feet-input.png",
+      "repo_path": "inputs/p1-940-feet-input.png",
+      "role": "edit",
+      "sha256": "29d06292b0d5acd4cb3438300dafed03487e61efdb1508847a0a22aded11fe91"
+    },
+    {
+      "bytes": 647688,
+      "filename": "W38宝蓝色与针织外观参考.png",
+      "role": "wardrobe",
+      "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：只把图1小乐踩橙色与黄色软桩的两只藏青袜改为图2鲜明宝蓝色针织防滑袜。保留罗纹袜沿，脚尖和前脚掌踩着软桩的角度及接触影。袜背、外侧和袜筒为纯色针织，只有真实露出的袜底接地面才表现细粒。保持裤脚、脚踝、踏桩、影子及附近环境。\r\n保留：图1是唯一编辑目标。保持原裁切边界、透视、四肢、画法及所有非袜区域。袜子要软、服帖，接地颗粒只放在画面实际露出的袜底。不要增加字样、鞋样硬底或装饰。只返回图1的原裁切范围。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

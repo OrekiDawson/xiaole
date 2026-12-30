@@ -1,0 +1,54 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "d9725a59c1871d560c3d2e8ad573fe55fd042f2fd9d5085aa7622f839b9ab239",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-30T17:45:38.626174100+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2534732,
+    "filename": "p1-890-grip-socks.png",
+    "height": 1039,
+    "sha256": "b1d92367499b6b3ddee8dc9510b65dd39b15e691e9f5c371e6b6a4e2a2296049",
+    "width": 1514
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 615185,
+      "filename": "p1-890-feet-input.png",
+      "repo_path": "inputs/p1-890-feet-input.png",
+      "role": "edit",
+      "sha256": "c5595dc2445a9f93a7e65d2d41c71be9481227f7e7108c5a46ed12deb47dd25a"
+    },
+    {
+      "bytes": 647688,
+      "filename": "W38宝蓝色与针织外观参考.png",
+      "role": "wardrobe",
+      "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+    },
+    {
+      "bytes": 570513,
+      "filename": "p1-890-venue-detail.jpg",
+      "repo_path": "inputs/p1-890-venue-detail.jpg",
+      "role": "device",
+      "sha256": "29957c162d5f8364c7aa2660442c6038e0aeea996c6e1195d4e9bec89e8ebd35"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：将图1小乐两只灰白短袜改为图2鲜明宝蓝色针织袜。两只脚底部分朝镜头，袜底可见前脚掌与后跟画少量细小防滑圆粒，跟随袜底弧度和透视，脚背、侧边和袜筒是纯宝蓝针织。保持每只脚的轮廓、脚尖角度、间距和滑面接触。图3仅指认快乐天地波浪滑道与缓冲关系，保留图1原有滑道配色、衣裤、光线和阴影。\r\n保留：图1是唯一编辑目标。保持原裁切边界、透视、四肢、画法及所有非袜区域。袜子要软、服帖，接地颗粒只放在画面实际露出的袜底。不要增加字样、鞋样硬底或装饰。只返回图1的原裁切范围。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

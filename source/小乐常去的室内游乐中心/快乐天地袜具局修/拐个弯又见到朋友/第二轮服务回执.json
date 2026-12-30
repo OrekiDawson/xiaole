@@ -1,0 +1,48 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "07054af7bba287cd731698e789af3062c3b7cb8a4d67902a86609fc9392dd389",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-30T18:01:49.143837400+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 1801537,
+    "filename": "p1-870-companion-socks.png",
+    "height": 1154,
+    "sha256": "b1655d46e9f53f1ca90825171c24db48575b0f5ab94f37e1a070ecba8241fd9d",
+    "width": 1363
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 131653,
+      "filename": "p1-870-companion-input.png",
+      "repo_path": "inputs/p1-870-companion-input.png",
+      "role": "edit",
+      "sha256": "e130d0a20a8eb6f9070af8a6d3aeb7805c63c20538880e4963efada37542a2d5"
+    },
+    {
+      "bytes": 24918,
+      "filename": "p1-870-grey-knit-reference.png",
+      "repo_path": "inputs/p1-870-grey-knit-reference.png",
+      "role": "wardrobe",
+      "sha256": "9ffd8243c6a9ffdd6f210f48554ca2189757a6cc09bc39d48f74806707522cb4"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：图1是快乐天地软体迷宫原画中绿衣男孩的双脚和原落地斜向影。只替换两只深灰鞋和原袜口，换成图2同类中灰色软针织防滑短袜。袜子贴住脚背和脚趾，把搭带、鞋帮、围边及厚外底完全去掉。保持两脚原朝向、站姿、高度与地面接触，后脚的位置也不变；原有深灰斜向投影保留。袜面和袜筒无凸点。图2只是同场馆灰袜外观，不改变拍摄角度或地垫颜色。\r\n保留：图1的腿、人物身份、其它服装、亮色地面、墙和原投影完全保留，只返回与图1同边界同宽高比例的局修裁片。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

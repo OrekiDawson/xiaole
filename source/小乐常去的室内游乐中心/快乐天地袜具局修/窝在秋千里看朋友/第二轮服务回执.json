@@ -1,0 +1,48 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "93cdb5546fc2e7fd986c3236080d657062f6ed01fb035bdd4a688af75130c462",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-30T17:51:10.239630600+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2171042,
+    "filename": "p1-850-floating-feet.png",
+    "height": 1062,
+    "sha256": "1ba38bbca3bee83ff58e32317e71636dba9aadb32a75129fa38e2644f4e2527d",
+    "width": 1480
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 522733,
+      "filename": "p1-850-floating-feet-input.png",
+      "repo_path": "inputs/p1-850-floating-feet-input.png",
+      "role": "edit",
+      "sha256": "f12e2dcad01a84f7400ef9b0f0ee0085cc015ed5383693ddff74be6bc2917db3"
+    },
+    {
+      "bytes": 505303,
+      "filename": "p1-850-feet-input.png",
+      "repo_path": "inputs/p1-850-feet-input.png",
+      "role": "pose",
+      "sha256": "b1ead34fa3c6f27e495855d564550b65d491ae58dfa1ebcb483de911b64ab375"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：图1是已换成蓝袜和灰袜的同一画页局部。只修两只悬空蓝袜脚正下方紧贴袜底的灰色椭圆接触影，让这两只脚离地，秋千上小乐的双脚悬空。依据图2原画，延续下方原有米黄、淡青及浅粉地垫的边缘与水粉纸纹，近脚处不画贴地接触阴影。图2只用来对齐原地垫，勿恢复图2的鞋。保留地面左侧较远的原有吊篮投影、右侧灰袜同伴的真实接地阴影、画外延续的条状蓝灰影。\r\n保留：图1所有袜子的形状颜色、腿、织网和地面色块透视。保持完全相同裁切边界和宽高。只消除悬空蓝袜脚下新增的两块小灰影。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
