@@ -3,20 +3,24 @@ use std::fs;
 use std::hash::{BuildHasher, RandomState};
 use std::path::Path;
 use std::sync::Arc;
-#[cfg(test)]
-use std::thread;
 use std::time::{Duration, Instant};
+use std::{ffi::OsString, path::PathBuf, process::Stdio};
 
-use anyhow::{Context, Result, bail, ensure};
+use anyhow::{Context, Result, anyhow, bail, ensure};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use clap::ValueEnum;
 use reqwest::{
-    Client, ClientBuilder, Proxy, RequestBuilder, Response, StatusCode, Url, header::RETRY_AFTER,
+    Client, ClientBuilder, Proxy, RequestBuilder, Response, StatusCode, Url,
+    header::{HeaderMap, RETRY_AFTER},
     multipart, redirect, retry,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use tokio::sync::{Semaphore, SemaphorePermit};
+use tokio::{
+    io::{AsyncBufReadExt, AsyncWriteExt, BufReader},
+    process::{ChildStdin, ChildStdout, Command as TokioCommand},
+};
 
 use crate::artwork::Prepared;
 use crate::provider::{CredentialSource, Encoding, validate_web_url};
@@ -33,6 +37,7 @@ pub struct Connection<'a> {
     client: Client,
     endpoint: Url,
     key: String,
+    codex_cli: Option<OsString>,
     circuits: &'a Circuits,
     slots: Option<&'a RequestSlots>,
 }
@@ -64,6 +69,17 @@ pub fn connect<'a>(
     policy: Policy,
     slots: Option<&'a RequestSlots>,
 ) -> Result<Connection<'a>> {
+    if matches!(job.spec.encoding, Encoding::CodexServer) {
+        let cli = env::var_os("XIAOLE_CODEX_CLI").unwrap_or_else(|| OsString::from("codex"));
+        return Ok(Connection {
+            client: Client::new(),
+            endpoint: job.spec.endpoint.clone(),
+            key: String::new(),
+            codex_cli: Some(cli),
+            circuits,
+            slots,
+        });
+    }
     let name = job.spec.key_env.as_str();
     let key = credential(
         name,
@@ -81,6 +97,7 @@ pub fn connect<'a>(
         client,
         endpoint: job.spec.endpoint.clone(),
         key,
+        codex_cli: None,
         circuits,
         slots,
     })
@@ -387,7 +404,21 @@ impl std::error::Error for Rejected {}
 
 pub enum Generated {
     Bytes(Vec<u8>),
+    Codex {
+        bytes: Vec<u8>,
+        session: CodexSession,
+    },
     Download(Url),
+}
+
+pub struct CodexSession {
+    pub thread_id: String,
+    pub session_id: String,
+    pub archived: bool,
+    pub deleted: bool,
+    pub archive_error: Option<String>,
+    pub delete_error: Option<String>,
+    pub cleanup_pending: bool,
 }
 
 fn retryable_rejection(status: StatusCode, code: &str) -> bool {
@@ -410,6 +441,775 @@ fn retryable_rejection(status: StatusCode, code: &str) -> bool {
     }
 }
 
+#[derive(Debug, Default)]
+struct ApiErrorDetail {
+    error_type: Option<String>,
+    code: Option<String>,
+    message: Option<String>,
+    request_id: Option<String>,
+    raw: Option<String>,
+}
+
+fn header_value(headers: &HeaderMap, name: &str) -> Option<String> {
+    headers
+        .get(name)
+        .and_then(|value| value.to_str().ok())
+        .map(str::to_owned)
+}
+
+fn json_text(value: Option<&Value>) -> Option<String> {
+    value
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .map(str::to_owned)
+}
+
+fn request_id_from_message(message: Option<&str>) -> Option<String> {
+    let message = message?;
+    let lower = message.to_ascii_lowercase();
+    let start = lower.find("request id")?;
+    let suffix = &message[start + "request id".len()..];
+    let value = suffix
+        .trim_start_matches(|character: char| {
+            character.is_ascii_whitespace() || matches!(character, ':' | '=' | '{')
+        })
+        .split(|character: char| {
+            character.is_ascii_whitespace() || matches!(character, '}' | ',' | ';')
+        })
+        .next()
+        .unwrap_or_default()
+        .trim_matches(['"', '\'']);
+    (!value.is_empty()).then(|| value.to_owned())
+}
+
+fn redact_sensitive(mut text: String) -> String {
+    for marker in [
+        "authorization",
+        "api_key",
+        "api-key",
+        "apikey",
+        "access_token",
+        "refresh_token",
+        "api_secret",
+        "secret",
+        "token",
+    ] {
+        let mut search_from = 0;
+        loop {
+            let lower = text.to_ascii_lowercase();
+            let Some(position) = lower[search_from.min(lower.len())..]
+                .find(marker)
+                .map(|offset| offset + search_from.min(lower.len()))
+            else {
+                break;
+            };
+            let after = position + marker.len();
+            let Some(delimiter_offset) = text[after..]
+                .find(|character| matches!(character, ':' | '='))
+                .filter(|offset| *offset <= 48)
+            else {
+                text.replace_range(position..after, "[redacted-field]");
+                search_from = position + "[redacted-field]".len();
+                continue;
+            };
+            let delimiter = after + delimiter_offset;
+            let mut value_start = delimiter + 1;
+            while text[value_start..]
+                .chars()
+                .next()
+                .is_some_and(|character| character.is_ascii_whitespace())
+            {
+                value_start += 1;
+            }
+            let quote = text[value_start..]
+                .chars()
+                .next()
+                .filter(|character| matches!(character, '"' | '\''));
+            if quote.is_some() {
+                value_start += 1;
+            }
+            let value_end = if let Some(quote) = quote {
+                text[value_start..]
+                    .find(quote)
+                    .map(|offset| value_start + offset)
+                    .unwrap_or(text.len())
+            } else {
+                text[value_start..]
+                    .find(|character: char| {
+                        character.is_ascii_whitespace()
+                            || matches!(character, ',' | '}' | '&' | ';')
+                    })
+                    .map(|offset| value_start + offset)
+                    .unwrap_or(text.len())
+            };
+            if value_end == value_start {
+                search_from = after;
+                continue;
+            }
+            text.replace_range(value_start..value_end, "[REDACTED]");
+            search_from = value_start + "[REDACTED]".len();
+        }
+    }
+    loop {
+        let lower = text.to_ascii_lowercase();
+        let Some(position) = lower.find("bearer ") else {
+            break;
+        };
+        let start = position + "bearer ".len();
+        let end = text[start..]
+            .find(|character: char| {
+                character.is_ascii_whitespace() || matches!(character, '"' | '\'' | ',' | '}')
+            })
+            .map(|offset| start + offset)
+            .unwrap_or(text.len());
+        if end == start {
+            break;
+        }
+        text.replace_range(start..end, "[REDACTED]");
+    }
+    text
+}
+
+fn parse_api_error(headers: &HeaderMap, body: &[u8]) -> ApiErrorDetail {
+    let parsed = serde_json::from_slice::<Value>(body).ok();
+    let error = parsed
+        .as_ref()
+        .and_then(|value| value.get("error"))
+        .or(parsed.as_ref());
+    let error_type = error.and_then(|value| json_text(value.get("type")));
+    let code = error.and_then(|value| json_text(value.get("code")));
+    let message = error.and_then(|value| json_text(value.get("message")));
+    let payload_id = parsed.as_ref().and_then(|value| {
+        ["request_id", "requestId", "requestID"]
+            .iter()
+            .find_map(|name| json_text(value.get(name)))
+    });
+    let request_id = payload_id
+        .or_else(|| header_value(headers, "x-tt-logid"))
+        .or_else(|| header_value(headers, "x-request-id"))
+        .or_else(|| header_value(headers, "request-id"))
+        .or_else(|| request_id_from_message(message.as_deref()));
+    let raw = if parsed.is_none() || code.is_none() || message.is_none() {
+        let truncated = body.len() > 8192;
+        let mut text = String::from_utf8_lossy(&body[..body.len().min(8192)]).into_owned();
+        if truncated {
+            text.push_str(" [response truncated at 8192 bytes]");
+        }
+        Some(redact_sensitive(text))
+    } else {
+        None
+    };
+    ApiErrorDetail {
+        error_type: error_type.map(redact_sensitive),
+        code: code.map(redact_sensitive),
+        message: message.map(redact_sensitive),
+        request_id: request_id.map(redact_sensitive),
+        raw,
+    }
+}
+
+fn format_api_error(provider: &str, status: StatusCode, detail: &ApiErrorDetail) -> String {
+    let mut message = format!(
+        "{provider} HTTP {}；error.type={}；error.code={}；error.message={}；request ID={}",
+        status.as_u16(),
+        detail.error_type.as_deref().unwrap_or("未解析"),
+        detail.code.as_deref().unwrap_or("未解析"),
+        detail.message.as_deref().unwrap_or("未解析"),
+        detail.request_id.as_deref().unwrap_or("未提供")
+    );
+    if let Some(raw) = &detail.raw {
+        message.push_str("；raw response=");
+        message.push_str(raw);
+    }
+    message
+}
+
+fn ark_retryable(status: StatusCode, code: Option<&str>) -> bool {
+    match code {
+        Some(
+            "RateLimitExceeded.EndpointRPMExceeded"
+            | "RateLimitExceeded.EndpointTPMExceeded"
+            | "ModelAccountRpmRateLimitExceeded"
+            | "ModelAccountTpmRateLimitExceeded"
+            | "ModelLoadingError"
+            | "ServerOverloaded",
+        ) => status == StatusCode::TOO_MANY_REQUESTS,
+        Some("InternalServiceError") => status == StatusCode::INTERNAL_SERVER_ERROR,
+        _ => false,
+    }
+}
+
+async fn run_codex_image(
+    command: &OsString,
+    job: &Prepared,
+    attempt_path: &Path,
+    timeout: Duration,
+) -> Result<(Vec<u8>, CodexSession)> {
+    let mut child = TokioCommand::new(command)
+        .arg("app-server")
+        .arg("--stdio")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .kill_on_drop(true)
+        .spawn()
+        .context("无法启动 Codex 官方 app-server。请检查 codex 命令或 XIAOLE_CODEX_CLI。")?;
+    let stdin = child.stdin.take().context("Codex Server stdin 不可用。")?;
+    let stdout = child
+        .stdout
+        .take()
+        .context("Codex Server stdout 不可用。")?;
+    let result = run_codex_session(stdin, stdout, job, attempt_path, timeout).await;
+    let _ = child.kill().await;
+    result
+}
+
+#[derive(Serialize, Deserialize)]
+struct CodexSessionState {
+    owner: String,
+    thread_id: String,
+    session_id: String,
+    stage_path: PathBuf,
+    status: String,
+    run_error: Option<String>,
+    archive_error: Option<String>,
+    delete_error: Option<String>,
+}
+
+fn write_codex_session_state(
+    attempt_path: &Path,
+    thread_id: &str,
+    session_id: &str,
+    stage_path: &Path,
+    status: &str,
+    run_error: Option<&str>,
+    archive_error: Option<&str>,
+    delete_error: Option<&str>,
+) -> Result<()> {
+    let original = fs::read_to_string(attempt_path).context("读取本次输出占用记录失败。")?;
+    let reservation = original.lines().next().context("本次输出占用记录为空。")?;
+    let state = CodexSessionState {
+        owner: "xiaole-image".into(),
+        thread_id: thread_id.into(),
+        session_id: session_id.into(),
+        stage_path: stage_path.to_path_buf(),
+        status: status.into(),
+        run_error: run_error.map(str::to_owned),
+        archive_error: archive_error.map(str::to_owned),
+        delete_error: delete_error.map(str::to_owned),
+    };
+    let mut updated = format!("{reservation}\n");
+    updated.push_str(&serde_json::to_string(&state)?);
+    updated.push('\n');
+    fs::write(attempt_path, updated).context("写入本次 Codex 会话状态失败。")
+}
+
+pub async fn recover_codex_session(
+    command: &OsString,
+    attempt_path: &Path,
+    expected_key: &str,
+) -> Result<bool> {
+    let content = match fs::read_to_string(attempt_path) {
+        Ok(content) => content,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(false),
+        Err(error) => return Err(error.into()),
+    };
+    if content.lines().next() != Some(expected_key) {
+        return Ok(false);
+    }
+    let Some(line) = content.lines().nth(1) else {
+        return Ok(false);
+    };
+    let Ok(mut state) = serde_json::from_str::<CodexSessionState>(line) else {
+        return Ok(false);
+    };
+    if state.owner != "xiaole-image" {
+        return Ok(false);
+    }
+    if matches!(
+        state.status.as_str(),
+        "archived_on_startup" | "deleted_on_startup"
+    ) {
+        if state.stage_path.exists() {
+            fs::remove_file(&state.stage_path).context("无法清理已解决会话的暂存 PNG。")?;
+        }
+        fs::remove_file(attempt_path).context("无法释放已解决会话的输出占用记录。")?;
+        return Ok(true);
+    }
+    if !matches!(state.status.as_str(), "running" | "cleanup_pending") {
+        return Ok(false);
+    }
+    let archived = if state.status == "running" {
+        archive_owned_thread(command, &state.thread_id).await
+    } else {
+        Err(anyhow!("上次归档失败，按策略转为删除。"))
+    };
+    let (finished_status, cleanup_result) = match archived {
+        Ok(()) => ("archived_on_startup", Ok(())),
+        Err(archive_error) => match delete_owned_thread(command, &state.thread_id).await {
+            Ok(()) => ("deleted_on_startup", Ok(())),
+            Err(delete_error) => {
+                state.archive_error = Some(format!("{archive_error:#}"));
+                ("cleanup_pending", Err(delete_error))
+            }
+        },
+    };
+    match cleanup_result {
+        Ok(()) => {
+            state.status = finished_status.into();
+            state.delete_error = None;
+            write_session_state_record(attempt_path, &state)?;
+            if state.stage_path.exists() {
+                fs::remove_file(&state.stage_path)
+                    .context("已删除残留会话，但无法清理其暂存图像。")?;
+            }
+            fs::remove_file(attempt_path)
+                .context("已删除残留会话，但无法释放本次输出占用记录。")?;
+            Ok(true)
+        }
+        Err(error) => {
+            state.delete_error = Some(format!("{error:#}"));
+            write_session_state_record(attempt_path, &state)?;
+            eprintln!(
+                "无法清理本工具上次创建的 Codex 会话 {}：{error:#}",
+                state.thread_id
+            );
+            Ok(false)
+        }
+    }
+}
+
+fn write_session_state_record(path: &Path, state: &CodexSessionState) -> Result<()> {
+    let content = fs::read_to_string(path)?;
+    let reservation = content.lines().next().context("本次输出占用记录为空。")?;
+    let mut updated = format!("{reservation}\n");
+    updated.push_str(&serde_json::to_string(state)?);
+    updated.push('\n');
+    fs::write(path, updated)?;
+    Ok(())
+}
+
+async fn delete_owned_thread(command: &OsString, thread_id: &str) -> Result<()> {
+    owned_thread_rpc(command, thread_id, "thread/delete").await
+}
+
+async fn archive_owned_thread(command: &OsString, thread_id: &str) -> Result<()> {
+    owned_thread_rpc(command, thread_id, "thread/archive").await
+}
+
+async fn owned_thread_rpc(command: &OsString, thread_id: &str, method: &str) -> Result<()> {
+    let mut child = TokioCommand::new(command)
+        .arg("app-server")
+        .arg("--stdio")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .kill_on_drop(true)
+        .spawn()
+        .context("无法启动 Codex app-server 进行残留清理。")?;
+    let mut stdin = child.stdin.take().context("清理进程 stdin 不可用。")?;
+    let stdout = child.stdout.take().context("清理进程 stdout 不可用。")?;
+    let result = tokio::time::timeout(Duration::from_secs(180), async {
+        let mut lines = BufReader::new(stdout).lines();
+        let mut notifications = Vec::new();
+        rpc_call(&mut stdin, &mut lines, &mut notifications, 1, "initialize", json!({
+            "clientInfo": {"name":"xiaole-image", "title":"小乐 Rust 生图工具清理", "version":env!("CARGO_PKG_VERSION")}, "capabilities":{}
+        })).await?;
+        send_notification(&mut stdin, "initialized", json!({})).await?;
+        rpc_call(&mut stdin, &mut lines, &mut notifications, 2, method, json!({"threadId":thread_id})).await?;
+        Ok::<(), anyhow::Error>(())
+    })
+    .await
+    .context("Codex app-server 会话清理请求超时。")
+    .and_then(|result| result);
+    let _ = child.kill().await;
+    result
+}
+
+async fn run_codex_session(
+    mut stdin: ChildStdin,
+    stdout: ChildStdout,
+    job: &Prepared,
+    attempt_path: &Path,
+    timeout: Duration,
+) -> Result<(Vec<u8>, CodexSession)> {
+    let mut lines = BufReader::new(stdout).lines();
+    let mut notifications = Vec::new();
+    let initialized = rpc_call(
+        &mut stdin,
+        &mut lines,
+        &mut notifications,
+        1,
+        "initialize",
+        json!({
+            "clientInfo": {
+                "name": "xiaole-image",
+                "title": "小乐 Rust 生图工具",
+                "version": env!("CARGO_PKG_VERSION")
+            },
+            "capabilities": {}
+        }),
+    )
+    .await?;
+    ensure!(
+        initialized.is_object(),
+        "Codex Server initialize 回执格式无效。"
+    );
+    send_notification(&mut stdin, "initialized", json!({})).await?;
+
+    let account = rpc_call(
+        &mut stdin,
+        &mut lines,
+        &mut notifications,
+        2,
+        "account/read",
+        json!({}),
+    )
+    .await?;
+    let account_type = account["account"]["type"].as_str().unwrap_or_default();
+    ensure!(
+        account_type == "chatgpt",
+        "Codex Server 未使用 ChatGPT 登录状态。请先在本机官方 Codex 客户端登录。"
+    );
+
+    let cwd = std::env::current_dir().context("无法读取当前工作目录。")?;
+    let started = rpc_call(
+        &mut stdin,
+        &mut lines,
+        &mut notifications,
+        3,
+        "thread/start",
+        json!({
+            "ephemeral": false,
+            "cwd": cwd,
+            "approvalPolicy": "never",
+            "sandbox": "read-only"
+        }),
+    )
+    .await?;
+    let thread_id = started["thread"]["id"]
+        .as_str()
+        .context("Codex Server 未返回会话 ID。")?
+        .to_owned();
+    let session_id = started["thread"]["sessionId"]
+        .as_str()
+        .unwrap_or(&thread_id)
+        .to_owned();
+    let stage_path = attempt_path.with_extension("codex-stage.png");
+    if let Err(marker_error) = write_codex_session_state(
+        attempt_path,
+        &thread_id,
+        &session_id,
+        &stage_path,
+        "running",
+        None,
+        None,
+        None,
+    ) {
+        let archived = rpc_call(
+            &mut stdin,
+            &mut lines,
+            &mut notifications,
+            5,
+            "thread/archive",
+            json!({"threadId":thread_id}),
+        )
+        .await;
+        if archived.is_ok() {
+            return Err(marker_error).context("无法登记本次 Codex 会话；已归档该独立会话。");
+        }
+        let cleanup = rpc_call(
+            &mut stdin,
+            &mut lines,
+            &mut notifications,
+            6,
+            "thread/delete",
+            json!({"threadId":thread_id}),
+        )
+        .await;
+        return match cleanup {
+            Ok(_) => {
+                Err(marker_error).context("无法登记本次 Codex 会话；归档失败后已删除该独立会话。")
+            }
+            Err(cleanup_error) => Err(marker_error).context(format!(
+                "无法登记本次 Codex 会话；归档和删除均失败：{cleanup_error:#}。"
+            )),
+        };
+    }
+
+    let mut turn_result: Result<Vec<u8>> = match tokio::time::timeout(timeout, async {
+    let mut text = String::from(
+        "Use the built-in image generation tool to create exactly one PNG image. Return the generated image through the imageGeneration result; do not only describe it. Apply this request:\n\n",
+    );
+    text.push_str(&job.prompt);
+    let mut input = vec![json!({"type": "text", "text": text})];
+    for reference in &job.references {
+        ensure!(
+            reference.local_path.is_file(),
+            "Codex Server 参考图不存在：{}",
+            reference.name
+        );
+        input.push(json!({"type": "localImage", "path": reference.local_path}));
+    }
+    let turn = rpc_call(
+        &mut stdin,
+        &mut lines,
+        &mut notifications,
+        4,
+        "turn/start",
+        json!({
+            "threadId": thread_id,
+            "cwd": cwd,
+            "input": input,
+            "approvalPolicy": "never",
+            "sandboxPolicy": {"type": "readOnly", "networkAccess": false}
+        }),
+    )
+    .await?;
+    ensure!(
+        turn["turn"]["id"].is_string(),
+        "Codex Server 未返回 turn ID。"
+    );
+
+    let mut images = notifications
+        .iter()
+        .filter(|message| message["method"] == "item/completed")
+        .filter_map(|message| {
+            message["params"]["item"]
+                .as_object()
+                .map(|_| &message["params"]["item"])
+        })
+        .filter(|item| item["type"] == "imageGeneration")
+        .cloned()
+        .collect::<Vec<_>>();
+    let mut turn_finished = notifications.iter().any(|message| {
+        message["method"] == "turn/completed" && message["params"]["turn"]["status"] == "completed"
+    });
+    if notifications.iter().any(|message| {
+        message["method"] == "turn/completed" && message["params"]["turn"]["status"] != "completed"
+    }) {
+        bail!(
+            "Codex Server turn 未完成（状态：{}）。",
+            notifications
+                .iter()
+                .find(|message| message["method"] == "turn/completed")
+                .and_then(|message| message["params"]["turn"]["status"].as_str())
+                .unwrap_or("unknown")
+        );
+    }
+    if turn_finished {
+        ensure!(
+            images.len() == 1,
+            "Codex Server 应返回且仅返回一张图像，实际为 {} 张。",
+            images.len()
+        );
+        return image_bytes(&images[0]);
+    }
+    while let Some(line) = lines
+        .next_line()
+        .await
+        .context("读取 Codex Server 通知失败。")?
+    {
+        let message: Value = serde_json::from_str(&line).context("Codex Server JSON 通知无效。")?;
+        if message["method"] == "item/completed" {
+            let item = message["params"]["item"]
+                .as_object()
+                .map(|_| &message["params"]["item"])
+                .unwrap_or(&message["params"]);
+            if item["type"] == "imageGeneration" {
+                images.push(item.clone());
+            }
+        } else if message["method"] == "turn/completed" {
+            let status = message["params"]["turn"]["status"]
+                .as_str()
+                .unwrap_or_default();
+            ensure!(
+                status == "completed",
+                "Codex Server turn 未完成（状态：{status}）。"
+            );
+            turn_finished = true;
+            break;
+        }
+    }
+    ensure!(turn_finished, "Codex Server 在 turn/completed 前关闭连接。");
+    ensure!(
+        images.len() == 1,
+        "Codex Server 应返回且仅返回一张图像，实际为 {} 张。",
+        images.len()
+    );
+    image_bytes(&images[0])
+    }).await {
+        Ok(result) => result,
+        Err(_) => Err(anyhow!("Codex Server 生图 turn 超时。")),
+    };
+
+    if let Ok(bytes) = &turn_result {
+        if let Err(error) = fs::write(&stage_path, bytes) {
+            turn_result = Err(error).context("无法在会话归档前保存已生成 PNG。");
+        }
+    }
+    let archived = rpc_call(
+        &mut stdin,
+        &mut lines,
+        &mut notifications,
+        5,
+        "thread/archive",
+        json!({"threadId": thread_id}),
+    )
+    .await;
+    let archive_error = archived.err().map(|error| format!("{error:#}"));
+    let (deleted, delete_error) = if archive_error.is_some() {
+        match rpc_call(
+            &mut stdin,
+            &mut lines,
+            &mut notifications,
+            6,
+            "thread/delete",
+            json!({"threadId": thread_id}),
+        )
+        .await
+        {
+            Ok(_) => (true, None),
+            Err(error) => (false, Some(format!("{error:#}"))),
+        }
+    } else {
+        (false, None)
+    };
+    let state = if archive_error.is_none() {
+        "archived"
+    } else if deleted {
+        "deleted"
+    } else {
+        "cleanup_pending"
+    };
+    let run_error = turn_result.as_ref().err().map(|error| format!("{error:#}"));
+    write_codex_session_state(
+        attempt_path,
+        &thread_id,
+        &session_id,
+        &stage_path,
+        state,
+        run_error.as_deref().or(archive_error.as_deref()),
+        archive_error.as_deref(),
+        delete_error.as_deref(),
+    )
+    .with_context(|| {
+        format!(
+            "无法记录 Codex 会话清理结果（归档错误：{:?}；删除错误：{:?}）。",
+            archive_error, delete_error
+        )
+    })?;
+    if let Err(error) = turn_result {
+        return Err(anyhow!(
+            "Codex 生图失败：{error:#}; archive={:?}; delete={:?}",
+            archive_error,
+            delete_error
+        ));
+    }
+    let bytes = turn_result?;
+    let cleanup_pending = archive_error.is_some() && !deleted;
+    Ok((
+        bytes,
+        CodexSession {
+            thread_id,
+            session_id,
+            archived: archive_error.is_none(),
+            deleted,
+            archive_error,
+            delete_error,
+            cleanup_pending,
+        },
+    ))
+}
+
+async fn send_notification(stdin: &mut ChildStdin, method: &str, params: Value) -> Result<()> {
+    let mut payload = serde_json::to_vec(&json!({"method": method, "params": params}))?;
+    payload.push(b'\n');
+    stdin
+        .write_all(&payload)
+        .await
+        .context("写入 Codex Server 通知失败。")?;
+    stdin.flush().await.context("刷新 Codex Server 通知失败。")
+}
+
+async fn rpc_call(
+    stdin: &mut ChildStdin,
+    lines: &mut tokio::io::Lines<BufReader<ChildStdout>>,
+    notifications: &mut Vec<Value>,
+    id: u64,
+    method: &str,
+    params: Value,
+) -> Result<Value> {
+    let mut payload = serde_json::to_vec(&json!({"id": id, "method": method, "params": params}))?;
+    payload.push(b'\n');
+    stdin
+        .write_all(&payload)
+        .await
+        .context("写入 Codex Server 请求失败。")?;
+    stdin
+        .flush()
+        .await
+        .context("刷新 Codex Server 请求失败。")?;
+    while let Some(line) = tokio::time::timeout(Duration::from_secs(180), lines.next_line())
+        .await
+        .context("Codex Server JSON-RPC 请求超时。")?
+        .context("读取 Codex Server 回执失败。")?
+    {
+        let message: Value = serde_json::from_str(&line).context("Codex Server JSON 回执无效。")?;
+        if message.get("id").and_then(Value::as_u64) == Some(id) {
+            if let Some(error) = message.get("error") {
+                bail!(
+                    "Codex Server {method} 失败：{}",
+                    error["message"].as_str().unwrap_or("协议错误")
+                );
+            }
+            return message
+                .get("result")
+                .cloned()
+                .context("Codex Server 缺少 JSON-RPC result。");
+        }
+        if message.get("method").is_some() {
+            notifications.push(message);
+        }
+    }
+    bail!("Codex Server 在 {method} 回执前关闭连接。")
+}
+
+fn image_bytes(item: &Value) -> Result<Vec<u8>> {
+    let status = item["status"].as_str().unwrap_or_default();
+    ensure!(
+        status == "completed",
+        "Codex Server imageGeneration 未完成（状态：{status}）。"
+    );
+    let saved_path = item["savedPath"].as_str().filter(|path| !path.is_empty());
+    if let Some(path) = saved_path {
+        if let Ok(bytes) = fs::read(PathBuf::from(path)) {
+            if bytes.starts_with(b"\x89PNG\r\n\x1a\n") {
+                return Ok(bytes);
+            }
+        }
+    }
+    let inline = item["result"].as_str().filter(|value| !value.is_empty());
+    if let Some(inline) = inline {
+        let payload = inline
+            .strip_prefix("data:image/png;base64,")
+            .unwrap_or(inline);
+        let bytes = STANDARD
+            .decode(payload)
+            .context("Codex Server inline imageGeneration result 不是有效 Base64 PNG。")?;
+        ensure!(
+            bytes.starts_with(b"\x89PNG\r\n\x1a\n"),
+            "Codex Server inline result 不是 PNG。"
+        );
+        return Ok(bytes);
+    }
+    if item.get("fileId").is_some() {
+        bail!("Codex Server 只返回 fileId，当前协议无法读取其图像字节。")
+    }
+    bail!("Codex Server imageGeneration 没有可读取的 savedPath 或 inline result。")
+}
+
 impl Connection<'_> {
     fn request(&self, job: &Prepared) -> Result<RequestBuilder> {
         let request = self
@@ -422,6 +1222,7 @@ impl Connection<'_> {
                 request.json(&image_payload(job, reference_field.as_deref()))
             }
             Encoding::Multipart { image_field } => request.multipart(image_form(job, image_field)?),
+            Encoding::CodexServer => bail!("Codex Server 不使用 HTTP 生图请求。"),
         })
     }
 
@@ -435,9 +1236,21 @@ impl Connection<'_> {
     pub async fn generate(
         &self,
         job: &Prepared,
+        attempt_path: &Path,
         retries: &mut Retries,
         mut initial: Option<RequestPermit<'_>>,
     ) -> Result<Generated> {
+        if matches!(job.spec.encoding, Encoding::CodexServer) {
+            let timeout = retries
+                .request_timeout()
+                .ok_or_else(|| Rejected("已达单任务总超时，未启动 Codex Server。".into()))?;
+            let command = self
+                .codex_cli
+                .as_ref()
+                .context("Codex Server 命令未初始化。")?;
+            let (bytes, session) = run_codex_image(command, job, attempt_path, timeout).await?;
+            return Ok(Generated::Codex { bytes, session });
+        }
         let provider = &job.spec.provider;
         let (response, permit, slots) = loop {
             let slots = match initial.take() {
@@ -485,19 +1298,19 @@ impl Connection<'_> {
             }
             let retry_delay = retry_after(&response);
             let mut bytes = Vec::new();
-            let code = if read_body(&mut response, &mut bytes, 8192).await.is_ok() {
-                serde_json::from_slice::<Value>(&bytes).ok()
+            let _ = read_body(&mut response, &mut bytes, 8192).await;
+            let detail = parse_api_error(response.headers(), &bytes);
+            let reason = format_api_error(provider, status, &detail);
+            let retryable = if provider == "ark" {
+                ark_retryable(status, detail.code.as_deref())
             } else {
-                None
+                retryable_rejection(status, detail.code.as_deref().unwrap_or_default())
             };
-            let code = code
-                .as_ref()
-                .and_then(|body| body["error"]["code"].as_str())
-                .unwrap_or_default();
-            let reason = format!("{provider} 返回 HTTP {}。", status.as_u16());
-            let retryable = retryable_rejection(status, code);
-            let transient =
-                retryable || status.is_server_error() || status == StatusCode::REQUEST_TIMEOUT;
+            let transient = if provider == "ark" {
+                retryable
+            } else {
+                retryable || status.is_server_error() || status == StatusCode::REQUEST_TIMEOUT
+            };
             permit.finish(if transient {
                 Health::Transient
             } else {
@@ -508,7 +1321,10 @@ impl Connection<'_> {
             if retryable && retries.wait("提交生图", &reason, retry_delay).await {
                 continue;
             }
-            if retryable || matches!(status.as_u16(), 400..=405 | 413 | 415 | 422 | 429) {
+            if retryable
+                || matches!(status.as_u16(), 400..=405 | 413 | 415 | 422 | 429)
+                || provider == "ark"
+            {
                 return Err(Rejected(reason).into());
             }
             bail!("{reason} 提交结果待核实，请检查本次请求回执。");
@@ -675,6 +1491,90 @@ mod tests {
             request
         });
         Ok((address, join))
+    }
+
+    #[test]
+    fn ark_retry_policy_uses_known_business_codes_only() {
+        assert!(ark_retryable(
+            StatusCode::TOO_MANY_REQUESTS,
+            Some("RateLimitExceeded.EndpointRPMExceeded")
+        ));
+        assert!(ark_retryable(
+            StatusCode::TOO_MANY_REQUESTS,
+            Some("ModelLoadingError")
+        ));
+        assert!(ark_retryable(
+            StatusCode::TOO_MANY_REQUESTS,
+            Some("ServerOverloaded")
+        ));
+        assert!(ark_retryable(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Some("InternalServiceError")
+        ));
+        for code in [
+            "MissingParameter",
+            "InvalidParameter",
+            "AuthenticationError",
+            "AccountOverdueError",
+            "AccessDenied",
+            "QuotaExceeded",
+            "UnrecognizedCode",
+        ] {
+            assert!(!ark_retryable(StatusCode::TOO_MANY_REQUESTS, Some(code)));
+            assert!(!ark_retryable(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Some(code)
+            ));
+        }
+        assert!(!ark_retryable(StatusCode::TOO_MANY_REQUESTS, None));
+        assert!(!ark_retryable(
+            StatusCode::BAD_REQUEST,
+            Some("ServerOverloaded")
+        ));
+    }
+
+    #[test]
+    fn ark_error_details_include_fields_and_extract_request_id() -> Result<()> {
+        let mut headers = HeaderMap::new();
+        headers.insert("x-tt-logid", "header-request-42".parse()?);
+        let body =
+            br#"{"error":{"type":"BadRequest","code":"InvalidParameter","message":"bad input"}}"#;
+        let detail = parse_api_error(&headers, body);
+        assert_eq!(detail.error_type.as_deref(), Some("BadRequest"));
+        assert_eq!(detail.code.as_deref(), Some("InvalidParameter"));
+        assert_eq!(detail.message.as_deref(), Some("bad input"));
+        assert_eq!(detail.request_id.as_deref(), Some("header-request-42"));
+        assert!(detail.raw.is_none());
+        let display = format_api_error("ark", StatusCode::BAD_REQUEST, &detail);
+        for field in [
+            "HTTP 400",
+            "error.type=BadRequest",
+            "error.code=InvalidParameter",
+            "error.message=bad input",
+            "request ID=header-request-42",
+        ] {
+            assert!(display.contains(field));
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn unparseable_error_body_is_preserved_and_credentials_redacted() -> Result<()> {
+        let headers = HeaderMap::new();
+        let body = br#"upstream payload: {"api_key":"secret-value","authorization":"Bearer swordfish", broken"#;
+        let detail = parse_api_error(&headers, body);
+        let raw = detail
+            .raw
+            .as_deref()
+            .context("raw response should be preserved")?;
+        assert!(raw.contains("api_key"));
+        assert!(raw.contains("authorization"));
+        assert!(!raw.contains("secret-value"));
+        assert!(!raw.contains("swordfish"));
+        assert!(
+            format_api_error("ark", StatusCode::BAD_REQUEST, &detail).contains("raw response=")
+        );
+        Ok(())
     }
 
     #[test]

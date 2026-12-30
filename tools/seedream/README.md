@@ -1,9 +1,5 @@
 # 小乐的图生图工具
 
-## 当前阶段渠道规则（临时）
-
-新图及大幅重绘通过 Rust 工具调用火山方舟；既有画稿的局部精修及小幅修改通过 Rust 工具调用本机 Codex Server（`app-server`），复用本机 ChatGPT 登录状态。KimiArena 暂停调用，保留实现及配置。八阶段同框长卷例外沿用专用 Python 程序调用本机 Codex Server（app-server），允许多张测试候选，不用 Rust 或外部付费接口。详细构图与审核流程见任务书。生图输出目录、参考素材管理、批量组织、审核及正式交付沿用项目原规则，不限于 `temp/`。以下 Provider 与 KimiArena 接口章节记录现有后端实现；与上述调用范围冲突的命令不用于当前制作。
-
 当前制作入口为统一 Rust CLI。通过 Git 同步仓库后，Windows 使用 [xiaole-image.exe](../image-cli/bin/x86_64-pc-windows-gnu/xiaole-image.exe)，Linux 使用 [xiaole-image](../image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image)。运行 `--help` 查看命令、渠道配置和双平台示例；开画前用 `--print-prompt` 离线核对。两端正式文件采用本地同源码构建。运行无需安装 MSYS2 或 Rust。现行配置见[提示词与中文帮助](#统一-rust-工具的提示词与中文帮助)。
 
 ## 在独立目录使用
@@ -32,9 +28,25 @@ Windows 在 PowerShell `-NoProfile` 中运行 `xiaole-image.exe`，参数相同�
 
 ## 旧 Python 入口记录
 
-下文的 Python 命令和验收记录保留供历史画稿追溯。新任务使用上面的 Rust 工具。
+下文的常规 Python 命令和验收记录保留供历史画稿追溯。常规新任务使用 Rust，八阶段长卷使用专项 Python。
 
-历史 Python 后端支持火山方舟 Seedream 5.5（`doubao-seedream-5-5-261028`）和 KimiArena GPT Image。当前新图及大幅重绘走 Rust-方舟；小幅精修走 Rust-Codex Server。KimiArena 暂停调用。下方旧脚本和配置只说明保留的实现，不改变当前渠道规则。
+常规正式入口是两平台的 `tools/image-cli/bin/`。新图及大幅重绘使用火山方舟 Seedream-5.5，局部精修及小幅修改使用 KimiArena。八阶段长卷单独使用专项 Python 程序。Rust 保留显式备用 Codex Server，沿用官方 Codex ChatGPT 登录状态，结果按现有产物记录流程保存。
+
+Seedream-5.5 生图按创作类型选定默认尺寸，输出 PNG 并关闭可见水印。
+
+| 用途 | 尺寸预设 | 宽 × 高 | 无参考图估价 |
+| --- | --- | --- | --- |
+| 普通物品、玩具、摇摇车 | object | 2048 × 2048 | 0.23 元 |
+| 人物全身原画 | person-full-body | 2304 × 3456 | 0.52 元 |
+| 普通横版故事 | horizontal-story | 2496 × 1664 | 0.23 元 |
+| 普通竖版故事 | vertical-story | 1664 × 2496 | 0.23 元 |
+| 重要固定场景（含卧室和儿童乐园） | fixed-scene | 3840 × 2160 | 0.52 元 |
+
+竖版用 `--size-profile vertical-story`，清单字段为 `size_profile`。人物全身原画和固定场景可分别用 `--creation character-portrait` 和 `--creation background-plate`。其他画幅用 `--size WxH`，与尺寸预设二选一。校验总像素 921600～8294400 及宽高比 1:16～16:1。保留由模型择尺寸的 `1K`、`1.5K`、`2K` 简写。恢复已有请求使用原尺寸，包括过去隐式默认的 `2K`。[火山方舟图片生成 API](https://docs.volcengine.com/docs/ark/image-generation-api?lang=zh)
+
+离线预检按本次实际参考图每张加 0.05 元，输出按像素分档估算。模型择尺寸时显示范围。生成记录按实际输出像素保存标价估算，并标记是否复用了缓存。KimiArena 精修保留渠道实际返回的像素，尽量维持原尺寸。[火山方舟模型价格](https://docs.volcengine.com/docs/ark/model-pricing?lang=zh)
+
+方舟非成功 HTTP 回执记录状态码、`error.type`、`error.code`、`error.message` 和 request ID。重试只由已登记的限流、模型加载、服务过载及临时内部错误业务码触发，并沿用有限退避及 `Retry-After`；参数、鉴权、欠费、权限和额度错误不重试。未知或不可解析错误不推测原因，保留已脱敏的响应摘要供排查。
 
 ### 角色编辑
 
@@ -76,19 +88,21 @@ Linux 在已加载 `.bashrc` 的 Bash 中执行同一脚本。
 - 离线测试：`tests/seedream/test_ark_image.py`。
 - 六项 Seedream 离线测试已通过；正式 `HEAD-ARK55-01` 高清原 PNG、D2 压缩校样、R2 结构图三图离线预检通过；`arkruntime` 0.30.0 的参数签名核对通过。本节记录当时的离线预检范围。实际出图记录见各作品的 PNG 与同名 JSON。
 
-### KimiArena GPT Image 精修（暂停调用）
+### KimiArena GPT Image 精修
 
-该后端、配置及测试记录保留。当前制作不得按本节命令调用 KimiArena；局部精修及小幅修改改由 Rust 调用本机 Codex Server。参考图和编辑目标仍按各任务的既有制作规范组织。
+Rust 的 `edit` 和 `refine` 默认通过既有 KimiArena `/images/edits` 适配器执行。长卷专项 Python 共用本机渠道配置及 `KIMIARENA_API_KEY`，上传同版审阅后的参考图并在本地合成局部回图。
 
-默认只做离线检查。本机已配置 `KIMIARENA_API_KEY` 时，实际请求加 `--execute --use-kimiarena-env`。Windows 的内置 KimiArena 优先读取进程中的同名变量。若长驻 Agent 启动时未继承该变量，工具读取当前 Windows 用户持久环境中同名的设置。Linux 和自定义 Provider 沿用进程环境。由现有 KimiArena 渠道注入凭据的进程可加 `--execute --use-active-kimiarena-channel`。两种方式均沿用现有的 KimiArena 编辑地址。若提交后失败，留存本地 `.attempt` 防同名重发；先核对本次请求是否出图或计量，再决定下一步。
+离线测试在 `tests/seedream/test_kimiarena.py`（4 项，需安装 httpx；修复路径与新版原画文件名断言后实跑 PASS）；电脑Codex另完成一次实际 `POST /images/edits` 验收（`gpt-image-2`、`n=1`、`quality=low`、`size=auto`，同时带 HEAD-ARK55-01、R2 与 D2-02），HTTP 200 返回 1215×1295 PNG，原始 PNG/JSON/说明归档于 [局部编辑接口样张](../../source/摇摇车/局部编辑接口样张/局部编辑接口样张.md)。该样张记录历史接口验收，机械结构未通过美术审核。
 
-离线测试在 `tests/seedream/test_kimiarena.py`（4 项，需安装 httpx；修复路径与新版原画文件名断言后实跑 PASS）；电脑Codex另完成一次实际 `POST /images/edits` 验收（`gpt-image-2`、`n=1`、`quality=low`、`size=auto`，同时带 HEAD-ARK55-01、R2 与 D2-02），HTTP 200 返回 1215×1295 PNG，原始 PNG/JSON/说明归档于 [局部编辑接口样张](../../source/摇摇车/局部编辑接口样张/局部编辑接口样张.md)。该样张仅证明接口可用，机械未通过、不是定稿或发行素材；没有再次发真实请求。
+## 当前 Rust 工具的渠道与网络策略
 
-## 统一 Rust 工具的网络策略
+方舟使用独立 HTTP 客户端并默认直连，不继承全局代理环境。Codex Server 由官方 launcher 以 app-server stdio 运行，图像输入按 `localImage` 文件路径传入；Rust 不实现 OAuth、不读写令牌。输出读取 `imageGeneration.savedPath`，或解码 inline `result`；只返回无法读取的 `fileId` 时明确失败。app-server 当前为实验性接口。内置 KimiArena 渠道默认直连。Rust 备用入口继续遵守 Codex 会话清理规则。
 
-Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局代理环境。GPT Image 使用另一个 HTTP 客户端，默认经本机已经配置的代理。API 请求、参考图随请求上传和结果下载都使用该渠道的同一客户端。工具不保存代理地址或凭据。排障时可用 `--network direct` 明确直连，或用 `--network proxy` 明确使用本机代理。没有可用代理时，代理模式在发送请求前提示检查配置。
+2026-12-30，本机 Codex CLI 0.180.0 通过正式 Rust CLI 独立实测成功：无参考文本生成、带本地 `localImage` 参考的新图生成、带 `edit=` 目标的小幅 `refine`；三次均收到已完成的 `imageGeneration`，读取 PNG 并保存同名 JSON。三份临时验证产物在本机 `~/dsh-go-work/workspace/temp/xiaole-codex-server-probe/`，不是绘本交付图。实测覆盖 launcher、ChatGPT 登录状态、协议事件、输入参考、PNG 获取及现有 CLI 保存流程；API 行为仍受 app-server 实验性兼容边界约束。
 
 ## 统一 Rust 工具的提示词与中文帮助
+
+**Codex 独立会话收尾。** 每项 Codex 生图或精修使用单独的非临时 app-server thread。Rust 在同一任务清理路径里先暂存 PNG 和执行记录，再归档；生成错误、超时或取消也归档。若归档失败，只删除当前请求在本机 .attempt 记录中的 thread_id。归档及删除错误保存在同一记录；若两者都失败，保留 pending/attempt 供下次 CLI 启动按该 ID 重试归档或删除，成功后移除标记和暂存副本。外部强制中止由启动恢复处理。清理不枚举线程，不使用任何其他会话 ID。Python 长卷仅按已登记的 xiaole-longscroll 回执收尾历史前测的 Codex 线程。
 
 同步仓库后运行 `xiaole-image --help` 查看完整简体中文说明、参数和两平台示例。`-h` 与无参数运行显示同一说明，Windows 也接受 `/h`。`generate`、`edit`、`refine` 和 `batch` 各有独立帮助。帮助无需读取仓库或凭据。离线预检为默认行为，`--print-prompt` 输出预检后实际交给渠道的完整提示词，`--execute` 才发起计费请求，二者互斥。
 
@@ -120,7 +134,7 @@ Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局�
 
 通用活动模板按实际参与人物编写，独立素材范围也可描述不含小乐的配角活动。仅按所选阶段及实际活动注入适用兴趣条件，其他人物按自己的年龄和设定表现。
 
-参考图最多四张，含自动加载的身份、衣柜和手表参考，所选模型可以有更低的上限。Seedream 原画在前，GPT Image 的编辑目标在前。角色的 KimiArena 编辑仍需一份具体的设计依据（`prop=` 或衣柜参考）。批量 JSON 是任务数组，表中字段写在每项顶层，路径相对清单目录。未知字段报错，防止参数拼写错误被忽略。
+方舟最多十张、其他渠道最多四张，模型可有更低上限。每张最多 10 MiB，含自动加载的身份、衣柜和手表参考。选择直接相关的正式素材并移除重复和无关图，预检会提示内容重复的图号。Ark 新图及大幅重绘沿当前原画流程；KimiArena 精修将编辑目标放在第一张参考图，后续为适用的正式人物、服装或道具。显式选用 Codex Server 时以 `localImage` 传入参考。批量 JSON 是任务数组，表中字段写在每项顶层，路径相对清单目录。未知字段报错，防止参数拼写错误被忽略。
 
 仅默认主线在原画与适用的整画编辑中默认佩戴同一款儿童手表；其他阶段按独立配置。D16、D17 经制作验收并登记后，工具从[资产清单](../../美术资产清单.json)读取 D17，校验文件并在有空位时加入参考图。名额已满时，保留已选参考图并采用验收记录中的款式、配色、尺寸和佩戴侧。正式参考尚未启用时，已有底图保留佩戴状态，新画允许暂不出镜。角色任务可用 `--print-prompt` 检查是带参考图、沿用验收文字、保留现状还是按情境摘下。场景分类仍按画面实际活动选择。
 
@@ -128,9 +142,9 @@ Seedream 使用自己的 HTTP 客户端，默认强制直连，不继承全局�
 
 ## 可配置的 OpenAI 兼容渠道
 
-用 `--config` 指定本机 JSON，默认读取系统用户配置目录下的 `xiaole-image/providers.json`。配置记录 Provider 名称、API Base URL、凭据环境变量名、网络策略和各模型能力，凭据继续由本机环境提供。保留 `ark`（`seedream`）原生协议及默认直连；OpenAI 兼容渠道默认经本机代理。历史 `kimiarena` 仍可用已有渠道配置，新增渠道或同名自定义配置使用同一个 JSON 入口。
+用 `--config` 指定本机 JSON，默认读取系统用户配置目录下的 `xiaole-image/providers.json`。配置记录 Provider 名称、API Base URL、凭据环境变量名、网络策略和各模型能力，凭据继续由本机环境提供。保留 `ark`（`seedream`）原生协议及默认直连。当前 `generate` 默认走 Ark，`edit` 与 `refine` 默认走 KimiArena，内置配置为 `gpt-image-2`、`size=auto`、`quality=high`，并输出 PNG。可显式指定 `--provider codex-server` 使用备用。其他兼容 Provider 的既有代码与配置继续留存，但不改变当前分工。
 
-根级 `default_provider` 和 `default_model` 配置默认选择，每个 Provider 可分别定义具名模型及自己的 `default_model`。`--provider`、`--model` 和 `--network` 临时覆盖。模型声明 API 模型 ID 和支持的生成、编辑、参考图、尺寸及质量能力，详见内置帮助。能力不符在预检直接报错。配置更新无需重新编译。
+根级 `default_provider` 和 `default_model` 可为匹配的渠道指定模型，每个 Provider 可分别定义具名模型及自己的 `default_model`。`--provider`、`--model` 和 `--network` 临时覆盖。模型声明 API 模型 ID 和支持的生成、编辑、参考图、尺寸及质量能力，详见内置帮助。能力不符在预检直接报错。配置更新无需重新编译。
 
 结果下载继续使用对应渠道的网络客户端，向结果地址下载时不发送渠道 API Key。缓存键区分 Provider、服务端点、模型和实际参数。用本地模拟请求验证不同渠道和模型、参数校验、路由和缓存隔离，不使用真实额度。
 
@@ -276,7 +290,7 @@ xiaole-image --execute batch --report 两项.results.json -- --task generate --s
 
 ## 故事素材反向提取
 
-故事、服装、玩具、设备或环境中已确认设计的独立提取和同款视角新素材由 Rust 调用火山方舟完成；基于既有画稿的局部修改由 Rust 调用本机 Codex Server 完成。按 Rust 素材提取专项执行，实际提交适用的已确认原图。专项入口以已双端验收的正式版本为准，未验收时保留队列依赖与实际状态。制作记录保留源图编号、路径和本次回执。沿用项目当前生图渠道及素材交接规则。确定性裁剪、导出和 SVG 使用适合的本地工具。
+故事、服装、玩具、设备或环境中已确认设计的小幅衍生与画稿局修默认用 Rust 调用 KimiArena。范围较大的新视角用 Seedream-5.5。实际输入同版确认原图，制作记录保留源图编号、路径和本次回执。确定性裁剪、导出和 SVG 使用相应本地工具。
 
 ## 跨年龄适配要求
 

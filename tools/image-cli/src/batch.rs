@@ -595,12 +595,7 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                         request.print_prompt();
                     } else {
                         out.check_unused(None)?;
-                        println!(
-                            "预检通过 {} · {} · {} 张参考图",
-                            out.name,
-                            request.spec.model,
-                            request.references.len()
-                        );
+                        request.print_preflight(&out.name);
                     }
                     return Ok(None);
                 }

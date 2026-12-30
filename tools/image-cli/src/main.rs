@@ -121,6 +121,40 @@ impl Scope {
     }
 }
 
+#[derive(Clone, Copy, ValueEnum, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+enum SizeProfile {
+    Object,
+    PersonFullBody,
+    HorizontalStory,
+    VerticalStory,
+    #[value(alias = "wide-scene")]
+    #[serde(alias = "wide-scene")]
+    FixedScene,
+}
+
+impl SizeProfile {
+    fn for_task(task: &Task) -> Self {
+        match task.creation {
+            Some(Creation::CharacterPortrait | Creation::CharacterDesign) => Self::PersonFullBody,
+            Some(Creation::Illustration) => Self::HorizontalStory,
+            Some(Creation::BackgroundPlate) => Self::FixedScene,
+            None if task.scope == Scope::Character => Self::HorizontalStory,
+            _ => Self::Object,
+        }
+    }
+
+    fn dimensions(self) -> &'static str {
+        match self {
+            Self::Object => "2048x2048",
+            Self::PersonFullBody => "2304x3456",
+            Self::HorizontalStory => "2496x1664",
+            Self::VerticalStory => "1664x2496",
+            Self::FixedScene => "3840x2160",
+        }
+    }
+}
+
 #[derive(Args, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Task {
@@ -219,17 +253,20 @@ struct Task {
     provider: Option<String>,
     #[arg(skip)]
     model: Option<String>,
-    /// 图像尺寸按模型配置，原生方舟可用 2K（默认）或 3K。
+    /// 图像尺寸按模型配置；Seedream 5.5 支持 1K/1.5K/2K 或符合接口范围的 WxH。
     #[arg(long)]
     size: Option<String>,
+    /// 火山方舟任务尺寸预设，如 vertical-story 或 fixed-scene。
+    #[arg(long, value_enum, conflicts_with = "size")]
+    size_profile: Option<SizeProfile>,
     /// 图像质量及默认值按兼容模型配置，原生方舟省略。
     #[arg(long)]
     quality: Option<String>,
-    /// 历史 KimiArena 入口使用 DSH_TUI_CODEX_CHANNEL_TOKEN。
+    /// 显式沿用既有 DSH KimiArena 渠道凭据。
     #[arg(long, conflicts_with = "use_kimiarena_env")]
     #[serde(default)]
     use_active_kimiarena_channel: bool,
-    /// 历史 KimiArena 入口使用 KIMIARENA_API_KEY（默认）。
+    /// 使用 KIMIARENA_API_KEY（KimiArena 默认）。
     #[arg(long)]
     #[serde(default)]
     use_kimiarena_env: bool,
@@ -342,10 +379,10 @@ fn preflight(
     if matches!(entry.action, Action::Edit | Action::Refine) && !editing {
         bail!("编辑及精修须用 edit= 指定目标图。");
     }
-    let default_provider = if matches!(entry.action, Action::Refine) {
-        "kimiarena"
-    } else {
+    let default_provider = if matches!(entry.action, Action::Generate) {
         "ark"
+    } else {
+        "kimiarena"
     };
     let mut spec = providers.resolve(
         task,
@@ -389,14 +426,15 @@ async fn run(cli: Cli) -> Result<()> {
         !cli.no_cache.unwrap_or(false) || cli.execute,
         "--no-cache 须同时指定 --execute。"
     );
-    if let Command::Batch(options) = &cli.command {
-        return batch::run(options, &cli).await;
-    }
     let cache = if cli.print_prompt {
         Cache::preview()
     } else {
         Cache::new(cli.cache_dir.clone())?
     };
+    cache.recover_codex_sessions().await?;
+    if let Command::Batch(options) = &cli.command {
+        return batch::run(options, &cli).await;
+    }
     let command = match cli.command {
         Command::Cache { action } => {
             ensure!(
@@ -479,12 +517,7 @@ async fn run(cli: Cli) -> Result<()> {
                 request.print_prompt();
             } else {
                 out.check_unused(None)?;
-                println!(
-                    "预检通过 {} · {} · {} 张参考图",
-                    out.name,
-                    request.spec.model,
-                    request.references.len()
-                );
+                request.print_preflight(&out.name);
             }
         }
         return Ok(());
@@ -538,10 +571,10 @@ async fn submit(
         None => None,
     };
     out.submit(job, resume_key, async {
-        let (bytes, cache_hit) = request
+        let (bytes, cache_hit, codex_session) = request
             .get_or_generate(no_cache, connection, job, retries, initial)
             .await?;
-        Ok((bytes, cache_hit, retries.events.clone()))
+        Ok((bytes, cache_hit, retries.events.clone(), codex_session))
     })
     .await?;
     request.finish()

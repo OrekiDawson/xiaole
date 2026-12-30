@@ -1,4 +1,4 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
@@ -14,7 +14,7 @@ use tempfile::NamedTempFile;
 use crate::age::{SelectedStage, WatchAssets};
 use crate::cache::{Cache, digest as sha256};
 use crate::prompt::{Accessory, Activity, Creation, Project, Templates, WatchIntent, WatchPrompt};
-use crate::provider::{Encoding, RequestSpec};
+use crate::provider::{ARK_INPUT_CENTS, Encoding, RequestSpec, ark_output_cents, ark_pixels};
 use crate::{Scope, Task};
 
 const MAX_REFERENCES: usize = 4;
@@ -308,6 +308,7 @@ impl Reference {
             bytes,
             name,
             mime,
+            local_path: path,
             digest,
             record,
         })
@@ -319,6 +320,7 @@ pub struct ReferenceImage {
     pub bytes: Arc<[u8]>,
     pub name: String,
     pub mime: &'static str,
+    pub local_path: PathBuf,
     digest: String,
     record: Value,
 }
@@ -335,6 +337,37 @@ pub struct Prepared {
 }
 
 impl Prepared {
+    pub fn print_preflight(&self, name: &str) {
+        print!(
+            "预检通过 {name} · {} · {} 张参考图",
+            self.spec.model,
+            self.references.len()
+        );
+        if matches!(self.spec.encoding, Encoding::Ark) {
+            let size = self.spec.fields["size"]
+                .as_str()
+                .expect("方舟尺寸字段已预检");
+            let input = self.references.len() * ARK_INPUT_CENTS;
+            print!(" · {size}");
+            if let Some(pixels) = ark_pixels(size) {
+                let output = ark_output_cents(pixels);
+                print!(
+                    " · 预估 ¥{:.2}（输入 ¥{:.2}，输出 ¥{:.2}；按新生成）",
+                    (input + output) as f64 / 100.0,
+                    input as f64 / 100.0,
+                    output as f64 / 100.0
+                );
+            } else {
+                print!(
+                    " · 预估 ¥{:.2}–{:.2}（实际输出像素由模型选择；按新生成）",
+                    (input + ark_output_cents(921_600)) as f64 / 100.0,
+                    (input + ark_output_cents(8_294_400)) as f64 / 100.0
+                );
+            }
+        }
+        println!();
+    }
+
     pub fn print_prompt(&self) {
         if let Some(negative) = self.spec.fields["negative_prompt"].as_str() {
             println!("正向提示词\n{}\n\n负向提示词\n{negative}", self.prompt);
@@ -354,6 +387,7 @@ impl Prepared {
             Encoding::Ark => "ark",
             Encoding::Json { reference_field } => reference_field.as_deref().unwrap_or("json"),
             Encoding::Multipart { image_field } => *image_field,
+            Encoding::CodexServer => "codex-app-server",
         };
         let inputs: Vec<_> = self
             .references
@@ -403,9 +437,14 @@ pub fn prepare(
     let project = templates.project.as_ref();
     let character = project.is_some() && task.scope == Scope::Character;
     ensure!(!text.is_empty(), "提示词不能为空。");
+    let reference_limit = if matches!(spec.encoding, Encoding::Ark) {
+        spec.reference_limit
+    } else {
+        MAX_REFERENCES.min(spec.reference_limit)
+    };
     ensure!(
-        references.len() + templates.identity_count(task, stages) <= MAX_REFERENCES,
-        "每次最多四张参考图，含角色正式原画。"
+        references.len() + templates.identity_count(task, stages) <= reference_limit,
+        "所选模型最多接受 {reference_limit} 张参考图，含自动加载的正式原画。"
     );
     let designing = task.creation == Some(Creation::CharacterDesign);
     ensure!(
@@ -428,7 +467,7 @@ pub fn prepare(
             references
                 .iter()
                 .any(|item| matches!(item.role, Role::Prop | Role::Wardrobe)),
-            "历史 KimiArena 角色精修须同时提交道具或服装设计参考。"
+            "KimiArena 角色精修须同时提交相关道具或服装参考。"
         );
     }
     if project.is_some() && (character || edits > 0) {
@@ -550,7 +589,7 @@ pub fn prepare(
                 }) {
                     *existing = watch;
                     WatchPrompt::Wear
-                } else if references.len() < MAX_REFERENCES.min(spec.reference_limit)
+                } else if references.len() < reference_limit
                     && !references.iter().any(|reference| {
                         reference
                             .path
@@ -567,8 +606,14 @@ pub fn prepare(
             }
         },
     };
-    let base64 = !matches!(spec.encoding, Encoding::Multipart { .. });
-    if !base64 {
+    let base64 = !matches!(
+        spec.encoding,
+        Encoding::Multipart { .. } | Encoding::CodexServer
+    );
+    if matches!(
+        spec.encoding,
+        Encoding::Multipart { .. } | Encoding::CodexServer
+    ) {
         references.sort_by_key(|reference| reference.role != Role::Edit);
     }
     let prompt = templates.compose(task, text, &references, watch, stages, Some(cache))?;
@@ -580,13 +625,16 @@ pub fn prepare(
         .iter()
         .map(|reference| reference.read(root, project, cache, snapshots, base64))
         .collect::<Result<Vec<_>>>()?;
-    let mut seen = HashSet::new();
-    ensure!(
-        references
-            .iter()
-            .all(|reference| seen.insert(&reference.digest)),
-        "参考图内容重复。"
-    );
+    let mut seen = HashMap::new();
+    for (index, reference) in references.iter().enumerate() {
+        if let Some(previous) = seen.insert(&reference.digest, index + 1) {
+            bail!(
+                "参考图 {previous} 和 {} 内容重复（{}）。请删去重复引用，并核对提示词里的图号。",
+                index + 1,
+                reference.name
+            );
+        }
+    }
     if let Some(project) =
         project.filter(|_| character && !designing && (!stages.is_empty() || templates.legacy))
     {
@@ -786,7 +834,12 @@ impl Output {
         job: &Prepared,
         resume_key: Option<&str>,
         generate: impl std::future::Future<
-            Output = Result<(Vec<u8>, bool, Vec<crate::service::RetryEvent>)>,
+            Output = Result<(
+                Vec<u8>,
+                bool,
+                Vec<crate::service::RetryEvent>,
+                Option<crate::service::CodexSession>,
+            )>,
         >,
     ) -> Result<()> {
         fs::create_dir_all(&self.dir)?;
@@ -806,7 +859,7 @@ impl Output {
             )?;
             marker.sync_all()?;
         }
-        let (bytes, cache_hit, retries) = match generate.await {
+        let (bytes, cache_hit, retries, codex_session) = match generate.await {
             Err(error) if error.is::<crate::service::Rejected>() => {
                 fs::remove_file(&attempt).context("无法释放已拒绝请求的输出名称。")?;
                 return Err(error);
@@ -828,9 +881,37 @@ impl Output {
             "output": { "filename": format!("{}.png", self.name), "bytes": bytes.len(),
                 "width": width, "height": height, "sha256": sha256(&bytes) }
         });
+        if matches!(job.spec.encoding, Encoding::Ark) {
+            let output_pixels = u64::from(width) * u64::from(height);
+            let count = job.references.len();
+            let output = ark_output_cents(output_pixels);
+            record["pricing_estimate"] = json!({
+                "currency": "CNY",
+                "input_images": count,
+                "input_cents": count * ARK_INPUT_CENTS,
+                "output_pixels": output_pixels,
+                "output_cents": output,
+                "total_cents": count * ARK_INPUT_CENTS + output,
+                "cache_reuse": cache_hit,
+            });
+        }
         if !job.age_stages.is_empty() {
             record["age_stages"] = json!(job.age_stages);
             record["character_conditions"] = json!(job.character_conditions);
+        }
+        let keep_cleanup_marker = codex_session
+            .as_ref()
+            .is_some_and(|session| session.cleanup_pending);
+        if let Some(session) = codex_session {
+            record["codex_session"] = json!({
+                "thread_id": session.thread_id,
+                "session_id": session.session_id,
+                "archived": session.archived,
+                "deleted_after_archive_failure": session.deleted,
+                "archive_error": session.archive_error,
+                "delete_error": session.delete_error,
+                "cleanup_pending": session.cleanup_pending
+            });
         }
         let image_path = self.path("png");
         let receipt_path = self.path("json");
@@ -867,7 +948,13 @@ impl Output {
                 .persist_noclobber(&image_path)
                 .context("无法保存生成原图。")?;
         }
-        fs::remove_file(attempt)?;
+        let staged = self.path("codex-stage.png");
+        if staged.exists() {
+            fs::remove_file(staged).context("已归档会话，但无法清理已交付的临时图像副本。")?;
+        }
+        if !keep_cleanup_marker {
+            fs::remove_file(attempt)?;
+        }
         let status = if cache_hit {
             "缓存命中，已复用"
         } else {

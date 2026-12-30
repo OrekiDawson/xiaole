@@ -2,13 +2,13 @@ use std::fs::{self, File, OpenOptions};
 use std::io::{ErrorKind, Write};
 use std::path::{Path, PathBuf};
 
-use anyhow::{Context, Result, ensure};
+use anyhow::{Context, Result};
 use sha2::{Digest, Sha256};
 use tempfile::NamedTempFile;
 
 use crate::{
     artwork::{Prepared, png_dimensions},
-    service::{Connection, Generated, Rejected, RequestPermit, Retries},
+    service::{CodexSession, Connection, Generated, Rejected, RequestPermit, Retries},
 };
 
 const DATA: [&str; 4] = ["reference", "prompt", "index", "result"];
@@ -41,6 +41,31 @@ impl Cache {
             directory: PathBuf::new(),
             enabled: false,
         }
+    }
+
+    pub async fn recover_codex_sessions(&self) -> Result<()> {
+        if !self.enabled {
+            return Ok(());
+        }
+        let command = std::env::var_os("XIAOLE_CODEX_CLI").unwrap_or_else(|| "codex".into());
+        for (key, _) in self.entries("pending")? {
+            let path = self.file("pending", &key);
+            let Ok(bytes) = fs::read(path) else { continue };
+            let Ok(attempt) = serde_json::from_slice::<PathBuf>(&bytes) else {
+                continue;
+            };
+            match crate::service::recover_codex_session(&command, &attempt, &key).await {
+                Ok(true) => {
+                    if fs::remove_file(self.file("pending", &key)).is_ok() {
+                        let _ = fs::remove_file(self.file("paid", &key));
+                        let _ = fs::remove_file(self.file("download", &key));
+                    }
+                }
+                Ok(false) => (),
+                Err(error) => eprintln!("无法重试清理本工具登记的 Codex 生图会话：{error:#}"),
+            }
+        }
+        Ok(())
     }
 
     fn file(&self, kind: &str, key: &str) -> PathBuf {
@@ -268,6 +293,17 @@ impl Request<'_> {
         if !self.pending.exists() {
             return Ok(());
         }
+        let cleanup_pending = fs::read_to_string(&self.output)
+            .ok()
+            .and_then(|text| text.lines().nth(1).map(str::to_owned))
+            .and_then(|line| serde_json::from_str::<serde_json::Value>(&line).ok())
+            .is_some_and(|state| {
+                state["owner"] == "xiaole-image" && state["status"] == "cleanup_pending"
+            });
+        if cleanup_pending {
+            eprintln!("Codex 会话归档与删除均失败；已保留本次会话标识，下一次启动将重试删除。");
+            return Ok(());
+        }
         let bytes = self
             .cache
             .read("paid", &self.key)
@@ -298,13 +334,13 @@ impl Request<'_> {
         job: &Prepared,
         retries: &mut Retries,
         mut initial: Option<RequestPermit<'_>>,
-    ) -> Result<(Vec<u8>, bool)> {
+    ) -> Result<(Vec<u8>, bool, Option<CodexSession>)> {
         if let Recovery::Paid(bytes) = &self.recovery {
-            return Ok((bytes.clone(), false));
+            return Ok((bytes.clone(), false, None));
         }
         if !self.is_recovery() && !no_cache {
             if let Some(bytes) = self.cache.result(&self.key) {
-                return Ok((bytes, true));
+                return Ok((bytes, true, None));
             }
         }
         let connection = connection.context("缓存已被清理，请重新预检后运行。")?;
@@ -312,9 +348,32 @@ impl Request<'_> {
             Generated::Download(url.clone())
         } else {
             self.start()?;
-            match connection.generate(job, retries, initial.take()).await {
+            match connection
+                .generate(job, &self.output, retries, initial.take())
+                .await
+            {
                 Err(error) if error.is::<Rejected>() => {
                     fs::remove_file(&self.pending).context("无法移除已拒绝的请求占用。")?;
+                    return Err(error);
+                }
+                Err(error)
+                    if matches!(job.spec.encoding, crate::provider::Encoding::CodexServer) =>
+                {
+                    let recoverable = fs::read_to_string(&self.output)
+                        .ok()
+                        .and_then(|text| text.lines().nth(1).map(str::to_owned))
+                        .and_then(|line| serde_json::from_str::<serde_json::Value>(&line).ok())
+                        .is_some_and(|state| {
+                            state["owner"] == "xiaole-image"
+                                && matches!(
+                                    state["status"].as_str(),
+                                    Some("running" | "cleanup_pending")
+                                )
+                        });
+                    if !recoverable {
+                        let _ = fs::remove_file(&self.pending);
+                        let _ = fs::remove_file(&self.output);
+                    }
                     return Err(error);
                 }
                 Ok(Generated::Download(url)) => {
@@ -326,11 +385,12 @@ impl Request<'_> {
                 result => result?,
             }
         };
-        let bytes = match generated {
-            Generated::Bytes(bytes) => bytes,
-            Generated::Download(url) => connection.download(url, retries, initial).await?,
+        let (bytes, session) = match generated {
+            Generated::Bytes(bytes) => (bytes, None),
+            Generated::Codex { bytes, session } => (bytes, Some(session)),
+            Generated::Download(url) => (connection.download(url, retries, initial).await?, None),
         };
         self.stage_paid(&bytes)?;
-        Ok((bytes, false))
+        Ok((bytes, false, session))
     }
 }

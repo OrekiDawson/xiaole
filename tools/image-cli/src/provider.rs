@@ -7,8 +7,8 @@ use reqwest::Url;
 use serde::Deserialize;
 use serde_json::{Value, json};
 
-use crate::Task;
 use crate::service::{Network, kimi_base};
+use crate::{SizeProfile, Task};
 
 #[derive(Default, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -84,6 +84,7 @@ pub enum Encoding {
     Ark,
     Json { reference_field: Option<String> },
     Multipart { image_field: &'static str },
+    CodexServer,
 }
 
 #[derive(Clone, Copy)]
@@ -111,6 +112,27 @@ fn identifier(value: &str) -> bool {
         && value
             .bytes()
             .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
+}
+
+pub fn ark_pixels(value: &str) -> Option<u64> {
+    let (width, height) = value.split_once(['x', 'X', '×'])?;
+    let width = width.parse::<u64>().ok()?;
+    let height = height.parse::<u64>().ok()?;
+    let pixels = width.checked_mul(height)?;
+    ((921_600..=8_294_400).contains(&pixels)
+        && width <= height.saturating_mul(16)
+        && height <= width.saturating_mul(16))
+    .then_some(pixels)
+}
+
+pub const ARK_INPUT_CENTS: usize = 5;
+
+pub fn ark_output_cents(pixels: u64) -> usize {
+    match pixels {
+        0..=2_610_000 => 13,
+        2_610_001..=4_630_000 => 23,
+        _ => 52,
+    }
 }
 
 pub fn validate_web_url(url: &Url) -> Result<()> {
@@ -157,6 +179,9 @@ impl Providers {
     }
 
     pub fn batch_limit(&self, spec: &RequestSpec) -> Result<(Url, usize)> {
+        if matches!(spec.encoding, Encoding::CodexServer) {
+            return Ok((spec.endpoint.clone(), 1));
+        }
         let mut endpoint = spec.endpoint.clone();
         let (base, _) = endpoint
             .path()
@@ -203,15 +228,49 @@ impl Providers {
             .filter(|provider| *provider == name)
             .and(self.default_model.as_deref());
         let requested = task.model.as_deref().or(configured_default);
+        ensure!(
+            task.size_profile.is_none() || matches!(name, "ark" | "seedream"),
+            "--size-profile 只适用于火山方舟。"
+        );
+        ensure!(
+            task.size_profile.is_none() || task.size.is_none(),
+            "--size 与 --size-profile 不能同时指定。"
+        );
         let use_legacy_credentials = task.use_kimiarena_env || task.use_active_kimiarena_channel;
         ensure!(
             !(task.use_kimiarena_env && task.use_active_kimiarena_channel),
-            "历史 KimiArena 凭据来源只能选一种。"
+            "KimiArena 凭据来源只能选一种。"
         );
+        if name == "codex-server" {
+            ensure!(
+                task.size.is_none(),
+                "Codex Server 当前按内置图像工具选择尺寸，不接受 --size。"
+            );
+            ensure!(
+                task.quality.is_none(),
+                "Codex Server 当前不接受 --quality。"
+            );
+            ensure!(
+                !use_legacy_credentials,
+                "Codex Server 使用本机 Codex 登录状态，不接受 KimiArena 凭据选项。"
+            );
+            return Ok(RequestSpec {
+                provider: "codex-server".into(),
+                endpoint: Url::parse("http://127.0.0.1/codex-app-server")?,
+                network: Network::Direct,
+                model: "codex-image-generation".into(),
+                key_env: String::new(),
+                credential_source: CredentialSource::Process,
+                fields: json!({"interface": "codex-app-server", "sandbox": "readOnly"}),
+                encoding: Encoding::CodexServer,
+                reference_limit: 4,
+                negative_prompt: false,
+            });
+        }
         if matches!(name, "ark" | "seedream") {
             ensure!(
                 !use_legacy_credentials,
-                "KimiArena 凭据选项仅供历史兼容渠道使用。"
+                "KimiArena 凭据选项须与 KimiArena 渠道一起使用。"
             );
             let model = "doubao-seedream-5-5-261028";
             ensure!(
@@ -219,10 +278,14 @@ impl Providers {
                 "原生 Seedream 当前只支持已登记模型。"
             );
             ensure!(task.quality.is_none(), "原生 Seedream 不接受 --quality。");
-            let size = task.size.as_deref().unwrap_or("2K");
+            let profile = task
+                .size_profile
+                .unwrap_or_else(|| SizeProfile::for_task(task));
+            let size = task.size.as_deref().unwrap_or_else(|| profile.dimensions());
+            let size = size.replace(['X', '×'], "x");
             ensure!(
-                matches!(size, "2K" | "3K"),
-                "原生 Seedream 的尺寸可选 2K 或 3K。"
+                matches!(size.as_str(), "1K" | "1.5K" | "2K") || ark_pixels(&size).is_some(),
+                "Seedream 5.5 尺寸可选 1K、1.5K、2K，或指定 WxH（总像素 921600–8294400，宽高比 1:16–16:1）；不支持 3K 档位。"
             );
             return Ok(RequestSpec {
                 provider: "ark".into(),
@@ -233,9 +296,9 @@ impl Providers {
                 model: model.into(),
                 key_env: "ARK_API_KEY".into(),
                 credential_source: CredentialSource::WindowsUserFirst,
-                fields: json!({"model": model, "size": size, "response_format": "b64_json", "output_format": "png"}),
+                fields: json!({"model": model, "size": size, "response_format": "b64_json", "output_format": "png", "watermark": false}),
                 encoding: Encoding::Ark,
-                reference_limit: usize::MAX,
+                reference_limit: 10,
                 negative_prompt: false,
             });
         }
@@ -258,7 +321,7 @@ impl Providers {
                         "KIMIARENA_API_KEY"
                     }
                     .into(),
-                    network: None,
+                    network: Some(Network::Direct),
                     default_model: Some("gpt-image-2".into()),
                     models: BTreeMap::from([(
                         "gpt-image-2".into(),
@@ -272,7 +335,7 @@ impl Providers {
                             sizes: vec!["auto".into()],
                             default_size: Some("auto".into()),
                             qualities: ["low", "medium", "high"].map(String::from).to_vec(),
-                            default_quality: Some("low".into()),
+                            default_quality: Some("high".into()),
                             response_format: None,
                             send_png_format: true,
                             negative_prompt: false,
@@ -286,9 +349,7 @@ impl Providers {
                 };
                 (&legacy, source)
             } else {
-                anyhow::bail!(
-                    "历史 KimiArena 渠道只支持编辑，请使用 edit 或 refine，或配置支持生成的 Provider。"
-                )
+                anyhow::bail!("KimiArena 适配器支持 edit 与 refine。")
             }
         } else {
             anyhow::bail!("未登记该 Provider，请检查 --provider 或本机配置。")
@@ -413,5 +474,38 @@ impl Providers {
             reference_limit,
             negative_prompt: model.negative_prompt,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{ark_output_cents, ark_pixels};
+
+    #[test]
+    fn seedream_55_prices_include_the_tier_boundary() {
+        for (pixels, cents) in [
+            (2_610_000, 13),
+            (2_610_001, 23),
+            (4_630_000, 23),
+            (4_630_001, 52),
+        ] {
+            assert_eq!(ark_output_cents(pixels), cents, "{pixels}");
+        }
+    }
+
+    #[test]
+    fn seedream_55_size_validation_matches_documented_options() {
+        for size in [
+            "2048x2048",
+            "2496x1664",
+            "1664x2496",
+            "2304x3456",
+            "3840x2160",
+        ] {
+            assert!(ark_pixels(size).is_some(), "expected {size} to be valid");
+        }
+        for size in ["3K", "512x512", "10000x10000", "1x16000", "abc"] {
+            assert!(ark_pixels(size).is_none(), "expected {size} to be invalid");
+        }
     }
 }
