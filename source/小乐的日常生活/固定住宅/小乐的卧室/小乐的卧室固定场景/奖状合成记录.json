@@ -1,0 +1,51 @@
+{
+  "source_png": {
+    "width": 3840,
+    "height": 2160,
+    "sha256": "fde434f9ab3b37fed52a99410e52e4e194c092e1d3682942f36f75e4061784aa"
+  },
+  "edit_png": {
+    "width": 1672,
+    "height": 941,
+    "sha256": "ad27c92aab7afbac6e9d092f0f4dcee362787d3e5ca4cc68712552292a20306b"
+  },
+  "output": {
+    "width": 3840,
+    "height": 2160,
+    "sha256": "3a4a7b22e52c7bf3e8f1f3fec6b9965d03b6a08205cd55ce3abaa1289b750132"
+  },
+  "edited_area_xyxy": [
+    2510,
+    590,
+    2740,
+    1007
+  ],
+  "mask_polygon": [
+    [
+      2598,
+      610
+    ],
+    [
+      2724,
+      726
+    ],
+    [
+      2713,
+      898
+    ],
+    [
+      2653,
+      996
+    ],
+    [
+      2524,
+      887
+    ],
+    [
+      2535,
+      705
+    ]
+  ],
+  "mask_feather_px": 5,
+  "resampling": "LANCZOS for award patch only"
+}
