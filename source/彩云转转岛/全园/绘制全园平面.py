@@ -110,15 +110,26 @@ line([(51,143),(1391,143)], '#cbbd9f', 2)
 box((51, 164, 1093, 948), '#dce6c8', 60, '#9eac88', 2)
 box((1124, 164, 1391, 948), '#fff9ed', 24, '#dacbb3', 2)
 
-# An outer single-track railway and the independent walkable loop.
-box((91,198,1052,856), None, 55, RAIL, 9)
-box((91,198,1052,856), None, 55, '#f3e4c6', 4)
-for x in range(155, 1000, 13):
-    for y in (202,852):
-        line([(x,y-4),(x,y+4)], RAIL, 1)
-for y in range(267, 803, 13):
-    for x in (95,1048):
-        line([(x-4,y),(x+4,y)], RAIL, 1)
+# Two rails share one continuous loop, with sleepers placed across the track.
+track_left, track_top, track_right, track_bottom, curve = 95, 202, 1048, 852, 50
+rail_offset = 3
+box((track_left-7, track_top-7, track_right+7, track_bottom+7), None, curve+7, '#e9d9bc', 14)
+for x in range(track_left+curve, track_right-curve+1, 13):
+    for y in (track_top, track_bottom):
+        line([(x,y-6),(x,y+6)], RAIL, 1)
+for y in range(track_top+curve, track_bottom-curve+1, 13):
+    for x in (track_left, track_right):
+        line([(x-6,y),(x+6,y)], RAIL, 1)
+for cx, cy, begin in [(track_right-curve,track_bottom-curve,0),
+                      (track_left+curve,track_bottom-curve,90),
+                      (track_left+curve,track_top+curve,180),
+                      (track_right-curve,track_top+curve,270)]:
+    for step in range(1,6):
+        angle=(begin+step*15)*pi/180
+        line([(cx+(curve-6)*cos(angle),cy+(curve-6)*sin(angle)),
+              (cx+(curve+6)*cos(angle),cy+(curve+6)*sin(angle))],RAIL,1)
+for offset in (-rail_offset, rail_offset):
+    box((track_left-offset,track_top-offset,track_right+offset,track_bottom+offset), None, curve+offset, RAIL, 2)
 box((138,245,1003,797), None, 46, PATH_EDGE, 24)
 box((140,247,1001,795), None, 45, PATH, 17)
 
@@ -163,19 +174,25 @@ for a,b in [(211,496),(633,932)]:
 for x,y in [(650,627),(709,624),(764,617),(651,680),(705,684),(761,682)]:
     flower(x,y, ['#f8a47d','#e8a6bb','#b9c6ec'][(x+y)%3])
 text(744,722,'花坛 · 草坪 · 休息座',15, '#536e49',anchor='mm')
-text(356,714,'船只登乘区 · 岸边步道 · 换衣与卫生间',13,'#39666b',anchor='mm')
+text(356,714,'船只登乘区 · 岸边步道',13,'#39666b',anchor='mm')
 
-# Three stations with short signed pedestrian access inside the railway.
-for px,py,nm,side in [(260,851,'彩虹门站','south'),(1047,396,'云端站','east'),(97,340,'水花站','west')]:
+# Each platform stays inside the railway and opens towards the pedestrian loop.
+for px,py,nm,side in [(260,852,'彩虹门站','south'),(1048,396,'云端站','east'),(95,340,'水花站','west')]:
     if side=='south':
-        route([(px,786),(px,826)],7)
-        box((px-38,py-29,px+38,py-11),'#617b67',5)
-        text(px,py-21,nm,12,WHITE,bold=True,anchor='mm')
+        route([(px,786),(px,829)],7)
+        box((px-47,py-28,px+47,py-8),'#d4b691',3,'#8d765f')
+        line([(px-42,py-11),(px+42,py-11)],'#fff2ce',2)
+        box((px-38,py-32,px+38,py-14),'#617b67',5)
+        text(px,py-23,nm,12,WHITE,bold=True,anchor='mm')
     else:
-        inner = -1 if side=='east' else 1
-        route([(px+inner*12,py),(px+inner*64,py)],7)
-        box((px+12 if inner>0 else px-56,py-11,px+56 if inner>0 else px-12,py+11),'#617b67',5)
-        text(px+inner*34,py,nm,12,WHITE,bold=True,anchor='mm')
+        inner=-1 if side=='east' else 1
+        route([(px+inner*23,py),(px+inner*64,py)],7)
+        left,right=sorted((px+inner*8,px+inner*25))
+        box((left,py-37,right,py+37),'#d4b691',3,'#8d765f')
+        line([(px+inner*11,py-32),(px+inner*11,py+32)],'#fff2ce',2)
+        label_left,label_right=sorted((px+inner*13,px+inner*58))
+        box((label_left,py-11,label_right,py+11),'#617b67',5)
+        text(px+inner*36,py,nm,12,WHITE,bold=True,anchor='mm')
 
 # Dry access across the rail is a pedestrian bridge, with ground-level routes on both sides.
 route([(569,779),(569,930)],14)
@@ -195,7 +212,7 @@ for b, label in [((465,802,526,829),'主题店'),((612,802,674,829),'餐饮'),((
     text((b[0]+b[2])/2,(b[1]+b[3])/2,label,12,anchor='mm')
 text(569,944,'入园广场',12,MUTED,anchor='mm')
 
-for i,(x,y) in enumerate([(119,284),(116,321),(118,482),(111,504),(122,734),(121,757),(166,222),(197,220),(246,218),(277,221),(500,220),(527,221),(624,223),(655,220),(736,219),(925,220),(951,222),(1027,272),(1031,300),(1028,494),(1025,557),(1027,708),(1028,736),(181,825),(211,819),(810,820),(841,817),(912,826),(943,824),(1007,893),(980,881),(163,889),(194,909),(226,895),(870,888),(900,902),(942,891)]):
+for i,(x,y) in enumerate([(119,284),(116,390),(118,482),(111,504),(122,734),(121,757),(166,222),(197,220),(246,218),(277,221),(500,220),(527,221),(624,223),(655,220),(736,219),(925,220),(951,222),(1027,272),(1031,300),(1028,494),(1025,557),(1027,708),(1028,736),(181,825),(211,819),(810,820),(841,817),(912,826),(943,824),(1007,893),(980,881),(163,889),(194,909),(226,895),(870,888),(900,902),(942,891)]):
     tree(x,y,i+37)
 
 # Legend, sightline and route notes.
@@ -218,13 +235,13 @@ for i, (b, fill, accent, name) in enumerate(zones):
     text(1183,y+27,('木马和游园设施','高处的轨道与摆臂','坐着看水花','转一圈看花园')[i],13,MUTED)
 line([(1150,697),(1363,697)], '#d7c7ac', 1)
 text(1150,722,'由南向北看全园',19,bold=True)
-for i, msg in enumerate(['彩虹门在近处，铁路跨桥后入园。','左前是水花，右前是摩天轮。','左后是双色双层木马顶棚，','右后是紫蓝色大型过山车。']):
+for i, msg in enumerate(['从彩虹门上桥，越过铁路入园。','左前是水花，右前是摩天轮。','左后是双色双层木马顶棚，','右后是紫蓝色大型过山车。']):
     text(1150,757+i*26,msg,13,MUTED)
 poly([(1170,913),(1170,870),(1163,882),(1170,865),(1177,882)],MUTED)
 line([(1170,869),(1170,911)],MUTED,2)
 text(1170,920,'北',12,MUTED,bold=True,anchor='mm')
-text(1212,881,'分区、机位和动线参考',13,MUTED)
-text(1212,905,'设施按实际乘坐条件取景',12,MUTED)
+text(1212,881,'三站从铁路内侧进出',13,MUTED)
+text(1212,905,'本平面无步道平交',12,MUTED)
 
 out = Path(__file__).with_name('彩云转转岛全园平面.png')
 image.save(out, optimize=True)
