@@ -1347,11 +1347,12 @@
     {
       "id": "FC08-FANPEKKA-SHIP-SLIDE-02",
       "path": "小乐的跨世界奇遇/幻贝家/顺着蓝滑道滑下来.png",
-      "bytes": 6319933,
-      "sha256": "f435535bb277dfbe34726df9e5ada96a3b1a10b596c34fb4901e6db923c1cf0a",
-      "status": "双审通过的非官方同人静态候选",
+      "bytes": 2543210,
+      "sha256": "857064bb7000b9020911fe4aa510d65b6b191ca2c3dac60d36b6ab64128ace09",
+      "status": "水粉光照精修，待同版独立复审",
       "source": "source/小乐的跨世界奇遇/幻贝家/船形组合滑梯生成记录-02.json",
-      "note": "杭州远洋乐堤港三楼船形蓝色直滑道，W17 经典蓝白运动装，脚先下滑。"
+      "note": "杭州远洋乐堤港三楼船形蓝色直滑道，W17 经典蓝白运动装，脚先下滑。",
+      "lighting_edit_record": "source/小乐的跨世界奇遇/幻贝家/顺着蓝滑道滑下来-水粉光照精修.json"
     },
     {
       "id": "FC13-FANPEKKA-TONTTU-COSTUME-02",
