@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1050" viewBox="0 0 1520 1050" role="img" aria-labelledby="title description">
 <title id="title">IC01 同一层楼里的快乐天地 · 3F 单层总平面与淘气堡路线</title>
-<desc id="description">左侧是开放的电玩世界，右侧为检票换鞋的快乐天地，两区同在商场三楼并共用服务台。营业区为外围承重的大跨度空间，馆内无独立建筑立柱。右栏画出淘气堡三层设备平台内的循环路线。</desc>
+<desc id="description">左侧是开放的电玩世界，右侧为检票换鞋的快乐天地，两区同在商场三楼并共用服务台。右栏画出淘气堡三层设备平台内的循环路线。</desc>
 <style>text{font-family:MiSans,"Noto Sans CJK SC",sans-serif}</style>
 <defs><marker id="route" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#32675f"/></marker><pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7M7 0L0 7" stroke="#666759" stroke-opacity=".28" stroke-width=".6"/></pattern></defs>
 <rect x="0" y="0" width="1520" height="1050" rx="0" fill="#fcf7ee" stroke="none" />
@@ -12,13 +12,16 @@
 <text x="74" y="149" text-anchor="start" fill="#32675f" font-size="15" font-weight="650">北 ↑</text>
 <text x="122" y="149" text-anchor="start" fill="#606659" font-size="13" font-weight="400">设施坐标自西北角起算，向东、向南以米计</text>
 <rect x="72" y="170" width="936" height="576" rx="5" fill="#fffaf0" stroke="none" />
-<path d="M531 170H1008V746H666V602H531Z" fill="#e9f2e8"/>
+<path d="M531 170H1008V746H531Z" fill="#e9f2e8"/>
 <rect x="72" y="746" width="936" height="108" rx="5" fill="#eae3d5" stroke="none" />
 <rect x="423" y="710" width="92.7" height="25.2" rx="5" fill="#d5b389" stroke="#845e48" />
 <rect x="455.4" y="696.5" width="60.3" height="13.5" rx="5" fill="#edc4a4" stroke="#845e48" />
 <rect x="535.5" y="602" width="130.5" height="144" rx="5" fill="#f4e3c4" stroke="none" />
-<rect x="550.8" y="704.6" width="98.1" height="23.4" rx="5" fill="#d6b487" stroke="#886742" />
-<rect x="567" y="618.2" width="83.7" height="16.2" rx="5" fill="#f0c384" stroke="#936845" />
+<rect x="540.9" y="613.7" width="21.6" height="79.2" rx="5" fill="#d6b487" stroke="#886742" />
+<rect x="644.4" y="613.7" width="18.36" height="79.2" rx="5" fill="#f0c384" stroke="#936845" />
+<rect x="565.2" y="716.3" width="9" height="29.7" rx="5" fill="#9eb8b6" stroke="#53726e" />
+<rect x="597.96" y="716.3" width="9" height="29.7" rx="5" fill="#9eb8b6" stroke="#53726e" />
+<rect x="630.72" y="716.3" width="9" height="29.7" rx="5" fill="#9eb8b6" stroke="#53726e" />
 <rect x="434.7" y="607.4" width="90" height="83.7" rx="5" fill="#f5e0bd" stroke="#ba9f70" />
 <rect x="439.2" y="680.84" width="80.1" height="8.64" rx="5" fill="#b2c9a4" stroke="#7b8f73" />
 <rect x="546.3" y="215" width="80.1" height="101.7" rx="5" fill="#a9ccd7" stroke="#7193a0" />
@@ -26,7 +29,7 @@
 <rect x="729" y="624.5" width="129.6" height="107.1" rx="5" fill="#f5dfac" stroke="#ba9f70" />
 <rect x="737.1" y="639.8" width="52.2" height="43.2" rx="5" fill="#edaa8d" stroke="#ad806d" />
 <rect x="796.5" y="658.7" width="45.9" height="36" rx="5" fill="#a7cdb7" stroke="#7c9a7a" />
-<rect x="687.6" y="621.8" width="21.24" height="107.1" rx="5" fill="#d3b48c" stroke="#917358" />
+<rect x="688.5" y="606.5" width="21.24" height="111.6" rx="5" fill="#d3b48c" stroke="#917358" />
 <rect x="882.9" y="616.4" width="101.7" height="63" rx="5" fill="#a9ccd7" stroke="#73949e" />
 <rect x="882.9" y="682.1" width="101.7" height="51.3" rx="5" fill="#ddb8c8" stroke="#9a7786" />
 <rect x="558" y="470.6" width="54" height="70.2" rx="5" fill="#edd0ad" stroke="#a28868" />
@@ -35,18 +38,16 @@
 <rect x="642.6" y="224" width="316.8" height="252" rx="5" fill="url(#mesh)" stroke="#7e947e" />
 <rect x="746.1" y="475.1" width="117.9" height="69.3" rx="5" fill="#9acbd5" stroke="#7199a2" />
 <rect x="873.9" y="475.1" width="81" height="69.3" rx="5" fill="#efd6a5" stroke="#bd9967" />
-<path d="M72 726.1999999999999V170H1008V562.4000000000001 M1008 605.5999999999999V746H414 M151.2 746H72V746" fill="none" stroke="#293630" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M531.0 170V602H666V642.5M666 680.3V746" fill="none" stroke="#32675f" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M666 642.5V680.3" fill="none" stroke="#a8684e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M72 726.1999999999999V170H1008V562.4000000000001 M1008 605.5999999999999V746H641.6999999999999 M563.4000000000001 746H414 M151.2 746H72V746" fill="none" stroke="#293630" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M531.0 170V746" fill="none" stroke="#32675f" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M280.8 771.2L280.8 710L265.5 587.6L235.8 531.8L236.7 485L276.3 459.8L281.7 355.4L280.8 327.5" fill="none" stroke="#32675f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" marker-end="url(#route)"/>
 <path d="M313.2 717.2L374.4 717.2L388.8 649.7L387 580.4L372.6 501.2L358.2 490.4" fill="none" stroke="#32675f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" marker-end="url(#route)"/>
 <path d="M184.5 720.8L162 703.7L94.5 703.7L76.5 733.4" fill="none" stroke="#32675f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" marker-end="url(#route)"/>
-<path d="M559.8 679.4L651.6 665L676.8 665.9L675 578.6L743.4 580.4L846 582.2L988.2 584" fill="none" stroke="#32675f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" marker-end="url(#route)"/>
-<path d="M675 578.6L605.7 576.8L584.1 549.8" fill="none" stroke="#32675f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" marker-end="url(#route)"/>
+<path d="M585.9 769.4L585.9 713.6L585.9 621.8L585.9 578.6L743.4 580.4L846 582.2L988.2 584" fill="none" stroke="#32675f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" marker-end="url(#route)"/>
+<path d="M619.2 623.6L619.2 704.6L619.2 765.8" fill="none" stroke="#32675f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" marker-end="url(#route)"/>
+<path d="M585.9 578.6L584.1 549.8" fill="none" stroke="#32675f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6" marker-end="url(#route)"/>
 <text x="255.6" y="193.04" text-anchor="middle" fill="#32675f" font-size="23" font-weight="650">电玩世界</text>
 <text x="781.2" y="200.6" text-anchor="middle" fill="#32675f" font-size="23" font-weight="650">快乐天地</text>
-<path d="M684 170H756 M797.4 170H869.4" fill="none" stroke="#7baeb8" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round" />
-<text x="887.4" y="184.04" text-anchor="middle" fill="#32675f" font-size="10" font-weight="500">3F 北窗</text>
 <text x="259.2" y="729.8" text-anchor="middle" fill="#32675f" font-size="15" font-weight="650">开放入口</text>
 <text x="100.8" y="739.7" text-anchor="middle" fill="#32675f" font-size="11" font-weight="500">疏散口</text>
 <text x="972" y="574.1" text-anchor="middle" fill="#32675f" font-size="11" font-weight="500">疏散口 →</text>
@@ -54,15 +55,15 @@
 <text x="482.4" y="707.84" text-anchor="middle" fill="#293630" font-size="10" font-weight="500">奖品侧柜</text>
 <text x="480.6" y="618.2" text-anchor="middle" fill="#293630" font-size="12" font-weight="650">低龄迷你区</text>
 <text x="480.6" y="687.14" text-anchor="middle" fill="#293630" font-size="9" font-weight="500">家长照看</text>
-<text x="603.9" y="629.54" text-anchor="middle" fill="#293630" font-size="11" font-weight="500">换鞋长凳</text>
-<text x="608.4" y="720.26" text-anchor="middle" fill="#293630" font-size="11" font-weight="500">鞋柜</text>
-<text x="626.4" y="653.3" text-anchor="middle" fill="#ad6048" font-size="11" font-weight="500">检票 / 离场</text>
+<text x="653.58" y="605.96" text-anchor="middle" fill="#293630" font-size="10" font-weight="500">换鞋座</text>
+<text x="551.7" y="605.96" text-anchor="middle" fill="#293630" font-size="10" font-weight="500">鞋柜</text>
+<text x="601.74" y="710.72" text-anchor="middle" fill="#ad6048" font-size="10" font-weight="500">检票 / 离场</text>
 <text x="585.9" y="242" text-anchor="middle" fill="#293630" font-size="11" font-weight="500">鸟巢秋千</text>
 <text x="585" y="361.7" text-anchor="middle" fill="#293630" font-size="11" font-weight="500">圆盘秋千</text>
 <text x="585" y="494" text-anchor="middle" fill="#293630" font-size="11" font-weight="500">旋转盘</text>
 <text x="681.3" y="515.6" text-anchor="middle" fill="#293630" font-size="11" font-weight="500">平衡木与踏桩</text>
 <text x="791.1" y="635.3" text-anchor="middle" fill="#293630" font-size="11" font-weight="500">低龄软体区</text>
-<text x="698.76" y="735.2" text-anchor="middle" fill="#293630" font-size="11" font-weight="500">看护座</text>
+<text x="698.94" y="729.8" text-anchor="middle" fill="#293630" font-size="11" font-weight="500">看护座</text>
 <text x="934.2" y="629" text-anchor="middle" fill="#293630" font-size="11" font-weight="500">网围蹦床</text>
 <text x="934.2" y="710" text-anchor="middle" fill="#293630" font-size="11" font-weight="500">海绵池</text>
 <text x="805.5" y="524.96" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">T08 球池</text>
@@ -168,54 +169,54 @@
 <path d="M0 -24.6V-32.6 M-3 -29.6L0 -32.6L3 -29.6" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
 <text x="331.2" y="694.05" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">R12</text>
-<g id="V01" aria-label="V01 双联赛车 S" transform="translate(135 231.2) rotate(180)">
+<g id="V01" aria-label="V01 双联赛车 S" transform="translate(441 231.2) rotate(180)">
 <rect x="-20.7" y="-32.4" width="41.4" height="64.8" rx="2.5" fill="#7595ab" stroke="#4a6055" />
 <rect x="-18.7" y="-30.4" width="37.4" height="19.44" rx="1.5" fill="#e7eadb" stroke="#4a6055" />
 <rect x="-10.35" y="3.24" width="20.7" height="16.2" rx="1.5" fill="#435f5c" stroke="#4a6055" />
 <path d="M0 -35.4V-43.4 M-3 -40.4L0 -43.4L3 -40.4" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="135" y="288.6" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V01</text>
-<g id="V02" aria-label="V02 摩托驾驶 S" transform="translate(176.4 274.4) rotate(180)">
+<text x="441" y="288.6" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V01</text>
+<g id="V02" aria-label="V02 摩托驾驶 S" transform="translate(498.6 258.2) rotate(180)">
 <rect x="-10.8" y="-21.6" width="21.6" height="43.2" rx="2.5" fill="#7595ab" stroke="#4a6055" />
 <rect x="-8.8" y="-19.6" width="17.6" height="12.96" rx="1.5" fill="#e7eadb" stroke="#4a6055" />
 <rect x="-5.4" y="2.16" width="10.8" height="10.8" rx="1.5" fill="#435f5c" stroke="#4a6055" />
 <path d="M0 -24.6V-32.6 M-3 -29.6L0 -32.6L3 -29.6" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="176.4" y="321" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V02</text>
-<g id="V03" aria-label="V03 踩踏节奏机 S" transform="translate(226.8 238.4) rotate(180)">
+<text x="498.6" y="304.8" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V02</text>
+<g id="V03" aria-label="V03 踩踏节奏机 S" transform="translate(270 238.4) rotate(180)">
 <rect x="-14.85" y="-22.05" width="29.7" height="44.1" rx="2.5" fill="#9a8db6" stroke="#4a6055" />
 <rect x="-12.85" y="-20.05" width="25.7" height="13.23" rx="1.5" fill="#e7eadb" stroke="#4a6055" />
 <rect x="-7.425" y="2.205" width="14.85" height="11.025" rx="1.5" fill="#435f5c" stroke="#4a6055" />
 <path d="M0 -25.05V-33.05 M-3 -30.05L0 -33.05L3 -30.05" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="226.8" y="285.45" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V03</text>
-<g id="V04" aria-label="V04 电子鼓机 S" transform="translate(268.2 227.6) rotate(180)">
+<text x="270" y="285.45" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V03</text>
+<g id="V04" aria-label="V04 电子鼓机 S" transform="translate(311.4 227.6) rotate(180)">
 <rect x="-15.3" y="-19.35" width="30.6" height="38.7" rx="2.5" fill="#9a8db6" stroke="#4a6055" />
 <rect x="-13.3" y="-17.35" width="26.6" height="11.61" rx="1.5" fill="#e7eadb" stroke="#4a6055" />
 <rect x="-7.65" y="1.935" width="15.3" height="9.675" rx="1.5" fill="#435f5c" stroke="#4a6055" />
 <path d="M0 -22.35V-30.35 M-3 -27.35L0 -30.35L3 -27.35" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="268.2" y="271.95" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V04</text>
-<g id="V05" aria-label="V05 双组投篮机 S" transform="translate(464.4 238.4) rotate(180)">
+<text x="311.4" y="271.95" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V04</text>
+<g id="V05" aria-label="V05 双组投篮机 S" transform="translate(135 238.4) rotate(180)">
 <rect x="-26.1" y="-30.15" width="52.2" height="60.3" rx="2.5" fill="#c28d61" stroke="#4a6055" />
 <path d="M-18.27 -18.09H18.27" fill="none" stroke="#4a6055" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="0" cy="-9.648" r="8.352" fill="#e9d3a1" stroke="#4a6055"/>
 <path d="M0 -33.15V-41.15 M-3 -38.15L0 -41.15L3 -38.15" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="464.4" y="293.55" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V05</text>
-<g id="V06" aria-label="V06 投篮机 S" transform="translate(506.7 252.8) rotate(180)">
+<text x="135" y="293.55" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V05</text>
+<g id="V06" aria-label="V06 投篮机 S" transform="translate(186.3 226.7) rotate(180)">
 <rect x="-12.15" y="-23.85" width="24.3" height="47.7" rx="2.5" fill="#c28d61" stroke="#4a6055" />
 <path d="M-8.505 -14.31H8.505" fill="none" stroke="#4a6055" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="0" cy="-7.632" r="3.888" fill="#e9d3a1" stroke="#4a6055"/>
 <path d="M0 -26.85V-34.85 M-3 -31.85L0 -34.85L3 -31.85" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="506.7" y="301.65" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V06</text>
-<g id="V07" aria-label="V07 气曲棍球桌 W" transform="translate(477 387.8) rotate(270)">
+<text x="186.3" y="275.55" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V06</text>
+<g id="V07" aria-label="V07 气曲棍球桌 W" transform="translate(453.6 390.5) rotate(270)">
 <rect x="-12.15" y="-21.6" width="24.3" height="43.2" rx="2.5" fill="#80a296" stroke="#4a6055" />
 <rect x="-9.15" y="-18.6" width="18.3" height="37.2" rx="2" fill="#e3eadb" stroke="#4a6055" />
 <path d="M0 -24.6V-32.6 M-3 -29.6L0 -32.6L3 -29.6" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="477" y="415.95" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V07</text>
+<text x="453.6" y="418.65" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V07</text>
 <g id="V08" aria-label="V08 射水互动机 E" transform="translate(112.5 393.2) rotate(90)">
 <rect x="-15.75" y="-18" width="31.5" height="36" rx="2.5" fill="#80a296" stroke="#4a6055" />
 <rect x="-13.75" y="-16" width="27.5" height="10.8" rx="1.5" fill="#e7eadb" stroke="#4a6055" />
@@ -243,13 +244,13 @@
 <path d="M0 -16.05V-24.05 M-3 -21.05L0 -24.05L3 -21.05" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
 <text x="257.4" y="679.65" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V11</text>
-<g id="V12" aria-label="V12 抓娃娃机 W" transform="translate(385.2 445.4) rotate(270)">
+<g id="V12" aria-label="V12 抓娃娃机 W" transform="translate(505.8 389.6) rotate(270)">
 <rect x="-11.7" y="-13.05" width="23.4" height="26.1" rx="2.5" fill="#a47ca0" stroke="#4a6055" />
 <rect x="-9.7" y="-11.05" width="19.4" height="7.83" rx="1.5" fill="#e7eadb" stroke="#4a6055" />
 <rect x="-5.85" y="1.305" width="11.7" height="6.525" rx="1.5" fill="#435f5c" stroke="#4a6055" />
 <path d="M0 -16.05V-24.05 M-3 -21.05L0 -24.05L3 -21.05" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="385.2" y="473.1" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V12</text>
+<text x="505.8" y="417.3" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V12</text>
 <g id="V13" aria-label="V13 经典街机 W" transform="translate(504 336.5) rotate(270)">
 <rect x="-13.05" y="-12.6" width="26.1" height="25.2" rx="2.5" fill="#7595ab" stroke="#4a6055" />
 <rect x="-11.05" y="-10.6" width="22.1" height="7.56" rx="1.5" fill="#e7eadb" stroke="#4a6055" />
@@ -276,10 +277,9 @@
 <path d="M0 -16.95V-24.95 M-3 -21.95L0 -24.95L3 -21.95" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
 <text x="89.1" y="653.1" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V16</text>
-<g id="V17" aria-label="V17 推球街机 E" transform="translate(165.6 483.2) rotate(90)">
-<rect x="-12.15" y="-16.65" width="24.3" height="33.3" rx="2.5" fill="#7595ab" stroke="#4a6055" />
-<rect x="-10.15" y="-14.65" width="20.3" height="9.99" rx="1.5" fill="#e7eadb" stroke="#4a6055" />
-<rect x="-6.075" y="1.665" width="12.15" height="8.325" rx="1.5" fill="#435f5c" stroke="#4a6055" />
+<g id="V17" aria-label="V17 打地鼠台 E" transform="translate(165.6 483.2) rotate(90)">
+<rect x="-12.15" y="-16.65" width="24.3" height="33.3" rx="2.5" fill="#c57e56" stroke="#4a6055" />
+<rect x="-9.15" y="-13.65" width="18.3" height="27.3" rx="2" fill="#e3eadb" stroke="#4a6055" />
 <path d="M0 -19.65V-27.65 M-3 -24.65L0 -27.65L3 -24.65" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
 <text x="165.6" y="511.35" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V17</text>
@@ -290,27 +290,27 @@
 <path d="M0 -24.6V-32.6 M-3 -29.6L0 -32.6L3 -29.6" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
 <text x="111.6" y="351.15" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V18</text>
-<g id="V19" aria-label="V19 鼓机 S" transform="translate(315 269) rotate(180)">
+<g id="V19" aria-label="V19 鼓机 S" transform="translate(189 305.9) rotate(180)">
 <rect x="-15.75" y="-18.9" width="31.5" height="37.8" rx="2.5" fill="#9a8db6" stroke="#4a6055" />
 <rect x="-13.75" y="-16.9" width="27.5" height="11.34" rx="1.5" fill="#e7eadb" stroke="#4a6055" />
 <rect x="-7.875" y="1.89" width="15.75" height="9.45" rx="1.5" fill="#435f5c" stroke="#4a6055" />
 <path d="M0 -21.9V-29.9 M-3 -26.9L0 -29.9L3 -26.9" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="315" y="312.9" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V19</text>
-<g id="V20" aria-label="V20 弹球街机 S" transform="translate(173.7 352.7) rotate(180)">
+<text x="189" y="349.8" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V19</text>
+<g id="V20" aria-label="V20 弹球街机 S" transform="translate(163.8 352.7) rotate(180)">
 <rect x="-12.15" y="-12.6" width="24.3" height="25.2" rx="2.5" fill="#7595ab" stroke="#4a6055" />
 <rect x="-10.15" y="-10.6" width="20.3" height="7.56" rx="1.5" fill="#e7eadb" stroke="#4a6055" />
 <rect x="-6.075" y="1.26" width="12.15" height="6.3" rx="1.5" fill="#435f5c" stroke="#4a6055" />
 <path d="M0 -15.6V-23.6 M-3 -20.6L0 -23.6L3 -20.6" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="173.7" y="390.3" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V20</text>
-<g id="V21" aria-label="V21 投篮机 S" transform="translate(409.5 254.6) rotate(180)">
+<text x="163.8" y="390.3" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V20</text>
+<g id="V21" aria-label="V21 投篮机 S" transform="translate(225 234.8) rotate(180)">
 <rect x="-11.7" y="-23.85" width="23.4" height="47.7" rx="2.5" fill="#c28d61" stroke="#4a6055" />
 <path d="M-8.19 -14.31H8.19" fill="none" stroke="#4a6055" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="0" cy="-7.632" r="3.744" fill="#e9d3a1" stroke="#4a6055"/>
 <path d="M0 -26.85V-34.85 M-3 -31.85L0 -34.85L3 -31.85" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<text x="409.5" y="303.45" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V21</text>
+<text x="225" y="283.65" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V21</text>
 <g id="V22" aria-label="V22 抓娃娃机 W" transform="translate(252 368) rotate(270)">
 <rect x="-12.15" y="-13.05" width="24.3" height="26.1" rx="2.5" fill="#a47ca0" stroke="#4a6055" />
 <rect x="-10.15" y="-11.05" width="20.3" height="7.83" rx="1.5" fill="#e7eadb" stroke="#4a6055" />
@@ -325,7 +325,7 @@
 <path d="M0 -20.1V-28.1 M-3 -25.1L0 -28.1L3 -25.1" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </g>
 <text x="374.4" y="365.1" text-anchor="middle" fill="#293630" font-size="13" font-weight="500">V23</text>
-<g id="V24" aria-label="V24 魔方互动台 E" transform="translate(327.6 539) rotate(90)">
+<g id="V24" aria-label="V24 钓鱼互动台 E" transform="translate(327.6 539) rotate(90)">
 <rect x="-14.85" y="-19.35" width="29.7" height="38.7" rx="2.5" fill="#80a296" stroke="#4a6055" />
 <rect x="-11.85" y="-16.35" width="23.7" height="32.7" rx="2" fill="#e3eadb" stroke="#4a6055" />
 <path d="M0 -22.35V-30.35 M-3 -27.35L0 -30.35L3 -27.35" fill="none" stroke="#32675f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -418,8 +418,8 @@
 <rect x="1031" y="817" width="418" height="135" rx="12" fill="#fffdfa" stroke="#d8ccc1" />
 <text x="1047" y="845" text-anchor="start" fill="#32675f" font-size="20" font-weight="650">场馆动线</text>
 <text x="1047" y="866" text-anchor="start" fill="#5f6356" font-size="13" font-weight="400">馆外扶梯到达 3F 后，沿公共走廊至开放入口。</text>
-<text x="1048" y="885" text-anchor="start" fill="#293630" font-size="14" font-weight="400">电玩自由进入；共享柜台售票，侧柜兑礼。</text>
-<text x="1048" y="913" text-anchor="start" fill="#293630" font-size="14" font-weight="400">快乐天地先换防滑袜，检票后进入看护区。</text>
+<text x="1048" y="885" text-anchor="start" fill="#293630" font-size="14" font-weight="400">电玩自由进入；共用服务台售票、充值与兑币。</text>
+<text x="1048" y="913" text-anchor="start" fill="#293630" font-size="14" font-weight="400">快乐天地正面检票入内，换鞋穿防滑袜后游玩。</text>
 <text x="74" y="906" text-anchor="start" fill="#32675f" font-size="17" font-weight="650">读图</text>
 <text x="74" y="936" text-anchor="start" fill="#293630" font-size="15" font-weight="400">R 摇摇车   ·   V 电玩   ·   T 淘气堡   ·   设备箭头表示车头或操作面</text>
 <text x="74" y="966" text-anchor="start" fill="#58635c" font-size="14" font-weight="400">绿虚线为主要步行路线。馆内为大跨度开放空间，承重结构沿外围。</text>
