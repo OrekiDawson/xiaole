@@ -3,6 +3,32 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "CAIYUN-PARK-PLAN-01",
+      "path": "source/彩云转转岛/全园/彩云转转岛全园平面.png",
+      "bytes": 325287,
+      "sha256": "4eda7ea90e5f02910333477975aaddf487751f341b1461735f4ce6fb58d935e7",
+      "dimensions": [
+        2880,
+        2020
+      ],
+      "status": "同版独立双审通过",
+      "note": "程序化平面，归水粉全景同版审阅。",
+      "record_file": "source/彩云转转岛/全园/制作与审阅.md"
+    },
+    {
+      "id": "CAIYUN-PARK-PANORAMA-01",
+      "path": "source/彩云转转岛/全园/彩云转转岛全园水粉全景.png",
+      "bytes": 3611326,
+      "sha256": "b35275215171dfba022399e2c96453c5613eccec93fd86fe4cd5afbcc6dd7a31",
+      "dimensions": [
+        1672,
+        940
+      ],
+      "status": "同版独立双审通过",
+      "note": "P1-16。第一固定机位由南向北，与同版平面配套。",
+      "record_file": "source/彩云转转岛/全园/制作与审阅.md"
+    },
+    {
       "id": "AGE01-TODDLER-BASE",
       "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
       "bytes": 2225507,
