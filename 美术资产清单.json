@@ -148,9 +148,9 @@
     {
       "id": "P0-HOME-PUDDING-COOKIE-REST",
       "path": "布丁和曲奇/嘘，布丁睡着了.png",
-      "bytes": 5914213,
-      "sha256": "a4c8b588581ef6403af30b6cfc902825064ef85f9939bbf95790a3f87600441f",
-      "status": "首页双猫共同休息故事插画",
+      "bytes": 5915258,
+      "sha256": "2a9b6045739ca76ddaf681800c19dae80308567fb55ea313323d76aea96ebe30",
+      "status": "首页双猫共同休息故事插画，受光精修待同版独立复审",
       "source": "source/布丁和曲奇/嘘，布丁睡着了/制作与首审.md",
       "note": "首页 P0 正文整治 t7mkkc。独立于 P1、P2 图号与额度。"
     },
@@ -627,9 +627,9 @@
     {
       "id": "PLAY-CLIMB-NET-STORY-01",
       "path": "到户外去玩/先把脚踩稳.png",
-      "bytes": 2646444,
-      "sha256": "b92bf1192e09be203f2d477ffecac569f350ba756aa4d705840aa44d9d734cb0",
-      "status": "故事画页",
+      "bytes": 2727117,
+      "sha256": "5e2179777fa150d04a2006b9a107d979d51989b178c41ca855978698c0ff74f5",
+      "status": "故事画页，受光精修待同版独立复审",
       "source": "source/到户外去玩/攀爬网/先把脚踩稳/固定公园背景复审.md",
       "note": "V03-R1，图号 90。沿 PK02 固定公园修订背景，保留 W28 秋装及攀爬动作，最终原图同版双审通过。"
     },
@@ -3292,9 +3292,9 @@
     {
       "id": "CAND-PET-COOKIE-CHAIR-RESTING-03",
       "path": "布丁和曲奇/曲奇躺在椅子上.png",
-      "bytes": 2430631,
-      "sha256": "11753089e3657c81fad653e62bc7831b92a5dacce4b423508ccc21456386e0e7",
-      "status": "曲奇放松表情精调候选（README 当前展示，待用户确认）",
+      "bytes": 2310477,
+      "sha256": "c2ed6721db0a6f9b2912a020780cdfd97dee2aaf9fc30e8d8cbb76583f4df935",
+      "status": "曲奇放松表情精调候选（README 当前展示，待用户确认），受光精修待同版独立复审",
       "note": "GPT Image 局部编辑：保留狸花纹路、脸型、体态、椅子、背景和水粉画风，仅柔化眼睑、眼周线条与耳姿。"
     },
     {
