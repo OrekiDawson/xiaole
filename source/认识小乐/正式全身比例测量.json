@@ -1,11 +1,11 @@
 {
   "asset_id": "BASE-BODYPROP-ARK55-01",
   "source_asset_id": "CH-PROP-ARK-55-01",
-  "source_path": "seedream55-xiaojingtong-proof.png",
-  "source_sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb",
-  "reference_path": "body-proportion-reference.png",
-  "reference_sha256": "2954e0b8a2046b8069256ec483f5bcc3dfb72a246b3acfdd8934636e1c4aeac9",
-  "reference_bytes": 5070286,
+  "source_path": "source/认识小乐/小乐全身正式原画.png",
+  "source_sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
+  "reference_path": "source/认识小乐/小乐全身比例标注.png",
+  "reference_sha256": "d29cc4f83b07a8986538d7fd5bb844fd7e046c3261b6b5c1fecc5657a9869f5b",
+  "reference_bytes": 5013204,
   "reference_size": [
     1664,
     2796
@@ -31,5 +31,5 @@
     "cognitive_language_learning_social": "符合11岁儿童"
   },
   "status": "正式身体比例基准的测量标注参考（2026-12-25 用户明确）；原始正式全身原画是唯一比例基准，不由 Agent 重新决定比例",
-  "historical_annotation_note": "标注参考PNG制作时的caption与旧设置记录为140 cm/10–11岁；现行正式设定为145 cm/11岁，身高变化不影响头身比读数；原标注图保留为历史派生参考，详见当前基准说明。"
+  "historical_annotation_note": "早期标注图的旧设定及原件保存在 Git 历史。现行标注采用无鲸胸徽的正式原画与 11 岁／145 厘米设定，量读坐标与口径继承。"
 }
