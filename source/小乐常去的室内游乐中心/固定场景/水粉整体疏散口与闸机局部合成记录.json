@@ -1,0 +1,78 @@
+{
+  "input_sha256": "b5f6e4270d64aac64eba44715f825a8907cb8dec3a563a3dffd64e913b5abe75",
+  "returned_sha256": "1aa237eeea8d36e343b01f5c896ddca2b6c3ed076bca3f33cf60afcf3509f4a2",
+  "output_sha256": "db90d15e34c89af4e3fb80f76d84befd2c78e16c02de9e89cd4f4282ef4e7244",
+  "size": [
+    1670,
+    942
+  ],
+  "regions": {
+    "east_egress": [
+      [
+        1557,
+        242
+      ],
+      [
+        1648,
+        240
+      ],
+      [
+        1648,
+        429
+      ],
+      [
+        1626,
+        432
+      ],
+      [
+        1577,
+        402
+      ],
+      [
+        1554,
+        388
+      ],
+      [
+        1549,
+        355
+      ]
+    ],
+    "ticket_gates": [
+      [
+        811,
+        731
+      ],
+      [
+        884,
+        718
+      ],
+      [
+        1020,
+        718
+      ],
+      [
+        1098,
+        733
+      ],
+      [
+        1100,
+        827
+      ],
+      [
+        1029,
+        836
+      ],
+      [
+        879,
+        836
+      ],
+      [
+        810,
+        831
+      ]
+    ]
+  },
+  "feather_px": 3,
+  "pixels_outside_mask_unchanged": true,
+  "generation_record": "水粉整体疏散口与闸机生成记录.json"
+}
