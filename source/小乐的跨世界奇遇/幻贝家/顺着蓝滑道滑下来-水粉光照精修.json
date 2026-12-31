@@ -1,0 +1,106 @@
+{
+  "first_pass": {
+    "cache": {
+      "hit": false,
+      "key": "6c76459714d1a3b5884b0063234ca9463b97adb4951b884ccac22cd2f3f29c98",
+      "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "created_at_utc": "2026-12-31T15:36:46.891122520+00:00",
+    "endpoint": "/v1/images/edits",
+    "output": {
+      "bytes": 2710148,
+      "filename": "FC08-gouache-light.png",
+      "height": 1086,
+      "sha256": "87b9ef4e27009a53e0dda76d2eaee299ea9428d087c3e65262673e42f29a3a2c",
+      "width": 1448
+    },
+    "provider": "kimiarena",
+    "references": [
+      {
+        "bytes": 6326809,
+        "filename": "顺着蓝滑道滑下来.png",
+        "role": "edit",
+        "sha256": "a69c926f989a5393c3da3761224a3d74c31ed0981de6042c24e9fa23a3c21823",
+        "repo_path": "小乐的跨世界奇遇/幻贝家/顺着蓝滑道滑下来.png"
+      },
+      {
+        "bytes": 2646444,
+        "filename": "先把脚踩稳.png",
+        "role": "pose",
+        "sha256": "b92bf1192e09be203f2d477ffecac569f350ba756aa4d705840aa44d9d734cb0",
+        "repo_path": "到户外去玩/先把脚踩稳.png"
+      }
+    ],
+    "request": {
+      "complexity": "high",
+      "model": "gpt-image-2.6-sunburst",
+      "n": 1,
+      "output_format": "png",
+      "prompt": "改动：只调整图一船形滑梯的表面受光，连贯重画蓝色滑面和两道蓝侧沿的亮面及圆窗边缘局部白反光。滑道保留浅蓝中段、较深蓝侧壁及原受光方向，受光面使用不透明的浅湖蓝或稍暖淡蓝笔触。用相邻色面衔接边缘、保留原有结构，不画连续白色亮边、塑料渐变、白色刷带或加深轮廓。原有白色船身涂装和白球固有色应保留。图二只借水粉边缘、颜色与设备手绘笔触，不采用图二的设施。\n保留：图一全幅比例、原画深蓝船体及橙边圆窗、栏杆楼梯、小乐坐姿和手脚接触、脸、服装、宝蓝防滑袜、球池、实际构图和原图 AI 生成标识完整保留。只输出一张完整 PNG。",
+      "quality": "high",
+      "size": "auto"
+    },
+    "retries": [],
+    "schema": 1,
+    "scope": "assets",
+    "sdk": {
+      "name": "xiaole-image",
+      "version": "0.2.0"
+    }
+  },
+  "final_pass": {
+    "cache": {
+      "hit": false,
+      "key": "817e34ba35a3447552a99fcf08af9c9b90de9fd3dbdb7884b08a678d63f4c8d4",
+      "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "created_at_utc": "2026-12-31T15:57:12.251879048+00:00",
+    "endpoint": "/v1/images/edits",
+    "output": {
+      "bytes": 2543210,
+      "filename": "FC08-gouache-paint.png",
+      "height": 1086,
+      "sha256": "857064bb7000b9020911fe4aa510d65b6b191ca2c3dac60d36b6ab64128ace09",
+      "width": 1448
+    },
+    "provider": "kimiarena",
+    "references": [
+      {
+        "bytes": 2710148,
+        "filename": "FC08-gouache-light.png",
+        "repo_path": "FC08/FC08-gouache-light.png",
+        "role": "edit",
+        "sha256": "87b9ef4e27009a53e0dda76d2eaee299ea9428d087c3e65262673e42f29a3a2c"
+      },
+      {
+        "bytes": 2646444,
+        "filename": "先把脚踩稳.png",
+        "role": "pose",
+        "sha256": "b92bf1192e09be203f2d477ffecac569f350ba756aa4d705840aa44d9d734cb0",
+        "repo_path": "到户外去玩/先把脚踩稳.png"
+      }
+    ],
+    "request": {
+      "complexity": "high",
+      "model": "gpt-image-2.6-sunburst",
+      "n": 1,
+      "output_format": "png",
+      "prompt": "改动：顺着当前手绘水粉城堡结构，只去掉两只橙色圆窗框边上的白亮斑，以及前景蓝色塑料球上的白色实点。圆窗框从橙色固有色过渡到暖珊瑚、橙棕两块不透明水粉，孔内仍深，边缘以不等宽的手绘色面转接。前景蓝球面受光用浅天蓝、同色冷蓝和淡灰蓝色面，和白球的奶白固有色明确区分。保留滑轨的浅蓝手画边缘、船身白色涂装与真实室内灯光。画面不要增加连续白亮边、纯白圆反光、黑边或工业倒角。\n保留：图一现行蓝滑道的造型，人物脸、手脚和宝蓝短袜、坐姿、橙边圆窗位置、玩具船、楼梯与扶栏、实际同店构图及右下原画「AI生成」标识。保留水粉技法，不改变场景或画幅比例，只做所述材质精修。图二仅提供正式水粉冷暖色块和笔触参考。输出一张完整 PNG。",
+      "quality": "high",
+      "size": "auto"
+    },
+    "retries": [],
+    "schema": 1,
+    "scope": "assets",
+    "sdk": {
+      "name": "xiaole-image",
+      "version": "0.2.0"
+    }
+  },
+  "delivery": {
+    "source_revision": "64f6290d7db4d5f010dfaf4bce746e7715ca04c5",
+    "path": "小乐的跨世界奇遇/幻贝家/顺着蓝滑道滑下来.png",
+    "original_sha256": "a69c926f989a5393c3da3761224a3d74c31ed0981de6042c24e9fa23a3c21823",
+    "review_note": "蓝色滑面以浅蓝和深蓝相邻色面表现，圆窗和球池已去白色反光点。保留原蓝色船形滑梯、白色船身涂装、宝蓝防滑袜与滑行姿势。"
+  }
+}
