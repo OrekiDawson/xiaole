@@ -993,7 +993,7 @@ def main():
                      "tools/image-cli/project.json", "tools/image-cli/wardrobe.json",
                      "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
                      "小乐的过去和未来/上幼儿园的日子/积木角的小桥.png", "小乐的玩具箱/看它能转多久.png",
-                     "source/小乐的衣柜/校园校服/校园校服款式-02.png", "source/认识小乐/小乐全身正式原画.png", "source/小乐的衣柜/松针绿冬装/松针绿冬装-04.png"]:
+                     "source/小乐的衣柜/校园校服/校园校服款式-02.png", "source/认识小乐/小乐全身正式原画.png", "source/小乐的衣柜/墨绿色冬装/墨绿色冬装-04.png"]:
             target = repo / file
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / file, target)
