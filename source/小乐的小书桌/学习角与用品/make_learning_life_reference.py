@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成小鲸童学习与校园生活基准示意图（非定稿美术）。
+"""生成小乐学习与校园生活基准示意图（非定稿美术）。
 
 运行：python3 make_learning_life_reference.py
 默认使用 NotoSansCJK-Regular.ttc 的简体中文字面（索引 2）；
@@ -374,7 +374,7 @@ def make_reference() -> Path:
     W, H = 1800, 1250
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    text(d, (50, 28), "小鲸童学习与校园生活基准示意", size=50, bold=True)
+    text(d, (50, 28), "小乐学习与校园生活基准示意", size=50, bold=True)
     text(d, (52, 92),
          "约11岁小学生｜140 cm 角色｜基准示意，非定稿美术、非教材或课程标准；不固定学校、年级、教材版本",
          size=24, fill=MUTED)

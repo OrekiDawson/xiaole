@@ -140,11 +140,11 @@ def prepare(scope, prompt, refs, repo_root, provider="ark", quality="low"):
         guide.append(f"图 {i}：{label}。")
     if has_character:
         identity_index = next(i for i, item in enumerate(records, 1) if item["role"] == "identity")
-        guide.append(f"小鲸童的容貌、头部与身体比例及绘本式童稚感只以图 {identity_index} 为准；其他图不得改变角色身份。"
+        guide.append(f"小乐的容貌、头部与身体比例及绘本式童稚感只以图 {identity_index} 为准；其他图不得改变角色身份。"
                      "角色实际 11 岁，赤足 145 cm；身体与认知符合 11 岁儿童，面部观感约 7～8 岁，"
                      "服饰约 5～7 岁童趣审美并按 145 cm 体型合身。这些设定解释原画，不要求重新定龄或重画。")
     else:
-        guide.append("只制作独立道具、背景或其他原创素材；画面中不出现小鲸童，不设计小鲸童容貌。")
+        guide.append("只制作独立道具、背景或其他原创素材；画面中不出现小乐，不设计小乐容貌。")
     payload = dict(model=MODEL, prompt="\n".join(guide) + "\n\n" + prompt, size="2K",
                    response_format="b64_json", output_format="png")
     if kimi:
@@ -223,7 +223,7 @@ def main():
     parser.add_argument("--prompt", type=Path, required=True, help="UTF-8 提示词文件")
     parser.add_argument("--name", required=True, help="新文件名，不含路径或扩展名")
     parser.add_argument("--scope", choices=("character", "assets"), required=True,
-                        help="character 自动锁定正式原画；assets 只用于不含小鲸童的独立素材")
+                        help="character 自动锁定正式原画；assets 只用于不含小乐的独立素材")
     parser.add_argument("--reference", type=parse_reference, action="append", default=[],
                         metavar="用途=路径", help="经授权的本地图，可重复：edit、prop、device、pose")
     parser.add_argument("--execute", action="store_true", help="在现有授权额度内提交一次真实请求")

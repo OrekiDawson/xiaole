@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""小鲸童的道具：笔记本电脑、平板、积木塔、扫帚、书本、耳机。全部原创像素绘制。"""
+"""小乐的道具：笔记本电脑、平板、积木塔、扫帚、书本、耳机。全部原创像素绘制。"""
 import math
 
 from petart import (W, H, C, rgba, new_layer, _d, ell, rect, rrect, poly, line, arc, capsule,
@@ -49,7 +49,7 @@ def tablet(i):
     d.rounded_rectangle((24, 53, 44, 65), radius=1, fill=rgba('#163f6b'))
     # 顶部信号条
     d.line([(26, 54), (42, 54)], fill=C['WHALE_DK'])
-    # 指挥网络：中心小鲸童 → 3 个 agent 节点
+    # 指挥网络：中心小乐 → 3 个 agent 节点
     nodes = [(29, 60), (38, 57), (40, 62), (34, 64)]
     edges = [(0, 1), (0, 2), (0, 3), (1, 2)]
     for a, b in edges:

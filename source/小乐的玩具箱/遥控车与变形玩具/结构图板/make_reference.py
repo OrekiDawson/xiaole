@@ -17,7 +17,7 @@ def font(n):
 
 W, H = 1280, 780
 img = Image.new("RGB", (W, H), C["paper"]); d = ImageDraw.Draw(img)
-d.text((30, 18), "小鲸童 · 遥控车与变形玩具 结构/比例示意（非定稿美术）", fill=C["ink"], font=font(30))
+d.text((30, 18), "小乐 · 遥控车与变形玩具 结构/比例示意（非定稿美术）", fill=C["ink"], font=font(30))
 d.text((30, 60), "左：原创遥控车 rc-car（车约 32×18×16、轮 Ø9、遥控器 14×9×4）；右：原创变形玩具 transforming-toy（同一批部件在车/火车/鲸鱼机器人间转换）。", fill=C["sub"], font=font(16))
 
 # 左：遥控车，比例 7 px/cm，原点 (270, 600)
