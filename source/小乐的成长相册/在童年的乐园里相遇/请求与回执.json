@@ -1,0 +1,1916 @@
+{
+  "source_main": "5ede60a1aac4c0283ab426eabb5dcfaa0e9cf4d4",
+  "active_references_rechecked_at": "f24ded3b4547a98a4ec6f15c051d2058c4ae8030",
+  "requests": [
+    {
+      "name": "馆内横览",
+      "request_plan": {
+        "title": "在童年的乐园里相遇",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "program_sha256": "d595dbd4d037ee32c3e46bd4b7eb70fabb64f77c0300f9f49879895044c74dff",
+        "adapter_sha256": "48439741792f5be4086e58e8efebcfd0226a431ccb994bb1a257d48288b74974",
+        "request": {
+          "model": "gpt-image-2",
+          "size": "auto",
+          "quality": "high",
+          "output_format": "png",
+          "n": 1,
+          "prompt": "绘制《在童年的乐园里相遇》，温暖明快、自然细致的原创水粉绘本，约 2.45:1 横向全景。图 1 左上是 IC01 正式整体场景，左下是快乐天地综合淘气堡，右边是同版单层平面与设备路线。图 2 是八阶段全身原画，先上后下、每排从左向右按年龄递增。图 3 是后四阶段脸部。图 4 是画面用到的车型和无动力设备参照。旧插画格只取滑行与踏桩动作，设备本体、配色和落点以图 1 的同版两张固定场景与平面为准。恰好画入八个阶段的小乐，每个阶段只出现一次。通过机位和设备间距保留八人的完整轮廓，手脚和头顶留在画框内，保持同一透视和阶段相对身高。在商场 3F 同一营业楼面横向展开左侧电玩世界与右侧快乐天地。电玩世界面向 3F 公共走廊开放，共用服务台靠近入口。快乐天地的双路闸机正对公共走廊，通道前的玻璃实际断开。先检票入闸，再在两侧换鞋穿防滑袜，沿软垫进入游乐区。馆内为无柱营业空间，北侧连续实墙，省去普通小窗和楼层标识，保留电玩世界与快乐天地的经营标识。电玩耐磨地面与快乐天地软垫的分界沿正式场景。画出淘气堡连续网围、内部通道和 +1.35 米、+2.70 米设备平台，保留两条滑道、独立落地区和侧向出口。五人乘摇摇车：幼儿乘 R10 小黄鸭，学龄前乘 R11 迷你火车，小学低年级乘 R01 经典小汽车，大学阶段乘朝东的 R07 全龄双座飞机，成年乘朝西的 R06 全龄宽座红车。R01、R10、R11 各朝南。画清座面承托、抓握、脚的落点和各车型的体量。三人玩无动力设施：11 岁小乐顺着 T08 一条软滑道下滑，初中小乐穿过中位回环的 T06 网桥和平衡段，身体和握网动作从正侧面可辨，高中小乐在外围平衡踏桩保持身体重心；三人都脱鞋穿图中 W38 同款宝蓝色针织防滑袜，防滑点仅见于露出的袜底。所有小乐各有不同表情与自然姿态，11 岁是视觉中心；成年沿用黄色积木 T 恤正式原画。去掉全身原画里的书包和手持书，双手随设备动作。按同一现场主光表现八个人露出的面、颈、手臂、手和腿，以 11 岁正式原画核对肤色，并参考同组初中、成年正式原画的明亮通透受光，保留自然红润和柔和的立体阴影。保留出入口、各设备的固定位置、配色与方向，画出连贯地面、自然接触影和明快室内灯光。画面只保留两区实际招牌，略去图纸编号和图例。\n\n机位在开放门厅的内侧，近景交代两组不同体量的摇摇车，沿连续通道横向展开右边的无动力设施。十一岁小乐在滑梯坡面，画面中线附近。\n\n幼儿。圆脸、短肢和幼儿体态，参考 1～3 岁男童穿搭，黄色上衣、蓝色背带裤。 标准赤足身高 90 厘米。\n学龄前。脸颊圆润，肩窄，身体比幼儿修长，参考 3～5 岁男童穿搭，穿橙色圆领卫衣。 标准赤足身高 110 厘米。\n小学低年级。童颜，躯干和腿比学龄前稍长，参考 4～6 岁男童穿搭，穿浅蓝夹克与深蓝裤。 标准赤足身高 125 厘米。\n小学高年级，11 岁。保留约 7～8 岁的童稚眉眼及 11 岁体态，参考 5～7 岁男童穿搭，穿蓝白运动上衣。 标准赤足身高 145 厘米。\n初中。肩颈和腿开始拉长，脸颊仍圆润。日常衣着参考 6～8 岁男童的童装审美。 标准赤足身高 160 厘米。\n高中。肩颈进一步长开，腿部修长，脸仍柔和。日常衣着参考 7～9 岁男童的童装审美。 标准赤足身高 170 厘米。\n大学。成年身量，清秀童颜。日常衣着参考 7～10 岁男童的童装审美，使用成人尺码。 标准赤足身高 175 厘米。\n成年。与大学阶段同高，肩颈骨架更成熟，眉眼柔和。沿用作者定稿的黄色积木图案 T 恤、撞色短裤和对应鞋袜，使用成人尺码，衣服上无鲸鱼图案。 标准赤足身高 175 厘米。"
+        },
+        "references": [
+          {
+            "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
+            "sha256": "ffeaeb56ac23044a4215e4bd5051750a8dc92fe4fcda7310b27f227e6f1fcf3d",
+            "stage": "toddler",
+            "description": "幼儿。圆脸、短肢和幼儿体态，参考 1～3 岁男童穿搭，黄色上衣、蓝色背带裤。",
+            "barefoot_height": 90,
+            "ordinary_height": 90,
+            "children_height": 90
+          },
+          {
+            "path": "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
+            "sha256": "dcde88b697d84917be4edba6b468674a89b66c72df9ed12a4070ec44ced4fb71",
+            "stage": "preschool",
+            "description": "学龄前。脸颊圆润，肩窄，身体比幼儿修长，参考 3～5 岁男童穿搭，穿橙色圆领卫衣。",
+            "barefoot_height": 110,
+            "ordinary_height": 110,
+            "children_height": 110
+          },
+          {
+            "path": "source/小乐的成长相册/小学低年级/背上新书包的小乐.png",
+            "sha256": "2a4b68567f4902ec473093a8b946600742633ce0808afbffe6bc61b74c604140",
+            "stage": "primary-lower",
+            "description": "小学低年级。童颜，躯干和腿比学龄前稍长，参考 4～6 岁男童穿搭，穿浅蓝夹克与深蓝裤。",
+            "barefoot_height": 125,
+            "ordinary_height": [
+              125,
+              130
+            ],
+            "children_height": 120
+          },
+          {
+            "path": "source/认识小乐/小乐全身正式原画.png",
+            "sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
+            "stage": "primary-upper",
+            "description": "小学高年级，11 岁。保留约 7～8 岁的童稚眉眼及 11 岁体态，参考 5～7 岁男童穿搭，穿蓝白运动上衣。",
+            "barefoot_height": 145,
+            "ordinary_height": [
+              145,
+              150
+            ],
+            "children_height": 140
+          },
+          {
+            "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
+            "sha256": "1a0aa907139c48563644d528ae66786c7ca85bdbe8cc6abf71fc376d6a4bf240",
+            "stage": "junior-high",
+            "description": "初中。肩颈和腿开始拉长，脸颊仍圆润。日常衣着参考 6～8 岁男童的童装审美。",
+            "barefoot_height": 160,
+            "ordinary_height": [
+              160,
+              165
+            ],
+            "children_height": 155
+          },
+          {
+            "path": "source/小乐的成长相册/高中/读高中的小乐.png",
+            "sha256": "a25a89e37c3ec50614c390c502d0953e27dac11b36b3f5d9e7c8349371081e26",
+            "stage": "senior-high",
+            "description": "高中。肩颈进一步长开，腿部修长，脸仍柔和。日常衣着参考 7～9 岁男童的童装审美。",
+            "barefoot_height": 170,
+            "ordinary_height": [
+              170,
+              175
+            ],
+            "children_height": 165
+          },
+          {
+            "path": "source/小乐的成长相册/大学/上大学的小乐.png",
+            "sha256": "53020e53551b52383af1275f2b1a76b580b6ac6acfd93b7c3502ba1a79d70284",
+            "stage": "university",
+            "description": "大学。成年身量，清秀童颜。日常衣着参考 7～10 岁男童的童装审美，使用成人尺码。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          },
+          {
+            "path": "source/小乐的成长相册/成年/长大后的小乐.png",
+            "sha256": "af1ef230fd0219dcc1e74292142677a1a54d72b7ff360ab41652af3d9ecd240a",
+            "stage": "adult",
+            "description": "成年。与大学阶段同高，肩颈骨架更成熟，眉眼柔和。沿用作者定稿的黄色积木图案 T 恤、撞色短裤和对应鞋袜，使用成人尺码，衣服上无鲸鱼图案。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          }
+        ],
+        "context_references": [
+          {
+            "file": "ic01-layout-and-scene.png",
+            "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
+            "sources": [
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
+              }
+            ]
+          },
+          {
+            "file": "ic01-play-equipment.png",
+            "purpose": "五款摇摇车、双道软滑梯、外围踏桩和 W38 防滑袜",
+            "sources": [
+              {
+                "label": "R10 小黄鸭",
+                "path": "source/摇摇车/摇呀摇的小鸭子/摇呀摇的小鸭子.png",
+                "sha256": "3e1ce15bbeece89ab5a3f62c1698479edeb742f07e39593cd61b8e67f1725e75"
+              },
+              {
+                "label": "R11 迷你火车",
+                "path": "source/摇摇车/宝宝的小火车/宝宝的小火车.png",
+                "sha256": "a0185744f1ae076e0ed03c713f5a9b58858a5807dd428c6743940c079f7c8473"
+              },
+              {
+                "label": "R01 经典小汽车",
+                "path": "source/摇摇车/汽车款生成记录/汽车摇摇车空座-03.png",
+                "sha256": "7ac4a7f0adc589398206f1be236be955c187012f5323f7094821772502140376"
+              },
+              {
+                "label": "R06 全龄红车",
+                "path": "source/摇摇车/全年龄段款/永远开不够的小红车.png",
+                "sha256": "bf7d7a7cb9f809f7a5d5d86d2cead65b5a244f6b24e3205d8d10697c3e95147b"
+              },
+              {
+                "label": "R07 全龄双座飞机",
+                "path": "source/摇摇车/全年龄段款/飞向童年的小飞机.png",
+                "sha256": "66b2faf064c0743283816fb21716d55d0735a815ab1ee80eac9d146562d82196"
+              },
+              {
+                "label": "T08 双道软滑梯",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
+              },
+              {
+                "label": "外围平衡踏桩",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
+              },
+              {
+                "label": "W38 宝蓝袜色与织纹",
+                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+              }
+            ]
+          }
+        ],
+        "face_crops": [
+          {
+            "file": "junior-high-face.png",
+            "box": [
+              274,
+              55,
+              705,
+              486
+            ],
+            "sha256": "9210affe0e6f1acd790ee6b28880409532ac1628d01f687cb8708c60bc080399"
+          },
+          {
+            "file": "senior-high-face.png",
+            "box": [
+              279,
+              34,
+              710,
+              465
+            ],
+            "sha256": "1744c8d835d42e3e26055523caf234e97bb3893bb134914c1441a7281e5382e5"
+          },
+          {
+            "file": "university-face.png",
+            "box": [
+              271,
+              28,
+              702,
+              458
+            ],
+            "sha256": "7810015acd37d9bd43620cd63cc0de4e1b41cc02f4bb8a8ef4539722a6a1c359"
+          },
+          {
+            "file": "adult-face.png",
+            "box": [
+              276,
+              25,
+              706,
+              455
+            ],
+            "sha256": "159f72aca0ed62315386c5f7eb323c580c2f6aaf251fd917e1d693bf54d84935"
+          }
+        ],
+        "uploads": [
+          {
+            "file": "ic01-layout-and-scene.png",
+            "sha256": "1957fb153ffe32957e8b099763fe4f74ce777c90cd115850dfd3d8c306fde18a"
+          },
+          {
+            "file": "eight-identity-portraits.png",
+            "sha256": "e50536d310442fb12c1257d0d1446ad32d75e5260d1916ce48fc161b27a63f53"
+          },
+          {
+            "file": "four-older-faces.png",
+            "sha256": "99e92e2556bf0037566bdce2107132b606f724d7c4128871d85a3d3d7b7af8b1"
+          },
+          {
+            "file": "ic01-play-equipment.png",
+            "sha256": "4c8a2af5984d1e1f6634cf9e275929ce055e20413267d761c5dc031b1865a05f"
+          }
+        ],
+        "panorama": {
+          "layout": "ic01-3f-single-floor",
+          "candidate": "B-馆内横览"
+        }
+      },
+      "receipt": {
+        "reviewed_plan_sha256": "8ab507c2daa195ddf9d9f02d10f34852f5cd1c0055a8c585164d2bf6737d40b9",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "model": "gpt-image-2",
+        "requested_complexity": null,
+        "status": "returned",
+        "width": 1961,
+        "height": 802,
+        "aspect_ratio": 2.445,
+        "output": "在童年的乐园里相遇.png",
+        "output_sha256": "ac1a7b98fb25c0542ebaee257945ba33b1f6bf649fda9bbf8a357c8832a195db"
+      }
+    },
+    {
+      "name": "双路闸机",
+      "request_plan": {
+        "title": "在童年的乐园里相遇",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "program_sha256": "d595dbd4d037ee32c3e46bd4b7eb70fabb64f77c0300f9f49879895044c74dff",
+        "adapter_sha256": "48439741792f5be4086e58e8efebcfd0226a431ccb994bb1a257d48288b74974",
+        "request": {
+          "model": "gpt-image-2",
+          "size": "auto",
+          "quality": "high",
+          "output_format": "png",
+          "n": 1,
+          "prompt": "图 1 是长卷的局部。保留原裁切边界、视角、画法、人物和分辨率。只修：以图 4 上部的正式整体场景和单层平面为准，只修前景快乐天地入口的闸机和紧挨着的鞋柜。原有一条通道改为并排双路，使用三个窄的并排闸机机身作左右边界和共享中机身。三个长机身沿南北出入轴竖深布置，三个朝南的机身端面同一排，让两个实际可走的通道都正对商场公共走廊，地面从走廊连续进入软垫。缩窄鞋柜、分别退到门线内后方两侧并保留可见的鞋子，进入闸机之后才可到鞋柜。保留玻璃前沿及真实开口、同一层地面、两侧围挡、右边红色平衡木、原人物和旋转盘。匹配图 1 的原像素尺度、边缘和笔触。\n图 2 是八阶段全身原画，先上后下、每排从左向右按年龄递增。图 3 是后四阶段脸部。图 4 是 IC01 商场 3F 同层场馆和相关设备。"
+        },
+        "references": [
+          {
+            "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
+            "sha256": "ffeaeb56ac23044a4215e4bd5051750a8dc92fe4fcda7310b27f227e6f1fcf3d",
+            "stage": "toddler",
+            "description": "幼儿。圆脸、短肢和幼儿体态，参考 1～3 岁男童穿搭，黄色上衣、蓝色背带裤。",
+            "barefoot_height": 90,
+            "ordinary_height": 90,
+            "children_height": 90
+          },
+          {
+            "path": "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
+            "sha256": "dcde88b697d84917be4edba6b468674a89b66c72df9ed12a4070ec44ced4fb71",
+            "stage": "preschool",
+            "description": "学龄前。脸颊圆润，肩窄，身体比幼儿修长，参考 3～5 岁男童穿搭，穿橙色圆领卫衣。",
+            "barefoot_height": 110,
+            "ordinary_height": 110,
+            "children_height": 110
+          },
+          {
+            "path": "source/小乐的成长相册/小学低年级/背上新书包的小乐.png",
+            "sha256": "2a4b68567f4902ec473093a8b946600742633ce0808afbffe6bc61b74c604140",
+            "stage": "primary-lower",
+            "description": "小学低年级。童颜，躯干和腿比学龄前稍长，参考 4～6 岁男童穿搭，穿浅蓝夹克与深蓝裤。",
+            "barefoot_height": 125,
+            "ordinary_height": [
+              125,
+              130
+            ],
+            "children_height": 120
+          },
+          {
+            "path": "source/认识小乐/小乐全身正式原画.png",
+            "sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
+            "stage": "primary-upper",
+            "description": "小学高年级，11 岁。保留约 7～8 岁的童稚眉眼及 11 岁体态，参考 5～7 岁男童穿搭，穿蓝白运动上衣。",
+            "barefoot_height": 145,
+            "ordinary_height": [
+              145,
+              150
+            ],
+            "children_height": 140
+          },
+          {
+            "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
+            "sha256": "1a0aa907139c48563644d528ae66786c7ca85bdbe8cc6abf71fc376d6a4bf240",
+            "stage": "junior-high",
+            "description": "初中。肩颈和腿开始拉长，脸颊仍圆润。日常衣着参考 6～8 岁男童的童装审美。",
+            "barefoot_height": 160,
+            "ordinary_height": [
+              160,
+              165
+            ],
+            "children_height": 155
+          },
+          {
+            "path": "source/小乐的成长相册/高中/读高中的小乐.png",
+            "sha256": "a25a89e37c3ec50614c390c502d0953e27dac11b36b3f5d9e7c8349371081e26",
+            "stage": "senior-high",
+            "description": "高中。肩颈进一步长开，腿部修长，脸仍柔和。日常衣着参考 7～9 岁男童的童装审美。",
+            "barefoot_height": 170,
+            "ordinary_height": [
+              170,
+              175
+            ],
+            "children_height": 165
+          },
+          {
+            "path": "source/小乐的成长相册/大学/上大学的小乐.png",
+            "sha256": "53020e53551b52383af1275f2b1a76b580b6ac6acfd93b7c3502ba1a79d70284",
+            "stage": "university",
+            "description": "大学。成年身量，清秀童颜。日常衣着参考 7～10 岁男童的童装审美，使用成人尺码。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          },
+          {
+            "path": "source/小乐的成长相册/成年/长大后的小乐.png",
+            "sha256": "af1ef230fd0219dcc1e74292142677a1a54d72b7ff360ab41652af3d9ecd240a",
+            "stage": "adult",
+            "description": "成年。与大学阶段同高，肩颈骨架更成熟，眉眼柔和。沿用作者定稿的黄色积木图案 T 恤、撞色短裤和对应鞋袜，使用成人尺码，衣服上无鲸鱼图案。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          }
+        ],
+        "context_references": [
+          {
+            "file": "ic01-layout-and-scene.png",
+            "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
+            "sources": [
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
+              }
+            ]
+          },
+          {
+            "file": "ic01-play-equipment.png",
+            "purpose": "五款摇摇车、双道软滑梯、外围踏桩和 W38 防滑袜",
+            "sources": [
+              {
+                "label": "R10 小黄鸭",
+                "path": "source/摇摇车/摇呀摇的小鸭子/摇呀摇的小鸭子.png",
+                "sha256": "3e1ce15bbeece89ab5a3f62c1698479edeb742f07e39593cd61b8e67f1725e75"
+              },
+              {
+                "label": "R11 迷你火车",
+                "path": "source/摇摇车/宝宝的小火车/宝宝的小火车.png",
+                "sha256": "a0185744f1ae076e0ed03c713f5a9b58858a5807dd428c6743940c079f7c8473"
+              },
+              {
+                "label": "R01 经典小汽车",
+                "path": "source/摇摇车/汽车款生成记录/汽车摇摇车空座-03.png",
+                "sha256": "7ac4a7f0adc589398206f1be236be955c187012f5323f7094821772502140376"
+              },
+              {
+                "label": "R06 全龄红车",
+                "path": "source/摇摇车/全年龄段款/永远开不够的小红车.png",
+                "sha256": "bf7d7a7cb9f809f7a5d5d86d2cead65b5a244f6b24e3205d8d10697c3e95147b"
+              },
+              {
+                "label": "R07 全龄双座飞机",
+                "path": "source/摇摇车/全年龄段款/飞向童年的小飞机.png",
+                "sha256": "66b2faf064c0743283816fb21716d55d0735a815ab1ee80eac9d146562d82196"
+              },
+              {
+                "label": "T08 双道软滑梯",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
+              },
+              {
+                "label": "外围平衡踏桩",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
+              },
+              {
+                "label": "W38 宝蓝袜色与织纹",
+                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+              }
+            ]
+          }
+        ],
+        "face_crops": [
+          {
+            "file": "junior-high-face.png",
+            "box": [
+              274,
+              55,
+              705,
+              486
+            ],
+            "sha256": "9210affe0e6f1acd790ee6b28880409532ac1628d01f687cb8708c60bc080399"
+          },
+          {
+            "file": "senior-high-face.png",
+            "box": [
+              279,
+              34,
+              710,
+              465
+            ],
+            "sha256": "1744c8d835d42e3e26055523caf234e97bb3893bb134914c1441a7281e5382e5"
+          },
+          {
+            "file": "university-face.png",
+            "box": [
+              271,
+              28,
+              702,
+              458
+            ],
+            "sha256": "7810015acd37d9bd43620cd63cc0de4e1b41cc02f4bb8a8ef4539722a6a1c359"
+          },
+          {
+            "file": "adult-face.png",
+            "box": [
+              276,
+              25,
+              706,
+              455
+            ],
+            "sha256": "159f72aca0ed62315386c5f7eb323c580c2f6aaf251fd917e1d693bf54d84935"
+          }
+        ],
+        "uploads": [
+          {
+            "file": "existing-scene-crop.png",
+            "sha256": "425e7c731aaec2018108060bad3cf1caac7b5af3a36e4494086d6eb3d0ecda09"
+          },
+          {
+            "file": "eight-identity-portraits.png",
+            "sha256": "e50536d310442fb12c1257d0d1446ad32d75e5260d1916ce48fc161b27a63f53"
+          },
+          {
+            "file": "four-older-faces.png",
+            "sha256": "99e92e2556bf0037566bdce2107132b606f724d7c4128871d85a3d3d7b7af8b1"
+          },
+          {
+            "file": "ic01-and-rockers.png",
+            "sha256": "758e1aa6dec523c3e97c4821cf20373e626541044ef876239243d2845ff2a80b"
+          }
+        ],
+        "refinement": {
+          "region": [
+            768,
+            555,
+            1180,
+            802
+          ],
+          "source": "已审长卷原件.png",
+          "sha256": "ac1a7b98fb25c0542ebaee257945ba33b1f6bf649fda9bbf8a357c8832a195db"
+        }
+      },
+      "receipt": {
+        "reviewed_plan_sha256": "91c35f688b1d647197d1ce01b0a4ebddbeb7ac0e306e3711eea970080f246f75",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "model": "gpt-image-2",
+        "requested_complexity": null,
+        "status": "returned",
+        "width": 1620,
+        "height": 971,
+        "aspect_ratio": 1.668,
+        "output": "局部回图.png",
+        "output_sha256": "eec41af9220c9799a212e7eafa8bc5d9a51a03d64a6077319bd3760bf3b745b1",
+        "composite_sha256": "35eee5b4679c6abaf06b9dfd4738bf0aa536c09e21cfe3f36ddbb704700ea85c"
+      }
+    },
+    {
+      "name": "电玩车位",
+      "request_plan": {
+        "title": "在童年的乐园里相遇",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "program_sha256": "d595dbd4d037ee32c3e46bd4b7eb70fabb64f77c0300f9f49879895044c74dff",
+        "adapter_sha256": "48439741792f5be4086e58e8efebcfd0226a431ccb994bb1a257d48288b74974",
+        "request": {
+          "model": "gpt-image-2",
+          "size": "auto",
+          "quality": "high",
+          "output_format": "png",
+          "n": 1,
+          "prompt": "图 1 是长卷的局部。保留原裁切边界、视角、画法、人物和分辨率。只修：实看图 4 内新版平面和车型，将图 1 的电玩前景恢复为原点位，并保留图 1 的五个小乐、服装、表情、连续地面和画框。靠西侧前排保留大学小乐的 R07 珊瑚红蓝翼双座飞机，机头转向东（画面右侧），画清两个并排、分别有靠背的座位，让大学小乐独自坐在驾驶位，另一张蓝椅清楚可见且空着，双手握方向盘、双脚自然踩舱内的踏面。低年级小乐的 R01 红色经典小汽车在飞机以东、R06 之前，保留蓝色单座、南向车头和小乐双手握方向盘。成年黄色积木 T 恤小乐坐在中间的 R06 西向宽座红车，保持黄色积木 T 恤、撞色短裤与宽座，前沿远离服务台。最东端靠屏障的同一小块照看软垫安放 R10 小黄鸭和 R11 迷你火车，车头都朝南，即朝近处公共走廊；一车一人，幼儿黄衣背带裤在鸭车，学龄前橙卫衣在火车。各底座独立落地。保持五人完整可辨、脸与年龄不变。图 4 的设备格只参考构造。共用柜台和入口隔断保留在图 1 的位置，左侧重排与待局修闸机区保持间距，电玩后方和两侧机台仍在原位，局部交接处保持图 1 的现有线条、色调与透视。\n图 2 是八阶段全身原画，先上后下、每排从左向右按年龄递增。图 3 是后四阶段脸部。图 4 是 IC01 商场 3F 同层场馆和相关设备。"
+        },
+        "references": [
+          {
+            "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
+            "sha256": "ffeaeb56ac23044a4215e4bd5051750a8dc92fe4fcda7310b27f227e6f1fcf3d",
+            "stage": "toddler",
+            "description": "幼儿。圆脸、短肢和幼儿体态，参考 1～3 岁男童穿搭，黄色上衣、蓝色背带裤。",
+            "barefoot_height": 90,
+            "ordinary_height": 90,
+            "children_height": 90
+          },
+          {
+            "path": "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
+            "sha256": "dcde88b697d84917be4edba6b468674a89b66c72df9ed12a4070ec44ced4fb71",
+            "stage": "preschool",
+            "description": "学龄前。脸颊圆润，肩窄，身体比幼儿修长，参考 3～5 岁男童穿搭，穿橙色圆领卫衣。",
+            "barefoot_height": 110,
+            "ordinary_height": 110,
+            "children_height": 110
+          },
+          {
+            "path": "source/小乐的成长相册/小学低年级/背上新书包的小乐.png",
+            "sha256": "2a4b68567f4902ec473093a8b946600742633ce0808afbffe6bc61b74c604140",
+            "stage": "primary-lower",
+            "description": "小学低年级。童颜，躯干和腿比学龄前稍长，参考 4～6 岁男童穿搭，穿浅蓝夹克与深蓝裤。",
+            "barefoot_height": 125,
+            "ordinary_height": [
+              125,
+              130
+            ],
+            "children_height": 120
+          },
+          {
+            "path": "source/认识小乐/小乐全身正式原画.png",
+            "sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
+            "stage": "primary-upper",
+            "description": "小学高年级，11 岁。保留约 7～8 岁的童稚眉眼及 11 岁体态，参考 5～7 岁男童穿搭，穿蓝白运动上衣。",
+            "barefoot_height": 145,
+            "ordinary_height": [
+              145,
+              150
+            ],
+            "children_height": 140
+          },
+          {
+            "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
+            "sha256": "1a0aa907139c48563644d528ae66786c7ca85bdbe8cc6abf71fc376d6a4bf240",
+            "stage": "junior-high",
+            "description": "初中。肩颈和腿开始拉长，脸颊仍圆润。日常衣着参考 6～8 岁男童的童装审美。",
+            "barefoot_height": 160,
+            "ordinary_height": [
+              160,
+              165
+            ],
+            "children_height": 155
+          },
+          {
+            "path": "source/小乐的成长相册/高中/读高中的小乐.png",
+            "sha256": "a25a89e37c3ec50614c390c502d0953e27dac11b36b3f5d9e7c8349371081e26",
+            "stage": "senior-high",
+            "description": "高中。肩颈进一步长开，腿部修长，脸仍柔和。日常衣着参考 7～9 岁男童的童装审美。",
+            "barefoot_height": 170,
+            "ordinary_height": [
+              170,
+              175
+            ],
+            "children_height": 165
+          },
+          {
+            "path": "source/小乐的成长相册/大学/上大学的小乐.png",
+            "sha256": "53020e53551b52383af1275f2b1a76b580b6ac6acfd93b7c3502ba1a79d70284",
+            "stage": "university",
+            "description": "大学。成年身量，清秀童颜。日常衣着参考 7～10 岁男童的童装审美，使用成人尺码。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          },
+          {
+            "path": "source/小乐的成长相册/成年/长大后的小乐.png",
+            "sha256": "af1ef230fd0219dcc1e74292142677a1a54d72b7ff360ab41652af3d9ecd240a",
+            "stage": "adult",
+            "description": "成年。与大学阶段同高，肩颈骨架更成熟，眉眼柔和。沿用作者定稿的黄色积木图案 T 恤、撞色短裤和对应鞋袜，使用成人尺码，衣服上无鲸鱼图案。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          }
+        ],
+        "context_references": [
+          {
+            "file": "ic01-layout-and-scene.png",
+            "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
+            "sources": [
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
+              }
+            ]
+          },
+          {
+            "file": "ic01-play-equipment.png",
+            "purpose": "五款摇摇车、双道软滑梯、外围踏桩和 W38 防滑袜",
+            "sources": [
+              {
+                "label": "R10 小黄鸭",
+                "path": "source/摇摇车/摇呀摇的小鸭子/摇呀摇的小鸭子.png",
+                "sha256": "3e1ce15bbeece89ab5a3f62c1698479edeb742f07e39593cd61b8e67f1725e75"
+              },
+              {
+                "label": "R11 迷你火车",
+                "path": "source/摇摇车/宝宝的小火车/宝宝的小火车.png",
+                "sha256": "a0185744f1ae076e0ed03c713f5a9b58858a5807dd428c6743940c079f7c8473"
+              },
+              {
+                "label": "R01 经典小汽车",
+                "path": "source/摇摇车/汽车款生成记录/汽车摇摇车空座-03.png",
+                "sha256": "7ac4a7f0adc589398206f1be236be955c187012f5323f7094821772502140376"
+              },
+              {
+                "label": "R06 全龄红车",
+                "path": "source/摇摇车/全年龄段款/永远开不够的小红车.png",
+                "sha256": "bf7d7a7cb9f809f7a5d5d86d2cead65b5a244f6b24e3205d8d10697c3e95147b"
+              },
+              {
+                "label": "R07 全龄双座飞机",
+                "path": "source/摇摇车/全年龄段款/飞向童年的小飞机.png",
+                "sha256": "66b2faf064c0743283816fb21716d55d0735a815ab1ee80eac9d146562d82196"
+              },
+              {
+                "label": "T08 双道软滑梯",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
+              },
+              {
+                "label": "外围平衡踏桩",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
+              },
+              {
+                "label": "W38 宝蓝袜色与织纹",
+                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+              }
+            ]
+          }
+        ],
+        "face_crops": [
+          {
+            "file": "junior-high-face.png",
+            "box": [
+              274,
+              55,
+              705,
+              486
+            ],
+            "sha256": "9210affe0e6f1acd790ee6b28880409532ac1628d01f687cb8708c60bc080399"
+          },
+          {
+            "file": "senior-high-face.png",
+            "box": [
+              279,
+              34,
+              710,
+              465
+            ],
+            "sha256": "1744c8d835d42e3e26055523caf234e97bb3893bb134914c1441a7281e5382e5"
+          },
+          {
+            "file": "university-face.png",
+            "box": [
+              271,
+              28,
+              702,
+              458
+            ],
+            "sha256": "7810015acd37d9bd43620cd63cc0de4e1b41cc02f4bb8a8ef4539722a6a1c359"
+          },
+          {
+            "file": "adult-face.png",
+            "box": [
+              276,
+              25,
+              706,
+              455
+            ],
+            "sha256": "159f72aca0ed62315386c5f7eb323c580c2f6aaf251fd917e1d693bf54d84935"
+          }
+        ],
+        "uploads": [
+          {
+            "file": "existing-scene-crop.png",
+            "sha256": "1e6fa52b1cf11bc7ec3cf1d890269232a7b906ea84a1dae8b8e73b0be9a45b70"
+          },
+          {
+            "file": "eight-identity-portraits.png",
+            "sha256": "e50536d310442fb12c1257d0d1446ad32d75e5260d1916ce48fc161b27a63f53"
+          },
+          {
+            "file": "four-older-faces.png",
+            "sha256": "99e92e2556bf0037566bdce2107132b606f724d7c4128871d85a3d3d7b7af8b1"
+          },
+          {
+            "file": "ic01-and-rockers.png",
+            "sha256": "758e1aa6dec523c3e97c4821cf20373e626541044ef876239243d2845ff2a80b"
+          }
+        ],
+        "refinement": {
+          "region": [
+            0,
+            220,
+            770,
+            781
+          ],
+          "source": "已审长卷原件.png",
+          "sha256": "ac1a7b98fb25c0542ebaee257945ba33b1f6bf649fda9bbf8a357c8832a195db"
+        }
+      },
+      "receipt": {
+        "reviewed_plan_sha256": "01f6ffa5fc92ad2430e2078aa45eecb51a7811df009f4942cbcf5522906b567c",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "model": "gpt-image-2",
+        "requested_complexity": null,
+        "status": "returned",
+        "width": 1470,
+        "height": 1070,
+        "aspect_ratio": 1.374,
+        "output": "局部回图.png",
+        "output_sha256": "6b1dacd9dcf4572a775dbc937647854082608692db4a059cc1104c4a7546fe5f",
+        "composite_sha256": "dc1df59142b2e92ee446ccee5fd2b513491e3593dcfbfa3d9cb02edf185eed08"
+      }
+    },
+    {
+      "name": "滑道与网桥",
+      "request_plan": {
+        "title": "在童年的乐园里相遇",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "program_sha256": "d595dbd4d037ee32c3e46bd4b7eb70fabb64f77c0300f9f49879895044c74dff",
+        "adapter_sha256": "48439741792f5be4086e58e8efebcfd0226a431ccb994bb1a257d48288b74974",
+        "request": {
+          "model": "gpt-image-2",
+          "size": "auto",
+          "quality": "high",
+          "output_format": "png",
+          "n": 1,
+          "prompt": "图 1 是长卷的局部。保留原裁切边界、视角、画法、人物和分辨率。只修：只修图 1 的几处结构与肢体。中位 T06 网桥的青绿色连帽衫初中小乐保留原步态、头部、双脚和袜子，人物有两只手，黄绳网只露出两处自然握绳的手。擦除栏杆上多出的一只手，露出的腿或手之间保持净空。把现在一条宽的蜜黄色 T08 软滑道画成同一个滑梯装置上的两条窄平行滑道，中间有一条连续低分隔，左侧保留蓝白上衣的 11 岁小乐，保持他的脸、坐姿及左右两只宝蓝袜，两只袜子从脚趾到袜口均为同一宝蓝色针织，袜口省去白边；防滑点仅在袜底。右侧滑道留空。双道共同落入原位浅蓝球池，西侧开口退到球池边并以软踏面连通软垫，黄滑道与东面的珊瑚橙 T10 波浪滑道相互分离。T10 波浪滑面形状保留；在高平台与橙色滑面顶端相接处打开网和横杆，画出沿高平台进入滑道的真实开口。T10 东侧缓冲垫的面向观众的前沿有实体软包挡边，东侧开口保留并与蹦床边的走道相通。原蹦床东侧墙上疏散门、玻璃、其他器材位置、三人表情和衣着，以及原有地面、阴影和画法均保留。把酒红外套高中小乐脚下的木桩改成球池西侧平衡木旁的低矮彩色软包踏桩，画清左脚接触踏面和右脚正迈向下一桩的动作。高中小乐的两只袜子保留宝蓝色针织，去掉踩桩脚袜面上的字样或白条，防滑点只需在可见的袜底。图 4 内新版两机位与平面为结构参考。\n图 2 是八阶段全身原画，先上后下、每排从左向右按年龄递增。图 3 是后四阶段脸部。图 4 是 IC01 商场 3F 同层场馆和相关设备。"
+        },
+        "references": [
+          {
+            "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
+            "sha256": "ffeaeb56ac23044a4215e4bd5051750a8dc92fe4fcda7310b27f227e6f1fcf3d",
+            "stage": "toddler",
+            "description": "幼儿。圆脸、短肢和幼儿体态，参考 1～3 岁男童穿搭，黄色上衣、蓝色背带裤。",
+            "barefoot_height": 90,
+            "ordinary_height": 90,
+            "children_height": 90
+          },
+          {
+            "path": "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
+            "sha256": "dcde88b697d84917be4edba6b468674a89b66c72df9ed12a4070ec44ced4fb71",
+            "stage": "preschool",
+            "description": "学龄前。脸颊圆润，肩窄，身体比幼儿修长，参考 3～5 岁男童穿搭，穿橙色圆领卫衣。",
+            "barefoot_height": 110,
+            "ordinary_height": 110,
+            "children_height": 110
+          },
+          {
+            "path": "source/小乐的成长相册/小学低年级/背上新书包的小乐.png",
+            "sha256": "2a4b68567f4902ec473093a8b946600742633ce0808afbffe6bc61b74c604140",
+            "stage": "primary-lower",
+            "description": "小学低年级。童颜，躯干和腿比学龄前稍长，参考 4～6 岁男童穿搭，穿浅蓝夹克与深蓝裤。",
+            "barefoot_height": 125,
+            "ordinary_height": [
+              125,
+              130
+            ],
+            "children_height": 120
+          },
+          {
+            "path": "source/认识小乐/小乐全身正式原画.png",
+            "sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
+            "stage": "primary-upper",
+            "description": "小学高年级，11 岁。保留约 7～8 岁的童稚眉眼及 11 岁体态，参考 5～7 岁男童穿搭，穿蓝白运动上衣。",
+            "barefoot_height": 145,
+            "ordinary_height": [
+              145,
+              150
+            ],
+            "children_height": 140
+          },
+          {
+            "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
+            "sha256": "1a0aa907139c48563644d528ae66786c7ca85bdbe8cc6abf71fc376d6a4bf240",
+            "stage": "junior-high",
+            "description": "初中。肩颈和腿开始拉长，脸颊仍圆润。日常衣着参考 6～8 岁男童的童装审美。",
+            "barefoot_height": 160,
+            "ordinary_height": [
+              160,
+              165
+            ],
+            "children_height": 155
+          },
+          {
+            "path": "source/小乐的成长相册/高中/读高中的小乐.png",
+            "sha256": "a25a89e37c3ec50614c390c502d0953e27dac11b36b3f5d9e7c8349371081e26",
+            "stage": "senior-high",
+            "description": "高中。肩颈进一步长开，腿部修长，脸仍柔和。日常衣着参考 7～9 岁男童的童装审美。",
+            "barefoot_height": 170,
+            "ordinary_height": [
+              170,
+              175
+            ],
+            "children_height": 165
+          },
+          {
+            "path": "source/小乐的成长相册/大学/上大学的小乐.png",
+            "sha256": "53020e53551b52383af1275f2b1a76b580b6ac6acfd93b7c3502ba1a79d70284",
+            "stage": "university",
+            "description": "大学。成年身量，清秀童颜。日常衣着参考 7～10 岁男童的童装审美，使用成人尺码。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          },
+          {
+            "path": "source/小乐的成长相册/成年/长大后的小乐.png",
+            "sha256": "af1ef230fd0219dcc1e74292142677a1a54d72b7ff360ab41652af3d9ecd240a",
+            "stage": "adult",
+            "description": "成年。与大学阶段同高，肩颈骨架更成熟，眉眼柔和。沿用作者定稿的黄色积木图案 T 恤、撞色短裤和对应鞋袜，使用成人尺码，衣服上无鲸鱼图案。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          }
+        ],
+        "context_references": [
+          {
+            "file": "ic01-layout-and-scene.png",
+            "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
+            "sources": [
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
+              }
+            ]
+          },
+          {
+            "file": "ic01-play-equipment.png",
+            "purpose": "五款摇摇车、双道软滑梯、外围踏桩和 W38 防滑袜",
+            "sources": [
+              {
+                "label": "R10 小黄鸭",
+                "path": "source/摇摇车/摇呀摇的小鸭子/摇呀摇的小鸭子.png",
+                "sha256": "3e1ce15bbeece89ab5a3f62c1698479edeb742f07e39593cd61b8e67f1725e75"
+              },
+              {
+                "label": "R11 迷你火车",
+                "path": "source/摇摇车/宝宝的小火车/宝宝的小火车.png",
+                "sha256": "a0185744f1ae076e0ed03c713f5a9b58858a5807dd428c6743940c079f7c8473"
+              },
+              {
+                "label": "R01 经典小汽车",
+                "path": "source/摇摇车/汽车款生成记录/汽车摇摇车空座-03.png",
+                "sha256": "7ac4a7f0adc589398206f1be236be955c187012f5323f7094821772502140376"
+              },
+              {
+                "label": "R06 全龄红车",
+                "path": "source/摇摇车/全年龄段款/永远开不够的小红车.png",
+                "sha256": "bf7d7a7cb9f809f7a5d5d86d2cead65b5a244f6b24e3205d8d10697c3e95147b"
+              },
+              {
+                "label": "R07 全龄双座飞机",
+                "path": "source/摇摇车/全年龄段款/飞向童年的小飞机.png",
+                "sha256": "66b2faf064c0743283816fb21716d55d0735a815ab1ee80eac9d146562d82196"
+              },
+              {
+                "label": "T08 双道软滑梯",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
+              },
+              {
+                "label": "外围平衡踏桩",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
+              },
+              {
+                "label": "W38 宝蓝袜色与织纹",
+                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+              }
+            ]
+          }
+        ],
+        "face_crops": [
+          {
+            "file": "junior-high-face.png",
+            "box": [
+              274,
+              55,
+              705,
+              486
+            ],
+            "sha256": "9210affe0e6f1acd790ee6b28880409532ac1628d01f687cb8708c60bc080399"
+          },
+          {
+            "file": "senior-high-face.png",
+            "box": [
+              279,
+              34,
+              710,
+              465
+            ],
+            "sha256": "1744c8d835d42e3e26055523caf234e97bb3893bb134914c1441a7281e5382e5"
+          },
+          {
+            "file": "university-face.png",
+            "box": [
+              271,
+              28,
+              702,
+              458
+            ],
+            "sha256": "7810015acd37d9bd43620cd63cc0de4e1b41cc02f4bb8a8ef4539722a6a1c359"
+          },
+          {
+            "file": "adult-face.png",
+            "box": [
+              276,
+              25,
+              706,
+              455
+            ],
+            "sha256": "159f72aca0ed62315386c5f7eb323c580c2f6aaf251fd917e1d693bf54d84935"
+          }
+        ],
+        "uploads": [
+          {
+            "file": "existing-scene-crop.png",
+            "sha256": "6fd68c2e965151640e7a653bc6bf8c5439c5ee3ea4fabbd695aec6d53e78a8e9"
+          },
+          {
+            "file": "eight-identity-portraits.png",
+            "sha256": "e50536d310442fb12c1257d0d1446ad32d75e5260d1916ce48fc161b27a63f53"
+          },
+          {
+            "file": "four-older-faces.png",
+            "sha256": "99e92e2556bf0037566bdce2107132b606f724d7c4128871d85a3d3d7b7af8b1"
+          },
+          {
+            "file": "ic01-and-rockers.png",
+            "sha256": "758e1aa6dec523c3e97c4821cf20373e626541044ef876239243d2845ff2a80b"
+          }
+        ],
+        "refinement": {
+          "region": [
+            1120,
+            135,
+            1961,
+            773
+          ],
+          "source": "已审长卷原件.png",
+          "sha256": "ac1a7b98fb25c0542ebaee257945ba33b1f6bf649fda9bbf8a357c8832a195db"
+        }
+      },
+      "receipt": {
+        "reviewed_plan_sha256": "25a5761ce7ee6da9c80a177fda8610da55c7b7ede582934c7539707c086a1934",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "model": "gpt-image-2",
+        "requested_complexity": null,
+        "status": "returned",
+        "width": 1440,
+        "height": 1092,
+        "aspect_ratio": 1.319,
+        "output": "局部回图.png",
+        "output_sha256": "bc5300e18f7fce877b5e2f149e86e9e6fd61ee7a00caf5539792ecfc9771d346",
+        "composite_sha256": "ea8eb6d04addbe388c0ccd2c5d65ce71ba2c887ecbe20c2556f0905604caaa28"
+      }
+    },
+    {
+      "name": "低龄角点位",
+      "request_plan": {
+        "title": "在童年的乐园里相遇",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "program_sha256": "d595dbd4d037ee32c3e46bd4b7eb70fabb64f77c0300f9f49879895044c74dff",
+        "adapter_sha256": "48439741792f5be4086e58e8efebcfd0226a431ccb994bb1a257d48288b74974",
+        "request": {
+          "model": "gpt-image-2",
+          "size": "auto",
+          "quality": "high",
+          "output_format": "png",
+          "n": 1,
+          "prompt": "图 1 是长卷的局部。保留原裁切边界、视角、画法、人物和分辨率。只修：只重新排图 1 前景现有三辆车和三个原人物，按严格的左到右顺序：第一辆 R01 红色经典小汽车，浅蓝夹克小乐，靠飞机侧且车头朝观众；第二辆 R10 小黄鸭，黄衣蓝背带裤幼儿，鸭嘴基本朝观众；第三辆 R11 红褐迷你火车，橙色卫衣学龄前小乐，车头朝观众且最靠右侧隔挡。后两辆在同一块浅暖色低龄照看软垫上靠拢，隔挡旁留走路空隙。R01 的硬地底座和其他底座、车辆、三人必须各自完整可辨。请搬动现有的人车组合，不复制或更换第 4 个人，不改人物衣着、脸和轮廓。最左一角的飞机翼、后方红车的局部、收银台上沿、画框右边分隔线等既有内容保持在原位置，地砖自然连续。图 4 的底部设备原件供核对型号，上部的正式整体和同版平面决定顺序。\n图 2 是八阶段全身原画，先上后下、每排从左向右按年龄递增。图 3 是后四阶段脸部。图 4 是 IC01 商场 3F 同层场馆和相关设备。"
+        },
+        "references": [
+          {
+            "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
+            "sha256": "ffeaeb56ac23044a4215e4bd5051750a8dc92fe4fcda7310b27f227e6f1fcf3d",
+            "stage": "toddler",
+            "description": "幼儿。圆脸、短肢和幼儿体态，参考 1～3 岁男童穿搭，黄色上衣、蓝色背带裤。",
+            "barefoot_height": 90,
+            "ordinary_height": 90,
+            "children_height": 90
+          },
+          {
+            "path": "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
+            "sha256": "dcde88b697d84917be4edba6b468674a89b66c72df9ed12a4070ec44ced4fb71",
+            "stage": "preschool",
+            "description": "学龄前。脸颊圆润，肩窄，身体比幼儿修长，参考 3～5 岁男童穿搭，穿橙色圆领卫衣。",
+            "barefoot_height": 110,
+            "ordinary_height": 110,
+            "children_height": 110
+          },
+          {
+            "path": "source/小乐的成长相册/小学低年级/背上新书包的小乐.png",
+            "sha256": "2a4b68567f4902ec473093a8b946600742633ce0808afbffe6bc61b74c604140",
+            "stage": "primary-lower",
+            "description": "小学低年级。童颜，躯干和腿比学龄前稍长，参考 4～6 岁男童穿搭，穿浅蓝夹克与深蓝裤。",
+            "barefoot_height": 125,
+            "ordinary_height": [
+              125,
+              130
+            ],
+            "children_height": 120
+          },
+          {
+            "path": "source/认识小乐/小乐全身正式原画.png",
+            "sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
+            "stage": "primary-upper",
+            "description": "小学高年级，11 岁。保留约 7～8 岁的童稚眉眼及 11 岁体态，参考 5～7 岁男童穿搭，穿蓝白运动上衣。",
+            "barefoot_height": 145,
+            "ordinary_height": [
+              145,
+              150
+            ],
+            "children_height": 140
+          },
+          {
+            "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
+            "sha256": "1a0aa907139c48563644d528ae66786c7ca85bdbe8cc6abf71fc376d6a4bf240",
+            "stage": "junior-high",
+            "description": "初中。肩颈和腿开始拉长，脸颊仍圆润。日常衣着参考 6～8 岁男童的童装审美。",
+            "barefoot_height": 160,
+            "ordinary_height": [
+              160,
+              165
+            ],
+            "children_height": 155
+          },
+          {
+            "path": "source/小乐的成长相册/高中/读高中的小乐.png",
+            "sha256": "a25a89e37c3ec50614c390c502d0953e27dac11b36b3f5d9e7c8349371081e26",
+            "stage": "senior-high",
+            "description": "高中。肩颈进一步长开，腿部修长，脸仍柔和。日常衣着参考 7～9 岁男童的童装审美。",
+            "barefoot_height": 170,
+            "ordinary_height": [
+              170,
+              175
+            ],
+            "children_height": 165
+          },
+          {
+            "path": "source/小乐的成长相册/大学/上大学的小乐.png",
+            "sha256": "53020e53551b52383af1275f2b1a76b580b6ac6acfd93b7c3502ba1a79d70284",
+            "stage": "university",
+            "description": "大学。成年身量，清秀童颜。日常衣着参考 7～10 岁男童的童装审美，使用成人尺码。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          },
+          {
+            "path": "source/小乐的成长相册/成年/长大后的小乐.png",
+            "sha256": "af1ef230fd0219dcc1e74292142677a1a54d72b7ff360ab41652af3d9ecd240a",
+            "stage": "adult",
+            "description": "成年。与大学阶段同高，肩颈骨架更成熟，眉眼柔和。沿用作者定稿的黄色积木图案 T 恤、撞色短裤和对应鞋袜，使用成人尺码，衣服上无鲸鱼图案。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          }
+        ],
+        "context_references": [
+          {
+            "file": "ic01-layout-and-scene.png",
+            "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
+            "sources": [
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
+              }
+            ]
+          },
+          {
+            "file": "ic01-play-equipment.png",
+            "purpose": "五款摇摇车、双道软滑梯、外围踏桩和 W38 防滑袜",
+            "sources": [
+              {
+                "label": "R10 小黄鸭",
+                "path": "source/摇摇车/摇呀摇的小鸭子/摇呀摇的小鸭子.png",
+                "sha256": "3e1ce15bbeece89ab5a3f62c1698479edeb742f07e39593cd61b8e67f1725e75"
+              },
+              {
+                "label": "R11 迷你火车",
+                "path": "source/摇摇车/宝宝的小火车/宝宝的小火车.png",
+                "sha256": "a0185744f1ae076e0ed03c713f5a9b58858a5807dd428c6743940c079f7c8473"
+              },
+              {
+                "label": "R01 经典小汽车",
+                "path": "source/摇摇车/汽车款生成记录/汽车摇摇车空座-03.png",
+                "sha256": "7ac4a7f0adc589398206f1be236be955c187012f5323f7094821772502140376"
+              },
+              {
+                "label": "R06 全龄红车",
+                "path": "source/摇摇车/全年龄段款/永远开不够的小红车.png",
+                "sha256": "bf7d7a7cb9f809f7a5d5d86d2cead65b5a244f6b24e3205d8d10697c3e95147b"
+              },
+              {
+                "label": "R07 全龄双座飞机",
+                "path": "source/摇摇车/全年龄段款/飞向童年的小飞机.png",
+                "sha256": "66b2faf064c0743283816fb21716d55d0735a815ab1ee80eac9d146562d82196"
+              },
+              {
+                "label": "T08 双道软滑梯",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
+              },
+              {
+                "label": "外围平衡踏桩",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
+              },
+              {
+                "label": "W38 宝蓝袜色与织纹",
+                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+              }
+            ]
+          }
+        ],
+        "face_crops": [
+          {
+            "file": "junior-high-face.png",
+            "box": [
+              274,
+              55,
+              705,
+              486
+            ],
+            "sha256": "9210affe0e6f1acd790ee6b28880409532ac1628d01f687cb8708c60bc080399"
+          },
+          {
+            "file": "senior-high-face.png",
+            "box": [
+              279,
+              34,
+              710,
+              465
+            ],
+            "sha256": "1744c8d835d42e3e26055523caf234e97bb3893bb134914c1441a7281e5382e5"
+          },
+          {
+            "file": "university-face.png",
+            "box": [
+              271,
+              28,
+              702,
+              458
+            ],
+            "sha256": "7810015acd37d9bd43620cd63cc0de4e1b41cc02f4bb8a8ef4539722a6a1c359"
+          },
+          {
+            "file": "adult-face.png",
+            "box": [
+              276,
+              25,
+              706,
+              455
+            ],
+            "sha256": "159f72aca0ed62315386c5f7eb323c580c2f6aaf251fd917e1d693bf54d84935"
+          }
+        ],
+        "uploads": [
+          {
+            "file": "existing-scene-crop.png",
+            "sha256": "f2b0275be501d636dbe9220c1d95f1d982313547e31f8deb8aef4186b68f2993"
+          },
+          {
+            "file": "eight-identity-portraits.png",
+            "sha256": "e50536d310442fb12c1257d0d1446ad32d75e5260d1916ce48fc161b27a63f53"
+          },
+          {
+            "file": "four-older-faces.png",
+            "sha256": "99e92e2556bf0037566bdce2107132b606f724d7c4128871d85a3d3d7b7af8b1"
+          },
+          {
+            "file": "ic01-and-rockers.png",
+            "sha256": "758e1aa6dec523c3e97c4821cf20373e626541044ef876239243d2845ff2a80b"
+          }
+        ],
+        "refinement": {
+          "region": [
+            303,
+            424,
+            774,
+            769
+          ],
+          "source": "已审长卷原件.png",
+          "sha256": "cc014c26128e6e7bf667c7df2ecf31795707ee84a4e66eab63072908a3ce0e46"
+        }
+      },
+      "receipt": {
+        "reviewed_plan_sha256": "61b262e2760a3787494018803ad703fe7825388833fe1bcafa6ddfec4b712e79",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "model": "gpt-image-2",
+        "requested_complexity": null,
+        "status": "returned",
+        "width": 1465,
+        "height": 1073,
+        "aspect_ratio": 1.365,
+        "output": "局部回图.png",
+        "output_sha256": "26efaea9c98b20af4ef53d529dd88b383d2048dc88c8dae2f6b6ce56bafa5991",
+        "composite_sha256": "79206d5f8bcb926f7d39e27ced15d4bd5efb94806bdade663066b0226e49dcdf"
+      }
+    },
+    {
+      "name": "滑道出口",
+      "request_plan": {
+        "title": "在童年的乐园里相遇",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "program_sha256": "d595dbd4d037ee32c3e46bd4b7eb70fabb64f77c0300f9f49879895044c74dff",
+        "adapter_sha256": "48439741792f5be4086e58e8efebcfd0226a431ccb994bb1a257d48288b74974",
+        "request": {
+          "model": "gpt-image-2",
+          "size": "auto",
+          "quality": "high",
+          "output_format": "png",
+          "n": 1,
+          "prompt": "图 1 是长卷的局部。保留原裁切边界、视角、画法、人物和分辨率。只修：只修同一条蓝色球池西边的软出口。画面左侧已经有一块接地的黄色软踏垫；把它正对的那一小段西侧蓝围沿彻底打开，黄垫向内接出连续软通道，球池西口两旁保留原蓝色软包。孩子从球池踩过黄垫直接到左侧蓝绿地面，中间没有蓝横边、栏杆、台阶或球堵住。保留球池正面的蓝挡边，其余池沿、黄双滑面、玩球和所有人仍在原位置。右侧 T10 黄缓冲垫前挡边保留，靠蹦床一侧露出安全的东向转出通道，并接到蓝绿地面。原蹦床、南侧软垫和其它设施禁止移位；按图 4 正式近景，不复制新设施。\n图 2 是八阶段全身原画，先上后下、每排从左向右按年龄递增。图 3 是后四阶段脸部。图 4 是 IC01 商场 3F 同层场馆和相关设备。"
+        },
+        "references": [
+          {
+            "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
+            "sha256": "ffeaeb56ac23044a4215e4bd5051750a8dc92fe4fcda7310b27f227e6f1fcf3d",
+            "stage": "toddler",
+            "description": "幼儿。圆脸、短肢和幼儿体态，参考 1～3 岁男童穿搭，黄色上衣、蓝色背带裤。",
+            "barefoot_height": 90,
+            "ordinary_height": 90,
+            "children_height": 90
+          },
+          {
+            "path": "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
+            "sha256": "dcde88b697d84917be4edba6b468674a89b66c72df9ed12a4070ec44ced4fb71",
+            "stage": "preschool",
+            "description": "学龄前。脸颊圆润，肩窄，身体比幼儿修长，参考 3～5 岁男童穿搭，穿橙色圆领卫衣。",
+            "barefoot_height": 110,
+            "ordinary_height": 110,
+            "children_height": 110
+          },
+          {
+            "path": "source/小乐的成长相册/小学低年级/背上新书包的小乐.png",
+            "sha256": "2a4b68567f4902ec473093a8b946600742633ce0808afbffe6bc61b74c604140",
+            "stage": "primary-lower",
+            "description": "小学低年级。童颜，躯干和腿比学龄前稍长，参考 4～6 岁男童穿搭，穿浅蓝夹克与深蓝裤。",
+            "barefoot_height": 125,
+            "ordinary_height": [
+              125,
+              130
+            ],
+            "children_height": 120
+          },
+          {
+            "path": "source/认识小乐/小乐全身正式原画.png",
+            "sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
+            "stage": "primary-upper",
+            "description": "小学高年级，11 岁。保留约 7～8 岁的童稚眉眼及 11 岁体态，参考 5～7 岁男童穿搭，穿蓝白运动上衣。",
+            "barefoot_height": 145,
+            "ordinary_height": [
+              145,
+              150
+            ],
+            "children_height": 140
+          },
+          {
+            "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
+            "sha256": "1a0aa907139c48563644d528ae66786c7ca85bdbe8cc6abf71fc376d6a4bf240",
+            "stage": "junior-high",
+            "description": "初中。肩颈和腿开始拉长，脸颊仍圆润。日常衣着参考 6～8 岁男童的童装审美。",
+            "barefoot_height": 160,
+            "ordinary_height": [
+              160,
+              165
+            ],
+            "children_height": 155
+          },
+          {
+            "path": "source/小乐的成长相册/高中/读高中的小乐.png",
+            "sha256": "a25a89e37c3ec50614c390c502d0953e27dac11b36b3f5d9e7c8349371081e26",
+            "stage": "senior-high",
+            "description": "高中。肩颈进一步长开，腿部修长，脸仍柔和。日常衣着参考 7～9 岁男童的童装审美。",
+            "barefoot_height": 170,
+            "ordinary_height": [
+              170,
+              175
+            ],
+            "children_height": 165
+          },
+          {
+            "path": "source/小乐的成长相册/大学/上大学的小乐.png",
+            "sha256": "53020e53551b52383af1275f2b1a76b580b6ac6acfd93b7c3502ba1a79d70284",
+            "stage": "university",
+            "description": "大学。成年身量，清秀童颜。日常衣着参考 7～10 岁男童的童装审美，使用成人尺码。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          },
+          {
+            "path": "source/小乐的成长相册/成年/长大后的小乐.png",
+            "sha256": "af1ef230fd0219dcc1e74292142677a1a54d72b7ff360ab41652af3d9ecd240a",
+            "stage": "adult",
+            "description": "成年。与大学阶段同高，肩颈骨架更成熟，眉眼柔和。沿用作者定稿的黄色积木图案 T 恤、撞色短裤和对应鞋袜，使用成人尺码，衣服上无鲸鱼图案。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          }
+        ],
+        "context_references": [
+          {
+            "file": "ic01-layout-and-scene.png",
+            "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
+            "sources": [
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
+              }
+            ]
+          },
+          {
+            "file": "ic01-play-equipment.png",
+            "purpose": "五款摇摇车、双道软滑梯、外围踏桩和 W38 防滑袜",
+            "sources": [
+              {
+                "label": "R10 小黄鸭",
+                "path": "source/摇摇车/摇呀摇的小鸭子/摇呀摇的小鸭子.png",
+                "sha256": "3e1ce15bbeece89ab5a3f62c1698479edeb742f07e39593cd61b8e67f1725e75"
+              },
+              {
+                "label": "R11 迷你火车",
+                "path": "source/摇摇车/宝宝的小火车/宝宝的小火车.png",
+                "sha256": "a0185744f1ae076e0ed03c713f5a9b58858a5807dd428c6743940c079f7c8473"
+              },
+              {
+                "label": "R01 经典小汽车",
+                "path": "source/摇摇车/汽车款生成记录/汽车摇摇车空座-03.png",
+                "sha256": "7ac4a7f0adc589398206f1be236be955c187012f5323f7094821772502140376"
+              },
+              {
+                "label": "R06 全龄红车",
+                "path": "source/摇摇车/全年龄段款/永远开不够的小红车.png",
+                "sha256": "bf7d7a7cb9f809f7a5d5d86d2cead65b5a244f6b24e3205d8d10697c3e95147b"
+              },
+              {
+                "label": "R07 全龄双座飞机",
+                "path": "source/摇摇车/全年龄段款/飞向童年的小飞机.png",
+                "sha256": "66b2faf064c0743283816fb21716d55d0735a815ab1ee80eac9d146562d82196"
+              },
+              {
+                "label": "T08 双道软滑梯",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
+              },
+              {
+                "label": "外围平衡踏桩",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
+              },
+              {
+                "label": "W38 宝蓝袜色与织纹",
+                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+              }
+            ]
+          }
+        ],
+        "face_crops": [
+          {
+            "file": "junior-high-face.png",
+            "box": [
+              274,
+              55,
+              705,
+              486
+            ],
+            "sha256": "9210affe0e6f1acd790ee6b28880409532ac1628d01f687cb8708c60bc080399"
+          },
+          {
+            "file": "senior-high-face.png",
+            "box": [
+              279,
+              34,
+              710,
+              465
+            ],
+            "sha256": "1744c8d835d42e3e26055523caf234e97bb3893bb134914c1441a7281e5382e5"
+          },
+          {
+            "file": "university-face.png",
+            "box": [
+              271,
+              28,
+              702,
+              458
+            ],
+            "sha256": "7810015acd37d9bd43620cd63cc0de4e1b41cc02f4bb8a8ef4539722a6a1c359"
+          },
+          {
+            "file": "adult-face.png",
+            "box": [
+              276,
+              25,
+              706,
+              455
+            ],
+            "sha256": "159f72aca0ed62315386c5f7eb323c580c2f6aaf251fd917e1d693bf54d84935"
+          }
+        ],
+        "uploads": [
+          {
+            "file": "existing-scene-crop.png",
+            "sha256": "c503535993c57f18e481fa769ec1b7e1138c1ef0ed171b3ce6788c461024f688"
+          },
+          {
+            "file": "eight-identity-portraits.png",
+            "sha256": "e50536d310442fb12c1257d0d1446ad32d75e5260d1916ce48fc161b27a63f53"
+          },
+          {
+            "file": "four-older-faces.png",
+            "sha256": "99e92e2556bf0037566bdce2107132b606f724d7c4128871d85a3d3d7b7af8b1"
+          },
+          {
+            "file": "ic01-and-rockers.png",
+            "sha256": "758e1aa6dec523c3e97c4821cf20373e626541044ef876239243d2845ff2a80b"
+          }
+        ],
+        "refinement": {
+          "region": [
+            1300,
+            445,
+            1900,
+            575
+          ],
+          "source": "已审长卷原件.png",
+          "sha256": "cc014c26128e6e7bf667c7df2ecf31795707ee84a4e66eab63072908a3ce0e46"
+        }
+      },
+      "receipt": {
+        "reviewed_plan_sha256": "8e53362945f6274c0645d3e616e9314b31a75d213a9fb0d672d38345368ef69e",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "model": "gpt-image-2",
+        "requested_complexity": null,
+        "status": "returned",
+        "width": 2170,
+        "height": 725,
+        "aspect_ratio": 2.993,
+        "output": "局部回图.png",
+        "output_sha256": "3930a8adf08390a8803ba5a49fecd971aac3f5dbd20942172fd36750f9eb24be"
+      }
+    },
+    {
+      "name": "闸后换鞋",
+      "request_plan": {
+        "title": "在童年的乐园里相遇",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "program_sha256": "d595dbd4d037ee32c3e46bd4b7eb70fabb64f77c0300f9f49879895044c74dff",
+        "adapter_sha256": "48439741792f5be4086e58e8efebcfd0226a431ccb994bb1a257d48288b74974",
+        "request": {
+          "model": "gpt-image-2",
+          "size": "auto",
+          "quality": "high",
+          "output_format": "png",
+          "n": 1,
+          "prompt": "图 1 是长卷的局部。保留原裁切边界、视角、画法、人物和分辨率。只修：保留图 1 三台机身形成的两条正对商场公共走廊的检票通道，以及玻璃在门口的开口。只把左右现在和闸机并排的小鞋柜往北退到闸机后方已经铺软垫的换鞋区，两柜各贴侧壁，柜口沿左右方向朝闸后换鞋区。闸机前和两条通过线的两侧都不再摆柜；先穿过闸机后才可折向鞋柜，柜子不挡里面红色平衡木、地面通行和人物。柜子外沿和玻璃原本的位置一致，鞋柜不要进入走廊。保留三台已成立的闸机和邻近的柜台、玻璃、蓝绿地面、人物及红色平衡木。\n图 2 是八阶段全身原画，先上后下、每排从左向右按年龄递增。图 3 是后四阶段脸部。图 4 是 IC01 商场 3F 同层场馆和相关设备。"
+        },
+        "references": [
+          {
+            "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
+            "sha256": "ffeaeb56ac23044a4215e4bd5051750a8dc92fe4fcda7310b27f227e6f1fcf3d",
+            "stage": "toddler",
+            "description": "幼儿。圆脸、短肢和幼儿体态，参考 1～3 岁男童穿搭，黄色上衣、蓝色背带裤。",
+            "barefoot_height": 90,
+            "ordinary_height": 90,
+            "children_height": 90
+          },
+          {
+            "path": "source/小乐的成长相册/学龄前/上幼儿园的小乐.png",
+            "sha256": "dcde88b697d84917be4edba6b468674a89b66c72df9ed12a4070ec44ced4fb71",
+            "stage": "preschool",
+            "description": "学龄前。脸颊圆润，肩窄，身体比幼儿修长，参考 3～5 岁男童穿搭，穿橙色圆领卫衣。",
+            "barefoot_height": 110,
+            "ordinary_height": 110,
+            "children_height": 110
+          },
+          {
+            "path": "source/小乐的成长相册/小学低年级/背上新书包的小乐.png",
+            "sha256": "2a4b68567f4902ec473093a8b946600742633ce0808afbffe6bc61b74c604140",
+            "stage": "primary-lower",
+            "description": "小学低年级。童颜，躯干和腿比学龄前稍长，参考 4～6 岁男童穿搭，穿浅蓝夹克与深蓝裤。",
+            "barefoot_height": 125,
+            "ordinary_height": [
+              125,
+              130
+            ],
+            "children_height": 120
+          },
+          {
+            "path": "source/认识小乐/小乐全身正式原画.png",
+            "sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
+            "stage": "primary-upper",
+            "description": "小学高年级，11 岁。保留约 7～8 岁的童稚眉眼及 11 岁体态，参考 5～7 岁男童穿搭，穿蓝白运动上衣。",
+            "barefoot_height": 145,
+            "ordinary_height": [
+              145,
+              150
+            ],
+            "children_height": 140
+          },
+          {
+            "path": "source/小乐的成长相册/初中/升上初中的小乐.png",
+            "sha256": "1a0aa907139c48563644d528ae66786c7ca85bdbe8cc6abf71fc376d6a4bf240",
+            "stage": "junior-high",
+            "description": "初中。肩颈和腿开始拉长，脸颊仍圆润。日常衣着参考 6～8 岁男童的童装审美。",
+            "barefoot_height": 160,
+            "ordinary_height": [
+              160,
+              165
+            ],
+            "children_height": 155
+          },
+          {
+            "path": "source/小乐的成长相册/高中/读高中的小乐.png",
+            "sha256": "a25a89e37c3ec50614c390c502d0953e27dac11b36b3f5d9e7c8349371081e26",
+            "stage": "senior-high",
+            "description": "高中。肩颈进一步长开，腿部修长，脸仍柔和。日常衣着参考 7～9 岁男童的童装审美。",
+            "barefoot_height": 170,
+            "ordinary_height": [
+              170,
+              175
+            ],
+            "children_height": 165
+          },
+          {
+            "path": "source/小乐的成长相册/大学/上大学的小乐.png",
+            "sha256": "53020e53551b52383af1275f2b1a76b580b6ac6acfd93b7c3502ba1a79d70284",
+            "stage": "university",
+            "description": "大学。成年身量，清秀童颜。日常衣着参考 7～10 岁男童的童装审美，使用成人尺码。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          },
+          {
+            "path": "source/小乐的成长相册/成年/长大后的小乐.png",
+            "sha256": "af1ef230fd0219dcc1e74292142677a1a54d72b7ff360ab41652af3d9ecd240a",
+            "stage": "adult",
+            "description": "成年。与大学阶段同高，肩颈骨架更成熟，眉眼柔和。沿用作者定稿的黄色积木图案 T 恤、撞色短裤和对应鞋袜，使用成人尺码，衣服上无鲸鱼图案。",
+            "barefoot_height": 175,
+            "ordinary_height": 175,
+            "children_height": 175
+          }
+        ],
+        "context_references": [
+          {
+            "file": "ic01-layout-and-scene.png",
+            "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
+            "sources": [
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
+              },
+              {
+                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
+              }
+            ]
+          },
+          {
+            "file": "ic01-play-equipment.png",
+            "purpose": "五款摇摇车、双道软滑梯、外围踏桩和 W38 防滑袜",
+            "sources": [
+              {
+                "label": "R10 小黄鸭",
+                "path": "source/摇摇车/摇呀摇的小鸭子/摇呀摇的小鸭子.png",
+                "sha256": "3e1ce15bbeece89ab5a3f62c1698479edeb742f07e39593cd61b8e67f1725e75"
+              },
+              {
+                "label": "R11 迷你火车",
+                "path": "source/摇摇车/宝宝的小火车/宝宝的小火车.png",
+                "sha256": "a0185744f1ae076e0ed03c713f5a9b58858a5807dd428c6743940c079f7c8473"
+              },
+              {
+                "label": "R01 经典小汽车",
+                "path": "source/摇摇车/汽车款生成记录/汽车摇摇车空座-03.png",
+                "sha256": "7ac4a7f0adc589398206f1be236be955c187012f5323f7094821772502140376"
+              },
+              {
+                "label": "R06 全龄红车",
+                "path": "source/摇摇车/全年龄段款/永远开不够的小红车.png",
+                "sha256": "bf7d7a7cb9f809f7a5d5d86d2cead65b5a244f6b24e3205d8d10697c3e95147b"
+              },
+              {
+                "label": "R07 全龄双座飞机",
+                "path": "source/摇摇车/全年龄段款/飞向童年的小飞机.png",
+                "sha256": "66b2faf064c0743283816fb21716d55d0735a815ab1ee80eac9d146562d82196"
+              },
+              {
+                "label": "T08 双道软滑梯",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
+              },
+              {
+                "label": "外围平衡踏桩",
+                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
+              },
+              {
+                "label": "W38 宝蓝袜色与织纹",
+                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
+              }
+            ]
+          }
+        ],
+        "face_crops": [
+          {
+            "file": "junior-high-face.png",
+            "box": [
+              274,
+              55,
+              705,
+              486
+            ],
+            "sha256": "9210affe0e6f1acd790ee6b28880409532ac1628d01f687cb8708c60bc080399"
+          },
+          {
+            "file": "senior-high-face.png",
+            "box": [
+              279,
+              34,
+              710,
+              465
+            ],
+            "sha256": "1744c8d835d42e3e26055523caf234e97bb3893bb134914c1441a7281e5382e5"
+          },
+          {
+            "file": "university-face.png",
+            "box": [
+              271,
+              28,
+              702,
+              458
+            ],
+            "sha256": "7810015acd37d9bd43620cd63cc0de4e1b41cc02f4bb8a8ef4539722a6a1c359"
+          },
+          {
+            "file": "adult-face.png",
+            "box": [
+              276,
+              25,
+              706,
+              455
+            ],
+            "sha256": "159f72aca0ed62315386c5f7eb323c580c2f6aaf251fd917e1d693bf54d84935"
+          }
+        ],
+        "uploads": [
+          {
+            "file": "existing-scene-crop.png",
+            "sha256": "35974d426bf864a41ca874791ef6d0a265c5633b3ac19a9373e73b1427d91bbc"
+          },
+          {
+            "file": "eight-identity-portraits.png",
+            "sha256": "e50536d310442fb12c1257d0d1446ad32d75e5260d1916ce48fc161b27a63f53"
+          },
+          {
+            "file": "four-older-faces.png",
+            "sha256": "99e92e2556bf0037566bdce2107132b606f724d7c4128871d85a3d3d7b7af8b1"
+          },
+          {
+            "file": "ic01-and-rockers.png",
+            "sha256": "758e1aa6dec523c3e97c4821cf20373e626541044ef876239243d2845ff2a80b"
+          }
+        ],
+        "refinement": {
+          "region": [
+            771,
+            503,
+            1171,
+            802
+          ],
+          "source": "已审长卷原件.png",
+          "sha256": "cc014c26128e6e7bf667c7df2ecf31795707ee84a4e66eab63072908a3ce0e46"
+        }
+      },
+      "receipt": {
+        "reviewed_plan_sha256": "6bbf3cd41315f772a5585f6d4a592590aeb7a752170bd5a3eed536d1fbeb63f2",
+        "provider": "kimiarena",
+        "endpoint": "/images/edits",
+        "model": "gpt-image-2",
+        "requested_complexity": null,
+        "status": "returned",
+        "width": 1451,
+        "height": 1084,
+        "aspect_ratio": 1.339,
+        "output": "局部回图.png",
+        "output_sha256": "52e28d9b537c1212cf07e23688f849a5c8fb5bfd93bd6e7792424dac19152a10",
+        "composite_sha256": "5288d82a6ee4bc424a34787b8416ac3a7409faaf9d792cac666b8759d686f30f"
+      }
+    }
+  ],
+  "postproduction": {
+    "native_width": 1961,
+    "native_height": 802,
+    "final_sha256": "80e045bf105222234f6689bc8cc4dc49d066cf5398b1f6f0f8a1e7e6a7fa8b99",
+    "initial_native_sha256": "ac1a7b98fb25c0542ebaee257945ba33b1f6bf649fda9bbf8a357c8832a195db",
+    "first_composite_sha256": "cc014c26128e6e7bf667c7df2ecf31795707ee84a4e66eab63072908a3ce0e46",
+    "cuff_recolor_bounds": [
+      1433,
+      408,
+      1470,
+      423
+    ],
+    "second_round": [
+      {
+        "name": "低龄角点位",
+        "plan_sha256": "61b262e2760a3787494018803ad703fe7825388833fe1bcafa6ddfec4b712e79",
+        "source_sha256": "cc014c26128e6e7bf667c7df2ecf31795707ee84a4e66eab63072908a3ce0e46",
+        "native_response_sha256": "26efaea9c98b20af4ef53d529dd88b383d2048dc88c8dae2f6b6ce56bafa5991",
+        "region": [
+          303,
+          424,
+          774,
+          769
+        ],
+        "content_crop_of_native_response": null
+      },
+      {
+        "name": "闸后换鞋",
+        "plan_sha256": "6bbf3cd41315f772a5585f6d4a592590aeb7a752170bd5a3eed536d1fbeb63f2",
+        "source_sha256": "cc014c26128e6e7bf667c7df2ecf31795707ee84a4e66eab63072908a3ce0e46",
+        "native_response_sha256": "52e28d9b537c1212cf07e23688f849a5c8fb5bfd93bd6e7792424dac19152a10",
+        "region": [
+          771,
+          503,
+          1171,
+          802
+        ],
+        "content_crop_of_native_response": null
+      },
+      {
+        "name": "滑道出口",
+        "plan_sha256": "8e53362945f6274c0645d3e616e9314b31a75d213a9fb0d672d38345368ef69e",
+        "source_sha256": "cc014c26128e6e7bf667c7df2ecf31795707ee84a4e66eab63072908a3ce0e46",
+        "native_response_sha256": "3930a8adf08390a8803ba5a49fecd971aac3f5dbd20942172fd36750f9eb24be",
+        "region": [
+          1300,
+          445,
+          1900,
+          575
+        ],
+        "content_crop_of_native_response": [
+          0,
+          128,
+          2170,
+          597
+        ]
+      }
+    ],
+    "total_changed_bounds": [
+      5,
+      141,
+      1957,
+      799
+    ],
+    "seam_retouch": {
+      "ride_edge": [
+        304,
+        676,
+        335,
+        732
+      ],
+      "partition_floor": [
+        735,
+        433,
+        773,
+        734
+      ],
+      "reference": "采用同版局修的原始回图边缘及拼合底图中的原柜台与地砖，去除低龄车回贴留下的旧底座轮廓及两层隔挡线。"
+    },
+    "first_round": {
+      "source_sha256": "ac1a7b98fb25c0542ebaee257945ba33b1f6bf649fda9bbf8a357c8832a195db",
+      "regions": [
+        {
+          "name": "双路闸机",
+          "box": [
+            768,
+            555,
+            1180,
+            802
+          ],
+          "composite_sha256": "35eee5b4679c6abaf06b9dfd4738bf0aa536c09e21cfe3f36ddbb704700ea85c"
+        },
+        {
+          "name": "电玩车位",
+          "box": [
+            0,
+            220,
+            770,
+            781
+          ],
+          "composite_sha256": "dc1df59142b2e92ee446ccee5fd2b513491e3593dcfbfa3d9cb02edf185eed08"
+        },
+        {
+          "name": "滑道与网桥",
+          "box": [
+            1120,
+            135,
+            1961,
+            773
+          ],
+          "composite_sha256": "ea8eb6d04addbe388c0ccd2c5d65ce71ba2c887ecbe20c2556f0905604caaa28"
+        }
+      ],
+      "gate_edge_mask": {
+        "vertices_within_crop": [
+          [
+            8,
+            26
+          ],
+          [
+            353,
+            20
+          ],
+          [
+            395,
+            140
+          ],
+          [
+            395,
+            244
+          ],
+          [
+            8,
+            244
+          ]
+        ],
+        "feather_radius": 5
+      }
+    }
+  }
+}

@@ -174,6 +174,15 @@
       "note": "P0-6 原生 1671 × 941，沿同版整体转视角。"
     },
     {
+      "id": "AGE-IC01-PANORAMA",
+      "path": "小乐的过去和未来/在童年的乐园里相遇.png",
+      "bytes": 2855927,
+      "sha256": "80e045bf105222234f6689bc8cc4dc49d066cf5398b1f6f0f8a1e7e6a7fa8b99",
+      "status": "P0-5 绘本故事插画",
+      "source": "source/小乐的成长相册/在童年的乐园里相遇/制作与双审.md",
+      "note": "八阶段同框，原生画布 1961 × 802。正式画页位于《小乐的过去和未来》章末。"
+    },
+    {
       "id": "AGE-KG01-BLOCK-STORY",
       "age_stages": [
         "preschool"
