@@ -1,4 +1,4 @@
-"""小鲸童蹦床场景：比例参考与连续弹跳动作示意。
+"""小乐蹦床场景：比例参考与连续弹跳动作示意。
 
 只使用 Pillow。输出：
   trampoline-scale-reference.png  正面比例与部件参考（cm）
@@ -272,10 +272,6 @@ def draw_child(pen, P, t, standing=False):
     line(pen, P, [(0, hip + 2 + hem_off), (0, torso_top)], fill=PALETTE["jacket_white"], width=2)
     line(pen, P, [(-15, hip + 2 + hem_off), (15, hip + 2 + hem_off)],
          fill=PALETTE["frame_dark"], width=2)
-    # 鲸鱼胸章
-    ellipse(pen, P, 8, hip + 24, 4.5, 3, fill=PALETTE["jacket_white"])
-    ellipse(pen, P, 7, hip + 24, 3, 2.2, fill=PALETTE["jacket"])
-    line(pen, P, [(11, hip + 26), (13, hip + 28)], fill=PALETTE["jacket_white"], width=2)
     # 脖子与头
     rounded(pen, P, -5, 5, torso_top, torso_top + 5, radius=2, fill=PALETTE["skin"])
     ellipse(pen, P, 0, head_c, 14, 14, fill=PALETTE["skin"])
@@ -365,7 +361,7 @@ def make_phases():
     cols, rows = 3, 2
     sheet = Image.new("RGB", (cols * cell_w + 20, rows * (cell_h + 30) + 50), "#F3EADF")
     pen = ImageDraw.Draw(sheet)
-    pen.text((20, 12), "小鲸童玩蹦床 · 连续弹跳关键相位（示意）", fill=PALETTE["ink"], font=font(26))
+    pen.text((20, 12), "小乐玩蹦床 · 连续弹跳关键相位（示意）", fill=PALETTE["ink"], font=font(26))
     for i, (t, name) in enumerate(zip(key_times, key_names)):
         col, row = i % cols, i // cols
         img = scene_frame(t, (cell_w - 20, cell_h - 20), labels=False)
@@ -398,7 +394,7 @@ def draw_scale():
     image = Image.alpha_composite(image, overlay)
     pen = ImageDraw.Draw(image)
     draw_poles(pen, P)
-    pen.text((30, 20), "小鲸童圆形蹦床 · 比例与部件参考（示意，单位 cm）", fill=PALETTE["ink"], font=font(30))
+    pen.text((30, 20), "小乐圆形蹦床 · 比例与部件参考（示意，单位 cm）", fill=PALETTE["ink"], font=font(30))
     pen.text((30, 62), "5 ft 圆形童用蹦床；人物 140 cm；围网取标准上限 180 cm，包住 35 cm 弹跳的头顶（约 218 cm）。",
              fill=PALETTE["sub"], font=font(18))
 
@@ -417,7 +413,7 @@ def draw_scale():
     dim(-100, 0, MAT_RIM, "跳布面高 45")
     dim(-126, MAT_RIM, NET_TOP, "围网高 180")
     dim(-152, 0, NET_TOP, "总高 225")
-    dim(100, MAT_RIM, MAT_RIM + CHILD_HEIGHT, "小鲸童 140", side=1)
+    dim(100, MAT_RIM, MAT_RIM + CHILD_HEIGHT, "小乐 140", side=1)
     # 直径尺寸线
     a = P(-FRAME_RADIUS, -12)
     b = P(FRAME_RADIUS, -12)

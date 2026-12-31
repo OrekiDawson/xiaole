@@ -1,4 +1,4 @@
-"""小鲸童玩滑板车：前双轮后单轮三轮脚蹬滑板车的比例与运动相位参考。
+"""小乐玩滑板车：前双轮后单轮三轮脚蹬滑板车的比例与运动相位参考。
 
 Pillow 生成：
   kick-scooter-scale-reference.png  侧视比例、部件与尺寸
@@ -281,16 +281,9 @@ def draw_child(pen, P, t, scale):
                  P(torso_top[0] + 13, torso_top[1] - 12),
                  P(torso_top[0] - 13, torso_top[1] - 12)],
                 fill=PALETTE["jacket_white"], outline=PALETTE["jacket_white"])
-    # 拉链与胸章
+    # 拉链
     pen.line([P(torso_bottom[0], torso_bottom[1]), P(torso_top[0], torso_top[1])],
              fill=PALETTE["jacket_white"], width=2)
-    bx = torso_bottom[0] + 7.5
-    by = torso_bottom[1] + 24
-    pen.ellipse([P(bx - 4, by + 2.5)[0], P(bx - 4, by + 2.5)[1],
-                 P(bx + 4, by - 2.5)[0], P(bx + 4, by - 2.5)[1]], fill="#F3EFE7")
-    pen.ellipse([P(bx - 2.5, by + 1.8)[0], P(bx - 2.5, by + 1.8)[1],
-                 P(bx + 2.2, by - 1.8)[0], P(bx + 2.2, by - 1.8)[1]], fill=PALETTE["jacket"])
-
     # 手臂：手指向车把握点，肘部略弯；先画远侧后画近侧会增加厚度，这里画一条清晰主臂。
     target = (HANDLE[0] - 1.5, HANDLE[1] + 1.0)
     elbow = ik(shoulder, target, ARM, -1)
@@ -317,16 +310,13 @@ def draw_child(pen, P, t, scale):
                   P(hx + 15, hy - 15)[0], P(hx + 15, hy - 15)[1]], 190, 350, fill=PALETTE["hair"])
     pen.polygon([P(hx + 2, hy + 13), P(hx + 13, hy + 9), P(hx + 12, hy + 4), P(hx + 4, hy + 7)],
                 fill=PALETTE["hair"])
-    # 头盔：蓝色半球 + 白条 + 鲸鱼贴纸；保留脸和刘海。
+    # 头盔：蓝色半球和白色条纹；保留脸和刘海。
     pen.pieslice([P(hx - 16, hy + 17)[0], P(hx - 16, hy + 17)[1],
                   P(hx + 16, hy - 17)[0], P(hx + 16, hy - 17)[1]], 180, 360,
                  fill=PALETTE["helmet"], outline=PALETTE["frame_dark"], width=2)
     pen.arc([P(hx - 16, hy + 17)[0], P(hx - 16, hy + 17)[1],
              P(hx + 16, hy - 17)[0], P(hx + 16, hy - 17)[1]], 200, 340,
             fill=PALETTE["jacket_white"], width=3)
-    # 头盔鲸鱼小标
-    pen.ellipse([P(hx + 3, hy + 14)[0], P(hx + 3, hy + 14)[1],
-                 P(hx + 9, hy + 11)[0], P(hx + 9, hy + 11)[1]], fill="#F3EFE7")
     # 下巴带
     pen.line([P(hx - 10, hy + 2), P(hx - 5, hy - 12), P(hx + 2, hy - 14)], fill=PALETTE["frame_dark"], width=2)
     # 五官（侧脸）。
@@ -380,7 +370,6 @@ def draw_standing_child(pen, P, scale):
                 outline=PALETTE["jacket"])
     pen.polygon([P(-14, 108), P(16, 108), P(14, 96), P(-12, 96)], fill=PALETTE["jacket_white"])
     pen.line([P(0, 74), P(1, 108)], fill=PALETTE["jacket_white"], width=2)
-    pen.ellipse([P(4, 100)[0], P(4, 100)[1], P(11, 94)[0], P(11, 94)[1]], fill="#F3EFE7")
     # 手臂自然下垂
     for side in (-1, 1):
         sh = (side * 15, 102)
@@ -405,8 +394,6 @@ def draw_standing_child(pen, P, scale):
     pen.arc([P(hx - 16, hy + 17)[0], P(hx - 16, hy + 17)[1],
              P(hx + 16, hy - 17)[0], P(hx + 16, hy - 17)[1]], 200, 340,
             fill=PALETTE["jacket_white"], width=3)
-    pen.ellipse([P(hx + 3, hy + 14)[0], P(hx + 3, hy + 14)[1],
-                 P(hx + 9, hy + 11)[0], P(hx + 9, hy + 11)[1]], fill="#F3EFE7")
     pen.line([P(hx - 10, hy + 2), P(hx - 5, hy - 12), P(hx + 2, hy - 14)],
              fill=PALETTE["frame_dark"], width=2)
     ex, ey = hx + 7.5, hy + 1.0
@@ -431,7 +418,7 @@ def make_phases():
     cols, rows = 3, 2
     sheet = Image.new("RGB", (cols * cell_w + 20, rows * (cell_h + 34) + 54), "#F3EADF")
     pen = ImageDraw.Draw(sheet)
-    pen.text((20, 12), "小鲸童玩滑板车 · 蹬地—收脚—滑行—减速—停车六相位（示意）",
+    pen.text((20, 12), "小乐玩滑板车 · 蹬地—收脚—滑行—减速—停车六相位（示意）",
              fill=PALETTE["ink"], font=font(25))
     for i, (t, name) in enumerate(PHASES):
         col, row = i % cols, i // cols
@@ -472,7 +459,7 @@ def make_scale():
         pen.text((min(a[0], b[0]) + offset[0], min(a[1], b[1]) + offset[1] - 4),
                  label, fill=PALETTE["ink"], font=font(17))
 
-    pen.text((30, 22), "小鲸童三轮脚蹬滑板车 · 比例与部件参考（示意，单位 cm）",
+    pen.text((30, 22), "小乐三轮脚蹬滑板车 · 比例与部件参考（示意，单位 cm）",
              fill=PALETTE["ink"], font=font(30))
     pen.text((30, 64), "前双轮、后单轮；左为空车，右为 140 cm 站姿角色；蓝白/青绿、鲸鱼图案与柔光轮；示意不是最终美术。",
              fill=PALETTE["sub"], font=font(18))
@@ -487,7 +474,7 @@ def make_scale():
     pen.text((P(38, 0)[0] + 10, P(38, 0)[1] - 40),
              "车把宽 30", fill=PALETTE["ink"], font=font(17))
     # 角色高度
-    dim(115, 0, 115, CHILD_HEIGHT, "小鲸童 140", (10, 0))
+    dim(115, 0, 115, CHILD_HEIGHT, "小乐 140", (10, 0))
     # 标签
     labels = [
         ("前双轮（侧视重叠）", (36, 6), (58, 128)),

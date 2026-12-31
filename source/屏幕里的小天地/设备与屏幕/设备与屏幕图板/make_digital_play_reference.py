@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成小鲸童数字娱乐基准示意 PNG（非定稿美术）。
+"""生成小乐数字娱乐基准示意 PNG（非定稿美术）。
 
 运行：python3 make_digital_play_reference.py
 默认使用 NotoSansCJK-Regular.ttc 的简体中文字面（索引 2）；
@@ -392,7 +392,7 @@ def make_device_scale() -> Path:
     W, H = 1800, 1250
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    text(d, (70, 30), "小鲸童数字娱乐设备尺度示意", size=54, bold=True)
+    text(d, (70, 30), "小乐数字娱乐设备尺度示意", size=54, bold=True)
     text(d, (72, 90), "140 cm 角色｜同一尺度（1 cm = 7 px）｜基准示意，非定稿美术、非角色设计",
          size=26, fill=MUTED)
 
@@ -405,7 +405,7 @@ def make_device_scale() -> Path:
         d.line([(76, y), (92, y)], fill=MUTED, width=2)
         text(d, (70, y), str(cm), size=19, fill=MUTED, anchor="rm")
     draw_standing_child(d, 200, ground_y, px_per_cm=scale)
-    text(d, (272, 900), "小鲸童 140 cm", size=23, fill=INK)
+    text(d, (272, 900), "小乐 140 cm", size=23, fill=INK)
     text(d, (272, 930), "身高标尺（比例示意，非角色设计）", size=18, fill=MUTED)
 
     # 显示器 24 英寸：53 × 30 cm
@@ -577,7 +577,7 @@ def make_setup_reference() -> Path:
     W, H = 1800, 1250
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    text(d, (50, 34), "小鲸童数字娱乐布置尺度示意（侧视）", size=50, bold=True)
+    text(d, (50, 34), "小乐数字娱乐布置尺度示意（侧视）", size=50, bold=True)
     text(d, (52, 98), "单位：cm｜基准示意，非最终构图、非定稿美术；人物为简化比例示意",
          size=25, fill=MUTED)
 
@@ -775,7 +775,7 @@ def make_screen_ui_sheet() -> Path:
     W, H = 1800, 1250
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    text(d, (50, 34), "小鲸童数字娱乐｜原创屏幕界面方向示意", size=50, bold=True)
+    text(d, (50, 34), "小乐数字娱乐｜原创屏幕界面方向示意", size=50, bold=True)
     text(d, (52, 98), "仅作屏幕内容与色彩参考，非最终画风、非可发布素材；不使用真实游戏画面、角色、UI 或品牌",
          size=25, fill=MUTED)
 

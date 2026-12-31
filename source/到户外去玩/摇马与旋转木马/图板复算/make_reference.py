@@ -18,7 +18,7 @@ def font(n):
 
 W, H = 1280, 810
 img = Image.new("RGB", (W, H), C["paper"]); d = ImageDraw.Draw(img)
-d.text((30, 18), "小鲸童 · 摇马与旋转木马 结构/比例示意（非定稿美术）", fill=C["ink"], font=font(30))
+d.text((30, 18), "小乐 · 摇马与旋转木马 结构/比例示意（非定稿美术）", fill=C["ink"], font=font(30))
 d.text((30, 60), "左：摇马 rocking-horse（人力重心摇摆）；右：旋转木马 carousel（平台旋转 + 立杆/木马上下）。二者都不是投币摇摇车。", fill=C["sub"], font=font(17))
 
 # 左：摇马，比例 2.2 px/cm，地面 y=640，原点 x=330
