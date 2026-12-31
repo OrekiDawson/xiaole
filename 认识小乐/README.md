@@ -6,7 +6,7 @@
 
 ## 抱着书的小乐
 
-<p align="center"><a href="抱着书的小乐.png"><img src="抱着书的小乐.png" width="430" alt="穿蓝白外套的小乐抱着一本书"></a></p>
+<p align="center"><a href="../source/认识小乐/小乐全身正式原画.png"><img src="../source/认识小乐/小乐全身正式原画.png" width="430" alt="穿蓝白外套的小乐抱着一本书"></a></p>
 
 小乐十一岁，站直了有一米四五。他喜欢把没看完的书带在身边，等有空坐下来，就从上回那一页接着读。
 

@@ -6,8 +6,8 @@ from PIL import Image, ImageDraw, ImageFilter, PngImagePlugin
 
 SOURCE = Path(__file__).resolve().parent
 ROOT = SOURCE.parents[2]
-ART = ROOT / '小乐的一天'
-WARDROBE = ROOT / 'source' / '衣柜' / '天蓝格纹睡衣'
+ART = ROOT / '小乐的日常生活'
+WARDROBE = ROOT / 'source' / '小乐的衣柜' / '天蓝格纹睡衣'
 
 
 def local_overlay(original, revision, patches, feather=2):
@@ -156,7 +156,7 @@ def export(name, directory, image, original=None):
 
 def start():
     if not ART.is_dir() or not WARDROBE.is_dir():
-        raise FileNotFoundError('工作树需要检出童年生活和衣柜目录')
+        raise FileNotFoundError('工作树需要检出小乐的日常生活和小乐的衣柜目录')
     export('天蓝格纹睡衣平铺-01', WARDROBE, None, SOURCE / 'flat.png')
     original = Image.open(SOURCE / 'fit.png')
     fit = local_overlay(original, Image.open(SOURCE / 'fit-r2.png'), [
