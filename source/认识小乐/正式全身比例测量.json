@@ -4,8 +4,8 @@
   "source_path": "source/认识小乐/小乐全身正式原画.png",
   "source_sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9",
   "reference_path": "source/认识小乐/小乐全身比例标注.png",
-  "reference_sha256": "d29cc4f83b07a8986538d7fd5bb844fd7e046c3261b6b5c1fecc5657a9869f5b",
-  "reference_bytes": 5013204,
+  "reference_sha256": "82be70fac8e7ac952b20d2d11f2d2c5acd24ebaef4e9dce7284a9061cb247e62",
+  "reference_bytes": 5013049,
   "reference_size": [
     1664,
     2796
@@ -20,7 +20,13 @@
     "projected_total_height_px": 2170,
     "head_to_body_ratio": 5.1059,
     "head_to_body_ratio_text": "约5.1头身（5.11）",
-    "landmark_uncertainty_px": "±5 px (visual landmark read on 1664×2496 original)"
+    "landmark_uncertainty_px": "±5 px (visual landmark read on 1664×2496 original)",
+    "intermediate_ticks_y_px": {
+      "2_head_units": 1070,
+      "3_head_units": 1495,
+      "4_head_units": 1920,
+      "5_head_units": 2345
+    }
   },
   "fixed_character_settings": {
     "barefoot_height_cm": 145,
