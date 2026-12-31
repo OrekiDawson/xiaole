@@ -2379,6 +2379,17 @@
     },
     {
       "id": "CH-PROP-ARK-55-03",
+      "current_static_display": {
+        "path": "source/毛绒玩具/抱鲸鱼原画与动作/小乐抱毛绒鲸鱼-首页素面.png",
+        "sha256": "f97b491caa0aa439b1082df83c45cf994bcbcffa44aa75ff10f7a48acfa93146",
+        "bytes": 4861482,
+        "dimensions": [
+          1664,
+          2496
+        ],
+        "status": "台式机已实看，待独立复审",
+        "record_file": "source/毛绒玩具/抱鲸首页衣服精修/README.md"
+      },
       "path": "小乐的玩具箱/毛绒玩具/抱着我的小鲸鱼.png",
       "bytes": 5476634,
       "sha256": "827b3f0936769278b99e503b782d2d51dca849721e10ec3c1f0751032b69088f",
