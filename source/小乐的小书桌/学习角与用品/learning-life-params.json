@@ -159,19 +159,6 @@
     "preview_frame_rate_min": 20,
     "notes": "设计建议，不是最终绑定参数；每个动作有自然进入、持续、完成与回待机；手、笔、纸、书页、屏幕和桌面物品不穿模"
   },
-  "live2d": {
-    "master_px": [1664, 2496],
-    "safe_top_percent": 8,
-    "safe_bottom_percent": 12,
-    "portrait_priority": ["study-homework", "study-reading", "study-math", "study-science-magnifier", "study-music-score", "digital-study-tablet", "digital-study-stylus"],
-    "wide_scene_recomposition": ["school-classroom", "school-blackboard", "school-pe", "school-exercises"],
-    "layers": ["background", "floor-shadow", "desk-chair", "lamp", "book-paper-or-tablet", "screen-content", "hair-ahoge", "face-expression", "torso", "arms", "hands-fingers", "pencil-or-stylus", "clothing-badge", "legs-shoes", "cat", "local-light"],
-    "notes": "手机竖屏优先；脸、双手、书/平板/纸与台灯可读；宽场景另做竖幅重构图，其他同学只作背景；触发与参数名以宿主实际支持为准，不虚构接口"
-  },
-  "pixel": {
-    "frames": [6, 12],
-    "notes": "先有 Live2D 美术与动作再做像素；保留黑短发、呆毛、蓝白服、袜鞋与学习道具轮廓；第一代像素 v1.0.0 保留，不另做像素人设"
-  },
   "naming": {
     "baseline_dir": "assets/design/baselines/learning-life/",
     "props_dir": "assets/design/props/learning-life/<prop>/",
@@ -196,6 +183,6 @@
     "不固定具体学校、年级及教材版本；真实教材、学校、品牌、APP、歌曲与乐谱不可复制",
     "电脑/学习桌变体以 FURNITURE-STYLE 维护者登记为准；主分支未合入前使用该登记分支的尺寸",
     "所有尺寸、动作节奏和屏幕内容为绘本示意值；正式制作以用户确认的适龄内容、角色基准和宿主实际能力为准",
-    "本规范不含正式原画、分层、动作、Live2D 模型、像素、正式客户端验收"
+    "参数记录学龄、家具和活动的场景参考，正式画面以实际原画为准"
   ]
 }

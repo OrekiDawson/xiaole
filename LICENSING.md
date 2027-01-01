@@ -1,6 +1,6 @@
 # 小乐（Xiaole）原创内容许可
 
-除另有明确说明外，本项目有权授权的原创角色美术、立绘、像素素材、Live2D 美术及模型资产、绘本、故事、动画、角色设定和美术文档，采用 Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）。
+除另有明确说明外，本项目有权授权的原创角色美术、立绘、绘本、故事、动画、角色设定和美术文档，采用 Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）。
 
 完整法律文本：https://creativecommons.org/licenses/by-sa/4.0/legalcode
 中文许可摘要：https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans
@@ -9,7 +9,7 @@
 
 原创软件代码、工具脚本及测试程序另见 LICENSE-CODE。
 
-私人参考照片、未获授权的第三方素材、品牌标识及商标权不纳入本许可。第三方程序、字体、SDK、工具及 DSH Go 源码摘录继续遵循原有许可。已有明确私有测试限制的 Live2D 包仍遵循包内许可，不因本文件而扩大授权。
+私人参考照片、未获授权的第三方素材、品牌标识及商标权不纳入本许可。第三方程序、字体、SDK、工具继续遵循原有许可。
 
 ## 同人创作
 

@@ -831,49 +831,6 @@
     "preview_frame_rate_min": 20,
     "notes": "这是动作设计建议，不是最终绑定参数；每个场景需有自然进入、循环和回待机，循环首尾手/设备/屏幕状态一致"
   },
-  "live2d": {
-    "master_px": [
-      1664,
-      2496
-    ],
-    "safe_top_percent": 8,
-    "safe_bottom_percent": 12,
-    "portrait_priority": [
-      "phone-casual-game",
-      "tablet-stylus-doodle",
-      "phone-music",
-      "tablet-touch-game"
-    ],
-    "wide_scene_recomposition": [
-      "desktop-build-game",
-      "desktop-headphones-music",
-      "console-controller-tv",
-      "console-handheld"
-    ],
-    "layers": [
-      "background",
-      "floor-shadow",
-      "furniture",
-      "device-body",
-      "screen-content",
-      "hair-ahoge",
-      "face-expression",
-      "torso",
-      "arms",
-      "hands-thumbs",
-      "clothing-badge",
-      "props",
-      "screen-light"
-    ],
-    "notes": "手机竖屏舞台优先；设备与手不合并成不可替换贴图；屏幕可独立贴图或面片；动作触发与参数名以宿主实际支持为准，不虚构接口"
-  },
-  "pixel": {
-    "frames": [
-      6,
-      12
-    ],
-    "notes": "先有对应Live2D美术与动作，再做像素；保留黑短发、呆毛、蓝白服、胸章、袜子鞋和四类设备轮廓；第一代像素与v1.0.0保留"
-  },
   "naming": {
     "baseline_dir": "assets/design/baselines/digital-play/",
     "device_assets_dir": "assets/design/props/digital-play/<device>/",
@@ -918,7 +875,7 @@
   "limits": [
     "外部尺寸只用于数量级参考，不代表品牌合作、推荐或认证",
     "设备尺寸、桌椅高度、视距和动作节奏为绘本示意值，最终以角色140 cm尺度、画面构图和确认后的设备参考为准",
-    "本文件不替代原画、分层、动作、Live2D模型、正式客户端验收或用户逐图审美确认",
+    "尺寸和动作数据用于画页取材，正式画面按实际原画验收",
     "电脑桌椅较高尺寸变体已于2026-12-25由家具规范维护者登记生效（docs/小乐家的角落.md）；现有55/30矮玩桌继续有效"
   ]
 }
