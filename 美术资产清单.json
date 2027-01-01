@@ -3,6 +3,17 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "N08",
+      "path": "source/小乐的玩具箱/音乐玩具/水晶音乐盒/转动琴芯的水晶音乐盒.png",
+      "bytes": 2350144,
+      "sha256": "429bb2eaeb700aa8f33d9438c8ce92cae1ebc7d50d070800f51df154127c4376",
+      "dimensions": [1536, 1024],
+      "status": "独立素材已首审，待同版复审",
+      "source": "小乐的玩具箱/玩具唱起来/转出一串小音符.png",
+      "record_file": "source/小乐的玩具箱/音乐玩具/水晶音乐盒/制作与审阅.md",
+      "note": "图号 510。由 P1-220 画页提取同款玻璃球罩音乐盒，保留木马、转盘、侧边发条和开关。"
+    },
+    {
       "id": "WINDUP-FROG-STORY-01",
       "path": "小乐的玩具箱/铁皮发条青蛙/小青蛙，准备跳啦.png",
       "bytes": 2059634,
