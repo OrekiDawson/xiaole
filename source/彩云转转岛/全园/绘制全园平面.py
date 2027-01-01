@@ -6,9 +6,27 @@ from random import Random
 from PIL import Image, ImageDraw, ImageFont
 
 parser = ArgumentParser(description='绘制彩云转转岛全园平面 PNG')
-parser.add_argument('--regular-font', default='C:/Windows/Fonts/msyh.ttc')
-parser.add_argument('--bold-font', default='C:/Windows/Fonts/msyhbd.ttc')
+parser.add_argument('--regular-font', type=Path, required=True, help='MiSans-Regular.ttf（400）')
+parser.add_argument('--medium-font', '--bold-font', type=Path, required=True,
+                    help='MiSans-Medium.ttf（500）')
+parser.add_argument('--output', type=Path, default=Path(__file__).with_name('彩云转转岛全园平面.png'))
 args = parser.parse_args()
+
+
+def load_face(path, style):
+    try:
+        path = path.resolve(strict=True)
+        face = ImageFont.truetype(str(path), 16)
+    except OSError as error:
+        parser.error(f'无法加载 MiSans {style} 字体 {path}（{error}）')
+    if face.getname() != ('MiSans', style):
+        parser.error(f'{path} 应为 MiSans {style}，实际为 {face.getname()}')
+    print(f'MiSans {style}：{path}')
+    return face
+
+
+regular_face = load_face(args.regular_font, 'Regular')
+medium_face = load_face(args.medium_font, 'Medium')
 
 SCALE = 2
 SIZE = (1440, 1010)
@@ -30,11 +48,11 @@ def points(items):
 def bounds(box):
     return tuple(round(n * SCALE) for n in box)
 
-def text(x, y, label, size, color=INK, bold=False, anchor='la'):
-    key = (size, bold)
+def text(x, y, label, size, color=INK, medium=False, anchor='la'):
+    key = (size, medium)
     if key not in fonts:
-        font_path = args.bold_font if bold else args.regular_font
-        fonts[key] = ImageFont.truetype(font_path, size * SCALE)
+        face = medium_face if medium else regular_face
+        fonts[key] = face.font_variant(size=size * SCALE)
     draw.text((x * SCALE, y * SCALE), label, font=fonts[key], fill=color, anchor=anchor)
 
 def box(b, fill, r=10, stroke=None, width=1):
@@ -52,6 +70,13 @@ def poly(p, fill):
 def route(p, half=7):
     line(p, PATH_EDGE, half * 2 + 4)
     line(p, PATH, half * 2)
+
+def direction(x, y, dx, dy, color=PATH_EDGE):
+    tip = (x + 5 * dx, y + 5 * dy)
+    left = (x - 4 * dx + 3 * dy, y - 4 * dy - 3 * dx)
+    right = (x - 4 * dx - 3 * dy, y - 4 * dy + 3 * dx)
+    poly([tip, left, right], color)
+
 
 def rotund(x, y, r, fill, outline):
     ellipse((x-r, y-r, x+r, y+r), fill, outline, 2)
@@ -103,9 +128,9 @@ def plot(x, y, label, color, kind, w=135, icon=37):
     text(x, y+2, label, 14, anchor='mm')
 
 # Header and outer landscape.
-text(50, 35, '彩云转转岛', 49, bold=True)
+text(50, 35, '彩云转转岛', 49, medium=True)
 text(54, 106, '从彩虹门出发，沿着一圈路走回这里', 19, MUTED)
-text(1379, 61, '全园平面', 23, MUTED, bold=True, anchor='ra')
+text(1379, 61, '全园平面', 23, MUTED, medium=True, anchor='ra')
 line([(51,143),(1391,143)], '#cbbd9f', 2)
 box((51, 164, 1093, 948), '#dce6c8', 60, '#9eac88', 2)
 box((1124, 164, 1391, 948), '#fff9ed', 24, '#dacbb3', 2)
@@ -174,34 +199,45 @@ for a,b in [(211,496),(633,932)]:
 for x,y in [(650,627),(709,624),(764,617),(651,680),(705,684),(761,682)]:
     flower(x,y, ['#f8a47d','#e8a6bb','#b9c6ec'][(x+y)%3])
 text(744,722,'花坛 · 草坪 · 休息座',15, '#536e49',anchor='mm')
-text(356,714,'船只登乘区 · 岸边步道',13,'#39666b',anchor='mm')
+text(356,716,'激流勇进：提升、滑降、缓冲、回航',13,'#39666b',anchor='mm')
+text(356,738,'船只登乘区接岸边步道',12,'#39666b',anchor='mm')
 
 # Each platform stays inside the railway and opens towards the pedestrian loop.
 for px,py,nm,side in [(260,852,'彩虹门站','south'),(1048,396,'云端站','east'),(95,340,'水花站','west')]:
     if side=='south':
-        route([(px,786),(px,829)],7)
+        route([(px,786),(px,801)],7)
+        route([(px,801),(px-20,808),(px-20,826)],5)
+        route([(px,801),(px+20,808),(px+20,826)],5)
+        direction(px-20,814,0,1,'#8e7456')
+        direction(px+20,814,0,-1,'#8e7456')
         box((px-47,py-28,px+47,py-8),'#d4b691',3,'#8d765f')
         line([(px-42,py-11),(px+42,py-11)],'#fff2ce',2)
         box((px-38,py-32,px+38,py-14),'#617b67',5)
-        text(px,py-23,nm,12,WHITE,bold=True,anchor='mm')
+        text(px,py-23,nm,12,WHITE,anchor='mm')
     else:
         inner=-1 if side=='east' else 1
-        route([(px+inner*23,py),(px+inner*64,py)],7)
+        route([(px+inner*64,py),(px+inner*51,py)],7)
+        route([(px+inner*51,py),(px+inner*38,py-16),(px+inner*24,py-16)],5)
+        route([(px+inner*51,py),(px+inner*38,py+16),(px+inner*24,py+16)],5)
+        direction(px+inner*32,py-16,-inner,0,'#8e7456')
+        direction(px+inner*32,py+16,inner,0,'#8e7456')
         left,right=sorted((px+inner*8,px+inner*25))
         box((left,py-37,right,py+37),'#d4b691',3,'#8d765f')
         line([(px+inner*11,py-32),(px+inner*11,py+32)],'#fff2ce',2)
         label_left,label_right=sorted((px+inner*13,px+inner*58))
         box((label_left,py-11,label_right,py+11),'#617b67',5)
-        text(px+inner*36,py,nm,12,WHITE,bold=True,anchor='mm')
+        text(px+inner*36,py,nm,12,WHITE,anchor='mm')
 
 # Dry access across the rail is a pedestrian bridge, with ground-level routes on both sides.
 route([(569,779),(569,930)],14)
 box((550,825,588,880),'#efc384',7,'#896a55',2)
 line([(554,831),(554,876)],'#a47d58',2)
 line([(584,831),(584,876)],'#a47d58',2)
-line([(566,840),(575,852),(566,864)],'#896a55',2)
+direction(569,811,0,-1,'#896a55')
+direction(569,852,0,-1,'#896a55')
+direction(569,888,0,-1,'#896a55')
 box((489,896,649,926),'#bd6852',11,'#8d5648',2)
-text(569,910,'彩虹门 · 检票闸机',16,WHITE,bold=True,anchor='mm')
+text(569,910,'彩虹门 · 检票闸机',16,WHITE,anchor='mm')
 
 for b, label in [((465,802,526,829),'主题店'),((612,802,674,829),'餐饮'),((684,802,749,829),'卫生间'),((459,890,511,916),'售票处'),((638,890,692,916),'游客服务')]:
     if label=='售票处':
@@ -216,7 +252,7 @@ for i,(x,y) in enumerate([(119,284),(116,390),(118,482),(111,504),(122,734),(121
     tree(x,y,i+37)
 
 # Legend, sightline and route notes.
-text(1150,190,'沿着哪条路走',23,bold=True)
+text(1150,190,'沿着哪条路走',23,medium=True)
 line([(1151,249),(1190,249)],PATH_EDGE,13)
 line([(1151,249),(1190,249)],PATH,9)
 text(1208,238,'环形步行主路',16)
@@ -234,15 +270,14 @@ for i, (b, fill, accent, name) in enumerate(zones):
     text(1183,y,name,17,accent,True)
     text(1183,y+27,('木马和游园设施','高处的轨道与摆臂','坐着看水花','转一圈看花园')[i],13,MUTED)
 line([(1150,697),(1363,697)], '#d7c7ac', 1)
-text(1150,722,'由南向北看全园',19,bold=True)
-for i, msg in enumerate(['从彩虹门上桥，越过铁路入园。','左前是水花，右前是摩天轮。','左后是双色双层木马顶棚，','右后是紫蓝色大型过山车。']):
+text(1150,722,'由南向北看全园',19,medium=True)
+for i, msg in enumerate(['彩虹门检票后沿南坡上桥。','桥下行车，北坡接园内主路。','左前是水花，右前是摩天轮。','左后是木马，右后是大过山车。']):
     text(1150,757+i*26,msg,13,MUTED)
 poly([(1170,913),(1170,870),(1163,882),(1170,865),(1177,882)],MUTED)
 line([(1170,869),(1170,911)],MUTED,2)
-text(1170,920,'北',12,MUTED,bold=True,anchor='mm')
-text(1212,881,'三站从铁路内侧进出',13,MUTED)
+text(1170,920,'北',12,MUTED,anchor='mm')
+text(1212,881,'三站上下客均接内侧步道',13,MUTED)
 text(1212,905,'本平面无步道平交',12,MUTED)
 
-out = Path(__file__).with_name('彩云转转岛全园平面.png')
-image.save(out, optimize=True)
-print(out)
+image.save(args.output, optimize=True)
+print(args.output)
