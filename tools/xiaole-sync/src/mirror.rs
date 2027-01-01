@@ -42,7 +42,7 @@ impl Drop for Statement {
     }
 }
 
-pub(super) fn my_drive() -> Result<PathBuf> {
+pub(super) fn active_mirrors() -> Result<Vec<PathBuf>> {
     const SQLITE_OK: c_int = 0;
     const SQLITE_OPEN_READONLY: c_int = 1;
     const SQLITE_ROW: c_int = 100;
@@ -90,27 +90,29 @@ pub(super) fn my_drive() -> Result<PathBuf> {
     );
     let statement = Statement(NonNull::new(statement).context("Google Drive 设置查询未打开")?);
     let pointer = statement.0.as_ptr();
-    let first = unsafe { sqlite3_step(pointer) };
-    ensure!(
-        first == SQLITE_ROW,
-        "没有可用的『我的云端硬盘』本地镜像（SQLite {first}）"
-    );
-    let text = unsafe { sqlite3_column_text(pointer, 0) };
-    let length = unsafe { sqlite3_column_bytes(pointer, 0) };
-    ensure!(!text.is_null() && length > 0, "Google Drive 未记录镜像目录");
-    // Copy the text before stepping, which invalidates SQLite's returned column buffer.
-    let path = PathBuf::from(std::str::from_utf8(unsafe {
-        slice::from_raw_parts(text, length as usize)
-    })?);
-    let next = unsafe { sqlite3_step(pointer) };
-    ensure!(
-        next == SQLITE_DONE,
-        "镜像目录无法唯一确定，请用 --destination 指定小乐目录（SQLite {next}）"
-    );
-    ensure!(
-        path.is_absolute() && path.is_dir(),
-        "Google Drive 本地镜像目录尚不可用：{}",
-        path.display()
-    );
-    Ok(path)
+    let mut roots = Vec::new();
+    loop {
+        let status = unsafe { sqlite3_step(pointer) };
+        if status == SQLITE_DONE {
+            break;
+        }
+        ensure!(
+            status == SQLITE_ROW,
+            "Google Drive 镜像清单不完整（SQLite {status}）"
+        );
+        let text = unsafe { sqlite3_column_text(pointer, 0) };
+        let length = unsafe { sqlite3_column_bytes(pointer, 0) };
+        ensure!(!text.is_null() && length > 0, "Google Drive 未记录镜像目录");
+        // Copy the text before stepping, which invalidates SQLite's returned column buffer.
+        let path = PathBuf::from(std::str::from_utf8(unsafe {
+            slice::from_raw_parts(text, length as usize)
+        })?);
+        if path.is_absolute() && path.is_dir() {
+            roots.push(path.canonicalize()?);
+        }
+    }
+    roots.sort();
+    roots.dedup();
+    ensure!(!roots.is_empty(), "Google Drive 本地镜像目录尚不可用");
+    Ok(roots)
 }

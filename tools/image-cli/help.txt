@@ -2,7 +2,7 @@
   generate 生成，edit 编辑，refine 精修，batch 预检或批量执行，cache 管理本机缓存。
   directories 检查或同步小乐绘本的目录与文件登记。
   --help、-h 和无参数显示本说明。Windows 还可用 /h。
-  generate、edit、refine、batch、cache、directories、sync 及其子命令可各加 --help。
+  generate、edit、refine、batch、cache、directories 及其子命令可各加 --help。
   默认仅预检。--print-prompt 在本机组合并输出实际提示词及图号说明，无需凭据，不访问网络或写入缓存及任务状态。
   --execute 才会复用结果或计量调用，与 --print-prompt 互斥。
   --no-cache 与 --execute 一起使用，显式生成新候选。该选项仍检查进行中和待核实的同键请求。
@@ -12,13 +12,6 @@
   directories update 同步登记树，保留现存条目的人工说明和树外的文字与插画。
   新条目的用途标为「待填写」，核对内容填写后再次运行 check。
   在仓库内运行，或用 --repo 指定仓库中的路径。登记以 Git 索引为准，新增文件先 git add。
-
-Google Drive 绘本副本
-  sync 在 Windows 上每次读取 GitHub main，复制有变化的插画、图片素材及 Markdown。
-  默认从 Google Drive 读取本机镜像目录。也可用 --destination 指定「小乐」目标目录的绝对路径。
-  --state-dir 指定独立的 Git 缓存和同步状态目录。目标中已有的额外文件保留。
-  sync --background 在 Windows 后台无窗口运行，启动时立即同步，此后每十分钟同步一次。
-  后台模式只运行一个实例，最近一次失败保存在本机缓存目录的 sync-error.log。
 
 通用模式与绘本模式
   可在任意目录运行，默认直接使用提示词。--template 可指定 UTF-8 文本作为通用提示词前缀。
