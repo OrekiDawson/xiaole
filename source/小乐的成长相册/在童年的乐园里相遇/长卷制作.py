@@ -341,7 +341,7 @@ def prepare_panorama(args):
     portraits, identity_note, equipment_figure = identity_uploads(args.model, bodies, faces)
     uploads = [context_uploads[0], *portraits, context_uploads[1]]
     instructions = (
-        "绘制《在童年的乐园里相遇》，温暖明快、自然细致的原创水粉绘本，约 2.45:1 横向全景。"
+        "绘制《在童年的乐园里相遇》，约 2.45:1 横向原创绘本全景。以十一岁全身正式原画为核心画风参考，用清楚简洁的哑光水粉大色面拉开前后。设备保留明快固有色，环境大面稍收饱和度。减少碎笔、重复纹理和无关小细节，保留必要的结构、动作、投影和环境光，避免整体模糊、机械轮廓及非必要白亮边。"
         "图 1 左上是 IC01 正式整体场景，左下是快乐天地综合淘气堡，右边是同版单层平面与设备路线。"
         f"{identity_note}"
         f"图 {equipment_figure} 是画面用到的车型和无动力设备参照。旧插画格只取滑行与踏桩动作，设备本体、配色和落点以图 1 的同版两张固定场景与平面为准。恰好画入八个阶段的小乐，每个阶段只出现一次。通过机位和设备间距保留八人的完整轮廓，手脚和头顶留在画框内，保持同一透视和阶段相对身高。"
