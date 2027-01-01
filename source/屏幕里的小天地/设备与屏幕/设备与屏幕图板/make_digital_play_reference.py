@@ -2,18 +2,27 @@
 """生成小乐数字娱乐基准示意 PNG（非定稿美术）。
 
 运行：python3 make_digital_play_reference.py
-默认使用 NotoSansCJK-Regular.ttc 的简体中文字面（索引 2）；
-缺少中文字体时回退 Pillow 默认字体，图形与尺寸不变，字形会不同。
+说明使用 MiSans Regular，标题使用 MiSans Medium，直接加载已安装的字体文件。
 """
 
 from __future__ import annotations
 
+import json
 import math
+import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
-OUT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve()
+sys.path.insert(0, str(ROOT.parents[4]))
+
+from tools.technical_fonts import misans
+
+OUT = ROOT.parents[1]
+PARAMS = json.loads(ROOT.with_name("digital-play-params.json").read_text(encoding="utf-8"))
+HEIGHT_CM = PARAMS["character"]["height_cm"]
+COMPUTER = PARAMS["furniture"]["computer_variant_proposal"]
 
 PAPER = (247, 241, 231)
 PAPER_2 = (251, 247, 239)
@@ -35,35 +44,18 @@ WOOD_DARK = (196, 156, 113)
 SHADOW = (214, 221, 224)
 SOFT_BORDER = (226, 216, 203)
 
-FONT_PATH = "/system/fonts/NotoSansCJK-Regular.ttc"
-FONT_INDEX = 2
-_fonts: dict[int, ImageFont.FreeTypeFont] = {}
-
-
-def font(size: int) -> ImageFont.FreeTypeFont:
-    if size not in _fonts:
-        try:
-            _fonts[size] = ImageFont.truetype(FONT_PATH, size, index=FONT_INDEX)
-        except OSError:
-            _fonts[size] = ImageFont.load_default()
-    return _fonts[size]
-
-
 def text(d: ImageDraw.ImageDraw, xy, s: str, size: int = 22, fill=INK,
-         anchor: str = "la", bold: bool = False):
-    f = font(size)
-    d.text(xy, s, font=f, fill=fill, anchor=anchor,
-           stroke_width=1 if bold else 0, stroke_fill=fill)
+         anchor: str = "la", title: bool = False):
+    d.text(xy, s, font=misans(size, title=title), fill=fill, anchor=anchor)
 
 
 def label_box(d: ImageDraw.ImageDraw, xy, s: str, size: int = 19,
               fill=INK, bg=PAPER_2, anchor: str = "la"):
-    f = font(size)
-    bbox = d.textbbox(xy, s, font=f, anchor=anchor, stroke_width=1)
+    f = misans(size)
+    bbox = d.textbbox(xy, s, font=f, anchor=anchor)
     d.rounded_rectangle([bbox[0] - 6, bbox[1] - 4, bbox[2] + 6, bbox[3] + 4],
                         radius=8, fill=bg)
-    d.text(xy, s, font=f, fill=fill, anchor=anchor, stroke_width=1,
-           stroke_fill=fill)
+    d.text(xy, s, font=f, fill=fill, anchor=anchor)
 
 
 def panel(d: ImageDraw.ImageDraw, box, radius: int = 24):
@@ -352,7 +344,7 @@ def draw_stylus(d: ImageDraw.ImageDraw, x, y, w, h):
 
 
 def draw_standing_child(d: ImageDraw.ImageDraw, cx: float, ground_y: float,
-                        px_per_cm: float = 7.0, height_cm: float = 140.0):
+                        px_per_cm: float, height_cm: int):
     top = ground_y - height_cm * px_per_cm
     head_r = 9.5 * px_per_cm
     # 头
@@ -384,7 +376,7 @@ def draw_standing_child(d: ImageDraw.ImageDraw, cx: float, ground_y: float,
                             radius=int(3 * px_per_cm), fill=CHILD,
                             outline=CHILD_LINE, width=3)
         d.ellipse([lx - 5 * px_per_cm, ground_y - 6 * px_per_cm,
-                   lx + 5 * px_per_cm, ground_y - 1 * px_per_cm],
+                   lx + 5 * px_per_cm, ground_y],
                   fill=CHILD, outline=CHILD_LINE, width=3)
 
 
@@ -392,20 +384,21 @@ def make_device_scale() -> Path:
     W, H = 1800, 1250
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    text(d, (70, 30), "小乐数字娱乐设备尺度示意", size=54, bold=True)
-    text(d, (72, 90), "140 cm 角色｜同一尺度（1 cm = 7 px）｜基准示意，非定稿美术、非角色设计",
+    text(d, (70, 30), "小乐数字娱乐设备尺度示意", size=54, title=True)
+    text(d, (72, 90), f"{HEIGHT_CM} cm 角色｜同一尺度（1 cm = 7 px）｜基准示意，非定稿美术、非角色设计",
          size=26, fill=MUTED)
 
     scale = 7.0
-    ground_y = 1120
+    ground_y = 1140
     # 身高标尺
-    d.line([(84, ground_y - 140 * scale), (84, ground_y)], fill=MUTED, width=3)
-    for cm in range(0, 141, 20):
+    d.line([(84, ground_y - HEIGHT_CM * scale), (84, ground_y)], fill=MUTED, width=3)
+    ticks = range(0, HEIGHT_CM - 5, 20)
+    for cm in (*ticks, HEIGHT_CM):
         y = ground_y - cm * scale
         d.line([(76, y), (92, y)], fill=MUTED, width=2)
         text(d, (70, y), str(cm), size=19, fill=MUTED, anchor="rm")
-    draw_standing_child(d, 200, ground_y, px_per_cm=scale)
-    text(d, (272, 900), "小乐 140 cm", size=23, fill=INK)
+    draw_standing_child(d, 200, ground_y, px_per_cm=scale, height_cm=HEIGHT_CM)
+    text(d, (272, 900), f"小乐 {HEIGHT_CM} cm", size=23, fill=INK)
     text(d, (272, 930), "身高标尺（比例示意，非角色设计）", size=18, fill=MUTED)
 
     # 显示器 24 英寸：53 × 30 cm
@@ -461,7 +454,7 @@ def make_device_scale() -> Path:
     gw, gh = 16 * scale, 10.5 * scale
     gx, gy = 1180, 710
     draw_gamepad(d, gx, gy, gw, gh)
-    text(d, (gx, gy + gh + 8), "无线手柄约 16 × 10 cm", size=18, fill=INK)
+    text(d, (gx, gy + gh + 8), "手柄 16 × 10 cm", size=18, fill=INK)
 
     # 键盘 38 × 13 cm
     kw, kh = 38 * scale, 13 * scale
@@ -485,7 +478,7 @@ def make_device_scale() -> Path:
     stx, sty = 16.5 * scale, 0.9 * scale
     sx, sy = 1000, 780
     draw_stylus(d, sx, sy, stx, sty)
-    text(d, (sx, sy + sty + 16), "触控笔约 16.5 × 0.9 cm", size=18, fill=INK)
+    text(d, (sx, sy + sty + 16), "触控笔 16.5 × 0.9 cm", size=18, fill=INK)
 
     # 比例尺 20 cm
     bar_x, bar_y = 1420, 1110
@@ -498,7 +491,7 @@ def make_device_scale() -> Path:
          "设备为通用化示意，不含品牌标志、具体型号或真实游戏画面；尺寸为公开产品常见范围与绘本示意值，非产品/安全认证。",
          size=20, fill=MUTED)
 
-    out = OUT / "digital-play-scale-reference.png"
+    out = OUT / "数字娱乐设备比例.png"
     img.save(out)
     return out
 
@@ -506,15 +499,19 @@ def make_device_scale() -> Path:
 # ---------- 场景布置侧视示意 ----------
 
 def seated_pose(d: ImageDraw.ImageDraw, hip_x: float, hip_y: float, scale: float,
-                arm_to=None, chair: str = "chair", floor_y: float | None = None):
+                arm_to=None, chair: str = "chair", floor_y: float | None = None, eye_height_cm: float | None = None):
     """简单侧视坐姿示意（面向右）。返回 eye 位置。"""
     shoulder = (hip_x + 6 * scale, hip_y - 40 * scale)
     head_center = (shoulder[0] + 3 * scale, shoulder[1] - 14 * scale)
     head_r = 9.5 * scale
+    if eye_height_cm is not None and floor_y is not None:
+        eye_y = floor_y - eye_height_cm * scale
+        head_center = (head_center[0], eye_y + 1.5 * scale)
+        shoulder = (shoulder[0], head_center[1] + 14 * scale)
     # 腿
     if chair in ("chair", "stool"):
         knee = (hip_x + 27 * scale, hip_y + 1 * scale)
-        foot_y = (floor_y - 2 * scale) if floor_y is not None else hip_y + 35 * scale
+        foot_y = (floor_y - 3.5 * scale) if floor_y is not None else hip_y + 35 * scale
         foot = (hip_x + 33 * scale, foot_y)
     else:
         # 地面坐垫：小腿向前下方
@@ -577,7 +574,7 @@ def make_setup_reference() -> Path:
     W, H = 1800, 1250
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    text(d, (50, 34), "小乐数字娱乐布置尺度示意（侧视）", size=50, bold=True)
+    text(d, (50, 34), "小乐数字娱乐布置尺度示意（侧视）", size=50, title=True)
     text(d, (52, 98), "单位：cm｜基准示意，非最终构图、非定稿美术；人物为简化比例示意",
          size=25, fill=MUTED)
 
@@ -589,7 +586,7 @@ def make_setup_reference() -> Path:
 
     # --- 面板 1：手机 ---
     x0, y0, x1, y1 = boxes[0]
-    text(d, (x0 + 22, y0 + 14), "手机｜竖持休闲小游戏", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "手机｜竖持休闲小游戏", size=28, title=True)
     text(d, (x0 + 22, y0 + 52), "地面坐垫；屏幕距眼约 25～35 cm；双手托住机身",
          size=20, fill=MUTED)
     gy = y1 - 58
@@ -618,7 +615,7 @@ def make_setup_reference() -> Path:
 
     # --- 面板 2：平板支架 ---
     x0, y0, x1, y1 = boxes[1]
-    text(d, (x0 + 22, y0 + 14), "平板｜桌面支架与触控笔", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "平板｜桌面支架与触控笔", size=28, title=True)
     text(d, (x0 + 22, y0 + 52), "现有矮玩桌 55 cm，配 30 cm 矮凳（也可按电脑桌变体重排）",
          size=20, fill=MUTED)
     gy = y1 - 58
@@ -667,32 +664,42 @@ def make_setup_reference() -> Path:
 
     # --- 面板 3：电脑桌椅 ---
     x0, y0, x1, y1 = boxes[2]
-    text(d, (x0 + 22, y0 + 14), "电脑｜140 cm 儿童电脑桌椅", size=28, bold=True)
-    text(d, (x0 + 22, y0 + 52), "建议椅面约 38 cm、桌面约 60～64 cm；双脚落地，屏幕中心接近坐姿眼高",
+    text(d, (x0 + 22, y0 + 14), f"电脑｜小乐 {HEIGHT_CM} cm 与配套桌椅", size=28, title=True)
+    seat_height = COMPUTER["seat_height_cm"]
+    desk_height = COMPUTER["desk_height_recommended_cm"]
+    desk_min, desk_max = COMPUTER["desk_height_cm"]
+    clear_min, clear_max = COMPUTER["under_desk_clearance_cm"]
+    seat_depth = sum(COMPUTER["seat_depth_cm"]) / 2
+    eye_min, eye_max = PARAMS["character"]["sitting_eye_height_cm"]
+    eye_height = (eye_min + eye_max) / 2
+    text(d, (x0 + 22, y0 + 52),
+         f"椅面 {seat_height} cm、桌面 {desk_min}～{desk_max} cm；双脚落地，屏幕中心接近坐姿眼高",
          size=20, fill=MUTED)
     gy = y1 - 58
     d.line([(x0 + 22, gy), (x1 - 22, gy)], fill=(208, 198, 185), width=2)
     hip_x = x0 + 150
-    seat_y = gy - 38 * scale
+    seat_y = gy - seat_height * scale
     desk_x0 = x0 + 270
-    desk_top = gy - 62 * scale
+    desk_top = gy - desk_height * scale
     # 椅子
-    d.rectangle([hip_x - 34, seat_y, hip_x + 40, seat_y + 3 * scale], fill=WOOD)
+    seat_left = hip_x - 34
+    seat_right = seat_left + seat_depth * scale
+    d.rectangle([seat_left, seat_y, seat_right, seat_y + 3 * scale], fill=WOOD)
     d.rectangle([hip_x - 34, seat_y - 44 * scale, hip_x - 30, seat_y],
                 fill=WOOD)
     d.rectangle([hip_x - 34, seat_y - 44 * scale, hip_x + 4, seat_y - 40 * scale],
                 fill=WOOD)
-    for leg_x in (hip_x - 30, hip_x + 30):
+    for leg_x in (seat_left + 4, seat_right - 4 * scale):
         d.rectangle([leg_x, seat_y + 3 * scale, leg_x + 2.5 * scale, gy], fill=WOOD)
     # 桌子
     desk_w = 180
     d.rectangle([desk_x0, desk_top, desk_x0 + desk_w, desk_top + 3 * scale], fill=WOOD)
-    d.rectangle([desk_x0, desk_top + 3 * scale, desk_x0 + desk_w, desk_top + 3 * scale + 3],
+    d.rectangle([desk_x0, desk_top + 3 * scale, desk_x0 + desk_w, gy - clear_max * scale],
                 fill=WOOD_DARK)
     for leg_x in (desk_x0 + 16, desk_x0 + desk_w - 30):
         d.rectangle([leg_x, desk_top + 3 * scale, leg_x + 3 * scale, gy], fill=WOOD)
     # 显示器侧面
-    mon_center_y = gy - 100 * scale
+    mon_center_y = gy - eye_height * scale
     mon_x = desk_x0 + 125
     d.rectangle([mon_x, mon_center_y - 15 * scale, mon_x + 10, mon_center_y + 15 * scale],
                 fill=BEZEL)
@@ -708,22 +715,22 @@ def make_setup_reference() -> Path:
               fill=(247, 242, 233), outline=INK, width=1)
     eye, head = seated_pose(d, hip_x, seat_y, scale,
                             arm_to=(desk_x0 + 50, desk_top - 6), chair="chair",
-                            floor_y=gy)
+                            floor_y=gy, eye_height_cm=eye_height)
     # 视线
     d.line([eye, (mon_x, mon_center_y)], fill=(160, 175, 184), width=2)
-    vdim(d, x0 + 58, seat_y, gy, "38 cm", size=18)
-    vdim(d, desk_x0 + desk_w + 28, desk_top, gy, "60～64 cm", size=18)
+    vdim(d, x0 + 58, seat_y, gy, f"{seat_height} cm", size=18)
+    vdim(d, desk_x0 + desk_w + 28, desk_top, gy, f"{desk_height} cm", size=18)
     hdim(d, gy - 10, eye[0], mon_x, "视距 50～70 cm", size=18)
-    label_box(d, (mon_x + 26, mon_center_y - 12), "屏幕中心 ≈ 98～105 cm", size=17,
+    label_box(d, (mon_x + 26, mon_center_y - 12), f"屏幕中心 ≈ {eye_min}～{eye_max} cm", size=17,
               anchor="lm")
     label_box(d, (eye[0] + 20, eye[1] - 14), "坐姿眼高", size=16, anchor="lm")
     text(d, (x0 + 22, y1 - 44),
-         "上臂靠近身体、肘部约 90～110°；键盘前缘距桌沿约 8～12 cm；桌下净空约 50～55 cm。",
+         f"肘部约 90～110°；键盘距桌沿约 8～12 cm；桌下净空 {clear_min}～{clear_max} cm。",
          size=20, fill=INK)
 
     # --- 面板 4：电视主机 ---
     x0, y0, x1, y1 = boxes[3]
-    text(d, (x0 + 22, y0 + 14), "游戏主机｜电视与无线手柄", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "游戏主机｜电视与无线手柄", size=28, title=True)
     text(d, (x0 + 22, y0 + 52), "电视 43～50 英寸；视距约 1.5～2.0 m；可坐软垫或矮凳",
          size=20, fill=MUTED)
     gy = y1 - 58
@@ -761,10 +768,10 @@ def make_setup_reference() -> Path:
     label_box(d, (hip_x + 70, hip_y - 62), "双手握手柄，肘部放松", size=17,
               anchor="lm")
     text(d, (x0 + 22, y1 - 44),
-         "电视画面可见时，角色脸与屏幕同时可读；身体朝电视，3/4 侧身；手柄不遮挡脸和胸章。",
+         "小乐侧身朝向电视，双手握手柄。看清视线、屏幕和坐姿。",
          size=20, fill=INK)
 
-    out = OUT / "digital-play-setup-reference.png"
+    out = OUT / "数字娱乐桌椅与屏幕布置.png"
     img.save(out)
     return out
 
@@ -775,7 +782,7 @@ def make_screen_ui_sheet() -> Path:
     W, H = 1800, 1250
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    text(d, (50, 34), "小乐数字娱乐｜原创屏幕界面方向示意", size=50, bold=True)
+    text(d, (50, 34), "小乐数字娱乐｜原创屏幕界面方向示意", size=50, title=True)
     text(d, (52, 98), "仅作屏幕内容与色彩参考，非最终画风、非可发布素材；不使用真实游戏画面、角色、UI 或品牌",
          size=25, fill=MUTED)
 
@@ -786,7 +793,7 @@ def make_screen_ui_sheet() -> Path:
 
     # 面板 1：手机游戏
     x0, y0, x1, y1 = boxes[0]
-    text(d, (x0 + 22, y0 + 14), "手机｜鲸鱼泡泡（休闲小游戏）", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "手机｜鲸鱼泡泡（休闲小游戏）", size=28, title=True)
     text(d, (x0 + 22, y0 + 54), "竖持双拇指 · 泡泡配对 · 圆润原创图标", size=20, fill=MUTED)
     phone_w, phone_h = 230, 380
     phone_x, phone_y = (x0 + x1 - phone_w) // 2, y0 + 100
@@ -818,14 +825,14 @@ def make_screen_ui_sheet() -> Path:
                fill=TEAL, outline=DEEP_BLUE, line_width=2)
     d.rounded_rectangle([sx0 + sw * 0.50, sy0 + sh * 0.85, sx1 - 22,
                          sy0 + sh * 0.92], radius=12, fill=CORAL)
-    text(d, (sx0 + sw * 0.735, sy0 + sh * 0.885), "再来一局", size=17,
+    text(d, (sx0 + sw * 0.70, sy0 + sh * 0.885), "再来一局", size=17,
          fill=CREAM, anchor="mm")
     text(d, (x0 + 22, y1 - 36), "原创泡泡、鲸尾、星星与心形计分；不照搬真实消除游戏。",
          size=18, fill=MUTED)
 
     # 面板 2：平板画板
     x0, y0, x1, y1 = boxes[1]
-    text(d, (x0 + 22, y0 + 14), "平板｜小鲸鱼画板（触控笔涂鸦）", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "平板｜小鲸鱼画板（触控笔涂鸦）", size=28, title=True)
     text(d, (x0 + 22, y0 + 54), "桌面支架 · 三指握笔 · 小鲸鱼线稿与彩色笔触", size=20, fill=MUTED)
     pw, ph = 560, 380
     px, py = x0 + 135, y0 + 100
@@ -868,8 +875,8 @@ def make_screen_ui_sheet() -> Path:
 
     # 面板 3：电脑积木建造
     x0, y0, x1, y1 = boxes[2]
-    text(d, (x0 + 22, y0 + 14), "电脑｜积木小屋（键鼠建造）", size=28, bold=True)
-    text(d, (x0 + 22, y0 + 54), "140 cm 儿童电脑桌椅 · 左手键盘右手鼠标 · 木积木与图纸", size=20, fill=MUTED)
+    text(d, (x0 + 22, y0 + 14), "电脑｜积木小屋（键鼠建造）", size=28, title=True)
+    text(d, (x0 + 22, y0 + 54), f"小乐 {HEIGHT_CM} cm · 左手键盘右手鼠标 · 木积木与图纸", size=20, fill=MUTED)
     mw, mh = 560, 320
     mx, my = x0 + 130, y0 + 104
     draw_monitor(d, mx, my, mw, mh, content="blocks")
@@ -916,7 +923,7 @@ def make_screen_ui_sheet() -> Path:
 
     # 面板 4：主机音乐节奏
     x0, y0, x1, y1 = boxes[3]
-    text(d, (x0 + 22, y0 + 14), "游戏主机｜彩带节拍（音乐节奏）", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "游戏主机｜彩带节拍（音乐节奏）", size=28, title=True)
     text(d, (x0 + 22, y0 + 54), "无线手柄或掌机 · 三条柔和彩带轨道 · 原创节奏音符", size=20, fill=MUTED)
     tw_, th_ = 560, 315
     tx, ty = x0 + 135, y0 + 88
@@ -952,7 +959,7 @@ def make_screen_ui_sheet() -> Path:
          "以上为原创界面概念草图；正式屏幕内容须按 docs/屏幕里的小天地.md 第五节重绘为暖色水粉绘本质感，不得加入真实品牌、真实游戏或真实歌曲。",
          size=18, fill=MUTED)
 
-    out = OUT / "digital-play-screen-ui-sheet.png"
+    out = OUT / "原创游戏界面参考.png"
     img.save(out)
     return out
 
