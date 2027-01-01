@@ -6,7 +6,7 @@
 
 换一个地方，门楣又变成了深蓝色。走进去，蓝白小球淹到袜尖，再往上看，几扇圆窗开在一艘大船的侧面。
 
-<p align="center"><a href="幻贝家/README.md"><img src="幻贝家/顺着蓝滑道滑下来.webp" width="560" alt="小乐坐着从蓝色船形滑梯滑向球池"></a></p>
+<p align="center"><a href="幻贝家/README.md"><img src="幻贝家/顺着蓝滑道滑下来.png" width="560" alt="小乐坐着从蓝色船形滑梯滑向球池"></a></p>
 
 [树冠招牌下](莫莉幻想/树冠招牌下/README.md) · [幻贝家的蓝色滑梯](幻贝家/README.md)
 

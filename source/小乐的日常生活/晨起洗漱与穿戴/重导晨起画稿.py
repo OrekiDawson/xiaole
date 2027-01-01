@@ -150,7 +150,6 @@ def export(name, directory, image, original=None):
         for key, value in original.text.items():
             meta.add_text(key, value)
         image.save(png, pnginfo=meta)
-    image.convert('RGB').save(directory / f'{name}.webp', quality=89, method=6)
     return image.convert('RGB')
 
 
@@ -182,7 +181,6 @@ def start():
     lace = export('出门前系好鞋带', ART, remove_lace_badge(original), original)
     sheet = contact_sheet((stretch, brush, face, comb, zipper, lace))
     sheet.save(SOURCE / '小乐的早晨-六幅姿势校样-02.png')
-    sheet.save(SOURCE / '小乐的早晨-六幅姿势校样-02.webp', quality=90, method=6)
 
 
 if __name__ == '__main__':

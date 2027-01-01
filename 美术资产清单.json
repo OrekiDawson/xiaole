@@ -898,15 +898,6 @@
       "note": "六幅画按晨起顺序排列。"
     },
     {
-      "id": "L01-CONTACT-SHEET-02-PREVIEW",
-      "path": "source/小乐的日常生活/晨起洗漱与穿戴/小乐的早晨-六幅姿势校样-02.webp",
-      "bytes": 236678,
-      "sha256": "73f457c1a5cde7722876c02cc961d13efaf45c3972ca45b2f37c2ffe451c3d4e",
-      "status": "对应高清图的浏览预览",
-      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
-      "note": "六幅画按晨起顺序排列。"
-    },
-    {
       "id": "WARDROBE-HOME-PAJAMA-FLAT-01",
       "path": "source/小乐的衣柜/天蓝格纹睡衣/天蓝格纹睡衣平铺-01.png",
       "bytes": 5956348,
@@ -2110,7 +2101,7 @@
       "sha256": "3f89ad8c8b8238e50801467fe44b579ae11eccfd6668d827653a920d7223c088",
       "status": "透明生活道具候选",
       "note": "布丁睡姿照中的米色浅口窝。含独立卧面，组合前后遮挡层见道具目录。",
-      "source": "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
+      "source": "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.png",
       "verification": "source/布丁和曲奇/猫窝与星星毛毯/exports/layout.json"
     },
     {
@@ -2120,7 +2111,7 @@
       "sha256": "9842bcb0e93d71430d71d88e8d538d1b4b8d4590a07c398199062b9d935a082a",
       "status": "透明生活道具候选",
       "note": "布丁睡姿照中的灰蓝星纹毯。可独立摆放，和猫窝共用画布坐标。",
-      "source": "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
+      "source": "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.png",
       "verification": "source/布丁和曲奇/猫窝与星星毛毯/exports/layout.json"
     },
     {
@@ -2184,17 +2175,17 @@
     },
     {
       "id": "CH-PROP-C2-REVIEW-01",
-      "path": "创作归档/摇摇车/C2与D旧稿拼版.webp",
-      "bytes": 22780,
-      "sha256": "2a8df118a9884dd669f4852cdfb0473b6762354a6e03d3616d182b540a8b596a",
+      "path": "创作归档/摇摇车/C2与D旧稿拼版.png",
+      "bytes": 213365,
+      "sha256": "639d37ad3e7afd34e2e2d9a6e6189a44727037bd5930df14b3982b9c04b2b7c1",
       "status": "历史探索审阅副本（C2 与 D 旧稿）",
       "note": "低分辨率历史审阅拼版，含左栏 C2 与右栏旧 D。C2 高清原图见 CH-PROP-C2-ORIGINAL-01，仅供追溯早期探索。"
     },
     {
       "id": "CH-PROP-D2-REVIEW-01",
-      "path": "创作归档/摇摇车/D2旧稿审阅.webp",
-      "bytes": 18868,
-      "sha256": "13e9d1c20c5339b6e388ddea6314cda0eaf2fb57ba7f25247839abcec273101d",
+      "path": "创作归档/摇摇车/D2旧稿审阅.png",
+      "bytes": 172306,
+      "sha256": "f1e05cc4c36e7948ae6dfcaf3940f6117710d267ea81a5c9a875582c983d7059",
       "status": "已被替代（D2 旧稿；角色美术/配色保留作重修参考）",
       "note": "D2 旧版鲸鱼小火车审阅副本；高分辨率原图已归档为 CH-PROP-D2-ORIGINAL-01。摇摇车机械结构未通过，已退出用户初选。仅保留当时的角色、道具与配色探索。"
     },
@@ -2367,9 +2358,9 @@
     },
     {
       "id": "RIDE-WHALE-EARLY-STYLE-01",
-      "path": "创作归档/摇摇车/鲸鱼摇摇车-旧造型参考.webp",
-      "bytes": 107688,
-      "sha256": "73470bc72bf787e1fd7b6f59223e55e90b5aea093cb7c83b83c4b70be817e815",
+      "path": "创作归档/摇摇车/鲸鱼摇摇车-旧造型参考.png",
+      "bytes": 756072,
+      "sha256": "ad7fe214ef9d55e31e14de1a82d6c8a957decc1743de442a73ebcff0f67266b7",
       "status": "历史造型校样，仅作历史探索",
       "note": "角色与道具采用硬描边和平涂，整体画法偏离现行绘本水粉风格。保留原文件。"
     },
@@ -3068,25 +3059,25 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-COOKIE-01",
-      "path": "source/布丁和曲奇/原型照片/pudding-cookie-prototype-01.jpg",
-      "bytes": 912846,
-      "sha256": "9f5a98ddcaf3612b2c9c510d6c12b410a9337fa86d6491839f76cee87a6ce3fe",
+      "path": "source/布丁和曲奇/原型照片/pudding-cookie-prototype-01.png",
+      "bytes": 5372007,
+      "sha256": "08c9bc80256cc580508197684607fccb1a7e8b124417a74f5f6c39de44b48074",
       "status": "布丁与曲奇现实原型同框参考照片（用户提供；非角色定稿/非正式美术）",
       "note": "2560×1920 JPG，912,846 B。来源：用户消息 1504.m9k8v.ofgx 附件 ftwb4s，原附件名 scaled_1000116065.jpg，手机 RoomFiles 原字节归档、未改图未裁切。听雨实际打开：橙白猫与狸花猫靠在绿椅上；对应布丁/小桔宝与曲奇/小狸花现实原型。只作毛色、体型、脸部参考；角色定稿与个体性格仍待用户确认。"
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-01",
-      "path": "source/布丁和曲奇/原型照片/pudding-prototype-01.jpg",
-      "bytes": 776498,
-      "sha256": "3a832fd8a87398787626750536cb617d701d2fc9587fc2c4f349d62250669b57",
+      "path": "source/布丁和曲奇/原型照片/pudding-prototype-01.png",
+      "bytes": 4732820,
+      "sha256": "ba1e411b01c9d50f99a614eb0f810199da5615eedf560ad5486b84db52e2367a",
       "status": "布丁（小桔宝原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
       "note": "2560×1920 JPG，776,498 B。来源：用户消息 1504.m9k8v.ofgx 附件 fw8izf，原附件名 scaled_1000115942.jpg，手机 RoomFiles 原字节归档、未改图未裁切。听雨实际打开：橙白短毛猫卧在星星图案软垫上；对应布丁的现实原型。仅作原型参考，不据此宣布花纹/脸型/性格定稿。"
     },
     {
       "id": "BASE-PETCAT-REF-COOKIE-01",
-      "path": "source/布丁和曲奇/原型照片/cookie-prototype-01.jpg",
-      "bytes": 606754,
-      "sha256": "d876c9ac61636603343c30192e6dd06a4b22c71f1d4c597abb6cd2441cd9000b",
+      "path": "source/布丁和曲奇/原型照片/cookie-prototype-01.png",
+      "bytes": 3734759,
+      "sha256": "8c28e3dac5c32f03ad8235fd9f1ecf4ecd04ddec1dd0841ad1c7e0a30a99d62b",
       "status": "曲奇（小狸花原型）单猫参考照片（用户提供；非角色定稿/非正式美术）",
       "note": "2560×1920 JPG，606,754 B。来源：用户消息 1504.m9k8v.ofgx 附件 f91ad5，原附件名 scaled_1000115943.jpg，手机 RoomFiles 原字节归档、未改图未裁切。听雨实际打开：狸花纹短毛猫卧在椅上、身下垫黑衣物；对应曲奇的现实原型。仅作原型参考，不据此宣布花纹/脸型/性格定稿。"
     },
@@ -3132,17 +3123,17 @@
     },
     {
       "id": "BASE-PETCAT-REF-PUDDING-SLEEPING-01",
-      "path": "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg",
-      "bytes": 883007,
-      "sha256": "a9326a9cae455d9092491860e79a02ec74e97ab6e85a2125e96eff17fab646cd",
+      "path": "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.png",
+      "bytes": 5259685,
+      "sha256": "bc246affad664586c9d78be10d674e3b91fd7262b084a08d27e1afa267ff6eb2",
       "status": "布丁新增生活姿态真实参考照片（用户提供；非角色定稿或正式美术资产）",
       "note": "2560×1920 JPG，883,007 B；来源用户消息 np59d 附件 ff4dn5-scaled_1000116288.jpg（附件 ID ff4dn5）；台式机 DeepSeek 按原字节归档并实际看图：橙白猫自然蜷睡、前爪遮住眼睛、后腿收拢、尾巴贴近后腿，灰色星星毛毯与米色猫窝可作独立生活道具参考。仅内部设计参考，不直接用于 README 展示。"
     },
     {
       "id": "BASE-PETCAT-REF-COOKIE-CHAIR-RESTING-01",
-      "path": "source/布丁和曲奇/原型照片/cookie-chair-resting-20261225.jpg",
-      "bytes": 764061,
-      "sha256": "c03ecdd378bdfa07b64d906930c39008a45d30f3f54a881b75274cc59bbae6d1",
+      "path": "source/布丁和曲奇/原型照片/cookie-chair-resting-20261225.png",
+      "bytes": 4627209,
+      "sha256": "da08b6e5f1f6b74302964dc642ff828552544a8ada8e65b51c66642327e6a697",
       "status": "曲奇新增生活姿态真实参考照片（用户提供；非角色定稿或正式美术资产）",
       "note": "2560×1920 JPG，764,061 B；来源用户消息 np59d 附件 fh4nws-scaled_1000116289.jpg（附件 ID fh4nws）；台式机 DeepSeek 按原字节归档并实际看图：深色狸花猫在浅青绿色电脑椅上自然休息，前腿前伸、后腿放松、尾巴垂落、双眼半眯，保留深色狸花纹路。仅内部设计参考，不直接用于 README 展示。"
     },

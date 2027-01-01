@@ -77,7 +77,7 @@
 - 放稳前帧相对源图改动 106,040 像素（约 2.52%），改动框为 `[748, 596, 1280, 938]`；在校验区域 `[700,560]–[1360,1120]` 之外改动为 0，脸部、身体、桌面、两只散放积木、双腿与背景未被改动。
 - 放稳后检出 2 段拱足—桥墩接触（左右各一段）；放稳前检出 0 段；两组手部接触均保留。
 - 贴图检查：右手与拱块在放稳后不相邻，右手未压到拱块；左手在放稳前后都与拱块保持同一相对接触。
-- 审查图：[两帧全幅](review/wooden-blocks-contact-before-after.webp)、[局部上下对比](review/wooden-blocks-contact-before-after.png)、[空隙特写](review/wooden-blocks-contact-gap-closeup.png)。
+- 审查图：[两帧全幅](review/wooden-blocks-contact-before-after.png)、[局部上下对比](review/wooden-blocks-contact-before-after.png)、[空隙特写](review/wooden-blocks-contact-gap-closeup.png)。
 
 ## 已知边界
 
