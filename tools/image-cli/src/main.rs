@@ -7,6 +7,7 @@ mod prompt;
 mod provider;
 mod reliability;
 mod service;
+mod sync;
 
 use anyhow::{Context, Result, bail, ensure};
 use artwork::{Output, Prepared, Reference, ReferenceSnapshots, Role};
@@ -99,6 +100,9 @@ enum Command {
         #[command(subcommand)]
         action: directories::Action,
     },
+    /// 将 GitHub main 已提交的绘本文件单向增量复制到本地镜像。
+    #[command(help_template = HELP)]
+    Sync(sync::Options),
     /// 查看、列出或清理本机缓存。
     #[command(help_template = HELP, after_long_help = "清理保留创作交付及待核实计费记录。用 --cache-dir 指定位置。")]
     Cache {
@@ -430,6 +434,9 @@ fn preflight(
 }
 
 async fn run(cli: Cli) -> Result<()> {
+    if let Command::Sync(options) = &cli.command {
+        return sync::run(options);
+    }
     if let Command::Directories { action } = cli.command {
         return directories::run(cli.repo.as_deref(), action);
     }
@@ -489,7 +496,10 @@ async fn run(cli: Cli) -> Result<()> {
             }],
             cwd,
         ),
-        Command::Batch(_) | Command::Cache { .. } | Command::Directories { .. } => unreachable!(),
+        Command::Batch(_)
+        | Command::Cache { .. }
+        | Command::Directories { .. }
+        | Command::Sync(_) => unreachable!(),
     };
     for entry in &mut entries {
         if let Some(value) = &cli.provider {
