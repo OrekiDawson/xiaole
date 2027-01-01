@@ -458,9 +458,7 @@ impl Templates {
         });
         let Some(project_path) = project_path else {
             let prefix = match template_override {
-                Some(path) => fs::read_to_string(path).with_context(|| {
-                    format!("无法读取 UTF-8 通用提示词模板 {}。", path.display())
-                })?,
+                Some(path) => xiaole_text::Text::read(path)?.content,
                 None => String::new(),
             };
             let prefix = prefix.trim_start_matches('\u{feff}').trim().to_owned();
@@ -472,7 +470,9 @@ impl Templates {
                 legacy: false,
             });
         };
-        let data = fs::read_to_string(project_path).context("无法读取 UTF-8 绘本项目配置。")?;
+        let data = xiaole_text::Text::read(project_path)
+            .context("无法读取绘本项目配置。")?
+            .content;
         let project: Project =
             crate::parse_document(project_path, &data).context("绘本项目配置无效。")?;
         let legacy = project.stage_template.is_some()
@@ -483,14 +483,12 @@ impl Templates {
             });
         let template =
             template_override.map_or_else(|| root.join(&project.template), Path::to_path_buf);
-        let source = fs::read_to_string(&template)
-            .with_context(|| format!("无法读取提示词模板 {}。", template.display()))?;
+        let source = xiaole_text::Text::read(&template)?.content;
         let mut sections = parse_sections(&source)?;
         let mut version = vec![(&project.template, digest(source.as_bytes()))];
         if !legacy && template_override.is_none() {
             if let Some(path) = &project.stage_template {
-                let source = fs::read_to_string(root.join(path))
-                    .with_context(|| format!("无法读取阶段提示词模板 {}。", path.display()))?;
+                let source = xiaole_text::Text::read(&root.join(path))?.content;
                 sections.extend(parse_sections(&source)?);
                 version.push((path, digest(source.as_bytes())));
             }

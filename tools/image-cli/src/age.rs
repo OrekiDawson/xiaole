@@ -1,6 +1,5 @@
 use std::{
     collections::BTreeMap,
-    fs,
     num::{NonZeroU8, NonZeroU16},
     path::{Path, PathBuf},
 };
@@ -259,8 +258,9 @@ impl SelectedStage<'_> {
 }
 
 fn read_template(root: &Path, path: &Path) -> Result<String> {
-    let text = fs::read_to_string(root.join(path))
-        .with_context(|| format!("无法读取角色阶段模板 {}。", path.display()))?;
+    let text = xiaole_text::Text::read(&root.join(path))
+        .with_context(|| format!("无法读取角色阶段模板 {}。", path.display()))?
+        .content;
     let text = text.trim_start_matches('\u{feff}').trim();
     ensure!(
         !text.is_empty(),

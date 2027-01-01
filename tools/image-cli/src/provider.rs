@@ -1,8 +1,7 @@
 use std::collections::BTreeMap;
-use std::fs;
 use std::path::Path;
 
-use anyhow::{Context, Result, ensure};
+use anyhow::{Context, Result, bail, ensure};
 use reqwest::Url;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -163,14 +162,15 @@ impl Providers {
         let Some(path) = explicit.or(default.as_deref()) else {
             return Ok(Self::default());
         };
-        let content = match fs::read_to_string(path) {
-            Ok(content) => content,
-            Err(error) if explicit.is_none() && error.kind() == std::io::ErrorKind::NotFound => {
-                return Ok(Self::default());
+        let content =
+            xiaole_text::Text::read_optional(path).context("无法读取本机 Provider 配置。")?;
+        match content {
+            Some(content) => {
+                crate::parse_document(path, &content.content).context("本机 Provider 配置无效。")
             }
-            Err(error) => return Err(error).context("无法读取本机 Provider 配置。"),
-        };
-        crate::parse_document(path, &content).context("本机 Provider 配置无效。")
+            None if explicit.is_none() => Ok(Self::default()),
+            None => bail!("找不到本机 Provider 配置 {}。", path.display()),
+        }
     }
 
     pub fn reliability(&self, spec: &RequestSpec) -> crate::reliability::Policy {
@@ -245,10 +245,7 @@ impl Providers {
             "KimiArena 凭据来源只能选一种。"
         );
         if matches!(name, "ark" | "seedream" | "codex-server") {
-            ensure!(
-                task.complexity.is_none(),
-                "所选渠道未登记图像构图复杂度。"
-            );
+            ensure!(task.complexity.is_none(), "所选渠道未登记图像构图复杂度。");
         }
         if name == "codex-server" {
             ensure!(

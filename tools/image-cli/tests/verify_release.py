@@ -494,14 +494,26 @@ def verify_batch(cwd, baseline, config, sent, trace, repo):
     run([*baseline, "--execute", "batch", retry, "--round-size", 1, "--max-concurrency", 1], cwd, success=False)
     assert (cwd / "逐项输出/retry-good.png").is_file()
     (cwd / "absent-batch.txt").write_text("已补齐的批次提示词", encoding="utf-8")
-    run([*baseline, "--execute", "batch", retry, "--retry-failed"], cwd)
+    retry_report = cwd / "retry.json.results.json"
+    resume = [*baseline, "--execute", "batch", retry, "--retry-failed"]
+    if os.name == "nt":
+        rows = json.loads(retry_report.read_bytes())
+        rows[1]["retries"] = [{"step": "request", "reason": "茅", "wait_ms": 0}]
+        legacy = json.dumps(rows).replace(r"\u8305", "茅").encode("gbk")
+        assert b"\xc3\xa9" in legacy and json.loads(legacy)[1]["retries"][0]["reason"] == "é"
+        retry_report.write_bytes(legacy)
+        run([*resume, "--report-encoding", "GBK"], cwd)
+        report = retry_report.read_bytes().decode("gbk")
+        assert json.loads(report)[1]["retries"][0]["reason"] == "茅" and "已核对" in report
+        retry_report.write_bytes(report.encode("utf-8"))
+    else:
+        run(resume, cwd)
     assert len(sent) == count + 22
     assert (cwd / "逐项输出/retry-failed.png").is_file()
 
     # 与实机一致，交付后同步任务书，实际提示词及请求参数保持原样。
     policy = repo / "任务书.md"
     original_policy = policy.read_bytes()
-    retry_report = cwd / "retry.json.results.json"
     previous = json.loads(retry_report.read_text(encoding="utf-8"))
     try:
         policy.write_bytes(original_policy + "\n批次优先十张，可按依赖调整。\n".encode())
@@ -1043,8 +1055,8 @@ def main():
         assert "文件或目录不存在" in run([*baseline, "generate", "--scope", "assets", "--prompt", "missing.txt", "--name", "missing"], cwd, success=False)
         assert "指定路径是目录" in run([*baseline, "generate", "--scope", "assets", "--prompt", cwd, "--name", "directory"], cwd, success=False)
         invalid = cwd / "invalid.txt"
-        invalid.write_bytes(bytes([255, 254]))
-        assert "文件内容或编码无效" in run([*baseline, "generate", "--scope", "assets", "--prompt", invalid, "--name", "encoding"], cwd, success=False)
+        invalid.write_bytes(b"\xff\xfe\x00\xd8")
+        assert "无法解码" in run([*baseline, "generate", "--scope", "assets", "--prompt", invalid, "--name", "encoding"], cwd, success=False)
         ensemble = run([*baseline, "--print-prompt", *props, "--name", "ensemble", "--activity", "toy-play",
                         "--activity", "study", "--expression", "curious", "--cast", "fixed", "--fixed-character", "小乐同学甲"], cwd, display=True)
         assert "参与人物的手脚或座面接触" in ensemble

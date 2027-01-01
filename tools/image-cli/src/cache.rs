@@ -293,13 +293,9 @@ impl Request<'_> {
         if !self.pending.exists() {
             return Ok(());
         }
-        let cleanup_pending = fs::read_to_string(&self.output)
-            .ok()
-            .and_then(|text| text.lines().nth(1).map(str::to_owned))
-            .and_then(|line| serde_json::from_str::<serde_json::Value>(&line).ok())
-            .is_some_and(|state| {
-                state["owner"] == "xiaole-image" && state["status"] == "cleanup_pending"
-            });
+        let cleanup_pending = self
+            .codex_status()?
+            .is_some_and(|status| status == "cleanup_pending");
         if cleanup_pending {
             eprintln!("Codex 会话归档与删除均失败；已保留本次会话标识，下一次启动将重试删除。");
             return Ok(());
@@ -318,6 +314,19 @@ impl Request<'_> {
             }
         }
         Ok(())
+    }
+
+    fn codex_status(&self) -> Result<Option<String>> {
+        let status = xiaole_text::Text::read_record(&self.output)?
+            .and_then(|text| {
+                text.content
+                    .lines()
+                    .nth(1)
+                    .and_then(|line| serde_json::from_str::<serde_json::Value>(line).ok())
+            })
+            .filter(|state| state["owner"] == "xiaole-image")
+            .and_then(|state| state["status"].as_str().map(str::to_owned));
+        Ok(status)
     }
 
     fn clear(&self, kind: &str) -> Result<()> {
@@ -359,17 +368,11 @@ impl Request<'_> {
                 Err(error)
                     if matches!(job.spec.encoding, crate::provider::Encoding::CodexServer) =>
                 {
-                    let recoverable = fs::read_to_string(&self.output)
-                        .ok()
-                        .and_then(|text| text.lines().nth(1).map(str::to_owned))
-                        .and_then(|line| serde_json::from_str::<serde_json::Value>(&line).ok())
-                        .is_some_and(|state| {
-                            state["owner"] == "xiaole-image"
-                                && matches!(
-                                    state["status"].as_str(),
-                                    Some("running" | "cleanup_pending")
-                                )
-                        });
+                    let status = self
+                        .codex_status()
+                        .context("无法判断 Codex 会话能否恢复，已保留本机占用记录。")?;
+                    let recoverable =
+                        matches!(status.as_deref(), Some("running" | "cleanup_pending"));
                     if !recoverable {
                         let _ = fs::remove_file(&self.pending);
                         let _ = fs::remove_file(&self.output);

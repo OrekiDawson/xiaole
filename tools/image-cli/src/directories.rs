@@ -57,12 +57,16 @@ fn git(directory: &Path, args: &[&str]) -> Result<Vec<u8>> {
         .current_dir(directory)
         .output()
         .context("无法运行 Git")?;
-    ensure!(
-        result.status.success(),
-        "git {} 失败：{}",
-        args.join(" "),
-        String::from_utf8_lossy(&result.stderr).trim_end()
-    );
+    if !result.status.success() {
+        let declared = xiaole_text::configured_encoding("XIAOLE_GIT_OUTPUT_ENCODING")?;
+        let diagnostic = xiaole_text::Text::decode(&result.stderr, declared)
+            .context("Git 诊断无法解码；可用 XIAOLE_GIT_OUTPUT_ENCODING 指定实际编码")?;
+        bail!(
+            "git {} 失败：{}",
+            args.join(" "),
+            diagnostic.content.trim_end()
+        );
+    }
     Ok(result.stdout)
 }
 
@@ -245,9 +249,9 @@ pub(crate) fn run(directory: Option<&Path>, action: Action) -> Result<()> {
     let root = repository_root(directory.unwrap_or(&cwd))?;
     let entries = tracked_entries(&git(&root, &["ls-files", "-z"])?)?;
     let path = root.join(DOCUMENT);
-    let document =
-        fs::read_to_string(&path).with_context(|| format!("无法读取 {}", path.display()))?;
-    let range = register_range(&document)?;
+    let original = xiaole_text::Text::read(&path)?;
+    let document = &original.content;
+    let range = register_range(document)?;
     let register = match range.as_ref() {
         Some(range) => read_register(&document[range.clone()])?,
         None => Register::default(),
@@ -306,11 +310,14 @@ pub(crate) fn run(directory: Option<&Path>, action: Action) -> Result<()> {
                 "\n"
             };
             let tree = render_tree(&entries, &register, newline)?;
-            let updated = synchronize(&document, range, &tree, newline);
-            if updated != document {
+            let updated = synchronize(document, range, &tree, newline);
+            if updated != *document {
                 let parent = path.parent().context("找不到目录地图的父目录")?;
                 let mut temporary = tempfile::NamedTempFile::new_in(parent)?;
-                temporary.write_all(updated.as_bytes())?;
+                let bytes = original
+                    .encode(&updated)
+                    .context("无法保留目录结构的原编码")?;
+                temporary.write_all(&bytes)?;
                 temporary
                     .as_file()
                     .set_permissions(fs::metadata(&path)?.permissions())?;

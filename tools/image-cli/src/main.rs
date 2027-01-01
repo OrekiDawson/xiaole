@@ -16,7 +16,6 @@ use prompt::*;
 use provider::Providers;
 use serde::Deserialize;
 use std::{
-    fs,
     num::{NonZeroU8, NonZeroU16},
     path::{Path, PathBuf},
     process::ExitCode,
@@ -90,7 +89,7 @@ enum Command {
     /// 精修已有原图，须提供 edit=。
     #[command(help_template = HELP, after_long_help = TASK_HELP)]
     Refine(Task),
-    /// 按轮执行 UTF-8 JSON 任务数组。
+    /// 按轮执行任务清单或多组单图命令。
     #[command(help_template = HELP, after_long_help = batch::HELP)]
     Batch(batch::Options),
     /// 检查或同步《目录结构》中的 Git 跟踪目录和文件。
@@ -168,12 +167,18 @@ impl SizeProfile {
 #[derive(Args, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Task {
-    /// UTF-8 提示词文件。
+    /// 提示词文件，新建文件默认 UTF-8。
     #[arg(long)]
     prompt: PathBuf,
-    /// UTF-8 负向提示词文件，须由所选模型声明支持。
+    /// 显式指定无 BOM 提示词文件的编码，如 GBK、GB18030 或 UTF-16LE。
+    #[arg(long)]
+    prompt_encoding: Option<String>,
+    /// 负向提示词文件，须由所选模型声明支持。
     #[arg(long)]
     negative_prompt: Option<PathBuf>,
+    /// 显式指定无 BOM 负向提示词文件的编码。
+    #[arg(long, requires = "negative_prompt")]
+    negative_prompt_encoding: Option<String>,
     /// 新文件名，不含路径、空格或扩展名。
     #[arg(long)]
     name: String,
@@ -337,11 +342,17 @@ fn preflight(
     let stages = templates.resolve_stages(root, task)?;
     let output = Output::new(out, &task.name)?;
     let prompt_path = inputs.join(&task.prompt);
+    ensure!(!prompt_path.is_dir(), "无法读取提示词。指定路径是目录。");
+    let prompt_encoding = task
+        .prompt_encoding
+        .as_deref()
+        .map(str::parse)
+        .transpose()?;
+    let text = xiaole_text::Text::read_as(&prompt_path, prompt_encoding)?.content;
     ensure!(
-        !prompt_path.is_dir(),
-        "无法读取 UTF-8 提示词。指定路径是目录。"
+        task.negative_prompt_encoding.is_none() || task.negative_prompt.is_some(),
+        "指定负向提示词编码时也须提供负向提示词文件。"
     );
-    let text = fs::read_to_string(prompt_path).context("无法读取 UTF-8 提示词。")?;
     let mut references = task
         .references
         .iter()
@@ -404,8 +415,12 @@ fn preflight(
     )?;
     if let Some(path) = &task.negative_prompt {
         ensure!(spec.negative_prompt, "所选模型未声明支持独立负向提示词。");
-        let negative =
-            fs::read_to_string(inputs.join(path)).context("无法读取 UTF-8 负向提示词。")?;
+        let encoding = task
+            .negative_prompt_encoding
+            .as_deref()
+            .map(str::parse)
+            .transpose()?;
+        let negative = xiaole_text::Text::read_as(&inputs.join(path), encoding)?.content;
         let negative = negative.trim_start_matches('\u{feff}').trim();
         ensure!(!negative.is_empty(), "负向提示词不能为空。");
         spec.fields["negative_prompt"] = serde_json::json!(negative);

@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tempfile::NamedTempFile;
 use tokio::{sync::Semaphore, task::JoinSet};
+use xiaole_text::{Encoding, Text};
 
 use crate::{
     Action, Cli, Command, Entry,
@@ -41,6 +42,9 @@ pub struct Options {
     /// 指定结果报告路径。清单默认使用同路径的 .results.json，命令行任务默认 batch.results.json。
     #[arg(long)]
     report: Option<PathBuf>,
+    /// 指定现有无 BOM 报告的实际编码（如 GBK）。新建报告仍使用 UTF-8。
+    #[arg(long)]
+    report_encoding: Option<Encoding>,
     /// 每轮任务数，最多 5 项。整轮结束后自动启动下一轮。
     #[arg(long, default_value = "5")]
     round_size: NonZeroUsize,
@@ -162,8 +166,9 @@ fn read_manifest(path: &Path) -> Result<Vec<Item>> {
         defaults: serde_json::Map<String, Value>,
         tasks: Vec<Value>,
     }
-    let source = fs::read_to_string(path).context("无法读取 UTF-8 批处理清单。")?;
-    let list: TaskList = crate::parse_document(path, &source).context("批处理清单无效。")?;
+    let source = xiaole_text::Text::read(path).context("无法读取批处理清单。")?;
+    let list: TaskList =
+        crate::parse_document(path, &source.content).context("批处理清单无效。")?;
     let items = match list {
         TaskList::List(tasks) => tasks,
         TaskList::Group(Group { defaults, tasks }) => tasks
@@ -192,9 +197,8 @@ fn read_args(args: &[OsString]) -> Result<Vec<Item>> {
         .collect())
 }
 
-fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
-    let text = fs::read_to_string(path).context("无法读取批处理 JSON。")?;
-    serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|error| {
+fn read_report(text: &Text) -> Result<Vec<Row>> {
+    serde_json::from_str(&text.content).map_err(|error| {
         anyhow::anyhow!(
             "批处理 JSON 无效（第 {} 行，第 {} 列）。",
             error.line(),
@@ -203,10 +207,17 @@ fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
     })
 }
 
-fn save_report(path: &Path, rows: &[Row]) -> Result<()> {
+fn save_report(path: &Path, rows: &[Row], original: Option<&Text>) -> Result<()> {
+    let mut text = serde_json::to_string_pretty(rows)?;
+    text.push('\n');
+    let bytes = match original {
+        Some(previous) => previous
+            .encode(&text)
+            .context("无法保留批处理报告的原编码。")?,
+        None => text.into_bytes(),
+    };
     let mut file = NamedTempFile::new_in(path.parent().context("批处理报告缺少目录。")?)?;
-    serde_json::to_writer_pretty(&mut file, rows)?;
-    writeln!(file)?;
+    file.write_all(&bytes)?;
     file.as_file().sync_all()?;
     file.persist(path).context("无法保存批处理报告。")?;
     Ok(())
@@ -456,8 +467,13 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
     } else {
         None
     };
-    let previous: Vec<Row> = if options.retry_failed {
-        read_json(&report_path)?
+    let original_report = if cli.execute {
+        Text::read_record_as(&report_path, options.report_encoding)?
+    } else {
+        None
+    };
+    let previous = if options.retry_failed {
+        read_report(original_report.as_ref().context("找不到批处理报告。")?)?
     } else {
         Vec::new()
     };
@@ -491,7 +507,7 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
             row.completed = old.completed;
             row.retries = old.retries;
         }
-        save_report(&report_path, &rows)?;
+        save_report(&report_path, &rows, original_report.as_ref())?;
     }
 
     let mut outputs = HashSet::new();
@@ -559,11 +575,11 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                     &mut snapshots,
                 )?;
                 let path = std::path::absolute(out.path("png"))?;
-                let path = path.to_string_lossy();
+                let path = path.to_str().context("输出路径须为 Unicode。")?;
                 let key = if cfg!(windows) {
                     path.to_lowercase()
                 } else {
-                    path.into_owned()
+                    path.to_owned()
                 };
                 ensure!(outputs.insert(key), "清单内有重复输出路径。");
                 if let Some(previous) = &row.completed {
@@ -573,7 +589,7 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                         .context("找不到已保存的画稿。")?;
                     ensure!(
                         previous.image == image
-                            && out.completed_key(&request).as_deref()
+                            && out.completed_key(&request)?.as_deref()
                                 == Some(previous.key.as_str()),
                         "已成功任务的请求或成图与上次报告不一致，请检查原始交付。"
                     );
@@ -582,7 +598,7 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                 }
                 if cli.execute
                     && !cache.has_pending(&request.cache_key)
-                    && let Some(key) = out.completed_key(&request)
+                    && let Some(key) = out.completed_key(&request)?
                 {
                     row.completed = Some(Completion::read(key, &out)?);
                     row.detail = "同版成图和生成记录齐全，已跳过。".into();
@@ -632,7 +648,7 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
             .filter(|row| row.status == Status::Failed)
             .count();
         if cli.execute {
-            save_report(&report_path, &rows)?;
+            save_report(&report_path, &rows, original_report.as_ref())?;
         }
     }
     if cli.execute {
