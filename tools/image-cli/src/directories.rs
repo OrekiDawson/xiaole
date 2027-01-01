@@ -51,21 +51,10 @@ struct Register {
     conflicts: BTreeSet<Entry>,
 }
 
-pub(crate) fn git_process(directory: &Path) -> Command {
-    let mut command = Command::new("git");
-    command.current_dir(directory);
-    // Commands that capture Git output also run without a new console on Windows.
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        command.creation_flags(0x0800_0000);
-    }
-    command
-}
-
-pub(crate) fn git(directory: &Path, args: &[&str]) -> Result<Vec<u8>> {
-    let result = git_process(directory)
+fn git(directory: &Path, args: &[&str]) -> Result<Vec<u8>> {
+    let result = Command::new("git")
         .args(args)
+        .current_dir(directory)
         .output()
         .context("无法运行 Git")?;
     ensure!(
@@ -89,16 +78,13 @@ fn repository_root(directory: &Path) -> Result<PathBuf> {
     root.map(PathBuf::from).context("Git 未返回仓库根目录")
 }
 
-pub(crate) fn git_records(output: &[u8]) -> Result<impl Iterator<Item = &str>> {
-    Ok(std::str::from_utf8(output)
-        .context("Git 跟踪路径须为 UTF-8")?
-        .split('\0')
-        .filter(|record| !record.is_empty()))
-}
-
 fn tracked_entries(output: &[u8]) -> Result<BTreeSet<Entry>> {
     let mut entries = BTreeSet::new();
-    for path in git_records(output)? {
+    for path in output
+        .split(|byte| *byte == 0)
+        .filter(|path| !path.is_empty())
+    {
+        let path = std::str::from_utf8(path).context("Git 跟踪路径须为 UTF-8")?;
         let components: Vec<_> = path.split('/').map(str::to_owned).collect();
         for depth in 1..components.len() {
             entries.insert((components[..depth].to_vec(), Kind::Directory));
