@@ -330,6 +330,49 @@ fn default_state_dir() -> Result<PathBuf> {
         .join("XiaoleDriveSync"))
 }
 
+fn outside_worktree(path: &Path) -> Result<PathBuf> {
+    let path = std::path::absolute(path)?;
+    let mut ancestor = path.as_path();
+    while !ancestor.try_exists()? {
+        ancestor = ancestor.parent().context("同步路径缺少可用的父目录")?;
+    }
+    let root = ancestor.canonicalize()?;
+    ensure!(
+        root.is_dir(),
+        "同步路径的现存部分不是目录：{}",
+        root.display()
+    );
+    let git = crate::directories::git_process(&root)
+        .env("LC_ALL", "C")
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .env_remove("GIT_CEILING_DIRECTORIES")
+        .args([
+            "rev-parse",
+            "--is-inside-work-tree",
+            "--is-inside-git-dir",
+            "--is-bare-repository",
+        ])
+        .output()
+        .context("无法检查同步路径的 Git 归属")?;
+    if git.status.success() {
+        ensure!(
+            std::str::from_utf8(&git.stdout)?
+                .lines()
+                .all(|line| line == "false"),
+            "同步路径不能位于 Git 工作树或仓库内：{}",
+            path.display()
+        );
+    } else {
+        ensure!(
+            git.stderr.starts_with(b"fatal: not a git repository"),
+            "无法确认同步路径位于 Git 仓库之外：{}",
+            String::from_utf8_lossy(&git.stderr).trim()
+        );
+    }
+    Ok(root.join(path.strip_prefix(ancestor)?))
+}
+
 fn lock_file(path: &Path) -> Result<Option<File>> {
     let file = OpenOptions::new()
         .read(true)
@@ -348,6 +391,11 @@ pub(super) fn run(options: &Options) -> Result<()> {
     let default_dir = default_state_dir()?;
     let state_dir = options.state_dir.as_deref().unwrap_or(&default_dir);
     if options.background {
+        outside_worktree(state_dir)?;
+        outside_worktree(&default_dir)?;
+        if let Some(path) = &options.destination {
+            outside_worktree(path)?;
+        }
         let mut worker = Command::new(std::env::current_exe()?);
         worker
             .creation_flags(CREATE_NO_WINDOW)
@@ -368,6 +416,7 @@ pub(super) fn run(options: &Options) -> Result<()> {
         return sync_once(options, state_dir);
     }
 
+    let default_dir = outside_worktree(&default_dir)?;
     fs::create_dir_all(&default_dir)?;
     let Some(_worker_lock) = lock_file(&default_dir.join("background.lock"))? else {
         return Ok(());
@@ -390,21 +439,21 @@ fn sync_once(options: &Options, state_dir: &Path) -> Result<()> {
         None => mirror::my_drive()?.join("小乐"),
     };
     ensure!(target.is_absolute(), "同步目标须为绝对路径");
-    let parent = target
-        .parent()
-        .context("同步目标需要一个现存的父目录")?
-        .canonicalize()?;
-    let destination = parent.join(target.file_name().context("同步目标缺少目录名")?);
-    fs::create_dir_all(&state_dir)?;
-    let state_dir = state_dir.canonicalize()?;
-    let Some(_sync_lock) = lock_file(&state_dir.join("sync.lock"))? else {
-        println!("已有同步运行，本次跳过");
-        return Ok(());
-    };
+    let destination = outside_worktree(&target)?;
+    let state_dir = outside_worktree(state_dir)?;
+    ensure!(
+        destination.parent().is_some_and(Path::is_dir),
+        "同步目标需要一个现存的父目录"
+    );
     ensure!(
         !destination.starts_with(&state_dir) && !state_dir.starts_with(&destination),
         "同步缓存与目标目录须分开"
     );
+    fs::create_dir_all(&state_dir)?;
+    let Some(_sync_lock) = lock_file(&state_dir.join("sync.lock"))? else {
+        println!("已有同步运行，本次跳过");
+        return Ok(());
+    };
     if let Some(info) = metadata(&destination)? {
         ensure!(info.is_dir(), "同步目标不是目录");
     }
