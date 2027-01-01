@@ -9,11 +9,11 @@
 | 布丁 · 睡眠呼吸 | [播放 WebP](../../../动画/动画校样/布丁午睡呼吸-预演.webp) | 3.0 秒循环。肩背随呼吸缓慢抬起再落下；头部、遮眼前爪和尾巴基本保持不动。 |
 | 曲奇 · 椅憩呼吸与尾尖轻摆 | [播放 WebP](../../../动画/动画校样/曲奇呼吸与摆尾-预演.webp) | 3.0 秒循环。胸背轻呼吸；尾巴中后段随呼吸轻摆、节奏略错开；头部和耳朵基本保持不动。 |
 
-![布丁睡眠呼吸静息与吸气峰值局部对照](xiaole-pudding-sleep-breath-v1-detail.webp)
+![布丁睡眠呼吸静息与吸气峰值局部对照](xiaole-pudding-sleep-breath-v1-detail.png)
 
-![曲奇椅憩呼吸与尾尖轻摆静息与吸气峰值局部对照](xiaole-cookie-chair-breath-tail-v1-detail.webp)
+![曲奇椅憩呼吸与尾尖轻摆静息与吸气峰值局部对照](xiaole-cookie-chair-breath-tail-v1-detail.png)
 
-[布丁关键帧总览](xiaole-pudding-sleep-breath-v1-contact.webp) · [曲奇关键帧总览](xiaole-cookie-chair-breath-tail-v1-contact.webp)
+[布丁关键帧总览](xiaole-pudding-sleep-breath-v1-contact.png) · [曲奇关键帧总览](xiaole-cookie-chair-breath-tail-v1-contact.png)
 
 ## 做法与范围
 

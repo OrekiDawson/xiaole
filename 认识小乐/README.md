@@ -2,7 +2,7 @@
 
 小乐头顶有一撮怎么也压不平的头发。低头翻书的时候，那撮头发也跟着往前探，好像也想看看下一页。
 
-<p align="center"><a href="小乐笑了.webp"><img src="小乐笑了.webp" width="280" alt="小乐笑起来，头顶翘着一撮黑发"></a></p>
+<p align="center"><a href="小乐笑了.png"><img src="小乐笑了.png" width="280" alt="小乐笑起来，头顶翘着一撮黑发"></a></p>
 
 ## 抱着书的小乐
 
