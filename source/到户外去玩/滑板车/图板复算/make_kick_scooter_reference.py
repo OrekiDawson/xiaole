@@ -1,21 +1,23 @@
 """小乐玩滑板车：前双轮后单轮三轮脚蹬滑板车的比例与运动相位参考。
 
 Pillow 生成：
-  kick-scooter-scale-reference.png  侧视比例、部件与尺寸
-  kick-scooter-motion-phases.png    蹬地—离地—收脚—滑行—减速—停车六相位
+  滑板车比例与部件.png  侧视比例、部件与尺寸
+  滑板车六相位.png    蹬地—离地—收脚—滑行—减速—停车六相位
   kick-scooter-motion-params.json   尺寸、动作相位、车轮/地面/接触参数
 
 示意参考不是最终美术；原画、关键姿势、分层与动态由 GPT 成员按 docs/小乐的滑板车.md 制作。
 """
 
 import json
+import sys
 from math import atan2, cos, degrees, hypot, pi, radians, sin, sqrt
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent
-FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+sys.path.insert(0, str(ROOT.parents[3] / "tools"))
+from technical_fonts import misans as font
 
 # 尺寸（厘米，侧视：x 向前，y 向上，地面 y=0）。
 REAR_CENTER = (-27.0, 4.0)
@@ -43,13 +45,6 @@ PALETTE = {
     "sock_band": "#2F5F96", "shoe": "#2F5F96", "shoe_white": "#F4F1E9",
     "helmet": "#3D7FB5", "shadow": "#E0D8CB",
 }
-
-
-def font(size):
-    try:
-        return ImageFont.truetype(FONT, size, index=2)
-    except OSError:
-        return ImageFont.load_default()
 
 
 def smooth(x):
@@ -128,15 +123,15 @@ def draw_scene(t, size=(560, 520), labels=True, phase_name="", scale=None, floor
         ln([(x, -3), (x - 8, -3)], fill="#D8CFC2", width=2)
 
     # 后轮（单轮，带柔光）与前双轮（侧视重叠）。
-    for (cx, cy), r in ((REAR_CENTER, REAR_RADIUS), (FRONT_CENTER, FRONT_RADIUS)):
-        ell(cx, cy, r + 1.6, r + 1.6, fill=PALETTE["glow"])
-        ell(cx, cy, r, r, fill=PALETTE["wheel"], outline=PALETTE["frame_dark"], width=2)
-        ell(cx, cy, r * 0.42, r * 0.42, fill=PALETTE["wheel_hub"])
+    for (wheel_x, wheel_y), r in ((REAR_CENTER, REAR_RADIUS), (FRONT_CENTER, FRONT_RADIUS)):
+        ell(wheel_x, wheel_y, r + 1.6, r + 1.6, fill=PALETTE["glow"])
+        ell(wheel_x, wheel_y, r, r, fill=PALETTE["wheel"], outline=PALETTE["frame_dark"], width=2)
+        ell(wheel_x, wheel_y, r * 0.42, r * 0.42, fill=PALETTE["wheel_hub"])
         ang = wheel_angle(t, r)
         for k in range(4):
             a = ang + k * pi / 2
-            ln([(cx + cos(a) * r * 0.38, cy + sin(a) * r * 0.38),
-                (cx + cos(a) * r * 0.85, cy + sin(a) * r * 0.85)],
+            ln([(wheel_x + cos(a) * r * 0.38, wheel_y + sin(a) * r * 0.38),
+                (wheel_x + cos(a) * r * 0.85, wheel_y + sin(a) * r * 0.85)],
                fill=PALETTE["wheel_hub"], width=2)
     # 后轮刹车挡泥板。
     pen.pieslice([P(REAR_CENTER[0] - REAR_RADIUS - 4, REAR_CENTER[1] + REAR_RADIUS + 6)[0],
@@ -144,6 +139,8 @@ def draw_scene(t, size=(560, 520), labels=True, phase_name="", scale=None, floor
                   P(REAR_CENTER[0] + REAR_RADIUS + 4, REAR_CENTER[1] + REAR_RADIUS + 6)[0],
                   P(REAR_CENTER[0] - REAR_RADIUS - 4, REAR_CENTER[1] - REAR_RADIUS - 4)[1]],
                  180, 360, fill=PALETTE["frame"])
+    # 后轮轴通过支架连接踏板。
+    ln([REAR_CENTER, (DECK[0] + 2, DECK[2] + 1)], fill=PALETTE["frame_dark"], width=5)
     # 踏板。
     rr(DECK[0], DECK[1], DECK[2], DECK[3], r=4, fill=PALETTE["deck"], outline=PALETTE["deck_dark"], width=2)
     rr(DECK[0] + 3, DECK[1] - 3, DECK[3] - 1.2, DECK[3] - 0.2, r=2, fill="#6FB0AE")
@@ -340,69 +337,6 @@ def draw_child(pen, P, t, scale):
                  P(hx + 6, hy - 4.5)[0], P(hx + 6, hy - 4.5)[1]], fill="#E9967F")
 
 
-def draw_standing_child(pen, P, scale):
-    """140 cm 站姿参考（侧视），用于与滑板车并排比较高度。"""
-    foot_a = (-7.0, 0.0)
-    foot_b = (7.0, 0.0)
-    hip = (0.0, 72.0)
-    shoulder = (1.0, 108.0)
-    head = (2.0, 126.0)
-    knee_a = ik(hip, foot_a, LEG, +1)
-    knee_b = ik(hip, foot_b, LEG, +1)
-    for (foot, knee) in ((foot_a, knee_a), (foot_b, knee_b)):
-        pen.line([P(hip[0], hip[1] - 4), P(*knee)], fill=PALETTE["shorts"], width=11)
-        sock_top = (knee[0] + 0.35 * (foot[0] - knee[0]), knee[1] + 0.35 * (foot[1] - knee[1]))
-        pen.line([P(*knee), P(*sock_top)], fill=PALETTE["skin"], width=7)
-        pen.line([P(*sock_top), P(foot[0], foot[1] + 7)], fill=PALETTE["sock"], width=7)
-        for f in (0.35, 0.55):
-            p = (sock_top[0] + (foot[0] - sock_top[0]) * f, sock_top[1] + (foot[1] + 7 - sock_top[1]) * f)
-            pen.line([P(p[0] - 2.8, p[1]), P(p[0] + 2.8, p[1])], fill=PALETTE["sock_band"], width=4)
-        pen.ellipse([P(foot[0] - 6, 6)[0], P(foot[0] - 6, 6)[1],
-                     P(foot[0] + 8, 0)[0], P(foot[0] + 8, 0)[1]],
-                    fill=PALETTE["shoe_white"], outline=PALETTE["shoe"])
-        pen.arc([P(foot[0] - 6, 6)[0], P(foot[0] - 6, 6)[1],
-                 P(foot[0] + 8, 0)[0], P(foot[0] + 8, 0)[1]], 180, 360, fill=PALETTE["shoe"], width=3)
-        pen.ellipse([P(knee[0] - 4.5, knee[1] + 4.5)[0], P(knee[0] - 4.5, knee[1] + 4.5)[1],
-                     P(knee[0] + 4.5, knee[1] - 4.5)[0], P(knee[0] + 4.5, knee[1] - 4.5)[1]],
-                    fill=PALETTE["pad"], outline=PALETTE["frame_dark"])
-    pen.polygon([P(-12, 78), P(12, 78), P(10, 60), P(-10, 60)], fill=PALETTE["shorts"])
-    pen.polygon([P(-15, 74), P(15, 74), P(16, 108), P(-14, 108)], fill=PALETTE["jacket"],
-                outline=PALETTE["jacket"])
-    pen.polygon([P(-14, 108), P(16, 108), P(14, 96), P(-12, 96)], fill=PALETTE["jacket_white"])
-    pen.line([P(0, 74), P(1, 108)], fill=PALETTE["jacket_white"], width=2)
-    # 手臂自然下垂
-    for side in (-1, 1):
-        sh = (side * 15, 102)
-        hand = (side * 19 + 2, 68)
-        el = ik(sh, hand, ARM, -1)
-        pen.line([P(*sh), P(*el)], fill=PALETTE["jacket"], width=9)
-        pen.line([P(*el), P(*hand)], fill=PALETTE["jacket"], width=8)
-        pen.ellipse([P(hand[0] - 3.5, hand[1] + 3.5)[0], P(hand[0] - 3.5, hand[1] + 3.5)[1],
-                     P(hand[0] + 3.5, hand[1] - 3.5)[0], P(hand[0] + 3.5, hand[1] - 3.5)[1]],
-                    fill=PALETTE["skin"])
-    pen.line([P(1, 108), P(2, 116)], fill=PALETTE["skin"], width=7)
-    hx, hy = head
-    pen.ellipse([P(hx - 14, hy + 14)[0], P(hx - 14, hy + 14)[1],
-                 P(hx + 14, hy - 14)[0], P(hx + 14, hy - 14)[1]], fill=PALETTE["skin"])
-    pen.pieslice([P(hx - 15, hy + 15)[0], P(hx - 15, hy + 15)[1],
-                  P(hx + 15, hy - 15)[0], P(hx + 15, hy - 15)[1]], 190, 350, fill=PALETTE["hair"])
-    pen.polygon([P(hx + 2, hy + 13), P(hx + 13, hy + 9), P(hx + 12, hy + 4), P(hx + 4, hy + 7)],
-                fill=PALETTE["hair"])
-    pen.pieslice([P(hx - 16, hy + 17)[0], P(hx - 16, hy + 17)[1],
-                  P(hx + 16, hy - 17)[0], P(hx + 16, hy - 17)[1]], 180, 360,
-                 fill=PALETTE["helmet"], outline=PALETTE["frame_dark"], width=2)
-    pen.arc([P(hx - 16, hy + 17)[0], P(hx - 16, hy + 17)[1],
-             P(hx + 16, hy - 17)[0], P(hx + 16, hy - 17)[1]], 200, 340,
-            fill=PALETTE["jacket_white"], width=3)
-    pen.line([P(hx - 10, hy + 2), P(hx - 5, hy - 12), P(hx + 2, hy - 14)],
-             fill=PALETTE["frame_dark"], width=2)
-    ex, ey = hx + 7.5, hy + 1.0
-    pen.ellipse([P(ex - 1.6, ey + 2)[0], P(ex - 1.6, ey + 2)[1],
-                 P(ex + 1.6, ey - 2)[0], P(ex + 1.6, ey - 2)[1]], fill=PALETTE["ink"])
-    pen.arc([P(hx + 4, hy - 3)[0], P(hx + 4, hy - 3)[1],
-             P(hx + 12, hy - 9)[0], P(hx + 12, hy - 9)[1]], 20, 150, fill=PALETTE["ink"], width=2)
-
-
 PHASES = [
     (0.20, "蹬地推进：蹬地脚固定在地面接触点，前双轮和后轮同步滚动"),
     (0.50, "蹬地末：脚尖离地前，身体略前倾，支撑腿屈膝"),
@@ -414,89 +348,53 @@ PHASES = [
 
 
 def make_phases():
-    cell_w, cell_h = 380, 360
-    cols, rows = 3, 2
-    sheet = Image.new("RGB", (cols * cell_w + 20, rows * (cell_h + 34) + 54), "#F3EADF")
+    cell_w, cell_h = 400, 370
+    cols, rows = 2, 3
+    sheet = Image.new("RGB", (cols * cell_w + 20, rows * (cell_h + 43) + 94), "#F3EADF")
     pen = ImageDraw.Draw(sheet)
-    pen.text((20, 12), "小乐玩滑板车 · 蹬地—收脚—滑行—减速—停车六相位（示意）",
-             fill=PALETTE["ink"], font=font(25))
+    pen.text((20, 12), "滑板车的六个动作",
+             fill=PALETTE["ink"], font=font(48, title=True))
     for i, (t, name) in enumerate(PHASES):
         col, row = i % cols, i // cols
         img = draw_scene(t, (cell_w - 20, cell_h - 20), labels=False, phase_name=name)
         x = 20 + col * cell_w
-        y = 58 + row * (cell_h + 34)
-        sheet.paste(img, (x, y + 26))
-        pen.text((x + 6, y), f"{t:.2f} s  {name.split('：')[0]}", fill=PALETTE["sub"], font=font(18))
-    sheet.save(ROOT / "kick-scooter-motion-phases.png")
-
-
-def dim(pen, P, x0, y0, x1, y1, label, offset=(0, 0)):
-    a, b = P(x0, y0), P(x1, y1)
-    pen.line([a, b], fill=PALETTE["sub"], width=2)
-    for x, y in ((x0, y0), (x1, y1)):
-        pen.line([P(x - 3, y), P(x + 3, y)], fill=PALETTE["sub"], width=2)
-    pen.text((min(a[0], b[0]) + offset[0], min(a[1], b[1]) + offset[1] - 4),
-             label, fill=PALETTE["ink"], font=font(17))
+        y = 96 + row * (cell_h + 43)
+        sheet.paste(img, (x, y + 40))
+        pen.text((x + 6, y), f"{t:.2f} s  {name.split('：')[0]}", fill=PALETTE["sub"], font=font(29))
+    sheet.save(ROOT.parent / "滑板车六相位.png")
 
 
 def make_scale():
-    width, height = 1400, 900
-    scale, floor, cx = 4.2, 840, 30.0
-
-    def P(x, y):
-        return (width / 2 + (x - cx) * scale, floor - y * scale)
-
-    # 左：滑板车空车；右：140 cm 站姿角色。
-    image = draw_scene(1.8, (width, height), labels=False, scale=scale, floor=floor, cx=cx, show_child=False)
+    width, height = 840, 1240
+    scale, floor = 4.0, 752
+    image = draw_scene(0, (width, height), labels=False, scale=scale, floor=floor,
+                       cx=16, show_child=False)
     pen = ImageDraw.Draw(image)
-    draw_standing_child(pen, lambda x, y: P(x + 85.0, y), scale)
+    pen.text((42, 34), "三轮滑板车的比例", fill=PALETTE["ink"], font=font(54, title=True))
+    pen.text((42, 109), "侧面示意 · 尺寸单位为厘米", fill=PALETTE["sub"], font=font(35))
 
-    def dim(x0, y0, x1, y1, label, offset=(0, 0)):
-        a, b = P(x0, y0), P(x1, y1)
-        pen.line([a, b], fill=PALETTE["sub"], width=2)
-        for x, y in ((x0, y0), (x1, y1)):
-            pen.line([P(x - 2.5, y), P(x + 2.5, y)], fill=PALETTE["sub"], width=2)
-        pen.text((min(a[0], b[0]) + offset[0], min(a[1], b[1]) + offset[1] - 4),
-                 label, fill=PALETTE["ink"], font=font(17))
+    def ruler(x, cm):
+        top = floor - cm * scale
+        pen.line((x, top, x, floor), fill=PALETTE["sub"], width=3)
+        for y in (top, floor):
+            pen.line((x - 12, y, x + 12, y), fill=PALETTE["sub"], width=3)
+        pen.text((x, top - 17), f"{cm:g}", fill=PALETTE["ink"], font=font(37), anchor="ms")
 
-    pen.text((30, 22), "小乐三轮脚蹬滑板车 · 比例与部件参考（示意，单位 cm）",
-             fill=PALETTE["ink"], font=font(30))
-    pen.text((30, 64), "前双轮、后单轮；左为空车，右为 140 cm 站姿角色；蓝白/青绿、鲸鱼图案与柔光轮；示意不是最终美术。",
-             fill=PALETTE["sub"], font=font(18))
-    # 滑板车尺寸
-    dim(-45, 0, -45, HANDLE_HEIGHT, "车把高 84", (-100, 0))
-    dim(-38, 0, -38, DECK_HEIGHT, "踏板高 10", (-90, 0))
-    dim(-27, -14, FRONT_CENTER[0], -14, "轴距 55", (0, 16))
-    dim(DECK[0], -25, DECK[1], -25, "踏板长 50 / 宽 13", (0, 16))
-    dim(-34, -36, 46, -36, "车长约 82", (0, 16))
-    pen.text((P(-34, 0)[0] - 40, P(-34, 0)[1] + 80),
-             "前轮 Ø12×2 / 后轮 Ø8×1", fill=PALETTE["ink"], font=font(17))
-    pen.text((P(38, 0)[0] + 10, P(38, 0)[1] - 40),
-             "车把宽 30", fill=PALETTE["ink"], font=font(17))
-    # 角色高度
-    dim(115, 0, 115, CHILD_HEIGHT, "小乐 140", (10, 0))
-    # 标签
-    labels = [
-        ("前双轮（侧视重叠）", (36, 6), (58, 128)),
-        ("趣味发光轮（柔光）", (30, 12), (62, 168)),
-        ("后单轮 + 后挡泥板刹车", (-27, 4), (-108, 104)),
-        ("车把与双手握点", HANDLE, (-112, 150)),
-        ("踏板与小鲸鱼图案", (10, 9), (-108, 40)),
-        ("转向立管", (25, 50), (46, 96)),
-        ("童趣头盔、护肘、护膝与护腕", (92, 126), (128, 178)),
-        ("蓝白运动服、条纹袜与运动鞋", (92, 70), (128, 96)),
+    ruler(132, HANDLE_HEIGHT)
+    ruler(684, CHILD_HEIGHT)
+    pen.text((132, 798), "车把高度", fill=PALETTE["sub"], font=font(33), anchor="mt")
+    pen.text((684, 798), "儿童表现尺度", fill=PALETTE["sub"], font=font(33), anchor="mt")
+    pen.line((42, 870, 798, 870), fill="#d9c8ad", width=2)
+    rows = [
+        "车把宽 30，高度可调 67～94",
+        "踏板约 50 × 13，离地约 10",
+        "前双轮直径 12，后单轮直径 8",
+        "轴距约 55，车长约 82",
+        "后挡泥板兼作刹车",
     ]
-    for text, (x, y), (tx, ty) in labels:
-        p0 = P(x, y)
-        p1 = P(tx, ty)
-        pen.line([p0, p1], fill=PALETTE["sub"], width=1)
-        pen.ellipse([p0[0] - 4, p0[1] - 4, p0[0] + 4, p0[1] + 4], fill=PALETTE["sub"])
-        pen.text((p1[0] - (len(text) * 9 if tx > 2 else 0), p1[1] - 22), text,
-                 fill=PALETTE["ink"], font=font(17))
-    pen.text((30, height - 38),
-             "公开产品参考：前轮约 120 mm、后轮约 80 mm、踏板 33～58 cm、车把 67～94 cm 可调；本场景按 140 cm 角色取车把 84 cm、踏板 50 cm、轴距 55 cm。",
-             fill=PALETTE["sub"], font=font(15))
-    image.save(ROOT / "kick-scooter-scale-reference.png")
+    for i, label in enumerate(rows):
+        pen.text((42, 910 + i * 59), label, fill=PALETTE["ink"], font=font(36), anchor="lt")
+    image.save(ROOT.parent / "滑板车比例与部件.png")
 
 
 def main():

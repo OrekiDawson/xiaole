@@ -1,22 +1,24 @@
 """小乐蹦床场景：比例参考与连续弹跳动作示意。
 
 只使用 Pillow。输出：
-  trampoline-scale-reference.png  正面比例与部件参考（cm）
-  trampoline-motion-guide.gif     1.2 s 连续弹跳动作示意（正面）
-  trampoline-motion-phases.png    六个关键相位对照
+  蹦床比例与部件.png  正面比例与部件参考（cm）
+  蹦床连续弹跳示意.gif     1.2 s 连续弹跳动作示意（正面）
+  蹦床六相位.png    六个关键相位对照
   trampoline-motion-params.json   动作参数
 
 示意内容不是最终美术稿；角色、衣料、围网和跳布以 GPT 美术与后续分层为准。
 """
 
 import json
+import sys
 from math import cos, exp, pi, sin
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent
-FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+sys.path.insert(0, str(ROOT.parents[3] / "tools"))
+from technical_fonts import misans as font
 
 # 尺寸（厘米）。
 MAT_RIM = 45.0
@@ -61,13 +63,6 @@ PALETTE = {
     "shoe_white": "#F4F1E9",
     "whale": "#2F7F8E",
 }
-
-
-def font(size):
-    try:
-        return ImageFont.truetype(FONT, size, index=2)
-    except OSError:
-        return ImageFont.load_default()
 
 
 def smooth(x):
@@ -319,7 +314,7 @@ def draw_phase_text(pen, t, width, phase_names):
             label = name
             break
     label = label or phase_names[-1][1]
-    pen.text((16, 12), f"t = {t:.2f} s  ·  {label}", fill=PALETTE["ink"], font=font(20))
+    pen.text((16, 12), f"t = {t:.2f} s  ·  {label}", fill=PALETTE["ink"], font=font(21, title=True))
     pen.text((16, 38), "动作与比例示意，非定稿美术", fill=PALETTE["sub"], font=font(13))
 
 
@@ -355,21 +350,21 @@ def stagger(v, *args, **kwargs):
 
 def make_phases():
     key_times = [0.00, 0.12, 0.22, 0.487, 0.62, 0.86]
-    key_names = ["0.00 蓄力最低点", "0.12 蹬伸回弹", "0.22 双脚离床", "0.49 最高点",
-                 "0.62 下落", "0.86 落床缓冲"]
-    cell_w, cell_h = 380, 445
-    cols, rows = 3, 2
-    sheet = Image.new("RGB", (cols * cell_w + 20, rows * (cell_h + 30) + 50), "#F3EADF")
+    key_names = ["0.00 s 蓄力最低点", "0.12 s 蹬伸回弹", "0.22 s 双脚离床", "0.49 s 最高点",
+                 "0.62 s 下落", "0.86 s 落床缓冲"]
+    cell_w, cell_h = 400, 470
+    cols, rows = 2, 3
+    sheet = Image.new("RGB", (cols * cell_w + 20, rows * (cell_h + 43) + 94), "#F3EADF")
     pen = ImageDraw.Draw(sheet)
-    pen.text((20, 12), "小乐玩蹦床 · 连续弹跳关键相位（示意）", fill=PALETTE["ink"], font=font(26))
+    pen.text((20, 12), "蹦床的六个动作", fill=PALETTE["ink"], font=font(48, title=True))
     for i, (t, name) in enumerate(zip(key_times, key_names)):
         col, row = i % cols, i // cols
         img = scene_frame(t, (cell_w - 20, cell_h - 20), labels=False)
         x = 20 + col * cell_w
-        y = 56 + row * (cell_h + 30)
-        sheet.paste(img, (x, y + 26))
-        pen.text((x + 6, y), name, fill=PALETTE["sub"], font=font(18))
-    sheet.save(ROOT / "trampoline-motion-phases.png")
+        y = 96 + row * (cell_h + 43)
+        sheet.paste(img, (x, y + 40))
+        pen.text((x + 6, y), name, fill=PALETTE["sub"], font=font(29))
+    sheet.save(ROOT.parent / "蹦床六相位.png")
 
 
 def make_gif():
@@ -378,71 +373,47 @@ def make_gif():
     count = round(LOOP * fps)
     for i in range(count):
         frames.append(scene_frame(i / fps))
-    frames[0].save(ROOT / "trampoline-motion-guide.gif", save_all=True, append_images=frames[1:],
+    frames[0].save(ROOT.parent / "蹦床连续弹跳示意.gif", save_all=True, append_images=frames[1:],
                    duration=[round(1000 / fps)] * len(frames), loop=0, optimize=True)
 
 
 def draw_scale():
-    width, height = 1100, 1000
-    image, pen, P = new_canvas(width, height, height - 70, 2.75)
+    width, height = 840, 1230
+    image, pen, P = new_canvas(width, height, 835, 2.66)
     draw_trampoline(pen, P, 0, layer="back")
     draw_trampoline(pen, P, 0, layer="main")
-    draw_child(pen, P, 0, standing=True)
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    op = ImageDraw.Draw(overlay)
-    draw_net_front(op, P)
+    draw_net_front(ImageDraw.Draw(overlay), P)
     image = Image.alpha_composite(image, overlay)
     pen = ImageDraw.Draw(image)
     draw_poles(pen, P)
-    pen.text((30, 20), "小乐圆形蹦床 · 比例与部件参考（示意，单位 cm）", fill=PALETTE["ink"], font=font(30))
-    pen.text((30, 62), "5 ft 圆形童用蹦床；人物 140 cm；围网取标准上限 180 cm，包住 35 cm 弹跳的头顶（约 218 cm）。",
-             fill=PALETTE["sub"], font=font(18))
+    pen.text((42, 34), "圆形蹦床的比例", fill=PALETTE["ink"], font=font(54, title=True))
+    pen.text((42, 109), "正面示意 · 尺寸单位为厘米", fill=PALETTE["sub"], font=font(35))
 
-    def dim(x, z0, z1, label, side=1):
-        a = P(x, z0)
-        b = P(x, z1)
-        pen.line([a, b], fill=PALETTE["sub"], width=2)
-        for zz in (z0, z1):
-            p0 = P(x - 6, zz)
-            p1 = P(x + 6, zz)
-            pen.line([p0, p1], fill=PALETTE["sub"], width=2)
-        tx = a[0] + 10 * side
-        pen.text((min(tx, width - 150) if side > 0 else max(8, tx - 140), (a[1] + b[1]) / 2 - 8),
-                 label, fill=PALETTE["ink"], font=font(19))
+    def ruler(x, bottom, top, label, anchor):
+        a, b = P(x, bottom), P(x, top)
+        color = PALETTE["sub"]
+        pen.line((a, b), fill=color, width=3)
+        for px, py in (a, b):
+            pen.line((px - 10, py, px + 10, py), fill=color, width=3)
+        shift = 19 if anchor == "lm" else -19
+        pen.text((a[0] + shift, (a[1] + b[1]) / 2), label,
+                 fill=PALETTE["ink"], font=font(36), anchor=anchor)
 
-    dim(-100, 0, MAT_RIM, "跳布面高 45")
-    dim(-126, MAT_RIM, NET_TOP, "围网高 180")
-    dim(-152, 0, NET_TOP, "总高 225")
-    dim(100, MAT_RIM, MAT_RIM + CHILD_HEIGHT, "小乐 140", side=1)
-    # 直径尺寸线
-    a = P(-FRAME_RADIUS, -12)
-    b = P(FRAME_RADIUS, -12)
-    pen.line([a, b], fill=PALETTE["sub"], width=2)
-    for x in (-FRAME_RADIUS, FRAME_RADIUS):
-        pen.line([P(x, -18), P(x, -6)], fill=PALETTE["sub"], width=2)
-    pen.text((P(0, 0)[0] - 80, a[1] + 8), "外径 152（5 ft）", fill=PALETTE["ink"], font=font(19))
-    # 部件引线
-    labels = [
-        ("安全围网 180 cm", (60, 190), (128, 190)),
-        ("围网立柱（6 根）", (74, 140), (128, 140)),
-        ("鲸鱼尾装饰", (84, 232), (128, 232)),
-        ("跳布（中心可下沉 10）", (30, 64), (128, 90)),
-        ("弹簧护垫（覆盖弹簧）", (66, 48), (128, 42)),
-        ("外框与 6 条支撑腿", (68, 22), (128, 18)),
-        ("拉链门入口", (-48, 110), (-150, 140)),
-        ("脚掌落点：跳布中心", (0, 36), (-150, 70)),
+    ruler(-108, 0, NET_TOP, "225", "rm")
+    ruler(104, MAT_RIM, NET_TOP, "180", "lm")
+    ruler(104, 0, MAT_RIM, "45", "lm")
+    pen.line((42, 904, 798, 904), fill="#d9c8ad", width=2)
+    rows = [
+        "外径 152（5 ft），总高 225",
+        "围网高 180，跳布面离地 45",
+        "6 根网柱、拉链门、6 条支撑腿",
+        "弹簧藏在米白护垫下",
+        "儿童表现尺度 140，弹跳示意 35",
     ]
-    for text, (x, z), (tx, tz) in labels:
-        p0 = P(x, z)
-        p1 = P(tx, tz)
-        pen.line([p0, p1], fill=PALETTE["sub"], width=1)
-        pen.ellipse([p0[0] - 3, p0[1] - 3, p0[0] + 3, p0[1] + 3], fill=PALETTE["sub"])
-        pen.text((p1[0] - (len(text) * 9 if tx < 0 else 0), p1[1] - 22), text,
-                 fill=PALETTE["ink"], font=font(18))
-    pen.text((30, height - 44),
-             "说明：跳布下沉 10 cm、弹跳 35 cm、循环 1.2 s 为动作示意参数；比例取自公开儿童蹦床产品与行业标准范围，不是制造图。",
-             fill=PALETTE["sub"], font=font(16))
-    image.convert("RGB").save(ROOT / "trampoline-scale-reference.png")
+    for i, label in enumerate(rows):
+        pen.text((42, 943 + i * 53), label, fill=PALETTE["ink"], font=font(35), anchor="lt")
+    image.convert("RGB").save(ROOT.parent / "蹦床比例与部件.png")
 
 
 def main():
