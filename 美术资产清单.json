@@ -268,8 +268,8 @@
     {
       "id": "AGE-SC01-AXON",
       "path": "source/小乐的小书桌/固定校园/初中教室/初中教室轴测结构.svg",
-      "bytes": 193057,
-      "sha256": "97dce33307f657782720cd2482d59387d6133245ffc0a44104da8104a47146ac",
+      "bytes": 193359,
+      "sha256": "779d0e156c405c9106dd7d2ae65a3a9e26b00c291c4d1558476dd4c9a9384cd4",
       "status": "固定初中教室环境素材",
       "source": "source/小乐的小书桌/固定校园/初中教室/制作与取景.md",
       "note": "图号 2925，蜂巢 tssspw。30 席，五排六列，供初中课堂故事取景。"
@@ -277,8 +277,8 @@
     {
       "id": "AGE-SC01-VIEWS",
       "path": "source/小乐的小书桌/固定校园/初中教室/初中教室取景参考.svg",
-      "bytes": 1020839,
-      "sha256": "6bc7d074ee9f80cef44bcef4b853a5c8cb35e415ec0b9a25a2dc499aa2ba8b28",
+      "bytes": 1021200,
+      "sha256": "af27a6dd964b39fcd313581cb5f2d680902f315ff376a4407b5157b054b9ab89",
       "status": "固定初中教室环境素材",
       "source": "source/小乐的小书桌/固定校园/初中教室/制作与取景.md",
       "note": "图号 2926，蜂巢 tssspw。30 席，五排六列，供初中课堂故事取景。"
@@ -295,8 +295,8 @@
     {
       "id": "AGE-SC02-AXON",
       "path": "source/小乐的小书桌/固定校园/高中教室/高中教室轴测结构.svg",
-      "bytes": 221722,
-      "sha256": "4a6e44da61658f03f50ccff958283a7a737cf639205cf0c3f2a5fee402e5f8b7",
+      "bytes": 222024,
+      "sha256": "d1660f26a6db2213da5f52ce77afbea42ba3c4dad11697c59af09213bf26ee0c",
       "status": "高中固定教室结构参考",
       "source": "source/小乐的小书桌/固定校园/高中教室/制作与取景.md",
       "note": "图号 2922。依平面绘制西南剖切轴测，显示 35 套独立桌椅和南侧前后双门。蜂巢 thzg9v。"
@@ -304,8 +304,8 @@
     {
       "id": "AGE-SC02-VIEWS",
       "path": "source/小乐的小书桌/固定校园/高中教室/高中教室取景参考.svg",
-      "bytes": 1179905,
-      "sha256": "167116b28e07ed589c077751b1d67ca85e68259c98fafae4ee51aa744a1b8108",
+      "bytes": 1180266,
+      "sha256": "7fe2e83f8f07c538f1347f4f0d99ab65ee5a89ddfd4bbb1da15d934f8a5db54c",
       "status": "高中固定教室结构参考",
       "source": "source/小乐的小书桌/固定校园/高中教室/制作与取景.md",
       "note": "图号 2923。同一空间的前后及两侧机位、晚自习和灯位组合参考。蜂巢 thzg9v。"
@@ -2259,8 +2259,8 @@
     {
       "id": "WARDROBE-SCHOOL-REFERENCE-V2",
       "path": "source/小乐的衣柜/校园校服/校园校服款式-02.png",
-      "bytes": 132484,
-      "sha256": "f16fc1327d1ad4723a0e0d2b0bc87602d406af7a19929d5800f262c7cd3b5510",
+      "bytes": 172715,
+      "sha256": "11662678d03acc1747e8564fbef18d07b352d6c503357384791e2bc5d09fc455",
       "status": "现行款式参考",
       "note": "四款校园服装及红领巾佩戴示意，第二版修正平铺与肩背三角。",
       "source": "source/小乐的衣柜/校园校服/校园校服款式-02.svg"
