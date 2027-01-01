@@ -2,14 +2,15 @@
 
 import argparse
 import json
+from functools import lru_cache
+from io import BytesIO
 from pathlib import Path
 
 from paint import finished_plate, render, shadow
 from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
 from poses import sections
 
-FONT_SANS = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
-FONT_SERIF = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Medium.ttc"
+FONT_DIR = Path.home() / ".local" / "share" / "fonts" / "MiSans"
 INK = "#273544"
 SOFT = "#515d63"
 RUST = "#934c34"
@@ -25,8 +26,22 @@ XMP = (
 )
 
 
-def font(path, size):
-    return ImageFont.truetype(path, size, index=2)
+@lru_cache(maxsize=16)
+def font(data, size):
+    return ImageFont.truetype(BytesIO(data), size)
+
+
+def load_font(path, weight, parser):
+    try:
+        path = path.expanduser().resolve(strict=True)
+        data = path.read_bytes()
+        face = font(data, 31)
+    except OSError as error:
+        parser.error(f"无法加载 MiSans {weight} 字体 {path}（{error}）")
+    if face.getname() != ("MiSans", weight):
+        parser.error(f"{path} 应为 MiSans {weight}，实际为 {face.getname()}")
+    print(f"MiSans {weight}：{path}", flush=True)
+    return data
 
 
 def lines(text, max_chars):
@@ -40,7 +55,7 @@ def lines(text, max_chars):
     return "\n".join(rows + [text])
 
 
-def images(root, dest, sections, sans, serif):
+def images(root, dest, sections, regular, medium):
     metadata = PngImagePlugin.PngInfo()
     metadata.add_itxt("XML:com.adobe.xmp", XMP)
     metadata.add_itxt("Description", PROVENANCE)
@@ -77,7 +92,7 @@ def images(root, dest, sections, sans, serif):
                 plate.save(
                     dest / f"广播体操-{group}-原画.png", optimize=True, pnginfo=metadata
                 )
-        board = make_board(section, plates, sans, serif)
+        board = make_board(section, plates, regular, medium)
         board.save(dest / f"广播体操-{group}-对照.png", pnginfo=metadata)
         catalog.append(
             {
@@ -95,26 +110,32 @@ def images(root, dest, sections, sans, serif):
     return catalog
 
 
-def make_board(section, plates, sans, serif):
-    width = 1600
-    gap = 24
-    margin = 52
-    card_w = (width - 2 * margin - 2 * gap) // 3
-    card_h = 432
-    columns = 3
+def make_board(section, plates, regular, medium):
+    width = 1000
+    gap = 20
+    margin = 32
+    columns = 2
+    card_w = (width - 2 * margin - gap) // columns
+    picture_height = 326
+    notes = [lines(key.check, 12) for key in section.keys]
+    note_font = font(regular, 31)
+    heading_font = font(medium, 38)
+    count_font = font(regular, 28)
+    card_h = picture_height + 105 + max(note.count("\n") + 1 for note in notes) * 43
     rows = (len(plates) + columns - 1) // columns
-    top = 190
-    height = top + rows * card_h + (rows - 1) * gap + 61
+    relationship = lines(section.relationship, 28)
+    top = 186 + (relationship.count("\n") + 1) * 42
+    height = top + rows * card_h + (rows - 1) * gap + 106
     img = Image.new("RGB", (width, height), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((margin, 32), "小乐学做广播体操 · 七彩阳光", font=font(sans, 24), fill=RUST)
-    d.text((margin, 71), section.name, font=font(serif, 58), fill=INK)
+    d.text((margin, 25), "小乐学做广播体操 · 七彩阳光", font=font(regular, 36), fill=RUST)
+    d.text((margin, 73), section.name, font=font(medium, 58), fill=INK)
     d.text(
-        (width - margin, 85), section.count, font=font(sans, 26), fill=SOFT, anchor="ra"
+        (width - margin, 94), section.count, font=font(regular, 34), fill=SOFT, anchor="ra"
     )
-    d.text((margin, 150), section.relationship, font=font(sans, 23), fill=SOFT)
-    d.line((margin, 179, width - margin, 179), fill=RULE, width=2)
-    for n, (key, plate) in enumerate(zip(section.keys, plates)):
+    d.multiline_text((margin, 154), relationship, font=note_font, fill=SOFT, spacing=7)
+    d.line((margin, top - 16, width - margin, top - 16), fill=RULE, width=2)
+    for n, (key, plate, note) in enumerate(zip(section.keys, plates, notes)):
         x = margin + (n % columns) * (card_w + gap)
         y = top + (n // columns) * (card_h + gap)
         d.rounded_rectangle(
@@ -122,37 +143,20 @@ def make_board(section, plates, sans, serif):
         )
         # A fixed crop shared by every card preserves scale and the floor line.
         pic = plate.crop((140, 80, 1140, 1205))
-        pic.thumbnail((card_w - 10, 317), Image.Resampling.LANCZOS)
-        img.paste(pic, (x + (card_w - pic.width) // 2, y + 1), pic)
-        d.line((x + 20, y + 318, x + card_w - 20, y + 318), fill=RULE, width=1)
-        d.text((x + 20, y + 327), key.name, font=font(serif, 27), fill=INK)
-        d.text(
-            (x + card_w - 20, y + 331),
-            key.count,
-            font=font(sans, 20),
-            fill=RUST,
-            anchor="ra",
-        )
-        d.multiline_text(
-            (x + 20, y + 365),
-            lines(key.check, 23),
-            font=font(sans, 19),
-            fill=SOFT,
-            spacing=6,
-        )
+        pic.thumbnail((card_w - 12, picture_height - 7), Image.Resampling.LANCZOS)
+        img.paste(pic, (x + (card_w - pic.width) // 2, y + 4), pic)
+        divider = y + picture_height
+        d.line((x + 18, divider, x + card_w - 18, divider), fill=RULE, width=1)
+        d.text((x + 18, divider + 10), key.name, font=heading_font, fill=INK)
+        d.text((x + 18, divider + 56), key.count, font=count_font, fill=RUST)
+        d.multiline_text((x + 18, divider + 96), note, font=note_font, fill=SOFT, spacing=7)
     d.text(
-        (margin, height - 38),
+        (margin, height - 82),
         "A–H 表示各节第一至第八组八拍 · 左右均为小乐自身方向",
-        font=font(sans, 17),
+        font=note_font,
         fill=SOFT,
     )
-    d.text(
-        (width - margin, height - 38),
-        PROVENANCE,
-        font=font(sans, 17),
-        fill=SOFT,
-        anchor="ra",
-    )
+    d.text((margin, height - 43), PROVENANCE, font=note_font, fill=SOFT)
     return img
 
 
@@ -161,15 +165,17 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--section", type=int, choices=range(1, len(sections) + 1))
-    parser.add_argument("--font-sans", default=FONT_SANS)
-    parser.add_argument("--font-serif", default=FONT_SERIF)
+    parser.add_argument("--regular-font", type=Path, default=FONT_DIR / "MiSans-Regular.ttf")
+    parser.add_argument("--medium-font", type=Path, default=FONT_DIR / "MiSans-Medium.ttf")
     args = parser.parse_args()
+    regular = load_font(args.regular_font, "Regular", parser)
+    medium = load_font(args.medium_font, "Medium", parser)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "广播体操关键姿势").mkdir(exist_ok=True)
     stream = list(enumerate(sections, 1))
     if args.section:
         stream = [stream[args.section - 1]]
-    catalog = images(args.root, args.out, stream, args.font_sans, args.font_serif)
+    catalog = images(args.root, args.out, stream, regular, medium)
     if not args.section:
         (args.out / "广播体操关键姿势" / "节拍索引.json").write_text(
             json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

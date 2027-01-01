@@ -4,9 +4,9 @@
 
 - `poses.py` 记录各节名称、拍位、姿势说明、肩髋位置、四肢投影骨点、手掌和鞋底状态。每个骨点的横坐标以画布中线为零，纵坐标从上往下。左右肢顺序为人物右、人物左。需要练对侧时，核对图解的拍位后可镜像复用。
 - `paint.py` 从现有试穿图描出遮片，以每张姿势的骨点绘制袖管与裤腿，补袖口、手形、衣褶、裤线和脚影。每层在定长画布输出，落地线为 572 个绘制单位（PNG 与透明图实际为第 1144 像素行）。
-- `export.py` 输出每节独立代表 PNG、WebP 图板、无纸面和地影的透明 WebP 姿势及 JSON 节拍索引。预览中纸面上的脚影与角色层分开，未来可以另做地面或移动脚影。
+- `export.py` 输出每节独立代表 PNG、PNG 图板、无纸面和地影的透明 PNG 姿势及 JSON 节拍索引。预览中纸面上的脚影与角色层分开，未来可以另做地面或移动脚影。
 
-用 Python 3.10 或更新版本及 Pillow、NumPy、aggdraw。图板排版使用 Noto Sans CJK SC 和 Noto Serif CJK SC。默认字体路径为 Linux 的 `/usr/share/fonts/opentype/noto/`，其他设备可用 `--font-sans` 和 `--font-serif` 指定同款 TTC 字体路径。
+用 Python 3.10 或更新版本及 Pillow、NumPy、aggdraw。图板按手机宽度排成两栏，标题加载 MiSans Medium，正文及拍位加载 MiSans Regular。默认直接读取用户目录下 `.local/share/fonts/MiSans/`。可用 `--regular-font` 和 `--medium-font` 指定本机的两份 TTF，文件缺失或字体字重不符时停止导出。
 
 从项目根目录生成到单独目录：
 

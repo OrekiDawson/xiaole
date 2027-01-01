@@ -1910,8 +1910,8 @@
     {
       "id": "SCHOOL-EXERCISES-01-BOARD",
       "path": "source/小乐的校园生活/广播体操姿势工程/广播体操-01-预备节-对照.png",
-      "bytes": 412255,
-      "sha256": "626ba999ce269dffb65c52a01174bbbd199c4571e4a54ef7c132866dd1815fcb",
+      "bytes": 292642,
+      "sha256": "5d98a11fd3c6d03d9b91f4c83ef9194357ee850dc27212217e942656f81d2832",
       "status": "节拍对照图板",
       "source": "source/小乐的校园生活/广播体操姿势工程/README.md",
       "note": "预备节，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
@@ -1928,8 +1928,8 @@
     {
       "id": "SCHOOL-EXERCISES-02-BOARD",
       "path": "source/小乐的校园生活/广播体操姿势工程/广播体操-02-伸展运动-对照.png",
-      "bytes": 494437,
-      "sha256": "3691d1043cca1344b86461d41674ffa47aaa2d057e49d83785ea8173f73bcf94",
+      "bytes": 382175,
+      "sha256": "0e47f24904212431a492eb7ecef9392602dd544e2b22f506a8428f879288a7b5",
       "status": "节拍对照图板",
       "source": "source/小乐的校园生活/广播体操姿势工程/README.md",
       "note": "伸展运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
@@ -1946,8 +1946,8 @@
     {
       "id": "SCHOOL-EXERCISES-03-BOARD",
       "path": "source/小乐的校园生活/广播体操姿势工程/广播体操-03-扩胸运动-对照.png",
-      "bytes": 474280,
-      "sha256": "442bb610a6055d28ef67f8cc0bdb9c5545c7f56461491301b86bc1240d34006a",
+      "bytes": 353150,
+      "sha256": "b29e21dd9505a647671fdb6861889ef9af3e785d58df938e398d95619f7bd878",
       "status": "节拍对照图板",
       "source": "source/小乐的校园生活/广播体操姿势工程/README.md",
       "note": "扩胸运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
@@ -1964,8 +1964,8 @@
     {
       "id": "SCHOOL-EXERCISES-04-BOARD",
       "path": "source/小乐的校园生活/广播体操姿势工程/广播体操-04-踢腿运动-对照.png",
-      "bytes": 525059,
-      "sha256": "56a82eba0d6e058d90960e36929964c2950d82288bf1f5751687274000c424f5",
+      "bytes": 402610,
+      "sha256": "6903668ceeab2b61193df1f0da7878a9a344a2f6d2c581ae3313a5e2466dbfcb",
       "status": "节拍对照图板",
       "source": "source/小乐的校园生活/广播体操姿势工程/README.md",
       "note": "踢腿运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
@@ -1982,8 +1982,8 @@
     {
       "id": "SCHOOL-EXERCISES-05-BOARD",
       "path": "source/小乐的校园生活/广播体操姿势工程/广播体操-05-体侧运动-对照.png",
-      "bytes": 451538,
-      "sha256": "488214346ad7891d708c662f942a4b148f8d90957bae0324dd923d04057a1a4d",
+      "bytes": 336949,
+      "sha256": "aff1d753529f8480ebb8c61652d9ae28b0ce9fcafa5ca16d06a94c32d6e0770b",
       "status": "节拍对照图板",
       "source": "source/小乐的校园生活/广播体操姿势工程/README.md",
       "note": "体侧运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
@@ -2000,8 +2000,8 @@
     {
       "id": "SCHOOL-EXERCISES-06-BOARD",
       "path": "source/小乐的校园生活/广播体操姿势工程/广播体操-06-体转运动-对照.png",
-      "bytes": 544855,
-      "sha256": "d3608f12d85f62544c4ef78eef2f8482e7e2569eb6d2bc54b3f3270f55ec0d9c",
+      "bytes": 405666,
+      "sha256": "afbe461b2e1fd2219b8b61b9b5f63c5994b38962e2cfa9befba4c459ed47b250",
       "status": "节拍对照图板",
       "source": "source/小乐的校园生活/广播体操姿势工程/README.md",
       "note": "体转运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
@@ -2018,8 +2018,8 @@
     {
       "id": "SCHOOL-EXERCISES-07-BOARD",
       "path": "source/小乐的校园生活/广播体操姿势工程/广播体操-07-腹背运动-对照.png",
-      "bytes": 412135,
-      "sha256": "1beb3965e38aa53cf406eb4a1217876c694ec07ec5c8f687ab5bf3f8f3dcf54a",
+      "bytes": 307594,
+      "sha256": "48e7a21177b99b5099b82a57721776f2b6e2bfd7de498e5dabb7d584c172b67f",
       "status": "节拍对照图板",
       "source": "source/小乐的校园生活/广播体操姿势工程/README.md",
       "note": "腹背运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
@@ -2036,8 +2036,8 @@
     {
       "id": "SCHOOL-EXERCISES-08-BOARD",
       "path": "source/小乐的校园生活/广播体操姿势工程/广播体操-08-跳跃运动-对照.png",
-      "bytes": 598382,
-      "sha256": "5a44b08162870b5af9da34ed4f24c1c7402289ff37e6e89390ee29559eb5cd9b",
+      "bytes": 446581,
+      "sha256": "8e1f8d10bc4540282092f413a456cd4afc9ff22dae448b406342ea9ebcfc2d7e",
       "status": "节拍对照图板",
       "source": "source/小乐的校园生活/广播体操姿势工程/README.md",
       "note": "跳跃运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
@@ -2054,8 +2054,8 @@
     {
       "id": "SCHOOL-EXERCISES-09-BOARD",
       "path": "source/小乐的校园生活/广播体操姿势工程/广播体操-09-整理运动-对照.png",
-      "bytes": 625027,
-      "sha256": "d45b2a28d370eaa8cdd00bf6708cb3588c4fd7a4a68cb1620db442034526de62",
+      "bytes": 457926,
+      "sha256": "af2db60ba387dfdbe1e92d24e123fd75885f98b1cec624505c539521b2b3525a",
       "status": "节拍对照图板",
       "source": "source/小乐的校园生活/广播体操姿势工程/README.md",
       "note": "整理运动，动作拍位与透明姿势见 docs/小乐学做广播体操.md。"
