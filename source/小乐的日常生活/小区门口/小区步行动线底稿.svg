@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="-45 -87 900 720" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="743" viewBox="-45 -110 900 743" role="img" aria-labelledby="title description">
   <title id="title">小乐小区步行动线底稿</title>
   <desc id="description">住宅楼东面公共门厅经园内主步道通向小区人行门及东侧街道人行道。车行口在东南侧，园内车行支路沿南边去停车区。</desc>
   <defs>
@@ -19,17 +19,19 @@
     </g>
   </defs>
   <style>
-    text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#2b3c32;font-size:15px}
-    .title{font-size:28px;font-weight:700}
-    .name{font-size:19px;font-weight:700}
-    .caption{font-size:12px}
+    @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"); font-weight: 400; }
+    @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"); font-weight: 500; }
+    text{font-family:"MiSans Diagram";font-weight:400;text-anchor:middle;fill:#2b3c32;font-size:15px}
+    .title{font-size:36px;font-weight:500}
+    .name{font-size:20px}
+    .caption{font-size:14px}
     .boundary{stroke:#607362;stroke-width:2.2;fill:none}
     .walk{fill:none;stroke:#22766e;stroke-width:2.5;marker-end:url(#walk-arrow)}
     .car{fill:none;stroke:#a1642c;stroke-width:2.5;stroke-dasharray:8 5;marker-end:url(#car-arrow)}
     .dim{fill:none;stroke:#738579;stroke-width:1}
     .paving{fill:#eddfc3;stroke:#daceb5;stroke-width:1.1}
   </style>
-  <rect x="-45" y="-87" width="900" height="720" fill="#fbf8f0"/>
+  <rect x="-45" y="-110" width="900" height="743" fill="#fbf8f0"/>
   <text x="390" y="-54" class="title">小乐家的小区 · 步行动线</text>
   <text x="390" y="-29" class="caption">北向在上 · 俯视位置参考 · 衔接住宅楼公共入口与街道</text>
 
