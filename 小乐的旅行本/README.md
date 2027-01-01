@@ -4,4 +4,10 @@
 
 <p align="center"><a href="杭州/README.md"><img src="杭州/小船划过西湖.png" width="680" alt="从西湖游船窗边望见湖上石塔与远山上的雷峰塔"></a></p>
 
-[跟小乐坐船去看西湖](杭州/README.md) · [返回绘本首页](../README.md)
+[跟小乐坐船去看西湖](杭州/README.md)
+
+电车经过湾仔，小乐从上层车窗看见一条小街和橙色的摊棚。
+
+<p align="center"><a href="香港/README.md"><img src="香港/坐着叮叮车穿过香港.png" width="680" alt="小乐从香港叮叮车上层的车窗向外看湾仔街口"></a></p>
+
+[跟小乐坐叮叮车](香港/README.md) · [返回绘本首页](../README.md)
