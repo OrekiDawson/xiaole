@@ -101,7 +101,15 @@ impl Text {
     /// Tool-generated records use UTF-8 when unmarked. A known legacy encoding
     /// can recover an older record whose bytes fail strict UTF-8 decoding.
     pub fn read_record(path: &Path) -> Result<Option<Self>> {
+        Self::read_record_as(path, None)
+    }
+
+    /// An explicit encoding applies even when an unmarked record also looks like UTF-8.
+    pub fn read_record_as(path: &Path, declared: Option<Encoding>) -> Result<Option<Self>> {
         Self::read_optional_with(path, |bytes| {
+            if declared.is_some() {
+                return Self::decode(bytes, declared);
+            }
             Self::decode(bytes, None).or_else(|error| {
                 if bom_encoding(bytes).is_some() {
                     return Err(error);

@@ -68,6 +68,7 @@
   清单可含任意正整数项，默认每轮 5 项，整轮完成后自动执行下一轮。可用 --round-size 和 --max-concurrency 调低轮大小或并发。
   执行结果默认保存在清单旁的 .results.json，命令行任务默认用 batch.results.json，也可通过 --report 指定。
   --retry-failed 恢复失败或未完成的项。退避期间释放请求并发许可，当前轮全部任务结束后才进入下一轮。
+  --report-encoding 指定已有无 BOM 报告的实际编码，例如 GBK。新报告使用 UTF-8。
   --retries 默认为 3，设为 0 可停用自动重试。超时及熔断设置见 tools/seedream/README.md。
 
 渠道、模型和凭据
