@@ -18,6 +18,12 @@ Windows 在 PowerShell `-NoProfile` 中运行 `xiaole-image.exe`，参数相同�
 
 小乐项目从 [project.json](../image-cli/project.json) 读取分段提示词模板、版本依据及资产路径。从项目目录运行时自动发现配置，亦可从其他目录用 `--repo` 指定项目基准，用 `--project` 选择配置文件。配置中填写的素材路径相对项目基准。现有的角色、手表、服装和场景参数继续按绘本模式使用。
 
+## 目录与文件登记
+
+在仓库内运行 `xiaole-image directories check`，检查《目录结构》与 Git 跟踪目录及文件是否一致。需要从其他工作目录运行时，用 `--repo` 指向绘本仓库。新增、删除、迁移或重命名文件后，先将路径变更加入 Git 索引，再运行 `xiaole-image directories update`。工具为新条目写入「待填写」，补齐具体用途后再次运行 `check`。更新操作同步登记树，保留已有用途说明及前后正文和配图。
+
+命令通过 Git 读取索引，可离线运行。PowerShell 使用 `xiaole-image.exe`，macOS 可从相同源码用本地 Rust 工具链构建。
+
 ## 图内故事文字的排版
 
 绘制新画页时在构图中预留文字位置。文字与注音用 SVG、Pillow 等确定性排版工具或可编辑图层制作，并与画稿合成。既有画页需要上字或纠正文字时复用底图。纯排版直接本地处理，无需调用生图或精修服务。

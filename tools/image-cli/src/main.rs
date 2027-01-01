@@ -2,6 +2,7 @@ mod age;
 mod artwork;
 mod batch;
 mod cache;
+mod directories;
 mod prompt;
 mod provider;
 mod reliability;
@@ -92,6 +93,12 @@ enum Command {
     /// 按轮执行 UTF-8 JSON 任务数组。
     #[command(help_template = HELP, after_long_help = batch::HELP)]
     Batch(batch::Options),
+    /// 检查或同步《目录结构》中的 Git 跟踪目录和文件。
+    #[command(help_template = HELP)]
+    Directories {
+        #[command(subcommand)]
+        action: directories::Action,
+    },
     /// 查看、列出或清理本机缓存。
     #[command(help_template = HELP, after_long_help = "清理保留创作交付及待核实计费记录。用 --cache-dir 指定位置。")]
     Cache {
@@ -423,6 +430,9 @@ fn preflight(
 }
 
 async fn run(cli: Cli) -> Result<()> {
+    if let Command::Directories { action } = cli.command {
+        return directories::run(cli.repo.as_deref(), action);
+    }
     ensure!(
         !(cli.execute && cli.print_prompt),
         "--execute 和 --print-prompt 不能同时使用。"
@@ -479,7 +489,7 @@ async fn run(cli: Cli) -> Result<()> {
             }],
             cwd,
         ),
-        Command::Batch(_) | Command::Cache { .. } => unreachable!(),
+        Command::Batch(_) | Command::Cache { .. } | Command::Directories { .. } => unreachable!(),
     };
     for entry in &mut entries {
         if let Some(value) = &cli.provider {
