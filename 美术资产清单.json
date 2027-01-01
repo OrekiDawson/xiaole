@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-200",
+      "path": "摇摇车/小火车又开动啦.png",
+      "bytes": 2531999,
+      "sha256": "616dd484b1ccd3ad403a200feede47776daeef51248e8944e621ca4c353062f6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "故事画页，笔记本首审，待同版独立复审",
+      "source": "source/摇摇车/宝宝的小火车/电玩世界骑乘画页.md",
+      "note": "跳跳灯低龄电玩区 R11。W25、D17 和 K27 正式座舱。邻车 R10，共用贴地软垫。"
+    },
+    {
       "id": "IC01-P1-1030",
       "path": "换鞋进去玩/小乐常去的室内游乐中心/在隧道另一头招招手.png",
       "bytes": 1929416,
