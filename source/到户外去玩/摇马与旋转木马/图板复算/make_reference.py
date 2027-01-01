@@ -1,25 +1,19 @@
 """摇马与旋转木马的结构/比例示意（非定稿美术）。Pillow。"""
 import json
+import sys
 from math import cos, pi, sin
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent
-FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+sys.path.insert(0, str(ROOT.parents[3] / "tools"))
+from technical_fonts import misans as font
 C = {"paper": "#F7EFDF", "ink": "#263A40", "sub": "#6F6152", "wood": "#C99766", "wood_d": "#8A5F3C",
      "saddle": "#3F7FA6", "teal": "#4E9A95", "gold": "#D7A94B", "horse": "#F1E3CD", "horse2": "#BFD9D7",
      "blue": "#3D7FB5", "red": "#C8705A", "shadow": "#E0D8CB", "canopy": "#E8D6B8"}
 
-def font(n):
-    try:
-        return ImageFont.truetype(FONT, n, index=2)
-    except OSError:
-        return ImageFont.load_default()
-
 W, H = 1280, 810
 img = Image.new("RGB", (W, H), C["paper"]); d = ImageDraw.Draw(img)
-d.text((30, 18), "小乐 · 摇马与旋转木马 结构/比例示意（非定稿美术）", fill=C["ink"], font=font(30))
-d.text((30, 60), "左：摇马 rocking-horse（人力重心摇摆）；右：旋转木马 carousel（平台旋转 + 立杆/木马上下）。二者都不是投币摇摇车。", fill=C["sub"], font=font(17))
 
 # 左：摇马，比例 2.2 px/cm，地面 y=640，原点 x=330
 s = 2.2; gx = 330; gy = 640
@@ -49,19 +43,6 @@ L([(14, 26), (14, 35)], fill=C["gold"], width=3); E(14, 24, 7, 4, fill=C["gold"]
 L([(-14, 26), (-14, 35)], fill=C["gold"], width=3); E(-14, 24, 7, 4, fill=C["gold"])
 # 摇动箭头
 d.arc([P(-55, 100)[0], P(-55, 100)[1], P(55, 20)[0], P(55, 20)[1]], 200, 240, fill=C["sub"], width=2)
-d.text((80, 300), "摆角 ±8°～±12°", fill=C["ink"], font=font(17)); d.text((80, 326), "周期约 1.8～2.2 s", fill=C["ink"], font=font(17))
-d.text((80, 352), "摇板贴地滚动，接触点连续", fill=C["ink"], font=font(17))
-# 尺寸标注
-def dimv(x, y0, y1, label, tx, ty):
-    d.line([P(x, y0), P(x, y1)], fill=C["sub"], width=1)
-    d.text((tx, ty), label, fill=C["ink"], font=font(15))
-dimv(-72, 0, 105, "总高 105", 56, 392); dimv(60, 0, 58, "座高 58", 410, 492)
-dimv(78, 0, 88, "扶手 88", 470, 430)
-d.line([P(-60, -12), P(60, -12)], fill=C["sub"], width=1); d.text((210, 665), "马体长约 120（摇板弧长约 130、半径约 120）", fill=C["ink"], font=font(15))
-d.text((56, 90), "暖实木、彩色马鞍、圆润小马", fill=C["ink"], font=font(16))
-d.text((56, 114), "孩子跨坐，握扶手、脚在脚踏", fill=C["ink"], font=font(16))
-d.text((56, 138), "身体重心前后转移驱动摇摆", fill=C["ink"], font=font(16))
-
 # 右：旋转木马，比例 1.25 px/cm，中心 x=900，地面 y=650
 s2 = 1.25; cx = 920; gy2 = 650
 def Q(x, y): return (cx + x * s2, gy2 - y * s2)
@@ -91,16 +72,31 @@ for x, y, col in ((-110, 125, C["horse"]), (0, 125, C["horse"]), (110, 125, C["h
     d.ellipse([Q(x - 5, y + 3)[0], Q(x - 5, y + 3)[1], Q(x + 5, y - 5)[0], Q(x + 5, y - 5)[1]], fill=C["saddle"])
 # 上下箭头、旋转箭头
 d.line([Q(-150, 120), Q(-150, 150)], fill=C["red"], width=2)
-d.text((600, 560), "木马上下 ±12", fill=C["red"], font=font(15))
 d.arc([Q(-120, 60)[0], Q(-120, 60)[1], Q(120, -20)[0], Q(120, -20)[1]], 0, 60, fill=C["blue"], width=3)
-d.text((Q(80, 0)[0] - 60, Q(80, 0)[1] - 8), "平台绕中心轴旋转", fill=C["blue"], font=font(15))
 # 尺寸与说明
-d.text((700, 700), "平台 Ø330、台面高 40、立杆约 180、总高约 280；6 匹马", fill=C["ink"], font=font(15))
-d.text((700, 726), "转速约 3～5 rpm（约 12～20 s 一圈）；木马上下 ±12、每圈一个周期", fill=C["ink"], font=font(15))
-d.text((700, 752), "平台与顶棚绕中心轴旋转；顶棚曲柄/凸轮驱动木马和立杆上下", fill=C["ink"], font=font(15))
-d.text((700, 100), "彩绘小马、金色立杆、圆形转盘、中心轴", fill=C["ink"], font=font(16))
-d.text((700, 124), "奶油白/青绿/暖金，柔和常亮灯带，不高频闪烁", fill=C["ink"], font=font(16))
-img.save(ROOT / "rocking-horse-carousel-reference.png")
+
+board = Image.new("RGB", (840, 1580), C["paper"])
+pen = ImageDraw.Draw(board)
+pen.text((42, 42), '摇马与旋转木马', fill=C["ink"], font=font(57, title=True), anchor="lt")
+pen.line((42, 135, 798, 135), fill="#d9c8ad", width=2)
+y = 176
+for crop, heading, captions in [
+    ((150, 405, 506, 660), '摇马', ['座高 58 cm，扶手高 88 cm。', '马体长约 120 cm，摇板弧长约 130 cm。', '身体重心前后移动，摇板贴地滚动。']),
+    ((693, 265, 1154, 684), '旋转木马', ['平台直径约 330 cm，台面高约 40 cm。', '转盘绕中心轴转动，马随立杆上下。', '一圈约 12～20 秒，上下约 ±12 cm。']),
+]:
+    pen.text((42, y), heading, fill=C["ink"], font=font(43, title=True), anchor="lt")
+    art = img.crop(crop)
+    art = art.resize((round(art.width * 1.18), round(art.height * 1.18)), Image.Resampling.LANCZOS)
+    board.paste(art, ((board.width - art.width) // 2, y + 62))
+    y += 62 + art.height + 24
+    for label in captions:
+        body = font(35)
+        if pen.textlength(label, font=body) > 756:
+            raise ValueError(f"图板文字超出排版宽度：{label}")
+        pen.text((42, y), label, fill=C["ink"], font=body, anchor="lt")
+        y += 54
+    y += 34
+board.crop((0, 0, 840, y + 12)).save(ROOT.parent / '摇马与旋转木马结构.png')
 
 params = {
     "rocking-horse": {"saddle_height_cm": 58, "handle_height_cm": 88, "overall_height_cm": 105,
