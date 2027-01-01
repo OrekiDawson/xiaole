@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 
-ROOT = Path(__file__).resolve().parents[3] / '小乐的小书桌'
+ROOT = Path(__file__).resolve().parents[3] / '小乐的校园生活'
 CROPS = (
     ('闭上眼，揉揉脸颊.png', (545, 205, 1105, 625), '按揉四白穴'),
     ('闭着眼揉揉耳垂.png', (575, 226, 1135, 646), '揉捏耳垂'),

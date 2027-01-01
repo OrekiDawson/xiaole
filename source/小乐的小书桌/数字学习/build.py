@@ -185,8 +185,6 @@ def build(output):
         texture.save(output / f'{title}·屏幕.png')
         picture = composite(base, texture, corners, foreground)
         picture.save(output / f'{title}-01.png', pnginfo=info, icc_profile=profile)
-        picture.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
-        picture.save(output / f'{title}-01.webp', quality=88, method=6)
 
 
 if __name__ == '__main__':
