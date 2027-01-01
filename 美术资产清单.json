@@ -1124,50 +1124,50 @@
     },
     {
       "id": "FC01-MOLLYFANTASY-ENTRANCE-02",
-      "path": "小乐的跨世界奇遇/莫莉幻想/树冠招牌下/在树冠招牌下挥挥手.png",
+      "path": "换鞋进去玩/莫莉幻想/树冠招牌下/在树冠招牌下挥挥手.png",
       "bytes": 5994612,
       "sha256": "5ca724582e541a60c1534ea02f087e5ece1db72ce83d554e70ea5cac94407582",
       "status": "原版中文副标复原，同版独立双审通过",
-      "source": "source/小乐的跨世界奇遇/莫莉幻想/游艺区/README.md",
+      "source": "source/换鞋进去玩/莫莉幻想/游艺区/README.md",
       "note": "图号 40。已从用户提供的原版 Logo 提取「莫莉幻想」，以原画副标位置等比合成。"
     },
     {
       "id": "FC06-FANPEKKA-ENTRANCE-02",
-      "path": "小乐的跨世界奇遇/幻贝家/蓝色门廊下的礼物盒.png",
+      "path": "换鞋进去玩/幻贝家/蓝色门廊下的礼物盒.png",
       "bytes": 2488813,
       "sha256": "b1da166c08146630fb00094f13ac5bc94d4ff45a59e06bb097af006ef6f32d88",
       "status": "水粉光照精修已同版双审入库",
-      "source": "source/小乐的跨世界奇遇/幻贝家/门口留影生成记录-02.json",
+      "source": "source/换鞋进去玩/幻贝家/门口留影生成记录-02.json",
       "note": "杭州远洋乐堤港三楼商场侧节庆陈列，墨绿色冬装。 去除地面告示牌的镜面倒像，采用哑光地砖色块和贴地短影。",
-      "lighting_edit_record": "source/小乐的跨世界奇遇/幻贝家/蓝色门廊下的礼物盒-水粉光照精修.json"
+      "lighting_edit_record": "source/换鞋进去玩/幻贝家/蓝色门廊下的礼物盒-水粉光照精修.json"
     },
     {
       "id": "FC07-FANPEKKA-BALL-PIT-02",
-      "path": "小乐的跨世界奇遇/幻贝家/捧起一颗蓝色小球.png",
+      "path": "换鞋进去玩/幻贝家/捧起一颗蓝色小球.png",
       "bytes": 2363666,
       "sha256": "c7b73c37a4baaa83700b640872a941643ae7e38d62ad35e06c83d8ce9b4d5691",
       "status": "水粉光照精修已同版双审入库",
-      "source": "source/小乐的跨世界奇遇/幻贝家/海洋球池生成记录-02.json",
+      "source": "source/换鞋进去玩/幻贝家/海洋球池生成记录-02.json",
       "note": "杭州远洋乐堤港三楼蓝白球池，柑橘夏装，双手捧蓝球。 以浅青、湖蓝色块表现球面受光，保留握球接触、柑橘夏装和宝蓝短袜。",
-      "lighting_edit_record": "source/小乐的跨世界奇遇/幻贝家/捧起一颗蓝色小球-水粉光照精修.json"
+      "lighting_edit_record": "source/换鞋进去玩/幻贝家/捧起一颗蓝色小球-水粉光照精修.json"
     },
     {
       "id": "FC08-FANPEKKA-SHIP-SLIDE-02",
-      "path": "小乐的跨世界奇遇/幻贝家/顺着蓝滑道滑下来.png",
+      "path": "换鞋进去玩/幻贝家/顺着蓝滑道滑下来.png",
       "bytes": 2543210,
       "sha256": "857064bb7000b9020911fe4aa510d65b6b191ca2c3dac60d36b6ab64128ace09",
       "status": "水粉光照精修已同版双审入库",
-      "source": "source/小乐的跨世界奇遇/幻贝家/船形组合滑梯生成记录-02.json",
+      "source": "source/换鞋进去玩/幻贝家/船形组合滑梯生成记录-02.json",
       "note": "杭州远洋乐堤港三楼船形蓝色直滑道，W17 经典蓝白运动装，脚先下滑。",
-      "lighting_edit_record": "source/小乐的跨世界奇遇/幻贝家/顺着蓝滑道滑下来-水粉光照精修.json"
+      "lighting_edit_record": "source/换鞋进去玩/幻贝家/顺着蓝滑道滑下来-水粉光照精修.json"
     },
     {
       "id": "FC13-FANPEKKA-TONTTU-COSTUME-02",
-      "path": "source/小乐的跨世界奇遇/幻贝家/幻贝家童童人偶服参考-02.png",
+      "path": "source/换鞋进去玩/幻贝家/幻贝家童童人偶服参考-02.png",
       "bytes": 5291220,
       "sha256": "d3e2162ffd723dfa95bfeddc6501617dd37c9407fc01d2ecd94fb43962fd1eb7",
       "status": "双审通过的非官方同人静态参考",
-      "source": "source/小乐的跨世界奇遇/幻贝家/童童人偶服生成记录-02.json",
+      "source": "source/换鞋进去玩/幻贝家/童童人偶服生成记录-02.json",
       "note": "童童正面与四分之三侧面。FC14–FC18 共用，杭州人偶服实物尺寸及缝线待核。"
     },
     {
