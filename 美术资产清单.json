@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "D22",
+      "path": "屏幕里的小天地/在长椅边给爸爸打电话.png",
+      "bytes": 4022680,
+      "sha256": "fdbf53f42edaa9b5e821df74d1cebdc9fc3a69d7bf51b0d160328c2d34fa925c",
+      "dimensions": [
+        1920,
+        1280
+      ],
+      "status": "故事画页，笔记本首审，待同版独立复审",
+      "source": "source/屏幕里的小天地/在长椅边给爸爸打电话/制作与首审.md",
+      "note": "从拍树影的同一条长椅接续，原创儿童手表拨号界面，保留方舟回图原字节。"
+    },
+    {
       "id": "IC01-P1-1030",
       "path": "换鞋进去玩/小乐常去的室内游乐中心/在隧道另一头招招手.png",
       "bytes": 1929416,
