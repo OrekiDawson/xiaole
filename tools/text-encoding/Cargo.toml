@@ -6,4 +6,6 @@ license = "MIT"
 
 [dependencies]
 anyhow = "1"
+
+[target.'cfg(windows)'.dependencies]
 encoding_rs = "0.8"
