@@ -132,7 +132,6 @@ def main():
         screen.save(args.output / f'纸飞机路线屏幕-重复{args.repeats}次.png')
     composite, layer = place_screen(base, screen)
     composite.save(args.output / '纸飞机再飞一格-01.png', pnginfo=metadata)
-    composite.resize((1920, 1080), Image.Resampling.LANCZOS).save(args.output / '纸飞机再飞一格-01.webp', quality=91)
     layer.save(args.output / '纸飞机路线屏幕投影层.png')
 
 

@@ -71,9 +71,6 @@ def main():
         info.add_text(key, value)
     info.add_itxt("Description", "AI 生成绘本画稿，经尺面刻线与铅笔线端点局部修整。")
     finished.save(args.output / "沿着三角尺画底边-01.png", pnginfo=info)
-    finished.resize((1920, 1080), Image.Resampling.LANCZOS).save(
-        args.output / "沿着三角尺画底边-01.webp", quality=91
-    )
 
 
 if __name__ == "__main__":

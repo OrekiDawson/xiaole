@@ -99,9 +99,6 @@ def main():
     metadata.add_itxt("Description", "AI 生成底稿与裤装局部精修，原创数学题面确定性排版合成。")
     sheet.save(args.output / "三角形面积题面-01.png")
     finished.save(args.output / "课桌前算三角形面积-01.png", pnginfo=metadata)
-    finished.resize((1800, 1200), Image.Resampling.LANCZOS).save(
-        args.output / "课桌前算三角形面积-01.webp", quality=91
-    )
 
 
 if __name__ == "__main__":

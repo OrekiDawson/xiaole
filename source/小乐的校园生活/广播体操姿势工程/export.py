@@ -22,7 +22,7 @@ XMP = (
     '<rdf:Description xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:description><rdf:Alt>'
     f'<rdf:li xml:lang="zh">{PROVENANCE}</rdf:li>'
     "</rdf:Alt></dc:description></rdf:Description></rdf:RDF></x:xmpmeta>"
-).encode()
+)
 
 
 def font(path, size):
@@ -41,6 +41,9 @@ def lines(text, max_chars):
 
 
 def images(root, dest, sections, sans, serif):
+    metadata = PngImagePlugin.PngInfo()
+    metadata.add_itxt("XML:com.adobe.xmp", XMP)
+    metadata.add_itxt("Description", PROVENANCE)
     catalog = []
     for i, section in sections:
         group = f"{i:02d}-{section.name}"
@@ -54,13 +57,10 @@ def images(root, dest, sections, sans, serif):
             board_layer = ground.copy()
             board_layer.alpha_composite(subject)
             plates.append(board_layer)
-            asset_name = f"{group}-{key.code}-{key.name}.webp"
+            asset_name = f"{group}-{key.code}-{key.name}.png"
             subject.save(
                 dest / "广播体操关键姿势" / asset_name,
-                lossless=True,
-                method=4,
-                exact=True,
-                xmp=XMP,
+                pnginfo=metadata,
             )
             assets.append(
                 {
@@ -74,13 +74,11 @@ def images(root, dest, sections, sans, serif):
                 }
             )
             if key.code == section.representative:
-                metadata = PngImagePlugin.PngInfo()
-                metadata.add_itxt("Description", PROVENANCE)
                 plate.save(
                     dest / f"广播体操-{group}-原画.png", optimize=True, pnginfo=metadata
                 )
         board = make_board(section, plates, sans, serif)
-        board.save(dest / f"广播体操-{group}-对照.webp", quality=92, method=5, xmp=XMP)
+        board.save(dest / f"广播体操-{group}-对照.png", pnginfo=metadata)
         catalog.append(
             {
                 "id": reference_id,
@@ -89,7 +87,7 @@ def images(root, dest, sections, sans, serif):
                 "figures": section.figures,
                 "relationship": section.relationship,
                 "art": f"广播体操-{group}-原画.png",
-                "board": f"广播体操-{group}-对照.webp",
+                "board": f"广播体操-{group}-对照.png",
                 "poses": assets,
             }
         )

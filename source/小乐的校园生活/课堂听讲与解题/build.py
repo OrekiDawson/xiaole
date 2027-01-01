@@ -90,8 +90,6 @@ def build(out):
             else:
                 picture = color_shoes(raw.convert('RGB'))
             picture.save(out / f'{name}.png', pnginfo=provenance(raw), icc_profile=raw.info.get('icc_profile'))
-        picture.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
-        picture.save(out / f'{name}.webp', quality=88, method=6)
 
 
 if __name__ == '__main__':
