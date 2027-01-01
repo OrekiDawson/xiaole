@@ -12,6 +12,8 @@ use std::{
     time::{Duration, Instant},
 };
 
+use xiaole_text::{Encoding, Text};
+
 const SOURCE: &str = "https://github.com/OrekiDawson/xiaole.git";
 
 #[derive(Deserialize, Serialize)]
@@ -202,11 +204,10 @@ fn materialize(repository: &Path, files: &BTreeMap<&String, &String>, stage: &Pa
             ])
             .stdin(Stdio::from(missing))
             .output()?;
-        ensure!(
-            result.status.success(),
-            "GitHub 素材下载失败：{}",
-            git::stderr_summary(&result.stderr)
-        );
+        if !result.status.success() {
+            let summary = git::stderr_summary(&result.stderr)?;
+            anyhow::bail!("GitHub 素材下载失败：{summary}");
+        }
     }
     let mut reader = git::process(repository)
         .args(["cat-file", "--batch"])
@@ -262,6 +263,10 @@ fn robocopy_path(path: &Path) -> Result<PathBuf> {
 }
 
 fn copy_delta(stage: &Path, destination: &Path) -> Result<()> {
+    let diagnostics_dir = tempfile::tempdir()?;
+    let diagnostics = diagnostics_dir.path().join("robocopy.log");
+    let mut log_argument = std::ffi::OsString::from("/UNILOG:");
+    log_argument.push(robocopy_path(&diagnostics)?);
     let result = Command::new("robocopy.exe")
         .creation_flags(CREATE_NO_WINDOW)
         .arg(robocopy_path(stage)?)
@@ -281,17 +286,18 @@ fn copy_delta(stage: &Path, destination: &Path) -> Result<()> {
             "/NJH",
             "/NJS",
         ])
-        .output()
+        .arg(log_argument)
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
         .context("无法启动 Robocopy")?;
-    ensure!(
-        result
-            .status
-            .code()
-            .is_some_and(|code| (0..8).contains(&code)),
-        "Robocopy 复制失败（{}）：{}",
-        result.status,
-        String::from_utf8_lossy(&result.stdout).trim()
-    );
+    if !result.code().is_some_and(|code| (0..8).contains(&code)) {
+        let bytes = fs::read(&diagnostics)
+            .with_context(|| format!("Robocopy 复制失败（{result}），无法读取 Unicode 诊断"))?;
+        let output = Text::decode(&bytes, Some(Encoding::Utf16Le))
+            .with_context(|| format!("Robocopy 复制失败（{result}），Unicode 诊断解码失败"))?;
+        anyhow::bail!("Robocopy 复制失败（{result}）：{}", output.content.trim());
+    }
     Ok(())
 }
 
@@ -338,10 +344,10 @@ fn outside_worktree(path: &Path) -> Result<PathBuf> {
             path.display()
         );
     } else {
+        let summary = git::stderr_summary(&git.stderr)?;
         ensure!(
-            git.stderr.starts_with(b"fatal: not a git repository"),
-            "无法确认同步路径位于 Git 仓库之外：{}",
-            git::stderr_summary(&git.stderr)
+            summary.starts_with("fatal: not a git repository"),
+            "无法确认同步路径位于 Git 仓库之外：{summary}"
         );
     }
     Ok(root.join(path.strip_prefix(ancestor)?))
@@ -657,12 +663,18 @@ fn reconcile(
     state_dir: &Path,
 ) -> Result<Counts> {
     let manifest = state_dir.join("state.json");
-    let previous = match File::open(&manifest) {
-        Ok(file) => serde_json::from_reader::<_, State>(BufReader::new(file)).ok(),
+    let previous_text = match fs::read(&manifest) {
+        Ok(bytes) => Some(
+            Text::decode_file(&bytes)
+                .with_context(|| format!("无法解码同步状态 {}", manifest.display()))?,
+        ),
         Err(error) if error.kind() == io::ErrorKind::NotFound => None,
         Err(error) => return Err(error.into()),
-    }
-    .filter(|state| state.destination == destination);
+    };
+    let previous = previous_text
+        .as_ref()
+        .and_then(|text| serde_json::from_str::<State>(&text.content).ok())
+        .filter(|state| state.destination == destination);
     let actual = inventory(destination)?;
     let mut next = State {
         destination: destination.to_owned(),
@@ -720,6 +732,14 @@ fn reconcile(
         }
     }
 
+    let output_text = serde_json::to_string(&next)?;
+    let state_bytes = match previous_text {
+        Some(text) => text
+            .encode(&output_text)
+            .context("无法保留同步状态的原始编码")?,
+        None => output_text.into_bytes(),
+    };
+
     let extra_files: Vec<_> = actual.files.difference(&expected.files).collect();
     let extra_dirs: Vec<_> = actual
         .directories
@@ -765,7 +785,7 @@ fn reconcile(
     );
 
     let mut output = tempfile::NamedTempFile::new_in(state_dir)?;
-    serde_json::to_writer(output.as_file_mut(), &next)?;
+    output.write_all(&state_bytes)?;
     output.persist(&manifest)?;
     let updated = copies
         .iter()
@@ -830,8 +850,10 @@ mod tests {
         let repo = root.join("repo");
         fs::create_dir(&repo)?;
         git::output(&repo, &["init", "--quiet"])?;
-        fs::write(repo.join("one"), b"one")?;
-        fs::write(repo.join("two"), b"two")?;
+        let utf16 = b"\xff\xfe\x0f\x5c\x50\x4e";
+        let gbk = b"\xd0\xa1\xc0\xd6";
+        fs::write(repo.join("one"), utf16)?;
+        fs::write(repo.join("two"), gbk)?;
         let blob = |name| -> Result<String> {
             Ok(
                 String::from_utf8(git::output(&repo, &["hash-object", "-w", name])?)?
@@ -882,7 +904,7 @@ mod tests {
         );
         assert_eq!(sync()?, Counts::default());
         let original = fs::metadata(mirror.join("README.md"))?.modified()?;
-        fs::write(mirror.join("README.md"), b"bad")?;
+        fs::write(mirror.join("README.md"), b"broken")?;
         OpenOptions::new()
             .write(true)
             .open(mirror.join("README.md"))?
@@ -895,8 +917,8 @@ mod tests {
                 deleted: 0
             }
         );
-        assert_eq!(fs::read(mirror.join("README.md"))?, b"one");
-        assert_eq!(fs::read(mirror.join("root.md/inside.md"))?, b"two");
+        assert_eq!(fs::read(mirror.join("README.md"))?, utf16);
+        assert_eq!(fs::read(mirror.join("root.md/inside.md"))?, gbk);
         assert_eq!(fs::read(root.join("相邻.md"))?, b"sibling");
         assert_eq!(sync()?, Counts::default());
         Ok(())

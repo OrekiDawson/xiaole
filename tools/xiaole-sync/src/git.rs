@@ -1,5 +1,6 @@
-use anyhow::{Context, Result, ensure};
+use anyhow::{Context, Result, bail};
 use std::{os::windows::process::CommandExt, path::Path, process::Command};
+use xiaole_text::{Text, configured_encoding};
 
 const GITHUB_PROXY: &str = "http://127.0.0.1:7897";
 
@@ -29,12 +30,10 @@ pub(crate) fn output(directory: &Path, args: &[&str]) -> Result<Vec<u8>> {
 
 pub(crate) fn capture(mut command: Command, args: &[&str]) -> Result<Vec<u8>> {
     let result = command.args(args).output().context("无法运行 Git")?;
-    ensure!(
-        result.status.success(),
-        "git {} 失败：{}",
-        args.join(" "),
-        stderr_summary(&result.stderr)
-    );
+    if !result.status.success() {
+        let summary = stderr_summary(&result.stderr)?;
+        bail!("git {} 失败：{summary}", args.join(" "));
+    }
     Ok(result.stdout)
 }
 
@@ -46,9 +45,12 @@ pub(crate) fn records(output: &[u8]) -> Result<impl Iterator<Item = &str>> {
 }
 
 /// Keep Git's first substantive diagnostic instead of dumping subprocess output.
-pub(crate) fn stderr_summary(output: &[u8]) -> String {
-    let output = String::from_utf8_lossy(output);
-    output
+pub(crate) fn stderr_summary(output: &[u8]) -> Result<String> {
+    let declared = configured_encoding("XIAOLE_GIT_OUTPUT_ENCODING")?;
+    let output = Text::decode(output, declared)
+        .context("Git 诊断输出无法解码；可用 XIAOLE_GIT_OUTPUT_ENCODING 指定实际编码")?;
+    let output = output.content;
+    Ok(output
         .lines()
         .map(str::trim)
         .find(|line| line.starts_with("fatal:") || line.starts_with("error:"))
@@ -56,5 +58,5 @@ pub(crate) fn stderr_summary(output: &[u8]) -> String {
         .unwrap_or("无错误详情")
         .chars()
         .take(320)
-        .collect()
+        .collect())
 }
