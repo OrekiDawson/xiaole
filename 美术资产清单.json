@@ -1161,11 +1161,11 @@
     {
       "id": "FC01-MOLLYFANTASY-ENTRANCE-02",
       "path": "换鞋进去玩/莫莉幻想/树冠招牌下/在树冠招牌下挥挥手.png",
-      "bytes": 5994612,
-      "sha256": "5ca724582e541a60c1534ea02f087e5ece1db72ce83d554e70ea5cac94407582",
-      "status": "原版中文副标复原，同版独立双审通过",
+      "bytes": 5182073,
+      "sha256": "c0b2a11615f4cdbc0a28ffab059eb3d8931b031239c5de8e3a5aabbdbec2cb96",
+      "status": "近柜操作区水粉修订首审通过，待独立复审",
       "source": "source/换鞋进去玩/莫莉幻想/游艺区/README.md",
-      "note": "图号 40。已从用户提供的原版 Logo 提取「莫莉幻想」，以原画副标位置等比合成。"
+      "note": "FC01。中文店招及柑橘夏装沿用，柜机前景保留投币、操作、取物与陈列层次，地砖为哑光水粉。"
     },
     {
       "id": "FC06-FANPEKKA-ENTRANCE-02",

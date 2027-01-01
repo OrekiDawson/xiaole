@@ -1,0 +1,69 @@
+{
+  "images": {
+    "original": {
+      "sha256": "5ca724582e541a60c1534ea02f087e5ece1db72ce83d554e70ea5cac94407582",
+      "pixels": [
+        2368,
+        1776
+      ]
+    },
+    "base": {
+      "sha256": "b4032266b95fa927dd2ac332aadd469638edb733ef4f635ba9906f99ec5dec65",
+      "pixels": [
+        2368,
+        1776
+      ]
+    },
+    "generation": {
+      "sha256": "a45775ec53477a45ad494b2fadea976af32133d629363ac46a59ca259bd6235f",
+      "pixels": [
+        1449,
+        1086
+      ]
+    },
+    "result": {
+      "sha256": "c0b2a11615f4cdbc0a28ffab059eb3d8931b031239c5de8e3a5aabbdbec2cb96",
+      "pixels": [
+        2368,
+        1776
+      ]
+    }
+  },
+  "mask_regions_xyxy": [
+    [
+      897,
+      902,
+      1397,
+      1263
+    ],
+    [
+      1047,
+      1223,
+      1189,
+      1434
+    ],
+    [
+      1731,
+      1394,
+      2076,
+      1629
+    ]
+  ],
+  "mask_blur_radius_px": 9,
+  "changed_bounds_xyxy": [
+    879,
+    884,
+    2096,
+    1651
+  ],
+  "chromaticity": [
+    0.3127,
+    0.329,
+    0.64,
+    0.33,
+    0.3,
+    0.6,
+    0.15,
+    0.06
+  ]
+}
