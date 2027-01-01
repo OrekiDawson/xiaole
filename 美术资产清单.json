@@ -325,9 +325,9 @@
         "primary-upper"
       ],
       "path": "小乐的玩具箱/看它能转多久.png",
-      "bytes": 5808359,
-      "sha256": "dd79fe4b14d3ddb3a7f7981e16ae020b7616ef69a39e3f9be756cf581c10b0c8",
-      "status": "正式插画，同版独立双审通过",
+      "bytes": 5852350,
+      "sha256": "6a491df170d77aaabb704be56baa46017fe3df9a48d69a3e32d2ba63f8da6cff",
+      "status": "正式插画，同版独立双审通过，受光精修待同版独立复审",
       "source": "source/小乐的玩具箱/小乐在地面玩手捻陀螺/制作与审阅.md",
       "note": "图号 760。方舟 Seedream 底稿，Rust／KimiArena 局部替换为原创现代塑料战斗陀螺并合成，保留原场景。蜂巢 t08gmi。"
     },
@@ -636,9 +636,9 @@
     {
       "id": "RIDE-CAR-GROCERY-STORY-01",
       "path": "摇摇车/小红车停在屋檐下.png",
-      "bytes": 2315037,
-      "sha256": "4ec28b83b7c52a548d517278e10865ce48adad86e060f83d0d8982300b152969",
-      "status": "故事画页",
+      "bytes": 2386959,
+      "sha256": "7b5a73f4ad054030bdae9d2d805e597afa9fc43a6dadfc02d6bb530d20dfdcf5",
+      "status": "故事画页，受光精修待同版独立复审",
       "source": "source/摇摇车/小红车等在超市门口/制作与首审.md",
       "note": "K01-R2 檐下构图修订。红车靠超市橱窗摆放，正式常服 W26。晴天檐下面部受光已局修。"
     },
@@ -3536,9 +3536,9 @@
     {
       "id": "T09-YOYO-ASSET",
       "path": "source/小乐的玩具箱/手心里的悠悠球/手心里的悠悠球.png",
-      "bytes": 2103871,
-      "sha256": "817e6804b96e49f3668b2a5dca15cf81962eade4422a9ef6b2ab0260b1ffb5c2",
-      "status": "正式独立素材",
+      "bytes": 1981458,
+      "sha256": "4b7baffa19f5da1486c253f43f8bea500c22c6f371bbc47d4451f3e6017a12ec",
+      "status": "正式独立素材，受光精修待同版独立复审",
       "source": "source/小乐的玩具箱/手心里的悠悠球/制作与审阅.md",
       "note": "图号 840。方舟 Seedream 5.5 原创固定轴悠悠球，交球体、中缝、中央轴、绳线与指环结构。蜂巢 ts0sjk。"
     },
