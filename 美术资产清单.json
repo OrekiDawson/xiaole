@@ -1236,11 +1236,11 @@
     {
       "id": "STUDY-CODING-PAPER-PLANE-01",
       "path": "小乐的小书桌/纸飞机再飞一格.png",
-      "bytes": 5374803,
-      "sha256": "b56bacb52c68b025970743a26065cb0dfe08dfc64b89e0c0837746662e51bc1e",
-      "status": "双审通过的静态原画候选",
-      "source": "source/小乐的小书桌/图形化编程/README.md",
-      "note": "普通家庭学习场景，画面使用重复 3 次的纸飞机路线。"
+      "bytes": 2148449,
+      "sha256": "5513a397183642861d1a863867069e9af5c8610fa25b412ed5438fb010b9208f",
+      "status": "S48 北窗版首审通过，待同版独立复审",
+      "source": "source/小乐的小书桌/图形化编程/纸飞机再飞一格北窗版生成记录.json",
+      "note": "BR04 北窗书桌与短木椅，W33 燕麦色居家衣，左腕 D17。左手落在键帽上，右手操作鼠标。纸飞机从第一格出发，重复向右一格三次，到第四格。"
     },
     {
       "id": "STUDY-CODING-PAPER-PLANE-BASE-01",
@@ -1308,29 +1308,29 @@
     {
       "id": "S15-TABLET-VIDEO-01",
       "path": "小乐的小书桌/屏幕里的叶脉也有岔路.png",
-      "bytes": 5089445,
-      "sha256": "1e65ad2220b3eb05065673a91ab9125686f5f4a3dbe9c7fa220c259d4f4b51d9",
-      "status": "双审通过的静态原画候选",
-      "source": "source/小乐的小书桌/数字学习/README.md",
-      "note": "右手持笔指示叶脉科普，左手搭在观察纸边。"
+      "bytes": 2476622,
+      "sha256": "d71561819f40388020df96d1c86e7346f646751ada524b7d85db328b3221cd95",
+      "status": "S48 北窗版首审通过，待同版独立复审",
+      "source": "source/小乐的小书桌/数字学习/屏幕里的叶脉也有岔路北窗版生成记录.json",
+      "note": "BR04 北窗书桌与短木椅，W33 燕麦色居家衣，左腕 D17。右手触控笔指向叶脉，左腕表盘显示 07:30。"
     },
     {
       "id": "S15-TABLET-DICTIONARY-01",
       "path": "小乐的小书桌/叶脉用英语怎么说.png",
-      "bytes": 5089600,
-      "sha256": "dd4f7398b21faeb8907ca9531b1573fcd03117ada50e0b530f2b5dfeb18a239b",
-      "status": "双审通过的静态原画候选",
-      "source": "source/小乐的小书桌/数字学习/README.md",
-      "note": "查阅 vein、音标、释义及原创例句。"
+      "bytes": 2417654,
+      "sha256": "cb94fac71d1a8a324a32cc01c8ee22b42af7754e1e03f6cbe13370560caaff4d",
+      "status": "S48 北窗版首审通过，待同版独立复审",
+      "source": "source/小乐的小书桌/数字学习/叶脉用英语怎么说北窗版生成记录.json",
+      "note": "BR04 北窗书桌与短木椅，W33 燕麦色居家衣，左腕 D17。小乐查阅 vein、音标、释义和原创例句。"
     },
     {
       "id": "S15-TABLET-ONLINE-01",
       "path": "小乐的小书桌/我想说说这片叶子.png",
-      "bytes": 2167961,
-      "sha256": "b18df198858427b3927f7041951a632bffc229d6ac125118b39693cee603e8ce",
-      "status": "双审通过的静态原画候选",
-      "source": "source/小乐的小书桌/数字学习/README.md",
-      "note": "右手举起，触控笔放在桌上，视线朝向线上课件。"
+      "bytes": 2457880,
+      "sha256": "524c8b940f37398aaca4a7bc4e586ca2f91f46795295684179994632b3f68966",
+      "status": "S48 北窗版首审通过，待同版独立复审",
+      "source": "source/小乐的小书桌/数字学习/我想说说这片叶子北窗版生成记录.json",
+      "note": "BR04 北窗书桌与短木椅，W33 燕麦色居家衣，左腕 D17。小乐望向老师和课件，举右手，触控笔平放在桌上。"
     },
     {
       "id": "S15-TABLET-POINTING-BASE-01",
