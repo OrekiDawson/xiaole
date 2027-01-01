@@ -3639,6 +3639,51 @@
       "status": "正式结构图同版 PNG，MiSans 排版双审通过",
       "source": "source/小乐的日常生活/小区门口/小区步行动线说明.md",
       "note": "住宅东侧门厅沿主步道通人行门，东南独立车行口跨沿街人行道。"
+    },
+    {
+      "id": "AGE-SC01-VIEWS-PNG",
+      "path": "source/小乐的小书桌/固定校园/初中教室/初中教室取景参考.png",
+      "bytes": 404661,
+      "sha256": "3198880c9e3c570f67f18540f022156df56c4c7984e90216970e87e97a1f2c4a",
+      "status": "技术参考同版 PNG，MiSans 重排独立复核通过",
+      "source": "source/小乐的小书桌/固定校园/初中教室/制作与取景.md",
+      "note": "图号 2926，蜂巢 tssspw。30 席，五排六列，供初中课堂故事取景。"
+    },
+    {
+      "id": "AGE-SC01-AXON-PNG",
+      "path": "source/小乐的小书桌/固定校园/初中教室/初中教室轴测结构.png",
+      "bytes": 194117,
+      "sha256": "35232b749f5ef4a5bc45a72fffb458374c6423770046a32dcceaded310702787",
+      "status": "技术参考同版 PNG，MiSans 重排独立复核通过",
+      "source": "source/小乐的小书桌/固定校园/初中教室/制作与取景.md",
+      "note": "图号 2925，蜂巢 tssspw。30 席，五排六列，供初中课堂故事取景。"
+    },
+    {
+      "id": "AGE-SC02-VIEWS-PNG",
+      "path": "source/小乐的小书桌/固定校园/高中教室/高中教室取景参考.png",
+      "bytes": 428287,
+      "sha256": "c746d54e48d9de57dbd1991c83d44b4f377f878f557003599fd937694f1164cb",
+      "status": "技术参考同版 PNG，MiSans 重排独立复核通过",
+      "source": "source/小乐的小书桌/固定校园/高中教室/制作与取景.md",
+      "note": "图号 2923。同一空间的前后及两侧机位、晚自习和灯位组合参考。蜂巢 thzg9v。"
+    },
+    {
+      "id": "AGE-SC02-AXON-PNG",
+      "path": "source/小乐的小书桌/固定校园/高中教室/高中教室轴测结构.png",
+      "bytes": 231219,
+      "sha256": "a2fd5fd0f9105f678dbaf320f26d16662ca594011d4cfa02346cb04e7ff5972b",
+      "status": "技术参考同版 PNG，MiSans 重排独立复核通过",
+      "source": "source/小乐的小书桌/固定校园/高中教室/制作与取景.md",
+      "note": "图号 2922。依平面绘制西南剖切轴测，显示 35 套独立桌椅和南侧前后双门。蜂巢 thzg9v。"
+    },
+    {
+      "id": "SCHOOL-SCARF-WEAR-REFERENCE-PNG",
+      "path": "source/小乐的衣柜/校园校服/红领巾佩戴参考.png",
+      "bytes": 562217,
+      "sha256": "72dece974b957b068f29cb12280145d028b6f4ff8f0f6968032cc9bfa547dea5",
+      "status": "MiSans 重排后的红领巾佩戴技术参考，同版双审",
+      "source": "source/小乐的衣柜/校园校服/红领巾佩戴参考.md",
+      "note": "正侧背佩戴、红领巾尺寸及误用对照。"
     }
   ],
   "baselines": [
