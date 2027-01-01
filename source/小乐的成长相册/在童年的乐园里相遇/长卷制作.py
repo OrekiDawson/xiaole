@@ -28,30 +28,48 @@ AGES = (
     ("toddler", "幼儿。圆脸、短肢和幼儿体态，参考 1～3 岁男童穿搭，黄色上衣、蓝色背带裤。"),
     ("preschool", "学龄前。脸颊圆润，肩窄，身体比幼儿修长，参考 3～5 岁男童穿搭，穿橙色圆领卫衣。"),
     ("primary-lower", "小学低年级。童颜，躯干和腿比学龄前稍长，参考 4～6 岁男童穿搭，穿浅蓝夹克与深蓝裤。"),
-    ("primary-upper", "小学高年级，11 岁。保留约 7～8 岁的童稚眉眼及 11 岁体态，参考 5～7 岁男童穿搭，穿蓝白运动上衣。"),
-    ("junior-high", "初中。肩颈和腿开始拉长，脸颊仍圆润。日常衣着参考 6～8 岁男童的童装审美。"),
-    ("senior-high", "高中。肩颈进一步长开，腿部修长，脸仍柔和。日常衣着参考 7～9 岁男童的童装审美。"),
-    ("university", "大学。成年身量，清秀童颜。日常衣着参考 7～10 岁男童的童装审美，使用成人尺码。"),
+    ("primary-upper", "小学高年级，11 岁。保留约 7～8 岁的童稚眉眼及 11 岁体态，穿正式 W26 藏蓝翻领出游装。"),
+    ("junior-high", "初中。肩颈和腿开始拉长，脸颊仍圆润。沿原画青色连帽衫与灰色长裤。"),
+    ("senior-high", "高中。肩颈进一步长开，腿部修长，脸仍柔和。沿原画砖红拼色夹克与深色牛仔裤。"),
+    ("university", "大学。成年身量，清秀童颜。沿原画恐龙短袖和蓝色短裤，使用成人尺码。"),
     ("adult", "成年。与大学阶段同高，肩颈骨架更成熟，眉眼柔和。沿用作者定稿的黄色积木图案 T 恤、撞色短裤和对应鞋袜，使用成人尺码，衣服上无鲸鱼图案。"),
 )
 TITLE = "在童年的乐园里相遇"
 FACE_BOXES = ((445, 90, 1145, 790), (454, 55, 1154, 755),
               (440, 45, 1140, 745), (448, 40, 1148, 740))
-VENUE = Path("source/小乐常去的室内游乐中心")
-FIXED_SCENE = VENUE / "固定场景/IC01室内儿童乐园固定场景.png"
-PLAY_STRUCTURE = VENUE / "固定场景/快乐天地综合淘气堡固定场景.png"
-FLOOR_PLAN = VENUE / "游乐中心的全貌/室内游乐中心单层平面图.png"
-LAYOUT_VERSION = "ic01-3f-single-floor"
+SLIDE_HOUSE = Path("source/滑梯小楼")
+ROCKER_ROOT = Path("source/摇摇车")
+LAYOUT_VERSION = "slide-house-eight-rocker-portrait"
+LAYOUT_BOARD = "slide-house-and-art-references.png"
+ROCKER_BOARD = "eight-rockers.png"
+REFINEMENT_BOARD = "slide-house-and-eight-rockers.png"
+SCENE_REFERENCES = (
+    ("一楼取景", SLIDE_HOUSE / "一楼的电玩世界/一楼低龄摇摇车区取景.png", (0, 0, 1320, 1000)),
+    ("一楼平面", SLIDE_HOUSE / "两层平面/一楼电玩世界平面图.png", (1344, 0, 1160, 822)),
+    ("二楼平面", SLIDE_HOUSE / "两层平面/二楼快乐天地平面图.png", (1344, 846, 1160, 822)),
+    ("水粉风格", Path("到户外去玩/先把脚踩稳.png"), (0, 1024, 764, 644)),
+    ("11 岁 W26 藏蓝翻领出游装", Path("source/小乐的衣柜/穿着藏蓝翻领衫去出游/穿着藏蓝翻领衫去出游.png"), (788, 1024, 304, 644)),
+    ("11 岁 D17 儿童手表", Path("source/儿童手表/小乐儿童手表佩戴参考.png"), (1112, 1024, 208, 644)),
+)
+ROCKERS = (
+    ("迷你火车", "宝宝的小火车/宝宝的小火车.png", "双手扶小方向盘，脚落低踏板，抬眼找旁边的小黄鸭。"),
+    ("小黄鸭", "摇呀摇的小鸭子/摇呀摇的小鸭子.png", "扬起脸笑，左手扶握点，右手伸向音乐按钮。"),
+    ("小巴士", "小巴士/小巴士摇摇车.png", "从侧开门看得到身体和脚踏，手扶方向盘，像小司机一样认真。"),
+    ("小消防车", "消防车款/小消防车的空座.png", "居中稍靠前，侧开口面朝镜头，轻握方向盘，笑着看镜头。"),
+    ("单座小飞机", "小飞机款/小飞机的投币面板.png", "使用开放低座，脚踩地板踏位，膝盖自然留在开口内，略带腼腆地笑。"),
+    ("宽座鲸鱼车", "鲸鱼款空座原画/鲸鱼款空座原画.png", "靠着宽座椅放松肩膀，手扶方向盘，双膝和脚在加长座舱内自然落稳。"),
+    ("全龄双座飞机", "全年龄段款/飞向童年的小飞机.png", "一个人坐在一侧座位，另一座空着，转头看向小时候的自己。"),
+    ("全龄宽座红车", "全年龄段款/永远开不够的小红车.png", "坐实蓝色宽座，脚落舱内，略向小朋友们转脸，微笑着等大家一起看镜头。"),
+)
 BODY_BOARD = "eight-identity-portraits.png"
 FACE_BOARD = "four-older-faces.png"
 COMBINED_IDENTITY_BOARD = "eight-identity-and-faces.png"
 IMAGE_SETTINGS = {"size": "auto", "quality": "high", "output_format": "png", "n": 1}
 COMPOSITIONS = {
-    "A-入口斜览": "从 3F 公共走廊朝北略带斜角地看入，左侧电玩顺着错落机台延展，共用服务台靠近右侧闸机，闸后换鞋前厅接到淘气堡。十一岁小乐在中心偏右的滑道前景。",
-    "B-馆内横览": "机位在开放门厅的内侧，近景交代两组不同体量的摇摇车，沿连续通道横向展开右边的无动力设施。十一岁小乐在滑梯坡面，画面中线附近。",
-    "C-高位全景": "同一商场楼面内的略高斜视全景。从公共走廊一侧展开左侧错落机台、共享柜台和右侧闸机；让淘气堡外侧网围、平台和独立落地区互相可见。",
+    "A-入口斜览": "从南前厅斜看合照，八台车顺着同一浅弧度向镜头略作转向，较低的小火车和黄鸭都在可见的前侧。",
+    "B-馆内横览": "从一楼南前厅偏东稍高处向西北看，以宽幅浅弧形组织合照，较低的车型靠左，身量渐长的阶段向右展开，11 岁在中间稍靠前。八个座位与脸都有独立可见的空间。",
+    "C-高位全景": "相机略抬高，沿一楼连续地面看见八座、八人的腿与各底座，保留人物视线和表情。背景透过挑空看见二楼回廊。",
 }
-
 
 
 def png_bytes(image, **options):
@@ -292,9 +310,9 @@ def prepare(args):
     board.paste(rides, (0, layout.height))
     portraits, identity_note, equipment_figure = identity_uploads(args.model, bodies, faces)
     images = [("existing-scene-crop.png", png_bytes(source.crop(args.region))),
-              *portraits, ("ic01-and-rockers.png", png_bytes(board))]
+              *portraits, (REFINEMENT_BOARD, png_bytes(board))]
     prompt = ("图 1 是长卷的局部。保留原裁切边界、视角、画法、人物和分辨率。只修：" + args.note
-              + f"\n{identity_note}图 {equipment_figure} 是 IC01 商场 3F 同层场馆和相关设备。")
+              + f"\n{identity_note}图 {equipment_figure} 上方是滑梯小楼与画法参考，下方是入画的八款摇摇车。")
     name = "已审长卷原件.png"
     write_plan(args, prompt, refs, context_refs, images, crops,
                refinement={"region": args.region, "source": name, "sha256": sha256(source_data).hexdigest()})
@@ -341,25 +359,23 @@ def prepare_panorama(args):
     portraits, identity_note, equipment_figure = identity_uploads(args.model, bodies, faces)
     uploads = [context_uploads[0], *portraits, context_uploads[1]]
     instructions = (
-        "绘制《在童年的乐园里相遇》，约 2.45:1 横向原创绘本全景。人物画风沿十一岁全身正式原画，场景画法沿《先把脚踩稳》。用清晰的连续水粉色面概括墙地和设备群，以自然明暗、冷暖及遮挡拉开空间。窗光、墙地和远景保留轻微笔触及纸面肌理，控制笔触密度和强度，按正常阅读尺寸看连续的大色块。近处保留设备承重、通行及手脚接触所需形体，软包、织物、木材及塑料各有贴合材质的局部笔触。适度收简远景和光影，保留童装、玩具和设备的正式配色。用墙地、围栏和光线衔接鲜艳设施，保持普通 SDR、sRGB 下自然明快的观感。避免密集重复刷痕、机械描边、整体模糊和非必要的白亮边。"
-        "图 1 左上是 IC01 正式整体场景，左下是快乐天地综合淘气堡，右边是同版单层平面与设备路线。"
-        f"{identity_note}"
-        f"图 {equipment_figure} 是画面用到的车型和无动力设备参照。旧插画格只取滑行与踏桩动作，设备本体、配色和落点以图 1 的同版两张固定场景与平面为准。恰好画入八个阶段的小乐，每个阶段只出现一次。通过机位和设备间距保留八人的完整轮廓，手脚和头顶留在画框内，保持同一透视和阶段相对身高。"
-        "在商场 3F 同一营业楼面横向展开左侧电玩世界与右侧快乐天地。电玩世界面向 3F 公共走廊开放，"
-        "共用服务台靠近入口。快乐天地的双路闸机正对公共走廊，通道前的玻璃实际断开。先检票入闸，再在两侧换鞋穿防滑袜，沿软垫进入游乐区。"
-        "馆内为无柱营业空间，北侧连续实墙，省去普通小窗和楼层标识，保留电玩世界与快乐天地的经营标识。"
-        "电玩耐磨地面与快乐天地软垫的分界沿正式场景。画出淘气堡连续网围、内部通道和 +1.35 米、+2.70 米设备平台，保留两条滑道、独立落地区和侧向出口。"
-        "五人乘摇摇车：幼儿乘 R10 小黄鸭，学龄前乘 R11 迷你火车，小学低年级乘 R01 经典小汽车，"
-        "大学阶段乘朝东的 R07 全龄双座飞机，成年乘朝西的 R06 全龄宽座红车。R01、R10、R11 各朝南。画清座面承托、抓握、脚的落点和各车型的体量。"
-        "三人玩无动力设施：11 岁小乐顺着 T08 一条软滑道下滑，初中小乐穿过中位回环的 T06 网桥和平衡段，身体和握网动作从正侧面可辨，高中小乐在外围平衡踏桩保持身体重心；"
-        "三人都脱鞋穿图中 W38 同款宝蓝色针织防滑袜，防滑点仅见于露出的袜底。"
-        "所有小乐各有不同表情与自然姿态，11 岁是视觉中心；成年沿用黄色积木 T 恤正式原画。去掉全身原画里的书包和手持书，双手随设备动作。"
-        "按同一现场主光表现八个人露出的面、颈、手臂、手和腿，以 11 岁正式原画核对肤色，并参考同组初中、成年正式原画的明亮通透受光，保留自然红润和柔和的立体阴影。"
-        "保留出入口、各设备的固定位置、配色与方向，画出连贯地面、自然接触影和明快室内灯光。画面只保留两区实际招牌，略去图纸编号和图例。"
+        "绘制《在童年的乐园里相遇》，延续约 2.45:1 的横向原创水粉绘本画页。"
+        "八个年龄的小乐在滑梯小楼相遇，把八台摇摇车临时集中，在一楼拍一张纪念合照。"
+        "八人各出现一次，每人实坐一台不同摇摇车，共八个孩子与长大后的自己，共八辆主角车辆。"
+        "自然错落排列，机器之间各有地面间隙。11 岁小乐靠近画面中心，八个人的脸、身形、膝脚与各车型轮廓都清楚，任何一辆车都不遮住别人的脸或座舱。"
+        "按相机的同一消失趋势、地面和主光组织全幅，各车可以略向镜头转动，底座完整着地，有自然的接触影。\n"
+        "图 1 左上是一楼正式取景，右侧上下为现行一楼和二楼平面。"
+        "依一楼取景保留明亮南前厅、原柱网、中庭挑空、楼上带玻璃护栏的回廊、扶梯边缘与浅木柜台。"
+        "顺着中庭视线，把二楼综合淘气堡上部及真实可见的软体设施画在远处。背景设备不进入合照占位。"
+        "图 1 左下三格依次为《先把脚踩稳》的水粉笔触、11 岁 W26 藏蓝白领衫配麦色短裤、11 岁左腕儿童手表。"
+        "前景画清眉眼、织物、车壳转折、座舱和脚踏受力，远处适度概括。用暖纸色、水粉色面与柔和阴影表现灯光，收住地板镜面反光与车壳白亮边。\n"
+        f"{identity_note} 依原画保留各阶段眉眼、发型、服装及年龄体态差异。去掉书包和手持书，手落在各自设备的握点或按键；一楼合照穿原有鞋袜。\n"
+        f"图 {equipment_figure} 是八辆车，先上后下、每排从左向右正好对应下列八阶段。保留各自正式车壳、底盘、护罩、座背、脚踏和配色。"
+        "臀部坐稳有靠，脚落实际可用的踏位，车门附近腿部没有挤压或穿模。幼儿车明显比宽座车小，成人腿部自然舒展。"
     )
     stage_details = "\n".join(
-        f"{reference['description']} 标准赤足身高 {reference['barefoot_height']} 厘米。"
-        for reference in references
+        f"{reference['description']} 标准赤足 {reference['barefoot_height']} 厘米。乘{label}，{action}"
+        for reference, (label, _, action) in zip(references, ROCKERS, strict=True)
     )
     prompt = "\n\n".join((instructions, COMPOSITIONS[args.candidate], stage_details))
     write_plan(args, prompt, references, context_references, uploads, crops,
@@ -379,43 +395,32 @@ def venue_references(root):
             raise ValueError(f"参考与 main 中同版原件不一致：{path}")
         return original_png(data).convert("RGB"), ref
 
-    assets = (
-        ("R10 小黄鸭", Path("source/摇摇车/摇呀摇的小鸭子/摇呀摇的小鸭子.png")),
-        ("R11 迷你火车", Path("source/摇摇车/宝宝的小火车/宝宝的小火车.png")),
-        ("R01 经典小汽车", Path("source/摇摇车/汽车款生成记录/汽车摇摇车空座-03.png")),
-        ("R06 全龄红车", Path("source/摇摇车/全年龄段款/永远开不够的小红车.png")),
-        ("R07 全龄双座飞机", Path("source/摇摇车/全年龄段款/飞向童年的小飞机.png")),
-        ("T08 双道软滑梯", Path("换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png")),
-        ("外围平衡踏桩", Path("换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png")),
-        ("W38 宝蓝袜色与织纹", VENUE / "快乐天地袜具局修/W38.png"),
-    )
-
     def fit(canvas, image, box):
         x, y, width, height = box
         tile = ImageOps.contain(image, (width, height), Image.Resampling.LANCZOS)
         canvas.paste(tile, (x + (width - tile.width) // 2, y + (height - tile.height) // 2))
 
-    fixed, fixed_ref = load(FIXED_SCENE)
-    structure, structure_ref = load(PLAY_STRUCTURE)
-    floor, floor_ref = load(FLOOR_PLAN)
-    layout = Image.new("RGB", (2520, 1580), "#f4ecdf")
-    fit(layout, fixed, (0, 0, 1320, 780))
-    fit(layout, structure, (0, 800, 1320, 780))
-    fit(layout, floor, (1340, 0, 1180, 1580))
-    layout_data = png_bytes(layout)
+    layout = Image.new("RGB", (2504, 1668), "#f4ecdf")
+    layout_sources = []
+    for label, path, box in SCENE_REFERENCES:
+        art, reference = load(path)
+        fit(layout, art, box)
+        layout_sources.append({"label": label, **reference})
 
-    asset_images = [(label, *load(path)) for label, path in assets]
     board = Image.new("RGB", (2240, 1120), "#f4ecdf")
-    for index, (_, image, _) in enumerate(asset_images):
-        x, y = (index % 4) * 560, (index // 4) * 560
-        fit(board, image, (x, y, 560, 560))
-    asset_data = png_bytes(board)
-    asset_sources = [{"label": label, **ref} for label, _, ref in asset_images]
-    uploads = [("ic01-layout-and-scene.png", layout_data), ("ic01-play-equipment.png", asset_data)]
+    asset_sources = []
+    for index, (stage, ride) in enumerate(zip(AGES, ROCKERS, strict=True)):
+        label, path, _ = ride
+        art, reference = load(ROCKER_ROOT / path)
+        fit(board, art, ((index % 4) * 560, (index // 4) * 560, 560, 560))
+        asset_sources.append({"stage": stage[0], "label": label, **reference})
+    if len({row["sha256"] for row in asset_sources}) != len(AGES):
+        raise ValueError("八阶段须各用一款不同的正式摇摇车参考。")
+
+    uploads = [(LAYOUT_BOARD, png_bytes(layout)), (ROCKER_BOARD, png_bytes(board))]
     contexts = [
-        {"file": uploads[0][0], "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
-         "sources": [fixed_ref, structure_ref, floor_ref]},
-        {"file": uploads[1][0], "purpose": "五款摇摇车、双道软滑梯、外围踏桩和 W38 防滑袜", "sources": asset_sources},
+        {"file": LAYOUT_BOARD, "purpose": "滑梯小楼两层正式平面及一楼机位、水粉画法、11 岁服装和手表", "sources": layout_sources},
+        {"file": ROCKER_BOARD, "purpose": "按人物阶段排列的八款独立摇摇车", "sources": asset_sources},
     ]
     return uploads, contexts
 
@@ -454,12 +459,12 @@ def render(args):
     identities = ((COMBINED_IDENTITY_BOARD,) if parameters["model"] == SUNBURST_MODEL
                   else (BODY_BOARD, FACE_BOARD))
     if refinement:
-        expected = ("existing-scene-crop.png", *identities, "ic01-and-rockers.png")
+        expected = ("existing-scene-crop.png", *identities, REFINEMENT_BOARD)
     else:
         panorama = plan.get("panorama", {})
         if panorama.get("layout") != LAYOUT_VERSION or panorama.get("candidate") not in COMPOSITIONS:
-            raise ValueError("正式候选须使用商场 3F 单层构图请求。")
-        expected = ("ic01-layout-and-scene.png", *identities, "ic01-play-equipment.png")
+            raise ValueError("正式候选须使用滑梯小楼一楼的八车纪念合照请求。")
+        expected = (LAYOUT_BOARD, *identities, ROCKER_BOARD)
     if tuple(name for name, _ in inputs) != expected:
         raise ValueError("实际上传参考的数量、名称或次序与专项配置不同。")
     source = None if refinement is None else original_png(checked_file(directory, refinement, key="source")[1])
@@ -503,7 +508,7 @@ def main():
     parser.add_argument("--source", type=Path, help="局部精修时使用的完整长卷 PNG")
     parser.add_argument("--region", nargs=4, type=int, metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"))
     parser.add_argument("--note", help="指明局部需要修改的画面细节")
-    parser.add_argument("--candidate", choices=COMPOSITIONS, help="离线准备 3F 同层横向全景的构图")
+    parser.add_argument("--candidate", choices=COMPOSITIONS, help="离线准备滑梯小楼一楼的纪念合照构图")
     parser.add_argument("--model", help=f"准备请求时覆盖模型，默认 {DEFAULT_MODEL}，可从 XIAOLE_LONGSCROLL_MODEL 配置")
     parser.add_argument("--complexity", choices=COMPLEXITIES,
                         help="准备请求时设置构图复杂度。Sunburst 默认 high，其他模型默认省略；可用 XIAOLE_LONGSCROLL_COMPLEXITY 配置")
