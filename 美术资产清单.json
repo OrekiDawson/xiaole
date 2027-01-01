@@ -187,20 +187,20 @@
     {
       "id": "SLIDE-HOUSE-PLAN-1F-PNG",
       "path": "source/滑梯小楼/两层平面/一楼电玩世界平面图.png",
-      "bytes": 256273,
-      "sha256": "209b653d5493599f3e1bf9ca190a506258017edb19c050e38ca0aaa381ab162d",
+      "bytes": 261018,
+      "sha256": "a765574544c6264133679fd0eca06889cc58926dd059c2a4d0d3afef0f4efacd",
       "status": "滑梯小楼正式布局图，沿既有双层平面原件",
       "source": "source/滑梯小楼/两层平面/README.md",
-      "note": "与另一层同坐标，64 × 48 米，8 米柱网，中央 16 × 16 米挑空。"
+      "note": "与二楼同坐标，64 × 48 米，8 米柱网，中央 16 × 16 米挑空。东南开放区设五辆摇摇车，东侧闸机内设一楼网桥、软滑梯与踏桩。"
     },
     {
       "id": "SLIDE-HOUSE-PLAN-1F-SVG",
       "path": "source/滑梯小楼/两层平面/一楼电玩世界平面图.svg",
-      "bytes": 32369,
-      "sha256": "74286f484533a4bf4dc763e757d9d034bd423360d9986954626256997b4c1a4f",
+      "bytes": 33579,
+      "sha256": "e1868af9eed781fe3de27c7ab81faed8ce40ece3921c8cdef27edb1d422e8638",
       "status": "滑梯小楼正式布局图，沿既有双层平面原件",
       "source": "source/滑梯小楼/两层平面/README.md",
-      "note": "与另一层同坐标，64 × 48 米，8 米柱网，中央 16 × 16 米挑空。"
+      "note": "与二楼同坐标，64 × 48 米，8 米柱网，中央 16 × 16 米挑空。东南开放区设五辆摇摇车，东侧闸机内设一楼网桥、软滑梯与踏桩。"
     },
     {
       "id": "SLIDE-HOUSE-PLAN-2F-PNG",

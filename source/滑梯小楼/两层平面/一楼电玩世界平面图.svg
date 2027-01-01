@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1380" height="970" viewBox="0 0 1380 970" role="img">
-<title>一楼电玩世界平面图</title>
+<title>滑梯小楼一楼平面图</title>
 <defs>
                 <style>
                     @font-face {font-family: PlanMiSans; src: local('MiSans-Regular'), local('MiSans Regular'), local('MiSans'); font-weight: 400;}
@@ -17,8 +17,8 @@
                 </marker>
             </defs>
 <rect width="1380" height="970" fill="#fbf6ec"/>
-<text x="64" y="65" font-size="38" font-weight="500" text-anchor="start" fill="#28322d">一楼电玩世界平面图</text>
-<text x="66" y="101" font-size="19" font-weight="400" text-anchor="start" fill="#4b5b52">小乐常去的室内游乐中心  /  两层共用坐标</text>
+<text x="64" y="65" font-size="38" font-weight="500" text-anchor="start" fill="#28322d">滑梯小楼一楼平面图</text>
+<text x="66" y="101" font-size="19" font-weight="400" text-anchor="start" fill="#4b5b52">滑梯小楼  /  两层共用坐标</text>
 <text x="986" y="94" font-size="20" font-weight="500" text-anchor="end" fill="#28322d">北 ↑</text>
 <rect x="92" y="151" width="896" height="672" rx="0" fill="#f3e9d6" stroke="none" stroke-width="1"/>
 <rect x="428" y="375" width="224" height="224" rx="0" fill="#e9deef" stroke="none" stroke-width="1"/>
@@ -76,9 +76,25 @@
 <text x="231.29999999999998" y="619.3000000000001" font-size="13" font-weight="400" text-anchor="middle" fill="#455249">迷宫 · 弹珠 · 推球 · 拼图</text>
 <rect x="712.9" y="377.79999999999995" width="270.2" height="50.4" rx="4" fill="#f3dfbf" stroke="#8e8f7f" stroke-width="1.15"/>
 <text x="848.0" y="408.88" font-size="17" font-weight="500" text-anchor="middle" fill="#28322d">游戏币、奖品展示与兑换</text>
-<rect x="712.9" y="548.5999999999999" width="270.2" height="100.8" rx="4" fill="#f3dfbf" stroke="#8e8f7f" stroke-width="1.15"/>
-<text x="848.0" y="599.0" font-size="17" font-weight="500" text-anchor="middle" fill="#28322d">收银与会员服务</text>
-<text x="848.0" y="619.3000000000001" font-size="13" font-weight="400" text-anchor="middle" fill="#455249">柜台、等候与公共休息</text>
+<g id="east-play">
+  <title>一楼东侧无动力区，独立于中庭筒滑梯缓冲区</title>
+  <rect x="720" y="547" width="240" height="101" rx="5" fill="#dce9d8" stroke="#687d65" stroke-width="1.4"/>
+  <rect x="735" y="562" width="53" height="31" rx="4" fill="#c4d8cc" stroke="#647b68"/>
+  <text x="761.5" y="581" font-size="13" text-anchor="middle" fill="#28322d">网桥</text>
+  <rect x="803" y="553" width="63" height="61" rx="5" fill="#f0dbaf" stroke="#a2844b"/>
+  <path d="M822 578V603 M847 578V603" fill="none" stroke="#976c34" stroke-width="1.5" marker-end="url(#playArrow)"/>
+  <text x="834.5" y="570" font-size="13" text-anchor="middle" fill="#28322d">双道软滑梯</text>
+  <rect x="802" y="615" width="65" height="23" rx="5" fill="#ccdfe8" stroke="#758e9b"/>
+  <text x="834.5" y="631" font-size="12" text-anchor="middle" fill="#28322d">独立落地区</text>
+  <rect x="886" y="568" width="57" height="37" rx="5" fill="#eebcaa" stroke="#96706a"/>
+  <text x="914.5" y="591" font-size="13" text-anchor="middle" fill="#28322d">彩色踏桩</text>
+  <text x="759" y="639" font-size="11" text-anchor="middle" fill="#455249">换鞋及看护</text>
+  <path d="M720 609V633" stroke="#dce9d8" stroke-width="5"/>
+  <path d="M705 622H738" fill="none" stroke="#566e80" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="701" y="610" font-size="11" text-anchor="middle" fill="#28322d">闸机</text>
+  <rect x="694" y="660" width="54" height="27" rx="4" fill="#f3dfbf" stroke="#8e8f7f"/>
+  <text x="721" y="678" font-size="12" text-anchor="middle" fill="#28322d">集中收银</text>
+</g>
 <rect x="96.9" y="660.5999999999999" width="270.2" height="100.8" rx="4" fill="#f4dbcc" stroke="#8e8f7f" stroke-width="1.15"/>
 <text x="232.0" y="718.6999999999999" font-size="17" font-weight="500" text-anchor="middle" fill="#28322d">普通儿童摇摇车</text>
 <rect x="106.0" y="670.4" width="17.5" height="16.099999999999998" rx="3" fill="#e6ac8e" stroke="#92644f" stroke-width="0.75"/>
@@ -101,19 +117,28 @@
 <rect x="305.36" y="732.0" width="17.5" height="16.099999999999998" rx="3" fill="#e6ac8e" stroke="#92644f" stroke-width="0.75"/>
 <rect x="330.28" y="670.4" width="17.5" height="16.099999999999998" rx="3" fill="#e6ac8e" stroke="#92644f" stroke-width="0.75"/>
 <rect x="330.28" y="732.0" width="17.5" height="16.099999999999998" rx="3" fill="#e6ac8e" stroke="#92644f" stroke-width="0.75"/>
-<rect x="711.5" y="660.5999999999999" width="160.29999999999998" height="100.8" rx="4" fill="#e6e7c7" stroke="#8e8f7f" stroke-width="1.15"/>
-<text x="791.65" y="685.1" font-size="17" font-weight="500" text-anchor="middle" fill="#28322d">低龄迷你区</text>
-<rect x="724.8000000000001" y="697.0" width="67.2" height="58.10000000000001" rx="4" fill="#f5edcc" stroke="#9b8c58" stroke-width="1"/>
-<rect x="799.6999999999999" y="697.0" width="58.10000000000001" height="58.10000000000001" rx="4" fill="#f5edcc" stroke="#9b8c58" stroke-width="1"/>
-<rect x="745.1" y="704.0" width="14.700000000000001" height="9.520000000000001" rx="3" fill="#edbd4b" stroke="#997024" stroke-width="1"/>
-<rect x="819.44" y="704.0" width="16.24" height="9.66" rx="3" fill="#c56952" stroke="#8a4939" stroke-width="1"/>
-<text x="758.12" y="731.7199999999999" font-size="14" font-weight="400" text-anchor="middle" fill="#28322d">小黄鸭</text>
-<text x="828.68" y="731.7199999999999" font-size="14" font-weight="400" text-anchor="middle" fill="#28322d">小火车</text>
-<rect x="877.4" y="660.5999999999999" width="105.7" height="100.8" rx="4" fill="#f4dbcc" stroke="#8e8f7f" stroke-width="1.15"/>
-<text x="930.25" y="711.0" font-size="17" font-weight="500" text-anchor="middle" fill="#28322d">全龄摇摇车</text>
-<text x="930.25" y="731.3000000000001" font-size="13" font-weight="400" text-anchor="middle" fill="#455249">双席设备留位</text>
+<g id="southeast-rides">
+  <title>长卷的五个骑乘位置，开放区南侧看护</title>
+  <rect x="728" y="696" width="139" height="69" rx="5" fill="#e6e7c7" stroke="#8e8f7f"/>
+  <rect x="870" y="688" width="109" height="77" rx="5" fill="#f4dbcc" stroke="#8e8f7f"/>
+  <text x="797.5" y="712" font-size="13" text-anchor="middle" fill="#28322d">低龄与儿童车位</text>
+  <text x="924.5" y="705" font-size="13" text-anchor="middle" fill="#28322d">全龄车位</text>
+  <g stroke="#956c52" stroke-width="0.9">
+    <rect x="739" y="733" width="18" height="10" rx="3" fill="#edbd4b"/>
+    <rect x="777" y="725" width="18" height="11" rx="3" fill="#c56952"/>
+    <rect x="828" y="732" width="21" height="11" rx="3" fill="#b9c9da"/>
+    <rect x="887" y="720" width="27" height="14" rx="4" fill="#b7d3e6"/>
+    <rect x="934" y="728" width="26" height="14" rx="4" fill="#c56952"/>
+  </g>
+  <g font-size="11" text-anchor="middle" fill="#28322d">
+    <text x="748" y="757">黄鸭</text><text x="786" y="752">火车</text><text x="839" y="757">小汽车</text>
+    <text x="900" y="748">双席飞机</text><text x="947" y="756">宽座红车</text>
+  </g>
+</g>
 <text x="540" y="809.0" font-size="17" font-weight="500" text-anchor="middle" fill="#28322d">商场统一入口与前厅</text>
-<text x="793.4" y="799.9" font-size="14" font-weight="400" text-anchor="middle" fill="#455249">家长停留与拍摄带</text>
+<text x="792" y="806" font-size="13" text-anchor="middle" fill="#455249">南侧看护位</text>
+<path d="M853 810L842 777" stroke="#455249" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="862" y="814" font-size="12" fill="#455249">长卷机位</text>
 <polyline points="400,739 400,627 400,342.79999999999995 512,342.79999999999995" stroke="#566e80" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
 <polyline points="680,739 680,627 680,342.79999999999995 568,342.79999999999995" stroke="#566e80" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
 <polyline points="400,487 222.20000000000002,487" stroke="#566e80" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
@@ -227,10 +252,10 @@
 <text x="1043" y="188" font-size="19" font-weight="500" text-anchor="start" fill="#28322d">商场入口在南侧</text>
 <text x="1043" y="216" font-size="15" font-weight="400" text-anchor="start" fill="#455249">从前厅可直接进电玩城，</text>
 <text x="1043" y="244" font-size="15" font-weight="400" text-anchor="start" fill="#455249">也可乘楼梯、扶梯或电梯上二楼。</text>
-<text x="1043" y="286" font-size="19" font-weight="500" text-anchor="start" fill="#28322d">低龄摇摇车靠南前厅</text>
-<text x="1043" y="314" font-size="15" font-weight="400" text-anchor="start" fill="#455249">小黄鸭在西，小火车在东。</text>
-<text x="1043" y="342" font-size="15" font-weight="400" text-anchor="start" fill="#455249">坐席朝南，家长从前厅侧照看。</text>
-<text x="1043" y="370" font-size="15" font-weight="400" text-anchor="start" fill="#455249">两车沿用各自已审空座原画。</text>
+<text x="1043" y="286" font-size="19" font-weight="500" text-anchor="start" fill="#28322d">长卷取景在东南侧</text>
+<text x="1043" y="314" font-size="15" font-weight="400" text-anchor="start" fill="#455249">五辆摇摇车位于开放区前景。</text>
+<text x="1043" y="342" font-size="15" font-weight="400" text-anchor="start" fill="#455249">网桥、滑梯和踏桩在同层后方。</text>
+<text x="1043" y="370" font-size="15" font-weight="400" text-anchor="start" fill="#455249">闸机只通无动力区，收银集中。</text>
 <text x="1043" y="412" font-size="19" font-weight="500" text-anchor="start" fill="#28322d">挑空与普通通行分开</text>
 <text x="1043" y="440" font-size="15" font-weight="400" text-anchor="start" fill="#455249">滑梯跨过二楼标高后落入围护区。</text>
 <text x="1043" y="468" font-size="15" font-weight="400" text-anchor="start" fill="#455249">滑出后经西侧看护门返回公区。</text>
@@ -246,6 +271,8 @@
 <text x="1071" y="648" font-size="14" font-weight="400" text-anchor="start" fill="#28322d">交通核与两端楼梯</text>
 <rect x="1043" y="664" width="18" height="14" rx="2" fill="#e9deef" stroke="#817b6c" stroke-width="1"/>
 <text x="1071" y="676" font-size="14" font-weight="400" text-anchor="start" fill="#28322d">挑空内专用游乐路径</text>
+<rect x="1043" y="692" width="18" height="14" rx="2" fill="#dce9d8" stroke="#817b6c"/>
+<text x="1071" y="704" font-size="14" fill="#28322d">一楼无动力区</text>
 <text x="91" y="860" font-size="17" font-weight="500" text-anchor="start" fill="#28322d">绘本场景制作参考  ·  64 × 48 米  ·  8 米柱网</text>
 <text x="92" y="902" font-size="13" font-weight="400" text-anchor="middle" fill="#28322d">0</text>
 <rect x="92" y="909" width="70" height="7" rx="0" fill="#28322d" stroke="#28322d" stroke-width="1"/>

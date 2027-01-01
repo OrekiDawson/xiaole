@@ -37,21 +37,24 @@ AGES = (
 TITLE = "在童年的乐园里相遇"
 FACE_BOXES = ((445, 90, 1145, 790), (454, 55, 1154, 755),
               (440, 45, 1140, 745), (448, 40, 1148, 740))
-VENUE = Path("source/小乐常去的室内游乐中心")
-FIXED_SCENE = VENUE / "固定场景/IC01室内儿童乐园固定场景.png"
-PLAY_STRUCTURE = VENUE / "固定场景/快乐天地综合淘气堡固定场景.png"
-FLOOR_PLAN = VENUE / "游乐中心的全貌/室内游乐中心单层平面图.png"
-LAYOUT_VERSION = "ic01-3f-single-floor"
+SLIDE_HOUSE = Path("source/滑梯小楼")
+GROUND_SCENE = SLIDE_HOUSE / "一楼的电玩世界/一楼低龄摇摇车区取景.png"
+GROUND_PLAN = SLIDE_HOUSE / "两层平面/一楼电玩世界平面图.png"
+UPPER_PLAN = SLIDE_HOUSE / "两层平面/二楼快乐天地平面图.png"
+PLAY_REFERENCE = Path("source/小乐常去的室内游乐中心/快乐天地袜具局修")
+LAYOUT_VERSION = "slide-house-ground-floor"
+LAYOUT_BOARD = "slide-house-layout-and-scene.png"
+EQUIPMENT_BOARD = "slide-house-play-equipment.png"
+REFINEMENT_BOARD = "slide-house-and-rockers.png"
 BODY_BOARD = "eight-identity-portraits.png"
 FACE_BOARD = "four-older-faces.png"
 COMBINED_IDENTITY_BOARD = "eight-identity-and-faces.png"
 IMAGE_SETTINGS = {"size": "auto", "quality": "high", "output_format": "png", "n": 1}
 COMPOSITIONS = {
-    "A-入口斜览": "从 3F 公共走廊朝北略带斜角地看入，左侧电玩顺着错落机台延展，共用服务台靠近右侧闸机，闸后换鞋前厅接到淘气堡。十一岁小乐在中心偏右的滑道前景。",
-    "B-馆内横览": "机位在开放门厅的内侧，近景交代两组不同体量的摇摇车，沿连续通道横向展开右边的无动力设施。十一岁小乐在滑梯坡面，画面中线附近。",
-    "C-高位全景": "同一商场楼面内的略高斜视全景。从公共走廊一侧展开左侧错落机台、共享柜台和右侧闸机；让淘气堡外侧网围、平台和独立落地区互相可见。",
+    "A-入口斜览": "从一楼南侧看护位向北偏西斜览，近处突出五辆车，背景在左中部看得到二楼回廊。",
+    "B-馆内横览": "从一楼南侧拍摄带横向看清两组体量不同的摇摇车，人物间的空隙露出后排软滑梯、网桥和踏桩。",
+    "C-高位全景": "沿一楼机位略抬高视线，保留人物脸部及八人的身体轮廓，中庭的二楼回廊与淘气堡上部在背景可辨。",
 }
-
 
 
 def png_bytes(image, **options):
@@ -292,9 +295,9 @@ def prepare(args):
     board.paste(rides, (0, layout.height))
     portraits, identity_note, equipment_figure = identity_uploads(args.model, bodies, faces)
     images = [("existing-scene-crop.png", png_bytes(source.crop(args.region))),
-              *portraits, ("ic01-and-rockers.png", png_bytes(board))]
+              *portraits, (REFINEMENT_BOARD, png_bytes(board))]
     prompt = ("图 1 是长卷的局部。保留原裁切边界、视角、画法、人物和分辨率。只修：" + args.note
-              + f"\n{identity_note}图 {equipment_figure} 是 IC01 商场 3F 同层场馆和相关设备。")
+              + f"\n{identity_note}图 {equipment_figure} 是滑梯小楼的一楼取景、上下两层平面和入画设备。")
     name = "已审长卷原件.png"
     write_plan(args, prompt, refs, context_refs, images, crops,
                refinement={"region": args.region, "source": name, "sha256": sha256(source_data).hexdigest()})
@@ -341,17 +344,16 @@ def prepare_panorama(args):
     portraits, identity_note, equipment_figure = identity_uploads(args.model, bodies, faces)
     uploads = [context_uploads[0], *portraits, context_uploads[1]]
     instructions = (
-        "绘制《在童年的乐园里相遇》，约 2.45:1 横向原创绘本全景。人物画风沿十一岁全身正式原画，场景画法沿《先把脚踩稳》。用清晰的连续水粉色面概括墙地和设备群，以自然明暗、冷暖及遮挡拉开空间。窗光、墙地和远景保留轻微笔触及纸面肌理，控制笔触密度和强度，按正常阅读尺寸看连续的大色块。近处保留设备承重、通行及手脚接触所需形体，软包、织物、木材及塑料各有贴合材质的局部笔触。适度收简远景和光影，保留童装、玩具和设备的正式配色。用墙地、围栏和光线衔接鲜艳设施，保持普通 SDR、sRGB 下自然明快的观感。避免密集重复刷痕、机械描边、整体模糊和非必要的白亮边。"
-        "图 1 左上是 IC01 正式整体场景，左下是快乐天地综合淘气堡，右边是同版单层平面与设备路线。"
-        f"{identity_note}"
-        f"图 {equipment_figure} 是画面用到的车型和无动力设备参照。旧插画格只取滑行与踏桩动作，设备本体、配色和落点以图 1 的同版两张固定场景与平面为准。恰好画入八个阶段的小乐，每个阶段只出现一次。通过机位和设备间距保留八人的完整轮廓，手脚和头顶留在画框内，保持同一透视和阶段相对身高。"
-        "在商场 3F 同一营业楼面横向展开左侧电玩世界与右侧快乐天地。电玩世界面向 3F 公共走廊开放，"
-        "共用服务台靠近入口。快乐天地的双路闸机正对公共走廊，通道前的玻璃实际断开。先检票入闸，再在两侧换鞋穿防滑袜，沿软垫进入游乐区。"
-        "馆内为无柱营业空间，北侧连续实墙，省去普通小窗和楼层标识，保留电玩世界与快乐天地的经营标识。"
-        "电玩耐磨地面与快乐天地软垫的分界沿正式场景。画出淘气堡连续网围、内部通道和 +1.35 米、+2.70 米设备平台，保留两条滑道、独立落地区和侧向出口。"
+        "绘制《在童年的乐园里相遇》，约 2.45:1 横向原创绘本全景。人物画风沿十一岁全身正式原画，场景画法沿《先把脚踩稳》。用清晰的连续水粉色面概括墙地和设备群，以自然明暗、冷暖及遮挡拉开空间。窗光、墙地和远景保留轻微笔触及纸面肌理，控制笔触密度和强度，按正常阅读尺寸看连续的大色块。近处保留设备承重、通行及手脚接触所需形体，软包、织物、木材及塑料各有贴合材质的局部笔触。适度收简远景和光影，保留童装、玩具和设备的正式配色。用墙地、围栏和光线衔接鲜艳设施，保持普通 SDR、sRGB 下自然明快的观感。避免密集重复刷痕、机械描边、整体模糊和非必要的白亮边。\n"
+        "图 1 左侧是滑梯小楼一楼的小黄鸭及小火车取景，用于核对材质、车距和柱网；右上为现行一楼布局，右下为同坐标二楼布局。\n"
+        f"{identity_note}\n"
+        f"图 {equipment_figure} 是入画的五款车型、软滑梯与踏桩动作、宝蓝防滑袜。设备及楼层位置以图 1 的两层平面为准。恰好画入八个阶段的小乐，每个阶段只出现一次。八人都在一楼东南侧的前景及中景，头顶和手脚留在画框内。"
+        "从滑梯小楼一楼南侧看护与拍摄带向北偏西看。五辆摇摇车横向错落，位于开放区前景。无动力设施在同层略后，11 岁小乐在画面中部的双道软滑梯坡面，两侧露出另外两项活动。"
+        "开放电玩区与无动力区之间留地面通行带。收银集中在无动力区西南侧，西侧闸机只控制无动力区，由闸内的换鞋座进入软垫活动面。"
+        "一楼、二楼共享原有柱网、中庭挑空和出入口，沿左后方的挑空看见二楼环廊及综合型淘气堡上部。独立跨层筒滑梯及专用缓冲区与一楼双道软滑梯分开。背景以二层空间和设备层次衬托同层八人。"
         "五人乘摇摇车：幼儿乘 R10 小黄鸭，学龄前乘 R11 迷你火车，小学低年级乘 R01 经典小汽车，"
         "大学阶段乘朝东的 R07 全龄双座飞机，成年乘朝西的 R06 全龄宽座红车。R01、R10、R11 各朝南。画清座面承托、抓握、脚的落点和各车型的体量。"
-        "三人玩无动力设施：11 岁小乐顺着 T08 一条软滑道下滑，初中小乐穿过中位回环的 T06 网桥和平衡段，身体和握网动作从正侧面可辨，高中小乐在外围平衡踏桩保持身体重心；"
+        "三人玩无动力设施：11 岁小乐顺着一楼双道滑梯的一条软滑道坐姿下滑，初中小乐从西侧网桥穿过并握网，高中小乐在东侧彩色踏桩上保持重心；"
         "三人都脱鞋穿图中 W38 同款宝蓝色针织防滑袜，防滑点仅见于露出的袜底。"
         "所有小乐各有不同表情与自然姿态，11 岁是视觉中心；成年沿用黄色积木 T 恤正式原画。去掉全身原画里的书包和手持书，双手随设备动作。"
         "按同一现场主光表现八个人露出的面、颈、手臂、手和腿，以 11 岁正式原画核对肤色，并参考同组初中、成年正式原画的明亮通透受光，保留自然红润和柔和的立体阴影。"
@@ -387,7 +389,7 @@ def venue_references(root):
         ("R07 全龄双座飞机", Path("source/摇摇车/全年龄段款/飞向童年的小飞机.png")),
         ("T08 双道软滑梯", Path("换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png")),
         ("外围平衡踏桩", Path("换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png")),
-        ("W38 宝蓝袜色与织纹", VENUE / "快乐天地袜具局修/W38.png"),
+        ("W38 宝蓝袜色与织纹", PLAY_REFERENCE / "W38.png"),
     )
 
     def fit(canvas, image, box):
@@ -395,13 +397,13 @@ def venue_references(root):
         tile = ImageOps.contain(image, (width, height), Image.Resampling.LANCZOS)
         canvas.paste(tile, (x + (width - tile.width) // 2, y + (height - tile.height) // 2))
 
-    fixed, fixed_ref = load(FIXED_SCENE)
-    structure, structure_ref = load(PLAY_STRUCTURE)
-    floor, floor_ref = load(FLOOR_PLAN)
-    layout = Image.new("RGB", (2520, 1580), "#f4ecdf")
-    fit(layout, fixed, (0, 0, 1320, 780))
-    fit(layout, structure, (0, 800, 1320, 780))
-    fit(layout, floor, (1340, 0, 1180, 1580))
+    ground_scene, ground_scene_ref = load(GROUND_SCENE)
+    ground_plan, ground_plan_ref = load(GROUND_PLAN)
+    upper_plan, upper_plan_ref = load(UPPER_PLAN)
+    layout = Image.new("RGB", (2520, 1720), "#f4ecdf")
+    fit(layout, ground_scene, (0, 165, 1300, 1390))
+    fit(layout, ground_plan, (1320, 0, 1200, 850))
+    fit(layout, upper_plan, (1320, 870, 1200, 850))
     layout_data = png_bytes(layout)
 
     asset_images = [(label, *load(path)) for label, path in assets]
@@ -411,10 +413,10 @@ def venue_references(root):
         fit(board, image, (x, y, 560, 560))
     asset_data = png_bytes(board)
     asset_sources = [{"label": label, **ref} for label, _, ref in asset_images]
-    uploads = [("ic01-layout-and-scene.png", layout_data), ("ic01-play-equipment.png", asset_data)]
+    uploads = [(LAYOUT_BOARD, layout_data), (EQUIPMENT_BOARD, asset_data)]
     contexts = [
-        {"file": uploads[0][0], "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
-         "sources": [fixed_ref, structure_ref, floor_ref]},
+        {"file": uploads[0][0], "purpose": "滑梯小楼一楼低龄区取景与上下两层平面",
+         "sources": [ground_scene_ref, ground_plan_ref, upper_plan_ref]},
         {"file": uploads[1][0], "purpose": "五款摇摇车、双道软滑梯、外围踏桩和 W38 防滑袜", "sources": asset_sources},
     ]
     return uploads, contexts
@@ -454,12 +456,12 @@ def render(args):
     identities = ((COMBINED_IDENTITY_BOARD,) if parameters["model"] == SUNBURST_MODEL
                   else (BODY_BOARD, FACE_BOARD))
     if refinement:
-        expected = ("existing-scene-crop.png", *identities, "ic01-and-rockers.png")
+        expected = ("existing-scene-crop.png", *identities, REFINEMENT_BOARD)
     else:
         panorama = plan.get("panorama", {})
         if panorama.get("layout") != LAYOUT_VERSION or panorama.get("candidate") not in COMPOSITIONS:
-            raise ValueError("正式候选须使用商场 3F 单层构图请求。")
-        expected = ("ic01-layout-and-scene.png", *identities, "ic01-play-equipment.png")
+            raise ValueError("正式候选须使用滑梯小楼双层场馆的一楼构图请求。")
+        expected = (LAYOUT_BOARD, *identities, EQUIPMENT_BOARD)
     if tuple(name for name, _ in inputs) != expected:
         raise ValueError("实际上传参考的数量、名称或次序与专项配置不同。")
     source = None if refinement is None else original_png(checked_file(directory, refinement, key="source")[1])
@@ -503,7 +505,7 @@ def main():
     parser.add_argument("--source", type=Path, help="局部精修时使用的完整长卷 PNG")
     parser.add_argument("--region", nargs=4, type=int, metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"))
     parser.add_argument("--note", help="指明局部需要修改的画面细节")
-    parser.add_argument("--candidate", choices=COMPOSITIONS, help="离线准备 3F 同层横向全景的构图")
+    parser.add_argument("--candidate", choices=COMPOSITIONS, help="离线准备双层滑梯小楼一楼的横向全景构图")
     parser.add_argument("--model", help=f"准备请求时覆盖模型，默认 {DEFAULT_MODEL}，可从 XIAOLE_LONGSCROLL_MODEL 配置")
     parser.add_argument("--complexity", choices=COMPLEXITIES,
                         help="准备请求时设置构图复杂度。Sunburst 默认 high，其他模型默认省略；可用 XIAOLE_LONGSCROLL_COMPLEXITY 配置")
