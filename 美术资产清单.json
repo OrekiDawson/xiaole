@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "D18",
+      "path": "屏幕里的小天地/出门前看一眼时间.png",
+      "bytes": 5734471,
+      "sha256": "b294a7d2e7785cffdec8a7f21272e4b948fab35456282fafb95d0b038a585a5e",
+      "dimensions": [
+        2496,
+        1664
+      ],
+      "status": "故事画页，笔记本首审，待同版独立复审",
+      "source": "source/屏幕里的小天地/出门前看一眼时间/制作与首审.md",
+      "note": "玄关早晨。小乐穿春秋校服在换鞋凳上看左腕手表上的七点半。保留回图原字节。"
+    },
+    {
       "id": "FR01",
       "path": "source/小乐的玩具箱/铁皮发条青蛙/会跳的铁皮小青蛙.png",
       "bytes": 2290677,
