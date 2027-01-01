@@ -4,7 +4,7 @@
     {
       "name": "pudding 来源存在",
       "status": "PASS",
-      "detail": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-pudding-sleeping-02.png"
+      "detail": "布丁和曲奇/布丁在星星毯里打盹.png"
     },
     {
       "name": "pudding 来源哈希",
@@ -27,17 +27,12 @@
     {
       "name": "pudding 总时长",
       "status": "PASS",
-      "detail": "3000 ms（源 30 帧 @ 10 fps）"
+      "detail": "3000.0 ms（源 30 帧 @ 10 fps）"
     },
     {
       "name": "pudding 编码帧数不多于源帧",
       "status": "PASS",
       "detail": "编码 27 / 源 30；连续相同帧可合并并保留时长"
-    },
-    {
-      "name": "pudding Pillow 可解码全部帧",
-      "status": "PASS",
-      "detail": "27 帧"
     },
     {
       "name": "pudding 可见局部变化",
@@ -52,7 +47,7 @@
     {
       "name": "cookie 来源存在",
       "status": "PASS",
-      "detail": "assets/design/character-proposals/2026-12-25-pet-cats-life-pose/xiaole-cookie-chair-resting-02.png"
+      "detail": "source/布丁和曲奇/呼吸与摆尾工程/曲奇椅上小憩·半眯.png"
     },
     {
       "name": "cookie 来源哈希",
@@ -75,17 +70,12 @@
     {
       "name": "cookie 总时长",
       "status": "PASS",
-      "detail": "3000 ms（源 30 帧 @ 10 fps）"
+      "detail": "3000.0 ms（源 30 帧 @ 10 fps）"
     },
     {
       "name": "cookie 编码帧数不多于源帧",
       "status": "PASS",
       "detail": "编码 30 / 源 30；连续相同帧可合并并保留时长"
-    },
-    {
-      "name": "cookie Pillow 可解码全部帧",
-      "status": "PASS",
-      "detail": "30 帧"
     },
     {
       "name": "cookie 可见局部变化",
@@ -102,8 +92,8 @@
   "loops": [
     {
       "name": "pudding",
-      "webp": "xiaole-pudding-sleep-breath-v1.webp",
-      "sha256": "5972159f6896aa51b858264a23919192b975e05e0286e712941cd247bb72391a",
+      "png": "布丁午睡呼吸-预演.png",
+      "sha256": "5f42e0e3ed65759959a3d356b8e972af64920c1bd6e1c5e9ba8136c8b3c1f7f2",
       "meta": {
         "canvas": [
           820,
@@ -112,43 +102,43 @@
         "loop": 0,
         "encoded_frames": 27,
         "durations_ms": [
-          200,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          300,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100
+          200.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          300.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
         ],
-        "total_ms": 3000
+        "total_ms": 3000.0
       },
       "seam_mean_abs_diff": 0.7592,
       "max_adjacent_mean_abs_diff": 0.7745
     },
     {
       "name": "cookie",
-      "webp": "xiaole-cookie-chair-breath-tail-v1.webp",
-      "sha256": "411a6d078c65d0cb127edfe3cbb7f9defc04698c2551dfc1ae3668b37b975a0c",
+      "png": "曲奇呼吸与摆尾-预演.png",
+      "sha256": "92d05dc048bce0f1eef528fa2ff0d4892c914468aac7010f44e9dfe33e81a3a7",
       "meta": {
         "canvas": [
           760,
@@ -157,38 +147,38 @@
         "loop": 0,
         "encoded_frames": 30,
         "durations_ms": [
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100,
-          100
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
         ],
-        "total_ms": 3000
+        "total_ms": 3000.0
       },
       "seam_mean_abs_diff": 0.8262,
       "max_adjacent_mean_abs_diff": 0.9015

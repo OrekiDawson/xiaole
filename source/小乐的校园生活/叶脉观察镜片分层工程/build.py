@@ -171,16 +171,16 @@ def main():
     cut(clean_plate, swept_edge.point(lambda value: 255 if value else 0)).save(
         output / "swept-edge-underfill.png", optimize=True,
     )
-    review_sheet(pixels, frames, trace["anchors"], masks).save(output / "contact-sheet.webp", quality=91)
+    review_sheet(pixels, frames, trace["anchors"], masks).save(output / "contact-sheet.png")
     durations = [
         round((i + 1) * 1000 / scan["fps"]) - round(i * 1000 / scan["fps"])
         for i in range(scan["frames"])
     ]
     frames[0].save(
-        output / "optics-loop.webp", save_all=True, append_images=frames[1:],
-        duration=durations, loop=0, quality=86, method=4,
+        output / "optics-loop.png", save_all=True, append_images=frames[1:],
+        duration=durations, loop=0, disposal=0, blend=0,
     )
-    with Image.open(output / "optics-loop.webp") as playback:
+    with Image.open(output / "optics-loop.png") as playback:
         assert playback.n_frames == len(frames) and playback.info["loop"] == 0
         encoded_duration = 0
         for frame in ImageSequence.Iterator(playback):
