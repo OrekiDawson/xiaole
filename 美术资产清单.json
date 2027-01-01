@@ -844,29 +844,11 @@
       "note": "坐在床上舒展双臂，穿天蓝格纹睡衣。"
     },
     {
-      "id": "L01-STRETCH-02-PREVIEW",
-      "path": "小乐的日常生活/被窝里伸个懒腰.png",
-      "bytes": 351406,
-      "sha256": "9470ad9e1b383650d87aa0095b27d33ee4c48ef5bf75302feab74fa8e2efd8d1",
-      "status": "对应高清图的浏览预览",
-      "source": "source/小乐的日常生活/晨起洗漱与穿戴/清晨伸懒腰/制作与首审.md",
-      "note": "坐在床上舒展双臂，穿天蓝格纹睡衣。"
-    },
-    {
       "id": "L01-BRUSH-04",
       "path": "小乐的日常生活/早起先刷牙.png",
       "bytes": 5119069,
       "sha256": "914975ce444b8cd3d2814630df4eb7126d4200e41cfeae5d047a77b3aa9bbf0f",
       "status": "双审通过的静态候选",
-      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
-      "note": "刷毛朝内贴牙面，左手扶盆沿，双脚在柜侧落地。"
-    },
-    {
-      "id": "L01-BRUSH-04-PREVIEW",
-      "path": "小乐的日常生活/早起先刷牙.png",
-      "bytes": 368990,
-      "sha256": "dfae6841219b6d53b2e8c741ce86eeed0951c284e85a9441758fedd38fd8c1d0",
-      "status": "对应高清图的浏览预览",
       "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "刷毛朝内贴牙面，左手扶盆沿，双脚在柜侧落地。"
     },
@@ -880,29 +862,11 @@
       "note": "双手托起毛巾贴脸，牙刷放回灰绿漱口杯。"
     },
     {
-      "id": "L01-TOWEL-01-PREVIEW",
-      "path": "小乐的日常生活/小毛巾擦擦脸.png",
-      "bytes": 397720,
-      "sha256": "e77c96895b42e003a914f2399cddd4405c8110a3a888bf2509541db14b0476a3",
-      "status": "对应高清图的浏览预览",
-      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
-      "note": "双手托起毛巾贴脸，牙刷放回灰绿漱口杯。"
-    },
-    {
       "id": "L01-COMB-03",
       "path": "小乐的日常生活/把翘起来的头发梳顺.png",
       "bytes": 5283825,
       "sha256": "9368fea15a19c37dcfb0e19ec5fef8c55565ffbcb92633c10d97bd36f319f2bf",
       "status": "双审通过的静态候选",
-      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
-      "note": "梳齿贴住额侧发束，杯前沿遮住牙刷柄下端。"
-    },
-    {
-      "id": "L01-COMB-03-PREVIEW",
-      "path": "小乐的日常生活/把翘起来的头发梳顺.png",
-      "bytes": 393718,
-      "sha256": "a9b6c568d19951f188be9ae41b65a4a9b741e3b600a5b4e99bf183507cb622da",
-      "status": "对应高清图的浏览预览",
       "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "梳齿贴住额侧发束，杯前沿遮住牙刷柄下端。"
     },
@@ -916,29 +880,11 @@
       "note": "右手捏住校服拉片，左手搁在口袋。"
     },
     {
-      "id": "L01-ZIP-01-PREVIEW",
-      "path": "小乐的日常生活/拉好拉链，准备出门.png",
-      "bytes": 304940,
-      "sha256": "ff377743c6a3457663ee2a85b6a391281f41b313a6984bd685b6dfb83de02306",
-      "status": "对应高清图的浏览预览",
-      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
-      "note": "右手捏住校服拉片，左手搁在口袋。"
-    },
-    {
       "id": "L01-LACE-02",
       "path": "小乐的日常生活/出门前系好鞋带.png",
       "bytes": 5516211,
       "sha256": "952795672d96846b959bf8d95c841318656fea31e32772756f195c399666fc55",
       "status": "双审通过的静态候选",
-      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
-      "note": "双手牵同一鞋结，鞋底有支撑，胸口无徽。"
-    },
-    {
-      "id": "L01-LACE-02-PREVIEW",
-      "path": "小乐的日常生活/出门前系好鞋带.png",
-      "bytes": 463658,
-      "sha256": "b099b7005f51442acc2d631400aaaf1e60cff529bcb578fc4389c8a95eebfa39",
-      "status": "对应高清图的浏览预览",
       "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "双手牵同一鞋结，鞋底有支撑，胸口无徽。"
     },
@@ -1087,15 +1033,6 @@
       "note": "小乐双手托绿书，固定同学 01 把黄书放上书摞。"
     },
     {
-      "id": "S20-PIONEERS-BOOKS-03-PREVIEW",
-      "path": "小乐的校园生活/一起整理班级图书.png",
-      "bytes": 113202,
-      "sha256": "13dee6623f88ac41d402979ef51e3c8619354c92cd1f9afbd56734f927c6f7e6",
-      "status": "对应高清候选的浏览预览",
-      "source": "source/小乐的校园生活/少先队整理图书/README.md",
-      "note": "《一起整理班级图书》03 的 1200 × 900 浏览预览。"
-    },
-    {
       "id": "S19-SIBAI-02",
       "path": "小乐的校园生活/闭上眼，揉揉脸颊.png",
       "bytes": 2155598,
@@ -1105,15 +1042,6 @@
       "note": "上颊触点与闭合眼睑分离，双肘落桌。"
     },
     {
-      "id": "S19-SIBAI-PREVIEW-02",
-      "path": "小乐的校园生活/闭上眼，揉揉脸颊.png",
-      "bytes": 165748,
-      "sha256": "34bef77e7c439c5323a50665feed8456eef5861bf4a48ffd58778fcc52b2245d",
-      "status": "对应高清候选的浏览预览",
-      "source": "source/小乐的校园生活/眼保健操/README.md",
-      "note": "四白穴 02 的浏览预览。"
-    },
-    {
       "id": "S19-EARLOBES-01",
       "path": "小乐的校园生活/闭着眼揉揉耳垂.png",
       "bytes": 2135896,
@@ -1121,15 +1049,6 @@
       "status": "双审通过的静态候选",
       "source": "source/小乐的校园生活/眼保健操/README.md",
       "note": "小乐闭眼，双手指腹在耳垂处相对。"
-    },
-    {
-      "id": "S19-EARLOBES-PREVIEW-01",
-      "path": "小乐的校园生活/闭着眼揉揉耳垂.png",
-      "bytes": 175720,
-      "sha256": "5d1ee3ec20415517f9695f9372fead9803c731e4a2f58fb1d63c12411d27b01b",
-      "status": "对应高清候选的浏览预览",
-      "source": "source/小乐的校园生活/眼保健操/README.md",
-      "note": "揉捏耳垂 01 的浏览预览。"
     },
     {
       "id": "S19-HAND-POSITIONS-02",
@@ -1150,29 +1069,11 @@
       "note": "小乐和同学穿春秋校服走过操场边，同学抬手指向树梢间的白云。"
     },
     {
-      "id": "S18-RECESS-CLOUDS-PREVIEW-03",
-      "path": "小乐的校园生活/课间一起看云.png",
-      "bytes": 129880,
-      "sha256": "f7f718ad3ad4eb646db7f081d4ff53e70f492c4fea433b25dbd864e6a59ecc0a",
-      "status": "对应高清候选的浏览预览",
-      "source": "source/小乐的校园生活/课间活动与体育课/README.md",
-      "note": "小乐和同学穿春秋校服走过操场边，同学抬手指向树梢间的白云。"
-    },
-    {
       "id": "S18-PE-JUMP-ROPE-01",
       "path": "小乐的校园生活/跳绳飞过脚尖.png",
       "bytes": 6019068,
       "sha256": "8617e621feaf3215fb2f755bb7ad348b4232add37c504fa865b3a0889cfb5ecf",
       "status": "双审通过的静态候选",
-      "source": "source/小乐的校园生活/课间活动与体育课/README.md",
-      "note": "小乐穿经典蓝白运动装，双手各握一柄并脚跳绳。同学站在白线外竖指计数。"
-    },
-    {
-      "id": "S18-PE-JUMP-ROPE-PREVIEW-01",
-      "path": "小乐的校园生活/跳绳飞过脚尖.png",
-      "bytes": 113784,
-      "sha256": "8e697b9eb94b9964171cf2fed6b743e115096d2c5cd2693461e0147d2bd29e51",
-      "status": "对应高清候选的浏览预览",
       "source": "source/小乐的校园生活/课间活动与体育课/README.md",
       "note": "小乐穿经典蓝白运动装，双手各握一柄并脚跳绳。同学站在白线外竖指计数。"
     },
@@ -1186,29 +1087,11 @@
       "note": "小乐坐在课桌前望向教室前方，左手搭在练习本上。"
     },
     {
-      "id": "S17-LISTEN-PREVIEW-01",
-      "path": "小乐的校园生活/听老师讲三角形.png",
-      "bytes": 105938,
-      "sha256": "2f11a0255065307fbc0f2f1480b7a0dfca952636eb4b6520ad8209c8fb1ba4f1",
-      "status": "三十座同桌修订候选的浏览预览",
-      "source": "source/小乐的校园生活/课堂听讲与解题/同桌的空位/制作与首审.md",
-      "note": "小乐坐在课桌前望向教室前方，左手搭在练习本上。"
-    },
-    {
       "id": "S17-RAISE-HAND-01",
       "path": "小乐的校园生活/举手等老师点名.png",
       "bytes": 2213368,
       "sha256": "a4e39c09f610eb18b29ae2fc856331ce012f46e6ccff924e6fe41ed4ce944dad",
       "status": "三十座双人同桌背景修订待独立复审",
-      "source": "source/小乐的校园生活/课堂听讲与解题/同桌的空位/制作与首审.md",
-      "note": "小乐坐在同一张课桌前举起右手，左手压着书页。"
-    },
-    {
-      "id": "S17-RAISE-HAND-PREVIEW-01",
-      "path": "小乐的校园生活/举手等老师点名.png",
-      "bytes": 107548,
-      "sha256": "635c8059a1cfd408f2b9bbabca83748fde77cb3fc06e46fadb513c9e4b6f5aa4",
-      "status": "三十座同桌修订候选的浏览预览",
       "source": "source/小乐的校园生活/课堂听讲与解题/同桌的空位/制作与首审.md",
       "note": "小乐坐在同一张课桌前举起右手，左手压着书页。"
     },
@@ -1222,29 +1105,11 @@
       "note": "春秋校服，左腕正式手表，左手托腮、右手握铅笔。纸面三角形底 8 米、高 3 米。"
     },
     {
-      "id": "S02-TRIANGLE-STUDY-PREVIEW-01",
-      "path": "小乐的校园生活/在本子上算三角形.png",
-      "bytes": 266334,
-      "sha256": "9b55882ed1beb5f3ed44db5a6eb5befd7517e7a6a0f20b79f523636ddae83707",
-      "status": "对应双审画页的浏览预览",
-      "source": "source/小乐的校园生活/数学计算与尺具/README.md",
-      "note": "同版 1800×1200 浏览图。"
-    },
-    {
       "id": "S02-RULER-DETAIL-01",
       "path": "小乐的校园生活/沿着三角尺画底边.png",
       "bytes": 5204969,
       "sha256": "5305a86308a0a41895090c3606e2145da24946ff199f155b9fd0461627d9f264",
       "status": "作图近景同版双审通过",
-      "source": "source/小乐的校园生活/数学计算与尺具/README.md",
-      "note": "小乐左手按住贴纸的三角尺，右手沿长边画出底边。"
-    },
-    {
-      "id": "S02-RULER-DETAIL-PREVIEW-01",
-      "path": "小乐的校园生活/沿着三角尺画底边.png",
-      "bytes": 221762,
-      "sha256": "c0b8f2fd9e1b08251c64f9f2c66793cfb6d1e7e2c2774fef3e01ab86e0ad55c3",
-      "status": "对应双审画页的浏览预览",
       "source": "source/小乐的校园生活/数学计算与尺具/README.md",
       "note": "小乐左手按住贴纸的三角尺，右手沿长边画出底边。"
     },
@@ -1267,15 +1132,6 @@
       "note": "小乐站在低讲台上，左手扶板槽，右手用粉笔指出面积算式的首项。"
     },
     {
-      "id": "S17-BOARDWORK-PREVIEW-02",
-      "path": "小乐的校园生活/先指给大家看这个八.png",
-      "bytes": 99530,
-      "sha256": "3a2b274b5506d84ce059ff41912162f7de5fbdb1099db1bd2d7a5841cb0e25c4",
-      "status": "对应高清候选的浏览预览",
-      "source": "source/小乐的校园生活/课堂听讲与解题/README.md",
-      "note": "小乐站在低讲台上，左手扶板槽，右手用粉笔指出面积算式的首项。"
-    },
-    {
       "id": "S17-TRIANGLE-BOARD-LAYER-02",
       "path": "source/小乐的校园生活/课堂听讲与解题/三角形面积·板书层.png",
       "bytes": 20150,
@@ -1294,29 +1150,11 @@
       "note": "春秋校服和同款藏蓝书包。胸片已恢复为素蓝布面，步行的前脚跟和后脚前掌均有承托。"
     },
     {
-      "id": "SCHOOL-COMMUTE-PREVIEW-02",
-      "path": "小乐的校园生活/背着书包去上学.png",
-      "bytes": 347318,
-      "sha256": "9759b39c82ecdd01cf4d252ca8189c24c021886ca5dd418eed28b8117f8d5c56",
-      "status": "对应高清候选的浏览预览",
-      "source": "source/小乐的校园生活/上学与放学回家/README.md",
-      "note": "春秋校服和同款藏蓝书包。胸片已恢复为素蓝布面，步行的前脚跟和后脚前掌均有承托。"
-    },
-    {
       "id": "SCHOOL-COMMUTE-HOME-01",
       "path": "小乐的日常生活/书包在木凳上歇一歇.png",
       "bytes": 5712605,
       "sha256": "0eeb21e9688af42b48a74c09b71c8b53e9ba1bda35d2b23d56e5d90385eb29b4",
       "status": "双审通过的静态候选",
-      "source": "source/小乐的校园生活/上学与放学回家/README.md",
-      "note": "春秋校服和同款藏蓝书包。手握短提手，包底落在玄关矮凳。"
-    },
-    {
-      "id": "SCHOOL-COMMUTE-HOME-PREVIEW-01",
-      "path": "小乐的日常生活/书包在木凳上歇一歇.png",
-      "bytes": 288624,
-      "sha256": "c6c54ec4e5f5fd218d2ddc49dd17fc974ae3485dbe062cda57e6eee38b908e57",
-      "status": "对应高清候选的浏览预览",
       "source": "source/小乐的校园生活/上学与放学回家/README.md",
       "note": "春秋校服和同款藏蓝书包。手握短提手，包底落在玄关矮凳。"
     },
@@ -1421,15 +1259,6 @@
       "status": "双审通过的静态原画候选",
       "source": "source/小乐的小书桌/图形化编程/README.md",
       "note": "普通家庭学习场景，画面使用重复 3 次的纸飞机路线。"
-    },
-    {
-      "id": "STUDY-CODING-PAPER-PLANE-PREVIEW-01",
-      "path": "小乐的小书桌/纸飞机再飞一格.png",
-      "bytes": 250804,
-      "sha256": "6a87505bf672edd1a252d1581b891d2f918bc2fea06bde3836d3384070c3424a",
-      "status": "对应高清候选的浏览预览",
-      "source": "source/小乐的小书桌/图形化编程/README.md",
-      "note": "全幅预览。"
     },
     {
       "id": "STUDY-CODING-PAPER-PLANE-BASE-01",
