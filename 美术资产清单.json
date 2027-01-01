@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WINDUP-FROG-STORY-01",
+      "path": "小乐的玩具箱/铁皮发条青蛙/小青蛙，准备跳啦.png",
+      "bytes": 2059634,
+      "sha256": "d4d4e1c99e1d6b2c905a0b765c997da9934bbc14cead2c51d9938530a99f4148",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "P1-230 故事画页，首审通过，待同版独立复审",
+      "note": "玩具房地毯上盘坐给原创铁皮青蛙上发条。轴在近侧后半壳，手与脚爪接触清楚。",
+      "record_file": "source/小乐的玩具箱/铁皮发条青蛙/制作与首审.md"
+    },
+    {
       "id": "CAIYUN-PARK-PLAN-01",
       "path": "source/彩云转转岛/全园/彩云转转岛全园平面.png",
       "bytes": 346775,
