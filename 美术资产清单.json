@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "K02-WHALE-WIDE-SEAT-1260",
+      "path": "source/摇摇车/鲸鱼款空座原画/鲸鱼款空座原画.png",
+      "bytes": 2123362,
+      "sha256": "3b1fa4a3db8293b01c92f0f93ef51716f57cf8be47a54072a17b591bc7103b00",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "台式机首审通过，待同版独立复审",
+      "source": "source/摇摇车/鲸鱼款空座原画/制作与首审.md",
+      "note": "P1-1260，tftzpl。滑梯小楼八车合照所需；青绿鲸头同形宽座、低入口、深脚踏与防夹罩。"
+    },
+    {
       "id": "WINDUP-FROG-STORY-01",
       "path": "小乐的玩具箱/铁皮发条青蛙/小青蛙，准备跳啦.png",
       "bytes": 2059634,
