@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="620" viewBox="0 0 1160 620" role="img" aria-labelledby="title desc">
   <title id="title">双层旋转木马结构参考</title>
-  <desc id="desc">俯看两层转盘上的木马沿圆周切线顺时针朝前。侧视图显示共轴转盘与两层分别支撑马身的立杆。</desc>
+  <desc id="desc">俯看两层转盘上的木马沿圆周切线顺时针朝前。斜视图显示共轴转盘、切向木马和各层立杆。</desc>
   <defs>
     <style>
       text { font-family: MiSans, 'Noto Sans CJK SC', sans-serif; fill: #283949; }
@@ -30,7 +30,7 @@
   <text x="40" y="57" class="title">双层旋转木马结构参考</text>
   <path d="M40 77H1120M526 105V552" stroke="#d4d9d8"/>
   <text x="48" y="117" class="view">俯视 · 木马朝向</text>
-  <text x="560" y="117" class="view">侧视 · 转盘和立杆</text>
+  <text x="560" y="117" class="view">斜视 · 两层的同向切线</text>
   <g fill="none">
     <circle cx="275" cy="328" r="176" stroke="#a35b2e" stroke-width="2"/>
     <circle cx="275" cy="328" r="111" stroke="#236c83" stroke-width="2"/>
@@ -65,26 +65,80 @@
   <path d="M275 526H307" stroke="#236c83" stroke-width="3"/>
   <text x="315" y="532" class="label">上层</text>
   <text x="275" y="570" text-anchor="middle" class="label">马头沿圆周切线，近侧朝左、远侧朝右</text>
-  <path d="M649 201 814 157 979 201Z" fill="#e7ebea" stroke="#657582" stroke-width="2"/>
-  <path d="M814 160V523" stroke="#283949" stroke-width="8" stroke-linecap="round"/>
-  <path d="M669 319H959V338H669Z" fill="#c1dce0" stroke="#236c83" stroke-width="2"/>
-  <path d="M620 502H1006V523H620Z" fill="#ecd4bd" stroke="#a35b2e" stroke-width="2"/>
-  <g class="upper">
-    <path class="rod" d="M720 201V319M905 201V319"/>
-    <use href="#horse-profile" transform="translate(711 240) scale(.8)"/>
-    <use href="#horse-profile" transform="translate(914 240) scale(-.8 .8)"/>
+  <path d="M964.0 474.0L965.6 480.1L966.0 486.3L965.1 492.6L962.9 498.9L959.2 505.2L954.1 511.4L947.6 517.4L939.7 523.2L930.5 528.8L919.8 534.0L908.0 538.8L894.9 543.0L880.8 546.8L865.8 549.9L850.0 552.4L833.7 554.2L816.9 555.3L800.0 555.7L783.1 555.3L766.3 554.2L750.0 552.4L734.2 549.9L719.2 546.8L705.1 543.0L692.0 538.8L680.2 534.0L669.5 528.8L660.3 523.2L652.4 517.4L645.9 511.4L640.8 505.2L637.1 498.9L634.9 492.6L634.0 486.3L634.4 480.1L636.0 474.0L636.7 483.1L635.1 489.2L634.7 495.6L635.6 501.9L637.9 508.4L641.5 514.7L646.6 521.0L653.1 527.2L660.9 533.1L670.2 538.7L680.8 544.0L692.6 548.8L705.6 553.2L719.6 557.0L734.5 560.2L750.2 562.7L766.5 564.5L783.1 565.7L800.0 566.0L816.9 565.7L833.5 564.5L849.8 562.7L865.5 560.2L880.4 557.0L894.4 553.2L907.4 548.8L919.2 544.0L929.8 538.7L939.1 533.1L946.9 527.2L953.4 521.0L958.5 514.7L962.1 508.4L964.4 501.9L965.3 495.6L964.9 489.2L963.3 483.1Z" fill="#d9b492" stroke="#a35b2e" stroke-width="1.6"/>
+  <path d="M964.0 474.0L965.6 480.1L966.0 486.3L965.1 492.6L962.9 498.9L959.2 505.2L954.1 511.4L947.6 517.4L939.7 523.2L930.5 528.8L919.8 534.0L908.0 538.8L894.9 543.0L880.8 546.8L865.8 549.9L850.0 552.4L833.7 554.2L816.9 555.3L800.0 555.7L783.1 555.3L766.3 554.2L750.0 552.4L734.2 549.9L719.2 546.8L705.1 543.0L692.0 538.8L680.2 534.0L669.5 528.8L660.3 523.2L652.4 517.4L645.9 511.4L640.8 505.2L637.1 498.9L634.9 492.6L634.0 486.3L634.4 480.1L636.0 474.0L638.8 468.1L642.8 462.4L647.8 456.9L653.7 451.6L660.6 446.7L668.3 442.1L676.8 437.8L685.9 433.8L695.6 430.2L705.9 426.9L716.7 424.0L727.8 421.5L739.3 419.4L751.1 417.6L763.1 416.2L775.3 415.3L787.6 414.7L800.0 414.5L812.4 414.7L824.7 415.3L836.9 416.2L848.9 417.6L860.7 419.4L872.2 421.5L883.3 424.0L894.1 426.9L904.4 430.2L914.1 433.8L923.2 437.8L931.7 442.1L939.4 446.7L946.3 451.6L952.2 456.9L957.2 462.4L961.2 468.1L964.0 474.0Z" fill="#f3e4d3" stroke="#a35b2e" stroke-width="1.7"/>
+  <g class="lower" data-ring-angle="270" opacity="0.58">
+    <path class="rod" d="M800.0 428.5L800.0 281.3" style="stroke-width:2.5"/>
+    <use href="#horse-profile" transform="matrix(-0.5139 0.0000 0.0000 0.4894 800.00 377.79) translate(-10 0)"/>
+    <path d="M800.0 426.8L818.8 426.8" fill="none" stroke="#283949" stroke-width="1.2" marker-end="url(#arrow)"/>
   </g>
-  <g class="lower">
-    <path class="rod" d="M689 338V502M944 338V502"/>
-    <use href="#horse-profile" transform="translate(678 399)"/>
-    <use href="#horse-profile" transform="translate(955 399) scale(-1 1)"/>
+  <g class="lower" data-ring-angle="315" opacity="0.58">
+    <path class="rod" d="M879.1 440.8L884.8 289.6" style="stroke-width:2.5"/>
+    <use href="#horse-profile" transform="matrix(-0.4041 -0.1269 -0.0190 0.5026 881.04 388.79) translate(-10 0)"/>
+    <path d="M879.1 439.1L894.1 444.5" fill="none" stroke="#283949" stroke-width="1.2" marker-end="url(#arrow)"/>
   </g>
-  <path d="M820 225H987M959 329H987M944 382H987M1006 512H1028" fill="none" stroke="#8a98a4" stroke-width="1.5"/>
-  <g class="label">
-    <text x="997" y="232">中心轴</text>
-    <text x="997" y="336">上层转盘</text>
-    <text x="997" y="389">木马立杆</text>
-    <text x="1037" y="518">下层转盘</text>
-    <text x="814" y="570" text-anchor="middle">立杆穿过马身，各自落到所属转盘</text>
+  <g class="lower" data-ring-angle="225" opacity="0.58">
+    <path class="rod" d="M720.9 440.8L715.2 289.6" style="stroke-width:2.5"/>
+    <use href="#horse-profile" transform="matrix(-0.4043 0.1270 0.0190 0.5026 718.96 388.79) translate(-10 0)"/>
+    <path d="M720.9 439.1L735.4 433.8" fill="none" stroke="#283949" stroke-width="1.2" marker-end="url(#arrow)"/>
   </g>
+  <path d="M800.0 474.0L800.0 300.3" stroke="#283949" stroke-width="6" fill="none"/>
+  <g class="lower" data-ring-angle="45" opacity="1">
+    <path class="rod" d="M893.2 513.1L901.2 338.8" style="stroke-width:2.5"/>
+    <use href="#horse-profile" transform="matrix(0.4030 -0.1778 -0.0266 0.5769 895.94 453.72) translate(-10 0)"/>
+    <path d="M893.3 511.2L878.3 518.7" fill="none" stroke="#283949" stroke-width="1.2" marker-end="url(#arrow)"/>
+  </g>
+  <g class="lower" data-ring-angle="135" opacity="1">
+    <path class="rod" d="M706.8 513.1L698.8 338.8" style="stroke-width:2.5"/>
+    <use href="#horse-profile" transform="matrix(0.4034 0.1779 0.0266 0.5769 704.06 453.72) translate(-10 0)"/>
+    <path d="M706.7 511.2L692.2 503.9" fill="none" stroke="#283949" stroke-width="1.2" marker-end="url(#arrow)"/>
+  </g>
+  <g class="lower" data-ring-angle="90" opacity="1">
+    <path class="rod" d="M800.0 531.5L800.0 351.5" style="stroke-width:2.5"/>
+    <use href="#horse-profile" transform="matrix(0.6528 0.0000 0.0000 0.5949 800.00 470.27) translate(-10 0)"/>
+    <path d="M800.0 529.5L776.2 529.5" fill="none" stroke="#283949" stroke-width="1.2" marker-end="url(#arrow)"/>
+  </g>
+  <path d="M958.3 300.3L959.8 303.9L960.1 307.5L959.2 311.1L956.9 314.8L953.3 318.5L948.4 322.1L942.0 325.6L934.4 328.9L925.4 332.1L915.1 335.1L903.7 337.9L891.1 340.4L877.6 342.5L863.1 344.3L848.0 345.8L832.3 346.8L816.3 347.4L800.0 347.7L783.7 347.4L767.7 346.8L752.0 345.8L736.9 344.3L722.4 342.5L708.9 340.4L696.3 337.9L684.9 335.1L674.6 332.1L665.6 328.9L658.0 325.6L651.6 322.1L646.7 318.5L643.1 314.8L640.8 311.1L639.9 307.5L640.2 303.9L641.7 300.3L642.4 311.0L640.9 314.6L640.7 318.4L641.6 322.2L643.9 326.0L647.5 329.7L652.4 333.5L658.7 337.1L666.3 340.6L675.3 343.9L685.5 347.0L696.9 349.8L709.4 352.4L722.9 354.6L737.2 356.5L752.3 358.0L767.9 359.1L783.8 359.7L800.0 359.9L816.2 359.7L832.1 359.1L847.7 358.0L862.8 356.5L877.1 354.6L890.6 352.4L903.1 349.8L914.5 347.0L924.7 343.9L933.7 340.6L941.3 337.1L947.6 333.5L952.5 329.7L956.1 326.0L958.4 322.2L959.3 318.4L959.1 314.6L957.6 311.0Z" fill="#a5c9cf" stroke="#236c83" stroke-width="1.6"/>
+  <path d="M958.3 300.3L959.8 303.9L960.1 307.5L959.2 311.1L956.9 314.8L953.3 318.5L948.4 322.1L942.0 325.6L934.4 328.9L925.4 332.1L915.1 335.1L903.7 337.9L891.1 340.4L877.6 342.5L863.1 344.3L848.0 345.8L832.3 346.8L816.3 347.4L800.0 347.7L783.7 347.4L767.7 346.8L752.0 345.8L736.9 344.3L722.4 342.5L708.9 340.4L696.3 337.9L684.9 335.1L674.6 332.1L665.6 328.9L658.0 325.6L651.6 322.1L646.7 318.5L643.1 314.8L640.8 311.1L639.9 307.5L640.2 303.9L641.7 300.3L644.3 296.9L648.1 293.5L652.9 290.3L658.6 287.3L665.2 284.4L672.6 281.7L680.7 279.1L689.5 276.8L698.9 274.7L708.8 272.8L719.2 271.1L730.0 269.6L741.2 268.3L752.6 267.3L764.3 266.5L776.1 265.9L788.0 265.6L800.0 265.5L812.0 265.6L823.9 265.9L835.7 266.5L847.4 267.3L858.8 268.3L870.0 269.6L880.8 271.1L891.2 272.8L901.1 274.7L910.5 276.8L919.3 279.1L927.4 281.7L934.8 284.4L941.4 287.3L947.1 290.3L951.9 293.5L955.7 296.9L958.3 300.3Z" fill="#d8e9eb" stroke="#236c83" stroke-width="1.7"/>
+  <g class="upper" data-ring-angle="270" opacity="0.58">
+    <path class="rod" d="M800.0 273.6L800.0 145.0" style="stroke-width:2.5"/>
+    <use href="#horse-profile" transform="matrix(-0.5296 0.0000 0.0000 0.5418 800.00 217.56) translate(-10 0)"/>
+    <path d="M800.0 271.7L820.5 271.7" fill="none" stroke="#283949" stroke-width="1.2" marker-end="url(#arrow)"/>
+  </g>
+  <g class="upper" data-ring-angle="315" opacity="0.58">
+    <path class="rod" d="M876.7 280.9L881.2 148.5" style="stroke-width:2.5"/>
+    <use href="#horse-profile" transform="matrix(-0.4151 -0.0694 -0.0190 0.5574 878.69 223.25) translate(-10 0)"/>
+    <path d="M876.8 278.9L893.1 282.4" fill="none" stroke="#283949" stroke-width="1.2" marker-end="url(#arrow)"/>
+  </g>
+  <g class="upper" data-ring-angle="225" opacity="0.58">
+    <path class="rod" d="M723.3 280.9L718.8 148.5" style="stroke-width:2.5"/>
+    <use href="#horse-profile" transform="matrix(-0.4154 0.0695 0.0190 0.5574 721.31 223.25) translate(-10 0)"/>
+    <path d="M723.2 278.9L739.0 275.4" fill="none" stroke="#283949" stroke-width="1.2" marker-end="url(#arrow)"/>
+  </g>
+  <path d="M800.0 300.3L800.0 153.2" stroke="#283949" stroke-width="6" fill="none"/>
+  <g class="upper" data-ring-angle="45" opacity="1">
+    <path class="rod" d="M889.9 323.1L896.2 169.3" style="stroke-width:2.5"/>
+    <use href="#horse-profile" transform="matrix(0.4142 -0.0962 -0.0263 0.6468 892.66 256.57) translate(-10 0)"/>
+    <path d="M890.0 320.8L873.8 325.7" fill="none" stroke="#283949" stroke-width="1.2" marker-end="url(#arrow)"/>
+  </g>
+  <g class="upper" data-ring-angle="135" opacity="1">
+    <path class="rod" d="M710.1 323.1L703.8 169.3" style="stroke-width:2.5"/>
+    <use href="#horse-profile" transform="matrix(0.4145 0.0963 0.0263 0.6468 707.34 256.57) translate(-10 0)"/>
+    <path d="M710.0 320.8L694.2 316.1" fill="none" stroke="#283949" stroke-width="1.2" marker-end="url(#arrow)"/>
+  </g>
+  <g class="upper" data-ring-angle="90" opacity="1">
+    <path class="rod" d="M800.0 333.8L800.0 174.6" style="stroke-width:2.5"/>
+    <use href="#horse-profile" transform="matrix(0.6676 0.0000 0.0000 0.6690 800.00 265.00) translate(-10 0)"/>
+    <path d="M800.0 331.4L774.3 331.4" fill="none" stroke="#283949" stroke-width="1.2" marker-end="url(#arrow)"/>
+  </g>
+  <path d="M939.6 158.0L940.7 159.5L940.7 161.0L939.7 162.4L937.4 163.9L934.1 165.4L929.5 166.8L923.8 168.2L917.0 169.6L909.0 170.8L900.0 172.0L889.9 173.1L878.9 174.1L867.1 174.9L854.6 175.6L841.5 176.2L827.9 176.6L814.0 176.9L800.0 177.0L786.0 176.9L772.1 176.6L758.5 176.2L745.4 175.6L732.9 174.9L721.1 174.1L710.1 173.1L700.0 172.0L691.0 170.8L683.0 169.6L676.2 168.2L670.5 166.8L665.9 165.4L662.6 163.9L660.3 162.4L659.3 161.0L659.3 159.5L660.4 158.0L662.6 156.6L665.7 155.3L669.7 153.9L674.6 152.7L680.3 151.5L686.7 150.4L693.8 149.3L701.5 148.3L709.8 147.5L718.6 146.7L727.8 146.0L737.5 145.3L747.4 144.8L757.6 144.4L768.0 144.0L778.6 143.8L789.3 143.6L800.0 143.6L810.7 143.6L821.4 143.8L832.0 144.0L842.4 144.4L852.6 144.8L862.5 145.3L872.2 146.0L881.4 146.7L890.2 147.5L898.5 148.3L906.2 149.3L913.3 150.4L919.7 151.5L925.4 152.7L930.3 153.9L934.3 155.3L937.4 156.6L939.6 158.0Z" fill="none" stroke="#8a98a4" stroke-width="2"/>
+  <path d="M800.0 177.3H1000L1020 172" stroke="#8a98a4" stroke-width="1.4" fill="none"/>
+  <text x="1030" y="177" class="label">中心轴</text>
+  <path d="M958.3 300.3H1000L1020 289" stroke="#8a98a4" stroke-width="1.4" fill="none"/>
+  <text x="1030" y="294" class="label">上层转盘</text>
+  <path d="M898.6 409.0H1000L1020 383" stroke="#8a98a4" stroke-width="1.4" fill="none"/>
+  <text x="1030" y="388" class="label">木马立杆</text>
+  <path d="M964.0 474.0H1000L1020 493" stroke="#8a98a4" stroke-width="1.4" fill="none"/>
+  <text x="1030" y="498" class="label">下层转盘</text>
+  <text x="804" y="588" text-anchor="middle" class="label">两层沿同一旋转方向，立杆各接本层转盘</text>
 </svg>
