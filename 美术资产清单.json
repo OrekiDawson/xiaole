@@ -278,7 +278,7 @@
       "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.svg",
       "bytes": 49794,
       "sha256": "54aa5c21e7ecf82cfa70d94749f416c4706197fa0acd75c2368db329319f5b17",
-      "status": "单层设施调整已首审，待同版复审",
+      "status": "单层设施调整已同版双审",
       "source": "source/小乐常去的室内游乐中心/游乐中心的全貌/制作与取景.md",
       "note": "52 × 32 米无柱单层布局。南侧低龄区含安静角，旁边是充气城堡、方形软包蹦床及分开的海绵池。"
     },
@@ -288,9 +288,9 @@
       "bytes": 279881,
       "sha256": "bdb2f2624c624422454b23fdebb267c68e192b54434da07050da74f6f7dc1ae3",
       "dimensions": [1520, 1050],
-      "status": "单层设施调整已首审，待同版复审",
+      "status": "单层设施调整已同版双审",
       "source": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.svg",
-      "note": "与跳跳灯乐园单层 SVG 同版，保留 MiSans 排版。"
+      "note": "与跳跳灯乐园单层 SVG 同版。两机在 Chromium 核对 MiSans，Windows 实测 Medium 10 处、Regular 123 处。"
     },
     {
       "id": "IC01-3F-FIXED-BASELINE",
