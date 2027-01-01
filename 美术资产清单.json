@@ -11,20 +11,20 @@
         2880,
         2020
       ],
-      "status": "笔记本首审通过，待台式机同版独立复审",
+      "status": "已同版双审，沿用 24933031 平面",
       "note": "程序化全园平面。三站接铁路内侧，南门步行桥两端有坡道，水花探险区分三个独立水上项目。图板使用 MiSans。",
       "record_file": "source/彩云转转岛/全园/制作与审阅.md"
     },
     {
       "id": "CAIYUN-PARK-PANORAMA-01",
       "path": "source/彩云转转岛/全园/彩云转转岛全园水粉全景.png",
-      "bytes": 2802445,
-      "sha256": "2e1cd433629124d5f85d4e33e2d34ee4b5a8094484b21de8ef06db4ed3da8a62",
+      "bytes": 2707430,
+      "sha256": "f6db23a2e74d69c72c08406285c45facf4d9509403fefbd4f3d0325c65cce424",
       "dimensions": [
         1672,
         941
       ],
-      "status": "笔记本首审通过，待台式机同版独立复审",
+      "status": "六图水粉画风修订，同版双审通过",
       "note": "P1-16。彩虹门检票后由两端坡道跨轨。三站接内侧步道，激流勇进的回航连到橙棚泊位，大小过山车与摩天轮采用哑光固有色。",
       "record_file": "source/彩云转转岛/全园/制作与审阅.md"
     },
@@ -268,8 +268,8 @@
     {
       "id": "AGE-SC01-AXON",
       "path": "source/小乐的校园生活/固定校园/初中教室/初中教室轴测结构.svg",
-      "bytes": 193057,
-      "sha256": "97dce33307f657782720cd2482d59387d6133245ffc0a44104da8104a47146ac",
+      "bytes": 193359,
+      "sha256": "779d0e156c405c9106dd7d2ae65a3a9e26b00c291c4d1558476dd4c9a9384cd4",
       "status": "固定初中教室环境素材",
       "source": "source/小乐的校园生活/固定校园/初中教室/制作与取景.md",
       "note": "图号 2925，蜂巢 tssspw。30 席，五排六列，供初中课堂故事取景。"
@@ -277,8 +277,8 @@
     {
       "id": "AGE-SC01-VIEWS",
       "path": "source/小乐的校园生活/固定校园/初中教室/初中教室取景参考.svg",
-      "bytes": 1020839,
-      "sha256": "6bc7d074ee9f80cef44bcef4b853a5c8cb35e415ec0b9a25a2dc499aa2ba8b28",
+      "bytes": 1021200,
+      "sha256": "af27a6dd964b39fcd313581cb5f2d680902f315ff376a4407b5157b054b9ab89",
       "status": "固定初中教室环境素材",
       "source": "source/小乐的校园生活/固定校园/初中教室/制作与取景.md",
       "note": "图号 2926，蜂巢 tssspw。30 席，五排六列，供初中课堂故事取景。"
@@ -295,8 +295,8 @@
     {
       "id": "AGE-SC02-AXON",
       "path": "source/小乐的校园生活/固定校园/高中教室/高中教室轴测结构.svg",
-      "bytes": 221722,
-      "sha256": "4a6e44da61658f03f50ccff958283a7a737cf639205cf0c3f2a5fee402e5f8b7",
+      "bytes": 222024,
+      "sha256": "d1660f26a6db2213da5f52ce77afbea42ba3c4dad11697c59af09213bf26ee0c",
       "status": "高中固定教室结构参考",
       "source": "source/小乐的校园生活/固定校园/高中教室/制作与取景.md",
       "note": "图号 2922。依平面绘制西南剖切轴测，显示 35 套独立桌椅和南侧前后双门。蜂巢 thzg9v。"
@@ -304,8 +304,8 @@
     {
       "id": "AGE-SC02-VIEWS",
       "path": "source/小乐的校园生活/固定校园/高中教室/高中教室取景参考.svg",
-      "bytes": 1179905,
-      "sha256": "167116b28e07ed589c077751b1d67ca85e68259c98fafae4ee51aa744a1b8108",
+      "bytes": 1180266,
+      "sha256": "7fe2e83f8f07c538f1347f4f0d99ab65ee5a89ddfd4bbb1da15d934f8a5db54c",
       "status": "高中固定教室结构参考",
       "source": "source/小乐的校园生活/固定校园/高中教室/制作与取景.md",
       "note": "图号 2923。同一空间的前后及两侧机位、晚自习和灯位组合参考。蜂巢 thzg9v。"
@@ -783,8 +783,8 @@
     {
       "id": "L26",
       "path": "source/小乐的日常生活/小区门口/小区步行动线底稿.svg",
-      "bytes": 7137,
-      "sha256": "508b79636c3452913095cdd09c316c8d8b807ff2e49875f89171191e768aabbf",
+      "bytes": 7303,
+      "sha256": "3c0157897e7a71390e8b9e4fccd43c90f70c9ccce186e5bb14aeaf71eaf247eb",
       "status": "正式社区动线参考（已制作验收）",
       "source": "source/小乐的日常生活/小区门口/小区步行动线说明.md",
       "note": "沿住宅楼东门厅、园内步道、人行门及街道连接，车行入口独立。"
@@ -2016,8 +2016,8 @@
     {
       "id": "WARDROBE-SCHOOL-REFERENCE-V2",
       "path": "source/小乐的衣柜/校园校服/校园校服款式-02.png",
-      "bytes": 132484,
-      "sha256": "f16fc1327d1ad4723a0e0d2b0bc87602d406af7a19929d5800f262c7cd3b5510",
+      "bytes": 172715,
+      "sha256": "11662678d03acc1747e8564fbef18d07b352d6c503357384791e2bc5d09fc455",
       "status": "现行款式参考",
       "note": "四款校园服装及红领巾佩戴示意，第二版修正平铺与肩背三角。",
       "source": "source/小乐的衣柜/校园校服/校园校服款式-02.svg"
@@ -3369,6 +3369,78 @@
       "status": "正式固定场景，同版独立双审通过",
       "source": "source/小乐的日常生活/固定住宅/小乐的卧室/制作与取景.md",
       "note": "图号 490。3840 × 2160。西侧剖视，供小床滑行、卧室晨起与睡前画页复用。"
+    },
+    {
+      "id": "HR00-PNG",
+      "path": "source/小乐的日常生活/固定住宅/小乐住宅尺度底稿.png",
+      "bytes": 98624,
+      "sha256": "edaf86e115996c6439674ae29cfd0d0a8ab54e6d6419ad64b9e51d0bee9f34cf",
+      "status": "正式结构图同版 PNG，MiSans 排版双审通过",
+      "source": "source/小乐的日常生活/固定住宅/小乐住宅尺度研究.md",
+      "note": "三间房沿北侧，东门接内过道，南侧布置厨房、客餐厅和阳台。"
+    },
+    {
+      "id": "BR01-PNG",
+      "path": "source/小乐的日常生活/固定住宅/小乐的卧室/窗边的小天地－卧室平面.png",
+      "bytes": 84773,
+      "sha256": "64812183be8a5c641bfa593ff55b71faa52d07498c364dce5d683a45f68d1f3c",
+      "status": "正式结构图同版 PNG，MiSans 排版双审通过",
+      "source": "source/小乐的日常生活/固定住宅/小乐的卧室/制作与取景.md",
+      "note": "北窗书桌、南门、东墙床体、朝西滑道和落地区。"
+    },
+    {
+      "id": "L26-PNG",
+      "path": "source/小乐的日常生活/小区门口/小区步行动线底稿.png",
+      "bytes": 77472,
+      "sha256": "1b3dcc376377d4d775b234b13e3891b15ee2ba873be60edc7b902b97ac740745",
+      "status": "正式结构图同版 PNG，MiSans 排版双审通过",
+      "source": "source/小乐的日常生活/小区门口/小区步行动线说明.md",
+      "note": "住宅东侧门厅沿主步道通人行门，东南独立车行口跨沿街人行道。"
+    },
+    {
+      "id": "AGE-SC01-VIEWS-PNG",
+      "path": "source/小乐的校园生活/固定校园/初中教室/初中教室取景参考.png",
+      "bytes": 404661,
+      "sha256": "3198880c9e3c570f67f18540f022156df56c4c7984e90216970e87e97a1f2c4a",
+      "status": "技术参考同版 PNG，MiSans 重排独立复核通过",
+      "source": "source/小乐的校园生活/固定校园/初中教室/制作与取景.md",
+      "note": "图号 2926，蜂巢 tssspw。30 席，五排六列，供初中课堂故事取景。"
+    },
+    {
+      "id": "AGE-SC01-AXON-PNG",
+      "path": "source/小乐的校园生活/固定校园/初中教室/初中教室轴测结构.png",
+      "bytes": 194117,
+      "sha256": "35232b749f5ef4a5bc45a72fffb458374c6423770046a32dcceaded310702787",
+      "status": "技术参考同版 PNG，MiSans 重排独立复核通过",
+      "source": "source/小乐的校园生活/固定校园/初中教室/制作与取景.md",
+      "note": "图号 2925，蜂巢 tssspw。30 席，五排六列，供初中课堂故事取景。"
+    },
+    {
+      "id": "AGE-SC02-VIEWS-PNG",
+      "path": "source/小乐的校园生活/固定校园/高中教室/高中教室取景参考.png",
+      "bytes": 428287,
+      "sha256": "c746d54e48d9de57dbd1991c83d44b4f377f878f557003599fd937694f1164cb",
+      "status": "技术参考同版 PNG，MiSans 重排独立复核通过",
+      "source": "source/小乐的校园生活/固定校园/高中教室/制作与取景.md",
+      "note": "图号 2923。同一空间的前后及两侧机位、晚自习和灯位组合参考。蜂巢 thzg9v。"
+    },
+    {
+      "id": "AGE-SC02-AXON-PNG",
+      "path": "source/小乐的校园生活/固定校园/高中教室/高中教室轴测结构.png",
+      "bytes": 231219,
+      "sha256": "a2fd5fd0f9105f678dbaf320f26d16662ca594011d4cfa02346cb04e7ff5972b",
+      "status": "技术参考同版 PNG，MiSans 重排独立复核通过",
+      "source": "source/小乐的校园生活/固定校园/高中教室/制作与取景.md",
+      "note": "图号 2922。依平面绘制西南剖切轴测，显示 35 套独立桌椅和南侧前后双门。蜂巢 thzg9v。"
+    },
+    {
+      "id": "SCHOOL-SCARF-WEAR-REFERENCE-PNG",
+      "path": "source/小乐的衣柜/校园校服/红领巾佩戴参考.png",
+      "bytes": 562217,
+      "sha256": "72dece974b957b068f29cb12280145d028b6f4ff8f0f6968032cc9bfa547dea5",
+      "status": "MiSans 重排后的红领巾佩戴技术参考，同版双审",
+      "source": "source/小乐的衣柜/校园校服/红领巾佩戴参考.md",
+      "note": "正侧背佩戴、红领巾尺寸及误用对照。"
     }
   ],
   "baselines": [

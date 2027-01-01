@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import math
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -34,18 +35,21 @@ RED_DARK = (147, 25, 24)
 RED_LIGHT = (231, 78, 60)
 WRONG_X = (172, 45, 43)
 
-FONT_REGULAR = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
-FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
-FONT_FALLBACK = "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf"
+FONT_DIR = Path(os.environ.get("XIAOLE_MISANS_DIR", Path.home() / ".local/share/fonts/MiSans"))
 
 
 @lru_cache(maxsize=None)
-def font(size: float, bold: bool = False) -> ImageFont.FreeTypeFont:
-    path = FONT_BOLD if bold else FONT_REGULAR
+def font(size: float, medium: bool = False) -> ImageFont.FreeTypeFont:
+    weight = "Medium" if medium else "Regular"
+    path = FONT_DIR / f"MiSans-{weight}.ttf"
     try:
-        return ImageFont.truetype(path, max(1, round(size * SCALE)), index=2)
-    except OSError:
-        return ImageFont.truetype(FONT_FALLBACK, max(1, round(size * SCALE)))
+        with path.open("rb") as font_file:
+            face = ImageFont.truetype(font_file, max(1, round(size * SCALE)))
+    except OSError as error:
+        raise SystemExit(f"无法加载 MiSans {weight}：{path}") from error
+    if face.getname() != ("MiSans", weight):
+        raise SystemExit(f"{path} 实际字体为 {face.getname()}，需要 MiSans {weight}")
+    return face
 
 
 def sc(value: float) -> int:
@@ -89,8 +93,8 @@ def ellipse(x0, y0, x1, y1, fill, outline=None, width=2):
     )
 
 
-def text(x, y, value, size=20, bold=False, fill=INK, anchor="la"):
-    draw.text((sc(x), sc(y)), value, font=font(size, bold), fill=fill, anchor=anchor)
+def text(x, y, value, size=20, medium=False, fill=INK, anchor="la"):
+    draw.text((sc(x), sc(y)), value, font=font(size, medium), fill=fill, anchor=anchor)
 
 
 def arrow(start, end, fill=MUTED, width=2, head=9):
@@ -178,10 +182,10 @@ def front_view(x0, y0):
     line([(cx + 11, 390), (cx - 7, 416)], RED_LIGHT, 1.0)
 
     arrow((cx + 164, 440), (cx + 24, 414), MUTED, 2, 8)
-    text(cx + 166, 428, "平结", 17, True, MUTED)
+    text(cx + 166, 428, "平结", 17, False, MUTED)
     text(cx + 166, 452, "非蝴蝶结", 16, False, MUTED)
     arrow((cx - 160, 560), (cx - 38, 548), MUTED, 2, 8)
-    text(cx - 194, 548, "两条尖角", 17, True, MUTED)
+    text(cx - 194, 548, "两条尖角", 17, False, MUTED)
 
 
 def back_view(x0, y0):
@@ -206,10 +210,10 @@ def back_view(x0, y0):
 
     # 钝角角度提示：宽 V 形，不是尖锐的三角尖角。
     arrow((cx + 110, 520), (cx + 12, 456), MUTED, 2, 8)
-    text(cx + 112, 506, "钝角在脊柱", 17, True, MUTED)
+    text(cx + 112, 506, "钝角在脊柱", 17, False, MUTED)
     text(cx + 112, 530, "不被衣领遮住", 16, False, MUTED)
-    text(cx - 144, 500, "宽而浅的", 17, True, MUTED)
-    text(cx - 144, 524, "红色三角面", 17, True, MUTED)
+    text(cx - 144, 500, "宽而浅的", 17, False, MUTED)
+    text(cx - 144, 524, "红色三角面", 17, False, MUTED)
 
 
 def side_view(x0, y0):
@@ -250,9 +254,9 @@ def side_view(x0, y0):
     line([(cx + 66, 376), (cx + 104, 454)], RED_DARK, 1.2)
 
     arrow((cx - 136, 476), (cx - 52, 404), MUTED, 2, 8)
-    text(cx - 184, 468, "前结", 17, True, MUTED)
+    text(cx - 184, 468, "前结", 17, False, MUTED)
     arrow((cx + 132, 470), (cx + 58, 420), MUTED, 2, 8)
-    text(cx + 102, 470, "后三角面", 17, True, MUTED)
+    text(cx + 102, 470, "后三角面", 17, False, MUTED)
 
 
 def wrong_icon(kind: str, x0: float, y0: float, x1: float, y1: float):
@@ -293,8 +297,8 @@ def bottom_boxes():
     ]
     for index, entry in enumerate(specs):
         text(84, 826 + index * 36, entry, 20, False, INK)
-    text(84, 1052, "要点：前结、后三角；背面是宽而浅的三角面。", 22, True, RED)
-    text(84, 1092, "不是领带、蝴蝶结或细长围巾。", 22, True, RED)
+    text(84, 1052, "要点：前结、后三角；背面是宽而浅的三角面。", 22, False, RED)
+    text(84, 1092, "不是领带、蝴蝶结或细长围巾。", 22, False, RED)
     text(84, 1138, "在校期间一般佩戴；体育、炎热不便等场合可取下；", 17, False, MUTED)
     text(84, 1164, "睡觉、洗漱、居家娱乐等场景不必佩戴。", 17, False, MUTED)
 
@@ -306,7 +310,7 @@ def bottom_boxes():
     for index, kind in enumerate(("tie", "bow", "scarf")):
         left = 954 + index * (card_w + gap)
         wrong_icon(kind, left, 818, left + card_w, 988)
-        text(left + card_w / 2, 994, labels[kind], 19, True, WRONG_X, anchor="ma")
+        text(left + card_w / 2, 994, labels[kind], 19, False, WRONG_X, anchor="ma")
     text(954, 1034, "成图核对", 24, True, INK)
     checks = [
         "前视：小平结在胸口上方居中，两条尖角自然下垂。",
@@ -322,7 +326,7 @@ def header_footer():
     text(60, 30, "小乐少先队校服 · 红领巾佩戴形态参考", 44, True, INK)
     text(60, 92, "前视是平结与两条尖角，后视是宽而浅的三角面与脊柱钝角；不是领带、蝴蝶结或围巾。", 21, False, MUTED)
     rounded(1460, 44, 1740, 92, 16, (239, 228, 210), PANEL_LINE, 1.5)
-    text(1600, 56, "技术示意 · 非角色成稿", 20, True, INK, anchor="ma")
+    text(1600, 56, "技术示意 · 非角色成稿", 20, False, INK, anchor="ma")
     line([(60, 1238), (1740, 1238)], PANEL_LINE, 1.5)
     text(
         60,
@@ -343,6 +347,8 @@ def header_footer():
 
 
 def main():
+    font(16)
+    font(16, medium=True)
     header_footer()
     front_view(60, 160)
     side_view(630, 160)

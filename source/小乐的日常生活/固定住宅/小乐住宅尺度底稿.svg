@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1040" viewBox="-50 -90 1160 1040" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1057" viewBox="-50 -107 1160 1057" role="img" aria-labelledby="title description">
   <title id="title">HR00 小乐住宅尺度底稿</title>
   <desc id="description">北面为父母卧室、小乐卧室和玩具房，东侧入户接过道，南面为厨房、客餐厅和阳台；卫生间由过道进入。</desc>
   <style>
-    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #29372f; text-anchor: middle; font-size: 17px; }
-    .title { font-size: 30px; font-weight: 700; }
-    .room { font-size: 21px; font-weight: 700; }
-    .small { font-size: 14px; }
+    @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"); font-weight: 400; }
+    @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"); font-weight: 500; }
+    text { font-family: "MiSans Diagram"; font-weight: 400; fill: #29372f; text-anchor: middle; font-size: 17px; }
+    .title { font-size: 42px; font-weight: 500; }
+    .room { font-size: 22px; }
+    .small { font-size: 16px; }
     .wall { stroke: #48534c; stroke-width: 12; fill: none; }
     .outer { stroke-width: 22; }
     .door { stroke: #82664e; stroke-width: 2; fill: none; }
@@ -16,8 +18,8 @@
     .reserve { fill: #f9eddb; stroke: #a2744c; stroke-width: 2; stroke-dasharray: 7 5; }
     .dim { stroke: #65746a; stroke-width: 1.25; fill: none; }
   </style>
-  <rect x="-50" y="-90" width="1160" height="1040" fill="#fcfaf4"/>
-  <text x="530" y="-56" class="title">小乐家的固定住宅 · 尺度底稿</text>
+  <rect x="-50" y="-107" width="1160" height="1057" fill="#fcfaf4"/>
+  <text x="530" y="-48" class="title">小乐家的固定住宅 · 尺度底稿</text>
   <path class="dim" d="M0 -28V-9 M0 -20H1060 M1060 -28V-9 M-29 0H-12 M-22 0V880 M-29 880H-12"/>
   <rect x="485" y="-30" width="90" height="21" fill="#fcfaf4"/>
   <text x="530" y="-14" class="small">10.60 m</text>
@@ -81,9 +83,9 @@
   <text x="482" y="201" class="small">3.60 × 3.55 m</text>
   <text x="487" y="35" class="small">学习角</text>
   <path stroke="#ad674f" stroke-width="4" d="M482 373h54"/>
-  <text x="509" y="351" class="small">南墙奖状区</text>
-  <text x="632" y="195">半高床预留区</text>
-  <text x="632" y="219" class="small">床梯和滑道待核</text>
+  <text x="489" y="351" class="small">南墙奖状区</text>
+  <text x="632" y="195">半高床区</text>
+  <text x="632" y="219" class="small">床梯滑道见卧室图</text>
   <text x="871" y="302" class="room">玩具房</text>
   <text x="871" y="328" class="small">3.02 × 3.55 m</text>
   <text x="854" y="182">拼搭与活动</text>
@@ -102,7 +104,7 @@
   <text x="967" y="752" class="room">阳台</text>
   <path class="dim" d="M40 915H240 M40 907V923 M140 907V923 M240 907V923"/>
   <text x="140" y="942" class="small">比例尺 · 每段 1 m</text>
-  <text x="577" y="919" class="small">蓝线为门窗玻璃 · 虚线为家具与活动预留 · 待 HR01 双审</text>
+  <text x="577" y="919" class="small">蓝线为门窗玻璃 · 虚线为家具与活动预留</text>
   <path class="dim" d="M1018 935V903 L1012 913 M1018 903l6 10"/>
   <text x="1018" y="896" class="small">北</text>
 </svg>

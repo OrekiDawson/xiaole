@@ -3,11 +3,12 @@
   <desc id="description">小乐的卧室，北窗书桌、南门与奖状墙、西面收纳、东面半高床。以 1.2 × 2 米床垫安排半高床，滑梯和抽屉楼梯朝西，分别留出落地、通行与门扇活动空间。</desc>
   <defs>
     <style>
-      @font-face {font-family: MiSans; src: local("MiSans Regular"),local("MiSans-Regular"),local("MiSans")}
-      text {font:15px MiSans,sans-serif;fill:#35423b}
-      .title {font-size:30px;font-weight:600}
+      @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"); font-weight: 400; }
+      @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"); font-weight: 500; }
+      text {font-family:"MiSans Diagram";font-size:16px;font-weight:400;fill:#35423b}
+      .title {font-size:42px;font-weight:500}
       .subtitle {font-size:17px;fill:#5b6a62}
-      .small {font-size:13px}
+      .small {font-size:14px}
       .muted {fill:#64716a}
       .center {text-anchor:middle;dominant-baseline:central}
       .wall {fill:none;stroke:#4c5d53;stroke-width:13;stroke-linecap:square}
