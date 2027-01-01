@@ -1,10 +1,10 @@
+import argparse
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, PngImagePlugin
 
 SOURCE = Path(__file__).resolve().parent
-OUTPUT = SOURCE.parents[2] / '琴声和歌声'
 BLACK = {1, 3, 6, 8, 10}
 
 
@@ -95,7 +95,7 @@ def replace_local(edited, refined, patches):
         ImageDraw.Draw(mask).polygon([(round(x * scale), round(y * scale)) for x, y in polygon], fill=255)
         edited.paste(refined, (0, 0), mask.filter(ImageFilter.GaussianBlur(1.35 * scale)))
 
-def composite(name, filename, top, face, quad, front, hands, contacts, patches, ends):
+def composite(output, name, filename, top, face, quad, front, hands, contacts, patches, ends):
     source = Image.open(SOURCE / f'{name}.png')
     original = source.convert('RGBA')
     refined = Image.open(SOURCE / f'{name}-contact.png').convert('RGBA').resize(original.size, Image.Resampling.LANCZOS)
@@ -119,19 +119,18 @@ def composite(name, filename, top, face, quad, front, hands, contacts, patches, 
     png_info = PngImagePlugin.PngInfo()
     for key, value in source.text.items():
         png_info.add_text(key, value)
-    rgb.save(OUTPUT / f'{filename}.png', pnginfo=png_info)
-    rgb.save(OUTPUT / f'{filename}.webp', quality=90, method=6)
+    rgb.save(output / f'{filename}.png', pnginfo=png_info)
     return rgb
 
-def export_keys(name, top, face):
+def export_keys(output, name, top, face):
     width, depth = top.size
     canvas = Image.new('RGBA', (width + 56, depth + face.height + 48))
     canvas.alpha_composite(top, (28, 24))
     canvas.alpha_composite(face, (28, depth + 24))
-    canvas.save(SOURCE / f'{name}.png')
+    canvas.save(output / f'{name}.png')
 
 
-def music_rest():
+def music_rest(output):
     canvas = Image.new('RGBA', (1024, 620))
     draw = ImageDraw.Draw(canvas)
     rail = (53, 55, 55)
@@ -146,10 +145,10 @@ def music_rest():
     draw.polygon([(138,432),(890,432),(906,461),(116,461)], fill=(77,81,81))
     draw.polygon([(116,461),(906,461),(906,484),(116,484)], fill=rail)
     draw.line((119,462,903,462), fill=(124,129,126), width=4)
-    canvas.save(SOURCE / '电子琴插接谱架-01.png')
+    canvas.save(output / '电子琴插接谱架-01.png')
 
 
-def contact_sheet(keyboard, piano):
+def contact_sheet(output, keyboard, piano):
     canvas = Image.new('RGB', (1740, 1170), (246, 240, 227))
     for row, (art, crops) in enumerate([
         (keyboard, [(475, 244, 842, 608), (252, 444, 637, 775), (675, 185, 928, 426)]),
@@ -164,19 +163,23 @@ def contact_sheet(keyboard, piano):
             crop = art.crop(tuple(round(v * scale) for v in limits))
             crop.thumbnail((width, height), Image.Resampling.LANCZOS)
             canvas.paste(crop, (left + (width-crop.width)//2, y + (height-crop.height)//2))
-    canvas.save(SOURCE / '电子琴与钢琴练习-接触校样-03.png')
-    canvas.save(SOURCE / '电子琴与钢琴练习-接触校样-03.webp', quality=88, method=6)
+    canvas.save(output / '电子琴与钢琴练习-接触校样-03.png')
 
 def main():
+    parser = argparse.ArgumentParser(description="复算 M10 历史 03 版键床与校样。")
+    parser.add_argument("--output", required=True, type=Path, help="本次历史复算的 PNG 输出目录")
+    output = parser.parse_args().output
+    output.mkdir(parents=True, exist_ok=True)
+
     keyboard, keyboard_face, white, black = keybed(36, 96, (244, 237, 222), 10)
     assert (white, black) == (36, 25)
     piano, piano_face, white, black = keybed(21, 108, (246, 235, 216), 11)
     assert (white, black) == (52, 36)
-    export_keys('电子琴61键床-01', keyboard, keyboard_face)
-    export_keys('钢琴88键床-01', piano, piano_face)
-    music_rest()
+    export_keys(output, '电子琴61键床-01', keyboard, keyboard_face)
+    export_keys(output, '钢琴88键床-01', piano, piano_face)
+    music_rest(output)
     keyboard_art = composite(
-        'keyboard', '教室窗边的电子琴', keyboard, keyboard_face,
+        output, 'keyboard', '教室窗边的电子琴', keyboard, keyboard_face,
         [(554, 253), (833, 568), (707, 598), (481, 269)],
         [(481, 269), (707, 598), (704, 616), (482, 285)],
         [[(470,305),(536,304),(561,335),(553,355),(479,352)],
@@ -187,7 +190,7 @@ def main():
         [[(704,600),(830,569),(837,571),(830,586),(705,621),(698,615)]],
     )
     piano_art = composite(
-        'piano', '琴声响到窗边', piano, piano_face,
+        output, 'piano', '旧版居家钢琴-03', piano, piano_face,
         [(236, 479), (642, 313), (706, 332), (321, 519)],
         [(321, 519), (706, 332), (703, 345), (321, 536)],
         [[(501,419),(514,394),(540,385),(576,393),(620,405),(671,414),(674,443),(613,450),(559,440),(529,440),(504,434)],
@@ -197,7 +200,7 @@ def main():
          [(586,347),(609,332),(645,331),(684,342),(734,348),(745,373),(725,394),(678,397),(633,392),(589,387)]],
         [[(296,513),(317,517),(323,525),(335,529),(334,539),(315,546),(297,547)]],
     )
-    contact_sheet(keyboard_art, piano_art)
+    contact_sheet(output, keyboard_art, piano_art)
 
 if __name__ == '__main__':
     main()

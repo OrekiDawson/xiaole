@@ -926,21 +926,12 @@
     },
     {
       "id": "M10-PIANO-03",
-      "path": "琴声和歌声/琴声响到窗边.png",
-      "bytes": 5563945,
-      "sha256": "acaf3229f2e0b488fbec5e71d5c6042df2a9f3117988ddf63ec4524429445ad2",
-      "status": "双审通过的静态候选",
-      "source": "source/琴声和歌声/键盘练习/README.md",
-      "note": "柑橘夏装场景。近手以弯曲指尖触键；木质立式琴有三个踏板。"
-    },
-    {
-      "id": "M10-PIANO-PREVIEW-03",
-      "path": "琴声和歌声/琴声响到窗边.webp",
-      "bytes": 534456,
-      "sha256": "ab5f27905ad8b8cd6dd98c9b0e9ea609e6530269160703a9caed7e601fc54d1b",
-      "status": "对应高清候选的浏览预览",
-      "source": "source/琴声和歌声/键盘练习/README.md",
-      "note": "家里练立式钢琴 03 的浏览预览。"
+      "path": "小乐的校园生活/琴声响到窗边.png",
+      "bytes": 2205149,
+      "sha256": "8a2ae150b65f6138b633b8d126d6016cb07d95b25351fd34fa1eb4ae74cc2202",
+      "status": "学校音乐教室版首审通过，待同版独立复审",
+      "source": "source/小乐的校园生活/音乐教室/琴声响到窗边/制作与审阅.md",
+      "note": "春秋校服，木色立式钢琴，分手落键、键序、三踏板和低脚托。"
     },
     {
       "id": "M10-CONTACT-SHEET-03",
