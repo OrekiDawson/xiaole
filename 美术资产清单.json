@@ -276,11 +276,20 @@
     {
       "id": "IC01-3F-SINGLE-FLOOR-PLAN",
       "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.svg",
-      "bytes": 48457,
-      "sha256": "0307457704932c8426587c82d1318927d07d72a36717c57ea3d1c3e10f2b45b2",
-      "status": "水粉场景与同版平面联合双审通过",
+      "bytes": 48768,
+      "sha256": "669cce681abd20d9327de5e095485c1679954e3d288ca9fc8c52f574b3592a77",
+      "status": "布局已联合双审，文字排版修订已首审",
       "source": "source/小乐常去的室内游乐中心/游乐中心的全貌/制作与取景.md",
-      "note": "52 × 32 米无柱单层 SVG。共用服务台、三台双路闸机、闸内换鞋、十二车点位和设备回路按此图。"
+      "note": "52 × 32 米无柱单层 SVG。共用服务台、三台双路闸机、闸内换鞋、十二车点位和设备回路按此图。标题用 MiSans Medium，正文、标注、比例尺与图例用 MiSans Regular。"
+    },
+    {
+      "id": "IC01-3F-SINGLE-FLOOR-PLAN-PNG",
+      "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+      "bytes": 281450,
+      "sha256": "8908b234497f68b8c866705061886182b3bc5f7a6f1abdbc82d1a7136aadab7c",
+      "dimensions": [1520, 1050],
+      "source": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.svg",
+      "note": "单层平面图的同版 PNG。两种字重均用本机 MiSans 在 Chromium 渲染。"
     },
     {
       "id": "IC01-3F-FIXED-BASELINE",
