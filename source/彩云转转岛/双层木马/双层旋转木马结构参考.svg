@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="620" viewBox="0 0 1160 620" role="img" aria-labelledby="title desc">
+  <title id="title">双层旋转木马结构参考</title>
+  <desc id="desc">俯看两层转盘上的木马沿圆周切线顺时针朝前。侧视图显示共轴转盘与两层分别支撑马身的立杆。</desc>
+  <defs>
+    <style>
+      text { font-family: MiSans, 'Noto Sans CJK SC', sans-serif; fill: #283949; }
+      .title { font-size: 32px; font-weight: 600; }
+      .view { font-size: 22px; font-weight: 500; }
+      .label { font-size: 18px; }
+      .upper { color: #236c83; }
+      .lower { color: #a35b2e; }
+      .horse { fill: #fffcf6; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+      .rod { fill: none; stroke: currentColor; stroke-width: 4; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#283949"/>
+    </marker>
+    <g id="horse">
+      <path class="horse" d="M-20 0C-18-4-14-4-11-4C-8-9 5-9 10-4L18-5 23-2 23 2 18 5 10 4C5 9-8 9-11 4C-14 4-18 4-20 0Z"/>
+      <circle r="2.6" fill="currentColor"/>
+      <path d="M27 0H39" stroke="#283949" stroke-width="1.5" marker-end="url(#arrow)"/>
+    </g>
+    <g id="horse-profile">
+      <path class="horse" d="M-31 37C-28 30-24 27-19 28L-21 15C-21 8-17 3-11 0L-7 3-6 10C3 17 7 28 9 35C18 31 29 31 36 39C43 45 44 55 42 64L51 80 46 84 35 73 31 60 13 58 1 63-6 78-13 77-12 66-4 50-6 31-12 36-21 40Z"/>
+      <path d="M37 39C51 37 54 46 55 56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="-15" cy="19" r="2" fill="currentColor"/>
+    </g>
+  </defs>
+  <path fill="#f8f7f2" d="M0 0H1160V620H0Z"/>
+  <text x="40" y="57" class="title">双层旋转木马结构参考</text>
+  <path d="M40 77H1120M526 105V552" stroke="#d4d9d8"/>
+  <text x="48" y="117" class="view">俯视 · 木马朝向</text>
+  <text x="560" y="117" class="view">侧视 · 转盘和立杆</text>
+  <g fill="none">
+    <circle cx="275" cy="328" r="176" stroke="#a35b2e" stroke-width="2"/>
+    <circle cx="275" cy="328" r="111" stroke="#236c83" stroke-width="2"/>
+    <circle cx="275" cy="328" r="147" stroke="#b58971" stroke-dasharray="4 6"/>
+    <circle cx="275" cy="328" r="82" stroke="#7ca1ab" stroke-dasharray="4 6"/>
+    <path d="M195 170A176 176 0 0 1 359 173" stroke="#283949" stroke-width="2.5" marker-end="url(#arrow)"/>
+  </g>
+  <g>
+    <use class="lower" href="#horse" transform="translate(422.0 328.0) rotate(90)"/>
+    <use class="lower" href="#horse" transform="translate(378.9 431.9) rotate(135)"/>
+    <use class="lower" href="#horse" transform="translate(275.0 475.0) rotate(180)"/>
+    <use class="lower" href="#horse" transform="translate(171.1 431.9) rotate(225)"/>
+    <use class="lower" href="#horse" transform="translate(128.0 328.0) rotate(270)"/>
+    <use class="lower" href="#horse" transform="translate(171.1 224.1) rotate(315)"/>
+    <use class="lower" href="#horse" transform="translate(275.0 181.0) rotate(360)"/>
+    <use class="lower" href="#horse" transform="translate(378.9 224.1) rotate(405)"/>
+  </g>
+  <g>
+    <use class="upper" href="#horse" transform="translate(357.0 328.0) rotate(90)"/>
+    <use class="upper" href="#horse" transform="translate(333.0 386.0) rotate(135)"/>
+    <use class="upper" href="#horse" transform="translate(275.0 410.0) rotate(180)"/>
+    <use class="upper" href="#horse" transform="translate(217.0 386.0) rotate(225)"/>
+    <use class="upper" href="#horse" transform="translate(193.0 328.0) rotate(270)"/>
+    <use class="upper" href="#horse" transform="translate(217.0 270.0) rotate(315)"/>
+    <use class="upper" href="#horse" transform="translate(275.0 246.0) rotate(360)"/>
+    <use class="upper" href="#horse" transform="translate(333.0 270.0) rotate(405)"/>
+  </g>
+  <circle cx="275" cy="328" r="10" fill="#283949"/>
+  <text x="275" y="359" class="label" text-anchor="middle">中心轴</text>
+  <path d="M158 526H190" stroke="#a35b2e" stroke-width="3"/>
+  <text x="198" y="532" class="label">下层</text>
+  <path d="M275 526H307" stroke="#236c83" stroke-width="3"/>
+  <text x="315" y="532" class="label">上层</text>
+  <text x="275" y="570" text-anchor="middle" class="label">马头沿圆周切线，近侧朝左、远侧朝右</text>
+  <path d="M649 201 814 157 979 201Z" fill="#e7ebea" stroke="#657582" stroke-width="2"/>
+  <path d="M814 160V523" stroke="#283949" stroke-width="8" stroke-linecap="round"/>
+  <path d="M669 319H959V338H669Z" fill="#c1dce0" stroke="#236c83" stroke-width="2"/>
+  <path d="M620 502H1006V523H620Z" fill="#ecd4bd" stroke="#a35b2e" stroke-width="2"/>
+  <g class="upper">
+    <path class="rod" d="M720 201V319M905 201V319"/>
+    <use href="#horse-profile" transform="translate(711 240) scale(.8)"/>
+    <use href="#horse-profile" transform="translate(914 240) scale(-.8 .8)"/>
+  </g>
+  <g class="lower">
+    <path class="rod" d="M689 338V502M944 338V502"/>
+    <use href="#horse-profile" transform="translate(678 399)"/>
+    <use href="#horse-profile" transform="translate(955 399) scale(-1 1)"/>
+  </g>
+  <path d="M820 225H987M959 329H987M944 382H987M1006 512H1028" fill="none" stroke="#8a98a4" stroke-width="1.5"/>
+  <g class="label">
+    <text x="997" y="232">中心轴</text>
+    <text x="997" y="336">上层转盘</text>
+    <text x="997" y="389">木马立杆</text>
+    <text x="1037" y="518">下层转盘</text>
+    <text x="814" y="570" text-anchor="middle">立杆穿过马身，各自落到所属转盘</text>
+  </g>
+</svg>
