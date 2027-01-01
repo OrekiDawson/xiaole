@@ -122,7 +122,7 @@ def export_pose_sheet(source, destination):
             fill="#283c4b",
             font=font,
         )
-    sheet.save(destination / "climbing-contact-keys.webp", quality=90)
+    sheet.save(destination / "climbing-contact-keys.png")
 
 
 def main():

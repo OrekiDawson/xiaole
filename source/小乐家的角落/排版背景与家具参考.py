@@ -80,7 +80,7 @@ def background():
         'source/小乐常去的公园/儿童无动力游乐区/从网下望向公园游乐区.png',
     ], '树荫跟随设施和地面，前后层次分明。')
     board.artwork(['小乐的日常生活/关灯前钻进被窝.png'], '窗外留冷色，台灯照亮床和桌面。')
-    board.save('暖纸与背景参考.webp')
+    board.save('暖纸与背景参考.png')
 
 
 def furniture():
@@ -99,7 +99,7 @@ def furniture():
     board.label('书桌边的高桌椅', 40, title=True)
     board.artwork(['source/小乐家的角落/书桌边/书桌边的小木椅.png'],
                   '桌面高约 60～64 cm，座面高约 38 cm。\n桌下留双膝的净空，双脚能平放落地。')
-    board.save('木色与家具参考.webp')
+    board.save('木色与家具参考.png')
 
 
 if __name__ == '__main__':

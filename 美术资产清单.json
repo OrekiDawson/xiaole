@@ -970,29 +970,11 @@
       "note": "格纹长袖上衣、长裤、米白短袜与浅蓝包跟室内鞋。"
     },
     {
-      "id": "WARDROBE-HOME-PAJAMA-FLAT-01-PREVIEW",
-      "path": "source/小乐的衣柜/天蓝格纹睡衣/天蓝格纹睡衣平铺-01.webp",
-      "bytes": 474638,
-      "sha256": "db6b53626784915a886eff3d05d9659489e70f351fbbfc168e1aeb7562425ef6",
-      "status": "对应高清图的浏览预览",
-      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
-      "note": "格纹长袖上衣、长裤、米白短袜与浅蓝包跟室内鞋。"
-    },
-    {
       "id": "WARDROBE-HOME-PAJAMA-01",
       "path": "source/小乐的衣柜/天蓝格纹睡衣/天蓝格纹睡衣试穿-03.png",
       "bytes": 4952051,
       "sha256": "2b2917762f3af5995129e2983edd1b546f05e933ec4296c8a9662f5e6b231ff8",
       "status": "双审通过的衣柜正式参考",
-      "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
-      "note": "全身试穿 03，长袖垂至手腕，保留滚边和完整鞋袜搭配。"
-    },
-    {
-      "id": "WARDROBE-HOME-PAJAMA-01-PREVIEW",
-      "path": "source/小乐的衣柜/天蓝格纹睡衣/天蓝格纹睡衣试穿-03.webp",
-      "bytes": 344798,
-      "sha256": "b820b5b16b9acb5561ba29904892c07a36ae78de6a27e917e0954a717aa9a0a0",
-      "status": "对应高清图的浏览预览",
       "source": "source/小乐的日常生活/晨起洗漱与穿戴/README.md",
       "note": "全身试穿 03，长袖垂至手腕，保留滚边和完整鞋袜搭配。"
     },
@@ -1004,15 +986,6 @@
       "status": "双审通过的静态候选",
       "source": "source/琴声和歌声/键盘练习/README.md",
       "note": "春秋校服场景。双手落在不同键区，脚下有支撑。"
-    },
-    {
-      "id": "M10-KEYBOARD-PREVIEW-03",
-      "path": "琴声和歌声/教室窗边的电子琴.webp",
-      "bytes": 583838,
-      "sha256": "a587f2e23a25475caf9e25955b940dcfa275d74b93066431724a896af51cd990",
-      "status": "对应高清候选的浏览预览",
-      "source": "source/琴声和歌声/键盘练习/README.md",
-      "note": "音乐教室练电子琴 03 的浏览预览。"
     },
     {
       "id": "M10-PIANO-03",
@@ -1040,15 +1013,6 @@
       "status": "双审通过的接触校样",
       "source": "source/琴声和歌声/键盘练习/README.md",
       "note": "并排查看两幅全图、双手与键面、坐姿和脚托、谱页朝向。"
-    },
-    {
-      "id": "M10-CONTACT-SHEET-PREVIEW-03",
-      "path": "source/琴声和歌声/键盘练习/电子琴与钢琴练习-接触校样-03.webp",
-      "bytes": 259178,
-      "sha256": "184cc274e16b48eed2966b258267ba612170fcaff5a6251e50b27902693ae261",
-      "status": "对应高清校样的浏览预览",
-      "source": "source/琴声和歌声/键盘练习/README.md",
-      "note": "电子琴与钢琴练习接触校样 03 的浏览预览。"
     },
     {
       "id": "M10-KEYBOARD-KEYBED-01",
@@ -1755,29 +1719,11 @@
       "note": "第二位固定同学的全身正面与四分之三侧脸。齐耳短发、左侧琥珀发卡和雾蓝绿针织背心。"
     },
     {
-      "id": "R09-CAST-PREVIEW-01",
-      "path": "source/认识小乐/固定同学02/固定同学02-参考-01.webp",
-      "bytes": 82530,
-      "sha256": "fec84353ee24df791974af00ff45a4b54e262da98465c7555a5092178e243183",
-      "status": "对应现行参考的浏览预览",
-      "source": "source/认识小乐/固定同学02/生成记录-01.json",
-      "note": "第二位固定同学的全身正面与四分之三侧脸。齐耳短发、左侧琥珀发卡和雾蓝绿针织背心。"
-    },
-    {
       "id": "R10-CAST-01",
       "path": "source/认识小乐/固定同学03/固定同学03-参考-01.png",
       "bytes": 5458355,
       "sha256": "a03f3defe2839cd1ed355fdcce4f8b6a8a2d108c86208f15597f5330bad9e3a6",
       "status": "现行角色参考",
-      "source": "source/认识小乐/固定同学03/生成记录-01.json",
-      "note": "第三位固定同学的全身正面与四分之三侧脸。短卷发、略长脸型、深蓝圆角方框眼镜，便装为陶土橘立领衫。"
-    },
-    {
-      "id": "R10-CAST-PREVIEW-01",
-      "path": "source/认识小乐/固定同学03/固定同学03-参考-01.webp",
-      "bytes": 79442,
-      "sha256": "5d132bd8bb36eace7f10aa0b319d19bd97df194f9956d0a331ccee51ebff31fa",
-      "status": "对应现行参考的浏览预览",
       "source": "source/认识小乐/固定同学03/生成记录-01.json",
       "note": "第三位固定同学的全身正面与四分之三侧脸。短卷发、略长脸型、深蓝圆角方框眼镜，便装为陶土橘立领衫。"
     },
@@ -2984,17 +2930,17 @@
     },
     {
       "id": "BASE-BGPROP-BACKGROUND-01",
-      "path": "source/小乐家的角落/暖纸与背景参考.webp",
-      "bytes": 1365586,
-      "sha256": "8c8472ed4f085258c3a19e3e7f4b5aab418f47d7ef7d87629954ba2e3da8316b",
+      "path": "source/小乐家的角落/暖纸与背景参考.png",
+      "bytes": 1880802,
+      "sha256": "f8b0348e463027d63d5c147132890c2418fc01cb132f1009fc60539d57320291",
       "status": "暖纸与场景光照制作参考图",
       "note": "840×2249 RGB WebP。用 MiSans Medium（500）与 Regular（400）排版。素材取自初中与成年正式原画、公园日光和卧室夜景。"
     },
     {
       "id": "BASE-BGPROP-FURNITURE-01",
-      "path": "source/小乐家的角落/木色与家具参考.webp",
-      "bytes": 662482,
-      "sha256": "8a76448009fd11324cb54a69df4809f7d0262bb17f0b5f5e39b9bee69091d2fd",
+      "path": "source/小乐家的角落/木色与家具参考.png",
+      "bytes": 940475,
+      "sha256": "fb52c92379cb1f6c3aebff4faf5c3a2d3ccc46af323c99385876ba99850aa2f0",
       "status": "通用木家具与木色制作参考图",
       "note": "840×1832 RGB WebP。用 MiSans Medium（500）与 Regular（400）排版。素材取自玩具角矮桌椅、书桌边高桌椅及分册六色木色参考。"
     },
@@ -3008,17 +2954,17 @@
     },
     {
       "id": "REV-FURN-CONSISTENCY-COMPARE-01",
-      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/wood-consistency-compare.webp",
-      "bytes": 191732,
-      "sha256": "a42479e1bd9f272c004f8c075f9f447647939f36e98e6f6f84e5bf44e533a64f",
+      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/wood-consistency-compare.png",
+      "bytes": 1460474,
+      "sha256": "73b8e094e1fbf9b8ad05537e80059048635765481771a144ef68d4abade3eab7",
       "status": "搭积木与木火车桌椅材质对照审阅图（检查证据，非修订图）",
       "note": "2026-12-25 t1iofk 交付；听雨实看全幅：搭积木木色较蜜、木纹较淡，木火车桌凳偏橙红、板缝和排线偏重；用于说明两场景尚未统一。"
     },
     {
       "id": "REV-FURN-PALETTE-01",
-      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/wood-palette.webp",
-      "bytes": 93102,
-      "sha256": "509662ddcbf331e0835ad8c7985c56d50441a6006dc6942f3a0ce96c493314d9",
+      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/wood-palette.png",
+      "bytes": 146162,
+      "sha256": "28cade240595bef33905e57cb8ff1b3d3bbbb0ab06dcf9e070b33cc07e94f9e5",
       "status": "道具与家具共用木材色板色卡（检查证据）",
       "note": "2026-12-25 t1iofk 交付；听雨核对尺寸 1400×330 RGB WebP。色卡供后续局部修订与验收对照，不是场景图。"
     },
@@ -3040,17 +2986,17 @@
     },
     {
       "id": "REV-FURN-BLOCKS-PREVIEW-01",
-      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/blocks-mask-preview.webp",
-      "bytes": 252400,
-      "sha256": "41cf7e781e3836c1791039a3cf86a46f0c5b63af1c78f333323e49e68ec99280",
+      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/blocks-mask-preview.png",
+      "bytes": 2800259,
+      "sha256": "29f6670fb42bc1ff8b905a3918795ed84397e66cfab9f76f0a6fe8d447beadb0",
       "status": "搭积木家具掩膜叠加预览（绿色允许、红色多边形保护；检查证据）",
       "note": "2026-12-25 t1iofk 交付；与 blocks-furniture-mask.png 同一掩膜约束；是审阅叠加图，不是场景修订图。"
     },
     {
       "id": "REV-FURN-TRAIN-PREVIEW-01",
-      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/train-mask-preview.webp",
-      "bytes": 306542,
-      "sha256": "d9a35b360f06dc874df6f09a47aa44426d7d0b0dff73dad159a27fc44f637c67",
+      "path": "source/小乐家的角落/搭积木与木火车的桌椅木色/train-mask-preview.png",
+      "bytes": 3189041,
+      "sha256": "bcdc2c6cd33d3c0be20890a548cc6bc68815469e584d3024221922b06868f55f",
       "status": "木火车家具掩膜叠加预览（绿色允许、红色多边形保护；检查证据）",
       "note": "2026-12-25 t1iofk 交付；听雨实看叠加范围，家具区域为允许、人物/火车/轨道/推车手由多边形与 alpha 保护；是审阅叠加图，不是场景修订图。"
     },
@@ -3240,9 +3186,9 @@
     },
     {
       "id": "BASE-HEAD-DETAIL-01",
-      "path": "认识小乐/小乐笑了.webp",
-      "bytes": 45810,
-      "sha256": "0dcf54ac6fbbaaf0a8f51a3c2741d8a48d4ec696dc66fbe8d85543f858de8ef5",
+      "path": "认识小乐/小乐笑了.png",
+      "bytes": 299022,
+      "sha256": "2fc3878b9a281bc9eff8e974431e0a8b8ee55cc20062e9c4fd10d23be07737c6",
       "status": "HEAD-ARK55-01 正式全身原画的文档派生面部裁切（528×512 RGB WebP；非新基准、非新生成稿、非定稿）",
       "note": "从正式原画 seedream55-xiaojingtong-proof.png 裁切，仅供角色设定和美术规范的图文示例；点图仍指向原图。听雨实际打开核对为正式头部小呆毛/短发/圆润脸颊/微笑的局部；不替代 HEAD-ARK55-01，也未作为新角色参考。源基准仍 CH-PROP-ARK-55-01 / HEAD-ARK55-01。"
     },

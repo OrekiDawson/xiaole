@@ -8,7 +8,7 @@
 
 校样左边是试穿原画，中间的青点标出领口、袖口、裤腰、袜口和脚底。右边单独摆出四组衣物，可以沿着轮廓看布边怎样交接。双鞋各自保留原画里的朝向。
 
-![原画、穿着接点与四组可见服装叠放校样](exports/fit-sheet.webp)
+![原画、穿着接点与四组可见服装叠放校样](exports/fit-sheet.png)
 
 - [柑橘短袖](exports/shirt.png) · [深青短裤](exports/shorts.png) · [灰袜](exports/socks.png) · [包头凉鞋](exports/sandals.png)
 - [试穿剩余画面](exports/figure-and-paper-visible.png)保留角色可见皮肤、头发、纸面与落地影。五张 PNG 共用 1090 × 1732 画布，放回高清原图时左上角为 (55, 18)。在剩余画面上叠回四组服装，可逐像素复原全幅。

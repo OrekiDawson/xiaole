@@ -207,7 +207,7 @@ def main():
     with Image.open(bear) as toy:
         rendered_toy = toy.resize((354, 390), Image.Resampling.LANCZOS)
     font = ImageFont.truetype(args.font, 24, index=2 if args.font == DEFAULT_FONT else 0)
-    preview(rest, shade, back, front, rendered_toy, paper, font).save(args.output / 'contact-preview.webp', quality=91, method=6)
+    preview(rest, shade, back, front, rendered_toy, paper, font).save(args.output / 'contact-preview.png')
     record = {
         'canvas_px': list(SIZE),
         'nominal_size_cm': [60, 56, 7],

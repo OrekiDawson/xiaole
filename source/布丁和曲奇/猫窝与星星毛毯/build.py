@@ -238,7 +238,7 @@ def main():
         asset.save(out / f"{name}.png", optimize=True)
     paper_tone = Image.fromarray(np.uint8(np.clip(247 + wash * .35, 0, 255)))
     paper = ImageOps.colorize(paper_tone, "#d4c3ab", "#f9f0e1")
-    contact_sheet(bed, blanket, paper, out / "nest-and-blanket.webp")
+    contact_sheet(bed, blanket, paper, out / "nest-and-blanket.png")
     layout = {
         "canvas_px": list(SIZE),
         "reference_photo_sha256": hashlib.sha256(PHOTO.read_bytes()).hexdigest(),

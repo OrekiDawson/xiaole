@@ -78,7 +78,7 @@ def main():
     full.paste(neutral.convert("RGB"), box[:2])
     assert ImageChops.difference(source, full).getbbox() is None
     anchors = {name: [scale * x, scale * y] for name, (x, y) in trace["anchors"].items()}
-    detail_sheet(pixels, layers, anchors, out / "fit-sheet.webp")
+    detail_sheet(pixels, layers, anchors, out / "fit-sheet.png")
     for name, layer in {**layers, "figure-and-paper-visible": base}.items():
         assert layer.getchannel("A").getextrema() == (0, 255)
         layer.save(out / f"{name}.png", optimize=True)
