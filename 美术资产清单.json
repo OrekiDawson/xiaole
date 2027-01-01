@@ -29,6 +29,32 @@
       "record_file": "source/彩云转转岛/全园/制作与审阅.md"
     },
     {
+      "id": "CAIYUN-CAROUSEL-STORY-01",
+      "path": "彩云转转岛/坐上游乐场的旋转木马.png",
+      "bytes": 2539334,
+      "sha256": "2455a8196f147fa30c332ec75d6f1e28554b578c64dc5c5d654ea7f10ef1d625",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "故事画页，首审通过，待独立复审",
+      "note": "P1-350。上层楼梯通到护栏开口。近侧马镫由深色带接于马鞍，栏杆、立杆和盘沿采用哑光固有色。",
+      "record_file": "source/彩云转转岛/双层木马/制作与首审.md"
+    },
+    {
+      "id": "CAIYUN-TRAIN-STORY-01",
+      "path": "彩云转转岛/坐上游乐园的小火车.png",
+      "bytes": 2072382,
+      "sha256": "0774a70d95fac18190fc923fda1daa98df181a71a8823fd6308f2a17badf8d9e",
+      "dimensions": [
+        1671,
+        941
+      ],
+      "status": "故事画页，首审通过，待独立复审",
+      "note": "P1-460。蓝棚下保留园内候乘侧，近侧木栏与碎石肩界定铁路。一头三厢沿轮轨通向人行桥洞。",
+      "record_file": "source/彩云转转岛/彩虹门站/制作与首审.md"
+    },
+    {
       "id": "AGE01-TODDLER-BASE",
       "path": "source/小乐的成长相册/幼儿/刚学会走稳的小乐.png",
       "bytes": 2225507,
