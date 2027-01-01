@@ -1,0 +1,28 @@
+{
+  "original_path": "source/小乐的衣柜/黄色雨装比例精修/黄色雨装平铺.png",
+  "original_dimensions": [
+    1182,
+    1776
+  ],
+  "original_sha256": "ab0d2b83d9822cd2fcc34d3a750e77ca579f9dff6995d3f0ff63f9688789966a",
+  "generation_dimensions": [
+    1023,
+    1537
+  ],
+  "generation_sha256": "7f3a028b02ee5eccf5733fa18f73cd2fb6a8ae965f7250c7439a2b16b8ea0386",
+  "mask_rectangles_xyxy": [
+    [
+      281,
+      1302,
+      888,
+      1696
+    ]
+  ],
+  "mask_blur_radius_px": 9,
+  "mask_rectangles_select": "generation",
+  "final_dimensions": [
+    1182,
+    1776
+  ],
+  "final_sha256": "0252d5fe421bd0ad918a1851ebe167871a3384871885944c595c0a01b2da4beb"
+}

@@ -1,0 +1,33 @@
+{
+  "original_path": "小乐的跨世界奇遇/莫莉幻想/树冠招牌下/在树冠招牌下挥挥手.png",
+  "original_dimensions": [
+    2368,
+    1776
+  ],
+  "original_sha256": "5ca724582e541a60c1534ea02f087e5ece1db72ce83d554e70ea5cac94407582",
+  "generation_dimensions": [
+    1448,
+    1086
+  ],
+  "generation_sha256": "ca92e9527caf13bba756991838df146774e8a5ac5e5789f3cff82da3b507d670",
+  "mask_rectangles_xyxy": [
+    [
+      287,
+      179,
+      1328,
+      680
+    ]
+  ],
+  "mask_blur_radius_px": 21,
+  "mask_rectangles_select": "original",
+  "final_dimensions": [
+    2368,
+    1776
+  ],
+  "final_sha256": "b4032266b95fa927dd2ac332aadd469638edb733ef4f635ba9906f99ec5dec65",
+  "preview_sha256": "9ecf29c19a08804abd05492bd4771eac9f545574e476f3268bd8a4c0414f8731",
+  "preview_dimensions": [
+    1280,
+    960
+  ]
+}
