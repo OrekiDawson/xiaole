@@ -1,3 +1,4 @@
+from argparse import ArgumentParser
 from pathlib import Path
 from shutil import copyfile
 
@@ -5,11 +6,6 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, PngImagePlugin
 
 SOURCE = Path(__file__).resolve().parent
-ROOT = SOURCE.parents[2]
-ART = ROOT / '小乐的日常生活'
-WARDROBE = ROOT / 'source' / '小乐的衣柜' / '天蓝格纹睡衣'
-
-
 def local_overlay(original, revision, patches, feather=2):
     base = original.convert('RGB')
     target = revision.convert('RGB').resize(base.size, Image.Resampling.LANCZOS)
@@ -150,40 +146,45 @@ def export(name, directory, image, original=None):
         for key, value in original.text.items():
             meta.add_text(key, value)
         image.save(png, pnginfo=meta)
-    image.convert('RGB').save(directory / f'{name}.webp', quality=89, method=6)
     return image.convert('RGB')
 
 
-def start():
-    if not ART.is_dir() or not WARDROBE.is_dir():
-        raise FileNotFoundError('工作树需要检出小乐的日常生活和小乐的衣柜目录')
-    export('天蓝格纹睡衣平铺-01', WARDROBE, None, SOURCE / 'flat.png')
+def start(output):
+    art = output / '小乐的日常生活'
+    wardrobe = output / '天蓝格纹睡衣'
+    art.mkdir(parents=True, exist_ok=True)
+    wardrobe.mkdir(parents=True, exist_ok=True)
+    export('天蓝格纹睡衣平铺-01', wardrobe, None, SOURCE / 'flat.png')
     original = Image.open(SOURCE / 'fit.png')
     fit = local_overlay(original, Image.open(SOURCE / 'fit-r2.png'), [
         [(88,445),(92,385),(113,331),(139,277),(168,244),(191,270),(194,347),(188,391),(169,430),(137,460)],
         [(341,242),(373,269),(397,319),(423,391),(430,447),(387,466),(353,439),(327,398),(321,360),(342,307)],
     ], 3.3)
-    export('天蓝格纹睡衣试穿-03', WARDROBE, fit, original)
+    export('天蓝格纹睡衣试穿-03', wardrobe, fit, original)
     original = Image.open(SOURCE / 'stretch.png')
     stretch = local_overlay(original, Image.open(SOURCE / 'stretch-r2.png'), [
         [(0,658),(175,637),(335,609),(476,591),(613,549),(724,566),(893,610),(1050,648),(1200,645),(1200,709),(1023,711),(1023,800),(0,800)]
     ], 5.2)
-    stretch = export('被窝里伸个懒腰', ART, stretch, original)
+    stretch = export('被窝里伸个懒腰', art, stretch, original)
     original = Image.open(SOURCE / 'brush-r2.png')
     brush = local_overlay(original, Image.open(SOURCE / 'brush-feet.png'), [
         [(293,665),(383,660),(482,664),(511,703),(509,769),(440,784),(296,783)],
     ], 3.2)
-    brush = export('早起先刷牙', ART, turn_toothbrush_head(brush), original)
-    face = export('小毛巾擦擦脸', ART, None, SOURCE / 'face.png')
+    brush = export('早起先刷牙', art, turn_toothbrush_head(brush), original)
+    face = export('小毛巾擦擦脸', art, None, SOURCE / 'face.png')
     original = Image.open(SOURCE / 'comb.png')
-    comb = export('把翘起来的头发梳顺', ART, add_brush_to_comb(original, face), original)
-    zipper = export('拉好拉链，准备出门', ART, None, SOURCE / 'zip.png')
+    comb = export('把翘起来的头发梳顺', art, add_brush_to_comb(original, face), original)
+    zipper = export('拉好拉链，准备出门', art, None, SOURCE / 'zip.png')
     original = Image.open(SOURCE / 'lace.png')
-    lace = export('出门前系好鞋带', ART, remove_lace_badge(original), original)
+    lace = export('出门前系好鞋带', art, remove_lace_badge(original), original)
     sheet = contact_sheet((stretch, brush, face, comb, zipper, lace))
-    sheet.save(SOURCE / '小乐的早晨-六幅姿势校样-02.png')
-    sheet.save(SOURCE / '小乐的早晨-六幅姿势校样-02.webp', quality=90, method=6)
+    sheet.save(output / '小乐的早晨-六幅姿势校样-02.png')
 
 
 if __name__ == '__main__':
-    start()
+    parser = ArgumentParser(description='在指定位置重导早期晨起画稿，仅输出 PNG。')
+    parser.add_argument('--output', type=Path, required=True, help='仓库之外的历史画稿输出目录')
+    output = parser.parse_args().output.resolve()
+    if output.is_relative_to(SOURCE.parents[2]):
+        parser.error('输出目录须位于仓库之外，避免覆盖现行画稿')
+    start(output)
