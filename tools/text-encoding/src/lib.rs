@@ -81,8 +81,27 @@ pub struct Text {
 impl Text {
     /// Use a BOM when present, otherwise use the explicitly configured encoding or UTF-8.
     pub fn read(path: &Path) -> Result<Self> {
+        Self::read_as(path, None)
+    }
+
+    pub fn read_as(path: &Path, declared: Option<Encoding>) -> Result<Self> {
         let bytes = fs::read(path).with_context(|| format!("无法读取 {}", path.display()))?;
-        Self::decode_file(&bytes).with_context(|| format!("无法解码 {}", path.display()))
+        let result = if declared.is_some() {
+            Self::decode(&bytes, declared)
+        } else {
+            Self::decode_file(&bytes)
+        };
+        result.with_context(|| format!("无法解码 {}", path.display()))
+    }
+
+    pub fn read_optional(path: &Path) -> Result<Option<Self>> {
+        match fs::read(path) {
+            Ok(bytes) => Self::decode_file(&bytes)
+                .map(Some)
+                .with_context(|| format!("无法解码 {}", path.display())),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
+            Err(error) => Err(error).with_context(|| format!("无法读取 {}", path.display())),
+        }
     }
 
     pub fn decode_file(bytes: &[u8]) -> Result<Self> {

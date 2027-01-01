@@ -162,8 +162,9 @@ fn read_manifest(path: &Path) -> Result<Vec<Item>> {
         defaults: serde_json::Map<String, Value>,
         tasks: Vec<Value>,
     }
-    let source = fs::read_to_string(path).context("无法读取 UTF-8 批处理清单。")?;
-    let list: TaskList = crate::parse_document(path, &source).context("批处理清单无效。")?;
+    let source = xiaole_text::Text::read(path).context("无法读取批处理清单。")?;
+    let list: TaskList =
+        crate::parse_document(path, &source.content).context("批处理清单无效。")?;
     let items = match list {
         TaskList::List(tasks) => tasks,
         TaskList::Group(Group { defaults, tasks }) => tasks
@@ -193,8 +194,8 @@ fn read_args(args: &[OsString]) -> Result<Vec<Item>> {
 }
 
 fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
-    let text = fs::read_to_string(path).context("无法读取批处理 JSON。")?;
-    serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|error| {
+    let text = xiaole_text::Text::read(path).context("无法读取批处理 JSON。")?;
+    serde_json::from_str(&text.content).map_err(|error| {
         anyhow::anyhow!(
             "批处理 JSON 无效（第 {} 行，第 {} 列）。",
             error.line(),
@@ -204,9 +205,16 @@ fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
 }
 
 fn save_report(path: &Path, rows: &[Row]) -> Result<()> {
+    let mut text = serde_json::to_string_pretty(rows)?;
+    text.push('\n');
+    let bytes = match xiaole_text::Text::read_optional(path)? {
+        Some(previous) => previous
+            .encode(&text)
+            .context("无法保留批处理报告的原编码。")?,
+        None => text.into_bytes(),
+    };
     let mut file = NamedTempFile::new_in(path.parent().context("批处理报告缺少目录。")?)?;
-    serde_json::to_writer_pretty(&mut file, rows)?;
-    writeln!(file)?;
+    file.write_all(&bytes)?;
     file.as_file().sync_all()?;
     file.persist(path).context("无法保存批处理报告。")?;
     Ok(())
@@ -559,11 +567,11 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                     &mut snapshots,
                 )?;
                 let path = std::path::absolute(out.path("png"))?;
-                let path = path.to_string_lossy();
+                let path = path.to_str().context("输出路径须为 Unicode。")?;
                 let key = if cfg!(windows) {
                     path.to_lowercase()
                 } else {
-                    path.into_owned()
+                    path.to_owned()
                 };
                 ensure!(outputs.insert(key), "清单内有重复输出路径。");
                 if let Some(previous) = &row.completed {
@@ -573,7 +581,7 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                         .context("找不到已保存的画稿。")?;
                     ensure!(
                         previous.image == image
-                            && out.completed_key(&request).as_deref()
+                            && out.completed_key(&request)?.as_deref()
                                 == Some(previous.key.as_str()),
                         "已成功任务的请求或成图与上次报告不一致，请检查原始交付。"
                     );
@@ -582,7 +590,7 @@ pub async fn run(options: &Options, cli: &Cli) -> Result<()> {
                 }
                 if cli.execute
                     && !cache.has_pending(&request.cache_key)
-                    && let Some(key) = out.completed_key(&request)
+                    && let Some(key) = out.completed_key(&request)?
                 {
                     row.completed = Some(Completion::read(key, &out)?);
                     row.detail = "同版成图和生成记录齐全，已跳过。".into();

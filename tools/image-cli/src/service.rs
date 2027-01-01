@@ -248,8 +248,8 @@ struct Channel {
 }
 
 pub fn kimi_base(path: &Path) -> Result<Url> {
-    let file = fs::read_to_string(path).context("找不到本机 KimiArena 渠道配置。")?;
-    let config: Channels = serde_json::from_str(file.trim_start_matches('\u{feff}'))
+    let file = xiaole_text::Text::read(path).context("无法读取本机 KimiArena 渠道配置。")?;
+    let config: Channels = serde_json::from_str(&file.content)
         .map_err(|_| anyhow::anyhow!("现有渠道配置无法读取。"))?;
     let mut matches = config
         .channels
@@ -591,7 +591,11 @@ fn redact_sensitive(mut text: String) -> String {
 }
 
 fn parse_api_error(headers: &HeaderMap, body: &[u8]) -> ApiErrorDetail {
-    let parsed = serde_json::from_slice::<Value>(body).ok();
+    let decoded = decode_response_text(headers, body);
+    let parsed = decoded
+        .as_ref()
+        .ok()
+        .and_then(|text| serde_json::from_str::<Value>(text).ok());
     let error = parsed
         .as_ref()
         .and_then(|value| value.get("error"))
@@ -610,11 +614,16 @@ fn parse_api_error(headers: &HeaderMap, body: &[u8]) -> ApiErrorDetail {
         .or_else(|| header_value(headers, "request-id"))
         .or_else(|| request_id_from_message(message.as_deref()));
     let raw = if parsed.is_none() || code.is_none() || message.is_none() {
-        let truncated = body.len() > 8192;
-        let mut text = String::from_utf8_lossy(&body[..body.len().min(8192)]).into_owned();
-        if truncated {
-            text.push_str(" [response truncated at 8192 bytes]");
-        }
+        let text = match decoded {
+            Ok(mut text) => {
+                if text.len() > 8192 {
+                    text.truncate(text.floor_char_boundary(8192));
+                    text.push_str(" [response truncated at 8192 bytes]");
+                }
+                text
+            }
+            Err(error) => format!("无法解码响应正文：{error}"),
+        };
         Some(redact_sensitive(text))
     } else {
         None
@@ -626,6 +635,19 @@ fn parse_api_error(headers: &HeaderMap, body: &[u8]) -> ApiErrorDetail {
         request_id: request_id.map(redact_sensitive),
         raw,
     }
+}
+
+fn decode_response_text(headers: &HeaderMap, body: &[u8]) -> Result<String> {
+    let content_type = header_value(headers, "content-type").unwrap_or_default();
+    let encoding = content_type
+        .split(';')
+        .skip(1)
+        .filter_map(|parameter| parameter.split_once('='))
+        .find(|(name, _)| name.trim().eq_ignore_ascii_case("charset"))
+        .map(|(_, value)| value.trim().trim_matches('"').parse())
+        .transpose()
+        .context("HTTP Content-Type 声明了无法识别的字符集")?;
+    Ok(xiaole_text::Text::decode(body, encoding)?.content)
 }
 
 fn format_api_error(provider: &str, status: StatusCode, detail: &ApiErrorDetail) -> String {
@@ -706,8 +728,6 @@ fn write_codex_session_state(
     archive_error: Option<&str>,
     delete_error: Option<&str>,
 ) -> Result<()> {
-    let original = fs::read_to_string(attempt_path).context("读取本次输出占用记录失败。")?;
-    let reservation = original.lines().next().context("本次输出占用记录为空。")?;
     let state = CodexSessionState {
         owner: "xiaole-image".into(),
         thread_id: thread_id.into(),
@@ -718,10 +738,7 @@ fn write_codex_session_state(
         archive_error: archive_error.map(str::to_owned),
         delete_error: delete_error.map(str::to_owned),
     };
-    let mut updated = format!("{reservation}\n");
-    updated.push_str(&serde_json::to_string(&state)?);
-    updated.push('\n');
-    fs::write(attempt_path, updated).context("写入本次 Codex 会话状态失败。")
+    write_session_state_record(attempt_path, &state).context("写入本次 Codex 会话状态失败。")
 }
 
 pub async fn recover_codex_session(
@@ -729,11 +746,10 @@ pub async fn recover_codex_session(
     attempt_path: &Path,
     expected_key: &str,
 ) -> Result<bool> {
-    let content = match fs::read_to_string(attempt_path) {
-        Ok(content) => content,
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(false),
-        Err(error) => return Err(error.into()),
+    let Some(original) = xiaole_text::Text::read_optional(attempt_path)? else {
+        return Ok(false);
     };
+    let content = &original.content;
     if content.lines().next() != Some(expected_key) {
         return Ok(false);
     }
@@ -800,12 +816,16 @@ pub async fn recover_codex_session(
 }
 
 fn write_session_state_record(path: &Path, state: &CodexSessionState) -> Result<()> {
-    let content = fs::read_to_string(path)?;
-    let reservation = content.lines().next().context("本次输出占用记录为空。")?;
+    let original = xiaole_text::Text::read(path)?;
+    let reservation = original
+        .content
+        .lines()
+        .next()
+        .context("本次输出占用记录为空。")?;
     let mut updated = format!("{reservation}\n");
     updated.push_str(&serde_json::to_string(state)?);
     updated.push('\n');
-    fs::write(path, updated)?;
+    fs::write(path, original.encode(&updated)?)?;
     Ok(())
 }
 
@@ -1444,7 +1464,9 @@ impl Connection<'_> {
             {
                 eprintln!("{provider} 回执确认所选模型及构图复杂度 {requested_complexity}。");
             } else {
-                eprintln!("{provider} 回执未确认所选模型及构图复杂度，无法核实构图复杂度参数是否生效。");
+                eprintln!(
+                    "{provider} 回执未确认所选模型及构图复杂度，无法核实构图复杂度参数是否生效。"
+                );
             }
         }
         let [image] = result.data.as_slice() else {

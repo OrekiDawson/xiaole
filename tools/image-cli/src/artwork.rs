@@ -784,31 +784,40 @@ impl Output {
         self.dir.join(format!("{}.{ext}", self.name))
     }
 
-    pub fn completed_key(&self, job: &Prepared) -> Option<String> {
+    pub fn completed_key(&self, job: &Prepared) -> Result<Option<String>> {
         if self.path("attempt").exists() {
-            return None;
+            return Ok(None);
         }
-        let record: Value = serde_json::from_slice(&fs::read(self.path("json")).ok()?).ok()?;
-        let key = record["cache"]["key"].as_str()?;
-        let version = record["cache"]["template_version"].as_str()?;
-        // 规范更新会改变缓存版本，只有当前请求仍能算出交付时的原键才认可成品。
-        if job.key_for_template(version).ok()? != key {
-            return None;
-        }
-        let image = fs::read(self.path("png")).ok()?;
-        let (width, height) = png_dimensions(&image).ok()?;
-        let output = &record["output"];
-        (output["sha256"].as_str() == Some(sha256(&image).as_str())
-            && output["width"].as_u64() == Some(u64::from(width))
-            && output["height"].as_u64() == Some(u64::from(height))
-            && output["bytes"].as_u64() == Some(image.len() as u64))
-        .then(|| key.to_owned())
+        let Some(text) = xiaole_text::Text::read_optional(&self.path("json"))? else {
+            return Ok(None);
+        };
+        let completion = || {
+            let record: Value = serde_json::from_str(&text.content).ok()?;
+            let key = record["cache"]["key"].as_str()?;
+            let version = record["cache"]["template_version"].as_str()?;
+            // 规范更新会改变缓存版本，只有当前请求仍能算出交付时的原键才认可成品。
+            if job.key_for_template(version).ok()? != key {
+                return None;
+            }
+            let image = fs::read(self.path("png")).ok()?;
+            let (width, height) = png_dimensions(&image).ok()?;
+            let output = &record["output"];
+            (output["sha256"].as_str() == Some(sha256(&image).as_str())
+                && output["width"].as_u64() == Some(u64::from(width))
+                && output["height"].as_u64() == Some(u64::from(height))
+                && output["bytes"].as_u64() == Some(image.len() as u64))
+            .then(|| key.to_owned())
+        };
+        Ok(completion())
     }
 
-    fn is_own_attempt(&self, key: &str) -> bool {
+    fn is_own_attempt(&self, key: &str) -> Result<bool> {
         let path = self.path("attempt");
-        fs::symlink_metadata(&path).is_ok_and(|meta| meta.is_file() && meta.len() < 1024)
-            && fs::read_to_string(path).is_ok_and(|text| text.lines().next() == Some(key))
+        if !fs::symlink_metadata(&path).is_ok_and(|meta| meta.is_file() && meta.len() < 1024) {
+            return Ok(false);
+        }
+        Ok(xiaole_text::Text::read_optional(&path)?
+            .is_some_and(|text| text.content.lines().next() == Some(key)))
     }
 
     pub fn check_unused(&self, resume_key: Option<&str>) -> Result<()> {
@@ -816,14 +825,15 @@ impl Output {
             match fs::symlink_metadata(self.path(ext)) {
                 Err(error) if error.kind() == std::io::ErrorKind::NotFound => (),
                 Err(error) => return Err(error.into()),
-                Ok(meta) if ext != "attempt" && resume_key.is_some() && meta.is_file() => (),
-                Ok(_)
-                    if ext == "attempt"
-                        && resume_key.is_some_and(|key| self.is_own_attempt(key)) =>
-                {
-                    ()
+                Ok(meta) => {
+                    if let Some(key) = resume_key
+                        && meta.is_file()
+                        && (ext != "attempt" || self.is_own_attempt(key)?)
+                    {
+                        continue;
+                    }
+                    bail!("同名图片、记录或待核实请求已存在（{}）。", self.name);
                 }
-                Ok(_) => bail!("同名图片、记录或待核实请求已存在（{}）。", self.name),
             }
         }
         Ok(())
@@ -846,7 +856,11 @@ impl Output {
         self.check_unused(resume_key)?;
         let attempt = self.path("attempt");
         // 在发起请求前原子占用文件名。中断或计量结果不明时保留记录。
-        if !resume_key.is_some_and(|key| self.is_own_attempt(key)) {
+        let resuming = match resume_key {
+            Some(key) => self.is_own_attempt(key)?,
+            None => false,
+        };
+        if !resuming {
             let mut marker = OpenOptions::new()
                 .write(true)
                 .create_new(true)

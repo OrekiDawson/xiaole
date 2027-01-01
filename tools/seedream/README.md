@@ -4,7 +4,7 @@
 
 ## 在独立目录使用
 
-工具采用 MIT 许可证。将对应平台的二进制放入 PATH 后，可在任意目录运行。准备 UTF-8 提示词文件，并按下文配置 Provider 或使用本机默认配置。
+工具采用 MIT 许可证。将对应平台的二进制放入 PATH 后，可在任意目录运行。准备提示词文件（新文本用 UTF-8 无 BOM），并按下文配置 Provider 或使用本机默认配置。
 
 ```sh
 xiaole-image --config providers.json --output 画稿 --execute generate --scope assets --prompt 提示词.txt --name garden
@@ -14,7 +14,7 @@ xiaole-image --config providers.json --template 画风.txt --execute batch 批�
 
 Windows 在 PowerShell `-NoProfile` 中运行 `xiaole-image.exe`，参数相同。单图输入和命令行指定的路径相对当前目录，清单内的提示词、参考图和输出目录相对清单文件。通用模式直接提交任务提示词，可用 `--template` 加一份 UTF-8 前缀。使用 `--repo` 可指定其他目录作为默认输出的路径基准。
 
-将 `--execute` 换为 `--print-prompt` 即可纯本地预览。预览沿用执行时的配置、模板、参考和组合逻辑，只在标准输出中按输入顺序显示提示词，无需 API Key，不访问网络，不创建输出、缓存或执行状态。Provider 和绘本项目配置支持 JSON、YAML、TOML。兼容模型确认支持独立负向提示词时可配置 `negative_prompt: true`，用 `--negative-prompt 路径` 或清单字段 `negative_prompt` 指定 UTF-8 文本。预览分别显示正负向内容，执行时将它们作为独立字段发送。
+将 `--execute` 换为 `--print-prompt` 即可纯本地预览。预览沿用执行时的配置、模板、参考和组合逻辑，只在标准输出中按输入顺序显示提示词，无需 API Key，不访问网络，不创建输出、缓存或执行状态。Provider 和绘本项目配置支持 JSON、YAML、TOML。兼容模型确认支持独立负向提示词时可配置 `negative_prompt: true`，用 `--negative-prompt 路径` 或清单字段 `negative_prompt` 指定文本文件。预览分别显示正负向内容，执行时将它们作为独立字段发送。
 
 小乐项目从 [project.json](../image-cli/project.json) 读取分段提示词模板、版本依据及资产路径。从项目目录运行时自动发现配置，亦可从其他目录用 `--repo` 指定项目基准，用 `--project` 选择配置文件。配置中填写的素材路径相对项目基准。现有的角色、手表、服装和场景参数继续按绘本模式使用。
 
@@ -118,7 +118,7 @@ Rust 的 `edit` 和 `refine` 默认通过既有 KimiArena `/images/edits` 适配
 
 小乐项目在 [constraints.txt](../image-cli/prompts/constraints.txt) 的 `[global]` 段为适用的故事画页提供光源、投影、接触影、材质和倒影等通用要求，局部精修段补充光影衔接及移位残影检查。每图的具体光照以任务正文为准。可选的 `--time-of-day`（清单 `time_of_day`）和 `--background`（清单 `background`）提供时段及背景类别。
 
-通过单图 `--prompt` 或批量任务的 `prompt` 指向各自的 UTF-8 正文。例如「午后阴天，檐外散射光从画面左前方入射，店内暖灯较弱，橱窗只映出可见的树影」。室内外、天气、主光方向、强弱、柔和度、色温和特殊阴影或反射均按需填写。批量清单可在 `defaults` 共用参数，每个任务可按现有合并规则覆盖其字段，包括 `prompt`、`time_of_day` 和 `background`。单图与批量都用 `--print-prompt` 预览实际组合，避免共用条件与本图正文冲突。
+通过单图 `--prompt` 或批量任务的 `prompt` 指向各自的提示词正文。例如「午后阴天，檐外散射光从画面左前方入射，店内暖灯较弱，橱窗只映出可见的树影」。室内外、天气、主光方向、强弱、柔和度、色温和特殊阴影或反射均按需填写。批量清单可在 `defaults` 共用参数，每个任务可按现有合并规则覆盖其字段，包括 `prompt`、`time_of_day` 和 `background`。单图与批量都用 `--print-prompt` 预览实际组合，避免共用条件与本图正文冲突。
 
 模板中的通用反例随主提示词传给现有两种模型。仅在所选模型配置支持独立负向字段时，才通过 `negative_prompt` 写本图特有的反例。修改模板或本图正文后下次调用立即生效，完整提示词和适用模板版本参与缓存识别。沿用正式二进制，无需重新编译。
 
@@ -168,9 +168,15 @@ Rust 的 `edit` 和 `refine` 默认通过既有 KimiArena `/images/edits` 适配
 
 开发方在蜂巢提交候选版本、自检结果及需要复核的事项，按[非阻塞协作规则](../../docs/制作规范.md#蜂巢协作与相互唤醒)处理新请求或继续其他任务。两位 Agent 随实际进展主动唤醒对方。复审通过后，复审方同步最新主线、解决冲突并整合推送。发现实质问题时交开发方修订，复审最终候选。审阅结论随现有任务记录。工具改动采用候选分支交接和主线交付，不创建 PR，不建立常驻 CI。
 
+### 提示词和配置的编码
+
+新文本用 UTF-8 无 BOM，Linux 以 UTF-8 读写。Windows 可直接读取带 BOM 的 UTF-8、UTF-16 LE/BE。无 BOM 的旧提示词用 --prompt-encoding 单独指定，负向提示词对应 --negative-prompt-encoding；批处理字段为 prompt_encoding 和 negative_prompt_encoding。旧配置、模板、批处理清单或目录登记文件可用 XIAOLE_TEXT_ENCODING 指定无 BOM 文件的实际编码。可选 UTF-16LE、UTF-16BE、GBK 或 GB18030，BOM 优先。更新报告和目录登记时保留原编码。文本解码或写回失败会报错。
+
+Git 诊断默认 UTF-8；Windows 可用 XIAOLE_GIT_OUTPUT_ENCODING 指定实际编码。PNG、参考图和 SHA-256 校验沿原始字节。
+
 ### 构建与候选提取
 
-**本地原生工具链与构建。** 台式机 Windows 允许安装 MSYS2 UCRT64、MinGW-w64 GNU 工具链及 Rust/Cargo，使用 `x86_64-pc-windows-gnu`；笔记本 Ubuntu 允许安装 Rust/Cargo 和必要 GNU 构建依赖，使用 `x86_64-unknown-linux-gnu`。两端基于同一源码本地构建、离线测试及原生实跑，独立复审后通过 Git 交付对应平台二进制。不要求安装 MSVC Build Tools，不再将 GitHub Actions 作为日常构建或交付前置；CI 仅按实际需要备用。保留共用工具链，不反复安装清理，不扩大工具开发范围。
+**本地原生构建与交叉预检。** Oreki-Desktop 在 Windows 以 Rust GNU 和 MSYS2 UCRT64 原生构建、测试及部署 Windows PE。Oreki-Laptop 在 Ubuntu 以 Rust GNU 原生构建、测试及部署 Linux ELF。image-cli 须从同一源码分别通过两种原生构建与实跑，再按同版双审正式交付；xiaole-sync 仅在 Windows 原生构建、测试及部署。两端可按需做交叉编译预检，Desktop 可用 Zig 与 cargo-zigbuild 检查 Linux 构建兼容性，Laptop 可用 MinGW-w64 检查 Windows 构建兼容性。交叉产物仅用于本地预检。工具链按需复用，CI 可按实际需要备用。
 
 在仓库根目录运行以下构建命令。Windows 示例采用 MSYS2 默认安装位置，工具链设置仅在当前 PowerShell 会话生效。
 
@@ -194,6 +200,25 @@ cargo +stable-x86_64-unknown-linux-gnu build --locked --release --target x86_64-
 ```
 
 两端可先用 `cargo fetch --locked` 准备锁定依赖，再为构建和测试加上 `--offline`。构建结果默认位于 `tools/image-cli/target/<目标>/release/`，也可用 `CARGO_TARGET_DIR` 指定仓库外的目录。用 `tools/image-cli/tests/verify_release.py` 在本机验证新二进制，可传入现行正式二进制作为第二个参数作兼容性对照。Windows 在移除 MSYS2 路径的普通 CMD 和 PowerShell 中验收并记录 PE 导入的 DLL，Ubuntu 记录 ELF 的 GLIBC 符号版本。完成双审后，将同版二进制提交到对应的 `bin/<目标>/` 目录。旧的 CI 构建模板仅供查阅此前的 MSVC 构建流程。
+
+### 交叉编译预检
+
+Desktop 在已配置 Rust 与 MSYS2 的 PowerShell 7 中，将已安装的 Zig 0.15.2 加入 PATH，使用 cargo-zigbuild 0.25.1 和 Rust 的 Linux GNU 目标。Laptop 使用已验证的 Ubuntu gcc-mingw-w64-x86-64-posix、Rust Windows GNU 目标及 MinGW-w64 的归档工具。
+
+```powershell
+cargo zigbuild --locked --release --target x86_64-unknown-linux-gnu.2.34 --manifest-path tools/image-cli/Cargo.toml
+```
+
+```bash
+export CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=x86_64-w64-mingw32-gcc-posix
+export CC_x86_64_pc_windows_gnu=x86_64-w64-mingw32-gcc-posix
+export AR_x86_64_pc_windows_gnu=x86_64-w64-mingw32-ar
+cargo build --locked --release --target x86_64-pc-windows-gnu --manifest-path tools/image-cli/Cargo.toml
+```
+
+交叉预检按改动范围选做，使用独立的本机暂存目录保存产物。正式程序使用对应系统原生构建并验证的版本。
+
+
 
 
 ### Windows 原生终端验收
