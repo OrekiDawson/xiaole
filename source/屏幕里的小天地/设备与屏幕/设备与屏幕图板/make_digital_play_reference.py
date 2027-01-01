@@ -2,18 +2,23 @@
 """生成小乐数字娱乐基准示意 PNG（非定稿美术）。
 
 运行：python3 make_digital_play_reference.py
-默认使用 NotoSansCJK-Regular.ttc 的简体中文字面（索引 2）；
-缺少中文字体时回退 Pillow 默认字体，图形与尺寸不变，字形会不同。
+说明使用 MiSans Regular，标题使用 MiSans Medium，直接加载已安装的字体文件。
 """
 
 from __future__ import annotations
 
 import math
+import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
-OUT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve()
+sys.path.insert(0, str(ROOT.parents[4]))
+
+from tools.technical_fonts import misans
+
+OUT = ROOT.parents[1]
 
 PAPER = (247, 241, 231)
 PAPER_2 = (251, 247, 239)
@@ -35,35 +40,18 @@ WOOD_DARK = (196, 156, 113)
 SHADOW = (214, 221, 224)
 SOFT_BORDER = (226, 216, 203)
 
-FONT_PATH = "/system/fonts/NotoSansCJK-Regular.ttc"
-FONT_INDEX = 2
-_fonts: dict[int, ImageFont.FreeTypeFont] = {}
-
-
-def font(size: int) -> ImageFont.FreeTypeFont:
-    if size not in _fonts:
-        try:
-            _fonts[size] = ImageFont.truetype(FONT_PATH, size, index=FONT_INDEX)
-        except OSError:
-            _fonts[size] = ImageFont.load_default()
-    return _fonts[size]
-
-
 def text(d: ImageDraw.ImageDraw, xy, s: str, size: int = 22, fill=INK,
-         anchor: str = "la", bold: bool = False):
-    f = font(size)
-    d.text(xy, s, font=f, fill=fill, anchor=anchor,
-           stroke_width=1 if bold else 0, stroke_fill=fill)
+         anchor: str = "la", title: bool = False):
+    d.text(xy, s, font=misans(size, title=title), fill=fill, anchor=anchor)
 
 
 def label_box(d: ImageDraw.ImageDraw, xy, s: str, size: int = 19,
               fill=INK, bg=PAPER_2, anchor: str = "la"):
-    f = font(size)
-    bbox = d.textbbox(xy, s, font=f, anchor=anchor, stroke_width=1)
+    f = misans(size)
+    bbox = d.textbbox(xy, s, font=f, anchor=anchor)
     d.rounded_rectangle([bbox[0] - 6, bbox[1] - 4, bbox[2] + 6, bbox[3] + 4],
                         radius=8, fill=bg)
-    d.text(xy, s, font=f, fill=fill, anchor=anchor, stroke_width=1,
-           stroke_fill=fill)
+    d.text(xy, s, font=f, fill=fill, anchor=anchor)
 
 
 def panel(d: ImageDraw.ImageDraw, box, radius: int = 24):
@@ -392,7 +380,7 @@ def make_device_scale() -> Path:
     W, H = 1800, 1250
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    text(d, (70, 30), "小乐数字娱乐设备尺度示意", size=54, bold=True)
+    text(d, (70, 30), "小乐数字娱乐设备尺度示意", size=54, title=True)
     text(d, (72, 90), "140 cm 角色｜同一尺度（1 cm = 7 px）｜基准示意，非定稿美术、非角色设计",
          size=26, fill=MUTED)
 
@@ -461,7 +449,7 @@ def make_device_scale() -> Path:
     gw, gh = 16 * scale, 10.5 * scale
     gx, gy = 1180, 710
     draw_gamepad(d, gx, gy, gw, gh)
-    text(d, (gx, gy + gh + 8), "无线手柄约 16 × 10 cm", size=18, fill=INK)
+    text(d, (gx, gy + gh + 8), "手柄 16 × 10 cm", size=18, fill=INK)
 
     # 键盘 38 × 13 cm
     kw, kh = 38 * scale, 13 * scale
@@ -485,7 +473,7 @@ def make_device_scale() -> Path:
     stx, sty = 16.5 * scale, 0.9 * scale
     sx, sy = 1000, 780
     draw_stylus(d, sx, sy, stx, sty)
-    text(d, (sx, sy + sty + 16), "触控笔约 16.5 × 0.9 cm", size=18, fill=INK)
+    text(d, (sx, sy + sty + 16), "触控笔 16.5 × 0.9 cm", size=18, fill=INK)
 
     # 比例尺 20 cm
     bar_x, bar_y = 1420, 1110
@@ -498,7 +486,7 @@ def make_device_scale() -> Path:
          "设备为通用化示意，不含品牌标志、具体型号或真实游戏画面；尺寸为公开产品常见范围与绘本示意值，非产品/安全认证。",
          size=20, fill=MUTED)
 
-    out = OUT / "digital-play-scale-reference.png"
+    out = OUT / "数字娱乐设备比例.png"
     img.save(out)
     return out
 
@@ -577,7 +565,7 @@ def make_setup_reference() -> Path:
     W, H = 1800, 1250
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    text(d, (50, 34), "小乐数字娱乐布置尺度示意（侧视）", size=50, bold=True)
+    text(d, (50, 34), "小乐数字娱乐布置尺度示意（侧视）", size=50, title=True)
     text(d, (52, 98), "单位：cm｜基准示意，非最终构图、非定稿美术；人物为简化比例示意",
          size=25, fill=MUTED)
 
@@ -589,7 +577,7 @@ def make_setup_reference() -> Path:
 
     # --- 面板 1：手机 ---
     x0, y0, x1, y1 = boxes[0]
-    text(d, (x0 + 22, y0 + 14), "手机｜竖持休闲小游戏", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "手机｜竖持休闲小游戏", size=28, title=True)
     text(d, (x0 + 22, y0 + 52), "地面坐垫；屏幕距眼约 25～35 cm；双手托住机身",
          size=20, fill=MUTED)
     gy = y1 - 58
@@ -618,7 +606,7 @@ def make_setup_reference() -> Path:
 
     # --- 面板 2：平板支架 ---
     x0, y0, x1, y1 = boxes[1]
-    text(d, (x0 + 22, y0 + 14), "平板｜桌面支架与触控笔", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "平板｜桌面支架与触控笔", size=28, title=True)
     text(d, (x0 + 22, y0 + 52), "现有矮玩桌 55 cm，配 30 cm 矮凳（也可按电脑桌变体重排）",
          size=20, fill=MUTED)
     gy = y1 - 58
@@ -667,7 +655,7 @@ def make_setup_reference() -> Path:
 
     # --- 面板 3：电脑桌椅 ---
     x0, y0, x1, y1 = boxes[2]
-    text(d, (x0 + 22, y0 + 14), "电脑｜140 cm 儿童电脑桌椅", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "电脑｜140 cm 儿童电脑桌椅", size=28, title=True)
     text(d, (x0 + 22, y0 + 52), "建议椅面约 38 cm、桌面约 60～64 cm；双脚落地，屏幕中心接近坐姿眼高",
          size=20, fill=MUTED)
     gy = y1 - 58
@@ -723,7 +711,7 @@ def make_setup_reference() -> Path:
 
     # --- 面板 4：电视主机 ---
     x0, y0, x1, y1 = boxes[3]
-    text(d, (x0 + 22, y0 + 14), "游戏主机｜电视与无线手柄", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "游戏主机｜电视与无线手柄", size=28, title=True)
     text(d, (x0 + 22, y0 + 52), "电视 43～50 英寸；视距约 1.5～2.0 m；可坐软垫或矮凳",
          size=20, fill=MUTED)
     gy = y1 - 58
@@ -761,10 +749,10 @@ def make_setup_reference() -> Path:
     label_box(d, (hip_x + 70, hip_y - 62), "双手握手柄，肘部放松", size=17,
               anchor="lm")
     text(d, (x0 + 22, y1 - 44),
-         "电视画面可见时，角色脸与屏幕同时可读；身体朝电视，3/4 侧身；手柄不遮挡脸和胸章。",
+         "小乐侧身朝向电视，双手握手柄。看清视线、屏幕和坐姿。",
          size=20, fill=INK)
 
-    out = OUT / "digital-play-setup-reference.png"
+    out = OUT / "数字娱乐桌椅与屏幕布置.png"
     img.save(out)
     return out
 
@@ -775,7 +763,7 @@ def make_screen_ui_sheet() -> Path:
     W, H = 1800, 1250
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    text(d, (50, 34), "小乐数字娱乐｜原创屏幕界面方向示意", size=50, bold=True)
+    text(d, (50, 34), "小乐数字娱乐｜原创屏幕界面方向示意", size=50, title=True)
     text(d, (52, 98), "仅作屏幕内容与色彩参考，非最终画风、非可发布素材；不使用真实游戏画面、角色、UI 或品牌",
          size=25, fill=MUTED)
 
@@ -786,7 +774,7 @@ def make_screen_ui_sheet() -> Path:
 
     # 面板 1：手机游戏
     x0, y0, x1, y1 = boxes[0]
-    text(d, (x0 + 22, y0 + 14), "手机｜鲸鱼泡泡（休闲小游戏）", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "手机｜鲸鱼泡泡（休闲小游戏）", size=28, title=True)
     text(d, (x0 + 22, y0 + 54), "竖持双拇指 · 泡泡配对 · 圆润原创图标", size=20, fill=MUTED)
     phone_w, phone_h = 230, 380
     phone_x, phone_y = (x0 + x1 - phone_w) // 2, y0 + 100
@@ -818,14 +806,14 @@ def make_screen_ui_sheet() -> Path:
                fill=TEAL, outline=DEEP_BLUE, line_width=2)
     d.rounded_rectangle([sx0 + sw * 0.50, sy0 + sh * 0.85, sx1 - 22,
                          sy0 + sh * 0.92], radius=12, fill=CORAL)
-    text(d, (sx0 + sw * 0.735, sy0 + sh * 0.885), "再来一局", size=17,
+    text(d, (sx0 + sw * 0.70, sy0 + sh * 0.885), "再来一局", size=17,
          fill=CREAM, anchor="mm")
     text(d, (x0 + 22, y1 - 36), "原创泡泡、鲸尾、星星与心形计分；不照搬真实消除游戏。",
          size=18, fill=MUTED)
 
     # 面板 2：平板画板
     x0, y0, x1, y1 = boxes[1]
-    text(d, (x0 + 22, y0 + 14), "平板｜小鲸鱼画板（触控笔涂鸦）", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "平板｜小鲸鱼画板（触控笔涂鸦）", size=28, title=True)
     text(d, (x0 + 22, y0 + 54), "桌面支架 · 三指握笔 · 小鲸鱼线稿与彩色笔触", size=20, fill=MUTED)
     pw, ph = 560, 380
     px, py = x0 + 135, y0 + 100
@@ -868,7 +856,7 @@ def make_screen_ui_sheet() -> Path:
 
     # 面板 3：电脑积木建造
     x0, y0, x1, y1 = boxes[2]
-    text(d, (x0 + 22, y0 + 14), "电脑｜积木小屋（键鼠建造）", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "电脑｜积木小屋（键鼠建造）", size=28, title=True)
     text(d, (x0 + 22, y0 + 54), "140 cm 儿童电脑桌椅 · 左手键盘右手鼠标 · 木积木与图纸", size=20, fill=MUTED)
     mw, mh = 560, 320
     mx, my = x0 + 130, y0 + 104
@@ -916,7 +904,7 @@ def make_screen_ui_sheet() -> Path:
 
     # 面板 4：主机音乐节奏
     x0, y0, x1, y1 = boxes[3]
-    text(d, (x0 + 22, y0 + 14), "游戏主机｜彩带节拍（音乐节奏）", size=28, bold=True)
+    text(d, (x0 + 22, y0 + 14), "游戏主机｜彩带节拍（音乐节奏）", size=28, title=True)
     text(d, (x0 + 22, y0 + 54), "无线手柄或掌机 · 三条柔和彩带轨道 · 原创节奏音符", size=20, fill=MUTED)
     tw_, th_ = 560, 315
     tx, ty = x0 + 135, y0 + 88
@@ -952,7 +940,7 @@ def make_screen_ui_sheet() -> Path:
          "以上为原创界面概念草图；正式屏幕内容须按 docs/屏幕里的小天地.md 第五节重绘为暖色水粉绘本质感，不得加入真实品牌、真实游戏或真实歌曲。",
          size=18, fill=MUTED)
 
-    out = OUT / "digital-play-screen-ui-sheet.png"
+    out = OUT / "原创游戏界面参考.png"
     img.save(out)
     return out
 
