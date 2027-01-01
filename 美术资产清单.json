@@ -2981,18 +2981,18 @@
     {
       "id": "BASE-BGPROP-BACKGROUND-01",
       "path": "source/小乐家的角落/暖纸与背景参考.webp",
-      "bytes": 511744,
-      "sha256": "cb03c81017c76a1c8ba65f748080f08cb729994bbf3532519495e6ba6f60a947",
-      "status": "场景背景纸面制作基准参考图（暖米白目标；非修订定稿）",
-      "note": "2026-12-25 tjk4xu 交付、主分支 af09ec3 合入；与 ART-STYLE「场景背景与道具材质」配套。合格样本为抱鲸鱼、拍手踏步、开心蹦跳、摇摇车新版；歌本原图为偏白与彩色块偏差示例。目标均值约 #F1E8DC。听雨实看该 1560×1210 RGB WebP，未见拼版破图。参考图不等同实际场景修订图。"
+      "bytes": 1365586,
+      "sha256": "8c8472ed4f085258c3a19e3e7f4b5aab418f47d7ef7d87629954ba2e3da8316b",
+      "status": "暖纸与场景光照制作参考图",
+      "note": "840×2249 RGB WebP。用 MiSans Medium（500）与 Regular（400）排版。素材取自初中与成年正式原画、公园日光和卧室夜景。"
     },
     {
       "id": "BASE-BGPROP-FURNITURE-01",
       "path": "source/小乐家的角落/木色与家具参考.webp",
-      "bytes": 451612,
-      "sha256": "7ad11d41d86ed6a389cb81b767dba9c514d7848b01888559834873a63ec89b46",
-      "status": "道具与家具木材与造型制作基准参考图（非修订定稿）",
-      "note": "2026-12-25 t1iofk/tjk4xu 交付、主分支 af09ec3 合入；与 FURNITURE-STYLE 及 ART-STYLE 配套。含共用木材色板、抱鲸鱼凳子样本、搭积木桌子与椅子样本。听雨实看该 1560×720 RGB WebP，色标与文档一致。实际桌椅修订图另行产生。"
+      "bytes": 662482,
+      "sha256": "8a76448009fd11324cb54a69df4809f7d0262bb17f0b5f5e39b9bee69091d2fd",
+      "status": "通用木家具与木色制作参考图",
+      "note": "840×1832 RGB WebP。用 MiSans Medium（500）与 Regular（400）排版。素材取自玩具角矮桌椅、书桌边高桌椅及分册六色木色参考。"
     },
     {
       "id": "BASE-BGPROP-MEASURE-01",
