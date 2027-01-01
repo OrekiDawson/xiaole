@@ -91,15 +91,15 @@
   "future_note": "C4-C5 mapping is a recorded future proposal, not implemented audio.",
   "files": [
     "rebound-loop.png",
-    "contact-sheet.jpg",
-    "hit-01.jpg",
-    "hit-02.jpg",
-    "hit-03.jpg",
-    "hit-04.jpg",
-    "hit-05.jpg",
-    "hit-06.jpg",
-    "hit-07.jpg",
-    "hit-08.jpg"
+    "contact-sheet.png",
+    "hit-01.png",
+    "hit-02.png",
+    "hit-03.png",
+    "hit-04.png",
+    "hit-05.png",
+    "hit-06.png",
+    "hit-07.png",
+    "hit-08.png"
   ],
   "status": "historical-old-horizontal-01",
   "current_asset": "vertical 02b reference-aligned candidate (main 6e666d2); these old-horizontal layers are historical only"

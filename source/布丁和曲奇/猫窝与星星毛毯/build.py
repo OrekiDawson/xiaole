@@ -12,7 +12,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 DESIGN = REPO
-PHOTO = REPO / "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.jpg"
+PHOTO = REPO / "source/布丁和曲奇/原型照片/pudding-sleeping-20261225.png"
 ART = DESIGN / "布丁和曲奇/布丁在星星毯里打盹.png"
 SIZE = (1120, 740)
 

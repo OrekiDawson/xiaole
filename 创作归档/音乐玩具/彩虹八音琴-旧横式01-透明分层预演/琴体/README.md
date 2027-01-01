@@ -4,8 +4,8 @@
 
 - `eight-note-glockenspiel-body.png`：2496×1664 全画布 RGBA 透明层，放到源图 (0,0) 与音板/琴槌同坐标系。含木质琴体/端板、前侧共鸣口、四只软脚、顶面支撑木梁、8条深色毡垫和原端板螺钉；不含八片金属音板、板钉、双槌、纸面与落地投影。
 - `anchors.json`：来源图、空琴体来源、坐标、透明边界、包含/排除项、层 SHA 与观察到的 8 个毡垫。
-- `preview-paper.jpg` / `preview-dark.jpg`：浅底/深底裁切预览；`preview-*-crop.jpg` 为琴体局部。
-- `registration-with-eight-plates.jpg`：把现有8片音板按原裁切框叠回空琴体后的复叠核对图（背景保留空琴体源图的纸面/阴影，不是透明琴体层本身）。
+- `preview-paper.png` / `preview-dark.png`：浅底/深底裁切预览；`preview-*-crop.jpg` 为琴体局部。
+- `registration-with-eight-plates.png`：把现有8片音板按原裁切框叠回空琴体后的复叠核对图（背景保留空琴体源图的纸面/阴影，不是透明琴体层本身）。
 
 琴体透明层来自当时的 GPT Image 干净空琴体候选（`extract clean empty-body`，main `9ba8c5a`；来源与 SHA 见 anchors.json）；原先的临时本地木纹补绘不要用于正式合层。纸面、柔和阴影与完整空白琴体仍在 `../../彩虹八音琴-旧横式01-空琴体修订.png`，可按需作为背景/投影参考。音板层在 `../音板/`，双槌层在 `../琴槌/`，无声预演在 `../预演/`。
 

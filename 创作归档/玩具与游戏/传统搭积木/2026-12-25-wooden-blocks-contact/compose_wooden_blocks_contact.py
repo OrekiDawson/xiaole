@@ -590,9 +590,9 @@ def main():
     # 审阅图
     preview_after = src_img.copy()
     preview_before = before_img.copy()
-    for name, im in [("wooden-blocks-contact-before-full.webp", preview_before),
-                     ("wooden-blocks-contact-after-full.webp", preview_after)]:
-        im.resize((1184, 888), Image.LANCZOS).save(REVIEW / name, quality=88)
+    for name, im in [("wooden-blocks-contact-before-full.png", preview_before),
+                     ("wooden-blocks-contact-after-full.png", preview_after)]:
+        im.resize((1184, 888), Image.LANCZOS).save(REVIEW / name)
 
     crop = (700, 550, 1380, 1200)
     before_img.crop(crop).save(REVIEW / "wooden-blocks-contact-before-closeup.png")
@@ -604,8 +604,6 @@ def main():
     sheet.paste(before_img.crop(crop), (0, 0))
     sheet.paste(src_img.crop(crop), (0, crop[3] - crop[1] + gap))
     sheet.save(REVIEW / "wooden-blocks-contact-before-after.png")
-    sheet.resize((sheet.width // 2, sheet.height // 2), Image.LANCZOS).save(
-        REVIEW / "wooden-blocks-contact-before-after.webp", quality=88)
 
     # 标注
     ann_after = [
