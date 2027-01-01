@@ -63,14 +63,14 @@ pub struct Text {
 }
 
 impl Text {
-    /// Recognize a BOM or unmarked UTF-8 before using an explicitly configured legacy fallback.
+    /// Use a BOM when present, otherwise use the explicitly configured encoding or UTF-8.
     pub fn read(path: &Path) -> Result<Self> {
         let bytes = fs::read(path).with_context(|| format!("无法读取 {}", path.display()))?;
         Self::decode_file(&bytes).with_context(|| format!("无法解码 {}", path.display()))
     }
 
     pub fn decode_file(bytes: &[u8]) -> Result<Self> {
-        let fallback = if bom_encoding(bytes).is_none() && !is_unmarked_utf8(bytes) {
+        let fallback = if bom_encoding(bytes).is_none() {
             configured_encoding("XIAOLE_TEXT_ENCODING")?
         } else {
             None
@@ -172,10 +172,6 @@ fn bom_encoding(bytes: &[u8]) -> Option<Encoding> {
         .find(|encoding| bytes.starts_with(encoding.bom()))
 }
 
-fn is_unmarked_utf8(bytes: &[u8]) -> bool {
-    !bytes.contains(&0) && std::str::from_utf8(bytes).is_ok()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -189,6 +185,7 @@ mod tests {
             (None, b"\xfe\xff\x5c\x0f\x4e\x50", "小乐"),
             (Some(Encoding::Utf16Be), b"\x5c\x0f\x4e\x50", "小乐"),
             (Some(Encoding::Gbk), b"\xd0\xa1\xc0\xd6", "小乐"),
+            (Some(Encoding::Gbk), b"\xc3\xa9", "茅"),
             (Some(Encoding::Gb18030), b"\x95\x32\x82\x36", "𠀀"),
         ];
         for (declared, original, expected) in cases {
