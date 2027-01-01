@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "WINDUP-FROG-STORY-01",
+      "path": "小乐的玩具箱/铁皮发条青蛙/小青蛙，准备跳啦.png",
+      "bytes": 2059634,
+      "sha256": "d4d4e1c99e1d6b2c905a0b765c997da9934bbc14cead2c51d9938530a99f4148",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "同版双审通过，正文已交付",
+      "note": "玩具房地毯上盘坐给原创铁皮青蛙上发条。轴在近侧后半壳，手与脚爪接触清楚。",
+      "record_file": "source/小乐的玩具箱/铁皮发条青蛙/制作与首审.md"
+    },
+    {
       "id": "CAIYUN-PARK-PLAN-01",
       "path": "source/彩云转转岛/全园/彩云转转岛全园平面.png",
       "bytes": 346775,
@@ -235,13 +248,49 @@
       "note": "图号 1290。湖上同框入画三潭石塔与远岸雷峰塔，复用原故事及同一美术名额。首稿保存在 8867d9be。蜂巢 tyn32w。"
     },
     {
+      "id": "CT18-HONG-KONG-TRAM-STORY",
+      "path": "小乐的旅行本/香港/坐着叮叮车穿过香港.png",
+      "bytes": 2767263,
+      "sha256": "3baeb47c9e72ce871c597a465798c735a69f05da3fdf4987d6a2efab7202e049",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "同版双审通过，正文已交付",
+      "source": "source/小乐的旅行本/香港/坐着叮叮车穿过香港/制作与首审.md",
+      "note": "P1-240。小乐从双层电车上层看湾仔庄士敦道太原街北口。蜂巢 t0e55q。"
+    },
+    {
+      "id": "D13-SPEAKER-SONG-STORY",
+      "path": "屏幕里的小天地/音箱里唱起熟悉的儿歌.png",
+      "bytes": 2533509,
+      "sha256": "c51db6be6f8cfb39895e257f002415b51bb1f06193da7316a40fe0b38c7ae4bb",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "同版双审通过，正文已交付",
+      "source": "source/屏幕里的小天地/音箱里唱起熟悉的儿歌/制作与首审.md",
+      "note": "P1-260。小乐在卧室北窗边听儿歌，双审后由已登记 D11 提取同款音箱。"
+    },
+    {
       "id": "IC01-3F-SINGLE-FLOOR-PLAN",
       "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.svg",
-      "bytes": 48457,
-      "sha256": "0307457704932c8426587c82d1318927d07d72a36717c57ea3d1c3e10f2b45b2",
-      "status": "水粉场景与同版平面联合双审通过",
+      "bytes": 48768,
+      "sha256": "669cce681abd20d9327de5e095485c1679954e3d288ca9fc8c52f574b3592a77",
+      "status": "布局已联合双审，文字排版同版双审通过",
       "source": "source/小乐常去的室内游乐中心/游乐中心的全貌/制作与取景.md",
-      "note": "52 × 32 米无柱单层 SVG。共用服务台、三台双路闸机、闸内换鞋、十二车点位和设备回路按此图。"
+      "note": "52 × 32 米无柱单层 SVG。共用服务台、三台双路闸机、闸内换鞋、十二车点位和设备回路按此图。标题用 MiSans Medium，正文、标注、比例尺与图例用 MiSans Regular。"
+    },
+    {
+      "id": "IC01-3F-SINGLE-FLOOR-PLAN-PNG",
+      "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+      "bytes": 281450,
+      "sha256": "8908b234497f68b8c866705061886182b3bc5f7a6f1abdbc82d1a7136aadab7c",
+      "dimensions": [1520, 1050],
+      "status": "文字排版同版双审通过",
+      "source": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.svg",
+      "note": "单层平面图的同版 PNG。两机在 Chromium 核对 7 处 MiSans Medium 与 121 处 MiSans Regular。"
     },
     {
       "id": "IC01-3F-FIXED-BASELINE",
