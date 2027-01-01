@@ -2335,13 +2335,13 @@
     {
       "id": "STUDY-READING-01",
       "path": "小乐的小书桌/再翻一页绘本.png",
-      "bytes": 4921679,
-      "sha256": "637e31cfd64ce0e65122a3dd926b561b7ebca60591f678057c3d057e6b92a6e9",
-      "status": "同版双审通过，正文采用素面上衣版",
-      "note": "S03。正文复用 a4e84b66 已同版双审的静态原画，1664 × 2496。原画仅左胸徽章处衣料有变化。旧版及书页分层预演按原版本归档。",
-      "generation_record": "创作归档/学习与校园/study-reading-01.json",
+      "bytes": 5045860,
+      "sha256": "225b85e553fa767732fcbf1141d1d1c7d9b17c7a72d81775b75ba5dee5983fde",
+      "status": "正式卧室取景和 W33 居家装修订，待同版独立复审",
+      "note": "S48 下的 S03，1664 × 2496。北窗固定书桌取景，左腕手表，燕麦罗纹居家装及包跟拖鞋。旧静态源和书页试验沿历史版本。",
+      "generation_record": "source/小乐的小书桌/北窗边翻绘本/卧室重绘生成记录.json",
       "source": "创作归档/学习与校园/翻阅绘本·原始回图.png",
-      "verification": "source/小乐的小书桌/翻阅绘本书页分层工程/阅读背景校验.json"
+      "verification": "source/小乐的小书桌/北窗边翻绘本/合成核对.json"
     },
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-01",

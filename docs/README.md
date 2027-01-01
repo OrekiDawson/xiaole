@@ -15,7 +15,7 @@
 ## 从书桌走到玩具地毯
 
 <p align="center">
-  <a href="../小乐的小书桌/再翻一页绘本.png"><img src="../小乐的小书桌/再翻一页绘本.webp" width="320" alt="翻阅绘本"></a>
+  <a href="../小乐的小书桌/再翻一页绘本.png"><img src="../小乐的小书桌/再翻一页绘本.png" width="320" alt="翻阅绘本"></a>
   <a href="../小乐的玩具箱/毛绒玩具/README.md"><img src="../source/毛绒玩具/抱鲸鱼原画与动作/小乐抱毛绒鲸鱼-首页素面.png" width="320" alt="小乐抱着毛绒鲸鱼"></a>
 </p>
 
