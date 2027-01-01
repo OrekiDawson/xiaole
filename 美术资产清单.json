@@ -2346,13 +2346,13 @@
     {
       "id": "STUDY-SCIENCE-MAGNIFIER-01",
       "path": "source/小乐的小书桌/叶脉观察镜片分层工程/放大镜看叶脉-坐姿参考.png",
-      "bytes": 5230771,
-      "sha256": "c0edfcf3e487146c25ba84ef0fec341995aaa3739b7176da08c665c1c3e3f54c",
-      "status": "静态候选，dsh-2独立实看通过（待主笔确认是否使用；保留鲸鱼胸章标注）",
-      "note": "Seedream 5.5 图生图，GPT Image 2 局部精修握柄和镜片。 2026-12-25 dsh-2独立实看：握镜姿势、镜片对叶面、另一手压观察本、双脚落地自然，未见阻断问题；胸口同样有鲸鱼徽章，计入鲸鱼服装出镜比例，适合学习生活辅图。",
+      "bytes": 4995889,
+      "sha256": "83ca808a68f8cb6aa72c5c29cf2f9c8017b37d8122e515a35a9e5bbf2ca723d7",
+      "status": "净色胸口技术参考，同版双审通过",
+      "note": "握镜、压本、双脚落地沿原静态候选。仅精修蓝色胸口旧徽章，镜片预演 620 × 450 区域逐像素一致。",
       "generation_record": "创作归档/学习与校园/study-science-optics-edit-01.json",
       "source": "创作归档/学习与校园/叶脉观察·原始回图.png",
-      "verification": "source/小乐的小书桌/叶脉观察镜片分层工程/镜片局部校验.json"
+      "verification": "source/小乐的小书桌/叶脉观察镜片分层工程/exports/verification.json"
     },
     {
       "id": "CH-PROP-ARK-55-01",
