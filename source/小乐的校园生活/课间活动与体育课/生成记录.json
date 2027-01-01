@@ -1,0 +1,92 @@
+[
+  {
+    "原稿": "s18-recess-01.png",
+    "模型": "doubao-seedream-5-5-261028",
+    "提示词": "s18-recess.txt",
+    "生成时间": "2026-12-27T04:14:11.944165900+00:00",
+    "宽度": 2368,
+    "高度": 1776,
+    "SHA-256": "62dbba0102b7a90ac45d4e0b49aafd72ee6e2a25268a2dd36449a97f85a3ad57",
+    "参考": [
+      {
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "repo_path": "source/认识小乐/小乐全身正式原画.png",
+        "role": "identity",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "repo_path": "source/认识小乐/固定同学01/固定同学01-参考-02.png",
+        "role": "cast",
+        "sha256": "8aa25bcc401e8bffc144dcf67d5f0fc0180ce13c25a4dadc2eec02ee63847eae"
+      },
+      {
+        "repo_path": "source/小乐的衣柜/校园校服/春秋校服正视-02.png",
+        "role": "wardrobe",
+        "sha256": "12e78e58bbc50cc8a3443756ae31f814f936ace13ebd83bf72c8734f159f3142"
+      }
+    ]
+  },
+  {
+    "原稿": "s18-recess-02.png",
+    "模型": "gpt-image-2",
+    "提示词": "s18-recess-edit.txt",
+    "生成时间": "2026-12-27T04:16:27.516752400+00:00",
+    "宽度": 1449,
+    "高度": 1086,
+    "SHA-256": "b8107b0eb0faf1fafabf61064b32d0c8f80c6bbcb296870195db7d36e6b4b70e",
+    "参考": [
+      {
+        "role": "edit",
+        "sha256": "62dbba0102b7a90ac45d4e0b49aafd72ee6e2a25268a2dd36449a97f85a3ad57",
+        "source": "s18-recess-01.png"
+      },
+      {
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "repo_path": "source/认识小乐/小乐全身正式原画.png",
+        "role": "identity",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "repo_path": "source/小乐的衣柜/校园校服/春秋校服正视-02.png",
+        "role": "wardrobe",
+        "sha256": "12e78e58bbc50cc8a3443756ae31f814f936ace13ebd83bf72c8734f159f3142"
+      }
+    ]
+  },
+  {
+    "原稿": "../../../小乐的校园生活/跳绳飞过脚尖.png",
+    "模型": "doubao-seedream-5-5-261028",
+    "提示词": "s18-pe.txt",
+    "生成时间": "2026-12-27T04:14:14.874749400+00:00",
+    "宽度": 2368,
+    "高度": 1776,
+    "SHA-256": "8617e621feaf3215fb2f755bb7ad348b4232add37c504fa865b3a0889cfb5ecf",
+    "参考": [
+      {
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "repo_path": "source/认识小乐/小乐全身正式原画.png",
+        "role": "identity",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "repo_path": "source/认识小乐/固定同学01/固定同学01-参考-02.png",
+        "role": "cast",
+        "sha256": "8aa25bcc401e8bffc144dcf67d5f0fc0180ce13c25a4dadc2eec02ee63847eae"
+      },
+      {
+        "role": "pose",
+        "sha256": "89ea2011cfc9a8042751a53e4d9a108091c5653dd61b79716a0fb4729f530edc",
+        "repo_path": "source/表情与动作/开心蹦跳-腾空定帧.webp"
+      },
+      {
+        "asset_id": "WARDROBE-SPORT-CLASSIC-01",
+        "repo_path": "source/小乐的衣柜/校园校服/经典蓝白运动装-01.png",
+        "role": "wardrobe",
+        "sha256": "7954a769eac5c1d01f2637856c319d4c23c700dde9beaaac32964c84c834f467"
+      }
+    ]
+  }
+]

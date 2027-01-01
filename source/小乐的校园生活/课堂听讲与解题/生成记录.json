@@ -1,0 +1,142 @@
+[
+  {
+    "原稿": "s17-listen.png",
+    "模型": "doubao-seedream-5-5-261028",
+    "提示词": "s17-listen.txt",
+    "生成时间": "2026-12-27T03:21:34.069241500+00:00",
+    "宽度": 2496,
+    "高度": 1664,
+    "SHA-256": "b874c3fa8591bd6b76c93d160e6a94812bfe677070b99245d106aa50211aade1",
+    "参考": [
+      {
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "repo_path": "source/认识小乐/小乐全身正式原画.png",
+        "role": "identity",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "repo_path": "source/小乐的衣柜/校园校服/夏季校服正视-02.png",
+        "role": "wardrobe",
+        "sha256": "2c316b075f26ef0563295b079905b8ae7a34c753840e51a79f5750ad7c830702"
+      },
+      {
+        "repo_path": "小乐的校园生活/想起古诗的下一句.png",
+        "role": "pose",
+        "sha256": "d53ce755d57b4653bc296427890d34f7a55c87c19f780da4fba7845437ded303"
+      }
+    ]
+  },
+  {
+    "原稿": "s17-raise.png",
+    "模型": "gpt-image-2",
+    "提示词": "s17-raise.txt",
+    "生成时间": "2026-12-27T03:24:09.587977200+00:00",
+    "宽度": 1536,
+    "高度": 1024,
+    "SHA-256": "21daa0fa3ae796497c86cc53b97c23c6db68156fbb10fd2d3b4fde0643836af1",
+    "参考": [
+      {
+        "role": "edit",
+        "sha256": "b874c3fa8591bd6b76c93d160e6a94812bfe677070b99245d106aa50211aade1",
+        "source": "s17-listen.png"
+      },
+      {
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "repo_path": "source/认识小乐/小乐全身正式原画.png",
+        "role": "identity",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "repo_path": "source/小乐的衣柜/校园校服/夏季校服正视-02.png",
+        "role": "wardrobe",
+        "sha256": "2c316b075f26ef0563295b079905b8ae7a34c753840e51a79f5750ad7c830702"
+      }
+    ]
+  },
+  {
+    "原稿": "s17-board.png",
+    "模型": "doubao-seedream-5-5-261028",
+    "提示词": "s17-board.txt",
+    "生成时间": "2026-12-27T03:23:28.513584400+00:00",
+    "宽度": 2496,
+    "高度": 1664,
+    "SHA-256": "fc90c0de92d2a59e81612dc7f2739c5b529585030e330ab3e2b1b97044be8b86",
+    "参考": [
+      {
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "repo_path": "source/认识小乐/小乐全身正式原画.png",
+        "role": "identity",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "repo_path": "source/小乐的衣柜/校园校服/夏季校服正视-02.png",
+        "role": "wardrobe",
+        "sha256": "2c316b075f26ef0563295b079905b8ae7a34c753840e51a79f5750ad7c830702"
+      },
+      {
+        "role": "pose",
+        "sha256": "b874c3fa8591bd6b76c93d160e6a94812bfe677070b99245d106aa50211aade1",
+        "source": "s17-listen.png"
+      }
+    ]
+  },
+  {
+    "原稿": "s17-board02.png",
+    "模型": "gpt-image-2",
+    "提示词": "s17-board02.txt",
+    "生成时间": "2026-12-27T03:26:05.924284100+00:00",
+    "宽度": 1536,
+    "高度": 1024,
+    "SHA-256": "8ef75fbce1dfe18a4fbb5ace44d2321af886cd22f3b50d1b1d584300745f7a76",
+    "参考": [
+      {
+        "role": "edit",
+        "sha256": "fc90c0de92d2a59e81612dc7f2739c5b529585030e330ab3e2b1b97044be8b86",
+        "source": "s17-board.png"
+      },
+      {
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "repo_path": "source/认识小乐/小乐全身正式原画.png",
+        "role": "identity",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "repo_path": "source/小乐的衣柜/校园校服/夏季校服正视-02.png",
+        "role": "wardrobe",
+        "sha256": "2c316b075f26ef0563295b079905b8ae7a34c753840e51a79f5750ad7c830702"
+      }
+    ]
+  },
+  {
+    "原稿": "s17-board03.png",
+    "模型": "gpt-image-2",
+    "提示词": "s17-board03.txt",
+    "生成时间": "2026-12-27T03:40:42.688851500+00:00",
+    "宽度": 1536,
+    "高度": 1024,
+    "SHA-256": "49b20b06b0c2e98e6459bc5c71f8fae93703e43bf16308ac1b10f4429fa4321e",
+    "参考": [
+      {
+        "role": "edit",
+        "sha256": "8ef75fbce1dfe18a4fbb5ace44d2321af886cd22f3b50d1b1d584300745f7a76",
+        "source": "s17-board02.png"
+      },
+      {
+        "asset_id": "CH-PROP-ARK-55-01",
+        "baseline_id": "HEAD-ARK55-01",
+        "repo_path": "source/认识小乐/小乐全身正式原画.png",
+        "role": "identity",
+        "sha256": "1c9c83eef06ef14d4778a8e1a569cda77b7f15465be7ba46ea50dc51e97fbeeb"
+      },
+      {
+        "repo_path": "source/小乐的衣柜/校园校服/夏季校服正视-02.png",
+        "role": "wardrobe",
+        "sha256": "2c316b075f26ef0563295b079905b8ae7a34c753840e51a79f5750ad7c830702"
+      }
+    ]
+  }
+]
