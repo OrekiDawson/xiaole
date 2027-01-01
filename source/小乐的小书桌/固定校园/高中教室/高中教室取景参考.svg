@@ -1,13 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1450" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="678" height="2840" viewBox="0 0 678 2840" role="img" aria-labelledby="title desc">
 <title id="title">高中教室取景参考</title>
 <desc id="desc">来自同一三十五座平面。上排从后往前和从前往后，中排分别从南墙看北窗、从北窗看南墙；下排为晚自习与顶灯位置示意。</desc>
-<style>text{font-family:MiSans,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#384a46}</style>
-<rect width="1320" height="1450" fill="#faf5eb"/>
-<text x="32" y="50" font-size="31">高中教室取景参考</text>
-<text x="32" y="80" font-size="15">五排七列 · 南侧前后双门 · 日间北窗采光</text>
-<g transform="translate(32 127)">
-<text x="0" y="0" font-size="20">后排向讲台</text>
-<text x="0" y="407" font-size="15">前门位于画面右侧的南墙，讲桌靠左侧北窗。</text>
+<style>
+  @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"); font-weight: 400; }
+  @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"); font-weight: 500; }
+  text { font-family: "MiSans Diagram"; font-weight: 400; }
+  text { fill: #384a46; }
+  .heading { font-weight: 500; }
+</style>
+<rect width="678" height="2840" fill="#faf5eb"/>
+<text x="32" y="50" class="heading" font-size="36">高中教室取景参考</text>
+<text x="32" y="86" font-size="19">五排七列 · 南侧前后双门 · 日间北窗采光</text>
+<g transform="translate(32 144)">
+<text x="0" y="0" class="heading" font-size="27">后排向讲台</text>
+<text x="0" y="414" font-size="22">前门位于画面右侧的南墙，讲桌靠左侧北窗。</text>
 <svg x="0" y="14" width="610" height="372" viewBox="0 0 610 372" overflow="hidden">
 <polygon points="176.34,220.13 453.05,226.78 5002.50,2309.00 -6121.61,2309.00 -4175.16,1378.52" fill="#dcd1b8" stroke="none" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="176.34,130.75 453.05,123.93 5002.50,-2011.00 -6121.61,-2011.00 -4175.16,-1056.96" fill="#f3eee2" stroke="none" stroke-width="0.8" stroke-linejoin="round"/>
@@ -1568,9 +1574,9 @@
 </svg>
 <rect x="0" y="14" width="610" height="372" fill="none" stroke="#a19783"/>
 </g>
-<g transform="translate(678 127)">
-<text x="0" y="0" font-size="20">讲台向后排</text>
-<text x="0" y="407" font-size="15">后门靠左侧外廊。储物柜和板报位于西墙。</text>
+<g transform="translate(32 596)">
+<text x="0" y="0" class="heading" font-size="27">讲台向后排</text>
+<text x="0" y="414" font-size="22">后门靠左侧外廊。储物柜和板报位于西墙。</text>
 <svg x="0" y="14" width="610" height="372" viewBox="0 0 610 372" overflow="hidden">
 <polygon points="5168.79,2430.50 -7484.36,2430.50 172.85,223.83 455.63,230.52" fill="#dcd1b8" stroke="none" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="5168.79,-1889.50 -7484.36,-1889.50 172.85,132.18 455.63,126.05" fill="#f3eee2" stroke="none" stroke-width="0.8" stroke-linejoin="round"/>
@@ -3122,9 +3128,9 @@
 </svg>
 <rect x="0" y="14" width="610" height="372" fill="none" stroke="#a19783"/>
 </g>
-<g transform="translate(32 573)">
-<text x="0" y="0" font-size="20">南侧向北窗</text>
-<text x="0" y="407" font-size="15">三组窗各三扇，窗帘收起。日光从北侧进入。</text>
+<g transform="translate(32 1048)">
+<text x="0" y="0" class="heading" font-size="27">南侧向北窗</text>
+<text x="0" y="414" font-size="22">三组窗各三扇，窗帘收起。日光从北侧进入。</text>
 <svg x="0" y="14" width="610" height="372" viewBox="0 0 610 372" overflow="hidden">
 <polygon points="419.13,219.44 3655.12,1124.24 5563.20,2268.50 -5089.50,2268.50 133.48,226.93" fill="#dcd1b8" stroke="none" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="419.13,129.76 3655.12,-833.42 5563.20,-2051.50 -5089.50,-2051.50 133.48,121.78" fill="#f3eee2" stroke="none" stroke-width="0.8" stroke-linejoin="round"/>
@@ -4698,9 +4704,9 @@
 </svg>
 <rect x="0" y="14" width="610" height="372" fill="none" stroke="#a19783"/>
 </g>
-<g transform="translate(678 573)">
-<text x="0" y="0" font-size="20">北窗向南侧外廊</text>
-<text x="0" y="407" font-size="15">两扇门均在南墙。前门在左，后门在右。</text>
+<g transform="translate(32 1500)">
+<text x="0" y="0" class="heading" font-size="27">北窗向南侧外廊</text>
+<text x="0" y="414" font-size="22">两扇门均在南墙。前门在左，后门在右。</text>
 <svg x="0" y="14" width="610" height="372" viewBox="0 0 610 372" overflow="hidden">
 <polygon points="-6067.00,2268.50 161.97,222.97 446.82,222.97 6623.00,2268.50" fill="#dcd1b8" stroke="none" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="-6067.00,-2051.50 161.97,126.00 446.82,126.00 6623.00,-2051.50" fill="#f3eee2" stroke="none" stroke-width="0.8" stroke-linejoin="round"/>
@@ -6263,9 +6269,9 @@
 </svg>
 <rect x="0" y="14" width="610" height="372" fill="none" stroke="#a19783"/>
 </g>
-<g transform="translate(32 1019)">
-<text x="0" y="0" font-size="20">晚自习</text>
-<text x="0" y="407" font-size="15">沿用左上机位。顶灯照亮桌面，板灯照亮黑板。</text>
+<g transform="translate(32 1952)">
+<text x="0" y="0" class="heading" font-size="27">晚自习</text>
+<text x="0" y="414" font-size="22">沿用首幅机位。顶灯照亮桌面，板灯照亮黑板。</text>
 <svg x="0" y="14" width="610" height="372" viewBox="0 0 610 372" overflow="hidden">
 <polygon points="176.34,220.13 453.05,226.78 5002.50,2309.00 -6121.61,2309.00 -4175.16,1378.52" fill="#b7afa1" stroke="none" stroke-width="0.8" stroke-linejoin="round"/>
 <polygon points="176.34,130.75 453.05,123.93 5002.50,-2011.00 -6121.61,-2011.00 -4175.16,-1056.96" fill="#c4c1b9" stroke="none" stroke-width="0.8" stroke-linejoin="round"/>
@@ -7826,7 +7832,7 @@
 </svg>
 <rect x="0" y="14" width="610" height="372" fill="none" stroke="#a19783"/>
 </g>
-<g transform="translate(678 1019)"><text x="0" y="0" font-size="20">顶灯与黑板灯</text>
+<g transform="translate(32 2404)"><text x="0" y="0" class="heading" font-size="27">顶灯与黑板灯</text>
 <rect y="14" width="610" height="372" fill="#f8f3e8" stroke="#a19783"/>
 <rect x="175" y="54" width="288.3" height="291.4" fill="#fffdf6" stroke="#847d6c"/>
 <path d="M243.2 55h151.9" stroke="#41655a" stroke-width="5"/>
@@ -7846,6 +7852,6 @@
 <rect x="219.95" y="264.02" width="17.05" height="3.1" rx="1.2" fill="#f4e8c2" stroke="#9b804a"/>
 <rect x="310.62" y="264.02" width="17.05" height="3.1" rx="1.2" fill="#f4e8c2" stroke="#9b804a"/>
 <rect x="401.30" y="264.02" width="17.05" height="3.1" rx="1.2" fill="#f4e8c2" stroke="#9b804a"/>
-<text x="315" y="42" font-size="14">东</text><text x="149" y="198" font-size="14">北</text><text x="474" y="198" font-size="14">南</text><text x="315" y="365" font-size="14">西</text>
-<text x="0" y="407" font-size="15">同一平面上的九盏顶灯和两盏黑板灯。</text></g>
+<text x="315" y="42" font-size="21">东</text><text x="149" y="198" font-size="21">北</text><text x="474" y="198" font-size="21">南</text><text x="315" y="365" font-size="21">西</text>
+<text x="0" y="414" font-size="22">同一平面上的九盏顶灯和两盏黑板灯。</text></g>
 </svg>

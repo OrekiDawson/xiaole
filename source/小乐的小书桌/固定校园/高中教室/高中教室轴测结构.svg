@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 965" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="965" viewBox="0 0 1260 965" role="img" aria-labelledby="title desc">
 <title id="title">高中教室轴测结构</title>
 <desc id="desc">从西南高处向东侧讲台看。五排七列独立桌椅；南墙与西墙局部剖开。两扇门都在同一南侧外廊墙面，东侧教学墙连续。</desc>
+<style>
+  @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Regular"); font-weight: 400; }
+  @font-face { font-family: "MiSans Diagram"; src: local("MiSans-Medium"); font-weight: 500; }
+  text { font-family: "MiSans Diagram"; font-weight: 400; }
+</style>
 <rect width="1260" height="965" fill="#faf5e9"/>
 <polygon points="1126.0,555.9 712.4,913.1 712.4,901.2 1126.0,544.0" fill="#8e8b79" stroke="#69635a" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="61.4,634.1 712.4,913.1 712.4,901.2 61.4,622.2" fill="#a4947a" stroke="#69635a" stroke-width="1" stroke-linejoin="round"/>
@@ -1563,7 +1568,7 @@
 <polygon points="1109.4,404.7 1118.4,408.5 1067.8,452.2 1058.8,448.4" fill="#e2d5bb" stroke="#69635a" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="1103.6,554.0 1119.0,560.6 1075.0,598.6 1059.6,592.0" fill="#dfc99d" stroke="#867356" stroke-width="1.3" stroke-linejoin="round"/>
 <polyline points="1130.6,593.5 1155.1,604.0" fill="none" stroke="#746950" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="1168.2" y="610.8" font-family="MiSans, Noto Sans CJK SC, sans-serif" font-size="17" fill="#514c3e">前门</text>
+<text x="1168.2" y="610.8" font-size="31" fill="#403b31" stroke="#faf5eb" stroke-width="5" paint-order="stroke">前门</text>
 </g>
 <g id="south-rear-door" aria-label="南侧后门">
 <polygon points="774.6,853.2 771.3,856.1 771.3,716.2 774.6,713.3" fill="#bbae92" stroke="#69635a" stroke-width="1" stroke-linejoin="round"/>
@@ -1577,6 +1582,6 @@
 <polygon points="765.7,701.6 774.6,705.4 724.0,749.1 715.1,745.3" fill="#e2d5bb" stroke="#69635a" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="759.9,850.9 775.3,857.5 731.3,895.5 715.9,888.9" fill="#dfc99d" stroke="#867356" stroke-width="1.3" stroke-linejoin="round"/>
 <polyline points="786.9,890.4 811.4,900.9" fill="none" stroke="#746950" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="824.5" y="907.6" font-family="MiSans, Noto Sans CJK SC, sans-serif" font-size="17" fill="#514c3e">后门</text>
+<text x="824.5" y="907.6" font-size="31" fill="#403b31" stroke="#faf5eb" stroke-width="5" paint-order="stroke">后门</text>
 </g>
 </svg>
