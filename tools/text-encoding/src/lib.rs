@@ -153,6 +153,10 @@ impl Text {
         })
     }
 
+    pub fn encoding(&self) -> Encoding {
+        self.encoding
+    }
+
     /// Encode replacement text with the original byte encoding and BOM policy.
     pub fn encode(&self, content: &str) -> Result<Vec<u8>> {
         let mut bytes = if self.bom {

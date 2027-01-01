@@ -15,6 +15,7 @@ use std::{
 use xiaole_text::{Encoding, Text};
 
 const SOURCE: &str = "https://github.com/OrekiDawson/xiaole.git";
+const UTF8_STATE_PREFIX: &[u8] = br#"{"text_encoding":"utf-8","#;
 
 #[derive(Deserialize, Serialize)]
 struct SyncedFile {
@@ -25,6 +26,8 @@ struct SyncedFile {
 
 #[derive(Deserialize, Serialize)]
 struct State {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    text_encoding: Option<String>,
     destination: PathBuf,
     commit: String,
     files: BTreeMap<String, SyncedFile>,
@@ -193,11 +196,13 @@ fn materialize(repository: &Path, files: &BTreeMap<&String, &String>, stage: &Pa
     }
     if missing_count > 0 {
         missing.rewind()?;
-        let result = git::fetch(repository)
+        // The exact blob wants do not need a commit walk in a partial clone.
+        let result = git::fetch_blobs(repository)
             .args([
                 "--quiet",
                 "--no-tags",
                 "--no-write-fetch-head",
+                "--no-recurse-submodules",
                 "--filter=blob:none",
                 "origin",
                 "--stdin",
@@ -343,11 +348,11 @@ fn outside_worktree(path: &Path) -> Result<PathBuf> {
             "同步路径不能位于 Git 工作树或仓库内：{}",
             path.display()
         );
-    } else {
-        let summary = git::stderr_summary(&git.stderr)?;
-        ensure!(
-            summary.starts_with("fatal: not a git repository"),
-            "无法确认同步路径位于 Git 仓库之外：{summary}"
+    } else if !git.stderr.starts_with(b"fatal: not a git repository") {
+        let diagnostic = std::str::from_utf8(&git.stderr).context("Git 的 C 诊断无法解码")?;
+        anyhow::bail!(
+            "无法确认同步路径位于 Git 仓库之外：{}",
+            diagnostic.trim_end()
         );
     }
     Ok(root.join(path.strip_prefix(ancestor)?))
@@ -664,10 +669,14 @@ fn reconcile(
 ) -> Result<Counts> {
     let manifest = state_dir.join("state.json");
     let previous_text = match fs::read(&manifest) {
-        Ok(bytes) => Some(
-            Text::decode_file(&bytes)
-                .with_context(|| format!("无法解码同步状态 {}", manifest.display()))?,
-        ),
+        Ok(bytes) => {
+            let text = if bytes.starts_with(UTF8_STATE_PREFIX) {
+                Text::decode(&bytes, Some(Encoding::Utf8))
+            } else {
+                Text::decode_file(&bytes)
+            };
+            Some(text.with_context(|| format!("无法解码同步状态 {}", manifest.display()))?)
+        }
         Err(error) if error.kind() == io::ErrorKind::NotFound => None,
         Err(error) => return Err(error.into()),
     };
@@ -677,6 +686,10 @@ fn reconcile(
         .filter(|state| state.destination == destination);
     let actual = inventory(destination)?;
     let mut next = State {
+        text_encoding: previous_text
+            .as_ref()
+            .is_none_or(|text| text.encoding() == Encoding::Utf8)
+            .then(|| "utf-8".to_owned()),
         destination: destination.to_owned(),
         commit: commit.to_owned(),
         files: BTreeMap::new(),
@@ -902,6 +915,7 @@ mod tests {
                 deleted: 3
             }
         );
+        assert!(fs::read(state.join("state.json"))?.starts_with(UTF8_STATE_PREFIX));
         assert_eq!(sync()?, Counts::default());
         let original = fs::metadata(mirror.join("README.md"))?.modified()?;
         fs::write(mirror.join("README.md"), b"broken")?;

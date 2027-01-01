@@ -12,13 +12,30 @@ pub(crate) fn process(directory: &Path) -> Command {
     command
 }
 
-pub(crate) fn fetch(directory: &Path) -> Command {
+fn fetch_process(directory: &Path) -> Command {
     let mut command = process(directory);
     command.env_remove("NO_PROXY").args([
         "-c",
         &format!("http.proxy={GITHUB_PROXY}"),
         "-c",
         &format!("remote.origin.proxy={GITHUB_PROXY}"),
+    ]);
+    command
+}
+
+pub(crate) fn fetch(directory: &Path) -> Command {
+    let mut command = fetch_process(directory);
+    command.arg("fetch");
+    command
+}
+
+pub(crate) fn fetch_blobs(directory: &Path) -> Command {
+    let mut command = fetch_process(directory);
+    command.args([
+        "-c",
+        "fetch.negotiationAlgorithm=noop",
+        "-c",
+        "fetch.writeCommitGraph=false",
         "fetch",
     ]);
     command
