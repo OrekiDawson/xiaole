@@ -2,18 +2,23 @@
 """生成小乐学习与校园生活基准示意图（非定稿美术）。
 
 运行：python3 make_learning_life_reference.py
-默认使用 NotoSansCJK-Regular.ttc 的简体中文字面（索引 2）；
-缺少中文字体时回退 Pillow 默认字体，图形与尺寸不变，字形会不同。
+说明使用 MiSans Regular，标题使用 MiSans Medium，直接加载已安装的字体文件。
 """
 
 from __future__ import annotations
 
 import math
+import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
-OUT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve()
+sys.path.insert(0, str(ROOT.parents[3]))
+
+from tools.technical_fonts import misans
+
+OUT = ROOT.parent
 
 PAPER = (247, 241, 231)
 PAPER_2 = (251, 247, 239)
@@ -33,32 +38,16 @@ CHILD = (176, 194, 207)
 CHILD_LINE = (96, 118, 136)
 SOFT_BORDER = (226, 216, 203)
 
-FONT_PATH = "/system/fonts/NotoSansCJK-Regular.ttc"
-FONT_INDEX = 2
-_fonts: dict[int, ImageFont.FreeTypeFont] = {}
-
-
-def font(size: int) -> ImageFont.FreeTypeFont:
-    if size not in _fonts:
-        try:
-            _fonts[size] = ImageFont.truetype(FONT_PATH, size, index=FONT_INDEX)
-        except OSError:
-            _fonts[size] = ImageFont.load_default()
-    return _fonts[size]
-
-
-def text(d, xy, s, size=22, fill=INK, anchor="la", bold=False):
-    f = font(size)
-    d.text(xy, s, font=f, fill=fill, anchor=anchor,
-           stroke_width=1 if bold else 0, stroke_fill=fill)
+def text(d, xy, s, size=22, fill=INK, anchor="la", title=False):
+    d.text(xy, s, font=misans(size, title=title), fill=fill, anchor=anchor)
 
 
 def label_box(d, xy, s, size=18, fill=INK, bg=PAPER_2, anchor="la"):
-    f = font(size)
-    bbox = d.textbbox(xy, s, font=f, anchor=anchor, stroke_width=1)
+    f = misans(size)
+    bbox = d.textbbox(xy, s, font=f, anchor=anchor)
     d.rounded_rectangle([bbox[0] - 6, bbox[1] - 4, bbox[2] + 6, bbox[3] + 4],
                         radius=8, fill=bg)
-    d.text(xy, s, font=f, fill=fill, anchor=anchor, stroke_width=1, stroke_fill=fill)
+    d.text(xy, s, font=f, fill=fill, anchor=anchor)
 
 
 def panel(d, box, radius=22):
@@ -374,25 +363,25 @@ def make_reference() -> Path:
     W, H = 1800, 1250
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    text(d, (50, 28), "小乐学习与校园生活基准示意", size=50, bold=True)
+    text(d, (50, 28), "小乐学习与校园生活基准示意", size=50, title=True)
     text(d, (52, 92),
-         "约11岁小学生｜140 cm 角色｜基准示意，非定稿美术、非教材或课程标准；不固定学校、年级、教材版本",
+         "11 岁小学生｜早期坐姿比例示意｜不标注学校、年级或教材版本",
          size=24, fill=MUTED)
 
     # ---------- 左：家庭学习角侧视 ----------
     x0, y0, x1, y1 = 40, 140, 840, 1210
     panel(d, (x0, y0, x1, y1))
-    text(d, (x0 + 22, y0 + 14), "家庭学习角｜桌椅与坐姿（侧视）", size=27, bold=True)
+    text(d, (x0 + 22, y0 + 14), "家庭学习角｜桌椅与坐姿（侧视）", size=27, title=True)
     text(d, (x0 + 22, y0 + 52), "人物为比例示意；椅面 38、桌面 60～64、双脚落地；学习用品原创或授权",
          size=19, fill=MUTED)
     d.rounded_rectangle([x0 + 30, 250, x1 - 30, 600], radius=18,
                         fill=CREAM, outline=SOFT_BORDER, width=2)
-    text(d, (x0 + 50, 268), "本页要点", size=24, bold=True)
+    text(d, (x0 + 50, 268), "本页要点", size=24, title=True)
     notes = [
         "桌椅：桌面 60～64 cm、椅面 38 cm、桌下净空 50～55 cm（电脑/学习桌变体）",
         "坐姿：双脚落地、膝部不顶桌板、眼距纸面约 30～35 cm；不趴桌、不耸肩",
         "台灯：放在非握笔手一侧，灯头距桌面约 30～40 cm，暖白柔和光，避免直射眼睛",
-        "教材/屏幕：约 11 岁小学生的适龄内容；封面、内页和界面原创或授权，不固定教材版本",
+        "教材与屏幕：使用适龄的原创或授权内容，不标教材版本",
         "猫咪：布丁/曲奇可在书桌旁软垫安静陪伴，不趴键盘、不啃纸、不拨倒文具",
     ]
     for i, line in enumerate(notes):
@@ -441,13 +430,13 @@ def make_reference() -> Path:
     draw_cat(d, x0 + 96, floor_y - 44, 54, 28, (150, 140, 124), (90, 80, 70))
     text(d, (x0 + 30, floor_y - 78), "布丁 / 曲奇可在软垫陪伴", size=15, fill=MUTED)
     text(d, (x0 + 22, y1 - 42),
-         "坐姿自然、双脚落地、膝部不顶桌板；台灯在非握笔手一侧，光线避开眼睛；人物与家具为比例示意。",
+         "坐姿自然，双脚落地，膝部留空。灯在非握笔手一侧。",
          size=18, fill=INK)
     # ---------- 右上：首批五景 ----------
     px0, py0, px1, py1 = 880, 140, 1760, 690
     panel(d, (px0, py0, px1, py1))
     text(d, (px0 + 22, py0 + 14), "首批五景｜写作业 · 阅读 · 数学计算 · 科学观察 · 音乐学习",
-         size=26, bold=True)
+         size=26, title=True)
     text(d, (px0 + 22, py0 + 52), "用户 2026-12-25 优先方向；卡片只给道具与场景方向，人物由正式原画完成",
          size=18, fill=MUTED)
     cards = [
@@ -479,7 +468,7 @@ def make_reference() -> Path:
     # ---------- 右下：学习用品尺度 ----------
     px0, py0, px1, py1 = 880, 720, 1760, 1210
     panel(d, (px0, py0, px1, py1))
-    text(d, (px0 + 22, py0 + 14), "学习用品尺度（示意）", size=27, bold=True)
+    text(d, (px0 + 22, py0 + 14), "学习用品尺度（示意）", size=27, title=True)
     text(d, (px0 + 22, py0 + 52), "通用儿童用品，不出现真实教材/学校/品牌；单位 cm；尺寸只作比例参考",
          size=18, fill=MUTED)
     cells = [
@@ -526,7 +515,7 @@ def make_reference() -> Path:
          "基准示意，非定稿美术；人物仅作比例示意；学习能力/认知按约11岁小学生、娱乐兴趣按5岁左右儿童兴趣独立设定；教材、屏幕、乐谱与猫咪均须原创或授权。",
          size=16, fill=MUTED)
 
-    out = OUT / "learning-life-reference.png"
+    out = OUT / "学习角与用品参考.png"
     img.save(out)
     return out
 
