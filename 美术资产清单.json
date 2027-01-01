@@ -3,6 +3,17 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "FR01",
+      "path": "source/小乐的玩具箱/铁皮发条青蛙/会跳的铁皮小青蛙.png",
+      "bytes": 2290677,
+      "sha256": "427d63b0d36f01de76710cd52eee465c6abc47069c79245c465156bc9ece57a3",
+      "dimensions": [1536, 1024],
+      "status": "独立素材已首审，待同版复审",
+      "source": "小乐的玩具箱/铁皮发条青蛙/小青蛙，准备跳啦.png",
+      "record_file": "source/小乐的玩具箱/铁皮发条青蛙/制作与首审.md",
+      "note": "图号 520。沿 P1-230 提取奶黄下巴、绿花铁皮和近侧横轴的同款发条青蛙。"
+    },
+    {
       "id": "WINDUP-FROG-STORY-01",
       "path": "小乐的玩具箱/铁皮发条青蛙/小青蛙，准备跳啦.png",
       "bytes": 2059634,
