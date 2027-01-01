@@ -33,8 +33,10 @@ SIZE = (1440, 1010)
 PAPER = '#fbf3e5'
 INK = '#243a37'
 MUTED = '#526860'
-PATH = '#fff2d7'
-PATH_EDGE = '#c6ad83'
+PATH = '#deded9'
+PATH_EDGE = '#a9aeab'
+PLAZA = '#fff2d7'
+PLAZA_EDGE = '#c6ad83'
 RAIL = '#5c626a'
 WHITE = '#fff9ee'
 
@@ -67,9 +69,9 @@ def line(p, fill, width=2):
 def poly(p, fill):
     draw.polygon(points(p), fill=fill)
 
-def route(p, half=7):
-    line(p, PATH_EDGE, half * 2 + 4)
-    line(p, PATH, half * 2)
+def route(p, half=7, fill=PATH, edge=PATH_EDGE):
+    line(p, edge, half * 2 + 4)
+    line(p, fill, half * 2)
 
 def direction(x, y, dx, dy, color=PATH_EDGE):
     tip = (x + 5 * dx, y + 5 * dy)
@@ -229,7 +231,8 @@ for px,py,nm,side in [(260,852,'彩虹门站','south'),(1048,396,'云端站','ea
         text(px+inner*36,py,nm,12,WHITE,anchor='mm')
 
 # Dry access across the rail is a pedestrian bridge, with ground-level routes on both sides.
-route([(569,779),(569,930)],14)
+route([(569,779),(569,825)],14)
+route([(569,825),(569,930)],14,PLAZA,PLAZA_EDGE)
 box((550,825,588,880),'#efc384',7,'#896a55',2)
 line([(554,831),(554,876)],'#a47d58',2)
 line([(584,831),(584,876)],'#a47d58',2)
@@ -255,7 +258,7 @@ for i,(x,y) in enumerate([(119,284),(116,390),(118,482),(111,504),(122,734),(121
 text(1150,190,'沿着哪条路走',23,medium=True)
 line([(1151,249),(1190,249)],PATH_EDGE,13)
 line([(1151,249),(1190,249)],PATH,9)
-text(1208,238,'环形步行主路',16)
+text(1208,238,'园路 · 浅灰沥青',16)
 line([(1151,285),(1190,285)],RAIL,7)
 line([(1151,285),(1190,285)],'#f3e4c6',3)
 text(1208,274,'环园观光铁路',16)
