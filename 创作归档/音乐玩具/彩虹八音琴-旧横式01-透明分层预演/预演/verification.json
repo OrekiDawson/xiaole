@@ -87,9 +87,10 @@
     "final character interaction must lift non-active mallet, add wrist arc/grip and true front/back occlusion, and keep only the active head tangent to its plate",
     "no audio, tuning, or automatic performance implemented"
   ],
+  "encoded_preview": {"format": "APNG", "frames": 78, "duration_ms": 3526},
   "future_note": "C4-C5 mapping is a recorded future proposal, not implemented audio.",
   "files": [
-    "rebound-loop.webp",
+    "rebound-loop.png",
     "contact-sheet.jpg",
     "hit-01.jpg",
     "hit-02.jpg",

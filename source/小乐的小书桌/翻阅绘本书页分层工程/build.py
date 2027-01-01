@@ -87,7 +87,7 @@ def draw_review(path, original, peak, trace):
     for x, image, title in ((0, annotated, "0 px"), (size[0], peak, "+7 px / -15 px")):
         sheet.paste(image.resize(size, Image.Resampling.LANCZOS), (x, 30))
         ImageDraw.Draw(sheet).text((x + 12, 7), title, fill="#315553", font=font)
-    sheet.save(path, quality=91)
+    sheet.save(path)
 
 
 def main():
@@ -184,23 +184,23 @@ def main():
         for step in range(lift_frames)
     )
     pixels.save(
-        output / "page-lift.webp", save_all=True, append_images=moving,
-        duration=durations, loop=0, quality=89, method=4,
+        output / "page-lift.png", save_all=True, append_images=moving,
+        duration=durations, loop=0, disposal=0, blend=0,
     )
-    with Image.open(output / "page-lift.webp") as playback:
+    with Image.open(output / "page-lift.png") as playback:
         encoded_frames = playback.n_frames
         encoded_ms = 0
         for frame in ImageSequence.Iterator(playback):
             frame.load()
             encoded_ms += frame.info["duration"]
         assert playback.info["loop"] == 0 and encoded_ms == sum(durations)
-        # WebP can merge neighbouring identical samples at the extremes.
+        # The encoder can merge consecutive identical samples.
         assert encoded_frames >= lift_frames - 3 and max_changed > 0
 
     full = source.copy()
     full.paste(neutral.convert("RGB"), tuple(crop[:2]))
     assert ImageChops.difference(full, source).getbbox() is None
-    draw_review(output / "contact-sheet.webp", pixels, moving[lift_frames // 2], trace)
+    draw_review(output / "contact-sheet.png", pixels, moving[lift_frames // 2], trace)
     (output / "verification.json").write_text(json.dumps({
         "source": SOURCE.name,
         "source_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),

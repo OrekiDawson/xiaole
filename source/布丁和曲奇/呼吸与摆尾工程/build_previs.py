@@ -18,15 +18,15 @@ REPO = HERE.parents[2]
 PET_DIR = REPO / "布丁和曲奇"
 
 SOURCES = {
-    "pudding": PET_DIR / "布丁午睡-02.png",
-    "cookie": PET_DIR / "曲奇椅上小憩·半眯.png",
+    "pudding": PET_DIR / "布丁在星星毯里打盹.png",
+    "cookie": HERE / "曲奇椅上小憩·半眯.png",
 }
 
 
 def loop_path(stem: str) -> Path:
     preview_names = {
-        "xiaole-pudding-sleep-breath-v1": "布丁午睡呼吸-预演.webp",
-        "xiaole-cookie-chair-breath-tail-v1": "曲奇呼吸与摆尾-预演.webp",
+        "xiaole-pudding-sleep-breath-v1": "布丁午睡呼吸-预演.png",
+        "xiaole-cookie-chair-breath-tail-v1": "曲奇呼吸与摆尾-预演.png",
     }
     return REPO / "动画/动画校样" / preview_names[stem]
 
@@ -142,7 +142,7 @@ def make_frames(base: Image.Image, spec: dict) -> list[Image.Image]:
 def save_loop(frames: list[Image.Image], stem: str, fps: int) -> None:
     duration_ms = int(round(1000 / fps))
     frames[0].save(loop_path(stem), save_all=True, append_images=frames[1:],
-                   duration=duration_ms, loop=0, quality=88, method=6)
+                   duration=duration_ms, loop=0, disposal=0, blend=0)
 
 
 def contact_sheet(frames: list[Image.Image], title: str, out: Path) -> None:
@@ -160,7 +160,7 @@ def contact_sheet(frames: list[Image.Image], title: str, out: Path) -> None:
         thumb = frames[idx].resize(cell, Image.Resampling.LANCZOS)
         sheet.paste(thumb, (j * cell[0], 0))
         draw.text((j * cell[0] + 8, cell[1] + 6), f"{title} · {idx / len(frames):.0%}", fill=(35, 35, 35), font=font)
-    sheet.save(out, quality=90)
+    sheet.save(out)
 
 
 def detail_sheet(frames: list[Image.Image], title: str, crop: tuple[int, int, int, int], out: Path) -> None:
@@ -179,7 +179,7 @@ def detail_sheet(frames: list[Image.Image], title: str, crop: tuple[int, int, in
     draw = ImageDraw.Draw(sheet)
     draw.text((8, a.height + 6), f"{title} · 静息 0%", fill=(35, 35, 35), font=font)
     draw.text((a.width + 8, a.height + 6), f"{title} · 吸气峰值 50%", fill=(35, 35, 35), font=font)
-    sheet.save(out, quality=90)
+    sheet.save(out)
 
 
 def main() -> None:
@@ -212,8 +212,8 @@ def main() -> None:
         base = prepare(spec["source"], spec["crop"], spec["size"])
         frames = make_frames(base, spec)
         save_loop(frames, spec["stem"], spec["fps"])
-        contact_sheet(frames, spec["title"], HERE / f"{spec['stem']}-contact.webp")
-        detail_sheet(frames, spec["title"], spec["detail_crop"], HERE / f"{spec['stem']}-detail.webp")
+        contact_sheet(frames, spec["title"], HERE / f"{spec['stem']}-contact.png")
+        detail_sheet(frames, spec["title"], spec["detail_crop"], HERE / f"{spec['stem']}-detail.png")
         report["loops"].append({
             "name": name,
             "stem": spec["stem"],
