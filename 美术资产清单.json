@@ -3376,10 +3376,11 @@
     {
       "id": "S06-ENGLISH-READING-ART-01",
       "path": "小乐的小书桌/跟着课本轻声读英语.png",
-      "bytes": 5578779,
-      "sha256": "8c8fe567bae217fc2351cd1297f9fe9fc352e73ce8aa85d4ae0fad6b81b35ca7",
-      "status": "英语朗读静态候选",
-      "note": "普通生活与成长场景。小乐在家指读原创课本公交例句，背景为家庭学习角奖状墙。"
+      "bytes": 2191518,
+      "sha256": "0e7995c86080ec49f25375b1e16363415e6a3a41f9e7a6e64e700dcf979ab8df",
+      "status": "S48 北窗居家朗读修订，待同版独立复审",
+      "note": "S06 沿 BR04 北窗桌椅、W33 居家衣及左腕 D17，指读公交车英语例句。鼻沿与近侧脸缘暖色局修。",
+      "record_file": "source/小乐的小书桌/英语课本/北窗朗读制作与审阅.md"
     },
     {
       "id": "STUDY-ENGLISH-TEXTBOOK-01",
