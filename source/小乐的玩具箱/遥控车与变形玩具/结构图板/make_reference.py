@@ -1,24 +1,18 @@
 """遥控车与变形玩具的结构/比例示意（非定稿美术）。Pillow。"""
 import json
+import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent
-FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+sys.path.insert(0, str(ROOT.parents[3] / "tools"))
+from technical_fonts import misans as font
 C = {"paper": "#F7EFDF", "ink": "#263A40", "sub": "#6F6152", "blue": "#3D7FB5", "white": "#F3EFE7",
      "teal": "#4E9A95", "dark": "#2C5F80", "wheel": "#26323A", "wheel2": "#44525A", "shadow": "#E0D8CB",
      "orange": "#D89A4A", "gold": "#D7A94B", "red": "#C8705A", "robot": "#4E8E9A"}
 
-def font(n):
-    try:
-        return ImageFont.truetype(FONT, n, index=2)
-    except OSError:
-        return ImageFont.load_default()
-
 W, H = 1280, 780
 img = Image.new("RGB", (W, H), C["paper"]); d = ImageDraw.Draw(img)
-d.text((30, 18), "小乐 · 遥控车与变形玩具 结构/比例示意（非定稿美术）", fill=C["ink"], font=font(30))
-d.text((30, 60), "左：原创遥控车 rc-car（车约 32×18×16、轮 Ø9、遥控器 14×9×4）；右：原创变形玩具 transforming-toy（同一批部件在车/火车/鲸鱼机器人间转换）。", fill=C["sub"], font=font(16))
 
 # 左：遥控车，比例 7 px/cm，原点 (270, 600)
 s = 7; ox = 270; gy = 600
@@ -41,27 +35,13 @@ rr(-8, 6, 12, 16, r=2, fill=C["teal"], outline=C["dark"], width=2)
 L([(8, 16), (10, 22)], fill=C["dark"], width=2); E(10, 22, 1.2, 1.2, fill=C["red"])
 # 鲸鱼图案
 E(1, 9, 4, 2, fill=C["white"]); L([(5, 9), (8, 11)], fill=C["white"], width=3); L([(5, 9), (8, 7)], fill=C["white"], width=3)
-# 尺寸标注
-def dim(x0, y0, x1, y1, label, pos):
-    d.line([P(x0, y0), P(x1, y1)], fill=C["sub"], width=1); d.text(pos, label, fill=C["ink"], font=font(15))
-dim(-16, -8, 16, -8, "车长 32", (200, 665))
-dim(-21, 0, -21, 16, "车高 16", (56, 500))
-dim(-18, 0, -18, 4.5, "轮 Ø9", (80, 585))
 # 遥控器（俯视）
 rrx = 440; rry = 430
 d.rounded_rectangle([rrx, rry, rrx + 112, rry + 72], radius=18, fill=C["white"], outline=C["blue"], width=3)
 d.ellipse([rrx + 16, rry + 18, rrx + 40, rry + 42], fill=C["blue"], outline=C["dark"], width=2)
 d.ellipse([rrx + 72, rry + 18, rrx + 96, rry + 42], fill=C["blue"], outline=C["dark"], width=2)
 d.ellipse([rrx + 48, rry + 46, rrx + 64, rry + 62], fill=C["gold"])
-d.text((rrx - 15, rry + 82), "遥控器 14×9×4（双手握持）", fill=C["ink"], font=font(15))
-d.text((72, 300), "孩子可坐地垫、蹲地或站立操控", fill=C["ink"], font=font(16))
-d.text((72, 326), "双手握遥控器，拇指操作摇杆/按钮", fill=C["ink"], font=font(16))
-d.text((72, 352), "视线跟随小车，头和上身前倾/转动", fill=C["ink"], font=font(16))
-d.text((72, 378), "车轮转角 = 位移 / 半径；前轮转向与弧线一致", fill=C["ink"], font=font(16))
-d.text((72, 404), "动作：启动→前进→转弯→绕积木→停稳（约 5～7 s）", fill=C["ink"], font=font(16))
 # 面板 B 标签
-d.text((650, 100), "变形玩具：同一批部件，三种形态", fill=C["ink"], font=font(19))
-d.text((650, 128), "中心躯干 + 4 轮组 + 头/顶板 + 前胸/车头板 + 尾鳍 + 侧板/手臂 + 卡扣", fill=C["sub"], font=font(14))
 
 def icon_center(cx, cy): return (cx, cy)
 def icon_car(cx, cy):
@@ -100,18 +80,33 @@ def icon_robot(cx, cy):
     d.ellipse([cx-4, cy-67, cx+4, cy-59], fill=C["orange"])
 
 icon_car(770, 540); icon_train(980, 540); icon_robot(1180, 570)
-for cx, name in ((770, "小汽车"), (980, "小火车"), (1180, "鲸鱼机器人")):
-    d.text((cx - 38, 660), name, fill=C["ink"], font=font(17))
 # 箭头与步骤
 for x in (850, 1040, 1080):
     d.line([(x, 430), (x + 30, 430)], fill=C["sub"], width=2)
     d.polygon([(x + 30, 430), (x + 22, 425), (x + 22, 435)], fill=C["sub"])
-d.text((846, 395), "翻头板/烟囱", fill=C["sub"], font=font(13))
-d.text((1010, 395), "展开轮组/尾鳍", fill=C["sub"], font=font(13))
-d.text((655, 700), "顺序示意：小汽车 → 小火车 → 鲸鱼机器人（可逆）；中间态以转轴/折叠/卡扣连接。", fill=C["ink"], font=font(15))
-d.text((655, 726), "不得部件凭空出现/消失或用整体渐变；车长约 20、机器人高约 20～22。", fill=C["ink"], font=font(15))
-d.text((655, 752), "孩子坐木桌前或地垫上，双手操作；结构细节见 docs/遥控小车和变形玩具.md。", fill=C["ink"], font=font(15))
-img.save(ROOT / "rc-car-transforming-toy-reference.png")
+
+board = Image.new("RGB", (840, 1580), C["paper"])
+pen = ImageDraw.Draw(board)
+pen.text((42, 42), '遥控车与变形玩具', fill=C["ink"], font=font(57, title=True), anchor="lt")
+pen.line((42, 135, 798, 135), fill="#d9c8ad", width=2)
+y = 176
+for crop, heading, captions in [
+    ((120, 421, 563, 641), '遥控车和遥控器', ['小车约 32 × 18 × 16 cm，轮径约 9 cm。', '遥控器约 14 × 9 × 4 cm。', '双手握住遥控器，眼睛跟着小车走。']),
+    ((675, 365, 1276, 620), '一组部件的三种形态', ['小汽车、小火车和鲸鱼机器人。', '轮组、顶板和尾鳍通过转轴和卡扣转换。', '车长约 20 cm，机器人高约 20～22 cm。']),
+]:
+    pen.text((42, y), heading, fill=C["ink"], font=font(43, title=True), anchor="lt")
+    art = img.crop(crop)
+    art = art.resize((round(art.width * 1.18), round(art.height * 1.18)), Image.Resampling.LANCZOS)
+    board.paste(art, ((board.width - art.width) // 2, y + 62))
+    y += 62 + art.height + 24
+    for label in captions:
+        body = font(35)
+        if pen.textlength(label, font=body) > 756:
+            raise ValueError(f"图板文字超出排版宽度：{label}")
+        pen.text((42, y), label, fill=C["ink"], font=body, anchor="lt")
+        y += 54
+    y += 34
+board.crop((0, 0, 840, y + 12)).save(ROOT.parent / '遥控车与变形玩具结构.png')
 
 params = {
     "rc-car": {"body_length_cm": 32, "body_width_cm": 18, "body_height_cm": 16, "wheel_diameter_cm": 9,
