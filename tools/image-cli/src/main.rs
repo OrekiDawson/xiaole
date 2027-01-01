@@ -89,7 +89,7 @@ enum Command {
     /// 精修已有原图，须提供 edit=。
     #[command(help_template = HELP, after_long_help = TASK_HELP)]
     Refine(Task),
-    /// 按轮执行 UTF-8 JSON 任务数组。
+    /// 按轮执行任务清单或多组单图命令。
     #[command(help_template = HELP, after_long_help = batch::HELP)]
     Batch(batch::Options),
     /// 检查或同步《目录结构》中的 Git 跟踪目录和文件。

@@ -746,7 +746,7 @@ pub async fn recover_codex_session(
     attempt_path: &Path,
     expected_key: &str,
 ) -> Result<bool> {
-    let Some(original) = xiaole_text::Text::read_optional(attempt_path)? else {
+    let Some(original) = xiaole_text::Text::read_record(attempt_path)? else {
         return Ok(false);
     };
     let content = &original.content;
@@ -816,7 +816,7 @@ pub async fn recover_codex_session(
 }
 
 fn write_session_state_record(path: &Path, state: &CodexSessionState) -> Result<()> {
-    let original = xiaole_text::Text::read(path)?;
+    let original = xiaole_text::Text::read_record(path)?.context("找不到本次输出占用记录。")?;
     let reservation = original
         .content
         .lines()

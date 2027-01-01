@@ -788,7 +788,7 @@ impl Output {
         if self.path("attempt").exists() {
             return Ok(None);
         }
-        let Some(text) = xiaole_text::Text::read_optional(&self.path("json"))? else {
+        let Some(text) = xiaole_text::Text::read_record(&self.path("json"))? else {
             return Ok(None);
         };
         let completion = || {
@@ -816,7 +816,7 @@ impl Output {
         if !fs::symlink_metadata(&path).is_ok_and(|meta| meta.is_file() && meta.len() < 1024) {
             return Ok(false);
         }
-        Ok(xiaole_text::Text::read_optional(&path)?
+        Ok(xiaole_text::Text::read_record(&path)?
             .is_some_and(|text| text.content.lines().next() == Some(key)))
     }
 

@@ -317,7 +317,7 @@ impl Request<'_> {
     }
 
     fn codex_status(&self) -> Result<Option<String>> {
-        let status = xiaole_text::Text::read_optional(&self.output)?
+        let status = xiaole_text::Text::read_record(&self.output)?
             .and_then(|text| {
                 text.content
                     .lines()

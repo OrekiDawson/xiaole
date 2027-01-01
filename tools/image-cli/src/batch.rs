@@ -194,7 +194,7 @@ fn read_args(args: &[OsString]) -> Result<Vec<Item>> {
 }
 
 fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
-    let text = xiaole_text::Text::read(path).context("无法读取批处理 JSON。")?;
+    let text = xiaole_text::Text::read_record(path)?.context("找不到批处理报告。")?;
     serde_json::from_str(&text.content).map_err(|error| {
         anyhow::anyhow!(
             "批处理 JSON 无效（第 {} 行，第 {} 列）。",
@@ -207,7 +207,7 @@ fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
 fn save_report(path: &Path, rows: &[Row]) -> Result<()> {
     let mut text = serde_json::to_string_pretty(rows)?;
     text.push('\n');
-    let bytes = match xiaole_text::Text::read_optional(path)? {
+    let bytes = match xiaole_text::Text::read_record(path)? {
         Some(previous) => previous
             .encode(&text)
             .context("无法保留批处理报告的原编码。")?,

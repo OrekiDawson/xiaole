@@ -95,8 +95,31 @@ impl Text {
     }
 
     pub fn read_optional(path: &Path) -> Result<Option<Self>> {
+        Self::read_optional_with(path, Self::decode_file)
+    }
+
+    /// Tool-generated records use UTF-8 when unmarked. A known legacy encoding
+    /// can recover an older record whose bytes fail strict UTF-8 decoding.
+    pub fn read_record(path: &Path) -> Result<Option<Self>> {
+        Self::read_optional_with(path, |bytes| {
+            Self::decode(bytes, None).or_else(|error| {
+                if bom_encoding(bytes).is_some() {
+                    return Err(error);
+                }
+                match configured_encoding("XIAOLE_TEXT_ENCODING")? {
+                    Some(encoding) => Self::decode(bytes, Some(encoding)),
+                    None => Err(error),
+                }
+            })
+        })
+    }
+
+    fn read_optional_with(
+        path: &Path,
+        decode: impl FnOnce(&[u8]) -> Result<Self>,
+    ) -> Result<Option<Self>> {
         match fs::read(path) {
-            Ok(bytes) => Self::decode_file(&bytes)
+            Ok(bytes) => decode(&bytes)
                 .map(Some)
                 .with_context(|| format!("无法解码 {}", path.display())),
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),

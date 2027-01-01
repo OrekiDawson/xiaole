@@ -170,7 +170,7 @@ Rust 的 `edit` 和 `refine` 默认通过既有 KimiArena `/images/edits` 适配
 
 ### 提示词和配置的编码
 
-新文本用 UTF-8 无 BOM，Linux 以 UTF-8 读写。Windows 可直接读取带 BOM 的 UTF-8、UTF-16 LE/BE。无 BOM 的旧提示词用 --prompt-encoding 单独指定，负向提示词对应 --negative-prompt-encoding；批处理字段为 prompt_encoding 和 negative_prompt_encoding。旧配置、模板、批处理清单或目录登记文件可用 XIAOLE_TEXT_ENCODING 指定无 BOM 文件的实际编码。可选 UTF-16LE、UTF-16BE、GBK 或 GB18030，BOM 优先。更新报告和目录登记时保留原编码。文本解码或写回失败会报错。
+新文本用 UTF-8 无 BOM，Linux 以 UTF-8 读写。Windows 可直接读取带 BOM 的 UTF-8、UTF-16 LE/BE。无 BOM 的旧提示词用 --prompt-encoding 单独指定，负向提示词对应 --negative-prompt-encoding；批处理字段为 prompt_encoding 和 negative_prompt_encoding。旧配置、模板、批处理清单或目录登记文件可用 XIAOLE_TEXT_ENCODING 指定无 BOM 文件的实际编码。可选 UTF-16LE、UTF-16BE、GBK 或 GB18030，BOM 优先。更新报告和目录登记时保留原编码。程序自身新建的批处理报告、回执和占用记录用 UTF-8，无 BOM 的正常 UTF-8 记录优先按这个格式读取。既有记录带 BOM 时按标记读取，旧无 BOM 记录无法按 UTF-8 读取时按已指定的实际编码处理。文本解码或写回失败会报错。
 
 Git 诊断默认 UTF-8；Windows 可用 XIAOLE_GIT_OUTPUT_ENCODING 指定实际编码。PNG、参考图和 SHA-256 校验沿原始字节。
 
