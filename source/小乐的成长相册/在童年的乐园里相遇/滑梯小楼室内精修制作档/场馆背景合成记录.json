@@ -1,0 +1,24 @@
+{
+  "base_sha256": "c985390246e94f5c6a5e908f693c92b5bae0ea1e8663b4ae32a4c70eabb7f93a",
+  "returned_sha256": "def78ca4e5d075cae80ab0195f79b972e0f787795b051be563490118655360e1",
+  "returned_crop": [
+    0,
+    130,
+    2171,
+    595
+  ],
+  "scope": [
+    0,
+    0,
+    1961,
+    420
+  ],
+  "output_sha256": "dbcec47d0ab306b71bcb4f6dfbd07f4a51396c3a622d165b7299ace4f839cb86",
+  "changed_bbox": [
+    0,
+    0,
+    1961,
+    419
+  ],
+  "preserved_outside": true
+}

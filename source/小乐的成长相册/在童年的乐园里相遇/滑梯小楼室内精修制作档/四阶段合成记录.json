@@ -1,0 +1,58 @@
+{
+  "original_sha256": "c985390246e94f5c6a5e908f693c92b5bae0ea1e8663b4ae32a4c70eabb7f93a",
+  "background_sha256": "dbcec47d0ab306b71bcb4f6dfbd07f4a51396c3a622d165b7299ace4f839cb86",
+  "output_sha256": "cec76f124613653424e616b6429308ea0409b7b33704386cf5ba09869550d0a8",
+  "dimensions": [
+    1961,
+    802
+  ],
+  "regions": [
+    {
+      "raw_sha256": "e8f6ce0279fc8f9615c6034eb3651990f2315bc897a13258ab75c96c547c42e0",
+      "scope": [
+        888,
+        117,
+        1961,
+        766
+      ],
+      "mask_bbox": [
+        992,
+        195,
+        1893,
+        649
+      ]
+    },
+    {
+      "raw_sha256": "e9f5a9bb936d19a49ef6f4b23d61efc254e0cab1d87b974d2ffe686b6a23cc94",
+      "scope": [
+        1278,
+        152,
+        1710,
+        500
+      ],
+      "mask_bbox": [
+        1318,
+        162,
+        1703,
+        439
+      ]
+    },
+    {
+      "raw_sha256": "7a1e6e0b405d564fea5f833c18ec98128bdc2a5ca5b3a6783d278561b6bda90c",
+      "scope": [
+        1056,
+        267,
+        1462,
+        732
+      ],
+      "mask_bbox": [
+        1168,
+        280,
+        1375,
+        617
+      ]
+    }
+  ],
+  "unchanged_outside_person_masks_from_background": true,
+  "kept_non_idat_chunks": true
+}

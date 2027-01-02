@@ -1,0 +1,14 @@
+{
+  "reviewed_plan_sha256": "c3f7b2c0fbcd98fe4c5234f03134d7825c66d3a99e6208295b459f445d976ccd",
+  "provider": "kimiarena",
+  "endpoint": "/images/edits",
+  "model": "gpt-image-2",
+  "requested_complexity": null,
+  "status": "returned",
+  "width": 1172,
+  "height": 1342,
+  "aspect_ratio": 0.873,
+  "output": "局部回图.png",
+  "output_sha256": "7a1e6e0b405d564fea5f833c18ec98128bdc2a5ca5b3a6783d278561b6bda90c",
+  "composite_sha256": "ba06ce86af998e8c0c29b8dcda621a918c4587ae13be6418fc13bbe06d1566d6"
+}
