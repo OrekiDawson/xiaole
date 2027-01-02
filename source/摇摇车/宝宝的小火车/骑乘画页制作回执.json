@@ -1,14 +1,14 @@
 {
   "source_commit": "b86c9db4",
   "source_paths_by_reference_filename": {
-    "旧画.png": "source/滑梯小楼/一楼的电玩世界/骑乘旧候选/小火车又开动啦/p1-200-train-ride-candidate-01-w25.png",
+    "旧画.png": "source/室内游乐园/彩虹滑梯城/电玩世界/骑乘旧候选/小火车又开动啦/p1-200-train-ride-candidate-01-w25.png",
     "小鸭空座.png": "source/摇摇车/摇呀摇的小鸭子/摇呀摇的小鸭子.png",
     "恐龙背带装.png": "source/小乐的衣柜/恐龙背带裤/穿着恐龙背带裤去玩.png",
-    "单层正式平面.png": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+    "单层正式平面.png": "source/室内游乐园/蹦蹦糖乐园/单层平面/蹦蹦糖乐园单层平面图.png",
     "小火车空座.png": "source/摇摇车/宝宝的小火车/宝宝的小火车.png"
   },
   "venue_reference_crop": {
-    "source_path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+    "source_path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园整体固定场景.png",
     "crop_xyxy": [
       367,
       376,

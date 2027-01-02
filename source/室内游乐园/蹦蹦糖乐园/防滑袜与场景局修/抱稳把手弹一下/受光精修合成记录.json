@@ -1,0 +1,59 @@
+{
+  "original_path": "室内游乐园/蹦蹦糖乐园/抱稳把手弹一下.png",
+  "original_dimensions": [
+    1776,
+    2368
+  ],
+  "original_sha256": "d34da9683d94fc27b111ef16a8008aadfb900f94ddda77fca5b1c4e9a325c46b",
+  "raw_dimensions": [
+    1086,
+    1449
+  ],
+  "raw_sha256": "fe479381f2c6245d69e659bc265b9b50ee080a0da8862da005dfc66732390514",
+  "edited_polygon_xy": [
+    [
+      506,
+      1302
+    ],
+    [
+      1252,
+      1279
+    ],
+    [
+      1430,
+      1530
+    ],
+    [
+      1478,
+      1892
+    ],
+    [
+      1341,
+      2105
+    ],
+    [
+      515,
+      2115
+    ],
+    [
+      444,
+      1956
+    ],
+    [
+      471,
+      1634
+    ]
+  ],
+  "feather_px": 19,
+  "actual_changed_bbox_xyxy": [
+    404,
+    1240,
+    1515,
+    2155
+  ],
+  "final_dimensions": [
+    1776,
+    2368
+  ],
+  "final_sha256": "3ed62a3283e54e274c42f992a650da1200b37d8f101d4efab3198b29e02f2f0a"
+}

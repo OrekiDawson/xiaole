@@ -1,0 +1,153 @@
+{
+  "source": "室内游乐园/蹦蹦糖乐园/拐个弯又见到朋友.png",
+  "source_sha256": "698af4252700910e011c6fac07e35499f959bdb60f6bf6149688e13170086e99",
+  "source_size": [
+    1672,
+    941
+  ],
+  "crop": [
+    533,
+    533,
+    973,
+    866
+  ],
+  "crop_sha256": "ff9f5e02ad10e31024a3b261db83e5a1b0e8c183c12172bd53647b865c8d3f92",
+  "mask_sha256": "84f371a2838c5ddad94d980b5de1f3b9d7336238badf257627ae640c206034ab",
+  "w38_sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf",
+  "reference_scene_sha256": null,
+  "reference_crop_sha256": null,
+  "reference_crop": null,
+  "raw_output": "p1-870-grip-socks.png",
+  "raw_output_sha256": "0216131d2825ad9f6898e6b10f7e075369a8e9cd13b53f411bc50445bd670975",
+  "raw_output_size": [
+    1442,
+    1091
+  ],
+  "receipt": "p1-870-grip-socks.json",
+  "receipt_sha256": "14400e84803251096760e80550113cbfdaf6023cee517739a00fae2b36138d9f",
+  "output": "拐个弯又见到朋友.png",
+  "output_sha256": "58aad508b0296212b39260dbe30844f71475b79d5d5a5ea98ce561febe4f7d65",
+  "output_size": [
+    1672,
+    941
+  ],
+  "registration": {
+    "scale_x": 1,
+    "scale_y": 1,
+    "inverse_offset_x": 0,
+    "inverse_offset_y": 0,
+    "score_before": 2.8499493335411956,
+    "score_after": 2.8499493335411956
+  },
+  "pixels_unchanged_outside_mask": true,
+  "changed_pixels_percent": 1.059,
+  "companion_edit": {
+    "prior_output_sha256": "af01c52b27d0d83f5b1e5ec489d662da1cc319d12bd89b97cca9066bf3aa16ea",
+    "crop": [
+      874,
+      443,
+      1208,
+      726
+    ],
+    "edit_input_sha256": "e130d0a20a8eb6f9070af8a6d3aeb7805c63c20538880e4963efada37542a2d5",
+    "grey_knit_reference_sha256": "9ffd8243c6a9ffdd6f210f48554ca2189757a6cc09bc39d48f74806707522cb4",
+    "raw_output": "p1-870-companion-socks.png",
+    "raw_output_size": [
+      1363,
+      1154
+    ],
+    "raw_output_sha256": "b1655d46e9f53f1ca90825171c24db48575b0f5ab94f37e1a070ecba8241fd9d",
+    "receipt": "p1-870-companion-socks.json",
+    "receipt_sha256": "35bb9cdb00cb9c14e05f116393d0ae39a1522124719af5dd3d975c18514dbe6c",
+    "mask_sha256": "2ec72ead018223f1811af2ef88d8fcd58cfd5cad3c12066c23bdc6266eeecc5b",
+    "regions_px": [
+      [
+        [
+          994,
+          629
+        ],
+        [
+          1001,
+          621
+        ],
+        [
+          1015,
+          611
+        ],
+        [
+          1017,
+          595
+        ],
+        [
+          1043,
+          594
+        ],
+        [
+          1048,
+          619
+        ],
+        [
+          1048,
+          632
+        ],
+        [
+          1042,
+          638
+        ],
+        [
+          1004,
+          644
+        ],
+        [
+          994,
+          639
+        ]
+      ],
+      [
+        [
+          1062,
+          631
+        ],
+        [
+          1071,
+          613
+        ],
+        [
+          1070,
+          588
+        ],
+        [
+          1088,
+          586
+        ],
+        [
+          1099,
+          598
+        ],
+        [
+          1101,
+          616
+        ],
+        [
+          1097,
+          628
+        ],
+        [
+          1087,
+          640
+        ],
+        [
+          1076,
+          646
+        ],
+        [
+          1064,
+          641
+        ]
+      ]
+    ],
+    "registration": "resize_return_to_crop_bounds",
+    "unchanged_outside_companion_mask": true,
+    "unchanged_outside_both_masks_vs_original": true
+  }
+}

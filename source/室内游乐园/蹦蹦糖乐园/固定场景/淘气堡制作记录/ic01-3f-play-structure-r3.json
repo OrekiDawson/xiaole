@@ -1,0 +1,71 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "54fd2d02b84f774a3508911e961395335e5689353836ffb0a76ab8ca988ff442",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2026-12-30T15:56:24.660939500+00:00",
+  "endpoint": "/api/v3/images/generations",
+  "output": {
+    "bytes": 13345628,
+    "filename": "ic01-3f-play-structure-r3.png",
+    "height": 2160,
+    "sha256": "6cfa8f2e5f5a42d1f81fed56880186a3d421e6296577dc7480bf38d79b461a81",
+    "width": 3840
+  },
+  "pricing_estimate": {
+    "cache_reuse": false,
+    "currency": "CNY",
+    "input_cents": 20,
+    "input_images": 4,
+    "output_cents": 52,
+    "output_pixels": 8294400,
+    "total_cents": 72
+  },
+  "provider": "ark",
+  "references": [
+    {
+      "bytes": 298401,
+      "filename": "蹦蹦糖乐园单层平面图.png",
+      "repo_path": "蹦蹦糖乐园单层平面图.png",
+      "role": "device",
+      "sha256": "819bedabdf3557bd0bcb936f3a442892d09bd031301d7547126c4eb0695b22d7"
+    },
+    {
+      "bytes": 339414,
+      "filename": "playground-store-photos.jpg",
+      "repo_path": "playground-store-photos.jpg",
+      "role": "device",
+      "sha256": "2bc31d5bdc87537599be521bf583e4ddf3d60df7b7bd4d24f462439541967ad0"
+    },
+    {
+      "bytes": 601406,
+      "filename": "05-main设备和水粉画法.jpg",
+      "repo_path": "05-main设备和水粉画法.jpg",
+      "role": "device",
+      "sha256": "794f05252f7ece8d07716f892ae390f1d0eb42c3649c42066233f1c8a68efddd"
+    },
+    {
+      "bytes": 173805,
+      "filename": "06-佰奇构造及布置.jpg",
+      "repo_path": "06-佰奇构造及布置.jpg",
+      "role": "device",
+      "sha256": "a865a933225d87a0e8cedadaad5970cbf88bc3013e9258ca8d9f8b3b3e04139a"
+    }
+  ],
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "output_format": "png",
+    "prompt": "小乐绘本水粉固定场景原画，商场 3F 快乐天地，原生 3840×2160。由南侧看护区以成人略高的视线向北略偏西拍摄，能看见同层完整落地区和软包结构。只画欢乐区室内同一层与室内北窗，窗外为高处远景。全幅无人，无点位字母号码、无图例，远角可有小型「3F」标牌。薄荷绿连续软包钢管、奶油色护垫、细网围、浅蓝球池、温暖水粉纸纹。图1 平面锁定位置和进出方向，设备编号只用于对应说明。\n关键视觉结构是朝南并列的两组完全开放的滑梯。中央是蜜黄双道软滑梯，两条整片滑面从同一平台完整连续地滑入同一个浅蓝球池。滑面上方从头到尾敞开，两条滑道表面连续，边缘只有侧栏。右侧珊瑚橙是一条开放式直向波浪软滑梯，露出完整滑面和低侧围，中段是一处缓起伏，终点在奶黄色独立缓冲垫。两组滑梯都没有顶盖、洞口、筒管、穿过滑面的大套环、转弯或螺旋。按平面给球池西侧画一个清楚可见的池壁缺口，缺口外接地面步道；缓冲垫东侧也有一个供走出的开口。两处通向南侧共用回路，出口与滑行正前方分开。球池只有一个。\n综合淘气堡是一套共享网围框架。左侧软包楼梯先上到第一段平台，再通过钻洞、滚筒或攀网穿入连贯回环。高低平台通过网桥、悬挂踏板和软包通道连接。陶红高位平台连接两组滑梯。外围仅有一组鸟巢秋千、一组圆盘秋千、一处网围蹦床、一处海绵池及低龄软体区，分别放在图1相应位置。秋千与滑梯落地区之间保留通行空间。\n图2 是真实营业门店的开放滑梯、软障碍和框架细节，图3 只参考小乐已有原画的水粉材质和配色，图4 只参考框架模块与网围。成图使用原创装饰，场景布局以图1及上述描述为准。",
+    "response_format": "b64_json",
+    "size": "3840x2160",
+    "watermark": false
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

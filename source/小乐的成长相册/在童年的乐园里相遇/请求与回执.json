@@ -110,15 +110,15 @@
             "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
             "sources": [
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园整体固定场景.png",
                 "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园淘气堡固定场景.png",
                 "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/单层平面/蹦蹦糖乐园单层平面图.png",
                 "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
               }
             ]
@@ -154,17 +154,17 @@
               },
               {
                 "label": "T08 双道软滑梯",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "path": "室内游乐园/蹦蹦糖乐园/顺着软滑梯往下溜.png",
                 "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
               },
               {
                 "label": "外围平衡踏桩",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "path": "室内游乐园/蹦蹦糖乐园/一步步走过彩色小桩.png",
                 "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
               },
               {
                 "label": "W38 宝蓝袜色与织纹",
-                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/防滑袜与场景局修/W38.png",
                 "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
               }
             ]
@@ -357,15 +357,15 @@
             "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
             "sources": [
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园整体固定场景.png",
                 "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园淘气堡固定场景.png",
                 "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/单层平面/蹦蹦糖乐园单层平面图.png",
                 "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
               }
             ]
@@ -401,17 +401,17 @@
               },
               {
                 "label": "T08 双道软滑梯",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "path": "室内游乐园/蹦蹦糖乐园/顺着软滑梯往下溜.png",
                 "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
               },
               {
                 "label": "外围平衡踏桩",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "path": "室内游乐园/蹦蹦糖乐园/一步步走过彩色小桩.png",
                 "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
               },
               {
                 "label": "W38 宝蓝袜色与织纹",
-                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/防滑袜与场景局修/W38.png",
                 "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
               }
             ]
@@ -611,15 +611,15 @@
             "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
             "sources": [
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园整体固定场景.png",
                 "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园淘气堡固定场景.png",
                 "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/单层平面/蹦蹦糖乐园单层平面图.png",
                 "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
               }
             ]
@@ -655,17 +655,17 @@
               },
               {
                 "label": "T08 双道软滑梯",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "path": "室内游乐园/蹦蹦糖乐园/顺着软滑梯往下溜.png",
                 "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
               },
               {
                 "label": "外围平衡踏桩",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "path": "室内游乐园/蹦蹦糖乐园/一步步走过彩色小桩.png",
                 "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
               },
               {
                 "label": "W38 宝蓝袜色与织纹",
-                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/防滑袜与场景局修/W38.png",
                 "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
               }
             ]
@@ -865,15 +865,15 @@
             "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
             "sources": [
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园整体固定场景.png",
                 "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园淘气堡固定场景.png",
                 "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/单层平面/蹦蹦糖乐园单层平面图.png",
                 "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
               }
             ]
@@ -909,17 +909,17 @@
               },
               {
                 "label": "T08 双道软滑梯",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "path": "室内游乐园/蹦蹦糖乐园/顺着软滑梯往下溜.png",
                 "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
               },
               {
                 "label": "外围平衡踏桩",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "path": "室内游乐园/蹦蹦糖乐园/一步步走过彩色小桩.png",
                 "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
               },
               {
                 "label": "W38 宝蓝袜色与织纹",
-                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/防滑袜与场景局修/W38.png",
                 "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
               }
             ]
@@ -1119,15 +1119,15 @@
             "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
             "sources": [
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园整体固定场景.png",
                 "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园淘气堡固定场景.png",
                 "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/单层平面/蹦蹦糖乐园单层平面图.png",
                 "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
               }
             ]
@@ -1163,17 +1163,17 @@
               },
               {
                 "label": "T08 双道软滑梯",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "path": "室内游乐园/蹦蹦糖乐园/顺着软滑梯往下溜.png",
                 "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
               },
               {
                 "label": "外围平衡踏桩",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "path": "室内游乐园/蹦蹦糖乐园/一步步走过彩色小桩.png",
                 "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
               },
               {
                 "label": "W38 宝蓝袜色与织纹",
-                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/防滑袜与场景局修/W38.png",
                 "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
               }
             ]
@@ -1373,15 +1373,15 @@
             "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
             "sources": [
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园整体固定场景.png",
                 "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园淘气堡固定场景.png",
                 "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/单层平面/蹦蹦糖乐园单层平面图.png",
                 "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
               }
             ]
@@ -1417,17 +1417,17 @@
               },
               {
                 "label": "T08 双道软滑梯",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "path": "室内游乐园/蹦蹦糖乐园/顺着软滑梯往下溜.png",
                 "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
               },
               {
                 "label": "外围平衡踏桩",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "path": "室内游乐园/蹦蹦糖乐园/一步步走过彩色小桩.png",
                 "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
               },
               {
                 "label": "W38 宝蓝袜色与织纹",
-                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/防滑袜与场景局修/W38.png",
                 "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
               }
             ]
@@ -1626,15 +1626,15 @@
             "purpose": "IC01 3F 单层总平面、整体与淘气堡固定原画",
             "sources": [
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/IC01室内儿童乐园固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园整体固定场景.png",
                 "sha256": "9ded4ac0ec53e960e969dee462824de58cec16a2782c041bd68de3b13ded2441"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/固定场景/快乐天地综合淘气堡固定场景.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/固定场景/蹦蹦糖乐园淘气堡固定场景.png",
                 "sha256": "02b3b6c4f8ebdc40fabd3387a8639170642f3ef706723a4ef330a10f235fe7eb"
               },
               {
-                "path": "source/小乐常去的室内游乐中心/游乐中心的全貌/室内游乐中心单层平面图.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/单层平面/蹦蹦糖乐园单层平面图.png",
                 "sha256": "2cd392d55f8b41070d3741509ccf41a16414a67b9852fd0e28d22c024b2c8fb1"
               }
             ]
@@ -1670,17 +1670,17 @@
               },
               {
                 "label": "T08 双道软滑梯",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/顺着软滑梯往下溜.png",
+                "path": "室内游乐园/蹦蹦糖乐园/顺着软滑梯往下溜.png",
                 "sha256": "cbdfca66b8294cbc8ee16acaf4962c37bb403d1430f88c9cc7baff3dbd6f69a2"
               },
               {
                 "label": "外围平衡踏桩",
-                "path": "换鞋进去玩/小乐常去的室内游乐中心/一步步走过彩色小桩.png",
+                "path": "室内游乐园/蹦蹦糖乐园/一步步走过彩色小桩.png",
                 "sha256": "38b32519df09bf63fdebfdc9e0d0eed4c31cc0b929d0b4a19a7e95425623b9cd"
               },
               {
                 "label": "W38 宝蓝袜色与织纹",
-                "path": "source/小乐常去的室内游乐中心/快乐天地袜具局修/W38.png",
+                "path": "source/室内游乐园/蹦蹦糖乐园/防滑袜与场景局修/W38.png",
                 "sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf"
               }
             ]

@@ -1,0 +1,44 @@
+{
+  "source": "室内游乐园/蹦蹦糖乐园/两个人一起找平衡.png",
+  "source_sha256": "e1152bd93a7a9a9488626c80e171a044eaa62695609aaa6ee87b1272d6ad837c",
+  "source_size": [
+    1448,
+    1086
+  ],
+  "crop": [
+    216,
+    531,
+    658,
+    833
+  ],
+  "crop_sha256": "61de77974436f513e3288e196e217fd34cd137cf7b2283786c199ddc6c34f825",
+  "mask_sha256": "1daabfd23a3e5d1a846bc51d165fce2917832c66ebceeef32bdd455b331a2cc7",
+  "w38_sha256": "bc53dfd2d9a40d2360bc7b8fd4d7afecb618fbe45c512b820eed2a9ea220e6cf",
+  "reference_scene_sha256": null,
+  "reference_crop_sha256": null,
+  "reference_crop": null,
+  "raw_output": "p1-930-grip-socks.png",
+  "raw_output_sha256": "5b31672f02f142931001c6beccfa6b37ea9b07de38f5aceba22fee9fd059c437",
+  "raw_output_size": [
+    1517,
+    1037
+  ],
+  "receipt": "p1-930-grip-socks.json",
+  "receipt_sha256": "c48f90bb6f60b059a98ec64f77923e8b7931c96423a18e9eb2546d61ce4c3749",
+  "output": "两个人一起找平衡.png",
+  "output_sha256": "caeb3152d657211b0c742b2de25f3229b7b06399043710064773f3edb7b07ec3",
+  "output_size": [
+    1448,
+    1086
+  ],
+  "registration": {
+    "scale_x": 1,
+    "scale_y": 1.006,
+    "inverse_offset_x": 0.0,
+    "inverse_offset_y": 1.3789954337899544,
+    "score_before": 4.464643211765021,
+    "score_after": 3.309395378793978
+  },
+  "pixels_unchanged_outside_mask": true,
+  "changed_pixels_percent": 1.22
+}

@@ -37,16 +37,16 @@ AGES = (
 TITLE = "在童年的乐园里相遇"
 FACE_BOXES = ((445, 90, 1145, 790), (454, 55, 1154, 755),
               (440, 45, 1140, 745), (448, 40, 1148, 740))
-SLIDE_HOUSE = Path("source/滑梯小楼")
+RAINBOW_SLIDE_CITY = Path("source/室内游乐园/彩虹滑梯城")
 ROCKER_ROOT = Path("source/摇摇车")
 LAYOUT_VERSION = "slide-house-eight-rocker-portrait"
 LAYOUT_BOARD = "slide-house-and-art-references.png"
 ROCKER_BOARD = "eight-rockers.png"
 REFINEMENT_BOARD = "slide-house-and-eight-rockers.png"
 SCENE_REFERENCES = (
-    ("一楼取景", SLIDE_HOUSE / "一楼的电玩世界/一楼低龄摇摇车区取景.png", (0, 0, 1320, 1000)),
-    ("一楼平面", SLIDE_HOUSE / "两层平面/一楼电玩世界平面图.png", (1344, 0, 1160, 822)),
-    ("二楼平面", SLIDE_HOUSE / "两层平面/二楼快乐天地平面图.png", (1344, 846, 1160, 822)),
+    ("一楼取景", RAINBOW_SLIDE_CITY / "电玩世界/一楼低龄摇摇车区取景.png", (0, 0, 1320, 1000)),
+    ("一楼平面", RAINBOW_SLIDE_CITY / "两层平面/一楼电玩世界平面图.png", (1344, 0, 1160, 822)),
+    ("二楼平面", RAINBOW_SLIDE_CITY / "两层平面/二楼快乐天地平面图.png", (1344, 846, 1160, 822)),
     ("水粉风格", Path("到户外去玩/先把脚踩稳.png"), (0, 1024, 764, 644)),
     ("11 岁 W26 藏蓝翻领出游装", Path("source/小乐的衣柜/穿着藏蓝翻领衫去出游/穿着藏蓝翻领衫去出游.png"), (788, 1024, 304, 644)),
     ("11 岁 D17 儿童手表", Path("source/儿童手表/小乐儿童手表佩戴参考.png"), (1112, 1024, 208, 644)),
@@ -312,7 +312,7 @@ def prepare(args):
     images = [("existing-scene-crop.png", png_bytes(source.crop(args.region))),
               *portraits, (REFINEMENT_BOARD, png_bytes(board))]
     prompt = ("图 1 是长卷的局部。保留原裁切边界、视角、画法、人物和分辨率。只修：" + args.note
-              + f"\n{identity_note}图 {equipment_figure} 上方是滑梯小楼与画法参考，下方是入画的八款摇摇车。")
+              + f"\n{identity_note}图 {equipment_figure} 上方是彩虹滑梯城与画法参考，下方是入画的八款摇摇车。")
     name = "已审长卷原件.png"
     write_plan(args, prompt, refs, context_refs, images, crops,
                refinement={"region": args.region, "source": name, "sha256": sha256(source_data).hexdigest()})
@@ -360,7 +360,7 @@ def prepare_panorama(args):
     uploads = [context_uploads[0], *portraits, context_uploads[1]]
     instructions = (
         "绘制《在童年的乐园里相遇》，延续约 2.45:1 的横向原创水粉绘本画页。"
-        "八个年龄的小乐在滑梯小楼相遇，把八台摇摇车临时集中，在一楼拍一张纪念合照。"
+        "八个年龄的小乐在彩虹滑梯城相遇，把八台摇摇车临时集中，在一楼拍一张纪念合照。"
         "八人各出现一次，每人实坐一台不同摇摇车，共八个孩子与长大后的自己，共八辆主角车辆。"
         "自然错落排列，机器之间各有地面间隙。11 岁小乐靠近画面中心，八个人的脸、身形、膝脚与各车型轮廓都清楚，任何一辆车都不遮住别人的脸或座舱。"
         "按相机的同一消失趋势、地面和主光组织全幅，各车可以略向镜头转动，底座完整着地，有自然的接触影。\n"
@@ -419,7 +419,7 @@ def venue_references(root):
 
     uploads = [(LAYOUT_BOARD, png_bytes(layout)), (ROCKER_BOARD, png_bytes(board))]
     contexts = [
-        {"file": LAYOUT_BOARD, "purpose": "滑梯小楼两层正式平面及一楼机位、水粉画法、11 岁服装和手表", "sources": layout_sources},
+        {"file": LAYOUT_BOARD, "purpose": "彩虹滑梯城两层正式平面及一楼机位、水粉画法、11 岁服装和手表", "sources": layout_sources},
         {"file": ROCKER_BOARD, "purpose": "按人物阶段排列的八款独立摇摇车", "sources": asset_sources},
     ]
     return uploads, contexts
@@ -463,7 +463,7 @@ def render(args):
     else:
         panorama = plan.get("panorama", {})
         if panorama.get("layout") != LAYOUT_VERSION or panorama.get("candidate") not in COMPOSITIONS:
-            raise ValueError("正式候选须使用滑梯小楼一楼的八车纪念合照请求。")
+            raise ValueError("正式候选须使用彩虹滑梯城一楼的八车纪念合照请求。")
         expected = (LAYOUT_BOARD, *identities, ROCKER_BOARD)
     if tuple(name for name, _ in inputs) != expected:
         raise ValueError("实际上传参考的数量、名称或次序与专项配置不同。")
@@ -508,7 +508,7 @@ def main():
     parser.add_argument("--source", type=Path, help="局部精修时使用的完整长卷 PNG")
     parser.add_argument("--region", nargs=4, type=int, metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"))
     parser.add_argument("--note", help="指明局部需要修改的画面细节")
-    parser.add_argument("--candidate", choices=COMPOSITIONS, help="离线准备滑梯小楼一楼的纪念合照构图")
+    parser.add_argument("--candidate", choices=COMPOSITIONS, help="离线准备彩虹滑梯城一楼的纪念合照构图")
     parser.add_argument("--model", help=f"准备请求时覆盖模型，默认 {DEFAULT_MODEL}，可从 XIAOLE_LONGSCROLL_MODEL 配置")
     parser.add_argument("--complexity", choices=COMPLEXITIES,
                         help="准备请求时设置构图复杂度。Sunburst 默认 high，其他模型默认省略；可用 XIAOLE_LONGSCROLL_COMPLEXITY 配置")
