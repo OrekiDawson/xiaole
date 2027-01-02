@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-290",
+      "path": "摇摇车/小乐玩港口拖船摇摇车.png",
+      "bytes": 3449683,
+      "sha256": "8b987ac04123b0456a9b06626e50fa95b01c5dd710155c7e6678f09c7e278cb5",
+      "dimensions": [
+        1920,
+        1430
+      ],
+      "status": "故事画页，笔记本首审，待同版独立复审",
+      "source": "source/摇摇车/港口拖船摇摇车/制作与首审.md",
+      "note": "K08 港口拖船，W22，D17，方舟起稿及 KimiArena 补全底座。"
+    },
+    {
       "id": "P1-200",
       "path": "摇摇车/小火车又开动啦.png",
       "bytes": 2531999,

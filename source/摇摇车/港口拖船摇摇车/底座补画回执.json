@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "b41d607053a100562e162c92a12621e1aeaec1531a63829e088116235fd2b3cb",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T01:39:47.584307700+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2350709,
+    "filename": "p1-290-platform-outpaint.png",
+    "height": 756,
+    "sha256": "c6c18e7b6bffe15e82ae8a0b40086cb1e37c7f189e424158e8db2a7ed0060620",
+    "width": 2080
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 708470,
+      "filename": "platform-crop.png",
+      "repo_path": "platform-crop.png",
+      "role": "edit",
+      "sha256": "8f8486db97dbd846a638420ee661c4e0087542b56558214272564ab07dfe1edd"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "这是小乐儿童绘本原画的下部裁切和下方待补的暖米色空白。只向下补齐，输出同一幅横向裁切，不缩放和重排。画面上方看到橘褐船腹、小乐的鞋和灰防滑脚踏；下半部是蓝灰护罩和被原画截断的低蓝灰底座，周围为渡船等候厅暖色磨石地。\n改动：续画蓝灰固定底座的完整下边、前侧楔形转折和远近角，令其水平接地，右下角露出一小截稳固黑色橡胶垫。接续左侧已经能看见的同款黑胶脚和地面接触阴影。底座与画框之间留一截暖浅灰磨石地，续接细地砖缝及自然方向的窗光和落影。原下沿处的底座只顺势延伸低低一截，别把底座画厚。用原有蓝灰水粉大色块、隐约干笔、柔和光照，软边和纸纹与原图连续。\n保留：上半已画的船腹、独立的蓝灰传动护罩、腿脚、踏板，左侧底座后脚与上沿位置原样。无需改车体、颜色、人物、窗景。不加水印、纹样、轮子、字或新的机构细节。中间过渡只在原图底部少量像素与新画区域之间。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
