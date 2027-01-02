@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-430",
+      "path": "source/小乐的玩具箱/儿童电子积木/儿童电子积木.png",
+      "bytes": 5778359,
+      "sha256": "2c28e924c06ba44bfbe560766944c1076f6c167c15b78a85c96e03104b116061",
+      "dimensions": [
+        2368,
+        1776
+      ],
+      "status": "独立素材，同版双审通过",
+      "source": "source/小乐的玩具箱/儿童电子积木/制作与审阅.md",
+      "note": "T13。规律孔板、四件双按扣模块和三根可独立使用的桥条。"
+    },
+    {
       "id": "P1-420",
       "path": "source/琴声和歌声/口风琴键床、琴盒和独立配件/口风琴键床、琴盒和独立配件.png",
       "bytes": 6446529,

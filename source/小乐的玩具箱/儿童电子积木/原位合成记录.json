@@ -1,0 +1,12 @@
+{
+  "original_sha256": "7d47794eacc3cf883a861b9099c4c39a40587eb948ed885c25d645210b758565",
+  "final_sha256": "2c28e924c06ba44bfbe560766944c1076f6c167c15b78a85c96e03104b116061",
+  "changed_pixel_bounds": [
+    146,
+    128,
+    2210,
+    1426
+  ],
+  "unchanged_zero_mask": true,
+  "kept_non_idat_chunks": true
+}

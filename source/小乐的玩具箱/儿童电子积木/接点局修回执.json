@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "d9ea6ecb2fa45c857a8b4890769b1b8469194c694fdc4f6267167bdeecd06c01",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T05:29:38.261210460+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2719665,
+    "filename": "electronic-toy-terminals.png",
+    "height": 919,
+    "sha256": "ac1b0fa4fa79bdf5f6487b1528c8eca0dc8278bf9fc8bfd8f3ab1c03b6b0370a",
+    "width": 1711
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 1315452,
+      "filename": "灯与风扇原位.png",
+      "repo_path": "灯与风扇原位.png",
+      "role": "edit",
+      "sha256": "bd30b76f3598ab74bb80b0349d87810476c03c1745be7730cce1142e26a3046b"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：只修画面中的黄色灯模块和淡蓝风扇模块，每件仅两个相互分开的银色圆按扣接口，作为各自的两个电气端。黄色灯保留画面中靠左下的圆按扣和靠右上的圆按扣，去掉其余两颗按扣，其处恢复透明琥珀色塑料。淡蓝风扇保留板子左下和右上的两个圆按扣，去掉前缘偏右的第三个，其处恢复淡蓝盖面。接口坐标不改，灯罩、风扇圆护圈和三扇叶的大小、色彩、形状与位置不改。两件与别的桥条不相连，全部静置。\n保留：其他所有零件、包括画面上方多种长度的桥条以及原有短开关；裁切比例、背景、原位和自然投影、水粉质感。不要改电池盒或画出额外的接点、标记、文字、品牌或可选水印。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
