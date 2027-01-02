@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-390",
+      "path": "摇摇车/小乐玩长鼻大象摇摇车.png",
+      "bytes": 2089241,
+      "sha256": "570dfda27b72434a90813f39624e92a78a015efa7d99b87f2f7fefce2e42c0f8",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "status": "故事画页，同版双审通过，待终审",
+      "source": "source/摇摇车/长鼻大象摇摇车/骑乘画页制作与审阅.md",
+      "note": "K13、W24、D17。复用 2026-12-30 终审包修订 PNG 及生成标识。"
+    },
+    {
       "id": "P1-200",
       "path": "摇摇车/小火车又开动啦.png",
       "bytes": 2531999,

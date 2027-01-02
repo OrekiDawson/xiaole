@@ -1,0 +1,7 @@
+Use case: precise-object-edit
+Asset type: 小乐绘本摇摇车故事插画局部精修
+Input image: Ark 第二版候选；修订对象为摇摇车座椅右侧小显示屏。
+Primary request: On the small dark display mounted on the right side of the elephant ride's seat, remove the legible time digits “07:30”. Replace only the digits with a simple solid dark blue screen and one tiny abstract amber dot or soft glow, with no letters, numbers, logos, or symbols that resemble text.
+Constraints: Edit only that small display surface. Keep the elephant ride, rider, child identity and face, clothing, watch, hands, feet, pose, seat, handles, pedals, coin panel, base, background, framing, lighting, watercolor texture, colors, and all other details unchanged. Do not crop or recompose the image. No other text anywhere.
+
+实际生成发生轻微全画面重绘；完整画面已由 Codex 重新初审。右下角保留 ChatGPT 生图角标。
