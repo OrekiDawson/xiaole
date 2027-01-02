@@ -1554,11 +1554,11 @@
     {
       "id": "S15-TABLET-DICTIONARY-01",
       "path": "小乐的小书桌/叶脉用英语怎么说.png",
-      "bytes": 2417654,
-      "sha256": "cb94fac71d1a8a324a32cc01c8ee22b42af7754e1e03f6cbe13370560caaff4d",
-      "status": "S48 北窗版同版双审通过",
-      "source": "source/小乐的小书桌/数字学习/叶脉用英语怎么说北窗版生成记录.json",
-      "note": "BR04 北窗书桌与短木椅，W33 燕麦色居家衣，左腕 D17。小乐查阅 vein、音标、释义和原创例句。"
+      "bytes": 2505202,
+      "sha256": "b817b77ac140b521a6a18020033b44b77eee6d5bac9cbb38b1fd1fc009ca84a6",
+      "status": "S15 北窗跟读版同版双审通过",
+      "source": "source/小乐的小书桌/数字学习/叶脉英语跟读版生成记录.json",
+      "note": "BR04 北窗书桌与短木椅，W33 燕麦色居家衣，左腕 D17。小乐放下触控笔，望着电子词典轻声跟读 vein。"
     },
     {
       "id": "S15-TABLET-ONLINE-01",
