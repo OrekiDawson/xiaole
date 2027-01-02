@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-270",
+      "path": "摇摇车/小乐玩挖掘机摇摇车.png",
+      "bytes": 3357429,
+      "sha256": "a789dd9c90ff05fe8733b5b7a20395aa0639c5c8e3b344bf9b8fc79758643994",
+      "dimensions": [
+        1920,
+        1280
+      ],
+      "status": "故事画页，首审通过，待独立复审",
+      "source": "source/摇摇车/挖掘机摇摇车/制作与首审.md",
+      "note": "K07 挖掘机。W24、D17，双手握杆和双脚踩踏面。首稿和局修回图随附。"
+    },
+    {
       "id": "S50-SHARED-GATE-FRONT",
       "path": "source/小乐的校园生活/固定校园/校门/九年一贯制学校校门正面.png",
       "bytes": 2550073,
