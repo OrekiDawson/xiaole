@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-850",
+      "path": "换鞋进去玩/小乐常去的室内游乐中心/窝在秋千里看朋友.png",
+      "bytes": 2270563,
+      "sha256": "be0c4febaea2472393e445041a64fb1dd4b11ff2eaa0f7bf576f74fdbda42051",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "status": "故事画页，笔记本首审，待同版独立复审",
+      "source": "source/小乐常去的室内游乐中心/快乐天地袜具局修/窝在秋千里看朋友/审阅记录.md",
+      "note": "接通高空吊桥中段桥板与双侧护网，朋友站到彩块旁的秋千摆动范围外。"
+    },
+    {
       "id": "P1-200",
       "path": "摇摇车/小火车又开动啦.png",
       "bytes": 2531999,
