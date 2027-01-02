@@ -1,0 +1,55 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "ff4ce1f4f532c72a129f4d539ad7ed801cdfdaa7c090534f7c43c858811e0a50",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T08:40:26.880523952+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2505202,
+    "filename": "leaf-vein-repeat-english.png",
+    "height": 1024,
+    "sha256": "b817b77ac140b521a6a18020033b44b77eee6d5bac9cbb38b1fd1fc009ca84a6",
+    "width": 1536
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 2417654,
+      "filename": "叶脉用英语怎么说.png",
+      "repo_path": "叶脉用英语怎么说.png",
+      "role": "edit",
+      "sha256": "cb94fac71d1a8a324a32cc01c8ee22b42af7754e1e03f6cbe13370560caaff4d"
+    },
+    {
+      "bytes": 38420,
+      "filename": "电子词典屏幕.png",
+      "repo_path": "电子词典屏幕.png",
+      "role": "prop",
+      "sha256": "0fa6f729972fc4b4a5043187797b1dfddc35ccf2f29899ba75f1d511f65cda72"
+    },
+    {
+      "bytes": 9330481,
+      "filename": "固定卧室.png",
+      "repo_path": "固定卧室.png",
+      "role": "prop",
+      "sha256": "3a4a7b22e52c7bf3e8f1f3fec6b9965d03b6a08205cd55ce3abaa1289b750132"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：只修第一张《叶脉用英语怎么说》的故事视角和小乐动作。同一张北窗里的木书桌、同一孩子和同一件柔软燕麦色 W33 毛衣。镜头从第一张的远侧面轻移至桌子前缘偏右的稍低三分之四视角，仍略能看到桌面，取人物胸口以上和完整平板、白纸与原小叶片。把画面组织成小乐低低跟读屏幕上单词的瞬间。他嘴唇轻微分开、眼睛专注望向平板，右手指尖压住白纸角或轻触叶片旁，触控笔放在纸侧，左手自然搭在木桌边并露出一只深蓝方壳儿童手表。表现悄悄读 vein 的嘴形，动作安静，不能举手或用笔指屏。窗仍在北侧，日光沿原方向照入。平板保持同一深色支架和外壳，屏幕朝向小乐且从画面能看清；屏幕仅用第二图电子词典界面，清楚显示 vein 与原叶片小图，现有屏幕排版尽量保真。\n保留：小乐既有童颜、发型和体型，同一 W33 燕麦衣、D17 左腕手表、同一木椅、北窗位置、桌面和平板、真实叶片、暖光和水粉纸纹。第三张正式卧室参考用于固定北窗书桌、坐椅和童房位置。与第一图保持同样横向 3:2 画幅与柔和色彩。只交一张，不新增人物、图标装饰、对话气泡、其他文字或可选水印。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
