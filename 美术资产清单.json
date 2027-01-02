@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-410",
+      "path": "小乐和家人/家人陪小乐玩玩具.png",
+      "bytes": 2148771,
+      "sha256": "ec449a94c9e36220fede65d1947b46e5333945ca31a8fe68fa9d19baa3041a8e",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "status": "故事画页，同版双审通过，待终审",
+      "source": "source/小乐和家人/家人陪小乐玩玩具/制作与审阅.md",
+      "note": "FM12、W24、D17。沿旧包七分裤版，局部将原表移到左腕。"
+    },
+    {
       "id": "P1-200",
       "path": "摇摇车/小火车又开动啦.png",
       "bytes": 2531999,
