@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-370",
+      "path": "摇摇车/小乐玩彩虹云朵摇摇车.png",
+      "bytes": 6081604,
+      "sha256": "34887a59a8291ec276a6fc35ea90ceca839a2cff32d2c3ee75300f3fa5cf6460",
+      "dimensions": [
+        2368,
+        1776
+      ],
+      "status": "故事画页，同版双审通过，待终审",
+      "source": "source/摇摇车/彩虹云朵摇摇车/骑乘画页制作与审阅.md",
+      "note": "K20、W22、D17。复用 2026-12-30 终审包原始 PNG 及生成标识。"
+    },
+    {
       "id": "P1-200",
       "path": "摇摇车/小火车又开动啦.png",
       "bytes": 2531999,
