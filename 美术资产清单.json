@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-400",
+      "path": "小乐的日常生活/用磁片搭起小房子.png",
+      "bytes": 5502739,
+      "sha256": "8807e59eae23411445c73fae5e64de38d5018f062f57ed1dee6a805fb795139f",
+      "dimensions": [
+        2368,
+        1776
+      ],
+      "status": "故事画页，同版双审通过，待终审",
+      "source": "source/小乐的日常生活/用磁片搭起小房子/制作与审阅.md",
+      "note": "L16、W19、D17。12 月 30 日方舟稿原位局修磁片接触、屋顶接缝及表盘首字。"
+    },
+    {
       "id": "P1-200",
       "path": "摇摇车/小火车又开动啦.png",
       "bytes": 2531999,

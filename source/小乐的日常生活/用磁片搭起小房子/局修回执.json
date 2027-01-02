@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "f850e6a67aefed29bd5ff86d330b448bf0bf46c92a7a8f611a894f5ccd9b3db8",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T04:36:48.541006628+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2577913,
+    "filename": "magnetic-roof-contact.png",
+    "height": 920,
+    "sha256": "047c6e64bc30872326dab101b4fbd9c0bebf271e36380c15a2b3b3396d79bae0",
+    "width": 1710
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 781571,
+      "filename": "磁片与手部原位.png",
+      "repo_path": "磁片与手部原位.png",
+      "role": "edit",
+      "sha256": "d9625a832d6ccac7b11a5eec1fcbf5f5faed90e3b4da84ebff92849bfccbb120"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：局部精修 P1-400《用磁片搭起小房子》的原位裁片。小乐左手食指和拇指分别从上、下夹住这一块黄色透明三角磁片的近边，拇指末节自然露出一点。让这块待装的磁片的连接边和相邻透明青色墙的上沿平行对齐，只留一道细而均匀的缝，像边框即将吸住。右边已搭好的屋顶仍是透光的琥珀黄山墙和坡面。把山墙中央两块三角片的竖向共享边严丝合缝接在同一平面，上端一个顶点，下端在同一条青色墙顶，相邻两条外斜边干净可辨。后侧黄色坡面沿山墙斜边贴合，屋脊连到远侧对应顶点，所有受力接点沿片边发生。保持左侧屋顶待装的空口。把左腕手表现有屏显首字符 D 修回 0，保留原字高、暖黄像素字和小图标，读作 07:30。\n保留：原位裁片的边界和裁切比例，保持墙面、服装、腿、手臂、手表壳与表带、青色蓝色磁片墙的每个既有边界。黄色磁片沿用原有厚度、透明度、圆角、磁钢和色彩，保留原有光向、粒度、纸纹与手绘水粉笔触。不可增加磁片数量或改成实色拼插积木。仅修左手与黄片接触、黄色屋顶接缝和屏幕首字符。原背景、裁片边缘和其他部位原样。按输入构图出单张，无额外装饰或新增可选水印。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
