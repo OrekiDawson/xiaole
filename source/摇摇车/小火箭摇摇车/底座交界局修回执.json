@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "def0c0bd96d333efacc8f6190f60deee153a9522736cf6bcd62ebf7cc3149e55",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T02:42:22.188955793+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2302842,
+    "filename": "ride-rocket-base.png",
+    "height": 934,
+    "sha256": "2aa46e1fe08b30688fbb8cf357c6fad50350e5a81395bf382013ef1cb9ded0ff",
+    "width": 1684
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 400503,
+      "filename": "rocket-base.png",
+      "repo_path": "rocket-base.png",
+      "role": "edit",
+      "sha256": "e558d6b18193740c66f4ee26300d08f24fa58c44b9907be0f7032a79f836fdf0"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "这是固定底座与火箭造型车的局部裁切。保留原来的红白蓝火箭外壳、原座舱边缘、两脚、浅色地面和宽贴地底盘。仅修改舱底红色收腰托颈和底座交界：在舱底下做一只紧凑的封闭红蓝灰软边罩，罩分为上部跟随舱体的短厚壳和下部固定在宽底座上的罩座，两部分有一条很细的哑蓝灰重叠边和柔和投影，明确活动舱与固定底座相接。暗面保留水粉色块和自然光，不露出金属轴或开口，不增大底盘、不做电线、标牌或新部件。严格沿图边界和输入水粉笔触，只交这一小块精修。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

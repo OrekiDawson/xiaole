@@ -1,0 +1,48 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "c5dc6db9197db4e7531a07477a5578ccdd689c634e36e39aa8a357c5d8232704",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T02:42:21.604344256+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2393599,
+    "filename": "ride-rocket-wrist.png",
+    "height": 1052,
+    "sha256": "b560569fbb5a5f951dafa719ebb83c0c47d5b162c20ca0aeef2ae1df6049ca4c",
+    "width": 1494
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 124872,
+      "filename": "rocket-wrist.png",
+      "repo_path": "rocket-wrist.png",
+      "role": "edit",
+      "sha256": "b59eabd3341d26c439528edbbb37e2dde38882c6c53cd630e784075d8f208bc1"
+    },
+    {
+      "bytes": 2137283,
+      "filename": "D17.png",
+      "repo_path": "D17.png",
+      "role": "prop",
+      "sha256": "c11f216cccc0a7ed44d967a3d8100e2f18bb37a7c7d67dbfdc62fed0b54a648b"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "原图局部水粉精修。保留图一的两只手及其对原来两只红控制件的握持和间距，手指姿势与袖口位置保持。只把蓝色儿童手表从画面下方靠近镜头的腕部移除，用原色金棕色针织袖口接肤色；把图二同款深蓝表带及蓝色方形表装在画面上方更远、靠近直立红操纵杆的另一只手腕，表壳随手腕转角，腕带绕腕，原处暗蓝环以这一个表带替代。唯一一块表，不画第二个蓝带。保持人物的衣服、红色车壳、纸面与自然暖光及所有背景。无额外字样或可选水印。输出输入局部原比例，不扩图。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
