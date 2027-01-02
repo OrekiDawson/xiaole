@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "a97541cb221f7e79acae64e017404d82c053932bd070f06547036677fdf08992",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T02:32:19.774640518+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2276736,
+    "filename": "p1-850-right-landing.png",
+    "height": 1098,
+    "sha256": "8da9ea5f37161a650554afe915553d83137e46aa89b55ebc21e4108af80a6c9d",
+    "width": 1433
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 300345,
+      "filename": "右桥端.png",
+      "repo_path": "右桥端.png",
+      "role": "edit",
+      "sha256": "eabc78c9137c670c57e81d9e72a0305bce2dd858888e76d169941c2f0aa652e0"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "原创水粉绘本背景局修。图一是需要编辑的横幅裁切，保留机位、暖窗光、纸面纹理和图一的原始边界。只处理吊桥右端接进橙色软包构架的一小段。左侧木踏板沿下垂弧线向右抬升，接到图一右侧的橙色软包架。把桥最后几块踏板直接接在一块短而可读的同高矩形落脚平台上，能够看见平台踏面和外侧软边，桥板与平台齐平，无空隙。平台向右接进软包支架，可在两侧各见一根小立柱作为护网收口。近远两道浅米黄护网与两根青灰扶绳，各自沿原有曲线接到对应立柱，能够看懂两道护网夹出相通的通道。红色横杆和原橙色构件移开一点或自然退到平台之后，留出踏板和收网接点的视线；右下竖直绳格和上方窗、植物、既有右侧设备保留。左边已经连续的吊桥和窗光保持原样。不要重画边界，不加人物、字样、碎笔触或可选水印。输出处理后的完整局部裁切，幅面与输入一致。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

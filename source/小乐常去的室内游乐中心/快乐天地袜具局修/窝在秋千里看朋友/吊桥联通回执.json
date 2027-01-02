@@ -1,0 +1,68 @@
+{
+  "合成": {
+    "base_sha256": "d303e699176f93dd06dddce3cd28769b77abfe6be984fbf54e204aa46b8fb351",
+    "submitted_crop_box": [
+      640,
+      0,
+      1190,
+      566
+    ],
+    "returned_png_sha256": "dd8f123f56db28f28bae71188e2b1d360b4350936f7320f40e65b3e0c5c81e79",
+    "final_png_sha256": "be0c4febaea2472393e445041a64fb1dd4b11ff2eaa0f7bf576f74fdbda42051",
+    "final_size": [
+      1448,
+      1086
+    ],
+    "mask_sha256": "07e036d42c5154b60f7f40801706b562cded198dd698395d496e150fb671fd1f",
+    "unchanged_outside_mask": true,
+    "unchanged_pixel_count_outside_mask": 1444946
+  },
+  "服务": {
+    "cache": {
+      "hit": false,
+      "key": "4e47398aa12b65fd73bea380fd590c502c2aaa403c637ac5a2e3fd8ec3144065",
+      "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "created_at_utc": "2027-01-02T01:26:43.026313800+00:00",
+    "endpoint": "/v1/images/edits",
+    "output": {
+      "bytes": 1971870,
+      "filename": "p1-850-continuous-bridge.png",
+      "height": 1272,
+      "sha256": "dd8f123f56db28f28bae71188e2b1d360b4350936f7320f40e65b3e0c5c81e79",
+      "width": 1236
+    },
+    "provider": "kimiarena",
+    "references": [
+      {
+        "bytes": 413163,
+        "filename": "bridge-crop.png",
+        "repo_path": "bridge-crop.png",
+        "role": "edit",
+        "sha256": "442d3c8a562e4d7d5cbf53979bcb738831f91e47ad9252d8092c6f2277495bc4"
+      },
+      {
+        "bytes": 2646195,
+        "filename": "playground.png",
+        "repo_path": "playground.png",
+        "role": "prop",
+        "sha256": "4308df1b3bf5ca9b01c9dce9d95976cbc75c04c1003241d2ece3fb6c1fd47c18"
+      }
+    ],
+    "request": {
+      "model": "gpt-image-2",
+      "n": 1,
+      "output_format": "png",
+      "prompt": "这是一张原创儿童水粉绘本的 550×566 局部裁切。图一是需要编辑的画面，图二只参考商场儿童乐园软包框架的形状、光泽和色调。\n改动：图一中央一根贯穿楼板到地面的宽橙色墙柱和上面两块橙蓝装饰挡住了桥。沿图一两个断口接出非常短的一段低点圆弧，令左右两段成为一座可连续穿越的高处吊桥。中央逐条接齐现有两道青灰顶扶绳、两面浅暖白织网、桥板近边和桥板远边。原有橙暖桥板依原有透视续画，中央能看见踏板连续穿过，在两网之间有一条走道。以右边上下两根顶绳和左边原有双层栏网接点为锚点，远侧网淡、近侧网略深，暖橙软包边缘沿现挡网下边自然接入。桥下可见一根细而低调的暖橙软包托架，向下止于现有低软包块附近，桥面以上空气和窗光贯通，视线能穿过网。不画跨楼层墙柱；原柱顶到上方梁的区域恢复相邻的暖白墙、顶棚和窗内细部，在低部补相邻建筑的留白和光照。\n保留：两侧现有彩色设施、桥两端角度与颜色、窗台、轻微水粉纸纹和大形亮面、天花梁、左下粗秋千绳、人物及人物光影。只画中段和原柱轮廓周围，准确锚定左右断口，画面不重新构图。原有暖色阳光、轻柔的饱和度、不加碎笔触，不加可选水印。输出编辑后的整张局部裁切，保持图一的近方形幅面与取景。",
+      "quality": "high",
+      "size": "auto"
+    },
+    "retries": [],
+    "schema": 1,
+    "scope": "assets",
+    "sdk": {
+      "name": "xiaole-image",
+      "version": "0.2.0"
+    }
+  }
+}
