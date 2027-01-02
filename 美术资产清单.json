@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-340",
+      "path": "source/小乐的玩具箱/音乐玩具/玩具电子琴/小小的玩具电子琴.png",
+      "bytes": 2374923,
+      "sha256": "668caf0547d2bc7b5b3b99b1ae1d8869b97194fb4f10d5ae27b144d2db18db1d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "status": "独立素材，首审通过待复审",
+      "source": "source/小乐的玩具箱/音乐玩具/玩具电子琴/制作与审阅.md",
+      "note": "复用 2026-12-30 终审包精修原 PNG。14 白键、10 黑键，供 P1-990 核对同款琴体。"
+    },
+    {
       "id": "P1-200",
       "path": "摇摇车/小火车又开动啦.png",
       "bytes": 2531999,
