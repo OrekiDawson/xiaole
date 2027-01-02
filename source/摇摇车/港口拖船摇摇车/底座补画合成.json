@@ -1,0 +1,28 @@
+{
+  "reference_sha256": "31f29559e821efa70b0b51a1946b877b436bfb6a69e172ede9d8a2956dbe7512",
+  "submitted_box": [
+    160,
+    945,
+    1770,
+    1280
+  ],
+  "submitted_canvas_size": [
+    1610,
+    585
+  ],
+  "returned_sha256": "c6c18e7b6bffe15e82ae8a0b40086cb1e37c7f189e424158e8db2a7ed0060620",
+  "mask_sha256": "69392fda0a7a455db83291adb9db4bb5f49d7d46c84aebd1d8d3afe61ebcdf74",
+  "final_sha256": "8b987ac04123b0456a9b06626e50fa95b01c5dd710155c7e6678f09c7e278cb5",
+  "final_size": [
+    1920,
+    1430
+  ],
+  "unchanged_outside_mask": true,
+  "left_floor_padding_px": 160,
+  "right_floor_padding_px": 150,
+  "right_floor_seam_extension": 0.26,
+  "transition_rows": [
+    1040,
+    1250
+  ]
+}
