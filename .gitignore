@@ -22,8 +22,7 @@ node_modules/
 /tests/live2d/avd-harness/build/
 /tests/live2d/avd-harness/dist/
 
-# 本机跨设备连接配置与文件交接区
-/handoff/
+# 本机跨设备连接配置
 /tools/devices.local.json
 
 # 素材临时校验文件

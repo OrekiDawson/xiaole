@@ -1,10 +1,10 @@
 # 小乐的图生图工具
 
-当前制作入口为统一 Rust CLI。通过 Git 同步仓库后，Windows 使用 [xiaole-image.exe](../image-cli/bin/x86_64-pc-windows-gnu/xiaole-image.exe)，Linux 使用 [xiaole-image](../image-cli/bin/x86_64-unknown-linux-gnu/xiaole-image)。运行 `--help` 查看命令、渠道配置和双平台示例；开画前用 `--print-prompt` 离线核对。两端正式文件采用本地同源码构建。运行无需安装 MSYS2 或 Rust。现行配置见[提示词与中文帮助](#统一-rust-工具的提示词与中文帮助)。
+当前制作入口为统一 Rust CLI。通过 Git 同步仓库后，Windows 使用 [xiaole-image.exe](../image-cli/bin/x86_64-pc-windows-gnu/xiaole-image.exe)。运行 `--help` 查看命令和渠道配置，开画前用 `--print-prompt` 离线核对。运行正式 Windows 程序无需安装 MSYS2 或 Rust。Linux 按需从源码构建或验证。现行配置见[提示词与中文帮助](#统一-rust-工具的提示词与中文帮助)。
 
 ## 在独立目录使用
 
-工具采用 MIT 许可证。将对应平台的二进制放入 PATH 后，可在任意目录运行。准备提示词文件（新文本用 UTF-8 无 BOM），并按下文配置 Provider 或使用本机默认配置。
+工具采用 MIT 许可证。将正式 Windows 程序或本地构建的二进制放入 PATH 后，可在任意目录运行。准备提示词文件（新文本用 UTF-8 无 BOM），并按下文配置 Provider 或使用本机默认配置。
 
 ```sh
 xiaole-image --config providers.json --output 画稿 --execute generate --scope assets --prompt 提示词.txt --name garden
@@ -29,14 +29,14 @@ Windows 在 PowerShell `-NoProfile` 中运行 `xiaole-image.exe`，参数相同�
 绘制新画页时在构图中预留文字位置。文字与注音用 SVG、Pillow 等确定性排版工具或可编辑图层制作，并与画稿合成。既有画页需要上字或纠正文字时复用底图。纯排版直接本地处理，无需调用生图或精修服务。
 
 1. 先定稿汉字、标点和读音。幼儿、学龄前及小学低年级用霞鹜文楷排汉字，用 LxgwPinyinFont 排拼音。逐字核准上下文中的多音字、声调和轻声后，将拼音置于对应汉字上方。标点位置预留空位，不占用注音。小学高年级及以上沿用 MiSans，默认不标拼音。
-2. 在工具中显式选择两端使用的对应字体。先试排长音节、带声调字母和相邻行，按实际字宽、拼音宽度及行间距检查对齐和重叠，避免字体回退。需要透视的文字先排成独立图层，再随纸面或屏幕合成。可参照[题面排版与合成](../../source/小乐的校园生活/数学计算与尺具/README.md)的四角投影做法。
+2. 在工具中显式选择验收使用的字体。先试排长音节、带声调字母和相邻行，按实际字宽、拼音宽度及行间距检查对齐和重叠，避免字体回退。需要透视的文字先排成独立图层，再随纸面或屏幕合成。可参照[题面排版与合成](../../source/小乐的校园生活/数学计算与尺具/README.md)的四角投影做法。
 3. 保留底图、校定文字与可编辑文字层，另导合成图。在原尺寸和正文预览尺寸核对字形、声调、对齐及背景对比。README 正文与标题采用普通简体中文 Markdown。详见[绘本字体与注音规范](../../docs/制作规范.md#各年龄阶段的绘本字体与注音)。
 
 ## 旧 Python 入口记录
 
 下文的常规 Python 命令和验收记录保留供历史画稿追溯。常规新任务使用 Rust，八阶段长卷使用专项 Python。
 
-常规正式入口是两平台的 `tools/image-cli/bin/`。新图及大幅重绘使用火山方舟 Seedream-5.5，局部精修及小幅修改使用 KimiArena。八阶段长卷单独使用专项 Python 程序。Rust 保留显式备用 Codex Server，沿用官方 Codex ChatGPT 登录状态，结果按现有产物记录流程保存。
+Windows 正式入口见上方二进制链接。新图及大幅重绘使用火山方舟 Seedream-5.5，局部精修及小幅修改使用 KimiArena。八阶段长卷单独使用专项 Python 程序。Rust 保留显式备用 Codex Server，沿用官方 Codex ChatGPT 登录状态，结果按现有产物记录流程保存。
 
 Seedream-5.5 生图按创作类型选定默认尺寸，输出 PNG 并关闭可见水印。
 
@@ -82,7 +82,7 @@ Linux 在已加载 `.bashrc` 的 Bash 中执行同一脚本。
   --reference "pose=<适用的姿态构图参考.png>"
 ~~~
 
-默认进行离线预检。需要出图时用同一命令加 `--execute`。两位 Codex 按当前任务协调调用，现有图可用时直接取用。请求超时或结果不明时先核对方舟用量与产物，再决定是否重试。
+默认进行离线预检。需要出图时用同一命令加 `--execute`。各 Agent 按当前任务协调调用，现有图可用时直接取用。请求超时或结果不明时先核对方舟用量与产物，再决定是否重试。
 
 历史 Python 入口曾默认输出到仓库忽略的 `tmp/seedream/`（仅供历史追溯，不作为当前运行或路径依据）；桌面工作副本仍输出到 `xiaojingtong-natural-pet/concepts/ark/`。每张 PNG 配一份同名 JSON，记录模型与 SDK 版本、发送的提示词、实际尺寸配置、有序参考图角色与 SHA-256、输出尺寸和校验值；不保存凭据、图像 Base64、绝对参考路径或完整服务响应。审阅通过后，将合格的 PNG 和必要参考图登记并推到 GitHub 主分支。自动生成的 JSON 按实际用途留存。
 
@@ -162,11 +162,11 @@ Rust 的 `edit` 和 `refine` 默认通过既有 KimiArena `/images/edits` 适配
 
 ## 统一 Rust 工具的构建、验收与交付
 
-### 两台设备的长期维护规则
+### 工具维护与独立复审
 
-台式机与笔记本上的 Agent 均可实现并自检工具修改，也可独立复审、整合与交付。Rust 生图工具、API 协议、提示词增强、文件处理、跨平台兼容和编译交付等重要修改，须由另一位 Agent 复审后再正式交付。复审对照改动范围和已有自检结果，检查正确性、缺陷风险、兼容、安全及用户授权范围，按实际疑点补测。低风险改动灵活处理，按实际情况记录是否经过双审。
+符合要求的 Agent 均可实现并自检工具修改，也可独立复审、整合与交付。Rust 生图工具、API 协议、提示词增强、文件处理、跨平台兼容和编译交付等重要修改，须由另一位 Agent 复审后再正式交付。复审对照改动范围和已有自检结果，检查正确性、缺陷风险、兼容、安全及用户授权范围，按实际疑点补测。低风险改动灵活处理，按实际情况记录是否经过双审。
 
-开发方在蜂巢提交候选版本、自检结果及需要复核的事项，按[非阻塞协作规则](../../docs/制作规范.md#蜂巢协作与相互唤醒)处理新请求或继续其他任务。两位 Agent 随实际进展主动唤醒对方。复审通过后，复审方同步最新主线、解决冲突并整合推送。发现实质问题时交开发方修订，复审最终候选。审阅结论随现有任务记录。工具改动采用候选分支交接和主线交付，不创建 PR，不建立常驻 CI。
+开发方在蜂巢给出实际文件路径、自检结果和待复核事项，按[非阻塞协作规则](../../docs/制作规范.md#蜂巢协作与相互唤醒)处理新请求或继续其他任务。两位 Agent 随实际进展主动唤醒对方。复审通过后，复审方同步最新主线、解决冲突并整合推送。发现实质问题时交开发方修订，复审最终候选。审阅结论随现有任务记录。工具改动按[文件交接](../../docs/制作规范.md#文件交接)执行，由复审端交付 GitHub main。
 
 ### 提示词和配置的编码
 
@@ -176,7 +176,7 @@ Git 诊断默认 UTF-8；Windows 可用 XIAOLE_GIT_OUTPUT_ENCODING 指定实际�
 
 ### 构建与候选提取
 
-**本地原生构建与交叉预检。** Oreki-Desktop 在 Windows 以 Rust GNU 和 MSYS2 UCRT64 原生构建、测试及部署 Windows PE。Oreki-Laptop 在 Ubuntu 以 Rust GNU 原生构建、测试及部署 Linux ELF。image-cli 须从同一源码分别通过两种原生构建与实跑，再按同版双审正式交付；xiaole-sync 仅在 Windows 原生构建、测试及部署。两端可按需做交叉编译预检，Desktop 可用 Zig 与 cargo-zigbuild 检查 Linux 构建兼容性，Laptop 可用 MinGW-w64 检查 Windows 构建兼容性。交叉产物仅用于本地预检。工具链按需复用，CI 可按实际需要备用。
+**本地原生构建与交叉预检。** image-cli 的正式交付在 Windows 使用 Rust GNU 和 MSYS2 UCRT64 原生构建、测试及部署 Windows PE，按同版独立复审验收。保留 Linux 源码兼容性，可按改动范围选择原生验证或交叉预检。交叉产物供本地预检使用。xiaole-sync 继续在 Windows 原生构建、测试和部署。工具链按需复用，CI 可按实际需要备用。
 
 在仓库根目录运行以下构建命令。Windows 示例采用 MSYS2 默认安装位置，工具链设置仅在当前 PowerShell 会话生效。
 
@@ -192,6 +192,8 @@ cargo +stable-x86_64-pc-windows-gnu test --locked --release --target x86_64-pc-w
 cargo +stable-x86_64-pc-windows-gnu build --locked --release --target x86_64-pc-windows-gnu --manifest-path $manifest
 ```
 
+Linux 源码兼容性按需验证。以下是原生验证示例。
+
 ```bash
 export CARGO_PROFILE_RELEASE_STRIP=symbols
 manifest=tools/image-cli/Cargo.toml
@@ -199,11 +201,11 @@ cargo +stable-x86_64-unknown-linux-gnu test --locked --release --target x86_64-u
 cargo +stable-x86_64-unknown-linux-gnu build --locked --release --target x86_64-unknown-linux-gnu --manifest-path "$manifest"
 ```
 
-两端可先用 `cargo fetch --locked` 准备锁定依赖，再为构建和测试加上 `--offline`。构建结果默认位于 `tools/image-cli/target/<目标>/release/`，也可用 `CARGO_TARGET_DIR` 指定仓库外的目录。用 `tools/image-cli/tests/verify_release.py` 在本机验证新二进制，可传入现行正式二进制作为第二个参数作兼容性对照。Windows 在移除 MSYS2 路径的普通 CMD 和 PowerShell 中验收并记录 PE 导入的 DLL，Ubuntu 记录 ELF 的 GLIBC 符号版本。完成双审后，将同版二进制提交到对应的 `bin/<目标>/` 目录。旧的 CI 构建模板仅供查阅此前的 MSVC 构建流程。
+本地可先用 `cargo fetch --locked` 准备锁定依赖，再为构建和测试加上 `--offline`。构建结果默认位于 `tools/image-cli/target/<目标>/release/`，也可用 `CARGO_TARGET_DIR` 指定仓库外的目录。用 `tools/image-cli/tests/verify_release.py` 在本机验证新二进制，可传入现行正式二进制作为第二个参数作兼容性对照。Windows 在移除 MSYS2 路径的普通 CMD 和 PowerShell 中验收并记录 PE 导入的 DLL。完成双审后，将验收使用的 PE 提交到 `bin/x86_64-pc-windows-gnu/`。旧的 CI 构建模板保留为历史参考。
 
 ### 交叉编译预检
 
-Desktop 在已配置 Rust 与 MSYS2 的 PowerShell 7 中，将已安装的 Zig 0.15.2 加入 PATH，使用 cargo-zigbuild 0.25.1 和 Rust 的 Linux GNU 目标。Laptop 使用已验证的 Ubuntu gcc-mingw-w64-x86-64-posix、Rust Windows GNU 目标及 MinGW-w64 的归档工具。
+Windows 在已配置 Rust 与 MSYS2 的 PowerShell 7 中，将已安装的 Zig 0.15.2 加入 PATH，使用 cargo-zigbuild 0.25.1 和 Rust 的 Linux GNU 目标。Ubuntu 可使用已验证的 gcc-mingw-w64-x86-64-posix、Rust Windows GNU 目标及 MinGW-w64 的归档工具。
 
 ```powershell
 cargo zigbuild --locked --release --target x86_64-unknown-linux-gnu.2.34 --manifest-path tools/image-cli/Cargo.toml
@@ -216,10 +218,7 @@ export AR_x86_64_pc_windows_gnu=x86_64-w64-mingw32-ar
 cargo build --locked --release --target x86_64-pc-windows-gnu --manifest-path tools/image-cli/Cargo.toml
 ```
 
-交叉预检按改动范围选做，使用独立的本机暂存目录保存产物。正式程序使用对应系统原生构建并验证的版本。
-
-
-
+交叉预检按改动范围选做，产物使用现有项目 temp。正式交付使用通过 Windows 原生测试的 PE。
 
 ### Windows 原生终端验收
 
@@ -233,7 +232,7 @@ CMD 中直接传入 `/h`，确认收到完整的简体中文根帮助，和 `--h
 
 反馈注明 Commit SHA、平台、工具版本、复现命令、经脱敏的输出或图片，以及预期与实际差异和具体修改建议。源码推断标为待验证建议。只做必要的服务调用，自动化测试使用本地模拟数据，真实 API Key 和代理凭据由本机运行环境提供。影响正式二进制的修复由本地工具链构建新候选并复验。仅修改文档或工作流模板时，按实际影响验证。
 
-双机实跑与独立复审通过后，复审方整合已验收的同源码双平台产物。保留共用本地工具链及备用工作流模板，仅清理不再需要的临时产物。
+Windows 原生测试与同版独立复审通过后，由复审方将所验 PE 随源码合入 main。清理失效的临时产物。
 
 ## 统一 Rust 工具的维护验收范围
 
@@ -274,11 +273,11 @@ Windows 与 Linux 的 `--help`、`-h` 输出同等完整的简体中文说明；
 
 ### 验收与迁移
 
-随源码和模板变更更新相应工具文档。按影响范围复用现有离线验证，重点覆盖实际修改及可能受影响的既有行为。两台设备运行同一候选提交的各平台二进制，按上面的构建与交付规则接续。确需清理时只清理不再需要的临时产物，保留共用工具链。仓库保留旧 Python 入口供历史画稿追溯，当前制作统一使用正式 Rust CLI。
+随源码和模板变更更新相应工具文档。按影响范围复用现有离线验证，重点覆盖实际修改及可能受影响的既有行为。正式候选按上面的 Windows 原生构建与交付规则验收；Linux 按实际影响验证源码兼容性。确需清理时只清理不再需要的临时产物，保留共用工具链。仓库保留旧 Python 入口供历史画稿追溯，当前制作统一使用正式 Rust CLI。
 
 ## 现行制作使用边界
 
-新任务使用统一 Rust CLI，旧 Python 示例仅供历史追溯。两台设备使用各自授权凭据，项目临时文件统一使用 `~/dsh-go-work/workspace/temp/`，通过工具参数、配置或进程级环境变量指定，不主动使用系统临时目录，不修改系统全局配置。纸面文字、范字、算式及批改符号须朝向实际阅读者；在正文明确要求并通过 `--print-prompt` 核对，活动参数以当前二进制帮助及实际实现为准，不假定未确认的选项已经可用。成图后由两位制作成员独立实看同一版本，复审方按现行制作规范交付。CI 仅按实际需要备用，不设常驻工作流，不为文档调整重复构建或消耗生图额度。
+新任务使用统一 Rust CLI，旧 Python 示例仅供历史追溯。各 Agent 使用所在设备的已授权凭据，项目临时文件统一使用 `~/dsh-go-work/workspace/temp/`，通过工具参数、配置或进程级环境变量指定，不主动使用系统临时目录，不修改系统全局配置。纸面文字、范字、算式及批改符号须朝向实际阅读者；在正文明确要求并通过 `--print-prompt` 核对，活动参数以当前二进制帮助及实际实现为准，不假定未确认的选项已经可用。成图后由两位制作成员独立实看同一版本，复审方按现行制作规范交付。CI 仅按实际需要备用，不设常驻工作流，不为文档调整重复构建或消耗生图额度。
 
 ### 原生批处理
 
@@ -292,7 +291,7 @@ Windows 与 Linux 的 `--help`、`-h` 输出同等完整的简体中文说明；
 xiaole-image --execute batch --report 两项.results.json -- --task generate --scope assets --prompt 新图.txt --name new --task refine --scope assets --prompt 修订.txt --reference edit=底图.png --name revised
 ```
 
-在本机渠道配置的顶层添加 `batch_limits`。例如 `{"batch_limits":{"ark":{"total":7,"reserved_for_other_devices":2}}}` 表示同账号总并发为 7，本机最多使用 5，为其他设备留 2。同一 API 根地址的渠道别名合用额度，配置多个上限时取最小可用值。没有额度配置时，同一 API 根地址每次批处理最多同时运行一项。确认真实额度后协调两台机器的份额，并计入同时运行的其他请求。共享额度未确认时，错开两机对同一渠道的提交。
+在本机渠道配置的顶层添加 `batch_limits`。例如 `{"batch_limits":{"ark":{"total":7,"reserved_for_other_devices":2}}}` 表示同账号总并发为 7，本机最多使用 5，为其他设备留 2。同一 API 根地址的渠道别名合用额度，配置多个上限时取最小可用值。没有额度配置时，同一 API 根地址每次批处理最多同时运行一项。确认真实额度后协调各 Agent 的并发份额，并计入同时运行的其他请求。共享额度未确认时，错开各 Agent 对同一渠道的提交。
 
 执行结果默认写入清单旁的 `清单.json.results.json`，命令行任务默认用 `batch.results.json`。也可用 `--report` 指定以 `.results.json` 结尾的路径。使用 `--retry-failed` 继续上次的失败或未完成任务，保留条目顺序及名称。每项报告保留状态、原因和实际重试记录。既有成品按原请求身份、路径及 PNG 和生成记录核验，规范文本的更新若未改变实际请求，可继续使用已交付的结果。
 
