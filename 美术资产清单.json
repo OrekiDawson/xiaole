@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "S50-SHARED-GATE-FRONT",
+      "path": "source/小乐的校园生活/固定校园/校门/九年一贯制学校校门正面.png",
+      "bytes": 2550073,
+      "sha256": "eaad2ec94960a0e253d68523be3faa199cfae49e690e8295d745df73e130eb99",
+      "dimensions": [
+        1482,
+        1061
+      ],
+      "status": "正式固定参考，同版独立双审通过",
+      "source": "source/小乐的校园生活/固定校园/校门/制作与取景.md",
+      "note": "P1-250。复用两机实看过的校门正面原字节，入口方位接现行 S50。"
+    },
+    {
       "id": "P1-200",
       "path": "摇摇车/小火车又开动啦.png",
       "bytes": 2531999,
