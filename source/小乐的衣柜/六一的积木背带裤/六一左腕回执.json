@@ -1,0 +1,48 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "19c5d8e42cd665b80ade0e78788c7d225d28d06b892e42f7f334872f2d8b2080",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T03:01:47.986639094+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2209345,
+    "filename": "p1-330-left-wrist.png",
+    "height": 861,
+    "sha256": "7da558c6743a35a8f503925bec3d98469ab00ccf7bd2a4490880a4c0dffdcfe6",
+    "width": 1827
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 114854,
+      "filename": "腕部核看.png",
+      "repo_path": "腕部核看.png",
+      "role": "edit",
+      "sha256": "4f1f4ce72d1d8165a65b20ccbf40367d80fe7327195f54a9420448686df84605"
+    },
+    {
+      "bytes": 2137283,
+      "filename": "D17.png",
+      "repo_path": "D17.png",
+      "role": "prop",
+      "sha256": "c11f216cccc0a7ed44d967a3d8100e2f18bb37a7c7d67dbfdc62fed0b54a648b"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "局部精修原创儿童绘本。保持两臂分别伸向同一块黄色长积木、原有两手指节和接触姿势、蓝白短袖、草绿背带和水粉自然受光。将画面下方较近的右手腕的方表和蓝带移除，露出自然的皮肤。把图二的 D17 同款深蓝带蓝壳方表戴到图一上方、画面更里面的左手腕，那只手正从上方扶住黄色积木。依据腕部角度自然罩住一部分皮肤。只留一块表。保留原来的积木、两手动作、背景、位置和裁切比例，不加可选水印。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

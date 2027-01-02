@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-330",
+      "path": "小乐的日常生活/穿着积木背带裤过六一.png",
+      "bytes": 2306585,
+      "sha256": "4aaf0cf68f3e6a6efb5bfb7e6b835ba90ac44ca9aa4d59c9399bcb0cb2d1b62c",
+      "dimensions": [
+        1449,
+        1086
+      ],
+      "status": "原稿复用，左腕局修已首审，待独立复审",
+      "source": "source/小乐的衣柜/六一的积木背带裤/六一故事制作与首审.md",
+      "note": "L19、W36、D17。三个孩子一起搭积木桥。"
+    },
+    {
       "id": "P1-200",
       "path": "摇摇车/小火车又开动啦.png",
       "bytes": 2531999,
