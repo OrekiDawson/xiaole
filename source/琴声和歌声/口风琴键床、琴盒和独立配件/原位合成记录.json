@@ -1,0 +1,21 @@
+{
+  "original_sha256": "e943b1b98d48410ec9dc02abb7f09f6565509c8bbd8b36bd1512884f9f722357",
+  "final_sha256": "47db02f613147323842c080b3e3f43108cbc9965a787078bf819884faca213ae",
+  "changed_pixel_bounds": [
+    29,
+    28,
+    2311,
+    1314
+  ],
+  "unchanged_zero_mask": true,
+  "kept_non_idat_chunks": true,
+  "keyboard_white": 19,
+  "keyboard_black": 13,
+  "keyboard_black_groups": [
+    3,
+    2,
+    3,
+    2,
+    3
+  ]
+}
