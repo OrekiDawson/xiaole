@@ -10,4 +10,10 @@
 
 <p align="center"><a href="香港/README.md"><img src="香港/坐着叮叮车穿过香港.png" width="680" alt="小乐从香港叮叮车上层的车窗向外看湾仔街口"></a></p>
 
-[跟小乐坐叮叮车](香港/README.md) · [返回绘本首页](../README.md)
+[跟小乐坐叮叮车](香港/README.md)
+
+厦门的海风吹动衣领。小乐把湿沙装进小桶，倒扣出一座沙塔。
+
+<p align="center"><a href="厦门/README.md"><img src="厦门/海风里堆一座沙堡.png" width="680" alt="白城沙滩上，小乐蹲下来给沙堡堆一道矮坡"></a></p>
+
+[跟小乐去白城沙滩](厦门/README.md) · [返回绘本首页](../README.md)

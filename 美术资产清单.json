@@ -3,6 +3,58 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-290",
+      "path": "摇摇车/小乐玩港口拖船摇摇车.png",
+      "bytes": 3450572,
+      "sha256": "95d5400a385e85eb85f4bb938ec29a3f469dbe59adb4fe2ca47688c0f0953f70",
+      "dimensions": [
+        1920,
+        1430
+      ],
+      "status": "故事画页，同版双审通过",
+      "source": "source/摇摇车/港口拖船摇摇车/制作与首审.md",
+      "note": "K08 港口拖船，W22，D17，方舟起稿及 KimiArena 补全底座。 右鞋与踏面接触已局修。"
+    },
+    {
+      "id": "P1-280",
+      "path": "小乐的旅行本/厦门/海风里堆一座沙堡.png",
+      "bytes": 3402923,
+      "sha256": "85c463bcf92badcf36af0a3382769011e36633c7fdbfc9159e3245f57a8e23e6",
+      "dimensions": [
+        1920,
+        1280
+      ],
+      "status": "故事画页，同版双审通过",
+      "source": "source/小乐的旅行本/厦门/海风里堆一座沙堡/制作与首审.md",
+      "note": "CT17。厦门白城沙滩，W26、D17，湿沙上堆坡和沙塔。"
+    },
+    {
+      "id": "P1-270",
+      "path": "摇摇车/小乐玩挖掘机摇摇车.png",
+      "bytes": 3357429,
+      "sha256": "a789dd9c90ff05fe8733b5b7a20395aa0639c5c8e3b344bf9b8fc79758643994",
+      "dimensions": [
+        1920,
+        1280
+      ],
+      "status": "故事画页，同版双审通过",
+      "source": "source/摇摇车/挖掘机摇摇车/制作与首审.md",
+      "note": "K07 挖掘机。W24、D17，双手握杆和双脚踩踏面。首稿和局修回图随附。"
+    },
+    {
+      "id": "S50-SHARED-GATE-FRONT",
+      "path": "source/小乐的校园生活/固定校园/校门/九年一贯制学校校门正面.png",
+      "bytes": 2550073,
+      "sha256": "eaad2ec94960a0e253d68523be3faa199cfae49e690e8295d745df73e130eb99",
+      "dimensions": [
+        1482,
+        1061
+      ],
+      "status": "正式固定参考，同版独立双审通过",
+      "source": "source/小乐的校园生活/固定校园/校门/制作与取景.md",
+      "note": "P1-250。复用两机实看过的校门正面原字节，入口方位接现行 S50。"
+    },
+    {
       "id": "D25",
       "path": "屏幕里的小天地/你也把手腕抬起来.png",
       "bytes": 3424920,
