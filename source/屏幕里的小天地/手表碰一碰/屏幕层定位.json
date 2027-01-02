@@ -1,0 +1,66 @@
+{
+  "D26": {
+    "image": "屏幕里的小天地/两块手表碰一碰.png",
+    "sha256": "f4ec321eae50d4aa96920bbfa099c1e4b9af387676c2a817a8512aa830189fe2",
+    "layers": [
+      {
+        "watch": "蓝表",
+        "filename": "D26-蓝表屏幕.png",
+        "origin": [
+          618,
+          317
+        ],
+        "dimensions": [
+          163,
+          142
+        ],
+        "sha256": "880110d5295f1cf43af96a3fb5cd202442ee9ab001f28c22f7026fbbe64b163c"
+      },
+      {
+        "watch": "绿表",
+        "filename": "D26-绿表屏幕.png",
+        "origin": [
+          774,
+          484
+        ],
+        "dimensions": [
+          175,
+          147
+        ],
+        "sha256": "a6797c36b0ca07b5f5b2ce5bb7c5f38fcb5e3f27cc263ef87d77a5771c6a63e7"
+      }
+    ]
+  },
+  "D27": {
+    "image": "屏幕里的小天地/屏幕上亮起了小对勾.png",
+    "sha256": "e3ec4a3a5f0f47ff129d3c61678450531227e1a5007990b078060f9b64c03d90",
+    "layers": [
+      {
+        "watch": "蓝表",
+        "filename": "D27-蓝表屏幕.png",
+        "origin": [
+          438,
+          314
+        ],
+        "dimensions": [
+          174,
+          149
+        ],
+        "sha256": "256dadf8048717aaa4bae7a3f06d6867cf2a687bed177fca4e1b729e41148c42"
+      },
+      {
+        "watch": "绿表",
+        "filename": "D27-绿表屏幕.png",
+        "origin": [
+          962,
+          580
+        ],
+        "dimensions": [
+          173,
+          153
+        ],
+        "sha256": "747c63f9d5bb0df482fade565080a854defe4ae159e66d96a83619eae2a1d374"
+      }
+    ]
+  }
+}
