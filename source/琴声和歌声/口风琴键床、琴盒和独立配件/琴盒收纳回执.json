@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "7ac0255bd5a05e3ea8b1cb2a9478d47b0fd31eb7e7544c5548cb7c3a5a548851",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T05:05:44.004608058+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2843044,
+    "filename": "melodica-case-final-cavity.png",
+    "height": 816,
+    "sha256": "d5fd75a2a3a8b69a28f8c310467d7d0c44a9cbae89e60f6cd53ec2592df67c74",
+    "width": 1926
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 2129229,
+      "filename": "琴盒与短吹嘴位置原位.png",
+      "repo_path": "琴盒与短吹嘴位置原位.png",
+      "role": "edit",
+      "sha256": "f16afaa892c68d735a98fd8a4e3fce2049ab9666dc98aaa2cd2d7c826aa17c6e"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：仅修左上蓝色拉链琴盒及其投影。明显把琴盒、盒盖与内衬腔沿原对角线向右上延长，近端保持原位，远端可以伸到独立短吹嘴上方背景的空纸面，但和短吹嘴本体、其阴影之间要留下明净空隙。琴盒右开口的圆角内边移至独立短嘴上方稍偏右处；蓝色布料、内衬、拉链与盖的轮廓连续。琴盒内腔的投影长约 1480–1560 输入像素，视觉上应能放下蓝色约 1500 输入像素的完整琴体及伸出吹口；远盖可向画面上方留空处延伸。盒内保留浅暖灰软内衬与末端一条收纳带。右端投影收在软边内，除去现有短吹嘴左下附近琴盒影子那条笔直的竖向断边，让纸面和投影自然过渡。\n保留：原图斜俯视、蓝色布纹、简洁把手、低矮微敞的样子、光向、纸纹和水粉质感。右边原地摆着的短吹嘴与其独立阴影、软管、口风琴及所有原有纸上物件均保留原位和原形。禁止生成任何音符、练习谱、文字、品牌或可选水印。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "63d937214ff743d5e273ac093286f55df26226cbce7fb36def967e5b183b9fe3",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T04:52:48.088456173+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2812211,
+    "filename": "melodica-keyboard-and-inlet.png",
+    "height": 840,
+    "sha256": "84a3a937773466a9d8ff3772b8c5b3769ac6d8a155b8ee85116548e7ae2071ae",
+    "width": 1872
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 1944397,
+      "filename": "琴体原位.png",
+      "repo_path": "琴体原位.png",
+      "role": "edit",
+      "sha256": "a7a920d36a7117eb06d121cf1d63b9aec7c2a138ccc2617befd7e2e01718e9b4"
+    },
+    {
+      "bytes": 2078,
+      "filename": "三十二键键序参考.png",
+      "repo_path": "三十二键键序参考.png",
+      "role": "prop",
+      "sha256": "4941cf5bfb7263ee7f245925696ef66010e8dd57ec2366500509c61702628d8c"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：精修原位裁片中的便携蓝色 32 键口风琴。第二参考图是唯一键数和排列依据。键盘近边从左到右必须恰好 19 枚象牙白键，黑键恰好 13 枚，分成 3、2、3、2、3 五组。以 F 起键至 C 止键，组间留下自然断开。把第二图键序逐个投影到原画键床，保持原有对角线视角，白键有适当厚度、黑键较窄较短并抬高。琴壳左端只保留一个圆形空气入口，位于左端侧壁，简洁带环形承口，可插入短吹嘴或软管近侧的圆柱端。将琴壳左上原有第二个圆孔收为同一片蓝色琴壳，旁边不增加接口。保留单独软管及练习用品。\n保留：蓝色琴体、斜放轮廓、两端外壳、地面阴影、纸纹与水粉质感。精确保持裁片比例、机位和边缘，保留背景以及裁片中可能部分露出的其他道具。不要生成任何音符、曲谱、文字、品牌、尺寸或可选水印。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
