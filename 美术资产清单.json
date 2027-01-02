@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-380",
+      "path": "小乐的旅行本/香港/天星小轮划过维多利亚港.png",
+      "bytes": 2356762,
+      "sha256": "d6c4eb659c9b9aa70bebafa67c37e6ba0058fe67dc328f4feb442ffb930719b5",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "status": "故事画页，同版双审通过，待终审",
+      "source": "source/小乐的旅行本/香港/天星小轮划过维多利亚港/制作与审阅.md",
+      "note": "CT19。W24、左腕 D17、小轮上层、维港海面和船尾白浪。复用旧包精修原 PNG。"
+    },
+    {
       "id": "P1-200",
       "path": "摇摇车/小火车又开动啦.png",
       "bytes": 2531999,

@@ -1,0 +1,7 @@
+Use case: precise-object-edit
+Asset type: 小乐绘本正式候选局部精修
+Input image: Ark初次候选，作为编辑目标；按提示修掉多余表样物。
+Primary request: Remove the extra duplicate watch-like object from the child's other wrist, the wrist resting on the wooden bench. Keep exactly one watch total: the existing dark blue children's watch on the child's left wrist near the railing hand, matching the existing watch. Repaint the bench-side wrist naturally as a bare wrist with the cardigan cuff, preserving the hand resting on the bench.
+Constraints: Change only the duplicate watch and the few pixels needed to restore a natural wrist, sleeve cuff, and bench contact. Keep Xiaole's face, hair, age appearance, body, expression, pose, both hands, clothing, colors, shoes, family member, passengers, ferry, railing, harbor, water, skyline, lighting, watercolor texture, and composition unchanged. Keep the child's single original watch unchanged. No other edits, no added objects, no text, no watermark.
+
+实际结果：内置生图完成编辑，但同时对部分场景做了重绘；该结果已按完整新候选重新初审，不视为仅像素级修改。
