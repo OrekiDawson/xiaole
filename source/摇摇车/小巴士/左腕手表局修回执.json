@@ -1,0 +1,48 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "18a3eecafa9550d366204ef04fcc6f2eb77e656eaf40ff157efceaf04f0c196c",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T02:42:16.464040156+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2378944,
+    "filename": "ride-bus-wrist.png",
+    "height": 1083,
+    "sha256": "026fa36230e57ebd72d659bc0c824341da1a80fb77d4ae7269e07626ac0b727f",
+    "width": 1452
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 189999,
+      "filename": "bus-wrist.png",
+      "repo_path": "bus-wrist.png",
+      "role": "edit",
+      "sha256": "f59450fac7cdcd0e13fa22037dc3f61d4771a295f76a1c6fd20f5443f8c89a8b"
+    },
+    {
+      "bytes": 2137283,
+      "filename": "D17.png",
+      "repo_path": "D17.png",
+      "role": "prop",
+      "sha256": "c11f216cccc0a7ed44d967a3d8100e2f18bb37a7c7d67dbfdc62fed0b54a648b"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "仅精修图一两腕位置。小乐正迈近绿色小巴士，前伸右手碰车头，原来这只腕错误戴表。移除画面右侧伸前腕上的蓝表壳与蓝带，用现有金棕针织袖边和一小段自然肤色衔接。图一左侧下方朝后自然下摆的左手腕，靠袖口露出很少一截图二 D17 同款深蓝表带，表壳随手腕角度自然掩在外套和腕后，可部分遮住，保持佩戴位置合理。图片内只保留这一块手表。双手动作与手指、衣袖长短、车头、灯、背景及水粉均保持。输出原幅裁切、不加字样及可选水印。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

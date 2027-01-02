@@ -1,0 +1,6 @@
+Use case: precise-object-edit
+Asset type: P1-300 storybook illustration refinement
+Primary request: Replace the exposed hinge/plate between the rocket ride and fixed base with a continuous rounded safety shroud; remove accidental “D17” letters from the watch face, leaving a dark unlit screen; remove the faint bottom-right watermark.
+Input image: P1-300 Ark original candidate, edit target.
+Constraints: Preserve Xiaole’s identity, W31 clothing, hands, controls, feet and foot support, rocket shell and fins, background, composition, lighting, and watercolor style. No exposed moving parts, readable text, branding, or watermark.
+Method: ChatGPT built-in image generation refined the existing candidate. The selected full-canvas result is 1672 × 941 pixels.

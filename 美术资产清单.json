@@ -3,6 +3,45 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-300",
+      "path": "摇摇车/小乐玩小火箭摇摇车.png",
+      "bytes": 2058264,
+      "sha256": "5a16f4933fd80a0506ea1ab2665fe1ef9625338a1b653c26c3068ee2241a04b8",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "status": "局部返修同版双审通过",
+      "source": "source/摇摇车/小火箭摇摇车/制作与首审.md",
+      "note": "K10 小火箭，W31，D17。复用 2026 年 12 月 30 日终审包 PNG 原字节。"
+    },
+    {
+      "id": "P1-310",
+      "path": "摇摇车/小巴士开到我面前.png",
+      "bytes": 2086230,
+      "sha256": "b5c8fa76c3fba649b87146866ae45318041db64e15b00cdd0225ce9661ab028b",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "status": "局部返修同版双审通过",
+      "source": "source/摇摇车/小巴士/小巴士故事制作与首审.md",
+      "note": "K05 小巴士，W31，D17。按现行正式空座核对，复用 2026 年 12 月 30 日终审包 PNG 原字节。"
+    },
+    {
+      "id": "P1-330",
+      "path": "小乐的日常生活/穿着积木背带裤过六一.png",
+      "bytes": 2306585,
+      "sha256": "4aaf0cf68f3e6a6efb5bfb7e6b835ba90ac44ca9aa4d59c9399bcb0cb2d1b62c",
+      "dimensions": [
+        1449,
+        1086
+      ],
+      "status": "原稿复用，左腕局修同版双审通过",
+      "source": "source/小乐的衣柜/六一的积木背带裤/六一故事制作与首审.md",
+      "note": "L19、W36、D17。三个孩子一起搭积木桥。"
+    },
+    {
       "id": "P1-290",
       "path": "摇摇车/小乐玩港口拖船摇摇车.png",
       "bytes": 3450572,
