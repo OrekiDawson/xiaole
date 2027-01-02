@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-280",
+      "path": "小乐的旅行本/厦门/海风里堆一座沙堡.png",
+      "bytes": 3402923,
+      "sha256": "85c463bcf92badcf36af0a3382769011e36633c7fdbfc9159e3245f57a8e23e6",
+      "dimensions": [
+        1920,
+        1280
+      ],
+      "status": "故事画页，首审通过，待独立复审",
+      "source": "source/小乐的旅行本/厦门/海风里堆一座沙堡/制作与首审.md",
+      "note": "CT17。厦门白城沙滩，W26、D17，湿沙上堆坡和沙塔。"
+    },
+    {
       "id": "P1-270",
       "path": "摇摇车/小乐玩挖掘机摇摇车.png",
       "bytes": 3357429,

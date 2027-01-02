@@ -1,0 +1,60 @@
+{
+  "original_sha256": "8c3c7d4ec044aba8a1f564342f31ef41dbda2e596c2aa4ddd55fc0d4bd323cc6",
+  "edit_sha256": "9f0dd14a107b7433550ff7c2339541bff5bf7a4cb1e3a18ae09df9ec75f251b9",
+  "crop_xyxy": [
+    1230,
+    0,
+    1720,
+    249
+  ],
+  "mask_polygon_crop_coordinates": [
+    [
+      233,
+      58
+    ],
+    [
+      270,
+      60
+    ],
+    [
+      294,
+      75
+    ],
+    [
+      298,
+      117
+    ],
+    [
+      298,
+      201
+    ],
+    [
+      283,
+      212
+    ],
+    [
+      237,
+      210
+    ],
+    [
+      225,
+      200
+    ],
+    [
+      225,
+      139
+    ],
+    [
+      227,
+      94
+    ]
+  ],
+  "mask_feather_pixels": 2.5,
+  "native_dimensions": [
+    1920,
+    1280
+  ],
+  "verified_unchanged_pixels": 2444376,
+  "pixel_equal_outside_mask": true,
+  "final_sha256": "85c463bcf92badcf36af0a3382769011e36633c7fdbfc9159e3245f57a8e23e6"
+}
