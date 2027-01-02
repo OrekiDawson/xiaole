@@ -1,0 +1,85 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "2eccf4d430d9e1dcd6dc31d5a8ed5fbeac5d93209c1ca370be6de8a550417950",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T06:02:08.233557164+00:00",
+  "endpoint": "/api/v3/images/generations",
+  "output": {
+    "bytes": 6248475,
+    "filename": "family-dinner.png",
+    "height": 1776,
+    "sha256": "6af996a41d4c3da9847febe673fba5e60f87ed3ec67c266cea2f55ecf8130469",
+    "width": 2368
+  },
+  "pricing_estimate": {
+    "cache_reuse": false,
+    "currency": "CNY",
+    "input_cents": 30,
+    "input_images": 6,
+    "output_cents": 23,
+    "output_pixels": 4205568,
+    "total_cents": 53
+  },
+  "provider": "ark",
+  "references": [
+    {
+      "bytes": 4955361,
+      "filename": "小乐身份.png",
+      "repo_path": "小乐身份.png",
+      "role": "prop",
+      "sha256": "ddf1004d58cc974cdde63ff34fab0de7854314e1485fde08d7a509e452266da9"
+    },
+    {
+      "bytes": 5898399,
+      "filename": "爸爸.png",
+      "repo_path": "爸爸.png",
+      "role": "prop",
+      "sha256": "7982e1aab82537554c6f0993d698ce7599c231689c7edf9c138f708d93e39bc0"
+    },
+    {
+      "bytes": 5886626,
+      "filename": "妈妈.png",
+      "repo_path": "妈妈.png",
+      "role": "prop",
+      "sha256": "93c349351a9655126cc67da18eb743e594d1d475a099dbc6539f8785ca1cf032"
+    },
+    {
+      "bytes": 5613538,
+      "filename": "蓝条开衫.png",
+      "repo_path": "蓝条开衫.png",
+      "role": "wardrobe",
+      "sha256": "526506e31c6da4446e83da57ae24edb131d60ae4096c14a6b1831a40712e921f"
+    },
+    {
+      "bytes": 5498156,
+      "filename": "住宅轴测.png",
+      "repo_path": "住宅轴测.png",
+      "role": "prop",
+      "sha256": "e8f18a27cd226ab0253c074d3c8d3731b55a8f653e13b3689a452aba0d701a28"
+    },
+    {
+      "bytes": 2137283,
+      "filename": "左腕手表.png",
+      "repo_path": "左腕手表.png",
+      "role": "prop",
+      "sha256": "c11f216cccc0a7ed44d967a3d8100e2f18bb37a7c7d67dbfdc62fed0b54a648b"
+    }
+  ],
+  "request": {
+    "model": "doubao-seedream-5-5-261028",
+    "output_format": "png",
+    "prompt": "绘制《小乐和家人一起吃饭》一张横向生活绘本画页。使用参考一的小乐身份、童颜和五官，实际是十一岁小学高年级，体型按现行正式原画。参考二是爸爸，保持正式面貌和青绿色日常上衣。参考三是妈妈，保持侧分低马尾、暖杏开衫和成年体态。小乐穿参考四 W24 奶油底粗蓝条开衫、白色内搭及茶色七分裤，左腕按参考六自然露出唯一小乐儿童手表，方壳深湖蓝表带，表屏自然暗下。爸爸妈妈成年身形，小乐自然矮一头。无其他人或猫。\n\n是晚饭刚开动的一刻。小乐坐在木餐椅上，右手拿筷子，夹住一小片刚从自己面前碗边拿起的青菜，左手轻扶瓷碗。妈妈在侧面朝他笑，左手托着自己的碗。爸爸坐在近邻的一侧，把一盘清炒青菜往桌中央轻轻挪到大家都夹得到的地方，他的手贴实盘边。各自目光随动作自然交流，不看镜头。三个小碗、少量家常菜和一碗汤在桌面站稳，筷子与指尖关系真实，桌沿、三个人的坐姿和椅背清楚，不要摆成全家福。\n\n餐区按参考五既有住宅轴测取景，把它理解为平面位置约束，禁止画截墙或娃娃屋。四人位浅木长方桌，四张相配的木椅，三人落座一张空着。客餐厅同一空间，餐桌靠厨房一侧，较远能自然瞥见通向阳台一侧的绿布沙发、暖浅地砖与客厅联系，保持通道。只画一个局部生活机位，不让卧室、卫生间、建筑图纸或厨房全景抢画。傍晚，来自阳台的余光和餐区的暖光柔和共存，浅墙与实木家具自然受光。画面像小乐绘本里一顿家常晚饭，普通室内尺度。\n\n沿项目清晰水粉色块、纸面颗粒和柔和自然饱和度，近处人物和手筷清楚，远处家具适度概括。面容、皮肤质感与正式人物参考同风格；不要变成光滑动画或硬摄影。不要新增人物、可读字、品牌、任何服装鲸鱼图案与额外水印。保持所有人物的头部和主要动作入画。",
+    "response_format": "b64_json",
+    "size": "2368x1776",
+    "watermark": false
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "character",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

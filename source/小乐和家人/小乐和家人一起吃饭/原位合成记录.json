@@ -1,0 +1,19 @@
+{
+  "original_sha256": "6af996a41d4c3da9847febe673fba5e60f87ed3ec67c266cea2f55ecf8130469",
+  "patch_sha256": "d681c7f809cbe7d0cbed2bfd4cd1413e4a51a6cd1adf67f76b07592c7a6a6916",
+  "final_sha256": "f1a7d72341c4947b15f883c1dec590c31f0ca4342ac639904b3561e9339a7ff7",
+  "crop": [
+    545,
+    900,
+    902,
+    1150
+  ],
+  "changed_pixel_bounds": [
+    583,
+    944,
+    832,
+    1137
+  ],
+  "unchanged_zero_mask": true,
+  "kept_non_idat_chunks": true
+}
