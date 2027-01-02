@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "9d103535a2f4bbbb4eaeff09405e4ebb75969df9083f93e3d61531fe2afdc4e6",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T06:07:06.644946203+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2536853,
+    "filename": "family-dinner-left-watch.png",
+    "height": 1050,
+    "sha256": "d681c7f809cbe7d0cbed2bfd4cd1413e4a51a6cd1adf67f76b07592c7a6a6916",
+    "width": 1498
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 159587,
+      "filename": "餐桌两腕原位.png",
+      "repo_path": "餐桌两腕原位.png",
+      "role": "edit",
+      "sha256": "af08939846ce445051e4f564a61ccca79658db2db43f5a1755f80be0714688cf"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：仅把一个深湖蓝方形儿童手表从小乐靠画面下方的近侧腕，换到画面上方扶着白米饭碗的左腕。近侧右手仍以原姿稳拿筷子，近腕没有手表，补回自然肤色和袖口接触。远侧左手仍扶住碗，表带自然接在奶白蓝条左袖口与扶碗手之间，局部可被袖缘遮住；方壳、单摄位置和深湖蓝软带，暗屏无文字。画面只能有一只手表。\n保留：原位裁片、手指动作和筷子夹住青菜的接触，碗、菜、桌面、原手的腕形与原水粉纸纹和暖光。只改两腕小范围。别改小乐的脸、服装和其他人物道具。不新增文字或可选水印。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}

@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-440",
+      "path": "小乐和家人/小乐和家人一起吃饭.png",
+      "bytes": 5888643,
+      "sha256": "f1a7d72341c4947b15f883c1dec590c31f0ca4342ac639904b3561e9339a7ff7",
+      "dimensions": [
+        2368,
+        1776
+      ],
+      "status": "故事画页，同版双审通过",
+      "source": "source/小乐和家人/小乐和家人一起吃饭/制作与审阅.md",
+      "note": "FM11、W24、D17。沿固定住宅客餐厅，父母与小乐围桌晚饭。"
+    },
+    {
       "id": "P1-850",
       "path": "换鞋进去玩/小乐常去的室内游乐中心/窝在秋千里看朋友.png",
       "bytes": 2290628,
