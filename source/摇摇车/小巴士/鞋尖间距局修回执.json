@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "5a34348fd22df843ec6c6722d9e81df43a900f3c684bac0d54d87cc1b141c6f9",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T02:42:15.996854521+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2394350,
+    "filename": "ride-bus-toe.png",
+    "height": 886,
+    "sha256": "2469d6021db54549523a4532a643036f4560ddce25983ee29c1bb852e8a109df",
+    "width": 1775
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 183394,
+      "filename": "bus-toe.png",
+      "repo_path": "bus-toe.png",
+      "role": "edit",
+      "sha256": "be932de91f2c5444e8e2fff07c2ba8dbe6629b2a79dc612e512da4532817a615"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "原创绘本局部精修。保留图一浅棕短靴、袜口、藏青裤腿、朝前的脚尖、末段步幅和地面光影。只把靠近蓝灰底座的前脚鞋尖收离底座边几厘米，蓝灰底座左前角与短靴鞋尖之间显出细窄的暖色地面，使小乐即将停步的姿势更自然。保持原来的脚掌方向和接地关系，延续原稿水粉纹理，不改变车壳/底座结构、后脚或其他场景。输出原幅裁切，不加字样或可选水印。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
