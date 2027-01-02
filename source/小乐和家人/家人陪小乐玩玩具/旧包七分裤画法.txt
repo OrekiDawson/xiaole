@@ -1,0 +1,5 @@
+Use case: illustration-story. Asset type: local refinement of a children's picture-book scene. Input image 1 is the edit target: the existing Xiaole and his mother playing with a blue plush whale at home. Input image 2 is the official W24 wardrobe reference and controls the child's brown trouser length and cut.
+
+Change only Xiaole's lower-body garment. Replace the current above-knee brown shorts with the loose tea-brown cropped trousers shown in image 2, ending around mid-calf, with the same relaxed straight fit, color, and subtle hem seams. Keep the existing seated, folded-leg pose, leg anatomy, socks, and beige shoes naturally fitted to the longer trousers.
+
+Preserve image 1 everywhere else: Xiaole's face, hair, childlike identity, cream cardigan with broad blue stripes, white shirt, left-wrist watch, hands and pose; his adult mother and her face, hairstyle, clothes and hands; the complete blue whale toy and blue blanket; room, furniture, rug, daylight, watercolor and paper texture; framing, crop, and all existing small marks. Do not add objects or text. Make a local garment edit that blends into the existing painted scene without changing the composition.

@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "2e6ae847985b94118d8d336289796229cdd09ce128cb09063c3a0ab97adb7e0f",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T04:45:16.740434813+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2160904,
+    "filename": "family-watch-left-wrist.png",
+    "height": 1016,
+    "sha256": "c43d85e486880386c4a150ba85034ac7be2991064f812c560e19f1e4c32c0a51",
+    "width": 1548
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 237814,
+      "filename": "右手与左腕原位.png",
+      "repo_path": "右手与左腕原位.png",
+      "role": "edit",
+      "sha256": "daa8837790dda39ea9fb4f1d64ffb74d9acb034400e2a6f20b6ba6f389974502"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：只移动 P1-410《家人陪小乐玩玩具》中唯一一只固定儿童手表。画面左下近侧、伸向毛绒鲸鱼头部的裸露前臂是小乐右手，去掉这一侧现有表盘和表带，把腕的自然连续皮肤和暖色光影画回来。画面右上偏中、从远侧奶油底蓝条袖口伸到鲸鱼背部的裸露腕才是小乐左腕。把同款深湖蓝表带、深色方壳、顶部单摄的小乐儿童手表 D17 戴到这段短露肤的左腕上，沿手腕透视贴合，表盘自然暗下，避免可读字形。带宽符合孩子腕围，手仍搭着毛绒鲸鱼背部。\n保留：只动两只手腕露肤。两侧袖口、手指触点、茶色七分裤、蓝色毛绒鲸鱼、妈妈的手与整张画的自然光影原样。保持原位裁片的画幅比例、边缘、暖白环境与水粉纸纹。不得改成在靠画面左侧的原手腕继续戴表。整张裁片只出现一只表，无其他装饰或新增可选水印。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
