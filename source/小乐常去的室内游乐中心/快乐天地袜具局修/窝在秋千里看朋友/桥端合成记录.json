@@ -1,0 +1,50 @@
+{
+  "base_sha256": "be0c4febaea2472393e445041a64fb1dd4b11ff2eaa0f7bf576f74fdbda42051",
+  "result_sha256": "4123af3ce6ee6b447ff3f18c9d521148a2565a8eecb0db82e421c6f3c15d570f",
+  "size": [
+    1448,
+    1086
+  ],
+  "edits": [
+    {
+      "end": "left",
+      "source_crop": [
+        0,
+        0,
+        545,
+        415
+      ],
+      "returned_size": [
+        1438,
+        1094
+      ],
+      "raw_sha256": "ef922ad8e90cd07cf8c5a5c485df29dd5a34941bc01d011d5db1cb20852c0443",
+      "mask_bounds": [
+        49,
+        28,
+        376,
+        229
+      ]
+    },
+    {
+      "end": "right",
+      "source_crop": [
+        906,
+        0,
+        1448,
+        415
+      ],
+      "returned_size": [
+        1433,
+        1098
+      ],
+      "raw_sha256": "8da9ea5f37161a650554afe915553d83137e46aa89b55ebc21e4108af80a6c9d",
+      "mask_bounds": [
+        1063,
+        76,
+        1448,
+        303
+      ]
+    }
+  ]
+}
