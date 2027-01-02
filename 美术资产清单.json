@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "D21",
+      "path": "屏幕里的小天地/手表里留着刚才的笑.png",
+      "bytes": 3455031,
+      "sha256": "c35c041eab1c386175a9eb32039fd7ff096bc9884a9993a0d8bbeded77fc7ead",
+      "dimensions": [
+        1920,
+        1280
+      ],
+      "status": "故事画页，同版双审通过",
+      "source": "source/屏幕里的小天地/手表里留着刚才的笑/制作与首审.md",
+      "note": "接 D20 自拍，在左腕 D17 相册复用同一张实际照片，保留透明屏幕层。"
+    },
+    {
       "id": "P1-430",
       "path": "source/小乐的玩具箱/儿童电子积木/儿童电子积木.png",
       "bytes": 5778359,
