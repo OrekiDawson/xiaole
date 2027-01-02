@@ -1,0 +1,25 @@
+{
+  "original_sha256": "1deed1cbe5204627153373c646ac3cc52cc21d9fd5d4c3495a61a98d70ae1cf8",
+  "edit_sha256": "4a6c495e636917856ba9b5d60703aeb4969995e0d597897bc8e62ccedfe2ad93",
+  "final_sha256": "94c4836bd31a5aaccfe3375c6c15b9f6b9e475bb868d4c44606b170ed70d8724",
+  "source_crop": [
+    455,
+    1285,
+    2015,
+    1765
+  ],
+  "output_image_area": [
+    0,
+    26,
+    2172,
+    694
+  ],
+  "changed_pixel_bounds": [
+    523,
+    1495,
+    1928,
+    1765
+  ],
+  "unchanged_zero_mask": true,
+  "unchanged_aisp_visible_mark": true
+}
