@@ -3,6 +3,19 @@
   "repository": "OrekiDawson/xiaole",
   "assets": [
     {
+      "id": "P1-300",
+      "path": "摇摇车/小乐玩小火箭摇摇车.png",
+      "bytes": 2163789,
+      "sha256": "2ad9475cd50088a57e5bfcc0baf1dd91df1e8fa6171e805431ef40a7c306f0d8",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "status": "终审包既有画页，笔记本实看首审，待同版复审",
+      "source": "source/摇摇车/小火箭摇摇车/制作与首审.md",
+      "note": "K10 小火箭，W31，D17。复用 2026 年 12 月 30 日终审包 PNG 原字节。"
+    },
+    {
       "id": "P1-200",
       "path": "摇摇车/小火车又开动啦.png",
       "bytes": 2531999,
