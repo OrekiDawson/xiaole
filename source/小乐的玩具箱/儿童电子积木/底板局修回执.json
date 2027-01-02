@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "hit": false,
+    "key": "32a092acacd7d90c16989bdb3d4cbbaf2560bc04991f993b73db10f5bba46bc5",
+    "template_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "created_at_utc": "2027-01-02T05:30:13.023323504+00:00",
+  "endpoint": "/v1/images/edits",
+  "output": {
+    "bytes": 2495947,
+    "filename": "electronic-toy-grid.png",
+    "height": 825,
+    "sha256": "22c7bee8054e57602f635488f3e451fbf1fcf93641055f351fc4450fc79aa87e",
+    "width": 1907
+  },
+  "provider": "kimiarena",
+  "references": [
+    {
+      "bytes": 2461952,
+      "filename": "透明底板原位.png",
+      "repo_path": "透明底板原位.png",
+      "role": "edit",
+      "sha256": "12a7118099a9dd83daea531633b5e2697419559371f098cd4bf27ca71688bc6a"
+    }
+  ],
+  "request": {
+    "model": "gpt-image-2",
+    "n": 1,
+    "output_format": "png",
+    "prompt": "改动：只精修这块透明淡灰蓝矩形电子积木底板的孔阵。看清底板原有四边和斜俯视，整个板面改为一套正交、规律、同间距的圆形承插孔阵。每行平行于底板长边，每列平行于短边，长边方向 12 列，短边方向 7 行。每个格点只有一个圆孔，纵横相交的距离均匀一致，孔在透视中画成规律椭圆。去掉夹在大小孔之间的随机小点、缺行和一半印痕。边沿保留少量固定卡榫，与用来搭模块的孔区清楚分开。孔位好读，透得出原纸面的暖光。\n保留：裁片的画幅比例、淡蓝透明板、圆角边框、光向、纸纹、暖米色背景、水粉笔触和靠近下缘的全部零件。不要改底板轮廓、构图或增加文字、数字、装饰及可选水印。",
+    "quality": "high",
+    "size": "auto"
+  },
+  "retries": [],
+  "schema": 1,
+  "scope": "assets",
+  "sdk": {
+    "name": "xiaole-image",
+    "version": "0.2.0"
+  }
+}
